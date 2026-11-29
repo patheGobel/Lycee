@@ -1,10 +1,12 @@
 \documentclass[11pt, a4paper]{article}
-\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[a4paper, margin=2cm, headheight=15pt]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[french]{babel}
 \usepackage{enumitem}
-\setlist[itemize]{label=-}
+\setlist[itemize]{label=\textcolor{secondary}{\textbullet}}
+\setlist{itemsep=2pt, topsep=4pt}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{booktabs}
@@ -13,44 +15,177 @@
 \usepackage{tkz-tab}
 \usepackage{eso-pic}
 \usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
 \usepackage{hyperref}
 
+
+% ------------------------------------------------------------
+% Couleurs
+% ------------------------------------------------------------
 \definecolor{primary}{RGB}{22, 101, 52}
 \definecolor{secondary}{RGB}{180, 83, 9}
 \definecolor{lightbg}{RGB}{240, 253, 244}
+\definecolor{lightorange}{RGB}{255, 247, 237}
+\definecolor{lightblue}{RGB}{239, 246, 255}
+\definecolor{exblue}{RGB}{30, 64, 175}
 
-% --- Filigrane en arrière-plan ---
+\hypersetup{colorlinks=true, linkcolor=primary, urlcolor=secondary, citecolor=primary}
+
+% ------------------------------------------------------------
+% Filigrane discret
+% ------------------------------------------------------------
 \AddToShipoutPicture{
   \AtTextCenter{%
-    \makebox[0pt]{\rotatebox{50}{\textcolor[gray]{0.65}{\fontsize{5cm}{5cm}\selectfont maths-mes-maths}}}
+    \makebox[0pt]{\rotatebox{50}{\textcolor[gray]{0.94}{\fontsize{3cm}{3cm}\selectfont maths-mes-maths}}}
   }
 }
 
-\title{\textbf{Chapitre 1 : Fonction logarithme} }
+% ------------------------------------------------------------
+% Titres des sections
+% ------------------------------------------------------------
+\titleformat{\section}
+  {\Large\bfseries\color{primary}}{\thesection}{0.7em}{}[{\color{primary}\titlerule[1.2pt]}]
+\titleformat{\subsection}
+  {\large\bfseries\color{secondary}}{\thesubsection}{0.6em}{}
+\titleformat{name=\subsection,numberless}
+  {\large\bfseries\color{secondary}}{}{0em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{secondary}}{\thesubsubsection}{0.6em}{}
+\titleformat{name=\subsubsection,numberless}
+  {\normalsize\bfseries\color{secondary}}{}{0em}{}
+\titlespacing*{\section}{0pt}{16pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+
+% ------------------------------------------------------------
+% En-tête et pied de page
+% ------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primary}\leaders\hrule height 0.6pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{secondary}\leaders\hrule height 0.4pt\hfill}}
+\lhead{\color{primary}\small\textsc{Fonction logarithme}}
+\rhead{\color{secondary}\small maths-mes-maths}
+\cfoot{\color{primary}\small\thepage}
+
+% ------------------------------------------------------------
+% Boîtes colorées
+% ------------------------------------------------------------
+\tcbset{
+  enhanced, breakable,
+  enlarge left by=-0.8cm, enlarge right by=-0.8cm,   % <-- à ajouter
+  width=\linewidth+1.6cm,                            % <-- à ajouter
+  boxsep=4pt, left=6pt, right=6pt, arc=3pt,
+  fonttitle=\bfseries,
+  before skip=12pt, after skip=10pt
+}
+
+% Définition
+\newtcolorbox{defn}[1][]{
+  colback=lightbg, colframe=primary, boxrule=0.8pt,
+  title={Définition #1},
+  attach boxed title to top left={yshift=-2.5mm, xshift=4mm},
+  boxed title style={colback=primary, sharp corners, boxrule=0pt},
+  top=8pt
+}
+
+% Propriété
+\newtcolorbox{propriete}[1][]{
+  colback=lightbg, colframe=primary, boxrule=0.8pt,
+  title={Propriété #1},
+  attach boxed title to top left={yshift=-2.5mm, xshift=4mm},
+  boxed title style={colback=primary, sharp corners, boxrule=0pt},
+  top=8pt
+}
+
+% Exemple (énoncé)
+\newtcolorbox{exemple}[1][]{
+  colback=lightblue, colframe=exblue, boxrule=0.6pt,
+  title={Exemple #1}, toptitle=2pt, bottomtitle=2pt
+}
+
+% Solution (sous un exemple)
+\newtcolorbox{solution}{
+  empty, breakable, enhanced,
+  borderline west={2.5pt}{0pt}{primary},
+  left=10pt, top=2pt, bottom=2pt,
+  before skip=4pt, after skip=12pt,
+  before upper={\textbf{\color{primary}Solution :}\par\smallskip}
+}
+
+% Activité
+\newtcolorbox{activite}{
+  colback=lightorange, colframe=secondary, boxrule=0.8pt,
+  title={Activité},
+  attach boxed title to top left={yshift=-2.5mm, xshift=4mm},
+  boxed title style={colback=secondary, sharp corners, boxrule=0pt},
+  top=8pt
+}
+
+% Exercice d'application
+\newtcolorbox{exercice}{
+  colback=lightorange, colframe=secondary, boxrule=0.6pt,
+  title={Exercice d'application}, toptitle=2pt, bottomtitle=2pt
+}
+
+% Remarque / Commentaire / Conséquences
+\newtcolorbox{remarque}[1][Remarque]{
+  colback=white, colframe=secondary!70, boxrule=0pt,
+  borderline west={3pt}{0pt}{secondary},
+  sharp corners, title={#1}, coltitle=secondary, colbacktitle=white,
+  fonttitle=\bfseries\large
+}
+
+% ------------------------------------------------------------
+% Titre
+% ------------------------------------------------------------
+\title{Chapitre 1 : Fonction logarithme}
 \author{}
 \date{}
 
 \begin{document}
 
-\maketitle
+% ------------------------------------------------------------
+% Page de titre
+% ------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[primary] (current page.north west) rectangle ([yshift=-10cm]current page.north east);
+  \fill[secondary] ([yshift=-10cm]current page.north west) rectangle ([yshift=-10.3cm]current page.north east);
+  \node[white, align=center] at ([yshift=-5cm]current page.north)
+    {{\fontsize{22}{26}\selectfont\scshape Chapitre 1}\\[0.6cm]
+     {\fontsize{34}{40}\selectfont\bfseries Fonction logarithme}\\[0.2cm]
+     {\fontsize{34}{40}\selectfont\bfseries népérien}};
+  \node[secondary, font=\fontsize{90}{90}\selectfont\bfseries] at ([yshift=-16cm]current page.north) {$\ln$};
+  \node[primary, font=\Large] at ([yshift=-21cm]current page.north)
+    {$x \longmapsto \displaystyle\int_1^x \frac{1}{t}\,\mathrm{d}t$};
+  \node[primary!70, font=\large\scshape] at ([yshift=-27cm]current page.north) {maths-mes-maths};
+\end{tikzpicture}
+\end{titlepage}
+
 \tableofcontents
 \newpage
 
+% ============================================================
 \section{La fonction logarithme népérien}
+% ============================================================
 
-\subsection*{Activité}
+\begin{activite}
 On considère la fonction $f$ définie sur $\mathbb{R}^{+*}$ par : $f(x)=\frac{1}{x}$.
 \begin{enumerate}
     \item Vérifier que $f$ admet des primitives définies sur $\mathbb{R}^{+*}$.
-    
+
     \textbf{Commentaire :} Soit $F$ la primitive de $f$ qui prend la valeur $0$ pour $x=1$. Cette primitive est une nouvelle fonction appelée \textit{logarithme népérien}, on la note $\ln$.
     \item Déterminer le sens de variations de la fonction $\ln$ sur $\mathbb{R}^{+*}$.
     \item Déterminer le domaine de définition de la fonction $\ln$.
     \item Comparer $\ln(x)$ et $\ln(1)$ dans chacun des cas : $0 < x < 1$ et $x > 1$.
     \item Soient $x$ et $y$ deux réels de $\mathbb{R}^{+*}$, prouver que : $x > y \iff \ln(x) > \ln(y)$.
 \end{enumerate}
+\end{activite}
 
-\subsection*{Définition 1.0.1}
+\begin{defn}[1.0.1]
 La fonction logarithme népérien, notée $\ln$, est la primitive de la fonction $x \mapsto \frac{1}{x}$ définie sur $]0;+\infty[$ et qui s'annule en $1$.
 \[
 \begin{array}{rccl}
@@ -58,34 +193,39 @@ La fonction logarithme népérien, notée $\ln$, est la primitive de la fonction
       & x & \longmapsto & \ln(x)
 \end{array}
 \]
+\end{defn}
 
-\subsection*{Conséquences}
+\begin{remarque}[Conséquences]
 \begin{itemize}
     \item $\ln(1) = 0$.
     \item La fonction $\ln$ est continue, dérivable sur $]0;+\infty[$ et $(\ln)'(x) = \frac{1}{x}$.
 \end{itemize}
+\end{remarque}
 
-\subsection*{Propriété 1.0.1}
+\begin{propriete}[1.0.1]
 Pour tout $x > 0$ et $y > 0$, on a :
 \begin{itemize}
     \item $\ln(x) = \ln(y) \iff x = y$
     \item $\ln(x) > \ln(y) \iff x > y$
 \end{itemize}
 
-\textbf{Cas particuliers :}
+\medskip
+\textbf{\color{primary}Cas particuliers :}
 \begin{itemize}
     \item $\ln(x) = 0 \iff x = 1$
     \item $\ln(x) > 0 \iff x > 1$
     \item $\ln(x) < 0 \iff 0 < x < 1$
 \end{itemize}
+\end{propriete}
 
-\subsection*{Exemple 1.1}
+\begin{exemple}[1.1]
 Déterminer l'ensemble de définition des fonctions suivantes :
 \[
 f : x \mapsto \ln(x-3) \quad \text{et} \quad g : x \mapsto \ln\left(\frac{x+1}{x-2}\right)
 \]
+\end{exemple}
 
-\textbf{Solution :}
+\begin{solution}
 \begin{itemize}
     \item On a :
     \[
@@ -96,13 +236,13 @@ f : x \mapsto \ln(x-3) \quad \text{et} \quad g : x \mapsto \ln\left(\frac{x+1}{x
     \end{aligned}
     \]
     Ainsi $D_f = ]3;+\infty[$.
-    
+
     \item D'autre part, $x \in D_g \iff x \in \mathbb{R} \text{ ; } \frac{x+1}{x-2} > 0 \text{ et } x - 2 \neq 0$. \\
     Or, le signe de $\frac{x+1}{x-2}$ est donné par le tableau de signe suivant :
-    
+
 \begin{center}
 \begin{tikzpicture}
-  \tkzTabInit[lgt=2.5, espcl=2, color, colorT=green!15, colorC=green!15, colorL=green!15, colorV=green!15]
+  \tkzTabInit[lgt=2.5, espcl=2, color, colorT=primary!12, colorC=primary!12, colorL=primary!12, colorV=primary!12]
     {$x$/1, $x+1$/1, $x-2$/1, $\dfrac{x+1}{x-2}$/1.5}
     {$-\infty$, $-1$, $2$, $+\infty$}
 
@@ -114,22 +254,25 @@ f : x \mapsto \ln(x-3) \quad \text{et} \quad g : x \mapsto \ln\left(\frac{x+1}{x
 
     On en déduit ainsi que $D_g = ]-\infty;-1[ \cup ]2;+\infty[$.
 \end{itemize}
+\end{solution}
 
-\subsection*{Commentaire}
+\begin{remarque}[Commentaire]
 Pour résoudre une équation du type $\ln(u(x)) = \ln(v(x))$ :
 \begin{enumerate}
     \item Déterminer le domaine d'étude de l'équation, c'est l'ensemble $D$ des réels tels que $u(x) > 0$ et $v(x) > 0$.
     \item Résoudre dans $D$ l'équation $u(x) = v(x)$.
 \end{enumerate}
+\end{remarque}
 
-\subsection*{Exemple 1.2}
+\begin{exemple}[1.2]
 Résoudre dans $\mathbb{R}$ les équations suivantes :
 \begin{enumerate}
     \item $\ln(x+6) = \ln(3)$
     \item $\ln(x+2) - \ln(3-x) = 0$
 \end{enumerate}
+\end{exemple}
 
-\textbf{Solution :}
+\begin{solution}
 \begin{enumerate}
     \item L'équation $\ln(x+6) = \ln(3)$ est définie si et seulement si $x+6 > 0$ ; d'où le domaine de définition de cette équation est $D = ]-6;+\infty[$. \\
     Soit $x \in ]-6;+\infty[$, on a :
@@ -141,7 +284,7 @@ Résoudre dans $\mathbb{R}$ les équations suivantes :
     \end{aligned}
     \]
     Or, $-3 \in ]-6;+\infty[$ donc l'ensemble des solutions est $S = \{-3\}$.
-    
+
     \item L'équation $\ln(x+2) - \ln(3-x) = 0$ est définie si et seulement si $x+2 > 0$ et $3-x > 0$, c'est-à-dire $x > -2$ et $x < 3$, donc $-2 < x < 3$. Ainsi, $D = ]-2;3[$. \\
     Soit $x \in ]-2;3[$, on a :
     \[
@@ -153,8 +296,9 @@ Résoudre dans $\mathbb{R}$ les équations suivantes :
     \]
     Or, $\frac{1}{2} \in ]-2;3[$ donc $S = \left\{\frac{1}{2}\right\}$.
 \end{enumerate}
+\end{solution}
 
-\subsection*{Exercice d'application}
+\begin{exercice}
 Déterminer le domaine de définition de la fonction $f$ dans les cas suivants :
 \begin{enumerate}
     \item $f(x) = \ln(x+3)$
@@ -167,22 +311,25 @@ Déterminer le domaine de définition de la fonction $f$ dans les cas suivants :
     \item $f(x) = \frac{x}{3-\ln(x)}$
     \item $f(x) = \ln(x^2-5x+6)$
 \end{enumerate}
+\end{exercice}
 
-\subsection*{Commentaire}
+\begin{remarque}[Commentaire]
 Pour résoudre une inéquation du type $\ln(u(x)) \le \ln(v(x))$ :
 \begin{enumerate}
     \item Déterminer le domaine d'étude de l'inéquation, c'est l'ensemble $D$ des réels tels que $u(x) > 0$ et $v(x) > 0$.
     \item Résoudre dans $D$ l'inéquation $u(x) \le v(x)$.
 \end{enumerate}
+\end{remarque}
 
-\subsection*{Exemple 1.3}
+\begin{exemple}[1.3]
 Résoudre dans $\mathbb{R}$ les inéquations :
 \begin{enumerate}
     \item $\ln(5x+3) > \ln(13)$
     \item $\ln(-x+6) - \ln(3+x) \le 0$
 \end{enumerate}
+\end{exemple}
 
-\textbf{Solution :}
+\begin{solution}
 \begin{enumerate}
     \item L'inéquation $\ln(5x+3) > \ln(13)$ est définie si et seulement si $5x+3 > 0$ ; d'où le domaine de définition est : $D = \left]-\frac{3}{5};+\infty\right[$. \\
     Soit $x \in \left]-\frac{3}{5};+\infty\right[$, on a :
@@ -195,7 +342,7 @@ Résoudre dans $\mathbb{R}$ les inéquations :
     \]
     Donc l'ensemble des solutions de l'inéquation proposée est : $S = ]2;+\infty[ \cap \left]-\frac{3}{5};+\infty\right[$. \\
     D'où : $S = ]2;+\infty[$.
-    
+
     \item L'inéquation $\ln(-x+6) - \ln(3+x) \le 0$ est définie si et seulement si $-x+6 > 0$ et $3+x > 0$, c'est-à-dire $x < 6$ et $x > -3$. Ainsi, $D = ]-3;6[$. \\
     Soit $x \in ]-3;6[$, on a :
     \[
@@ -208,8 +355,9 @@ Résoudre dans $\mathbb{R}$ les inéquations :
     Donc l'ensemble des solutions est : $S = \left[\frac{3}{2};+\infty\right[ \cap ]-3;6[$. \\
     D'où : $S = \left[\frac{3}{2};6\right[$.
 \end{enumerate}
+\end{solution}
 
-\subsection*{Exercice d'application}
+\begin{exercice}
 Résoudre dans $\mathbb{R}$ les équations et les inéquations suivantes :
 \begin{enumerate}
     \item $\ln(x) = \ln(3)$
@@ -219,10 +367,13 @@ Résoudre dans $\mathbb{R}$ les équations et les inéquations suivantes :
     \item $\ln(2x) \ge \ln\left(\frac{1}{x+3}\right)$
     \item $\ln(x^2-4) \le \ln(5)$
 \end{enumerate}
+\end{exercice}
 
+% ------------------------------------------------------------
 \subsection{Propriétés algébriques}
+% ------------------------------------------------------------
 
-\subsubsection*{Activité}
+\begin{activite}
 Soit $a$ un réel strictement positif, on considère les fonctions $g$ et $h$ définies sur $\mathbb{R}^{+*}$ par :
 \[
 g(x) = \ln(ax) \quad \text{et} \quad h(x) = \ln(x) + \ln(a)
@@ -241,8 +392,9 @@ g(x) = \ln(ax) \quad \text{et} \quad h(x) = \ln(x) + \ln(a)
         \item Montrer que : $(\forall r \in \mathbb{Q})$, $\ln(a^r) = r\ln(a)$.
     \end{enumerate}
 \end{enumerate}
+\end{activite}
 
-\subsubsection*{Propriété 1.1.1}
+\begin{propriete}[1.1.1]
 Pour tous réels strictement positifs $a$ et $b$, on a :
 \begin{enumerate}
     \item $\ln(ab) = \ln(a) + \ln(b)$
@@ -252,24 +404,27 @@ Pour tous réels strictement positifs $a$ et $b$, on a :
     \item $\ln(a^r) = r\ln(a), \quad (\forall r \in \mathbb{Q})$
     \item $\ln(\sqrt[n]{a}) = \frac{1}{n}\ln(a), \quad (\forall n \in \mathbb{N}^*)$
 \end{enumerate}
+\end{propriete}
 
-\textbf{Remarques :}
+\begin{remarque}[Remarques]
 \begin{itemize}
     \item Si $xy > 0$ alors : $\ln(xy) = \ln|x| + \ln|y|$.
     \item Si $xy > 0$ alors : $\ln\left(\frac{x}{y}\right) = \ln|x| - \ln|y|$.
     \item Si $x \in \mathbb{R}^*$ alors : $\ln(x^2) = 2\ln|x|$.
 \end{itemize}
+\end{remarque}
 
-\subsubsection*{Exemple 1.4}
+\begin{exemple}[1.4]
 Simplifier les nombres suivants :
 \begin{enumerate}
     \item $A = \ln\left(\sqrt{2-\sqrt{2}}\right) + \ln\left(\sqrt{2+\sqrt{2}}\right)$
-    \item $B = \ln\left(\sqrt{\sqrt{2}-1}\right)^{2021} + \ln\left(\sqrt{\sqrt{2}+1}\right)^{2021}$
+    \item $B = \ln\left(\left(\sqrt{\sqrt{2}-1}\right)^{2021}\right) + \ln\left(\left(\sqrt{\sqrt{2}+1}\right)^{2021}\right)$
 \end{enumerate}
+\end{exemple}
 
-\textbf{Solution :}
+\begin{solution}
 \begin{enumerate}
-    \item 
+    \item
     \[
     \begin{aligned}
     A &= \ln\left(\sqrt{2-\sqrt{2}}\right) + \ln\left(\sqrt{2+\sqrt{2}}\right) \\
@@ -280,9 +435,20 @@ Simplifier les nombres suivants :
       &= \frac{1}{2}\ln(2)
     \end{aligned}
     \]
+    \item
+    \[
+    \begin{aligned}
+    B &= 2021\ln\left(\sqrt{\sqrt{2}-1}\right) + 2021\ln\left(\sqrt{\sqrt{2}+1}\right) \\
+      &= \frac{2021}{2}\left[\ln(\sqrt{2}-1) + \ln(\sqrt{2}+1)\right] \\
+      &= \frac{2021}{2}\ln\left[(\sqrt{2}-1)(\sqrt{2}+1)\right] \\
+      &= \frac{2021}{2}\ln\left(\sqrt{2}^2 - 1\right) \\
+      &= \frac{2021}{2}\ln(1) = 0
+    \end{aligned}
+    \]
 \end{enumerate}
+\end{solution}
 
-\subsubsection*{Exercice d'application}
+\begin{exercice}
 \begin{enumerate}
     \item Exprimer en fonction de $\ln(2)$, $\ln(3)$ et $\ln(5)$ les réels suivants :
     \begin{enumerate}
@@ -308,10 +474,13 @@ Simplifier les nombres suivants :
         \item $B = 2\ln\left(\frac{8z^2}{x^6y^4}\right)$
     \end{enumerate}
 \end{enumerate}
+\end{exercice}
 
+% ------------------------------------------------------------
 \subsection{Limites fondamentales}
+% ------------------------------------------------------------
 
-\subsubsection*{Activité}
+\begin{activite}
 \begin{enumerate}
     \item \begin{enumerate}
         \item Conjecturer la limite suivante : $\lim\limits_{x \to +\infty} \ln(x)$.
@@ -328,8 +497,9 @@ Simplifier les nombres suivants :
         \item $\lim\limits_{x \to 0} \frac{\ln(x+1)}{x}$
     \end{enumerate}
 \end{enumerate}
+\end{activite}
 
-\subsubsection*{Propriété 1.2.1}
+\begin{propriete}[1.2.1]
 \begin{itemize}
     \item $\lim\limits_{x \to +\infty} \ln(x) = +\infty$
     \item $\lim\limits_{x \to 0^+} \ln(x) = -\infty$
@@ -340,16 +510,18 @@ Simplifier les nombres suivants :
     \item $\lim\limits_{x \to 1} \frac{\ln(x)}{x-1} = 1$
     \item $\lim\limits_{x \to 0} \frac{\ln(x+1)}{x} = 1$
 \end{itemize}
+\end{propriete}
 
-\subsubsection*{Exemple 1.5}
+\begin{exemple}[1.5]
 Calculer les limites suivantes :
 \begin{enumerate}
     \item $\lim\limits_{x \to +\infty} x - \ln(x)$
     \item $\lim\limits_{x \to +\infty} \frac{\ln(2x^2+x+1)}{x}$
     \item $\lim\limits_{x \to +\infty} x\ln\left(1+\frac{1}{x}\right)$
 \end{enumerate}
+\end{exemple}
 
-\textbf{Solution :}
+\begin{solution}
 \begin{enumerate}
     \item Directement la limite présente une forme indéterminée du type « $+\infty - \infty$ ». En factorisant par $x$ on peut écrire :
     \[
@@ -366,14 +538,15 @@ Calculer les limites suivantes :
     \end{aligned}
     \]
     Car $\lim\limits_{x \to +\infty} \frac{\ln(x)}{x} = 0$ et $\lim\limits_{x \to +\infty} \frac{\ln\left(2+\frac{1}{x}+\frac{1}{x^2}\right)}{x} = 0$.
-    
+
     \item Directement la limite présente une forme indéterminée du type « $+\infty \times 0$ ». Par changement de variable, on pose $t = \frac{1}{x}$ ($x \to +\infty \implies t \to 0$). On a donc :
     \[
     \lim\limits_{x \to +\infty} x\ln\left(1+\frac{1}{x}\right) = \lim\limits_{t \to 0} \frac{1}{t}\ln(1+t) = \lim\limits_{t \to 0} \frac{\ln(1+t)}{t} = 1
     \]
 \end{enumerate}
+\end{solution}
 
-\subsubsection*{Exercice d'application}
+\begin{exercice}
 Calculer les limites suivantes :
 \begin{enumerate}
     \item $\lim\limits_{x \to +\infty} \frac{x}{\ln(x)}$
@@ -385,19 +558,22 @@ Calculer les limites suivantes :
     \item $\lim\limits_{x \to 0^+} x(\ln(x))^2$
     \item $\lim\limits_{x \to 0^+} \frac{\ln(1+8x)}{x}$
 \end{enumerate}
+\end{exercice}
 
+% ------------------------------------------------------------
 \subsection{Étude de la fonction logarithme népérien}
+% ------------------------------------------------------------
 Dans un repère orthonormé $(O; \vec{i}; \vec{j})$ du plan, on désigne par $(C_f)$ la courbe représentative de la fonction $f$ définie par : $f(x) = \ln(x)$.
 
 \begin{enumerate}
-    \item \textbf{Tableau de variations de la fonction $f$ sur $D_f = ]0;+\infty[$ :} \\
+    \item \textbf{\color{primary}Tableau de variations de la fonction $f$ sur $D_f = ]0;+\infty[$ :} \\
     On a : $(\forall x \in ]0;+\infty[)$, $f'(x) = \frac{1}{x}$. \\
     Donc : $(\forall x \in ]0;+\infty[)$, $f'(x) > 0$. \\
     Ainsi $f$ est strictement croissante sur $]0;+\infty[$ et on a le tableau de variations suivant :
-    
+
 \begin{center}
 \begin{tikzpicture}
-  \tkzTabInit[lgt=2.5, espcl=3, color, colorT=green!15, colorC=green!15, colorL=green!15, colorV=green!15]
+  \tkzTabInit[lgt=2.5, espcl=3, color, colorT=primary!12, colorC=primary!12, colorL=primary!12, colorV=primary!12]
     {$x$/1, $\ln'(x)$/1, $\ln$/2}
     {$0$, $1$, $+\infty$}
 
@@ -406,14 +582,15 @@ Dans un repère orthonormé $(O; \vec{i}; \vec{j})$ du plan, on désigne par $(C
   \tkzTabVal{1}{3}{0.5}{$1$}{$0$}
 \end{tikzpicture}
 \end{center}
-    
-    \textbf{Conséquences :}
+
+    \begin{remarque}[Conséquences]
     \begin{itemize}
         \item $f(]0;+\infty[) = \ln(]0;+\infty[) = \mathbb{R}$.
         \item L'équation $\ln(x) = 1$ admet une unique solution dans $]0;+\infty[$. On note cette solution par $e$, et sa valeur approchée est $e \simeq 2.718$.
     \end{itemize}
-    
-    \item \textbf{Le nombre $e$ :} \\
+    \end{remarque}
+
+    \item \textbf{\color{primary}Le nombre $e$ :} \\
     On a :
     \begin{itemize}
         \item $e \in \mathbb{R}$
@@ -423,14 +600,14 @@ Dans un repère orthonormé $(O; \vec{i}; \vec{j})$ du plan, on désigne par $(C
         \item $(\forall x \in ]0;+\infty[)(\forall k \in \mathbb{Q})$ ; $\ln(x) = k \iff x = e^k$.
         \item $(\forall x \in ]0;+\infty[)(\forall r \in \mathbb{Q})$ ; $\ln(x) \ge r \iff x \ge e^r$.
     \end{itemize}
-    
-    \item \textbf{Branches infinies :}
+
+    \item \textbf{\color{primary}Branches infinies :}
     \begin{itemize}
         \item On a : $\lim\limits_{x \to 0^+} \ln(x) = -\infty$, donc l'axe des ordonnées (d'équation $x = 0$) est une asymptote verticale à $(C_f)$.
         \item On a : $\lim\limits_{x \to +\infty} \ln(x) = +\infty$ et $\lim\limits_{x \to +\infty} \frac{\ln(x)}{x} = 0$, donc $(C_f)$ admet une branche parabolique de direction l'axe des abscisses au voisinage de $+\infty$.
     \end{itemize}
-    
-    \item \textbf{Équation de la tangente $(T)$ à $(C_f)$ au point d'abscisse $1$ :} \\
+
+    \item \textbf{\color{primary}Équation de la tangente $(T)$ à $(C_f)$ au point d'abscisse $1$ :} \\
     L'équation de la tangente $(T)$ est donnée par :
     \[
     \begin{aligned}
@@ -439,9 +616,9 @@ Dans un repère orthonormé $(O; \vec{i}; \vec{j})$ du plan, on désigne par $(C
       &= x - 1
     \end{aligned}
     \]
-    
-    \item \textbf{Construction graphique de $(C_f)$ :} \\
-    (Représentation graphique de la courbe $(C_f)$ passant par $(1;0)$ et $(e;1)$, avec la tangente $(T) : y = x - 1$ au point d'abscisse $1$).
+
+    \item \textbf{\color{primary}Construction graphique de $(C_f)$ :} \\
+    La courbe $(C_f)$ passe par $(1;0)$ et $(e;1)$, avec la tangente $(T) : y = x - 1$ au point d'abscisse $1$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
@@ -470,63 +647,72 @@ Dans un repère orthonormé $(O; \vec{i}; \vec{j})$ du plan, on désigne par $(C
   \draw[dashed, very thick, black!75] (0,1) -- ({exp(1)},1) -- ({exp(1)},0);
   \node[below=2pt, font=\small] at ({exp(1)},0) {$e$};
 
-  % Tangente (T) d'équation y = x - 1 (partie pleine et extrémités pointillées)
-  \draw[blue!80, very thick] (-0.8,-1.8) -- (3.5,2.5);
-  \draw[blue!80, very thick, dotted] (-1.5,-2.5) -- (-0.8,-1.8);
-  \draw[blue!80, very thick, dotted] (3.5,2.5) -- (4.3,3.3);
-  \node[blue!80, font=\small] at (3,2.6) {$(T)$};
+  % Tangente (T) d'équation y = x - 1
+  \draw[secondary, very thick] (-0.8,-1.8) -- (3.5,2.5);
+  \draw[secondary, very thick, dotted] (-1.5,-2.5) -- (-0.8,-1.8);
+  \draw[secondary, very thick, dotted] (3.5,2.5) -- (4.3,3.3);
+  \node[secondary, font=\small] at (3,2.6) {$(T)$};
 
   % Courbe représentative (Cf) de la fonction ln
-  \draw[magenta!85!violet, very thick, domain=0.0075:8.7, samples=250] 
+  \draw[primary, ultra thick, domain=0.0075:8.7, samples=250]
     plot (\x, {ln(\x)});
-  \node[magenta!85!violet, font=\small] at (5.1,1.3) {$(C_f)$};
+  \node[primary, font=\small] at (5.1,1.3) {$(C_f)$};
 \end{tikzpicture}
-\end{center}    
-    
+\end{center}
 \end{enumerate}
 
+% ------------------------------------------------------------
 \subsection{La dérivée de la fonction $x \mapsto \ln(u(x))$}
+% ------------------------------------------------------------
 
-\subsubsection*{Définition 1.4.1 (Propriété)}
+\begin{propriete}[1.4.1]
 Soit $u$ une fonction dérivable sur un intervalle $I$ telle que $u(x) > 0$, pour tout réel $x$ dans $I$. \\
 La fonction $f : x \mapsto \ln(u(x))$ est dérivable sur $I$ et $f'(x) = \frac{u'(x)}{u(x)}$ pour tout $x$ dans $I$.
+\end{propriete}
 
-\subsubsection*{Exemple 1.6}
+\begin{exemple}[1.6]
 Déterminer $D_f$ et $D_{f'}$, puis calculer $f'(x)$ dans les cas suivants :
 \begin{enumerate}
     \item $f(x) = \ln(4-x^2)$
     \item $f(x) = \ln(1+x^2)$
 \end{enumerate}
+\end{exemple}
 
-\textbf{Solution :}
+\begin{solution}
 \begin{enumerate}
     \item On a : $D_f = \{x \in \mathbb{R} / 4-x^2 > 0\} = ]-2;2[$. \\
     Pour $x \in ]-2;2[$, on a : $x \mapsto 4-x^2$ est dérivable et $4-x^2 > 0$. Donc $D_{f'} = ]-2;2[$. \\
     Et on a : $f'(x) = \frac{(4-x^2)'}{4-x^2} = \frac{-2x}{4-x^2}$.
-    
+
     \item On a : $D_f = \{x \in \mathbb{R} / 1+x^2 > 0\} = \mathbb{R}$. \\
     Pour $x \in \mathbb{R}$, on a : $x \mapsto 1+x^2$ est dérivable et $1+x^2 > 0$. Donc $D_{f'} = \mathbb{R}$. \\
     Et on a : $f'(x) = \frac{(1+x^2)'}{1+x^2} = \frac{2x}{1+x^2}$.
 \end{enumerate}
+\end{solution}
 
-\subsubsection*{Corollaire}
+\begin{propriete}[Corollaire]
 Soit $u$ une fonction dérivable sur un intervalle $I$ telle que $u(x) \neq 0$ pour tout réel $x$ de $I$. \\
 La fonction $f : x \mapsto \ln(|u(x)|)$ est dérivable sur $I$ et $f'(x) = \frac{u'(x)}{u(x)}$ pour tout $x$ de $I$.
+\end{propriete}
 
-\subsubsection*{Exercice d'application}
+\begin{exercice}
 Justifier pour chaque cas que la fonction $f$ est dérivable sur l'intervalle $I$ puis calculer sa fonction dérivée $f'$.
 \begin{enumerate}
     \item $f(x) = \ln\left(\frac{x^3}{5}\right)$ ; $I = ]0;+\infty[$
     \item $f(x) = \ln\left(\frac{3-x}{x+1}\right)$ ; $I = ]-1;3[$
     \item $f(x) = \ln(|x^2-2x|)$ ; $I = ]0;+\infty[$
 \end{enumerate}
+\end{exercice}
 
-\textbf{Remarque :} Lorsque $v$ est une fonction non nulle et dérivable sur l'intervalle $I$, les primitives sur $I$ de la fonction $x \mapsto \frac{v'(x)}{v(x)}$ sont les fonctions $x \mapsto \ln(|v(x)|) + k$ avec $k \in \mathbb{R}$.
+\begin{remarque}
+Lorsque $v$ est une fonction non nulle et dérivable sur l'intervalle $I$, les primitives sur $I$ de la fonction $x \mapsto \frac{v'(x)}{v(x)}$ sont les fonctions $x \mapsto \ln(|v(x)|) + k$ avec $k \in \mathbb{R}$.
+\end{remarque}
 
-\subsubsection*{Exemple 1.7}
+\begin{exemple}[1.7]
 Les primitives de la fonction $f(x) = \frac{2x}{x^2+1}$ sur $\mathbb{R}$ sont les fonctions : $x \mapsto \ln(|x^2+1|) + k$ où $k \in \mathbb{R}$.
+\end{exemple}
 
-\subsubsection*{Exercice d'application}
+\begin{exercice}
 Déterminer les primitives de la fonction $f$ sur l'intervalle $I$ pour chacune des fonctions suivantes :
 \begin{enumerate}
     \item $f(x) = \frac{1}{x}$ ; $I = ]-\infty;0[$
@@ -534,23 +720,29 @@ Déterminer les primitives de la fonction $f$ sur l'intervalle $I$ pour chacune 
     \item $f(x) = \frac{1}{x\ln(x)}$ ; $I = ]0;1[$
     \item $f(x) = \frac{x+1}{x+3}$ ; $I = ]-\infty;-4[$
 \end{enumerate}
+\end{exercice}
 
+% ------------------------------------------------------------
 \subsection{Logarithme décimal et logarithme de base $a$}
+% ------------------------------------------------------------
 
-\subsubsection*{Définition 1.5.1}
+\begin{defn}[1.5.1]
 On appelle fonction logarithme de base $a$, avec $a > 0$ et $a \neq 1$, la fonction définie sur $]0;+\infty[$ par :
 \[
 \log_a : x \mapsto \frac{\ln(x)}{\ln(a)}
 \]
+\end{defn}
 
-\textbf{Remarque :} Soit $a$ un réel strictement positif avec $a \neq 1$. On a :
+\begin{remarque}
+Soit $a$ un réel strictement positif avec $a \neq 1$. On a :
 \begin{itemize}
     \item $\log_a(a) = \frac{\ln(a)}{\ln(a)} = 1$
     \item $\log_a(1) = \frac{\ln(1)}{\ln(a)} = 0$
     \item $\log_a(e) = \frac{\ln(e)}{\ln(a)} = \frac{1}{\ln(a)}$
 \end{itemize}
+\end{remarque}
 
-\subsubsection*{Propriété 1.5.1}
+\begin{propriete}[1.5.1]
 Pour tous réels $x$ et $y$ strictement positifs et tout réel $a$ strictement positif avec $a \neq 1$, on a :
 \begin{enumerate}
     \item $\log_a(xy) = \log_a(x) + \log_a(y)$
@@ -559,14 +751,16 @@ Pour tous réels $x$ et $y$ strictement positifs et tout réel $a$ strictement p
     \item $\log_a(\sqrt{x}) = \frac{1}{2}\log_a(x)$
     \item $\log_a(x^r) = r\log_a(x)$, avec $r \in \mathbb{Q}$
 \end{enumerate}
+\end{propriete}
 
-\subsubsection*{Cas particulier}
-La fonction logarithme de base $10$ est la fonction \textit{logarithme décimale}, on la note $\log$. On a :
+\begin{remarque}[Cas particulier : logarithme décimal]
+La fonction logarithme de base $10$ est la fonction \textit{logarithme décimal}, on la note $\log$. On a :
 \[
 \log(x) = \frac{\ln(x)}{\ln(10)}
 \]
+\end{remarque}
 
-\subsubsection*{Exercice d'application}
+\begin{exercice}
 \begin{enumerate}
     \item Calculer :
     \begin{enumerate}
@@ -586,17 +780,18 @@ La fonction logarithme de base $10$ est la fonction \textit{logarithme décimale
         \item $\log_{\frac{1}{2}}(2x+1) \ge \log_{\frac{1}{2}}(x+4)$
     \end{enumerate}
 \end{enumerate}
+\end{exercice}
 
-\subsubsection*{Remarque : Dérivée et variations de $\log_a$}
+\begin{remarque}[Dérivée et variations de $\log_a$]
 La fonction $\log_a$ est dérivable sur $]0;+\infty[$ et on a : $(\forall x \in ]0;+\infty[)$, $(\log_a)'(x) = \frac{1}{x\ln(a)}$.
 
-
+\bigskip
 \begin{center}
 \begin{minipage}{0.48\textwidth}
 \centering
-\colorbox{red!30}{$a > 1$}\\[0.3cm]
+\colorbox{secondary!25}{$a > 1$}\\[0.3cm]
 \begin{tikzpicture}
-  \tkzTabInit[lgt=2.2, espcl=3, color, colorT=green!15, colorC=green!15, colorL=green!15, colorV=green!15]
+  \tkzTabInit[lgt=2.2, espcl=3, color, colorT=primary!12, colorC=primary!12, colorL=primary!12, colorV=primary!12]
     {$x$/1, $(\log_a)'(x)$/1, $\log_a$/2}
     {$0$, $+\infty$}
 
@@ -607,9 +802,9 @@ La fonction $\log_a$ est dérivable sur $]0;+\infty[$ et on a : $(\forall x \in 
 \hfill
 \begin{minipage}{0.48\textwidth}
 \centering
-\colorbox{red!30}{$0 < a < 1$}\\[0.3cm]
+\colorbox{secondary!25}{$0 < a < 1$}\\[0.3cm]
 \begin{tikzpicture}
-  \tkzTabInit[lgt=2.2, espcl=3, color, colorT=green!15, colorC=green!15, colorL=green!15, colorV=green!15]
+  \tkzTabInit[lgt=2.2, espcl=3, color, colorT=primary!12, colorC=primary!12, colorL=primary!12, colorV=primary!12]
     {$x$/1, $(\log_a)'(x)$/1, $\log_a$/2}
     {$0$, $+\infty$}
 
@@ -618,5 +813,6 @@ La fonction $\log_a$ est dérivable sur $]0;+\infty[$ et on a : $(\forall x \in 
 \end{tikzpicture}
 \end{minipage}
 \end{center}
+\end{remarque}
 
 \end{document}
