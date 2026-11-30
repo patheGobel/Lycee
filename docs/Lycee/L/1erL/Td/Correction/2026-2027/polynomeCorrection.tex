@@ -1,5 +1,6 @@
 \documentclass[12pt,a4paper]{article}
 \usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
 \usepackage{enumitem}
 \usepackage{multicol}
@@ -15,42 +16,18 @@ minimum size=1.2em,inner sep=0] (char) {#1};}}
 minimum size=1.2em,inner sep=0] (char) {#1};}}
 \setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
 \setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
-%%%::::::by chnini ameur :::::::%%%
+\setlist[enumerate,3]{label=\roman*)}
 \everymath{\displaystyle}
 \usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
 \usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
 \usepackage{array,multirow}
 \usepackage[most]{tcolorbox}
 \usepackage{varwidth}
-\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\usepackage{float}
 \tcbuselibrary{skins,hooks}
 \usetikzlibrary{patterns}
-%%%::::::by chnini ameur :::::::%%%
-\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
-colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
-attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
-fonttitle=\bfseries,
-title={#2},#1,
-% varwidth boxed title*=-3cm,
-boxed title style={frame code={
-\path[fill=tcbcolback!30!black]
-([yshift=-1mm,xshift=-1mm]frame.north west)
-arc[start angle=0,end angle=180,radius=1mm]
-([yshift=-1mm,xshift=1mm]frame.north east)
-arc[start angle=180,end angle=0,radius=1mm];
-\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
-middle color = tcbcolback!80!black]
-([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
-[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
--- (frame.south east) -- (frame.south west)
--- ([xshift=-1mm,yshift=-1mm]frame.north west)
-[sharp corners]-- cycle;
-},interior engine=empty,
-},interior style={top color=yellow!5}}
-%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{fancyhdr}
-\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
-% Commande pour ajouter du texte en arrière-plan
+\usepackage{eso-pic}
 \usepackage{tkz-tab}
 \AddToShipoutPicture{
     \AtTextCenter{%
@@ -72,315 +49,470 @@ middle color = tcbcolback!80!black]
 \cfoot{\bf
 \thepage /
 \pageref{LastPage}}
-% Création du compteur pour les exercices
-\newcounter{exercice}
-\renewcommand{\theexercice}{\arabic{exercice}}  % Définit l'affichage du compteur en chiffres arabes
 
-% Définir la commande \exo
+% Compteur des exercices
+\newcounter{exercice}
+\renewcommand{\theexercice}{\arabic{exercice}}
 \newcommand{\exo}{\refstepcounter{exercice}\textbf{Exercice \theexercice} }
+
+% Boîte « résultat »
+\newtcolorbox{res}{colback=green!8,colframe=green!50!black,boxrule=0.4mm,
+  left=2mm,right=2mm,top=1mm,bottom=1mm,before skip=2mm,after skip=2mm}
+
 \begin{document}
 \renewcommand{\arraystretch}{1.5}
 \renewcommand{\arrayrulewidth}{1.2pt}
 \begin{tikzpicture}[overlay,remember picture]
     \node[draw=blue,line width=1.2pt,fill=purple,text=blue,inner sep=3mm,rounded corners,pattern=dots]at ([yshift=-2.5cm]current page.north) {\begingroup\setlength{\fboxsep}{0pt}\colorbox{white}{\begin{tabular}{|*1{>{\centering \arraybackslash}p{0.28\textwidth}} |*2{>{\centering \arraybackslash}p{0.2\textwidth}|} *1{>{\centering \arraybackslash}p{0.19\textwidth}|} }
                 \hline
-                \multicolumn{3}{|c|}{$\diamond$$\diamond$$\diamond$\ \textbf{Lycée de Dindéfélo}\ $\diamond$$\diamond$$\diamond$ } & \textbf{A.S. : 2026/2027}                                              \\ \hline
-                \textbf{Matière: Mathématiques}                                                                                    & \textbf{Niveau : 1}\textbf{L} & \textbf{Date: 16/11/2026} & \textbf{} \\ \hline
+                \multicolumn{3}{|c|}{$\diamond$$\diamond$$\diamond$\ \textbf{Lycée de Dindéfélo}\ $\diamond$$\diamond$$\diamond$ } & \textbf{A.S. : 2026/2027} \\ \hline
+                \textbf{Matière: Mathématiques} & \textbf{Niveau : 1}\textbf{L} & \textbf{Date: 16/11/2026} & \textbf{} \\ \hline
                 \multicolumn{4}{|c|}{\parbox[c]{10cm}{\begin{center}
-                                                                  \textbf{{\Large\sffamily Td Polynomes Correction}}
-                                                              \end{center}}}                                                                                                        \\ \hline
+                      \textbf{{\Large\sffamily Correction du Td Polynômes}}
+                  \end{center}}} \\ \hline
             \end{tabular}}\endgroup};
 \end{tikzpicture}
 
 \vspace{3cm}
 
-\fbox{\textbf{Correction 1}}
+\noindent\textit{Pour la division euclidienne par $(x-\alpha)$, on utilise le schéma de Horner.}
 
-% --- IMAGE 6 : POLYNÔMES ---
-\textbf{A) Compléter les phrases suivantes}
-\begin{enumerate}
-    \item Si $\alpha$ est racine d'un polynôme $P(x)$ alors $P(x)$ est factorisable par $\mathbf{(x - \alpha)}$.
-    \item La forme factorisée d'un trinôme $ax^2 + bx + c$ dont les racines sont $x_1$ et $x_2$ est $\mathbf{a(x - x_1)(x - x_2)}$.
-    \item Si $\alpha$ est une racine d'un polynôme de degré 4. Il existe $Q(x)$ de degré $\mathbf{3}$ tel que $P(x) = (x - \alpha)Q(x)$. \\
-    \textit{Remarque :} Si le coefficient du plus haut degré de $P(x)$ est $a$, alors le coefficient du plus haut degré de $Q(x)$ est également $\mathbf{a}$ (on peut aussi écrire $P(x) = a(x - \alpha)R(x)$ où $R(x)$ est un polynôme unitaire de degré $3$).
-\end{enumerate}
-
-\textbf{B) Répondre par vrai ou faux}
-\begin{enumerate}
-    \item $x^3 - y^3 = (x + y)(x^2 - xy + y^2)$ : \textbf{Faux.} \\
-    \textit{Justification :} La formule correcte est $x^3 - y^3 = (x - y)(x^2 + xy + y^2)$.
-    
-    \item Un polynôme de degré 3 admet 3 racines : \textbf{Faux.} \\
-    \textit{Justification :} Dans $\mathbb{R}$, un polynôme de degré 3 admet \textbf{au plus} 3 racines (par exemple, $P(x) = x^3 + x$ n'admet que $0$ comme racine réelle). \\
-    \textit{Cas général (si $P(x)$ admet 3 racines distinctes $x_1, x_2, x_3$) :} Si son coefficient dominant est $a$, sa forme factorisée est $P(x) = a(x - x_1)(x - x_2)(x - x_3)$.
-    
-    \item Un polynôme qui a pour racine $\alpha$ et $\beta$ est factorisable par $(x - \alpha)(x - \beta)$ : \textbf{Faux} (en général). \\
-    \textit{Justification :} Cela n'est vrai que si $\alpha$ et $\beta$ sont \textbf{distincts} ($\alpha \neq \beta$). Dans ce cas, il existe un polynôme $Q(x)$ tel que $P(x) = (x - \alpha)(x - \beta)Q(x)$ (où $Q(x)$ a le même coefficient dominant $a$ que $P(x)$ ; en particulier, si $P$ est de degré $2$, alors $Q(x) = a$ et $P(x) = a(x - \alpha)(x - \beta)$).
-\end{enumerate}
-
-\fbox{\textbf{Correction 2}}
-
-Complète les pointillés
-
-\begin{enumerate}
-    \item On appelle racine réelle d'un polynôme $P$ tout nombre réel $\alpha$ tel que $\mathbf{P(\alpha) = 0}$.
-    \item Si un polynôme $P$ a une racine réelle $\alpha$, alors il existe un polynôme $Q$ tel que $P(x) = \mathbf{(x - \alpha)Q(x)}$.
-    \item Soit $P(x) = ax^2 + bx + c$ un trinôme du second degré.
-    \begin{enumerate}
-        \item Si $P(x)$ admet deux racines $x_1$ et $x_2$ distinctes, alors sa forme factorisée est $P(x) = \mathbf{a(x - x_1)(x - x_2)}$.
-        \item Si $P(x)$ admet une racine double $x_0$, alors sa forme factorisée est $P(x) = \mathbf{a(x - x_0)^2}$.
-    \end{enumerate}
-\end{enumerate}
-
-\fbox{\textbf{Correction 3}}
-
-Soit le polynôme $P$ défini par : $P(x) = 2x^3 - 9x^2 - 8x + 15$.
-
-\begin{enumerate}
-    \item \textbf{Calcul de $P(5)$ :}
-    \begin{align*}
-        P(5) &= 2(5)^3 - 9(5)^2 - 8(5) + 15 \\
-             &= 2 \times 125 - 9 \times 25 - 40 + 15 \\
-             &= 250 - 225 - 40 + 15 \\
-             &= 25 - 40 + 15 \\
-             &= 0
-    \end{align*}
-    Donc $5$ est une racine de $P$.
-
-    \item \textbf{Factorisation de $P(x)$ :} \\
-    Puisque $P(5) = 0$ et que $\deg(P) = 3$, il existe un polynôme $Q(x)$ de degré $2$ tel que $P(x) = (x - 5)Q(x)$.
-
-    \begin{enumerate}
-        \item \textbf{Méthode d'identification des coefficients :} \\
-        Posons $Q(x) = ax^2 + bx + c$ (avec $a \neq 0$). Développons l'expression $(x - 5)(ax^2 + bx + c)$ :
-        \begin{align*}
-            (x - 5)(ax^2 + bx + c) &= ax^3 + bx^2 + cx - 5ax^2 - 5bx - 5c \\
-                                   &= ax^3 + (b - 5a)x^2 + (c - 5b)x - 5c
-        \end{align*}
-        Par identification avec $P(x) = 2x^3 - 9x^2 - 8x + 15$, on obtient le système :
-        \[
-        \begin{cases}
-            a = 2 \\
-            b - 5a = -9 \\
-            c - 5b = -8 \\
-            -5c = 15
-        \end{cases}
-        \iff
-        \begin{cases}
-            a = 2 \\
-            b = -9 + 5(2) = 1 \\
-            c = \dfrac{15}{-5} = -3 \\
-            c - 5b = -3 - 5(1) = -8 \quad \text{(vérifié)}
-        \end{cases}
-        \]
-        Ainsi, $Q(x) = 2x^2 + x - 3$ et $P(x) = (x - 5)(2x^2 + x - 3)$.
-
-        \item \textbf{Méthode de la division euclidienne :} \\
-        En effectuant la division euclidienne de $2x^3 - 9x^2 - 8x + 15$ par $(x - 5)$ :
-        \begin{itemize}
-            \item $2x^3 \div x = 2x^2$ ; on soustrait $2x^2(x - 5) = 2x^3 - 10x^2$, il reste $x^2 - 8x + 15$.
-            \item $x^2 \div x = x$ ; on soustrait $x(x - 5) = x^2 - 5x$, il reste $-3x + 15$.
-            \item $-3x \div x = -3$ ; on soustrait $-3(x - 5) = -3x + 15$, il reste $0$.
-        \end{itemize}
-        On retrouve le quotient $Q(x) = 2x^2 + x - 3$, d'où :
-        \[
-            P(x) = (x - 5)(2x^2 + x - 3)
-        \]
-
-        \textbf{Factorisation complète de $P(x)$ :} \\
-        Factorisons le trinôme $Q(x) = 2x^2 + x - 3$. On remarque que $1$ est une racine évidente ($2(1)^2 + 1 - 3 = 0$), ou par le discriminant $\Delta = 1^2 - 4(2)(-3) = 25 > 0$ :
-        \[
-            x_1 = \frac{-1 - 5}{4} = -\frac{3}{2} \quad \text{et} \quad x_2 = \frac{-1 + 5}{4} = 1
-        \]
-        Donc $2x^2 + x - 3 = 2(x - 1)\left(x + \frac{3}{2}\right) = (x - 1)(2x + 3)$. \\
-        Finalement, la forme complètement factorisée de $P(x)$ est :
-        \[
-            \mathbf{P(x) = (x - 5)(x - 1)(2x + 3)}
-        \]
-    \end{enumerate}
-\end{enumerate}
+%==================== EXERCICE 1 ====================
 \fbox{\textbf{\exo}}
-Soit $P$ le polynôme défini par $P(x) = 3x^3 - x^2 - 8x - 4$.
+
+\textbf{A) Compléter les phrases}
+\begin{enumerate}
+    \item Si $\alpha$ est racine de $P(x)$, alors $P(x)$ est factorisable par $\boxed{(x-\alpha)}$.
+    \item $ax^2+bx+c=\boxed{a(x-x_1)(x-x_2)}$.
+    \item Il existe $Q(x)$ de degré $\boxed{3}$ tel que $P(x)=(x-\alpha)Q(x)$.
+\end{enumerate}
+
+\textbf{B) Vrai ou faux}
+\begin{enumerate}
+    \item \textbf{Faux} : $x^3-y^3=(x-y)(x^2+xy+y^2)$.
+    \item \textbf{Faux} : un polynôme de degré 3 admet \emph{au plus} 3 racines.
+    \item \textbf{Vrai} si $\alpha\neq\beta$. Si $\alpha=\beta$, on ne peut pas affirmer la factorisation par $(x-\alpha)(x-\beta)=(x-\alpha)^2$.
+\end{enumerate}
+
+%==================== EXERCICE 2 ====================
+\fbox{\textbf{\exo}}
 
 \begin{enumerate}
-    \item Vérifier que $2$ est une racine de $P$.
-    \item Déterminer le polynôme $Q$ tel que $P(x) = (x - 2)Q(x)$.
-    \item Factoriser $Q(x)$ puis en déduire une factorisation complète de $P(x)$.
-    \item Résoudre dans $\mathbb{R}$ :
+    \item $P(\alpha)=0$.
+    \item $P(x)=(x-\alpha)Q(x)$.
+    \item
+    \begin{enumerate}
+        \item $P(x)=a(x-x_1)(x-x_2)$.
+        \item $P(x)=a(x-x_0)^2$.
+    \end{enumerate}
+\end{enumerate}
+
+%==================== EXERCICE 3 ====================
+\fbox{\textbf{\exo}}
+$P(x)=2x^3-9x^2-8x+15$.
+
+\begin{enumerate}
+    \item $P(5)=2\times125-9\times25-8\times5+15=250-225-40+15=0$.
+    \item Comme $P(5)=0$, on a $P(x)=(x-5)(2x^2+bx+c)$.
+    \begin{enumerate}
+        \item \textbf{Identification des coefficients.}
+        \[(x-5)(2x^2+bx+c)=2x^3+(b-10)x^2+(c-5b)x-5c.\]
+        On identifie : $b-10=-9\Rightarrow b=1$ ; $c-5b=-8\Rightarrow c=-3$ ; et $-5c=15$ est bien vérifié.
+        \item \textbf{Division euclidienne} (Horner avec $5$) :
+        \begin{center}
+        \begin{tabular}{c|cccc}
+         & $2$ & $-9$ & $-8$ & $15$ \\ \hline
+        $5$ & & $10$ & $5$ & $-15$ \\ \hline
+         & $2$ & $1$ & $-3$ & $0$
+        \end{tabular}
+        \end{center}
+        Donc $Q(x)=2x^2+x-3$ avec $\Delta=25$ ; racines $x_1=1$, $x_2=-\dfrac32$, d'où $Q(x)=(x-1)(2x+3)$.
+        \begin{res}
+        $P(x)=(x-5)(x-1)(2x+3)$
+        \end{res}
+    \end{enumerate}
+\end{enumerate}
+
+%==================== EXERCICE 4 ====================
+\fbox{\textbf{\exo}}
+$P(x)=3x^3-x^2-8x-4$.
+
+\begin{enumerate}
+    \item $P(2)=24-4-16-4=0$ : $2$ est racine de $P$.
+    \item Horner avec $2$ :
+    \begin{center}
+    \begin{tabular}{c|cccc}
+     & $3$ & $-1$ & $-8$ & $-4$ \\ \hline
+    $2$ & & $6$ & $10$ & $4$ \\ \hline
+     & $3$ & $5$ & $2$ & $0$
+    \end{tabular}
+    \end{center}
+    Donc $Q(x)=3x^2+5x+2$.
+    \item $\Delta=25-24=1$ ; racines $x_1=\dfrac{-5-1}{6}=-1$ et $x_2=\dfrac{-5+1}{6}=-\dfrac23$. Donc $Q(x)=(x+1)(3x+2)$ et
+    \begin{res}
+    $P(x)=(x-2)(x+1)(3x+2)$
+    \end{res}
+    \item
+    \begin{enumerate}
+        \item $P(x)=0\iff x=2$ ou $x=-1$ ou $x=-\dfrac23$. $S=\left\{-1\,;\,-\dfrac23\,;\,2\right\}$.
+        \item $P(x+2)=0\iff x+2\in\left\{-1\,;-\dfrac23\,;2\right\}\iff x\in\left\{-3\,;-\dfrac83\,;0\right\}$.
+        \item Tableau de signes ($3>0$) :
+        \begin{center}
+        \begin{tikzpicture}
+        \tkzTabInit[lgt=2,espcl=1.8]{$x$/0.8,$P(x)$/0.8}{$-\infty$,$-1$,$-\frac23$,$2$,$+\infty$}
+        \tkzTabLine{,-,z,+,z,-,z,+,}
+        \end{tikzpicture}
+        \end{center}
+        $S=\left]-\infty\,;-1\right[\,\cup\,\left]-\dfrac23\,;2\right[$.
+    \end{enumerate}
+\end{enumerate}
+
+%==================== EXERCICE 5 ====================
+\fbox{\textbf{\exo}}
+$P(x)=-3x^3-2x^2+19x-6$ et $T(x)=(1-3x)(2-x)(-x-3)$.
+
+\begin{enumerate}
+    \item
+    \begin{enumerate}
+        \item $P(1)=-3-2+19-6=8$ ; $P(-3)=81-18-57-6=0$ ; $P(0)=-6$.
+        \item Seul $-3$ est racine de $P$, car $P(-3)=0$ alors que $P(1)\neq0$ et $P(0)\neq0$.
+    \end{enumerate}
+    \item Horner avec $-3$ :
+    \begin{center}
+    \begin{tabular}{c|cccc}
+     & $-3$ & $-2$ & $19$ & $-6$ \\ \hline
+    $-3$ & & $9$ & $-21$ & $6$ \\ \hline
+     & $-3$ & $7$ & $-2$ & $0$
+    \end{tabular}
+    \end{center}
+    $P(x)=(x+3)(-3x^2+7x-2)$. Pour $-3x^2+7x-2$ : $\Delta=25$, racines $\dfrac13$ et $2$, donc $-3x^2+7x-2=-3\left(x-\dfrac13\right)(x-2)=(1-3x)(x-2)$.
+    \begin{res}
+    $P(x)=(x+3)(1-3x)(x-2)$
+    \end{res}
+    \item
+    \begin{enumerate}
+        \item $T$ est le produit de trois polynômes de degré $1$, donc $\deg T=1+1+1=3$.
+        \item Monôme de plus haut degré : $(-3x)\times(-x)\times(-x)=-3x^3$.
+        \item $P(x)=0\iff x\in\left\{-3\,;\dfrac13\,;2\right\}$.
+        \item Tableau de signes ($-3<0$) :
+        \begin{center}
+        \begin{tikzpicture}
+        \tkzTabInit[lgt=2,espcl=1.8]{$x$/0.8,$P(x)$/0.8}{$-\infty$,$-3$,$\frac13$,$2$,$+\infty$}
+        \tkzTabLine{,+,z,-,z,+,z,-,}
+        \end{tikzpicture}
+        \end{center}
+        $P(x)\le0\iff x\in\left[-3\,;\dfrac13\right]\cup\left[2\,;+\infty\right[$.
+    \end{enumerate}
+    \item $T(x)=(1-3x)\times[-(x-2)]\times[-(x+3)]=(1-3x)(x-2)(x+3)=P(x)$ d'après la question 2. Donc $P=T$.
+\end{enumerate}
+
+%==================== EXERCICE 6 ====================
+\fbox{\textbf{\exo}}
+$f(x)=x^3+ax^2+bx+6$.
+
+\begin{enumerate}
+    \item $f(-2)=-8+4a-2b+6=0\iff 2a-b=1$ et $f(-1)=-1+a-b+6=8\iff a-b=3$.
+
+    En soustrayant : $a=-2$, puis $b=a-3=-5$.
+    \begin{res}
+    $a=-2$ et $b=-5$
+    \end{res}
+    \item $f(x)=x^3-2x^2-5x+6$.
+    \begin{enumerate}
+        \item $f(1)=1-2-5+6=0$ : $1$ est racine de $f$, donc $f(x)$ est factorisable par $(x-1)$.
+        \item Horner avec $1$ :
+        \begin{center}
+        \begin{tabular}{c|cccc}
+         & $1$ & $-2$ & $-5$ & $6$ \\ \hline
+        $1$ & & $1$ & $-1$ & $-6$ \\ \hline
+         & $1$ & $-1$ & $-6$ & $0$
+        \end{tabular}
+        \end{center}
+        $Q(x)=x^2-x-6$.
+        \item $\Delta=25$ ; racines $-2$ et $3$ : $Q(x)=(x+2)(x-3)$.
+        \begin{res}
+        $f(x)=(x-1)(x+2)(x-3)$
+        \end{res}
+        \item
         \begin{enumerate}
-        \item $P(x) = 0$ 
-        \item $P(x + 2) = 0$ 
-        \item $P(x) < 0$
-        \end{enumerate}
-\end{enumerate}
-
-\fbox{\textbf{\exo}}
-Soit les polynômes $P(x) = -3x^3 - 2x^2 + 19x - 6$ et $T(x) = (1 - 3x)(2 - x)(-x - 3)$.
-
-\begin{enumerate}
-    \item 
-    \begin{enumerate} 
-    \item Calculer $P(1)$, $P(-3)$ et $P(0)$.
-    
-    \item Lequel des réels $1$, $-3$ et $0$ est une racine de $P$ ? Justifie
-    \end{enumerate}
-    \item Écrire $P(x)$ sous forme de produit de facteurs du premier degré. 
-    
-    \item 
-    \begin{enumerate} 
-    \item Donne en justifiant le degré du polynôme $T$. 
-    \item Donner le monôme de plus haut degré de $T$. 
-    
-    \item Résoudre dans $\mathbb{R}$ l'équation $P(x) = 0$.
-    
-    \item Résoudre dans $\mathbb{R}$ l'inéquation $P(x) \leq 0$.
-    \end{enumerate}
-    \item Montrer que les polynômes $P$ et $T$ sont égaux.
-\end{enumerate}
-
-\fbox{\textbf{\exo}}
-
-Soit le polynôme $f(x) = x^3 + ax^2 + bx + 6$ avec $a$ et $b$ sont deux nombres réels.
-
-\begin{enumerate}
-    \item Déterminer $a$ et $b$ sachant que $f(-2) = 0$ et $f(-1) = 8$.
-    \item On pose $f(x) = x^3 - 2x^2 - 5x + 6$.
-    \begin{enumerate}
-        \item Calculer $f(1)$. Que peut-on en déduire ?
-        \item Déterminer un polynôme $Q(x)$ tel que $f(x) = (x - 1)Q(x)$.
-        \item Factoriser $Q(x)$ et en déduire une factorisation (complètement) de $f(x)$.
-        \item Résoudre dans $\mathbb{R}$ :
-        \begin{enumerate}
-            \item $f(x) = 0$
-            \item $f(x) \geq 0$
+            \item $f(x)=0\iff x\in\{-2\,;1\,;3\}$.
+            \item Tableau de signes ($1>0$) :
+            \begin{center}
+            \begin{tikzpicture}
+            \tkzTabInit[lgt=2,espcl=1.8]{$x$/0.8,$f(x)$/0.8}{$-\infty$,$-2$,$1$,$3$,$+\infty$}
+            \tkzTabLine{,-,z,+,z,-,z,+,}
+            \end{tikzpicture}
+            \end{center}
+            $f(x)\ge0\iff x\in[-2\,;1]\cup[3\,;+\infty[$.
         \end{enumerate}
     \end{enumerate}
 \end{enumerate}
 
+%==================== EXERCICE 7 ====================
 \fbox{\textbf{\exo}}
 
 \begin{enumerate}
-    \item[I.] Définir les termes suivants : \\
-    \textbf{Trinôme du second - Monôme de la variable $x$ - Polynôme}
-    
-    \item[II.] Résoudre dans $\mathbb{R}$ les équations et inéquations suivantes :
-\begin{multicols}{2}
-\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+    \item[I.] \textbf{Définitions}
+    \begin{itemize}
+        \item \textbf{Monôme de la variable $x$} : expression de la forme $ax^n$ où $a\in\mathbb{R}$ et $n\in\mathbb{N}$.
+        \item \textbf{Polynôme} : somme de monômes de la variable $x$, c'est-à-dire $a_nx^n+\dots+a_1x+a_0$.
+        \item \textbf{Trinôme du second degré} : polynôme de la forme $ax^2+bx+c$ avec $a\neq0$.
+    \end{itemize}
+    \item[II.] \textbf{Résolutions dans $\mathbb{R}$}
     \begin{enumerate}
-        \item $x^2 - 6x = 0$
-        \item $-2x^2 + 3x + 2 = 0$
-        \item $x^2 - 5x + 4 \leq 0$
-        \item $-x^2 - x - 6 > 0$ 
+        \item $x^2-6x=x(x-6)=0\iff x=0$ ou $x=6$. $S=\{0\,;6\}$.
+        \item $-2x^2+3x+2=0$ : $\Delta=9+16=25$, $x_1=\dfrac{-3-5}{-4}=2$, $x_2=\dfrac{-3+5}{-4}=-\dfrac12$. $S=\left\{-\dfrac12\,;2\right\}$.
+        \item $x^2-5x+4\le0$ : racines $1$ et $4$ ; le trinôme est du signe de $-a$ (négatif) entre les racines. $S=[1\,;4]$.
+        \item $-x^2-x-6>0\iff x^2+x+6<0$. $\Delta=1-24=-23<0$, donc $x^2+x+6>0$ pour tout $x$. $S=\varnothing$.
     \end{enumerate}
-\end{multicols}
 \end{enumerate}
 
+%==================== EXERCICE 8 ====================
 \fbox{\textbf{\exo}}
-
- On considère le polynôme $P$ défini par : $P(x) = x^3 - x^2 - 14x + 24$
+$P(x)=x^3-x^2-14x+24$.
 
 \begin{enumerate}
-    \item Calculer $P(1)$ ; $P(2)$ et $P(-3)$. 
-    \item En déduire une racine de $P$. 
-    \item Montrer qu'il existe un polynôme $Q$ tel que : $P(x) = (x - 2)Q(x)$ 
-    \item Déterminer $Q(x)$. En déduire une factorisation complète de $P(x)$ 
-    \item Résoudre dans $\mathbb{R}$ l'équation : $P(x) = 0$. En déduire les solutions dans $\mathbb{R}$ : \\
-    $P(|x|) = 0$ 
-    \vspace{0.3cm}
-    \item Résoudre dans $\mathbb{R}$ l'équation : $P(x) \leq 0$ 
+    \item $P(1)=1-1-14+24=10$ ; $P(2)=8-4-28+24=0$ ; $P(-3)=-27-9+42+24=30$.
+    \item $P(2)=0$ : $2$ est une racine de $P$.
+    \item $2$ étant racine de $P$, $P(x)$ est factorisable par $(x-2)$ : il existe un polynôme $Q$ tel que $P(x)=(x-2)Q(x)$.
+    \item Horner avec $2$ :
+    \begin{center}
+    \begin{tabular}{c|cccc}
+     & $1$ & $-1$ & $-14$ & $24$ \\ \hline
+    $2$ & & $2$ & $2$ & $-24$ \\ \hline
+     & $1$ & $1$ & $-12$ & $0$
+    \end{tabular}
+    \end{center}
+    $Q(x)=x^2+x-12$ ; $\Delta=49$ ; racines $-4$ et $3$ : $Q(x)=(x+4)(x-3)$.
+    \begin{res}
+    $P(x)=(x-2)(x+4)(x-3)$
+    \end{res}
+    \item $P(x)=0\iff x\in\{-4\,;2\,;3\}$.
+
+    $P(|x|)=0\iff |x|\in\{-4\,;2\,;3\}$. Comme $|x|\ge0$, $|x|=-4$ est impossible ; il reste $|x|=2$ ou $|x|=3$.
+    \[S=\{-3\,;-2\,;2\,;3\}.\]
+    \item Tableau de signes ($1>0$) :
+    \begin{center}
+    \begin{tikzpicture}
+    \tkzTabInit[lgt=2,espcl=1.8]{$x$/0.8,$P(x)$/0.8}{$-\infty$,$-4$,$2$,$3$,$+\infty$}
+    \tkzTabLine{,-,z,+,z,-,z,+,}
+    \end{tikzpicture}
+    \end{center}
+    $P(x)\le0\iff x\in\left]-\infty\,;-4\right]\cup[2\,;3]$.
 \end{enumerate}
 
+%==================== EXERCICE 9 ====================
 \fbox{\textbf{\exo}}
+$P(x)=ax^3+bx^2-5x-a$.
 
 \begin{enumerate}
-    \item Trouver a et b tels que $2$ et $-1$ sont des racines de $P(x) = ax^3 + bx^2 - 5x - a$.
-    
-    \item En prenant les valeurs de a et b trouver dans 1), factoriser complètement $P(x)$.
-    
-    \item Résoudre dans $\mathbb{R}$ l'équation $P(x) = 0$. 
-    
-    \item En déduire les solutions des équations :
+    \item $P(2)=8a+4b-10-a=7a+4b-10=0$ et $P(-1)=-a+b+5-a=-2a+b+5=0\Rightarrow b=2a-5$.
+
+    On remplace : $7a+4(2a-5)-10=0\Rightarrow 15a=30\Rightarrow a=2$, puis $b=-1$.
+    \begin{res}
+    $a=2$ et $b=-1$
+    \end{res}
+    \item $P(x)=2x^3-x^2-5x-2$. Horner avec $2$ :
+    \begin{center}
+    \begin{tabular}{c|cccc}
+     & $2$ & $-1$ & $-5$ & $-2$ \\ \hline
+    $2$ & & $4$ & $6$ & $2$ \\ \hline
+     & $2$ & $3$ & $1$ & $0$
+    \end{tabular}
+    \end{center}
+    $P(x)=(x-2)(2x^2+3x+1)$ ; pour $2x^2+3x+1$ : $\Delta=1$, racines $-1$ et $-\dfrac12$, donc $2x^2+3x+1=(x+1)(2x+1)$.
+    \begin{res}
+    $P(x)=(x-2)(x+1)(2x+1)$
+    \end{res}
+    \item $P(x)=0\iff x\in\left\{-1\,;-\dfrac12\,;2\right\}$.
+    \item
     \begin{enumerate}
-        \item $P(x - 1) = 0$.
-        \item $P(-|x|) = 0$. 
+        \item $P(x-1)=0\iff x-1\in\left\{-1\,;-\dfrac12\,;2\right\}\iff x\in\left\{0\,;\dfrac12\,;3\right\}$.
+        \item $P(-|x|)=0\iff -|x|\in\left\{-1\,;-\dfrac12\,;2\right\}\iff |x|\in\left\{1\,;\dfrac12\,;-2\right\}$. Comme $|x|=-2$ est impossible :
+        \[S=\left\{-1\,;-\dfrac12\,;\dfrac12\,;1\right\}.\]
     \end{enumerate}
-    
-    \item Résoudre dans $\mathbb{R}$ l'inéquation $P(x) < 0$.
+    \item Tableau de signes ($2>0$) :
+    \begin{center}
+    \begin{tikzpicture}
+    \tkzTabInit[lgt=2,espcl=1.8]{$x$/0.8,$P(x)$/0.8}{$-\infty$,$-1$,$-\frac12$,$2$,$+\infty$}
+    \tkzTabLine{,-,z,+,z,-,z,+,}
+    \end{tikzpicture}
+    \end{center}
+    $P(x)<0\iff x\in\left]-\infty\,;-1\right[\cup\left]-\dfrac12\,;2\right[$.
 \end{enumerate}
 
-\fbox{\textbf{\exo}} On considère le polynôme $P(x) = x^3 - 2x^2 - x + 2$
- \begin{multicols}{2}
-\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes  
-\begin{enumerate}
-    \item Montrer que 1 est racine de $P(x)$. 
-    
-    \item En déduire une factorisation de $P(x)$.
-    
-    \item Résoudre l'équation $P(x) = 0$.
-    
-    \item Déduire les solutions des équations :
-    \begin{enumerate}
-        \item $(-x + 1)^3 - 2(-x + 1)^2 - (-x + 1) + 2 = 0$.
-        \item $\dfrac{1}{(x+3)^3} - \dfrac{2}{(x+3)^2} - \dfrac{1}{x+3} + 2 = 0$.
-    \end{enumerate}
-    \item Résoudre l'inéquation $\dfrac{x^3 - 2x^2 - x + 2}{x^2 - x - 6} > 0$.
-\end{enumerate}
- \end{multicols}
-
-  \begin{multicols}{2}
-\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes 
+%==================== EXERCICE 10 ====================
 \fbox{\textbf{\exo}}
-On donne $P(x) = 2x^4 - 7x^3 - 2x^2 + 13x + 6$
+$P(x)=x^3-2x^2-x+2$.
 
 \begin{enumerate}
-    \item Calculer $P(0)$ et $P(-1)$ puis conclure. 
-    \item Déterminer le polynôme $Q(x)$ tel que $P(x) = (x + 1)Q(x)$ 
-    \item Dans la suite de l'exercice, on suppose que $Q(x) = 2x^3 - 9x^2 + 7x + 6$    
+    \item $P(1)=1-2-1+2=0$ : $1$ est racine de $P$.
+    \item Horner avec $1$ :
+    \begin{center}
+    \begin{tabular}{c|cccc}
+     & $1$ & $-2$ & $-1$ & $2$ \\ \hline
+    $1$ & & $1$ & $-1$ & $-2$ \\ \hline
+     & $1$ & $-1$ & $-2$ & $0$
+    \end{tabular}
+    \end{center}
+    $P(x)=(x-1)(x^2-x-2)$ ; $x^2-x-2$ a pour racines $-1$ et $2$.
+    \begin{res}
+    $P(x)=(x-1)(x+1)(x-2)$
+    \end{res}
+    \item $P(x)=0\iff x\in\{-1\,;1\,;2\}$.
+    \item
     \begin{enumerate}
-        \item Sachant que 2 est une racine de $Q(x)$, factoriser complètement $Q(x)$. 
-        \item En déduire une factorisation de $P(x)$.
-        \item Résoudre dans $\mathbb{R}$ l'équation $P(x) = 0$.
-        \item Déduire de la question 3c) la résolution dans $\mathbb{R}$ de l'équation $P(x + 1) = 0$.
-        \item Résoudre dans $\mathbb{R}$ l'inéquation $P(x) \leq 0$.
+        \item L'équation s'écrit $P(-x+1)=0$, donc $-x+1\in\{-1\,;1\,;2\}$, soit $x\in\{2\,;0\,;-1\}$.
+        \[S=\{-1\,;0\,;2\}.\]
+        \item Pour $x\neq-3$, posons $X=\dfrac1{x+3}$. L'équation devient $X^3-2X^2-X+2=P(X)=0$, donc $X\in\{-1\,;1\,;2\}$.
+        \[x+3=\dfrac1X\in\left\{-1\,;1\,;\dfrac12\right\}\quad\text{donc}\quad S=\left\{-4\,;-\dfrac52\,;-2\right\}.\]
     \end{enumerate}
-\item On pose : $f(x) = \dfrac{Q(x)}{-x^2 + 7x - 10}$
+    \item $x^2-x-6=(x+2)(x-3)$ : l'inéquation est définie pour $x\neq-2$ et $x\neq3$. On étudie
+    \[\dfrac{(x-1)(x+1)(x-2)}{(x+2)(x-3)}>0.\]
+    \begin{center}
+    \begin{tikzpicture}
+    \tkzTabInit[lgt=2,espcl=1.3]{$x$/0.8,$x+2$/0.8,$x+1$/0.8,$x-1$/0.8,$x-2$/0.8,$x-3$/0.8,$\dfrac{P(x)}{x^2-x-6}$/1.2}{$-\infty$,$-2$,$-1$,$1$,$2$,$3$,$+\infty$}
+    \tkzTabLine{,-,z,+,t,+,t,+,t,+,t,+,}
+    \tkzTabLine{,-,t,-,z,+,t,+,t,+,t,+,}
+    \tkzTabLine{,-,t,-,t,-,z,+,t,+,t,+,}
+    \tkzTabLine{,-,t,-,t,-,t,-,z,+,t,+,}
+    \tkzTabLine{,-,t,-,t,-,t,-,t,-,z,+,}
+    \tkzTabLine{,-,d,+,z,-,z,+,z,-,d,+,}
+    \end{tikzpicture}
+    \end{center}
+    \[S=\left]-2\,;-1\right[\cup\left]1\,;2\right[\cup\left]3\,;+\infty\right[.\]
+\end{enumerate}
+
+%==================== EXERCICE 11 ====================
+\fbox{\textbf{\exo}}
+$P(x)=2x^4-7x^3-2x^2+13x+6$.
+
+\begin{enumerate}
+    \item $P(0)=6\neq0$ : $0$ n'est pas racine de $P$.
+
+    $P(-1)=2+7-2-13+6=0$ : $-1$ est racine de $P$, donc $P(x)$ est factorisable par $(x+1)$.
+    \item Horner avec $-1$ :
+    \begin{center}
+    \begin{tabular}{c|ccccc}
+     & $2$ & $-7$ & $-2$ & $13$ & $6$ \\ \hline
+    $-1$ & & $-2$ & $9$ & $-7$ & $-6$ \\ \hline
+     & $2$ & $-9$ & $7$ & $6$ & $0$
+    \end{tabular}
+    \end{center}
+    $Q(x)=2x^3-9x^2+7x+6$.
+    \item
     \begin{enumerate}
-        \item Déterminer le domaine de définition de $f$.
-        \item Simplifier $f(x)$ puis résoudre dans $\mathbb{R}$ l'inéquation $f(x) > 0$.
+        \item Horner avec $2$ sur $Q$ :
+        \begin{center}
+        \begin{tabular}{c|cccc}
+         & $2$ & $-9$ & $7$ & $6$ \\ \hline
+        $2$ & & $4$ & $-10$ & $-6$ \\ \hline
+         & $2$ & $-5$ & $-3$ & $0$
+        \end{tabular}
+        \end{center}
+        $Q(x)=(x-2)(2x^2-5x-3)$ ; $\Delta=49$, racines $3$ et $-\dfrac12$, donc $2x^2-5x-3=(x-3)(2x+1)$.
+        \begin{res}
+        $Q(x)=(x-2)(x-3)(2x+1)$
+        \end{res}
+        \item $P(x)=(x+1)Q(x)$, donc
+        \begin{res}
+        $P(x)=(x+1)(x-2)(x-3)(2x+1)$
+        \end{res}
+        \item $P(x)=0\iff x\in\left\{-1\,;-\dfrac12\,;2\,;3\right\}$.
+        \item $P(x+1)=0\iff x+1\in\left\{-1\,;-\dfrac12\,;2\,;3\right\}\iff x\in\left\{-2\,;-\dfrac32\,;1\,;2\right\}$.
+        \item Tableau de signes ($2>0$) :
+        \begin{center}
+        \begin{tikzpicture}
+        \tkzTabInit[lgt=2,espcl=1.6]{$x$/0.8,$P(x)$/0.8}{$-\infty$,$-1$,$-\frac12$,$2$,$3$,$+\infty$}
+        \tkzTabLine{,+,z,-,z,+,z,-,z,+,}
+        \end{tikzpicture}
+        \end{center}
+        $P(x)\le0\iff x\in\left[-1\,;-\dfrac12\right]\cup[2\,;3]$.
+    \end{enumerate}
+    \item $f(x)=\dfrac{Q(x)}{-x^2+7x-10}$.
+    \begin{enumerate}
+        \item $-x^2+7x-10=-(x-2)(x-5)$ s'annule pour $x=2$ et $x=5$.
+        \[D_f=\mathbb{R}\setminus\{2\,;5\}.\]
+        \item Pour $x\in D_f$ :
+        \[f(x)=\dfrac{(x-2)(x-3)(2x+1)}{-(x-2)(x-5)}=\dfrac{(x-3)(2x+1)}{5-x}.\]
+        \begin{center}
+        \begin{tikzpicture}
+        \tkzTabInit[lgt=2.6,espcl=1.8]{$x$/0.8,$(x-3)(2x+1)$/0.8,$5-x$/0.8,$f(x)$/0.8}{$-\infty$,$-\frac12$,$3$,$5$,$+\infty$}
+        \tkzTabLine{,+,z,-,z,+,t,+,}
+        \tkzTabLine{,+,t,+,t,+,z,-,}
+        \tkzTabLine{,+,z,-,z,+,d,-,}
+        \end{tikzpicture}
+        \end{center}
+        $f(x)>0\iff x\in\left]-\infty\,;-\dfrac12\right[\cup\left]3\,;5\right[$ ; la valeur $2$, exclue du domaine, n'appartient pas à cet ensemble.
     \end{enumerate}
 \end{enumerate}
-\end{multicols}
-\fbox{\textbf{\exo}}
 
-On considère le polynôme $P$ défini par : $P(x) = x^3 + 3x^2 - 4$.
- \begin{multicols}{2}
-\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes  
+%==================== EXERCICE 12 ====================
+\fbox{\textbf{\exo}}
+$P(x)=x^3+3x^2-4$.
+
 \begin{enumerate}
-    \item Montrer que 1 est une racine de $P$.
-    \item Donner une factorisation de $P(x)$.
-    \item Résoudre dans $\mathbb{R}$ : 
+    \item $P(1)=1+3-4=0$ : $1$ est racine de $P$.
+    \item Horner avec $1$ :
+    \begin{center}
+    \begin{tabular}{c|cccc}
+     & $1$ & $3$ & $0$ & $-4$ \\ \hline
+    $1$ & & $1$ & $4$ & $4$ \\ \hline
+     & $1$ & $4$ & $4$ & $0$
+    \end{tabular}
+    \end{center}
+    $P(x)=(x-1)(x^2+4x+4)$.
+    \begin{res}
+    $P(x)=(x-1)(x+2)^2$
+    \end{res}
+    \item
     \begin{enumerate}
-        \item l'équation $P(x) = 0$.
-        \item l'inéquation $P(x) \geq 0$.
+        \item $P(x)=0\iff x=1$ ou $x=-2$ ($-2$ est racine double). $S=\{-2\,;1\}$.
+        \item $(x+2)^2\ge0$ pour tout $x$ : $P(x)$ a le signe de $(x-1)$, sauf en $x=-2$ où $P(x)=0$.
+        \begin{center}
+        \begin{tikzpicture}
+        \tkzTabInit[lgt=2.4,espcl=1.8]{$x$/0.8,$(x+2)^2$/0.8,$x-1$/0.8,$P(x)$/0.8}{$-\infty$,$-2$,$1$,$+\infty$}
+        \tkzTabLine{,+,z,+,t,+,}
+        \tkzTabLine{,-,t,-,z,+,}
+        \tkzTabLine{,-,z,-,z,+,}
+        \end{tikzpicture}
+        \end{center}
+        $P(x)\ge0\iff x\in\{-2\}\cup[1\,;+\infty[$.
     \end{enumerate}
 \end{enumerate}
-\end{multicols}
 
+%==================== EXERCICE 13 ====================
 \fbox{\textbf{\exo}}
-
-On considère le polynôme $P$ défini par : $P(x) = -x^3 + 6x^2 - 9x + k$ où $k$ est un nombre réel.
+$P(x)=-x^3+6x^2-9x+k$.
 
 \begin{enumerate}
-    \item Déterminer la valeur du réel $k$ pour que 4 soit une racine de $P$.
-    \item Pour la valeur de $k$ trouvée en 1) :
-\begin{multicols}{2}
-\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+    \item $P(4)=-64+96-36+k=k-4=0\iff k=4$.
+    \item Pour $k=4$ : $P(x)=-x^3+6x^2-9x+4$.
     \begin{enumerate}
-        \item Factoriser $P$.
-        \item Résoudre dans $\mathbb{R}$ l'équation $P(x) = 0$.
-        \item Résoudre dans $\mathbb{R}$ l'inéquation $P(x) < 0$.
+        \item $P(1)=-1+6-9+4=0$. Horner avec $1$ :
+        \begin{center}
+        \begin{tabular}{c|cccc}
+         & $-1$ & $6$ & $-9$ & $4$ \\ \hline
+        $1$ & & $-1$ & $5$ & $-4$ \\ \hline
+         & $-1$ & $5$ & $-4$ & $0$
+        \end{tabular}
+        \end{center}
+        $P(x)=(x-1)(-x^2+5x-4)=-(x-1)(x-1)(x-4)$.
+        \begin{res}
+        $P(x)=(x-1)^2(4-x)$
+        \end{res}
+        \item $P(x)=0\iff x=1$ ou $x=4$. $S=\{1\,;4\}$ ($1$ est racine double).
+        \item $(x-1)^2\ge0$, donc $P(x)<0\iff 4-x<0$ et $x\neq1$.
+        \begin{center}
+        \begin{tikzpicture}
+        \tkzTabInit[lgt=2.4,espcl=1.8]{$x$/0.8,$(x-1)^2$/0.8,$4-x$/0.8,$P(x)$/0.8}{$-\infty$,$1$,$4$,$+\infty$}
+        \tkzTabLine{,+,z,+,t,+,}
+        \tkzTabLine{,+,t,+,z,-,}
+        \tkzTabLine{,+,z,+,z,-,}
+        \end{tikzpicture}
+        \end{center}
+        $S=\left]4\,;+\infty\right[$.
     \end{enumerate}
-\end{multicols}
 \end{enumerate}
 
 \end{document}
