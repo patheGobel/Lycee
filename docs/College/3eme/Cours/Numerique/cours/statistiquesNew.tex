@@ -635,4 +635,188 @@ Dans un \textbf{\underline{diagramme circulaire}} (ou semi-circulaire), l'angle 
 \end{tikzpicture}
 \end{center}
 
+%=========================================================
+%    V. PARAMÈTRES DE POSITION (OU CARACTÉRISTIQUES DE TENDANCE CENTRALE)
+%=========================================================
+\section*{\color{myred}V. PARAMÈTRES DE POSITION :}
+
+\subsection*{\color{myred}1) Le mode :}
+
+\begin{itemize}
+    \item \textbf{\underline{Dans le cas d'un caractère discret :}} Le \textbf{\underline{mode}} (ou valeur modale) d'une série statistique est la modalité qui possède \textbf{\textit{le plus grand effectif}} (ou la plus grande fréquence). \\
+    \emph{Remarque :} Une série statistique peut avoir un seul mode, plusieurs modes ou aucun mode (si toutes les modalités ont le même effectif). \\
+    \emph{Exemple :} Dans la série des $12$ notes ($10\,;\,12\,;\,13\,;\,14\,;\,16$), la note $12$ a l'effectif le plus élevé ($4$). Le mode de cette série est donc \textbf{$12$}.
+
+    \item \textbf{\underline{Dans le cas d'un regroupement en classes :}} On parle de \textbf{\underline{classe modale}}. Lorsque les classes ont la même amplitude, la classe modale est la classe qui a \textbf{\textit{le plus grand effectif}}. \\
+    \emph{Exemple :} Dans la série des tours de terrain (partie II), les classes ont toutes la même amplitude ($3$) et la classe $[7\,;\,10[$ a le plus grand effectif ($9$). La classe modale est donc \textbf{$[7\,;\,10[$}.
+\end{itemize}
+
+\subsection*{\color{myred}2) La médiane :}
+
+\noindent\textbf{\underline{Définition :}} La \textbf{\underline{médiane}} d'une série statistique ordonnée, notée $M_e$, est une valeur du caractère qui partage la population en \textbf{deux sous-groupes de même effectif} :
+\begin{itemize}
+    \item au moins $50\,\%$ des individus ont une valeur du caractère inférieure ou égale à $M_e$ ;
+    \item au moins $50\,\%$ des individus ont une valeur du caractère supérieure ou égale à $M_e$.
+\end{itemize}
+
+\subsubsection*{\color{myred}a) Cas d'un caractère discret :}
+
+On range d'abord les $N$ valeurs de la série dans l'\textbf{ordre croissant} :
+\begin{itemize}
+    \item \textbf{Si l'effectif total $N$ est impair :} La médiane $M_e$ est la valeur située exactement au milieu, c'est-à-dire la valeur de rang $\dfrac{N + 1}{2}$. \\
+    \emph{Exemple :} Pour la série ordonnée de $7$ notes : $8 \;;\; 9 \;;\; 11 \;;\; \mathbf{12} \;;\; 14 \;;\; 15 \;;\; 17$ ($N = 7$), le rang est $\dfrac{7 + 1}{2} = 4$. La $4^{\text{e}}$ valeur est $12$, donc $M_e = \mathbf{12}$.
+
+    \item \textbf{Si l'effectif total $N$ est pair :} La médiane $M_e$ est la demi-somme (moyenne) des deux valeurs centrales, c'est-à-dire les valeurs de rangs $\dfrac{N}{2}$ et $\dfrac{N}{2} + 1$. \\
+    \emph{Exemple :} Reprenons la série ordonnée des $12$ notes ($N = 12$) :
+    \[
+        10 \;;\; 10 \;;\; 10 \;;\; 12 \;;\; 12 \;;\; \mathbf{12} \;;\; \mathbf{12} \;;\; 13 \;;\; 14 \;;\; 14 \;;\; 16 \;;\; 16
+    \]
+    Les deux valeurs centrales sont la $6^{\text{e}}$ valeur ($12$) et la $7^{\text{e}}$ valeur ($12$). Donc :
+    \[
+        M_e = \frac{12 + 12}{2} = \mathbf{12}
+    \]
+\end{itemize}
+
+
+\subsubsection*{\color{myred}b) Cas d'un caractère continu (regroupement en classes) : Méthode de Thalès (interpolation linéaire)}
+
+Lorsque les données sont regroupées en classes, on détermine d'abord la \textbf{\underline{classe médiane}} $[a\,;\,b[$ : c'est la première classe dont l'effectif cumulé croissant vérifie $\text{ECC} \ge \dfrac{N}{2}$ (ou dont la $\text{FCC} \ge 0,5$).
+
+\medskip
+\noindent\textbf{\underline{Principe de la méthode de Thalès :}} Sur le polygone des effectifs cumulés croissants (ECC), on suppose que les individus sont répartis uniformément dans la classe médiane $[a\,;\,b[$. Les points $A(a \,;\, \text{ECC}_a)$, $M\left(M_e \,;\, \dfrac{N}{2}\right)$ et $B(b \,;\, \text{ECC}_b)$ sont donc alignés.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10.5cm,
+    height=6cm,
+    xlabel={Nombre de tours},
+    ylabel={Effectif cumulé croissant (ECC)},
+    xmin=3.5, xmax=16.5,
+    ymin=0, ymax=26,
+    xtick={4,7,10,13,16},
+    extra x ticks={9},
+    extra x tick labels={$\mathbf{M_e=9}$},
+    extra x tick style={tick label style={yshift=-10pt}},
+    ytick={0,6,15,21,24},
+    extra y ticks={12},
+    extra y tick labels={$\mathbf{\frac{N}{2}=12}$},
+    grid=major,
+    axis lines=left,
+    every axis label/.append style={font=\small\bfseries},
+]
+% Polygone des ECC
+\addplot[color=black, mark=*, line width=1.4pt] coordinates {
+    (4,0)
+    (7,6)
+    (10,15)
+    (13,21)
+    (16,24)
+};
+
+% Construction de Thalès sur la classe médiane [7 ; 10[
+\draw[dashed, thick] (axis cs:7,0) -- (axis cs:7,6) -- (axis cs:0,6);
+\draw[dashed, thick] (axis cs:10,0) -- (axis cs:10,15) -- (axis cs:0,15);
+\draw[dashed, thick] (axis cs:9,0) -- (axis cs:9,12) -- (axis cs:0,12);
+
+% Triangle rectangle pour Thalès
+\draw[dotted, thick] (axis cs:7,6) -- (axis cs:10,6) -- (axis cs:10,15);
+\draw[dotted, thick] (axis cs:9,6) -- (axis cs:9,12);
+
+% Points A, M, B
+\node[above left] at (axis cs:7,6) {$A$};
+\node[above left] at (axis cs:9,12) {$\mathbf{M}$};
+\node[above left] at (axis cs:10,15) {$B$};
+\fill[black] (axis cs:9,12) circle (2.5pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\noindent D'après le théorème de Thalès appliqué dans la classe médiane $[a\,;\,b[$, on a l'égalité des rapports :
+\[
+    \frac{M_e - a}{b - a} = \frac{\dfrac{N}{2} - \text{ECC}_a}{\text{ECC}_b - \text{ECC}_a}
+\]
+On en déduit la formule de la médiane :
+\[
+    M_e = a + (b - a) \times \frac{\dfrac{N}{2} - \text{ECC}_a}{\text{ECC}_b - \text{ECC}_a}
+\]
+
+\noindent\textbf{\underline{Exemple :}} Reprenons la série du nombre de tours de terrain effectués par $N = 24$ élèves :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Classe} & \textbf{[4 ; 7[} & \textbf{[7 ; 10[} & \textbf{[10 ; 13[} & \textbf{[13 ; 16[} \\
+\hline
+Effectif ($n_i$) & $6$ & $9$ & $6$ & $3$ \\
+\hline
+\textbf{ECC} & $6$ & $15$ & $21$ & $24$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item On calcule la moitié de l'effectif total : $\dfrac{N}{2} = \dfrac{24}{2} = 12$.
+    \item D'après la ligne des ECC, $6 < 12 \le 15$ : la \textbf{classe médiane} est donc \textbf{$[7\,;\,10[$}.
+    \item On applique le théorème de Thalès avec $a = 7$, $b = 10$, $\text{ECC}_a = 6$ et $\text{ECC}_b = 15$ :
+    \[
+        \frac{M_e - 7}{10 - 7} = \frac{12 - 6}{15 - 6} \iff \frac{M_e - 7}{3} = \frac{6}{9}
+    \]
+    \[
+        M_e - 7 = 3 \times \frac{6}{9} = 2 \iff M_e = 7 + 2 = \mathbf{9}
+    \]
+    La médiane de cette série est donc $M_e = \mathbf{9\text{ tours}}$.
+\end{itemize}
+
+\subsection*{\color{myred}3) Moyenne d'une série statistique :}
+
+\noindent\textbf{\underline{Définition :}} La \textbf{\underline{moyenne}} d'une série statistique, notée $\overline{x}$, est un paramètre de position qui résume la série par une valeur centrale.
+
+\subsubsection*{\color{myred}a) Cas d'un caractère discret :}
+
+Si les modalités sont $x_1, x_2, \dots, x_p$ d'effectifs respectifs $n_1, n_2, \dots, n_p$ et d'effectif total $N = n_1 + n_2 + \dots + n_p$, la moyenne pondérée est :
+\[
+    \overline{x} = \frac{n_1 x_1 + n_2 x_2 + \dots + n_p x_p}{n_1 + n_2 + \dots + n_p} = \frac{\sum_{i=1}^{p} n_i x_i}{N} = \sum_{i=1}^{p} f_i x_i
+\]
+où $f_i = \dfrac{n_i}{N}$ est la fréquence associée à la modalité $x_i$.
+
+\noindent\textbf{\underline{Exemple :}} Reprenons la série des notes (sur $20$) obtenues par $12$ élèves :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Note ($x_i$)} & $10$ & $12$ & $13$ & $14$ & $16$ & \textbf{Total} \\
+\hline
+\textbf{Effectif ($n_i$)} & $3$ & $4$ & $1$ & $2$ & $2$ & $12$ \\
+\hline
+\textbf{Produit $n_i x_i$} & $30$ & $48$ & $13$ & $28$ & $32$ & $151$ \\
+\hline
+\end{tabular}
+\end{center}
+\[
+    \overline{x} = \frac{3 \times 10 + 4 \times 12 + 1 \times 13 + 2 \times 14 + 2 \times 16}{12} = \frac{151}{12} \approx \mathbf{12,58}
+\]
+
+\subsubsection*{\color{myred}b) Cas d'un caractère continu (regroupement en classes) :}
+
+Lorsque les données sont regroupées en classes $[a_i\,;\,b_i[$ d'effectifs $n_i$, on calcule une valeur approchée de la moyenne en remplaçant chaque classe par son \textbf{centre de classe} $c_i = \dfrac{a_i + b_i}{2}$ :
+\[
+    \overline{x} \approx \frac{n_1 c_1 + n_2 c_2 + \dots + n_p c_p}{n_1 + n_2 + \dots + n_p} = \frac{\sum_{i=1}^{p} n_i c_i}{N}
+\]
+
+\noindent\textbf{\underline{Exemple :}} Reprenons la série du nombre de tours de terrain effectués par $24$ élèves :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Classe} & $[4\,;\,7[$ & $[7\,;\,10[$ & $[10\,;\,13[$ & $[13\,;\,16[$ & \textbf{Total} \\
+\hline
+\textbf{Effectif ($n_i$)} & $6$ & $9$ & $6$ & $3$ & $24$ \\
+\hline
+\textbf{Centre ($c_i$)} & $5,5$ & $8,5$ & $11,5$ & $14,5$ & -- \\
+\hline
+\textbf{Produit $n_i c_i$} & $33$ & $76,5$ & $69$ & $43,5$ & $222$ \\
+\hline
+\end{tabular}
+\end{center}
+\[
+    \overline{x} \approx \frac{6 \times 5,5 + 9 \times 8,5 + 6 \times 11,5 + 3 \times 14,5}{24} = \frac{222}{24} = \mathbf{9,25\text{ tours}}
+\]
+
 \end{document}
