@@ -1,0 +1,373 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.3cm, headheight=15pt]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{enumitem}
+\setlist[itemize]{label=--}
+\setlist{itemsep=2pt, topsep=4pt}
+\setlist[enumerate,1]{label=\arabic*.}
+\setlist[enumerate,2]{label=\alph*)}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{22, 101, 52}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=primary}
+
+% Filigrane discret
+\AddToShipoutPicture{
+  \AtTextCenter{%
+    \makebox[0pt]{\rotatebox{50}{\textcolor[gray]{0.95}{\fontsize{3cm}{3cm}\selectfont maths-mes-maths}}}
+  }
+}
+
+% Titres de parties
+\titleformat{\section}
+  {\large\bfseries\color{primary}}{Partie \Alph{section}\ --}{0.6em}{}[{\color{primary}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\itshape TD -- Fonction logarithme}
+\rhead{\small maths-mes-maths}
+\cfoot{\small\thepage}
+
+% Exercices numérotés, niveau de difficulté en argument
+\newcounter{exo}
+\newenvironment{exo}[1][]{%
+  \refstepcounter{exo}\par\medskip\noindent
+  \textbf{\color{primary}Exercice~\theexo}\hfill{\color{primary}#1}\par\nobreak\smallskip
+}{\par\medskip}
+
+% Encadré de rappels
+\newtcolorbox{rappel}{enhanced, breakable, sharp corners, colback=white, colframe=primary,
+  boxrule=0.5pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before upper={\textbf{Rappels utiles.}\par\smallskip}}
+
+\begin{document}
+
+\begin{center}
+{\large\scshape Travaux dirigés}\\[0.3cm]
+\rule{0.5\textwidth}{0.5pt}\\[0.3cm]
+{\LARGE\bfseries Fonction logarithme népérien}\\[0.3cm]
+\rule{0.5\textwidth}{0.5pt}\\[0.4cm]
+{\small Classe : \dotfill\ \quad Année scolaire : \dotfill\ \quad Durée conseillée : 3 séances}
+\end{center}
+
+\noindent\textbf{Niveaux :} $\star$ application directe \quad $\star\star$ raisonnement \quad $\star\star\star$ difficile
+
+\bigskip
+\begin{rappel}
+\begin{itemize}
+    \item $\ln$ est définie, continue et dérivable sur $]0;+\infty[$ ; $\ln'(x)=\dfrac1x$ ; $\ln(1)=0$ ; $\ln(e)=1$.
+    \item $\ln(ab)=\ln a+\ln b$ ; $\ln\dfrac ab=\ln a-\ln b$ ; $\ln(a^r)=r\ln a$ ; $\ln(x^2)=2\ln|x|$.
+    \item $\ln x=\ln y\iff x=y$ ; $\ln x>\ln y\iff x>y$ ; $\ln x=k\iff x=e^k$.
+    \item $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x}=0$ ; $\displaystyle\lim_{x\to0^+}x\ln x=0$ ; $\displaystyle\lim_{x\to0}\frac{\ln(1+x)}{x}=1$ ; $\displaystyle\lim_{x\to1}\frac{\ln x}{x-1}=1$.
+    \item $(\ln u)'=\dfrac{u'}{u}$ ; primitives de $\dfrac{u'}{u}$ : $\ln|u|+k$ ; $\log_a x=\dfrac{\ln x}{\ln a}$.
+\end{itemize}
+\end{rappel}
+
+% ============================================================
+\section{Échauffement}
+% ============================================================
+
+\begin{exo}[$\star$]
+\textit{Vrai ou faux ?} Justifier chaque réponse par une preuve ou un contre-exemple.
+\begin{enumerate}
+    \item Pour tous $x,y>0$ : $\ln(x+y)=\ln x+\ln y$.
+    \item Pour tout réel $x\neq0$ : $\ln(x^2)=2\ln x$.
+    \item L'équation $\ln x=-5$ n'a pas de solution.
+    \item La fonction $x\mapsto\ln(x^2)$ est paire.
+    \item $\ln 2\times\ln 3=\ln 6$.
+    \item Pour tout $x>0$ : $\ln x\le x-1$.
+    \item $\displaystyle\lim_{x\to+\infty}\bigl(\ln(x+1)-\ln x\bigr)=+\infty$.
+    \item $\ln(\sqrt2-1)<0$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star$]
+Déterminer l'ensemble de définition de chacune des fonctions suivantes.
+\begin{enumerate}
+    \item $f_1(x)=\ln(3-2x)$
+    \item $f_2(x)=\ln(x^2-9)$
+    \item $f_3(x)=\ln\!\left(\dfrac{x-1}{x+3}\right)$
+    \item $f_4(x)=\ln(|x|-2)$
+    \item $f_5(x)=\ln(x)+\ln(x-4)$
+    \item $f_6(x)=\ln\bigl(x(x-4)\bigr)$
+    \item $f_7(x)=\dfrac{1}{\ln x}$
+    \item $f_8(x)=\sqrt{\ln x}$
+    \item $f_9(x)=\ln(2-\ln x)$
+    \item $f_{10}(x)=\ln(\ln x)$
+\end{enumerate}
+Que remarque-t-on en comparant $f_5$ et $f_6$ ? Expliquer pourquoi la formule $\ln(ab)=\ln a+\ln b$ ne s'applique pas toujours.
+\end{exo}
+
+% ============================================================
+\section{Équations, inéquations et calcul algébrique}
+% ============================================================
+
+\begin{exo}[$\star\star$]
+Résoudre dans $\mathbb{R}$ (en précisant d'abord le domaine d'étude) :
+\begin{enumerate}
+    \item $\ln(2x-1)=\ln(x+4)$
+    \item $\ln(x^2-3x)=\ln(x+5)$
+    \item $\ln x+\ln(x-2)=\ln 3$
+    \item $\ln(x+1)+\ln(x+3)=\ln 8$
+    \item $\ln(x)=2$
+    \item $(\ln x)^2-3\ln x+2=0$ \quad (poser $X=\ln x$)
+    \item $2(\ln x)^2+\ln x-1=0$
+    \item $\ln|x-1|=\ln 2$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star$]
+Résoudre dans $\mathbb{R}$ les inéquations suivantes :
+\begin{enumerate}
+    \item $\ln(3x-2)\le\ln(x+4)$
+    \item $\ln(x^2-1)<\ln 3$
+    \item $\ln\!\left(\dfrac{x-1}{x+2}\right)\ge0$
+    \item $\ln x\ge2$
+    \item $\ln x-\ln(x-1)\le\ln 2$
+    \item $(\ln x)^2-\ln x-2\le0$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star\star$]
+Résoudre dans $\mathbb{R}^2$ les systèmes suivants (où $x>0$ et $y>0$) :
+\begin{enumerate}
+    \item $\begin{cases}\ln x+\ln y=\ln 6\\ x+y=5\end{cases}$
+    \item $\begin{cases}\ln x-\ln y=\ln 2\\ xy=8\end{cases}$
+    \item $\begin{cases}\ln x+\ln y=3\\ \ln x-\ln y=1\end{cases}$ \quad (poser $X=\ln x$ et $Y=\ln y$)
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star$]
+On donne $\ln 2=a$ et $\ln 3=b$. Exprimer en fonction de $a$ et $b$ :
+\begin{enumerate}
+    \item $\ln 72$ \qquad $\ln 0{,}75$ \qquad $\ln\dfrac1{48}$
+    \item $\ln\!\left(\dfrac{\sqrt8}{27}\right)$ \qquad $\ln\sqrt{\dfrac23}$ \qquad $\ln 144$
+    \item $\ln\!\left(\dfrac{1}{4}\right)+\ln\!\left(\dfrac{9}{8}\right)-2\ln\!\left(\dfrac{3}{2}\right)$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star$]
+\begin{enumerate}
+    \item Simplifier :
+    \begin{enumerate}
+        \item $A=\ln(\sqrt3+1)+\ln(\sqrt3-1)$
+        \item $B=\ln(2+\sqrt3)+\ln(2-\sqrt3)$
+        \item $C=\ln(e^3)-2\ln\sqrt e$
+        \item $D=\ln\dfrac12+\ln\dfrac23+\ln\dfrac34+\cdots+\ln\dfrac{99}{100}$
+    \end{enumerate}
+    \item Sans calculatrice, comparer $2\ln3$ et $3\ln2$, puis $3\ln5$ et $5\ln3$.
+    \item Soient $a$ et $b$ deux réels strictement positifs. Montrer que
+    \[
+    2\ln\!\left(\frac{a+b}{2}\right)\ge\ln a+\ln b.
+    \]
+    (Indication : développer $(a-b)^2\ge0$.)
+    \item Montrer que $\ln\!\left(\sqrt{x^2+1}+x\right)+\ln\!\left(\sqrt{x^2+1}-x\right)=0$ pour tout réel $x$.
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\section{Limites, dérivées et primitives}
+% ============================================================
+
+\begin{exo}[$\star\star$]
+Calculer les limites suivantes :
+\begin{enumerate}
+    \item $\displaystyle\lim_{x\to+\infty}\bigl(\ln x-x\bigr)$
+    \item $\displaystyle\lim_{x\to+\infty}\bigl(x-3\ln x\bigr)$
+    \item $\displaystyle\lim_{x\to0^+}\frac{\ln x}{x}$
+    \item $\displaystyle\lim_{x\to0^+}x^2\ln x$
+    \item $\displaystyle\lim_{x\to+\infty}\frac{\ln(x^2+1)}{x}$
+    \item $\displaystyle\lim_{x\to+\infty}\frac{x+\ln x}{x-\ln x}$
+    \item $\displaystyle\lim_{x\to+\infty}\bigl(\ln(x+1)-\ln x\bigr)$
+    \item $\displaystyle\lim_{x\to0}\frac{\ln(1+3x)}{2x}$
+    \item $\displaystyle\lim_{x\to+\infty}x\ln\!\left(1+\frac2x\right)$
+    \item $\displaystyle\lim_{x\to1}\frac{\ln x}{x^2-1}$
+    \item $\displaystyle\lim_{x\to0^+}\frac{\ln x}{\ln x+1}$
+    \item $\displaystyle\lim_{x\to+\infty}\ln\!\left(\frac{3x^2+1}{x^2+x}\right)$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star$]
+Pour chaque fonction, déterminer l'ensemble de définition $D_f$, justifier la dérivabilité sur l'intervalle $I$ donné puis calculer $f'(x)$.
+\begin{enumerate}
+    \item $f(x)=\ln(x^2+x+1)$ \; ; \; $I=\mathbb{R}$
+    \item $f(x)=\ln\!\left(\dfrac{1+x}{1-x}\right)$ \; ; \; $I=]-1;1[$
+    \item $f(x)=\ln(\ln x)$ \; ; \; $I=]1;+\infty[$
+    \item $f(x)=x\ln x-x$ \; ; \; $I=]0;+\infty[$
+    \item $f(x)=\dfrac{\ln x}{x}$ \; ; \; $I=]0;+\infty[$
+    \item $f(x)=x^2\ln x$ \; ; \; $I=]0;+\infty[$
+    \item $f(x)=\ln|x^2-1|$ \; ; \; $I=]1;+\infty[$
+    \item $f(x)=(\ln x)^2$ \; ; \; $I=]0;+\infty[$
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star$]
+Déterminer une primitive de $f$ sur l'intervalle $I$ :
+\begin{enumerate}
+    \item $f(x)=\dfrac{1}{2x+3}$ \; ; \; $I=\left]-\dfrac32;+\infty\right[$
+    \item $f(x)=\dfrac{x}{x^2+1}$ \; ; \; $I=\mathbb{R}$
+    \item $f(x)=\dfrac{3x^2+1}{x^3+x}$ \; ; \; $I=]0;+\infty[$
+    \item $f(x)=\dfrac{1}{x\ln x}$ \; ; \; $I=]1;+\infty[$
+    \item $f(x)=\dfrac{2x-1}{x^2-x-2}$ \; ; \; $I=]2;+\infty[$
+    \item $f(x)=\dfrac{\ln x}{x}$ \; ; \; $I=]0;+\infty[$ \quad (calculer la dérivée de $x\mapsto(\ln x)^2$)
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\section{Études de fonctions}
+% ============================================================
+
+\begin{exo}[$\star\star$]
+\textit{Une inégalité fondamentale.} Soit $f$ la fonction définie sur $]0;+\infty[$ par $f(x)=x-1-\ln x$.
+\begin{enumerate}
+    \item Calculer les limites de $f$ en $0^+$ et en $+\infty$.
+    \item Calculer $f'(x)$, dresser le tableau de variations de $f$ et déterminer son minimum.
+    \item En déduire que pour tout $x>0$ : $\ln x\le x-1$.
+    \item En appliquant l'inégalité précédente à $\dfrac1x$, montrer que $\ln x\ge1-\dfrac1x$.
+    \item En déduire que pour tout entier $n\ge1$ :
+    \[
+    \frac1{n+1}\le\ln\!\left(1+\frac1n\right)\le\frac1n.
+    \]
+    \item Soit $H_n=1+\dfrac12+\dfrac13+\cdots+\dfrac1n$. Montrer que $\ln(n+1)=\displaystyle\sum_{k=1}^{n}\ln\!\left(\frac{k+1}{k}\right)$, puis que $H_n\ge\ln(n+1)$. Quelle est la limite de $(H_n)$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star$]
+Soit $f$ la fonction définie sur $]0;+\infty[$ par $f(x)=\dfrac{\ln x}{x}$, et $(C_f)$ sa courbe dans un repère orthonormé.
+\begin{enumerate}
+    \item Calculer les limites de $f$ en $0^+$ et en $+\infty$. Que peut-on en déduire pour $(C_f)$ ?
+    \item Montrer que $f'(x)=\dfrac{1-\ln x}{x^2}$. Dresser le tableau de variations de $f$ ; préciser son maximum.
+    \item Déterminer les points d'intersection de $(C_f)$ avec les axes, et le signe de $f(x)$.
+    \item Écrire l'équation de la tangente à $(C_f)$ au point d'abscisse $1$.
+    \item Tracer $(C_f)$ et sa tangente (prendre $e\simeq2{,}7$ ; unité : $2$~cm).
+    \item Soit $m$ un réel. Discuter, suivant les valeurs de $m$, le nombre de solutions de l'équation $f(x)=m$.
+    \item \textbf{Applications.}
+    \begin{enumerate}
+        \item Vérifier que $f(2)=f(4)$. Qu'en déduit-on pour $2^4$ et $4^2$ ?
+        \item Comparer $3^4$ et $4^3$, puis $5^6$ et $6^5$. (On pourra comparer $f(3)$ et $f(4)$.)
+        \item Montrer que pour tout $x>0$ : $\ln x\le\dfrac xe$.
+    \end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star$]
+Soit $g(x)=x\ln x$ pour $x>0$.
+\begin{enumerate}
+    \item Montrer que $g$ admet une limite finie en $0^+$ ; on prolonge $g$ en posant $g(0)=0$.
+    \item Le prolongement est-il dérivable à droite en $0$ ? Interpréter graphiquement le résultat.
+    \item Calculer $g'(x)$ pour $x>0$, dresser le tableau de variations de $g$ et préciser son minimum.
+    \item Écrire l'équation de la tangente $(T)$ à la courbe de $g$ au point d'abscisse $1$.
+    \item Étudier la position relative de la courbe et de $(T)$ : pour cela, poser $h(x)=x\ln x-x+1$ et étudier le signe de $h$.
+    \item Résoudre $g(x)=0$ et déterminer le signe de $g(x)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star$]
+Soit $f(x)=\ln\!\left(\dfrac{1+x}{1-x}\right)$.
+\begin{enumerate}
+    \item Déterminer $D_f$ et montrer que $f$ est impaire.
+    \item Calculer les limites de $f$ aux bornes de $D_f$. Interpréter graphiquement.
+    \item Montrer que $f'(x)=\dfrac{2}{1-x^2}$ et dresser le tableau de variations de $f$.
+    \item Écrire l'équation de la tangente à la courbe au point d'abscisse $0$.
+    \item Résoudre $f(x)=\ln 3$, puis $f(x)=-\ln3$, puis $f(x)=1$.
+    \item Montrer que $f$ réalise une bijection de $]-1;1[$ sur $\mathbb{R}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star\star$]
+\textit{Problème de synthèse.} Soit $f(x)=x-2\ln x$ définie sur $]0;+\infty[$, et $(C)$ sa courbe dans un repère orthonormé.
+\begin{enumerate}
+    \item Calculer $\displaystyle\lim_{x\to0^+}f(x)$ et $\displaystyle\lim_{x\to+\infty}f(x)$.
+    \item Calculer $f'(x)$, dresser le tableau de variations de $f$ et montrer que $f(x)>0$ pour tout $x>0$ (on donnera la valeur exacte et une valeur approchée du minimum).
+    \item Calculer $\displaystyle\lim_{x\to+\infty}\frac{f(x)}{x}$ et $\displaystyle\lim_{x\to+\infty}\bigl(f(x)-x\bigr)$. Que peut-on dire de la branche infinie de $(C)$ en $+\infty$ ?
+    \item Écrire l'équation de la tangente à $(C)$ au point d'abscisse $1$.
+    \item Montrer que l'équation $f(x)=4$ admet exactement deux solutions $\alpha\in]0;1[$ et $\beta\in]8;9[$. (Utiliser le théorème des valeurs intermédiaires et la calculatrice.)
+    \item Tracer $(C)$.
+    \item \textbf{Application.} Déduire de la question 2 que $\ln t<\dfrac t2$ pour tout $t>0$. En posant $t=\sqrt x$, montrer que $0<\dfrac{\ln x}{x}<\dfrac1{\sqrt x}$ pour tout $x>1$, puis retrouver $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x}=0$.
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\section{Logarithme de base $a$ et applications}
+% ============================================================
+
+\begin{exo}[$\star\star$]
+\begin{enumerate}
+    \item Calculer :
+    \begin{enumerate}
+        \item $A=\log_2 32$ \qquad $B=\log_3\dfrac1{81}$ \qquad $C=\log_{\frac12}4$
+        \item $D=\log_5\sqrt5$ \qquad $E=\log_8 2$ \qquad $F=\log_{\sqrt2}4$
+        \item $G=\log 5+\log 20$ \qquad $H=\log_2 3\times\log_3 4$
+    \end{enumerate}
+    \item Résoudre dans $\mathbb{R}$ :
+    \begin{enumerate}
+        \item $\log_2 x+\log_2(x-2)=3$
+        \item $\log_3(x+1)=2$
+        \item $(\log_2 x)^2-3\log_2 x+2=0$
+        \item $\log_{\frac12}x>2$
+    \end{enumerate}
+    \item Soient $a$ et $b$ deux réels strictement positifs différents de $1$. Montrer que $\log_a b\times\log_b a=1$ et que, pour tout $x>0$, $\log_a x=\dfrac{\log_b x}{\log_b a}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star$]
+\textit{Problèmes concrets.} On donne $\log2\simeq0{,}301$, $\log3\simeq0{,}477$, $\ln2\simeq0{,}693$, $\ln 1{,}03\simeq0{,}0296$ et $\ln1{,}05\simeq0{,}0488$.
+\begin{enumerate}
+    \item \textbf{Chimie.} Le pH d'une solution est $\mathrm{pH}=-\log[\mathrm{H}^+]$, où $[\mathrm{H}^+]$ est la concentration en ions hydronium (en mol/L).
+    \begin{enumerate}
+        \item Calculer le pH d'une solution où $[\mathrm{H}^+]=3{,}2\times10^{-4}$ (on donne $\log3{,}2\simeq0{,}505$).
+        \item Quelle est la concentration d'une solution de pH $7{,}4$ ?
+        \item De combien varie le pH quand la concentration est multipliée par $10$ ?
+    \end{enumerate}
+    \item \textbf{Acoustique.} Le niveau sonore est $L=10\log\!\left(\dfrac I{I_0}\right)$ (en décibels). Montrer que doubler l'intensité sonore augmente le niveau d'environ $3$~dB, et que multiplier l'intensité par $100$ l'augmente de $20$~dB.
+    \item \textbf{Nombre de chiffres.} Le nombre de chiffres d'un entier $N\ge1$ est $\lfloor\log N\rfloor+1$. Déterminer le nombre de chiffres de $2^{2021}$, puis le plus petit entier $n$ tel que $3^n>10^{10}$.
+    \item \textbf{Finance.} Un capital est placé à intérêts composés au taux annuel de $5\,\%$. Au bout de combien d'années aura-t-il doublé ? Même question pour un triplement au taux de $3\,\%$.
+\end{enumerate}
+\end{exo}
+
+% ============================================================
+\section{Pour aller plus loin}
+% ============================================================
+
+\begin{exo}[$\star\star\star$]
+\textit{Équation fonctionnelle.} Soit $f$ une fonction dérivable sur $]0;+\infty[$ telle que
+\[
+f(xy)=f(x)+f(y)\ \text{ pour tous } x,y>0\quad\text{et}\quad f'(1)=1.
+\]
+\begin{enumerate}
+    \item Montrer que $f(1)=0$.
+    \item Fixer $y>0$ et dériver par rapport à $x$ l'égalité $f(xy)=f(x)+f(y)$. En prenant $x=1$, montrer que $f'(y)=\dfrac1y$.
+    \item Conclure que $f=\ln$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}[$\star\star\star$]
+\textit{Inégalités.}
+\begin{enumerate}
+    \item Montrer que pour tous $a,b>0$ : $\sqrt{ab}\le\dfrac{a+b}2$. En passant au logarithme, retrouver l'inégalité de l'exercice 7.
+    \item Montrer que pour tout $x>-1$ : $\ln(1+x)\le x$. En déduire que $\ln(1+x^2)\le x^2$ pour tout réel $x$.
+    \item Montrer que pour tout $x>0$ : $\ln(1+x)\ge\dfrac{x}{1+x}$.
+    \item Pour $x>0$, on pose $u_n=\left(1+\dfrac xn\right)^n$ pour $n\ge1$. Calculer $\displaystyle\lim_{n\to+\infty}\ln(u_n)$.
+\end{enumerate}
+\end{exo}
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[0.2cm]
+\textit{Bon travail !}
+\end{center}
+
+\end{document}
