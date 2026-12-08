@@ -1,0 +1,360 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET POLICES ================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+
+%================ MATHEMATIQUES ================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{systeme}
+
+%================ MISE EN PAGE ================
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage{multicol}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{float}
+
+%================ COULEURS ET LIENS ================
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+%================ TIKZ ET GRAPHIQUES ================
+\usepackage{tikz}
+\usepackage{tkz-tab}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit}
+
+%================ BOITES COLOREES ================
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\tcbuselibrary{skins,hooks}
+
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+fonttitle=\bfseries,title={#2},#1}
+
+%================ ENUMERATIONS ================
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{\node[circle,draw=gray,fill=red!55,minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{\node[fill=cyan,minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ FILIGRANE ================
+\usepackage{fancyhdr}
+\usepackage{eso-pic}
+\AddToShipoutPicture{\AtTextCenter{\makebox[0pt]{\rotatebox{80}{%
+\textcolor[gray]{0.7}{\fontsize{5cm}{5cm}\selectfont maths-mes-maths}}}}}
+
+%================ COMMANDES PERSONNELLES ================
+\everymath{\displaystyle}
+\usepackage{soul}
+\newcommand{\myul}[2][black]{\setulcolor{#1}\ul{#2}\setulcolor{black}}
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%================ COMPTEURS ================
+\newcounter{exemple}
+\newcommand{\exemple}{\refstepcounter{exemple}\textbf{\textcolor{green}{Exemple \theexemple :}}}
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\refstepcounter{exerciceapp}\textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}}}
+\newcounter{correction}
+\newcommand{\correction}{\refstepcounter{correction}\textbf{\textcolor{myorange}{Correction \thecorrection :}}}
+
+%================ TITRES ================
+\newcommand{\titre}[1]{\underline{\textbf{\textcolor{red}{#1}}}}
+\newcommand{\rubrique}[1]{\par\medskip\noindent\titre{#1}\par\nopagebreak\smallskip}
+
+\begin{document}
+
+\begin{center}
+    \Large\titre{Fonction logarithme népérien}\\[1mm]
+    \normalsize\textbf{Prof : M. Diatta} \hfill \textbf{Classe : TS2}\\
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{\titre{Introduction}}
+En 1614, le mathématicien écossais John Napier (1550 -- 1617), plus connu sous le nom francisé de Neper, publie « Mirifici logarithmorum canonis descriptio ».
+Dans cet ouvrage, aboutissement d'un travail de 20 ans, Neper présente un outil permettant de simplifier les calculs : le logarithme.
+Il construit ce mot à partir des mots grecs « logos » (rapport, raison) et « arithmos » (nombre).
+Toutefois, cet outil ne prendra son essor qu'après la mort de Neper. Les mathématiciens anglais Henry Briggs (1561 -- 1630) et William Oughtred (1574 -- 1660) reprennent et prolongent ses travaux.
+Les mathématiciens de l'époque établissent alors des tables de logarithmes de plus en plus précises.
+L'intérêt de ces tables est de permettre de remplacer une multiplication par une addition (paragraphe I.3). Ceci peut paraître dérisoire aujourd'hui, mais à cette époque les calculatrices n'existent pas, les nombres décimaux ne sont pas d'usage courant et les opérations posées telles que nous les utilisons ne sont pas encore répandues. Et pourtant l'astronomie, la navigation et le commerce demandent d'effectuer des calculs de plus en plus complexes.
+
+\section*{\titre{I. Définition et propriétés}}
+\subsection*{\titre{1. Définition}}
+On appelle fonction logarithme népérien, notée $\ln$, l'unique primitive sur $]0\;;+\infty[$ de la fonction $x\longmapsto\dfrac{1}{x}$ qui s'annule en $1$.
+Ainsi, pour tout $x>0$ : $(\ln x)'=\dfrac{1}{x}$ et $\ln 1=0$.
+\[
+\begin{array}{rcl}
+\ln\ :\ ]0\;;+\infty[ & \longrightarrow & \mathbb{R} \\
+x & \longmapsto & \ln x
+\end{array}
+\]
+
+\subsection*{\titre{2. Conséquences de la définition}}
+Soit $u$ une fonction définie sur un intervalle $I$ de $\mathbb{R}$. Pour $x\in I$ :
+\begin{itemize}
+    \item $\ln u(x)$ existe si et seulement si $u(x)>0$ ;
+    \item $\ln |u(x)|$ existe si et seulement si $u(x)\neq 0$ ;
+    \item $\ln [u(x)]^{2}$ existe si et seulement si $u(x)\neq 0$, et alors $\ln [u(x)]^2=2\ln|u(x)|$.
+\end{itemize}
+
+\subsection*{\titre{3. Propriétés algébriques}}
+Pour tous réels $a>0$ et $b>0$ et tout rationnel $p$ :
+\begin{itemize}
+    \item $\ln(ab) = \ln a + \ln b$
+    \item $\ln\left(\dfrac{1}{a}\right) = - \ln a$
+    \item $\ln\left(\dfrac{a}{b}\right) = \ln a - \ln b$
+    \item $\ln(a^p) = p \ln a$
+    \item $\ln\sqrt{a} = \dfrac{1}{2} \ln a$
+\end{itemize}
+
+\subsection*{\titre{4. Sens de variation et conséquences}}
+La fonction $\ln$ est strictement croissante sur $]0\;;+\infty[$. Donc, pour tous $a>0$ et $b>0$ :
+\[
+a<b \iff \ln a<\ln b \qquad \text{et} \qquad a=b \iff \ln a=\ln b.
+\]
+En particulier : $\ln x<0 \iff 0<x<1$ ; $\ln x=0 \iff x=1$ ; $\ln x>0 \iff x>1$.
+
+\rubrique{Le nombre $e$}
+L'équation $\ln x=1$ admet une unique solution, notée $e$ ($e\approx 2{,}718$). Ainsi $\ln e=1$ et, pour tout rationnel $p$, $\ln(e^p)=p$.
+
+\section*{\titre{II. Limites et dérivées}}
+\subsection*{\titre{1. Limites}}
+\subsubsection*{\titre{a. Limites aux bornes de l'ensemble de définition}}
+\begin{itemize}
+    \item $\lim_{x \to 0^+} \ln x = -\infty$
+    \item $\lim_{x \to +\infty} \ln x = +\infty$
+\end{itemize}
+
+\subsubsection*{\titre{b. Limites usuelles}}
+\begin{itemize}
+    \item $\lim_{x \to 0^+} x \ln x = 0$
+    \item $\lim_{x \to +\infty} \frac{\ln x}{x} = 0$
+    \item $\lim_{x \to 0} \frac{\ln(1+x)}{x}=1$
+    \item $\lim_{x \to 1} \frac{\ln x}{x-1}=1$
+\end{itemize}
+
+\rubrique{Preuve de quelques limites}
+Montrons que $\lim_{x \to 0^+} x\ln x = 0$, en admettant que $\lim_{X \to +\infty} \frac{\ln X}{X}=0$.
+Pour tout $x>0$, posons $X=\dfrac{1}{x}$. Alors $x\ln x=-\dfrac{\ln X}{X}$.
+Quand $x\to 0^+$, $X\to+\infty$, donc $\lim_{x \to 0^+} x\ln x=\lim_{X \to +\infty} \left(-\frac{\ln X}{X}\right)=0$.
+
+\smallskip
+La fonction $\ln$ est dérivable en $1$ et $\ln'(1)=1$, donc $\lim_{x \to 0} \frac{\ln(1+x)-\ln 1}{x}=1$.
+
+\rubrique{Exemple}
+Déterminer les limites suivantes :
+\begin{enumerate}
+    \item $\lim_{x \to +\infty} (x\ln x-x^{2}+1)$
+    \item $\lim_{x \to 0^+} (x\ln x-x^{2}+1)$
+    \item $\lim_{x \to +\infty} \frac{x\ln x}{x^{2}+1}$
+\end{enumerate}
+
+\rubrique{Solution}
+\begin{enumerate}
+    \item $x\ln x-x^{2}+1=x^2\left(\frac{\ln x}{x}-1\right)+1$, donc la limite est $-\infty$.
+    \item $\lim_{x \to 0^+} x\ln x=0$, donc la limite est $1$.
+    \item $\frac{x\ln x}{x^{2}+1}=\frac{\ln x}{x}\times\frac{x^2}{x^2+1}$, donc la limite est $0\times 1=0$.
+\end{enumerate}
+
+\rubrique{Exercice d'application}
+Déterminer les limites suivantes :
+\begin{enumerate}
+    \item $\lim_{x \to +\infty} (x+1-\ln x)$
+    \item $\lim_{x \to +\infty} \frac{x}{2}\ln\left(1+\frac{1}{x}\right)$
+    \item $\lim_{x \to +\infty} \frac{\ln x}{\sqrt{x}}$
+    \item $\lim_{x \to 1^{+}} (x-1)\ln(x-1)$
+    \item $\lim_{x \to 1^{+}} \left[\frac{x}{x+1}-\ln(x+1)\right]$
+\end{enumerate}
+
+\subsubsection*{\titre{c. Limite d'une composée avec $\ln$}}
+Soit $u$ une fonction strictement positive. Pour étudier $\lim_{x \to a} \ln[u(x)]$ :
+\[
+\text{si }
+\begin{cases}
+\lim_{x \to a} u(x)=\ell\\[1mm]
+\lim_{X \to \ell} \ln X=\ell'
+\end{cases}
+\text{ alors } \lim_{x \to a} \ln[u(x)]=\ell'.
+\]
+
+\rubrique{Exemple}
+Calculer $\lim_{x \to +\infty} \ln\left(\frac{x^2}{2x^2 - 1}\right)$.
+
+\rubrique{Solution}
+En $+\infty$, la limite d'une fonction rationnelle est celle du quotient de ses termes de plus haut degré :
+\[
+\lim_{x \to +\infty} \frac{x^2}{2x^2 - 1} = \lim_{x \to +\infty} \frac{x^2}{2x^2} = \frac{1}{2}.
+\]
+Or $\lim_{X \to \frac{1}{2}} \ln X = \ln\frac{1}{2}$. Par composition :
+\[
+\lim_{x \to +\infty} \ln\left(\frac{x^2}{2x^2 - 1}\right) = \ln\frac{1}{2} = -\ln 2.
+\]
+
+\subsubsection*{\titre{d. Croissances comparées de $\ln x$ et $x^\alpha$}}
+Soit $\alpha$ un rationnel strictement positif. En $0^+$ et en $+\infty$, la puissance l'emporte sur le logarithme :
+\[
+\lim_{x \to 0^+} x^{\alpha} \ln x = 0 \qquad \text{et} \qquad \lim_{x \to +\infty} \frac{\ln x}{x^{\alpha}} = 0.
+\]
+
+\subsection*{\titre{2. Dérivée d'une fonction composée avec $\ln$}}
+Soient $u$ et $v$ deux fonctions dérivables sur un intervalle $I$.
+\begin{itemize}
+    \item Si $u>0$ sur $I$ : $\big[\ln u\big]' = \frac{u'}{u}$
+    \item Si $u$ ne s'annule pas sur $I$ : $\big[\ln |u|\big]' = \frac{u'}{u}$
+    \item Si $u>0$ et $v>0$ sur $I$ : $\left[\ln\left(\frac{u}{v}\right)\right]' = \frac{u'}{u} - \frac{v'}{v}$
+\end{itemize}
+\textbf{Conséquence :} si $u$ est dérivable et ne s'annule pas sur $I$, les primitives de $\dfrac{u'}{u}$ sur $I$ sont les fonctions $\ln|u|+k$, où $k\in\mathbb{R}$.
+
+\rubrique{Exemples}
+Déterminer la dérivée de chacune des fonctions suivantes :
+\begin{enumerate}
+    \item $f(x) = \frac{\ln(x^{2}+2x+9)}{x}$ \quad sur $\mathbb{R}^*$
+    \item $g(x) = \ln\left(\frac{x^{2}+2x+9}{x-2}\right)$ \quad sur $]2\;;+\infty[$
+\end{enumerate}
+
+\rubrique{Solution}
+\begin{enumerate}
+    \item $f'(x)=\frac{2x+2}{x(x^2+2x+9)}-\frac{\ln(x^2+2x+9)}{x^2}$
+    \item $g'(x)=\frac{2x+2}{x^2+2x+9}-\frac{1}{x-2}$
+\end{enumerate}
+
+\section*{\titre{III. Étude de la fonction $\ln$}}
+Soit $f$ la fonction définie par $f(x) = \ln x$. On a $D_f = ]0\;;+\infty[$.
+
+\subsection*{\titre{1. Limites aux bornes de $D_f$}}
+$\lim_{x \to 0^+} \ln x = -\infty$ : la droite d'équation $x = 0$ est asymptote verticale à la courbe $\mathcal{C}_f$.
+
+\smallskip
+$\lim_{x \to +\infty} \ln x = +\infty$.
+
+\subsection*{\titre{2. Dérivée et sens de variation}}
+La fonction $f$ est dérivable sur $]0\;;+\infty[$ et $f'(x) = \dfrac{1}{x}>0$. Donc $f$ est \textbf{strictement croissante} sur $]0\;;+\infty[$.
+
+\rubrique{Tableau de variation}
+\begin{center}
+\begin{tikzpicture}
+   \tkzTabInit[lgt=2,espcl=8]{$x$ /1, $f'(x)$ /1, $f(x)$ /2}{$0$, $+\infty$}
+   \tkzTabLine{d, +, }
+   \tkzTabVar{D- / $-\infty$, + / $+\infty$}
+   \tkzTabVal[draw]{1}{2}{0.35}{$1$}{$0$}
+   \tkzTabVal[draw]{1}{2}{0.65}{$e$}{$1$}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{\titre{3. Tangentes remarquables}}
+\begin{itemize}
+    \item Au point d'abscisse $1$ : $y=x-1$.
+    \item Au point d'abscisse $e$ : $y=\dfrac{x}{e}$.
+\end{itemize}
+
+\subsection*{\titre{4. Branche infinie et courbe}}
+On a $\lim_{x \to +\infty} \ln x=+\infty$ et $\lim_{x \to +\infty} \frac{\ln x}{x}=0$. Donc $\mathcal{C}_f$ admet en $+\infty$ une branche parabolique de direction $(Ox)$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle, xlabel={$x$}, ylabel={$y$},
+    xmin=-0.5, xmax=6.5, ymin=-3.5, ymax=2.5,
+    grid=major, grid style={dashed, gray!30},
+    width=10cm, height=7cm, samples=200, domain=0.03:6.2,
+    axis line style={-stealth, thick}]
+    \addplot[very thick, red] {ln(x)};
+    \node[red, above left] at (axis cs:5,1.6) {$\mathcal{C}_{\ln}$};
+    \addplot[only marks, mark=*, mark size=2pt, color=blue] coordinates {(1,0) (2.718,1)};
+    \draw[dashed, blue, thick] (axis cs:2.718,0) -- (axis cs:2.718,1) -- (axis cs:0,1);
+    \node[below right, blue] at (axis cs:1,0) {$1$};
+    \node[below, blue] at (axis cs:2.718,0) {$e$};
+    \node[left, blue] at (axis cs:0,1) {$1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\section*{\titre{IV. Applications}}
+\subsection*{\titre{1. Équations, inéquations et systèmes avec $\ln$}}
+\subsubsection*{\titre{a. Équations}}
+\begin{itemize}
+    \item On détermine l'ensemble de validité $D_v$.
+    \item On utilise les propriétés algébriques pour se ramener à $\ln a = \ln b \iff a = b$ (avec $a>0$ et $b>0$).
+    \item On résout l'équation $a = b$.
+    \item On ne retient que les solutions qui appartiennent à $D_v$.
+\end{itemize}
+
+\rubrique{Exemple}
+Résoudre dans $\mathbb{R}$ les équations suivantes :
+\begin{enumerate}
+    \item[a)] $\ln(x+1) = \ln(2x-1)$
+    \item[b)] $\ln(x+1) - \ln(2x+1) = \ln(2x-1)$
+\end{enumerate}
+
+\rubrique{Correction}
+\textbf{a)} $x+1>0$ et $2x-1>0$, donc $D_v = ]-1\;;+\infty[\,\cap \left]\frac12\;;+\infty\right[ = \left]\frac12\;;+\infty\right[$.
+Pour $x\in D_v$ : $x+1 = 2x-1 \iff x = 2$. Or $2\in D_v$, donc $S=\{2\}$.
+
+\medskip
+\textbf{b)} $x+1>0$, $2x+1>0$ et $2x-1>0$, donc $D_v=\left]\frac12\;;+\infty\right[$. Pour $x\in D_v$ :
+\[
+\ln\left(\frac{x+1}{2x+1}\right) = \ln(2x-1) \iff x+1 = (2x-1)(2x+1) \iff 4x^2 - x - 2 = 0.
+\]
+$\Delta = 33$, $x_1 = \frac{1-\sqrt{33}}{8} \notin D_v$ et $x_2 = \frac{1+\sqrt{33}}{8} \in D_v$. Donc $S = \left\{\frac{1+\sqrt{33}}{8}\right\}$.
+
+\subsubsection*{\titre{b. Inéquations}}
+\begin{itemize}
+    \item On détermine l'ensemble de validité $D_v$.
+    \item Comme $\ln$ est \textbf{strictement croissante}, pour $a>0$ et $b>0$ :
+    \[
+    \ln a \leq \ln b \iff a \leq b \qquad \text{et} \qquad \ln a \geq \ln b \iff a \geq b.
+    \]
+    \item On résout l'inéquation obtenue.
+    \item On prend l'intersection de l'ensemble trouvé avec $D_v$.
+\end{itemize}
+
+\rubrique{Exemple}
+Résoudre dans $\mathbb{R}$ les inéquations suivantes :
+\begin{enumerate}
+    \item[a)] $\ln(x-4) \geq \ln(2x+4)$
+    \item[b)] $\ln(x-1) \leq \ln(5x+5) - \ln(x-1)$
+\end{enumerate}
+
+\rubrique{Correction}
+\textbf{a)} $x-4>0$ et $2x+4>0$, donc $D_v=]4\;;+\infty[$. Pour $x\in D_v$ :
+$x-4 \geq 2x+4 \iff x \leq -8$.
+Donc $S = \,]-\infty\;;-8]\,\cap\,]4\;;+\infty[\, = \emptyset$.
+
+\medskip
+\textbf{b)} $x-1>0$ et $5x+5>0$, donc $D_v=]1\;;+\infty[$. Pour $x\in D_v$ :
+\[
+2\ln(x-1) \leq \ln(5x+5) \iff (x-1)^2 \leq 5x+5 \iff x^2 - 7x - 4 \leq 0.
+\]
+$\Delta = 65$ ; les racines sont $x' = \frac{7-\sqrt{65}}{2}$ et $x'' = \frac{7+\sqrt{65}}{2}$. Le trinôme est négatif ou nul sur $[x'\;;x'']$. En prenant l'intersection avec $D_v$ :
+\[
+S = \left]1\;;\frac{7+\sqrt{65}}{2}\right].
+\]
+
+\subsubsection*{\titre{c. Systèmes d'équations avec $\ln$}}
+On détermine l'ensemble de validité, puis on utilise les propriétés de $\ln$ ou le changement de variables $X = \ln x$ et $Y = \ln y$.
+
+\rubrique{Exemple 1}
+Résoudre dans $\mathbb{R}^2$ :
+$\begin{cases} x + y = 7 \\ \ln x + \ln y = \ln 12 \end{cases}$
+
+\rubrique{Correction}
+$D_v = \,]0\;;+\infty[^2$. Pour $(x,y)\in D_v$, le système équivaut à
+$\begin{cases} x + y = 7 \\ xy = 12 \end{cases}$.
+Les réels $x$ et $y$ sont les solutions de $t^2 - 7t + 12 = 0$, soit $3$ et $4$. Donc $S = \{(3\,;4),(4\,;3)\}$.
+
+\rubrique{Exemple 2}
+Résoudre dans $\mathbb{R}^2$ :
+$\begin{cases} 2\ln x + 3\ln y = 7 \\ \ln x - \ln y = 1 \end{cases}$
+
+\rubrique{Correction}
+$D_v = \,]0\;;+\infty[^2$. En posant $X=\ln x$ et $Y=\ln y$ :
+$\begin{cases} 2X+3Y=7 \\ X-Y=1 \end{cases}$.
+On trouve $X=2$ et $Y=1$, donc $x=e^2$ et $y=e$ (les solutions de $\ln x=2$ et $\ln y=1$). Ainsi $S=\{(e^2\,;e)\}$.
+
+\end{document}
