@@ -1,0 +1,494 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==========================================
+% 1. ENCODAGE ET POLICES (FONTS)
+% ==========================================
+\usepackage[T1]{fontenc}   % Encodage des polices de sortie pour la gestion des accents
+\usepackage{times}        % Police Times New Roman pour le texte
+\usepackage{lmodern}      % Police Latin Modern améliorée
+\usepackage{pifont}       % Symboles et caractères spéciaux (ex: \ding{45})
+
+% ==========================================
+% 2. DISPOSITION DE LA PAGE ET EN-TÊTES/PIEDS DE PAGE
+% ==========================================
+\usepackage[left=1cm, right=1cm, top=1cm, bottom=1.7cm]{geometry} % Configuration des marges
+\usepackage{fancyhdr}     % Personnalisation des en-têtes et pieds de page
+\usepackage{lastpage}     % Accès au numéro de la dernière page pour "page X/Y"
+\usepackage{multicol}     % Gestion de la mise en page sur plusieurs colonnes
+
+% Configuration du style des pieds de page
+\pagestyle{fancy}
+\fancyhf{} % Réinitialise les en-têtes et pieds de page
+\renewcommand{\headrulewidth}{0pt}  % Pas de ligne sous l'en-tête
+\renewcommand{\footrulewidth}{1pt}  % Ligne au-dessus du pied de page
+\renewcommand{\footruleskip}{10pt}  % Espacement de la ligne de pied de page
+
+%\fancyfoot[L]{\color{blue}\ding{45}\ \textbf{Prof: M. Diatta}} % Pied de page gauche
+%\fancyfoot[R]{\color{blue}\ding{45}\ \textbf{2026}}        % Pied de page droit
+\cfoot{\color{blue}\bfseries Page \thepage\ / \pageref{LastPage}} % Numérotation centrale (Page X / Y)
+
+% ==========================================
+% 3. MATHÉMATIQUES ET SYSTÈMES
+% ==========================================
+\usepackage{amsmath}     % Environnements et commandes mathématiques de base
+\usepackage{amssymb}     % Symboles mathématiques avancés
+\usepackage{mathrsfs}    % Police calligraphique mathématique (\mathscr)
+
+% Force l'affichage grand format (displaystyle) pour les formules intégrées au texte
+\everymath{\displaystyle}
+
+% ==========================================
+% 4. TABLEAUX ET FIGURES
+% ==========================================
+\usepackage{array}       % Amélioration du traitement des tableaux
+\usepackage{multirow}    % Fusion de cellules sur plusieurs lignes
+\usepackage{float}        % Contrôle avancé du placement des figures ([H])
+\usepackage{varwidth}    % Ajustement automatique de la largeur des boîtes
+
+% ==========================================
+% 5. LISTES ET PUCES PERSONNALISÉES
+% ==========================================
+\usepackage{enumitem}    % Personnalisation avancée des listes à puces et numérotées
+
+% Styles TikZ pour puces circulaires et carrées
+\newcommand\circitem[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, draw=gray, fill=red!55, minimum size=1.2em, inner sep=0] (char) {#1};
+  }%
+}
+\newcommand\boxitem[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[fill=cyan, minimum size=1.2em, inner sep=0] (char) {#1};
+  }%
+}
+
+% Application aux niveaux 1 et 2 des listes numérotées
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+% ==========================================
+% 6. GRAPHISMES, TIKZ ET TABLEAUX DE VARIATION
+% ==========================================
+\usepackage{tikz}        % Moteur de dessin vectoriel
+\usetikzlibrary{patterns, trees} % Extensions TikZ :
+                                 % - patterns : motifs de hachures et remplissages
+                                 % - trees : réalisation d'arbres de dénombrement/probabilités
+
+\usepackage{tkz-tab}     % Tableaux de variations et de signes mathématiques
+
+% ==========================================
+% 7. BOÎTES ET ENCADRÉS (TCOLORBOX)
+% ==========================================
+\usepackage[most]{tcolorbox} % Boîtes encadrées stylisées
+\tcbuselibrary{skins, hooks} % Extensions graphiques (skins) et accroches d'actions (hooks)
+
+% Environnement de boîte personnalisée pour les exemples
+\newtcolorbox{exa}[2][]{
+  enhanced, breakable,
+  before skip=2mm, after skip=5mm,
+  colback=yellow!20!white, colframe=black!20!blue, boxrule=0.5mm,
+  attach boxed title to top left={xshift=0.6cm, yshift*=1mm-\tcboxedtitleheight},
+  fonttitle=\bfseries,
+  title={#2}, #1,
+  boxed title style={
+    frame code={
+      \path[fill=tcbcolback!30!black]
+        ([yshift=-1mm, xshift=-1mm]frame.north west)
+        arc[start angle=0, end angle=180, radius=1mm]
+        ([yshift=-1mm, xshift=1mm]frame.north east)
+        arc[start angle=180, end angle=0, radius=1mm];
+      \path[left color=tcbcolback!60!black, right color=tcbcolback!60!black, middle color=tcbcolback!80!black]
+        ([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+        [rounded corners=1mm]-- ([xshift=1mm, yshift=-1mm]frame.north east)
+        -- (frame.south east) -- (frame.south west)
+        -- ([xshift=-1mm, yshift=-1mm]frame.north west)
+        [sharp corners]-- cycle;
+    },
+    interior engine=empty,
+  },
+  interior style={top color=yellow!5}
+}
+
+% ==========================================
+% 8. ARRIÈRE-PLAN ET FILIGRANE (WATERMARK)
+% ==========================================
+\usepackage{eso-pic}     % Ajout d'éléments en arrière-plan des pages
+
+% Filigrane "PGB" centré sur chaque page
+\AddToShipoutPicture{
+  \AtTextCenter{%
+    \makebox[0pt]{\rotatebox{50}{\textcolor[gray]{0.6}{\fontsize{1.5cm}{1.5cm}\selectfont maths-mes-maths}}}
+  }
+}
+
+% ==========================================
+% 9. COMPTEURS ET COMMANDES DE COURS
+% ==========================================
+% Compteur et commande pour la numérotation des exercices
+\newcounter{exercice}
+\renewcommand{\theexercice}{\arabic{exercice}}
+\newcommand{\exo}{\refstepcounter{exercice}\textbf{Exercice \theexercice}\ }
+
+% ==========================================
+% 10. HYPERLIENS ET INTERACTIVITÉ
+% ==========================================
+% Chargé en tout dernier pour éviter les conflits de redéfinition de commandes
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\begin{document}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand{\arrayrulewidth}{1.2pt}
+\begin{tcolorbox}[
+    colback=white,
+    colframe=blue!60!black,
+    boxrule=0.8pt,
+    arc=3pt,
+    left=3mm, right=3mm, top=2.5mm, bottom=2.5mm
+]
+    \begin{center}
+        \textbf{\large Lycée de Diattacounda} \hfill \textbf{A.S. : 2026/2027} \\[1mm]
+        \textbf{Mathématiques} $\bullet$ \textbf{Niveau : TS2} \hfill \textbf{Date : 10/12/2026} \\[2mm]
+        \rule{0.8\linewidth}{0.4pt} \\[1.5mm]
+        {\Large\bfseries\sffamily TD : Limites Ln Expo}
+    \end{center}
+\end{tcolorbox}
+\vspace{4mm}
+
+\fbox{\textbf{\exo}} Déterminer les limites suivantes :
+
+\begin{multicols}{3}
+\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+\begin{enumerate}
+\item $\lim_{x \to +\infty} \ln(x+2)$
+\item $ \lim_{x \to 0} (\ln x)^2 $
+\item $ \lim_{x \to 0} \frac{1}{\ln x} $
+\item $ \lim_{x \to +\infty} \ln(x^2 + x + 1) $ 
+\item $ \lim_{x \to -\infty} \ln(x^2 + x + 1) $
+
+
+
+\item $ \lim\limits_{x \to +\infty} \ln\left[ \frac{x+1}{x^2 + x + 1}\right]$
+\item $ \lim\limits_{x \to 1^+} \ln\left[ \frac{x+2}{x-1}\right]  $
+\item $ \lim\limits_{x \to +\infty} \frac{\ln(x+2)}{\ln(x+1)} $
+\item $ \lim\limits_{x \to 0^+} \frac{\ln x+2}{\ln x+1} $
+\item $ \lim\limits_{x \to +\infty} \frac{\ln x}{\sqrt{x}} $
+
+
+\item $ \lim\limits_{x \to +\infty} \frac{\ln x}{x^2} $
+\item $ \lim\limits_{x \to +\infty} (\ln x - \sqrt{x}) $
+\item $ \lim\limits_{x \to 0^+} x^2 \ln x $
+\item $ \lim\limits_{x \to 0^+} \sqrt{x} \ln x $
+\item $ \lim\limits_{x \to +\infty} (\ln x - 2x) $
+
+\item $ \lim\limits_{x \to +\infty} \frac{\ln(x^2 + 1)}{\ln(x+1)} $ 
+\item $ \lim\limits_{x \to 0} \frac{\ln(1 + 2x)}{x} $
+\item $ \lim\limits_{x \to 0} \frac{\ln(1 + x^2)}{x} $
+\item $ \lim\limits_{x \to -\infty} \frac{\ln(1 + e^x)}{e^x} $
+\item $ \lim\limits_{x \to 0} e^x \ln x $
+
+ 
+\item $ \lim\limits_{x \to -\infty} \frac{\ln(1 + e^x)}{x} $
+\item $ \lim\limits_{x \to +\infty} \frac{\ln(1 + e^x)}{x} $
+\item $ \lim\limits_{x \to 0} \frac{\ln(1 + x^2)}{3x} $
+\item $ \lim\limits_{x \to 0} \frac{\ln(e^x - 1)}{x} $
+\item $ \lim\limits_{x \to 0^+} \frac{2\ln^2 x}{x} $
+
+
+
+\item $\lim\limits_{x \to 0} \frac{2x + 1}{x} \ln x $
+\item $ \lim\limits_{x \to +\infty} \frac{2x + 1}{x} \ln x  $
+\item $ \lim\limits_{x \to 0} \frac{\ln x - 1}{2x} $
+\item $ \lim\limits_{x \to +\infty} \frac{\ln x - 1}{2x} $
+\item $ \lim\limits_{x \to 2^+} \ln(2 - x)$
+
+
+\item $ \lim\limits_{x \to +\infty} \ln(x^2 - 2x) $
+\item $ \lim\limits_{x \to -\infty} \ln(x^2 + 4x) $
+\item $ \lim\limits_{x \to 0} \ln\left(\frac{2x - 1}{x - 2}\right) $
+\item $ \lim\limits_{x \to 0^+} \ln\left(\frac{1 + x}{x}\right) $
+
+
+
+\item $ \lim\limits_{x \to +\infty} \ln\left(\frac{1 - x}{-x - 1}\right) $
+\item $ \lim\limits_{x \to -\infty} \ln\left(\frac{x^3 + x}{-2x^2 - 1}\right) $
+\item $ \lim\limits_{x \to 0^+} \ln|x^2 + x| $
+\item $ \lim\limits_{x \to 0^-} \ln|x^2 + x| $
+
+\item $ \lim\limits_{x \to 1} \ln|x^2 - 1| $
+\item $ \lim\limits_{x \to +\infty} \ln|x^2 - 1| $
+\item $ \lim\limits_{x \to +\infty} \frac{2x - 1}{x \ln x - x} $
+\item $ \lim\limits_{x \to 0^+} \frac{2x - 1}{x \ln x + x} $
+\item $ \lim\limits_{x \to +\infty} \frac{-1}{x^2 \ln x} $
+
+\item $ \lim\limits_{x \to 0^+} \frac{2\ln x - 3}{3\ln x + 1} $
+\item $ \lim\limits_{x \to +\infty} \frac{2\ln x - 3}{3\ln x + 1} $
+\item $ \lim\limits_{x \to 0^+} \frac{\ln x - 3x}{2\ln x + x} $
+\item $ \lim\limits_{x \to +\infty} \frac{\ln x - 3x}{2\ln x + x} $
+\item $ \lim\limits_{x \to 0^+} \frac{-1}{x^2 \ln x} $
+
+
+\item $ \lim\limits_{x \to +\infty} x - \ln x $
+\item $ \lim\limits_{x \to +\infty} \frac{1 - \ln x}{x} $ 
+\item $ \lim\limits_{x \to 0^+} \frac{1 - \ln x}{x} $
+\item $ \lim\limits_{x \to +\infty} x \ln x - x $ 
+\item $ \lim\limits_{x \to 0} x \ln x - \ln x $
+
+\item $ \lim\limits_{x \to 0^+} x^n \ln^2 x $
+\item $ \lim\limits_{x \to 0^+} x (\ln x - 1) $ 
+\item $ \lim\limits_{x \to +\infty} \frac{\ln(x^2)}{x} $
+\item $ \lim\limits_{x \to +\infty} \frac{(x - 1) \ln x}{x} $
+\item $ \lim\limits_{x \to 0^+} \frac{(x - 1) \ln x}{x} $
+
+\item $ \lim\limits_{x \to +\infty} x \ln\left(\frac{x+1}{x-1}\right) $ 
+\item $ \lim\limits_{x \to +\infty} x \ln\left(\frac{2x+1}{2x+3}\right) $ 
+\item $ \lim\limits_{x \to -\infty} \frac{\ln(x^2)}{x} $
+\item $ \lim\limits_{x \to 0^+} \left(\ln x + \frac{1}{\ln x}\right) $
+
+
+\item $ \lim\limits_{x \to +\infty} \frac{x^2}{x-1} - \ln(x) $ 
+\item $ \lim\limits_{x \to 0^+} x \ln^2 x $ 
+\item $ \lim\limits_{x \to 0^+} \sqrt{x} \ln\left(\frac{x+1}{x}\right) $ 
+\item $ \lim\limits_{x \to 0^+} x^3 \ln x $
+
+
+\item $ \lim\limits_{x \to 0} \frac{\ln x - \ln 2}{x-2} $
+\item $ \lim\limits_{x \to 0} \frac{\ln(a+x) - \ln a}{x} $
+\item $ \lim\limits_{x \to 0} \frac{\ln x - 2}{\ln x + 1} $ 
+\item $ \lim\limits_{x \to 0^+} \tan x \ln x $ 
+\item $ \lim\limits_{x \to \frac{\pi}{4}} \frac{\ln(\tan x)}{\sin x - \cos x} $
+
+\item $ \lim\limits_{x \to 0^+} \frac{\ln(\cos x)}{x^2} $
+\item $ \lim\limits_{x \to +\infty} \frac{x \ln x}{x+1} $ 
+\item $ \lim\limits_{x \to +\infty} x \ln\left(1 + \frac{1}{x}\right) $ 
+\item $ \lim\limits_{x \to +\infty} \frac{\ln(1+x)}{1+x^2} $
+\item $ \lim\limits_{x \to +\infty} \frac{x \ln x}{x+1} $
+
+\item $ \lim\limits_{x \to 0^+} \frac{\ln x}{1 - \ln x} $
+\item $ \lim\limits_{x \to +\infty} \frac{\ln x}{1 - \ln x} $ 
+\item $ \lim\limits_{x \to 0^+} \frac{1}{x^2}\ln\left(\frac{1 - x^2}{\cos x}\right) $
+\item $ \lim\limits_{x \to 1} -x + \ln\left|\frac{x}{x-1}\right| $
+
+\item $ \lim\limits_{x \to 1} -x + \ln\left|\frac{x}{x-1}\right| $ 
+\item $ \lim\limits_{x \to -\infty} -x + \ln\left|\frac{x}{x-1}\right| $
+\item $ \lim\limits_{x \to +\infty} -x + \ln\left|\frac{x}{x-1}\right| $
+\item $ \lim\limits_{x \to +\infty} x \ln\left|\frac{x+1}{x-1}\right| $
+
+\item $ \lim\limits_{x \to -\infty} \frac{\ln\sqrt{x^2 - 1}}{x^2 - 1} $
+\item $ \lim\limits_{x \to 1} \frac{\ln(x^2 - 2x + 2)}{(x-1)^2} $
+\item $ \lim\limits_{x \to 0} \frac{\ln(1+\sqrt{x})}{1-\sqrt{x+1}} $ 
+\item $ \lim\limits_{x \to +\infty} \left(\ln x + \frac{1}{\ln x}\right) $
+
+\item $ \lim\limits_{x \to 0^+} \frac{\ln x}{1+x^2} $ 
+\item $ \lim\limits_{x \to +\infty} \frac{\ln x}{1+x^2} $
+\item $ \lim\limits_{x \to +\infty} \frac{x^3}{\ln x} $ 
+\item $ \lim\limits_{x \to +\infty} \frac{\ln(1+\ln x)}{x} $
+\item $ \lim\limits_{x \to +\infty} x \ln x - \ln x $
+ 
+
+\item $ \lim\limits_{x \to +\infty} \sqrt{x} \ln(x) $ 
+\item $ \lim\limits_{x \to 0} \frac{x}{\ln(1+\sin x)} $
+\item $ \lim\limits_{x \to 0} \frac{\ln(1+2x)}{\tan x} $
+\item $ \lim\limits_{x \to +\infty} \frac{\ln x}{x-1} $
+\item $ \lim\limits_{x \to 1} \frac{\ln x}{x-1} $
+
+\end{enumerate}
+
+\end{multicols}
+
+
+\fbox{\textbf{\exo}} Déterminer les limites suivantes :
+
+
+\begin{multicols}{3}
+\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+\begin{enumerate}
+
+% --- Comportement à l'infini ---
+\item $\displaystyle \lim_{x \to +\infty} e^x$
+\item $\displaystyle \lim_{x \to -\infty} e^x$
+
+\item $\displaystyle \lim_{x \to +\infty} \frac{e^x}{x}$
+\item $\displaystyle \lim_{x \to +\infty} \frac{e^x}{x^3}$
+
+\item $\displaystyle \lim_{x \to +\infty} x e^{-x}$
+\item $\displaystyle \lim_{x \to +\infty} x^2 e^{-x}$
+
+\item $\displaystyle \lim_{x \to +\infty} \frac{e^{2x}}{e^x + 1}$
+\item $\displaystyle \lim_{x \to +\infty} \frac{e^{3x} + e^x}{e^{3x} - 2}$
+
+\item $\displaystyle \lim_{x \to -\infty} e^{2x}$
+\item $\displaystyle \lim_{x \to -\infty} \frac{e^x}{1 + e^x}$
+
+
+% --- Comparaisons exponentielles ---
+\item $\displaystyle \lim_{x \to +\infty} \frac{e^{x+2}}{e^x}$
+\item $\displaystyle \lim_{x \to +\infty} \frac{e^{2x}}{e^{x-1}}$
+
+\item $\displaystyle \lim_{x \to +\infty} \left(e^{x+1} - e^x\right)$
+\item $\displaystyle \lim_{x \to +\infty} \left(e^{2x} - e^x\right)$
+
+
+% --- Voisinage de 0 ---
+\item $\displaystyle \lim_{x \to 0} \frac{e^x - 1}{x}$
+\item $\displaystyle \lim_{x \to 0} \frac{e^{2x} - 1}{x}$
+
+\item $\displaystyle \lim_{x \to 0} \frac{e^x - e^{-x}}{x}$
+\item $\displaystyle \lim_{x \to 0} \frac{e^x - 1 - x}{x^2}$
+
+\item $\displaystyle \lim_{x \to 0} \frac{e^{3x} - 1 - 3x}{x^2}$
+
+
+% --- Limites mixtes ---
+\item $\displaystyle \lim_{x \to +\infty} \frac{x + e^x}{e^x}$
+\item $\displaystyle \lim_{x \to +\infty} \frac{e^x - x}{e^x}$
+
+\item $\displaystyle \lim_{x \to -\infty} \left(x e^x\right)$
+\item $\displaystyle \lim_{x \to -\infty} \frac{x}{e^{-x}}$
+
+\end{enumerate}
+
+\end{multicols}
+
+\fbox{\textbf{\exo}}Calculer les limites suivantes :
+
+\begin{multicols}{3}
+\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+
+\begin{enumerate}
+\item $\displaystyle \lim_{x \to +\infty} \frac{\ln(1+e^x)}{x}$
+
+\item $\displaystyle \lim_{x \to +\infty} \ln\!\left(1 + e^{-x}\right)$
+
+\item $\displaystyle \lim_{x \to +\infty} \left(\ln(e^x + x) - x\right)$
+
+\item $\displaystyle \lim_{x \to 0^+} x \ln x$
+
+\item $\displaystyle \lim_{x \to 0} \frac{\ln(1+e^x) - \ln 2}{x}$
+
+\item $\displaystyle \lim_{x \to +\infty} \frac{\ln x}{e^x}$
+
+\end{enumerate}
+
+\end{multicols}
+
+\fbox{\textbf{\exo}} Déterminer les ensembles de définition des fonctions données.
+
+\begin{multicols}{3}
+\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+
+\begin{enumerate}
+  \item $f(x)=\ln(3x-5)$
+  \item $f(x)=\ln(7-4x)$
+  \item $f(x)=\ln|3x-5|$
+  \item $f(x)=\ln x^{2}$
+  \item $f(x)=\ln\left(3x^{3}+x^{2}-4\right)$
+  \item $f(x)=\ln\left(1+\dfrac{1}{x}\right)$
+  \item $f(x)=\ln\left|\dfrac{x+1}{x^{2}+x-2}\right|$
+  \item $f(x)=\left(\dfrac{1}{\ln x}\right)^{2}$
+\end{enumerate}
+
+\end{multicols}
+
+\fbox{\textbf{\exo}} Déterminer les fonctions dérivées des fonctions suivantes :
+
+\begin{multicols}{3}
+\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+
+\begin{enumerate}
+  \item $f(x)=\ln\left(x^{2}-5\right)$
+  \item $f(x)=\ln(6-8x)$
+  \item $f(x)=\ln|-2x+5|$
+  \item $f(x)=\ln\left(\dfrac{2x-3}{5x-3}\right)$
+  \item $f(x)=\ln(3x-5)^{2}$
+  \item $f(x)=\ln\left(3x^{3}+x^{2}-4\right)$
+  \item $f(x)=\ln\left(1+\dfrac{1}{x}\right)$
+  \item $f(x)=\ln\left|\dfrac{x+1}{x^{2}+x-2}\right|$
+  \item $f(x)=\left(\dfrac{1}{\ln x}\right)^{2}$
+  \item $f(x)=x\ln x$
+  \item $f(x)=\dfrac{2-\ln x}{\ln x}$
+  \item $f(x)=\ln\left|\ln x\right|$
+  \item $f(x)=\sqrt{\ln x}$
+  \item $f(x)=\sqrt{x\ln x}$
+  \item $f(x)=\dfrac{x^{2}-3}{x\ln x}$
+\end{enumerate}
+
+\end{multicols}
+
+\fbox{\textbf{\exo}} 
+
+\begin{enumerate}
+\item Résoudre les équations et inéquations suivantes :
+\begin{multicols}{2}
+\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+\begin{enumerate}
+    \item $\ln(2x-3)=\ln 2$
+    \item $\ln\left(x^{2}-3x-2\right)=0$
+    \item $\ln x+\ln(2x+5)=\ln 3$
+    \item $2(\ln x)^{2}+5\ln x-3=0$
+    \item $\left(\ln(x-1)\right)^{2}-\ln(x-1)-6=0$
+    \item $\ln(2x-5)>1$
+    \item $\ln(2x+1)\leq\ln(x+3)$
+    \item $\ln(2-x)+\ln(x+4)\geq\ln(3x+2)$
+    \item $-2(\ln x)^{2}-5\ln x+3>0$
+\end{enumerate}
+\end{multicols}
+\item Résoudre dans $\mathbb{R}^{2}$ :
+\begin{multicols}{3}
+\setlength{\columnseprule}{0.1mm} % La largeur de la ligne verticale entre les colonnes
+\begin{enumerate}
+    \item $\begin{cases} \ln x+3\ln y=1\\ 9\ln x-6\ln y=20 \end{cases}$
+    \item $\begin{cases} 3\ln x-4\ln y=-6\\ \ln\left(x^{2}\right)+\ln y=7 \end{cases}$
+    \item $\begin{cases} x+y=25\\ \ln x+\ln y=2\ln 12 \end{cases}$
+    \item $\begin{cases} 2\ln x+\ln y=1\\ 5\ln x+3\ln y=4 \end{cases}$
+  \item $\begin{cases} x^{2}+y^{2}=10\\ \ln x+\ln y=\ln 3 \end{cases}$
+  \item $\begin{cases} \ln x\,\ln y=-15\\ \ln(xy)=-2 \end{cases}$
+  \item $\begin{cases} \ln\left(x^{2}y^{3}\right)=-4\\ \ln\left(\dfrac{x^{3}}{y^{4}}\right)=11 \end{cases}$
+  \end{enumerate}
+\end{multicols}
+ \item Soit $P(x)=2x^{3}-3x^{2}-3x+2$.
+  \begin{enumerate}
+    \item Calculer $P(1)$ en déduire une factorisation complète de $P(x)$.
+    \item Résoudre $2(\ln x)^{3}-3(\ln x)^{2}-3\ln x+2=0$ puis $2(\ln x)^{3}-3(\ln x)^{2}-3\ln x+2>0$.
+  \end{enumerate} 
+\end{enumerate}
+
+
+\fbox{\textbf{\exo}} 
+
+\begin{enumerate}
+  \item Montrer, en appliquant les inégalités des accroissements finis à la fonction $x\mapsto\ln x$, que, pour tout $x>0$ :
+  \[
+    \dfrac{1}{x+1}\leq \ln(x+1)-\ln x\leq \dfrac{1}{x}\qquad \textbf{(1)}
+  \]
+
+  \item On considère les suites $(U_n)$ et $(V_n)$ définies, pour $n\geq 1$, par :
+  \[
+    U_n=1+\dfrac{1}{2}+\dfrac{1}{3}+\cdots+\dfrac{1}{n}
+    \quad\text{et}\quad
+    V_n=\dfrac{1}{n+1}+\dfrac{1}{n+2}+\dfrac{1}{n+3}+\cdots+\dfrac{1}{2n}
+  \]
+  \begin{enumerate}
+    \item Montrer, en utilisant l'encadrement \textbf{(1)}, que, pour tout $n\geq 1$ :\\ $U_n\geq \ln(n+1)$ et $\ln\left(\dfrac{2n+1}{n+1}\right)\leq V_n\leq \ln 2$.
+    \item En déduire le comportement à l'infini des suites $(U_n)$ et $(V_n)$.
+  \end{enumerate}
+\end{enumerate}
+
+\fbox{\textbf{\exo}} 
+
+On pose, pour tout $x$ de $\mathbb{R}$, $P(x)=2x^{3}-x^{2}-5x-2$.
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Vérifier que $P(-1)=0$.
+    \item Écrire $P(x)$ sous la forme d'un produit de trois facteurs du premier degré.
+    \item En déduire la résolution dans $\mathbb{R}$ de l'inéquation $P(x)\leq 0$.
+  \end{enumerate}
+
+  \item En utilisant les résultats de la question 1), résoudre dans $\mathbb{R}$ les inéquations suivantes :
+  \begin{enumerate}
+    \item $2(\ln x)^{3}-(\ln x)^{2}-5\ln x-2\leq 0$
+    \item $2\ln x+\ln(2x-1)\leq \ln(5x+2)$
+  \end{enumerate}
+\end{enumerate}
+
+\end{document}
