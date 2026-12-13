@@ -1,0 +1,385 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage{lmodern}           % Police Latin Modern
+\usepackage{times}             % Police Times (à supprimer si tu préfères Latin Modern)
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc}
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+\setulcolor{#1}\ul{#2}\setulcolor{black}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\refstepcounter{exemple}
+\textbf{\textcolor{orange}{Exemple \theexemple : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.6}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Barycentre}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erS2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{I. Barycentre de trois points}
+
+\subsection*{1. Activité}
+
+Soit $A$, $B$ et $C$ trois points non alignés. Les points $I$ et $J$ sont des milieux respectifs des segments $[AB]$ et $[BC]$. On définit le point $K$ par $\overrightarrow{AK} = 3\overrightarrow{AC}$.
+
+\begin{enumerate}
+    \item Écrire $K$ comme barycentre des points $A$ et $C$ affectés de leurs coefficients.
+    \item En déduire que les points $B$, $J$ et $K$ sont alignés.
+\end{enumerate}
+
+\subsection*{2. Définition}
+
+Soit $A$, $B$ et $C$ trois points du plan, $\alpha$, $\beta$ et $\gamma$ trois nombres réels tels que $\alpha + \beta + \gamma \neq 0$.
+
+On appelle barycentre du système des points pondérés $\{(A, \alpha), (B, \beta), (C, \gamma)\}$ l'unique point $G$ du plan vérifiant :
+\[
+\alpha\overrightarrow{GA} + \beta\overrightarrow{GB} + \gamma\overrightarrow{GC} = \overrightarrow{0}
+\]
+
+\paragraph{Exemples :}
+\begin{itemize}
+    \item Soit le système \{(A, -3), (B, 1), (C, 4)\}. Comme $-3 + 1 + 4 = 2 \neq 0$, le barycentre existe et est unique.
+    \item Soit le système \{(A, 2), (B, -3), (C, 1)\}. Comme $2 - 3 + 1 = 0$, le barycentre de ce système n'existe pas.
+\end{itemize}
+
+\subsection*{3. Propriétés}
+
+Soit $G$ le barycentre du système $\{(A, \alpha), (B, \beta), (C, \gamma)\}$ avec $\alpha + \beta + \gamma \neq 0$.
+
+\paragraph{P1 : Isobarycentre (Centre de gravité)}
+Si $\alpha = \beta = \gamma$, alors $G$ est appelé l'isobarycentre des points $A$, $B$ et $C$. C'est le centre de gravité du triangle $ABC$.
+\[
+\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} = \overrightarrow{0}
+\]
+
+\paragraph{P2 : Homogénéité}
+Pour tout réel $k \neq 0$, si $G = \text{bary}\{(A, \alpha), (B, \beta), (C, \gamma)\}$, alors :
+\[
+G = \text{bary}\{(A, k\alpha), (B, k\beta), (C, k\gamma)\}
+\]
+
+\paragraph{P3 : Barycentre partiel (Associativité)}
+Si $\alpha + \beta \neq 0$ et $I = \text{bary}\{(A, \alpha), (B, \beta)\}$, alors $G$ est le barycentre de $\{(I, \alpha + \beta), (C, \gamma)\}$, soit :
+\[
+(\alpha + \beta)\overrightarrow{GI} + \gamma\overrightarrow{GC} = \overrightarrow{0}
+\]
+
+\paragraph{P4 : Réduction vectorielle}
+Pour tout point $M$ du plan on a :
+\[
+\alpha\overrightarrow{MA} + \beta\overrightarrow{MB} + \gamma\overrightarrow{MC} = (\alpha + \beta + \gamma)\overrightarrow{MG}
+\]
+
+\paragraph{Remarque :}
+Si $\alpha + \beta + \gamma = 0$ alors $\alpha\overrightarrow{MA} + \beta\overrightarrow{MB} + \gamma\overrightarrow{MC}$ est indépendant du point $M$.
+
+\paragraph{P5 : Coordonnées cartésiennes}
+Dans un repère $(O, \vec{i}, \vec{j})$, les coordonnées $(x_G, y_G)$ de $G$ sont définies par :
+\[
+x_G = \frac{\alpha x_A + \beta x_B + \gamma x_C}{\alpha + \beta + \gamma} \quad \text{et} \quad y_G = \frac{\alpha y_A + \beta y_B + \gamma y_C}{\alpha + \beta + \gamma}
+\]
+
+\paragraph{Application :}
+Soit $G = \text{bary}\{(A, 2), (B, 1), (C, 1)\}$.
+
+\begin{enumerate}
+    \item Construire les points $I = \text{bary}\{(B, 1), (C, 1)\}$, $J = \text{bary}\{(A, 2), (C, 1)\}$ et $K = \text{bary}\{(A, 2), (B, 1)\}$.
+    \item Montrer que les droites $(AI)$, $(BJ)$ et $(CK)$ sont concourantes en un point que l'on déterminera.
+    \item Déterminer et construire l'ensemble des points $M$ du plan tels que :
+    \[
+    \|2\overrightarrow{MA} + \overrightarrow{MB} + \overrightarrow{MC}\| = \|\overrightarrow{MB} - \overrightarrow{MC}\|
+    \]
+\end{enumerate}
+
+\section*{II. Barycentre de quatre points}
+
+\subsection*{1. Activité : Construction du barycentre de 4 points par deux méthodes différentes}
+
+Construire le point $G = \text{bary}\{(A, 2), (B, 3), (C, -1), (D, 4)\}$ avec $ABCD$ un quadrilatère.
+
+\begin{itemize}
+    \item[\textbf{---}] \textbf{1\textsuperscript{ère} méthode :} En utilisant directement les relations vectorielles ou des barycentres successifs de deux ou trois points.
+    \item[\textbf{---}] \textbf{2\textsuperscript{ème} méthode (Barycentre partiel) :} Soit $I = \text{bary}\{(A, 2), (B, 3)\}$ et $J = \text{bary}\{(C, -1), (D, 4)\}$. Alors $G = \text{bary}\{(I, 5), (J, 3)\}$.
+\end{itemize}
+
+\subsection*{2. Définition}
+
+Soit $A$, $B$, $C$ et $D$ quatre points du plan, $\alpha$, $\beta$, $\gamma$ et $\delta$ quatre nombres réels tels que $\alpha + \beta + \gamma + \delta \neq 0$. L'unique point $G$ vérifiant l'égalité suivante est appelé barycentre du système pondéré $\{(A, \alpha), (B, \beta), (C, \gamma), (D, \delta)\}$:
+\[
+\alpha\overrightarrow{GA} + \beta\overrightarrow{GB} + \gamma\overrightarrow{GC} + \delta\overrightarrow{GD} = \overrightarrow{0}
+\]
+
+\paragraph{Exemples}
+
+\begin{enumerate}
+    \item Exprimer $G$ comme barycentre des points $A, B, C, D$ à partir d'une relation donnée, par exemple : $2\overrightarrow{AG} + 3\overrightarrow{GB} - \overrightarrow{DC} = \overrightarrow{0}$
+    \item Soit $ABCD$ un parallélogramme de centre $I$ (point de rencontre des diagonales). Écrire $I$ comme barycentre des sommets :
+\end{enumerate}
+
+\subsection*{3. Propriétés}
+
+Soit $G$ le barycentre du système $\{(A, \alpha), (B, \beta), (C, \gamma), (D, \delta)\}$ avec $\alpha + \beta + \gamma + \delta \neq 0$.
+
+\paragraph{P1 : Isobarycentre :}
+Si $\alpha = \beta = \gamma = \delta$, alors $G = \text{bary}\{(A, 1), (B, 1), (C, 1), (D, 1)\}$.
+
+\paragraph{P2 : Homogénéité :}
+Pour tout $k \neq 0$, les coefficients peuvent être multipliés par $k$ sans modifier le barycentre donc on a :
+\[
+G = \text{bary}\{(A, k\alpha), (B, k\beta), (C, k\gamma), (D, k\delta)\}
+\]
+
+\paragraph{P3 : Barycentre partiel :}
+On peut remplacer un sous-ensemble de points par leur barycentre partiel affecté de la somme de leurs coefficients c'est-à-dire si :
+\begin{itemize}
+    \item $\alpha + \beta \neq 0$, $I = \text{bary}\{(A, \alpha), (B, \beta)\}$,
+    \item $\gamma + \delta \neq 0$, $J = \text{bary}\{(C, \gamma), (D, \delta)\}$
+\end{itemize}
+alors $G$ est le barycentre de $ \{(I, \alpha + \beta), (J, \gamma + \delta)\}$, soit :
+\[
+(\alpha + \beta)\overrightarrow{GI} + (\gamma + \delta)\overrightarrow{GJ} = \overrightarrow{0}
+\]
+
+\paragraph{P4 : Formule de réduction :}
+Si $\alpha + \beta + \gamma + \delta \neq 0$ alors pour tout point $M$ du plan on a :
+\[
+\alpha\overrightarrow{MA} + \beta\overrightarrow{MB} + \gamma\overrightarrow{MC} + \delta\overrightarrow{MD} = (\alpha + \beta + \gamma + \delta)\overrightarrow{MG}
+\]
+
+\paragraph{Remarque :}
+Si $\alpha + \beta + \gamma + \delta = 0$ alors $\alpha\overrightarrow{MA} + \beta\overrightarrow{MB} + \gamma\overrightarrow{MC} + \delta\overrightarrow{MD}$ est indépendant du point $M$.
+
+\paragraph{Exemple :}
+Soit $G = \text{bary}\{(A, 1), (B, -2), (C, 3), (D, 4)\}$. Déterminer et construire l'ensemble
+\[
+\Gamma = \{M \in \mathcal{P} \mid \|\overrightarrow{MA} - 2\overrightarrow{MB} + 3\overrightarrow{MC} + 4\overrightarrow{MD}\| = 7\}
+\]
+
+\section*{III. Centre d'inertie d'une plaque homogène}
+
+\subsection*{1. Définition}
+
+Une plaque homogène c'est un solide dont l'épaisseur est négligeable et dont la masse est uniformément répartie. Autrement dit la masse de la plaque est proportionnelle à son aire.
+
+\subsection*{2. Centre d'inertie}
+
+Le centre d'inertie d'une plaque homogène est l'isobarycentre de tous les points de la plaque c'est donc un barycentre d'une infinité de point.  
+La construction d'un centre d'inertie d'une plaque homogène est donnée par les propriétés suivantes :
+
+\subsection*{3. Propriétés}
+
+Soit $\mathcal{P}$ une plaque homogène :
+
+\paragraph{P1 :} Si $\mathcal{P}$ est une tige homogène, son centre d'inertie est son milieu.
+
+\paragraph{P2 :} Si $\mathcal{P}$ est un triangle homogène, son centre d'inertie $G$ est son centre de gravité.
+
+\paragraph{P3 :} Si $\mathcal{P}$ admet un centre de symétrie, alors son centre d'inertie est ce centre de symétrie (ex : rectangle, carré, cercle, parallélogramme).
+
+\paragraph{P4 :} Si $\mathcal{P}$ admet un axe de symétrie, alors son centre d'inertie se trouve sur cet axe.
+
+\paragraph{P5 (Additivité / Réunions et Découpes) :}
+\begin{itemize}
+    \item Si $\mathcal{P}$ est formée de deux sous-plaques $\mathcal{P}_1$ (d'aire $\mathcal{A}_1$ et de centre $G_1$) et $\mathcal{P}_2$ (d'aire $\mathcal{A}_2$ et de centre $G_2$), alors le centre d'inertie $G$ de $\mathcal{P}$ est :
+    \[
+    G = \text{bary}\{(G_1, \mathcal{A}_1), (G_2, \mathcal{A}_2)\}
+    \]
+    \item Si on retire une sous-plaque $\mathcal{P}_2$ d'une plaque complète $\mathcal{P}_1$, le centre d'inertie de la plaque restante est :
+    \[
+    G = \text{bary}\{(G_1, \mathcal{A}_1), (G_2, -\mathcal{A}_2)\}
+    \]
+\end{itemize}
+
+\paragraph{Application :}
+On considère une plaque homogène circulaire de centre $O$ et de rayon $R$. On y enlève une autre petite plaque circulaire de rayon $R/2$ tangente intérieurement à la grande plaque.  
+Déterminer la position du centre d'inertie $G$ de la nouvelle plaque ainsi formée.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    % Axes de symétrie en pointillés
+    \draw[dashed] (-2.2, 0) -- (2.2, 0);
+
+    % Grand cercle de centre O et de rayon R (R = 2cm dans le dessin)
+    \draw[thick] (0, 0) circle (2);
+
+    % Petit cercle de centre O' (1, 0) et de rayon R/2 (1cm dans le dessin)
+    \draw[thick] (1, 0) circle (1);
+
+    % Points O et O'
+    \filldraw (0,0) circle (1.2pt) node[below left] {$O$};
+    \filldraw (1,0) circle (1.2pt) node[below right] {$O'$};
+\end{tikzpicture}
+\end{center}
+\end{document}
