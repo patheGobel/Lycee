@@ -1,0 +1,235 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==========================================
+% 1. ENCODAGE ET POLICES (FONTS)
+% ==========================================
+\usepackage[T1]{fontenc}   % Encodage des polices de sortie pour la gestion des accents
+\usepackage{times}        % Police Times New Roman pour le texte
+\usepackage{lmodern}      % Police Latin Modern améliorée
+\usepackage{pifont}       % Symboles et caractères spéciaux (ex: \ding{45})
+
+% ==========================================
+% 2. DISPOSITION DE LA PAGE ET EN-TÊTES/PIEDS DE PAGE
+% ==========================================
+\usepackage[left=1cm, right=1cm, top=1cm, bottom=1.7cm]{geometry} % Configuration des marges
+\usepackage{fancyhdr}     % Personnalisation des en-têtes et pieds de page
+\usepackage{lastpage}     % Accès au numéro de la dernière page pour "page X/Y"
+\usepackage{multicol}     % Gestion de la mise en page sur plusieurs colonnes
+\raggedcolumns            % Pas d'étirement vertical dans les colonnes
+
+% Configuration du style des pieds de page
+\pagestyle{fancy}
+\fancyhf{} % Réinitialise les en-têtes et pieds de page
+\renewcommand{\headrulewidth}{0pt}  % Pas de ligne sous l'en-tête
+\renewcommand{\footrulewidth}{1pt}  % Ligne au-dessus du pied de page
+\renewcommand{\footruleskip}{10pt}  % Espacement de la ligne de pied de page
+
+%\fancyfoot[L]{\color{blue}\ding{45}\ \textbf{Prof: M. Diatta}} % Pied de page gauche
+%\fancyfoot[R]{\color{blue}\ding{45}\ \textbf{2026}}        % Pied de page droit
+\cfoot{\color{blue}\bfseries Page \thepage\ / \pageref{LastPage}} % Numérotation centrale (Page X / Y)
+
+% ==========================================
+% 3. MATHÉMATIQUES ET SYSTÈMES
+% ==========================================
+\usepackage{amsmath}     % Environnements et commandes mathématiques de base
+\usepackage{amssymb}     % Symboles mathématiques avancés
+\usepackage{mathrsfs}    % Police calligraphique mathématique (\mathscr)
+
+% Force l'affichage grand format (displaystyle) pour les formules intégrées au texte
+\everymath{\displaystyle}
+
+% ==========================================
+% 4. TABLEAUX ET FIGURES
+% ==========================================
+\usepackage{array}       % Amélioration du traitement des tableaux
+\usepackage{multirow}    % Fusion de cellules sur plusieurs lignes
+\usepackage{float}        % Contrôle avancé du placement des figures ([H])
+\usepackage{varwidth}    % Ajustement automatique de la largeur des boîtes
+\usepackage{needspace}   % Évite les titres d'exercice isolés en bas de page
+
+% ==========================================
+% 5. LISTES ET PUCES PERSONNALISÉES
+% ==========================================
+\usepackage{enumitem}    % Personnalisation avancée des listes à puces et numérotées
+
+% Styles TikZ pour puces circulaires et carrées
+\newcommand\circitem[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[circle, draw=gray, fill=red!55, minimum size=1.2em, inner sep=0] (char) {#1};
+  }%
+}
+\newcommand\boxitem[1]{%
+  \tikz[baseline=(char.base)]{
+    \node[fill=cyan, minimum size=1.2em, inner sep=0] (char) {#1};
+  }%
+}
+
+% Application aux niveaux 1 et 2 des listes numérotées
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+% ==========================================
+% 6. GRAPHISMES, TIKZ ET TABLEAUX DE VARIATION
+% ==========================================
+\usepackage{tikz}        % Moteur de dessin vectoriel
+\usetikzlibrary{patterns, trees} % Extensions TikZ :
+                                 % - patterns : motifs de hachures et remplissages
+                                 % - trees : réalisation d'arbres de dénombrement/probabilités
+
+\usepackage{tkz-tab}     % Tableaux de variations et de signes mathématiques
+
+% ==========================================
+% 7. BOÎTES ET ENCADRÉS (TCOLORBOX)
+% ==========================================
+\usepackage[most]{tcolorbox} % Boîtes encadrées stylisées
+\tcbuselibrary{skins, hooks} % Extensions graphiques (skins) et accroches d'actions (hooks)
+
+% Environnement de boîte personnalisée pour les exemples
+\newtcolorbox{exa}[2][]{
+  enhanced, breakable,
+  before skip=2mm, after skip=5mm,
+  colback=yellow!20!white, colframe=black!20!blue, boxrule=0.5mm,
+  attach boxed title to top left={xshift=0.6cm, yshift*=1mm-\tcboxedtitleheight},
+  fonttitle=\bfseries,
+  title={#2}, #1,
+  boxed title style={
+    frame code={
+      \path[fill=tcbcolback!30!black]
+        ([yshift=-1mm, xshift=-1mm]frame.north west)
+        arc[start angle=0, end angle=180, radius=1mm]
+        ([yshift=-1mm, xshift=1mm]frame.north east)
+        arc[start angle=180, end angle=0, radius=1mm];
+      \path[left color=tcbcolback!60!black, right color=tcbcolback!60!black, middle color=tcbcolback!80!black]
+        ([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+        [rounded corners=1mm]-- ([xshift=1mm, yshift=-1mm]frame.north east)
+        -- (frame.south east) -- (frame.south west)
+        -- ([xshift=-1mm, yshift=-1mm]frame.north west)
+        [sharp corners]-- cycle;
+    },
+    interior engine=empty,
+  },
+  interior style={top color=yellow!5}
+}
+
+% ==========================================
+% 8. ARRIÈRE-PLAN ET FILIGRANE (WATERMARK)
+% ==========================================
+\usepackage{eso-pic}     % Ajout d'éléments en arrière-plan des pages
+
+% Filigrane "maths-mes-maths" centré sur chaque page
+\AddToShipoutPicture{
+  \AtTextCenter{%
+    \makebox[0pt]{\rotatebox{50}{\textcolor[gray]{0.6}{\fontsize{1.5cm}{1.5cm}\selectfont maths-mes-maths}}}
+  }
+}
+
+% ==========================================
+% 9. COMPTEURS ET COMMANDES DE COURS
+% ==========================================
+% Compteur et commande pour la numérotation des exercices
+\newcounter{exercice}
+\renewcommand{\theexercice}{\arabic{exercice}}
+\newcommand{\exo}{\refstepcounter{exercice}\textbf{Exercice \theexercice}\ }
+
+% ==========================================
+% 10. HYPERLIENS ET INTERACTIVITÉ
+% ==========================================
+% Chargé en tout dernier pour éviter les conflits de redéfinition de commandes
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+% Graphique d'un intervalle borné : \graphe{a}{b}{crochet gauche}{crochet droit}
+\newcommand{\graphe}[4]{\begin{tikzpicture}[baseline=-1mm,scale=0.8]
+  \draw[->] (0,0) -- (3.4,0);
+  \draw[line width=1.8pt, blue!70!black] (0.7,0) -- (2.6,0);
+  \node at (0.7,0.02) {\textbf{$#3$}}; \node at (2.6,0.02) {\textbf{$#4$}};
+  \node[below=1pt,font=\scriptsize] at (0.7,-0.05) {$#1$};
+  \node[below=1pt,font=\scriptsize] at (2.6,-0.05) {$#2$};
+\end{tikzpicture}}
+\newcommand{\sol}{\par\smallskip\textcolor{blue!60!black}{\textbf{\underline{Solution}}}\par\smallskip}
+\newcommand{\remarque}[1]{\par\smallskip\textcolor{red!70!black}{\textbf{Remarque : }}#1\par}
+
+\begin{document}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand{\arrayrulewidth}{1.2pt}
+\begin{tcolorbox}[
+    colback=white,
+    colframe=blue!60!black,
+    boxrule=0.8pt,
+    arc=3pt,
+    left=3mm, right=3mm, top=2.5mm, bottom=2.5mm
+]
+    \begin{center}
+        \textbf{\large Lycée de Diattacounda} \hfill \textbf{A.S. : 2026/2027} \\[1mm]
+        \textbf{Mathématiques} $\bullet$ \textbf{Niveau : 2$^\text{nd}$S} \hfill \textbf{Date : 14/12/2026} \\[2mm]
+        \rule{0.8\linewidth}{0.4pt} \\[1.5mm]
+        {\Large\bfseries\sffamily Corrigé du TD : Intervalles Et Calcul Approché}
+    \end{center}
+\end{tcolorbox}
+\vspace{4mm}
+
+% Intervalles à la française
+\newcommand{\intff}[2]{\left[#1\,;#2\right]}
+\newcommand{\intfo}[2]{\left[#1\,;#2\right[}
+\newcommand{\intof}[2]{\left]#1\,;#2\right]}
+\newcommand{\intoo}[2]{\left]#1\,;#2\right[}
+\newcommand{\E}{\mathrm{E}}
+
+% Bandeau de partie
+\newcommand{\partie}[1]{\par\medskip\needspace{5\baselineskip}%
+  \begin{tcolorbox}[colback=blue!8, colframe=blue!60!black, boxrule=0.5pt, arc=2pt,
+    left=2mm, right=2mm, top=1mm, bottom=1mm, halign=center]
+    \bfseries\sffamily #1
+  \end{tcolorbox}}
+
+%=====================================================================
+\partie{Comparaison de nombres réels}
+\fbox{\textbf{\exo}} Comparer les nombres réels.
+\sol
+\begin{enumerate}
+  \item $\begin{aligned}[t]
+    \left(\frac{\sqrt2}{2}+\sqrt3\right)-\left(\frac{\sqrt6}{2}+1\right)
+    &=(\sqrt3-1)-\frac{\sqrt2}{2}(\sqrt3-1)\\
+    &=(\sqrt3-1)\left(1-\frac{\sqrt2}{2}\right)
+  \end{aligned}$\\[1mm]
+  Or $\sqrt3>1$ et $\frac{\sqrt2}{2}<1$, donc ce produit est strictement positif :
+  $\boxed{\frac{\sqrt2}{2}+\sqrt3>\frac{\sqrt6}{2}+1}$.
+
+  \item $\begin{aligned}[t]
+    14-6\sqrt5&=9-6\sqrt5+5\\
+    &=(3-\sqrt5)^2
+  \end{aligned}$
+  \quad donc \quad
+  $\begin{aligned}[t]
+    \sqrt{14-6\sqrt5}&=|3-\sqrt5|\\
+    &=3-\sqrt5 \quad\text{car } \sqrt5<3.
+  \end{aligned}$\\[1mm]
+  Ainsi $\sqrt{14-6\sqrt5}>0$ alors que $\sqrt5-3<0$ : $\boxed{\sqrt{14-6\sqrt5}>\sqrt5-3}$.
+
+  \item $\begin{aligned}[t]
+    5-2\sqrt6&=3-2\sqrt3\sqrt2+2\\
+    &=(\sqrt3-\sqrt2)^2
+  \end{aligned}$
+  \quad donc \quad
+  $\begin{aligned}[t]
+    \sqrt{5-2\sqrt6}&=|\sqrt3-\sqrt2|\\
+    &=\sqrt3-\sqrt2.
+  \end{aligned}$\\[1mm]
+  $\boxed{\sqrt3-\sqrt2=\sqrt{5-2\sqrt6}}$.
+
+  \item $11\sqrt3=\sqrt{363}$ et $19=\sqrt{361}$. Comme $363>361$, on a $11\sqrt3>19>0$, et la fonction inverse
+  est décroissante sur $\intoo{0}{+\infty}$ : $\boxed{\frac{1}{11\sqrt3}<\frac{1}{19}}$.
+
+  \item Les deux nombres sont positifs ($4\sqrt2=\sqrt{32}>5$) ; on compare leurs carrés :
+  $4\sqrt2-5$ et $\frac69=\frac23$.\\
+  $\begin{aligned}[t]
+    4\sqrt2-5<\frac23&\iff 12\sqrt2-15<2\\
+    &\iff 12\sqrt2<17\\
+    &\iff 288<289 \quad\text{(les deux membres étant positifs)},
+  \end{aligned}$\\
+  ce qui est vrai.
+  Donc $\boxed{\sqrt{4\sqrt2-5}<\frac{\sqrt6}{3}}$.
+
+  \item $\sqrt7>\sqrt5$, donc $-\sqrt7<-\sqrt5$ et $\boxed{2\sqrt5-\sqrt7<2\sqrt5-\sqrt5}$.
+\end{enumerate}
+
+\end{document}
