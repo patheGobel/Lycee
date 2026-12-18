@@ -6,35 +6,26 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{times}
-
 
 %================================================
 %                 MATHEMATIQUES
 %================================================
 \usepackage{amsmath,amssymb,amsfonts,mathrsfs}
-\usepackage{systeme}
-
 
 %================================================
 %                 MISE EN PAGE
 %================================================
 \usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
-\usepackage{multicol}
 \usepackage{array,multirow}
 \usepackage{enumitem}
-\usepackage{float}
-
+\usepackage{needspace}
+\setlength{\parindent}{0pt}
 
 %================================================
 %                 COULEURS ET LIENS
 %================================================
 \usepackage{xcolor}
-\usepackage[colorlinks=true,
-linkcolor=blue,
-urlcolor=blue,
-citecolor=blue]{hyperref}
-
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
 
 %================================================
 %                 TIKZ ET GRAPHIQUES
@@ -42,779 +33,600 @@ citecolor=blue]{hyperref}
 \usepackage{tikz}
 \usepackage{tkz-tab}
 \usepackage{pgfplots}
-
 \pgfplotsset{compat=1.18}
-
-\usetikzlibrary{
-    patterns,
-    arrows,
-    shapes.geometric,
-    fit
-}
-
+\usetikzlibrary{patterns,arrows.meta,shapes.geometric,fit}
 
 %================================================
 %                 BOITES COLOREES
 %================================================
 \usepackage[most]{tcolorbox}
-\usepackage{varwidth}
 
-\tcbuselibrary{skins,hooks}
-
-
-% Boîte Exemple
+% Boîte Propriété / Définition / Exemple
 \newtcolorbox{exa}[2][]{enhanced,
-breakable,
-before skip=2mm,
-after skip=5mm,
-colback=yellow!20!white,
-colframe=black!20!blue,
-boxrule=0.5mm,
-fonttitle=\bfseries,
-title={#2},
-#1,
+  breakable,
+  before skip=2mm,
+  after skip=4mm,
+  colback=yellow!20!white,
+  colframe=black!20!blue,
+  boxrule=0.5mm,
+  fonttitle=\bfseries,
+  title={#2},
+  #1,
 }
-
 
 %================================================
 %                 STYLE DES ENUMERATIONS
 %================================================
-
 \newcommand\circitem[1]{%
-\tikz[baseline=(char.base)]{
-\node[circle,
-draw=gray,
-fill=red!55,
-minimum size=1.2em,
-inner sep=0] (char) {#1};}}
+  \tikz[baseline=(char.base)]{
+    \node[circle,draw=gray,fill=red!55,minimum size=1.2em,inner sep=0] (char) {#1};}}
 
 \newcommand\boxitem[1]{%
-\tikz[baseline=(char.base)]{
-\node[fill=cyan,
-minimum size=1.2em,
-inner sep=0] (char) {#1};}}
-
+  \tikz[baseline=(char.base)]{
+    \node[fill=cyan,minimum size=1.2em,inner sep=0] (char) {#1};}}
 
 \setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
 \setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
 
-
 %================================================
-%                 EN-TETES ET FILIGRANE
+%                 FILIGRANE
 %================================================
-
-\usepackage{fancyhdr}
 \usepackage{eso-pic}
-
-\AddToShipoutPicture{
-    \AtTextCenter{
-        \makebox[0pt]{
-        \rotatebox{80}{
-        \textcolor[gray]{0.7}{
-        \fontsize{2cm}{2cm}\selectfont maths-mes-maths}}}
-    }
-}
-
+\AddToShipoutPicture{%
+  \AtTextCenter{%
+    \makebox[0pt]{%
+      \rotatebox{80}{%
+        \textcolor[gray]{0.85}{%
+          \fontsize{2cm}{2cm}\selectfont maths-mes-maths}}}}}
 
 %================================================
 %                 COMMANDES PERSONNELLES
 %================================================
-
 \everymath{\displaystyle}
 
-
-% Soulignement coloré
-\usepackage{soul}
-
-\newcommand{\myul}[2][black]{%
-\setulcolor{#1}\ul{#2}\setulcolor{black}}
-
-
-% Tabulation personnalisée
-\newcommand\tab[1][1cm]{\hspace*{#1}}
-
+% Titres harmonisés : I. / 1. / a)
+\newcommand{\titre}[1]{\underline{\textbf{\textcolor{red}{#1}}}}
+\newcommand{\partie}[1]{\section*{\titre{#1}}}
+\newcommand{\souspartie}[1]{\subsection*{\titre{#1}}}
+\newcommand{\soussouspartie}[1]{\subsubsection*{\titre{#1}}}
+\newcommand{\rubrique}[1]{\par\needspace{5\baselineskip}\medskip\noindent\titre{#1}\par\smallskip}
 
 %================================================
 %                 COMPTEURS
 %================================================
-
+\definecolor{myorange}{rgb}{1.0,0.6,0.0}
+\definecolor{mygreen}{rgb}{0.0,0.55,0.0}
 
 %---------- Exemple ----------
 \newcounter{exemple}
-
 \newcommand{\exemple}{%
-\refstepcounter{exemple}
-\textbf{\textcolor{green}{Exemple \theexemple :}}
-}
-
+  \par\medskip\refstepcounter{exemple}%
+  \noindent\textbf{\textcolor{mygreen}{Exemple \theexemple :}}\ }
 
 %---------- Exercice ----------
-\definecolor{myorange}{rgb}{1.0,0.8,0.0}
-
 \newcounter{exerciceapp}
-
 \newcommand{\exerciceapp}{%
-\refstepcounter{exerciceapp}
-\textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}}
-}
-
+  \par\medskip\refstepcounter{exerciceapp}%
+  \noindent\textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}}\ }
 
 %---------- Correction ----------
 \newcounter{correction}
-
 \newcommand{\correction}{%
-\refstepcounter{correction}
-\textbf{\textcolor{myorange}{Correction \thecorrection :}}
-}
-
+  \par\smallskip\refstepcounter{correction}%
+  \noindent\textbf{\textcolor{myorange}{Correction \thecorrection :}}\par}
 
 %================================================
-%                 FIN DU PREAMBULE
+%                 DOCUMENT
 %================================================
-
 \begin{document}
-% En-tête personnalisée
+
 \begin{center}
-    \Large\textbf{\underline{\textcolor{red}{Fonction Exponentielle}}}\\[-0.1cm]
-    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : TS2}\\[-0.1cm]
-    \textbf{Année scolaire : 2025 -- 2026}
+  {\Large\textbf{\underline{\textcolor{red}{Fonction exponentielle}}}}\\[0.2cm]
+  \textbf{Prof : M. Diatta} \hfill \textbf{Classe : TS2}\\[-0.1cm]
+  \textbf{Année scolaire : 2026 -- 2027}
 \end{center}
 
-\section*{\underline{\textbf{\textcolor{red}{I. Définition et propriétés}}}}
-\subsection*{\underline{\textbf{\textcolor{red}{1. Définition}}}}
+%================================================
+\partie{I. Définition et propriétés}
+%================================================
 
-La fonction logarithme népérien \( \ln \) est continue et strictement croissante sur \( ]0;+\infty[ \). Elle réalise donc une bijection de \( ]0;+\infty[ \) sur \( \mathbb{R} \).
+\souspartie{1. Définition}
 
-Elle admet alors une fonction réciproque, notée \( \exp \), appelée \textbf{fonction exponentielle}. Cette fonction est définie sur \( \mathbb{R} \) et à valeurs dans \( ]0;+\infty[ \).
+\begin{exa}{Définition}
+La fonction logarithme népérien \(\ln\) est continue et strictement croissante sur \(]0;+\infty[\) ; elle réalise donc une bijection de \(]0;+\infty[\) sur \(\mathbb{R}\).
 
-On note :
-\(
-\forall x\in\mathbb{R},\qquad \exp(x)=e^x.
-\)
+Sa bijection réciproque, notée \(\exp\), est appelée \textbf{fonction exponentielle}. Elle est définie sur \(\mathbb{R}\) et à valeurs dans \(]0;+\infty[\).
 
-Par définition, pour tout réel \(x\) et tout réel strictement positif \(y\),
-\(
-e^x=y
-\quad\Longleftrightarrow\quad
-x=\ln(y).
-\)
-\subsection*{\underline{\textbf{\textcolor{red}{2. Conséquences de la définition}}}}
+Pour tout réel \(x\) et tout réel \(y>0\) :
+\[
+\exp(x)=y \quad\Longleftrightarrow\quad x=\ln(y).
+\]
+\end{exa}
 
-\begin{enumerate}[label=(\alph*)]
+\rubrique{Notation}
+Comme \(\ln(e)=1\), on a \(\exp(1)=e\). Plus généralement, pour tout entier relatif \(n\), \(\ln(e^n)=n\ln e=n\), donc \(\exp(n)=e^n\).
+On prolonge cette notation à tout réel \(x\) :
+\[
+\forall x\in\mathbb{R},\qquad \exp(x)=e^x .
+\]
 
-\item \textbf{Ensemble de définition et image}
+\souspartie{2. Conséquences de la définition}
 
-\(
-D_{e^x}=\mathbb{R}
-\qquad\text{et}\qquad
-\mathrm{Im}(e^x)=]0;+\infty[.
-\)
+\begin{enumerate}[label=\alph*)]
+\item \textbf{Ensemble de définition et signe}
 
-En particulier,
-
-\(
-\forall x\in\mathbb{R},\qquad e^x>0.
-\)
+\(D_{\exp}=\mathbb{R}\) et \(\exp(\mathbb{R})=]0;+\infty[\). En particulier :
+\[
+\boxed{\forall x\in\mathbb{R},\qquad e^x>0.}
+\]
 
 \item \textbf{Relations avec le logarithme}
 
-Pour tout réel \(x\) et tout réel \(a>0\),
-
-\(
-e^{\ln(a)}=a
-\)
-
-et
-
-\(
-\ln(e^x)=x.
-\)
+Pour tout réel \(x\) et tout réel \(a>0\) :
+\[
+e^{\ln a}=a \qquad\text{et}\qquad \ln(e^x)=x .
+\]
 
 \item \textbf{Valeurs remarquables}
-
-\(
-e^0=1
-\qquad;\qquad
-e^1=e\simeq2,718.
-\)
+\[
+e^0=1 \qquad;\qquad e^1=e\simeq 2{,}718 .
+\]
 
 \item \textbf{Sens de variation}
 
-La fonction exponentielle est continue et strictement croissante sur \( \mathbb{R} \).
+Réciproque d'une fonction continue et strictement croissante, la fonction exponentielle est continue et strictement croissante sur \(\mathbb{R}\).
 
-Par conséquent,
+\item \textbf{Dérivabilité}
 
-\(
-a<b
-\Longrightarrow
-e^a<e^b.
-\)
-
-\end{enumerate}
-
-\subsection*{\underline{\textbf{\textcolor{red}{3. Propriétés algébriques}}}}
-
-\underline{\textbf{\textcolor{red}{Propriété fondamentale}}}
-
-Pour tous réels \(a\) et \(b\),
-
-\(
-e^{a+b}=e^a\times e^b.
-\)
-
-Cette propriété permet d'établir les égalités suivantes.
-
-\underline{\textbf{\textcolor{red}{Conséquences}}}
-
-Pour tous réels \(a\), \(b\) et \(r\),
-
-\begin{itemize}
-\item \(
-e^0=1,
-\)
-
-\item \(
-e^{-a}=\frac1{e^a},
-\)
-
-\item \(
-e^{a-b}=\frac{e^a}{e^b},
-\)
-
-\item \(
-e^{ra}=(e^a)^r.
-\)
-\end{itemize}
-
-Comme la fonction exponentielle est strictement croissante,
-
-\(
-e^a=e^b
-\Longleftrightarrow
-a=b,
-\)
-
-et
-
-\(
-e^a<e^b
-\Longleftrightarrow
-a<b.
-\)
-
-\section*{\underline{\textbf{\textcolor{red}{II. Limites et Croissance Comparée}}}}
-\subsection*{\underline{\textbf{\textcolor{red}{1. Limites}}}}
-
-\subsubsection*{\underline{\textbf{\textcolor{red}{a°) Aux bornes de l'ensemble de définition}}}}
-
-\begin{enumerate}
-\item \(
-\lim\limits_{x\to-\infty}e^x=0
-\)
-
-\item \(
-\lim\limits_{x\to+\infty}e^x=+\infty
-\)
-\end{enumerate}
-
-\subsubsection*{\underline{\textbf{\textcolor{red}{b°) Limites usuelles}}}}
-\begin{enumerate}
-\item \(
-\lim\limits_{x\to+\infty}\frac{e^x}{x}=+\infty
-\)
-
-\item \(
-\lim\limits_{x\to-\infty}xe^x=0
-\)
-
-\item \(
-\lim\limits_{x\to0}\frac{e^x-1}{x}=1.
-\)
-\end{enumerate}
-\underline{\textbf{\textcolor{red}{Preuve de quelques limites}}}\\
-
-\subsubsection*{\underline{\textbf{\textcolor{red}{ c°) Exercice d'application  }}}}
-
-Calculer les limites suivantes :
-\begin{enumerate}
-\item \(
-\lim\limits_{x\to+\infty}\frac{3e^x-2}{5e^x+3}
-\)
-\item \(
-\lim\limits_{x\to-\infty}\frac{\ln(1+e^x)}{e^x}
-\)
-\item \(
-\lim\limits_{x\to+\infty}(x-e^x)
-\)
-\item \(
-\lim\limits_{x\to+\infty}(x-e^x)
-\)
-\item \(
-\lim\limits_{x\to+\infty}\frac{\sin(2x)}{1-e^x}.
-\)
-\end{enumerate}
-
-\subsubsection*{\underline{\textbf{\textcolor{red}{ d°) Limites des fonctions composées avec l'exponentielle  }}}}
-
-\subsubsection*{\underline{\textbf{\textcolor{red}{ Propriété }}}}
-
-Soit \(u\) une fonction définie sur un intervalle \(I\).
-
-\begin{itemize}
-    \item Si \(\displaystyle\lim\limits_{x\to a}u(x)=+\infty\), alors
-    \(
-    \lim\limits_{x\to a}e^{u(x)}=+\infty.
-    \)
-
-    \item Si \(\displaystyle\lim\limits_{x\to a}u(x)=-\infty\), alors
-    \(
-    \lim\limits_{x\to a}e^{u(x)}=0.
-    \)
-
-    \item Si \(\displaystyle\lim\limits_{x\to a}u(x)=\ell\in\mathbb{R}\), alors
-    \(
-    \lim\limits_{x\to a}e^{u(x)}=e^{\ell}.
-    \)
-\end{itemize}
-
-\underline{\textbf{\textcolor{red}{Méthode}}}
-
-Pour calculer une limite contenant une exponentielle composée :
-
-\begin{enumerate}
-    \item On détermine d'abord la limite de l'exposant \(u(x)\).
-    \item On utilise ensuite les limites usuelles de la fonction exponentielle.
-\end{enumerate}
-
-\underline{\textbf{\textcolor{red}{Exemple}}}
-
-Calculer la limite suivante :
-\(
-\lim\limits_{x\to+\infty}e^{-3x+5}.
-\)
-
-\underline{\textbf{\textcolor{red}{Solution}}}
-
-On commence par calculer la limite de l'exposant :
-\(
-\lim\limits_{x\to+\infty}(-3x+5)=-\infty.
-\)
-
-Or,
-\(
-\lim\limits_{t\to-\infty}e^t=0.
-\)
-
-En posant \(t=-3x+5\), on obtient
-\(
-\boxed{\lim\limits_{x\to+\infty}e^{-3x+5}=0.}
-\)
-
-\underline{\textbf{\textcolor{red}{ Exercices d'application }}}
-
-Calculer les limites suivantes :
-
-\begin{enumerate}
-\item \(
-\lim\limits_{x\to+\infty}e^{2x-1}
-\)
-
-\item
-\(
-\lim\limits_{x\to-\infty}e^{-5x+4}
-\)
-
-\item
-\(
-\lim\limits_{x\to+\infty}e^{\frac{1-x}{2}}
-\)
-
-\item
-\(
-\lim\limits_{x\to0}e^{\sin x}
-\)
-
-\item
-\(
-\lim\limits_{x\to+\infty}e^{\frac{3x+1}{x-2}}.
-\)
-\end{enumerate}
-
-Ces cinq exemples couvrent les trois situations classiques : un exposant qui tend vers \(+\infty\), vers \(-\infty\) ou vers une limite réelle finie.
-
-\subsection*{\underline{\textbf{\textcolor{red}{2. Croissance comparée de \(\ln x\), \(x^\alpha\) et \(e^x\)}}}}
-
-\underline{\textbf{\textcolor{red}{a°) Introduction}}}
-
-Lorsqu'une variable \(x\) tend vers \(+\infty\), certaines fonctions
-croissent beaucoup plus rapidement que d'autres.
-
-On dit qu'une fonction \(f\) a une croissance plus rapide qu'une fonction
-\(g\) lorsque le quotient \(\frac{f(x)}{g(x)}\) tend vers \(+\infty\).
-
-La comparaison des fonctions usuelles conduit aux résultats suivants :
-\(
-\ln x \ll x^\alpha \ll e^x
-\)
-
-où \(\alpha\) est un réel strictement positif.
-
-Cela signifie que :
-\begin{itemize}
-    \item les fonctions puissances \(x^\alpha\) dominent le logarithme ;
-    \item la fonction exponentielle domine toutes les fonctions puissances.
-\end{itemize}
-
-\underline{\textbf{\textcolor{red}{b°) Croissance comparée de \(\ln x\) et \(x^\alpha\)}}}
-
-Soit \(\alpha>0\). On a :
-\(
-\boxed{
-\lim\limits_{x\to+\infty}\frac{\ln x}{x^\alpha}=0
-}
-\)
-
-Autrement dit :
-\(
-\ln x \text{ croît moins rapidement que } x^\alpha.
-\)
-
-On a également :
-\(
-\boxed{
-\lim\limits_{x\to0^+}x^\alpha\ln x=0
-}
-\)
-
-\underline{\textbf{\textcolor{red}{c°) Croissance comparée de \(x^\alpha\) et \(e^x\)}}}
-
-Soit \(\alpha>0\). Alors :
-\(
-\boxed{
-\lim\limits_{x\to+\infty}\frac{x^\alpha}{e^x}=0
-}
-\)
-
-Ainsi :
-\(
-x^\alpha \text{ croît moins rapidement que } e^x.
-\)
-
-\underline{\textbf{\textcolor{red}{d°) Résumé des croissances comparées}}}
-
-Lorsque \(x\to+\infty\),\(
-\boxed{
-\ln x \ll x^\alpha \ll e^x
-}
-\)
-\begin{itemize}
-\item
-\(
-\lim\limits_{x\to+\infty}\frac{\ln x}{x^\alpha}=0,
-\)
-\item
-\(
-\lim\limits_{x\to+\infty}\frac{x^\alpha}{e^x}=0.
-\)
-
-\item
-\(
-\lim\limits_{x\to+\infty}\frac{\ln x}{e^x}=0.
-\)
-\end{itemize}
-
-\section*{\underline{\textbf{\textcolor{red}{III. Dérivée d'une fonction exponentielle composée}}}}
-
-\underline{\textbf{\textcolor{red}{Propriété}}}
-
-Soit \(u\) une fonction dérivable sur un intervalle \(I\).
-
-Alors la fonction
-\(
-x\longmapsto e^{u(x)}
-\)
-
-est dérivable sur \(I\) et
-\(
-\left(e^{u(x)}\right)'=u'(x)e^{u(x)}.
-\)
-
-\underline{\textbf{\textcolor{red}{Notation}}}
-
-La composée \(\exp\circ u\) est généralement notée \(e^u\).
-
-Sa dérivée est donc
-\(
-(e^u)'=u'e^u.
-\)
-
-\underline{\textbf{\textcolor{red}{Exemple}}}\\
-Déterminer les limites suivantes:\\
-\begin{itemize}
-\item[$\bullet$] La fonction $x \longmapsto e^{-x^{2}+x}$ est dérivable sur $\mathbb{R}$ et sa dérivée est la fonction \( \boxed{f'(x)=(-2x+1)e^{-x^2+x}} \) \\
-\item[$\bullet$] La fonction $x \longmapsto e^{\cos x}$ est dérivable sur $\mathbb{R}$ et sa dérivée est  la fonction \( \boxed{g'(x)=-\sin(x)e^{\cos x}} \)\\
-\item[$\bullet$] La fonction $x \longmapsto e^{\frac{1}{x}}$ est dérivable sur $\mathbb{R}^{*}$ et sa dérivée est  la fonction \( \boxed{h'(x)=-\frac1{x^2}e^{\frac1x}} \)\\
-\end{itemize}
-
-
-
-\section*{\underline{\textbf{\textcolor{red}{IV. Étude de la fonction exponentielle}}}}
-Soit \(f\) la fonction définie sur \(\mathbb{R}\) par
-
-\(
-f(x)=e^x.
-\)
-
-\underline{\textbf{\textcolor{red}{1°) Domaine de définition}}}
-
-La fonction exponentielle est définie sur tout \(\mathbb{R}\).
-
-\(
-D_f=\mathbb{R}.
-\)
-
-\underline{\textbf{\textcolor{red}{2°) Limites aux bornes de \(D_f\)}}}
-
-En \(-\infty\),
-
-\(
-\lim\limits_{x\to-\infty}e^x=0.
-\)
-
-En \(+\infty\),
-
-\(
-\lim\limits_{x\to+\infty}e^x=+\infty.
-\)
-
-\underline{\textbf{\textcolor{red}{3°) Dérivée}}}
-
-La fonction \(f\) est dérivable sur \(\mathbb{R}\) et
-
-\(
-f'(x)=e^x.
-\)
-
-Or,
-
-\(
-\forall x\in\mathbb{R},\qquad e^x>0.
-\)
-
-Par conséquent,
-
+La fonction \(\ln\) est dérivable sur \(]0;+\infty[\) et sa dérivée \(x\mapsto\frac1x\) ne s'annule pas. Donc \(\exp\) est dérivable sur \(\mathbb{R}\) et, pour tout réel \(x\) :
 \[
-\boxed{\text{La fonction }f\text{ est strictement croissante sur }\mathbb{R}.}
+\begin{aligned}
+\exp'(x) &= \frac{1}{\ln'\big(\exp(x)\big)}\\
+         &= \frac{1}{\frac{1}{e^x}}\\
+         &= e^x .
+\end{aligned}
+\]
+\begin{exa}{Propriété}
+La fonction exponentielle est dérivable sur \(\mathbb{R}\) et \(\exp'=\exp\), c'est-à-dire \((e^x)'=e^x\).
+\end{exa}
+\end{enumerate}
+
+\souspartie{3. Propriétés algébriques}
+
+\begin{exa}{Propriété fondamentale}
+Pour tous réels \(a\) et \(b\) :
+\[
+e^{a+b}=e^a\times e^b .
+\]
+\end{exa}
+
+\rubrique{Démonstration}
+Les nombres \(e^{a+b}\) et \(e^a e^b\) sont strictement positifs et
+\[
+\begin{aligned}
+\ln\left(e^a\times e^b\right) &= \ln(e^a)+\ln(e^b)\\
+                              &= a+b\\
+                              &= \ln\left(e^{a+b}\right).
+\end{aligned}
+\]
+Comme \(\ln\) est une bijection, \(e^{a+b}=e^a\times e^b\).
+
+\rubrique{Conséquences}
+Pour tous réels \(a\), \(b\) et tout entier relatif \(n\) :
+\[
+e^{-a}=\frac{1}{e^a}
+\qquad;\qquad
+e^{a-b}=\frac{e^a}{e^b}
+\qquad;\qquad
+e^{na}=\left(e^a\right)^n .
 \]
 
-\underline{\textbf{\textcolor{red}{4°) Tableau de variation}}}
+Comme la fonction exponentielle est strictement croissante sur \(\mathbb{R}\) :
+\[
+e^a=e^b \Longleftrightarrow a=b
+\qquad\text{et}\qquad
+e^a<e^b \Longleftrightarrow a<b .
+\]
 
-% Insérer ici le tableau de variation TikZ
+%================================================
+\partie{II. Limites et croissances comparées}
+%================================================
 
+\souspartie{1. Limites}
+
+\soussouspartie{a) Aux bornes de l'ensemble de définition}
+
+\[
+\lim_{x\to-\infty}e^x=0
+\qquad;\qquad
+\lim_{x\to+\infty}e^x=+\infty .
+\]
+
+\soussouspartie{b) Limites usuelles}
+
+\begin{exa}{Propriété}
+\begin{enumerate}
+\item \(\lim_{x\to+\infty}\frac{e^x}{x}=+\infty\)
+\item \(\lim_{x\to-\infty}xe^x=0\)
+\item \(\lim_{x\to0}\frac{e^x-1}{x}=1\)
+\end{enumerate}
+\end{exa}
+
+\rubrique{Preuve}
+
+\textbf{1)} On pose \(X=e^x\) ; alors \(x=\ln X\) et \(X\to+\infty\) quand \(x\to+\infty\) :
+\[
+\begin{aligned}
+\frac{e^x}{x} &= \frac{X}{\ln X}\\
+              &= \frac{1}{\frac{\ln X}{X}} .
+\end{aligned}
+\]
+Or \(\lim_{X\to+\infty}\frac{\ln X}{X}=0\) avec \(\frac{\ln X}{X}>0\) pour \(X>1\), donc \(\lim_{x\to+\infty}\frac{e^x}{x}=+\infty\).
+
+\textbf{2)} On pose \(X=e^x\) ; alors \(X\to0^+\) quand \(x\to-\infty\) :
+\[
+xe^x = X\ln X .
+\]
+Or \(\lim_{X\to0^+}X\ln X=0\), donc \(\lim_{x\to-\infty}xe^x=0\).
+
+\textbf{3)} La fonction \(\exp\) est dérivable en \(0\) et \(\exp'(0)=e^0=1\), donc
+\[
+\lim_{x\to0}\frac{e^x-1}{x}=\lim_{x\to0}\frac{e^x-e^0}{x-0}=\exp'(0)=1 .
+\]
+
+\soussouspartie{c) Limites des fonctions composées avec l'exponentielle}
+
+\begin{exa}{Propriété}
+Soit \(u\) une fonction définie sur un intervalle \(I\) et \(a\) un réel, \(+\infty\) ou \(-\infty\) (\(a\) élément ou borne de \(I\)).
+\begin{itemize}
+\item Si \(\lim_{x\to a}u(x)=+\infty\), alors \(\lim_{x\to a}e^{u(x)}=+\infty\).
+\item Si \(\lim_{x\to a}u(x)=-\infty\), alors \(\lim_{x\to a}e^{u(x)}=0\).
+\item Si \(\lim_{x\to a}u(x)=\ell\in\mathbb{R}\), alors \(\lim_{x\to a}e^{u(x)}=e^{\ell}\).
+\end{itemize}
+\end{exa}
+
+\rubrique{Méthode}
+On détermine d'abord la limite de l'exposant \(u(x)\), puis on applique la propriété ci-dessus.
+
+\exemple Calculer \(\lim_{x\to+\infty}e^{-3x+5}\).
+
+\rubrique{Solution}
+On pose \(t=-3x+5\). On a \(\lim_{x\to+\infty}(-3x+5)=-\infty\) et \(\lim_{t\to-\infty}e^t=0\), donc
+\[
+\boxed{\lim_{x\to+\infty}e^{-3x+5}=0.}
+\]
+
+\exerciceapp Calculer les limites suivantes :
+\begin{enumerate}
+\item \(\lim_{x\to+\infty}e^{2x-1}\)
+\item \(\lim_{x\to-\infty}e^{-5x+4}\)
+\item \(\lim_{x\to+\infty}e^{\frac{1-x}{2}}\)
+\item \(\lim_{x\to0}e^{\sin x}\)
+\item \(\lim_{x\to+\infty}e^{\frac{3x+1}{x-2}}\)
+\end{enumerate}
+
+\exerciceapp Calculer les limites suivantes :
+\begin{enumerate}
+\item \(\lim_{x\to+\infty}\frac{3e^x-2}{5e^x+3}\)
+\item \(\lim_{x\to-\infty}\frac{\ln(1+e^x)}{e^x}\)
+\item \(\lim_{x\to+\infty}(x-e^x)\)
+\item \(\lim_{x\to-\infty}(x-e^x)\)
+\item \(\lim_{x\to+\infty}\frac{\sin(2x)}{1-e^x}\)
+\end{enumerate}
+
+\souspartie{2. Croissances comparées de \(\ln x\), \(x^n\) et \(e^x\)}
+
+\soussouspartie{a) Introduction}
+
+Lorsque \(x\) tend vers \(+\infty\), certaines fonctions tendent vers \(+\infty\) beaucoup plus vite que d'autres.
+On dit qu'une fonction \(f\) l'emporte sur une fonction \(g\) en \(+\infty\) lorsque \(\lim_{x\to+\infty}\frac{f(x)}{g(x)}=+\infty\).
+
+On retiendra (pour \(n\in\mathbb{N}^*\)) : en \(+\infty\), \(e^x\) l'emporte sur \(x^n\), qui l'emporte sur \(\ln x\).
+
+\soussouspartie{b) Résultats}
+
+\begin{exa}{Propriété}
+Pour tout entier naturel \(n\ge1\) :
+\[
+\lim_{x\to+\infty}\frac{\ln x}{x^n}=0
+\qquad;\qquad
+\lim_{x\to0^+}x^n\ln x=0
+\]
+\[
+\lim_{x\to+\infty}\frac{e^x}{x^n}=+\infty
+\qquad;\qquad
+\lim_{x\to-\infty}x^n e^x=0
+\qquad;\qquad
+\lim_{x\to+\infty}\frac{\ln x}{e^x}=0 .
+\]
+\end{exa}
+
+\rubrique{Idée de preuve pour \(\frac{e^x}{x^n}\)}
+Pour \(x>0\) :
+\[
+\begin{aligned}
+\frac{e^x}{x^n} &= \left(\frac{e^{\frac{x}{n}}}{x}\right)^n\\
+                &= \left(\frac{1}{n}\times\frac{e^{\frac{x}{n}}}{\frac{x}{n}}\right)^n .
+\end{aligned}
+\]
+En posant \(X=\frac{x}{n}\to+\infty\), on a \(\frac{e^X}{X}\to+\infty\), donc \(\lim_{x\to+\infty}\frac{e^x}{x^n}=+\infty\).
+
+%================================================
+\partie{III. Étude de la fonction exponentielle}
+%================================================
+
+Soit \(f\) la fonction définie sur \(\mathbb{R}\) par \(f(x)=e^x\).
+
+\souspartie{1. Domaine de définition}
+\(D_f=\mathbb{R}\).
+
+\souspartie{2. Limites aux bornes de \(D_f\)}
+\[
+\lim_{x\to-\infty}e^x=0
+\qquad;\qquad
+\lim_{x\to+\infty}e^x=+\infty .
+\]
+La droite d'équation \(y=0\) (l'axe des abscisses) est donc \textbf{asymptote horizontale} à \(C_f\) en \(-\infty\).
+
+En \(+\infty\), \(\lim_{x\to+\infty}\frac{e^x}{x}=+\infty\) : \(C_f\) admet une \textbf{branche parabolique} de direction \((Oy)\).
+
+\souspartie{3. Dérivée et sens de variation}
+\(f\) est dérivable sur \(\mathbb{R}\) et \(f'(x)=e^x>0\). Donc \(f\) est strictement croissante sur \(\mathbb{R}\).
+
+\souspartie{4. Tableau de variation}
+
+\begin{center}
 \begin{tikzpicture}
-\tkzTabInit[lgt=2,espcl=5]
-{$x$ /1, $f'(x)$ /1, $f(x)$ /2}
-{$-\infty$, $+\infty$}
-
+\tkzTabInit[lgt=2,espcl=5]{$x$ /1, $f'(x)$ /1, $f(x)$ /2}{$-\infty$, $+\infty$}
 \tkzTabLine{,+,}
-
-\tkzTabVar{-/0, +/$+\infty$}
-
+\tkzTabVar{-/$0$, +/$+\infty$}
 \end{tikzpicture}
+\end{center}
 
+\souspartie{5. Tangente en \(0\) et position relative}
 
-\vspace{0.5cm}
+La courbe passe par le point \(J(0;1)\) car \(e^0=1\). La tangente en \(J\) a pour équation
+\[
+\begin{aligned}
+y &= f'(0)(x-0)+f(0)\\
+  &= x+1 .
+\end{aligned}
+\]
 
-\underline{\textbf{\textcolor{red}{5°) Représentation graphique}}}
+\begin{exa}{Propriété}
+\[
+\forall x\in\mathbb{R},\qquad e^x\ge x+1,
+\]
+avec égalité si et seulement si \(x=0\) : \(C_f\) est au-dessus de sa tangente en \(J\).
+\end{exa}
 
-% Insérer ici la figure TikZ représentant la courbe de la fonction exponentielle.
+\rubrique{Démonstration}
+Soit \(g(x)=e^x-x-1\) sur \(\mathbb{R}\). \(g\) est dérivable et \(g'(x)=e^x-1\).
+\begin{itemize}
+\item Si \(x<0\), \(e^x<1\) donc \(g'(x)<0\) : \(g\) est strictement décroissante sur \(]-\infty;0]\).
+\item Si \(x>0\), \(e^x>1\) donc \(g'(x)>0\) : \(g\) est strictement croissante sur \([0;+\infty[\).
+\end{itemize}
+\(g\) admet donc un minimum en \(0\) égal à \(g(0)=0\). Ainsi \(g(x)\ge0\) pour tout réel \(x\), avec égalité seulement pour \(x=0\).
 
-La courbe représentative de la fonction exponentielle passe par le point
+\souspartie{6. Représentation graphique}
 
-\(
-J(0;1),
-\)
+Les courbes de \(\exp\) et de \(\ln\) sont symétriques par rapport à la droite \(\Delta : y=x\).
 
-car
-
-\(
-e^0=1.
-\)
-
-La tangente à la courbe au point \(J\) a pour équation
-
-\(
-y=x+1.
-\)
-
-La courbe \(C_f\) est située au-dessus de cette tangente. Ainsi,
-
-\(
-\boxed{\forall x\in\mathbb{R},\quad e^x\ge x+1.}
-\)
-
-L'égalité est obtenue uniquement pour
-
-\(
-x=0.
-\)
-
+\begin{center}
 \begin{tikzpicture}
 \begin{axis}[
     axis lines=middle,
-    xmin=-4,
-    xmax=3,
-    ymin=-1,
-    ymax=8,
-    xlabel={$x$},
-    ylabel={$y$},
-    xtick={-3,-2,-1,0,1,2},
-    ytick={1,2,3,4,5,6,7},
+    xmin=-4, xmax=4.5,
+    ymin=-2.5, ymax=6,
+    xlabel={$x$}, ylabel={$y$},
+    xtick={-3,-2,-1,1,2,3,4},
+    ytick={-2,-1,1,2,3,4,5},
     grid=both,
-    width=10cm,
-    height=7cm,
+    width=12cm, height=8cm,
     samples=200,
-    domain=-4:2
+    legend pos=north west,
+    legend style={font=\small}
 ]
-
 % Courbe exponentielle
-\addplot[
-    very thick,
-    blue
-]
-{exp(x)};
-
-% Point J(0;1)
-\addplot[
-    only marks,
-    mark=*,
-    red
-]
-coordinates {(0,1)};
-
-\node[above right, red] at (axis cs:0,1)
-{$J(0;1)$};
-
-
+\addplot[very thick, blue, domain=-4:1.75] {exp(x)};
+\addlegendentry{$y=e^x$}
+% Courbe logarithme
+\addplot[thick, mygreen, domain=0.08:4.5] {ln(x)};
+\addlegendentry{$y=\ln x$}
 % Tangente y=x+1
-\addplot[
-    very thick,
-    dashed,
-    black,
-    domain=-2:2
-]
-{x+1};
-
-\node[right] at (axis cs:1.8,2.8)
-{$y=x+1$};
-
+\addplot[very thick, dashed, black, domain=-3.5:3] {x+1};
+\addlegendentry{$y=x+1$}
+% Droite y=x
+\addplot[thin, dotted, gray, domain=-2.5:4.5] {x};
+\addlegendentry{$\Delta : y=x$}
+% Point J(0;1)
+\addplot[only marks, mark=*, red] coordinates {(0,1)};
+\node[above left, red] at (axis cs:0,1) {$J$};
 \end{axis}
 \end{tikzpicture}
+\end{center}
 
-\section*{\underline{\textbf{\textcolor{red}{V. Équations, systèmes et inéquations faisant intervenir l'exponentielle}}}}
+%================================================
+\partie{IV. Fonctions du type \(e^{u}\)}
+%================================================
 
-\subsubsection*{\underline{\textbf{\textcolor{red}{1°) Équations exponentielles}}}}
+\souspartie{1. Dérivée}
 
-\underline{\textbf{\textcolor{red}{Méthodes}}}
+\begin{exa}{Propriété}
+Soit \(u\) une fonction dérivable sur un intervalle \(I\). Alors la fonction \(e^u : x\longmapsto e^{u(x)}\) est dérivable sur \(I\) et
+\[
+\left(e^{u}\right)'=u'e^{u} .
+\]
+\end{exa}
 
-Pour résoudre une équation contenant une exponentielle, on utilise généralement l'une des propriétés suivantes :
-
+\exemple Calculer la dérivée de chacune des fonctions suivantes.
 \begin{itemize}
-    \item \(e^x>0\) pour tout \(x\in\mathbb{R}\).
-    \item \(e^a=e^b \Longleftrightarrow a=b\).
-    \item \(e^x=a\) avec \(a>0\Longleftrightarrow x=\ln(a)\).
+\item \(f(x)=e^{-x^2+x}\) est dérivable sur \(\mathbb{R}\) et \(\boxed{f'(x)=(-2x+1)e^{-x^2+x}}\).
+\item \(g(x)=e^{\cos x}\) est dérivable sur \(\mathbb{R}\) et \(\boxed{g'(x)=-\sin(x)\,e^{\cos x}}\).
+\item \(h(x)=e^{\frac1x}\) est dérivable sur \(]-\infty;0[\) et sur \(]0;+\infty[\), et \(\boxed{h'(x)=-\frac{1}{x^2}e^{\frac1x}}\).
 \end{itemize}
 
-\underline{\textbf{\textcolor{red}{Exemple}}}
+\souspartie{2. Primitives}
 
-Résoudre dans \(\mathbb{R}\) les équations suivantes :
+\begin{exa}{Propriété}
+Soit \(u\) une fonction dérivable sur un intervalle \(I\). Les primitives sur \(I\) de \(u'e^u\) sont les fonctions
+\[
+x\longmapsto e^{u(x)}+C,\qquad C\in\mathbb{R}.
+\]
+En particulier, pour \(a\neq0\), les primitives de \(x\mapsto e^{ax+b}\) sont \(x\mapsto\frac{1}{a}e^{ax+b}+C\).
+\end{exa}
 
+\exemple Déterminer une primitive de chacune des fonctions suivantes sur \(\mathbb{R}\).
+\begin{itemize}
+\item \(f(x)=e^{2x}\) : \(f(x)=\frac12\times 2e^{2x}\), donc \(\boxed{F(x)=\frac12e^{2x}}\).
+\item \(g(x)=xe^{x^2}\) : \(g(x)=\frac12\times 2x\,e^{x^2}\), donc \(\boxed{G(x)=\frac12e^{x^2}}\).
+\item \(k(x)=\cos(x)\,e^{\sin x}\) : de la forme \(u'e^u\) avec \(u=\sin\), donc \(\boxed{K(x)=e^{\sin x}}\).
+\end{itemize}
+
+%================================================
+\partie{V. Équations, systèmes et inéquations}
+%================================================
+
+\souspartie{1. Équations}
+
+\rubrique{Méthodes}
+\begin{itemize}
+\item \(e^x>0\) pour tout \(x\in\mathbb{R}\) ;
+\item \(e^a=e^b \Longleftrightarrow a=b\) ;
+\item pour \(a>0\), \(e^x=a \Longleftrightarrow x=\ln a\) ;
+\item si \(a\le0\), l'équation \(e^x=a\) n'a pas de solution.
+\end{itemize}
+
+\exemple Résoudre dans \(\mathbb{R}\) les équations suivantes :
 \begin{enumerate}[label=\alph*)]
-    \item \(e^x=-1\)
-    \item \(e^{x+1}=3\)
-    \item \(e^{x^2}=e^{x+2}\)
-    \item \((e^x-2)(e^{-x}+1)=0\)
+\item \(e^x=-1\)
+\item \(e^{x+1}=3\)
+\item \(e^{x^2}=e^{x+2}\)
+\item \((e^x-2)(e^{-x}+1)=0\)
 \end{enumerate}
 
-\subsubsection*{\underline{\textbf{\textcolor{red}{ 2°) Systèmes d'équations }}}}
-
-\underline{\textbf{\textcolor{red}{Méthode}}}
-
-Dans un système contenant des exponentielles, on pose souvent
-
-\(
-X=e^x
-\quad\text{et}\quad
-Y=e^y,
-\)
-
-avec
-
-\(
-X>0,\qquad Y>0.
-\)
-
-Le système devient alors un système algébrique classique.
-
-\underline{\textbf{\textcolor{red}{Exemples}}}
-
-Résoudre les systèmes suivants :
-
+\correction
 \begin{enumerate}[label=\alph*)]
-\item \(
-\begin{cases}
-4e^x-3e^y=9\\
-2e^x+e^y=7
-\end{cases}
-\)
-
-\item \(
-\begin{cases}
-e^xe^y=10\\
-e^{x-y}=\dfrac25
-\end{cases}
-\)
-
-\item \(
-\begin{cases}
-e^{2x}-7e^{y+1}=-10\\
-x-y=1
-\end{cases}
-\)
+\item Pour tout réel \(x\), \(e^x>0>-1\) : \(\boxed{S=\varnothing}\).
+\item \[
+\begin{aligned}
+e^{x+1}=3 &\Longleftrightarrow x+1=\ln 3\\
+          &\Longleftrightarrow x=\ln 3-1 .
+\end{aligned}
+\]
+\(\boxed{S=\{\ln 3-1\}}\).
+\item \[
+\begin{aligned}
+e^{x^2}=e^{x+2} &\Longleftrightarrow x^2=x+2\\
+                &\Longleftrightarrow x^2-x-2=0\\
+                &\Longleftrightarrow (x+1)(x-2)=0 .
+\end{aligned}
+\]
+\(\boxed{S=\{-1;2\}}\).
+\item Pour tout réel \(x\), \(e^{-x}+1>0\), donc
+\[
+\begin{aligned}
+(e^x-2)(e^{-x}+1)=0 &\Longleftrightarrow e^x-2=0\\
+                    &\Longleftrightarrow x=\ln 2 .
+\end{aligned}
+\]
+\(\boxed{S=\{\ln 2\}}\).
 \end{enumerate}
-\subsubsection*{\underline{\textbf{\textcolor{red}{ 3°) Inéquations exponentielles }}}}
 
-\underline{\textbf{\textcolor{red}{Méthodes}}}
+\souspartie{2. Systèmes d'équations}
 
-Pour résoudre une inéquation exponentielle, on utilise le fait que la fonction exponentielle est strictement croissante :
+\rubrique{Méthode}
+On pose souvent \(X=e^x\) et \(Y=e^y\) avec \(X>0\) et \(Y>0\) : le système devient un système algébrique classique. On n'oublie pas de vérifier que \(X>0\) et \(Y>0\).
 
-\(
-e^a<e^b
-\Longleftrightarrow
-a<b,
-\)
-
-\(
-e^a\le e^b
-\Longleftrightarrow
-a\le b.
-\)
-
-Lorsque l'inéquation est polynomiale en \(e^x\), on effectue le changement de variable
-
-\(
-X=e^x
-\qquad(X>0).
-\)
-
-\underline{\textbf{\textcolor{red}{Exemples}}}
-
-Résoudre dans \(\mathbb{R}\) les inéquations suivantes :
-
+\exemple Résoudre dans \(\mathbb{R}^2\) les systèmes suivants :
 \begin{enumerate}[label=\alph*)]
-    \item \(e^{-x}\ge2\)
-    \item \(e^{x^2-3}\le e^{2x}\)
-    \item \(2e^{2x}-5e^x+2>0\)
+\item \(\begin{cases} 4e^x-3e^y=9\\ 2e^x+e^y=7 \end{cases}\)
+\item \(\begin{cases} e^xe^y=10\\ e^{x-y}=\dfrac25 \end{cases}\)
+\item \(\begin{cases} e^{2x}-7e^{y+1}=-10\\ x-y=1 \end{cases}\)
+\end{enumerate}
+
+\correction
+\begin{enumerate}[label=\alph*)]
+\item Avec \(X=e^x\) et \(Y=e^y\) :
+\[
+\begin{aligned}
+\begin{cases} 4X-3Y=9\\ 2X+Y=7 \end{cases}
+&\Longleftrightarrow \begin{cases} 4X-3(7-2X)=9\\ Y=7-2X \end{cases}\\
+&\Longleftrightarrow \begin{cases} 10X=30\\ Y=7-2X \end{cases}\\
+&\Longleftrightarrow \begin{cases} X=3\\ Y=1 \end{cases}
+\end{aligned}
+\]
+\(X>0\) et \(Y>0\) : \(e^x=3\) et \(e^y=1\), donc \(\boxed{S=\{(\ln3\,;\,0)\}}\).
+
+\item
+\[
+\begin{aligned}
+\begin{cases} e^{x+y}=10\\ e^{x-y}=\frac25 \end{cases}
+&\Longleftrightarrow \begin{cases} x+y=\ln 10\\ x-y=\ln\frac25 \end{cases}\\
+&\Longleftrightarrow \begin{cases} 2x=\ln 10+\ln\frac25=\ln 4\\ 2y=\ln 10-\ln\frac25=\ln 25 \end{cases}\\
+&\Longleftrightarrow \begin{cases} x=\ln 2\\ y=\ln 5 \end{cases}
+\end{aligned}
+\]
+\(\boxed{S=\{(\ln2\,;\,\ln5)\}}\).
+
+\item La deuxième équation donne \(x=y+1\), donc \(e^{2x}=\left(e^{y+1}\right)^2\). On pose \(Z=e^{y+1}>0\) :
+\[
+\begin{aligned}
+Z^2-7Z=-10 &\Longleftrightarrow Z^2-7Z+10=0\\
+           &\Longleftrightarrow (Z-2)(Z-5)=0\\
+           &\Longleftrightarrow Z=2 \ \text{ou}\ Z=5 .
+\end{aligned}
+\]
+Si \(e^{y+1}=2\) : \(y=\ln2-1\) et \(x=\ln 2\). Si \(e^{y+1}=5\) : \(y=\ln5-1\) et \(x=\ln 5\).
+
+\(\boxed{S=\{(\ln2\,;\,\ln2-1)\,;\,(\ln5\,;\,\ln5-1)\}}\).
+\end{enumerate}
+
+\souspartie{3. Inéquations}
+
+\rubrique{Méthodes}
+La fonction exponentielle étant strictement croissante :
+\[
+e^a<e^b \Longleftrightarrow a<b
+\qquad;\qquad
+e^a\le e^b \Longleftrightarrow a\le b .
+\]
+Lorsque l'inéquation est polynomiale en \(e^x\), on pose \(X=e^x\) avec \(X>0\).
+
+\exemple Résoudre dans \(\mathbb{R}\) les inéquations suivantes :
+\begin{enumerate}[label=\alph*)]
+\item \(e^{-x}\ge2\)
+\item \(e^{x^2-3}\le e^{2x}\)
+\item \(2e^{2x}-5e^x+2>0\)
+\end{enumerate}
+
+\correction
+\begin{enumerate}[label=\alph*)]
+\item \[
+\begin{aligned}
+e^{-x}\ge 2 &\Longleftrightarrow -x\ge\ln 2\\
+            &\Longleftrightarrow x\le-\ln 2 .
+\end{aligned}
+\]
+\(\boxed{S=]-\infty;-\ln2]}\).
+\item \[
+\begin{aligned}
+e^{x^2-3}\le e^{2x} &\Longleftrightarrow x^2-3\le 2x\\
+                    &\Longleftrightarrow x^2-2x-3\le0\\
+                    &\Longleftrightarrow (x+1)(x-3)\le0 .
+\end{aligned}
+\]
+\(\boxed{S=[-1;3]}\).
+\item On pose \(X=e^x>0\) :
+\[
+\begin{aligned}
+2X^2-5X+2>0 &\Longleftrightarrow 2\left(X-\tfrac12\right)(X-2)>0\\
+            &\Longleftrightarrow X<\tfrac12 \ \text{ou}\ X>2\\
+            &\Longleftrightarrow e^x<\tfrac12 \ \text{ou}\ e^x>2\\
+            &\Longleftrightarrow x<-\ln2 \ \text{ou}\ x>\ln2 .
+\end{aligned}
+\]
+\(\boxed{S=]-\infty;-\ln2[\,\cup\,]\ln2;+\infty[}\).
 \end{enumerate}
 
 \end{document}
