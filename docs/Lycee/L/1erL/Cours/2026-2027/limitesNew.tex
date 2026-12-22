@@ -1,0 +1,670 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% EXEMPLES
+\newcounter{exemple}
+\newcommand{\exemple}{%
+  \refstepcounter{exemple}%
+  \textbf{\textcolor{green!60!black}{Exemple \theexemple :}} \ignorespaces
+}
+
+% EXERCICES D'APPLICATION
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{%
+  \refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}} \ignorespaces
+}
+
+% CORRECTIONS
+\newcounter{correction}
+\newcommand{\correction}{%
+  \refstepcounter{correction}%
+  \textbf{\textcolor{myorange}{Correction \thecorrection :}} \ignorespaces
+}
+
+% Forme indéterminée
+\newcommand{\FI}{\textbf{\textcolor{red}{F.I.}}}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Limites et continuité}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{Introduction}
+Que devient $f(x)$ lorsque $x$ se rapproche de plus en plus d'un nombre, ou lorsque $x$ devient de plus en plus grand ? La notion de limite répond à cette question.
+
+\medskip
+\textbf{À la fin de ce chapitre, l'élève doit être capable de :}
+\begin{itemize}[label=\ding{228}]
+    \item calculer la limite en $a$ d'une fonction continue en $a$ ;
+    \item calculer, lorsqu'elle existe, la limite à l'infini d'une fonction ;
+    \item calculer, lorsqu'elle existe, la limite en $a$ d'une fonction non définie en $a$ ;
+    \item reconnaître et lever une indétermination.
+\end{itemize}
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{I. Limite en $a$ d'une fonction continue en $a$}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Approche intuitive de la limite}}}}
+Une approche \textbf{intuitive} consiste à comprendre une idée en \textbf{observant} et avec son \textbf{bon sens}, avant toute démonstration. Ici, nous allons observer des nombres dans un tableau pour deviner de quelle valeur ils se rapprochent.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Activité 1}}} \\
+Soit la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x^2$.
+\begin{enumerate}
+    \item Calculer $f(2)$.
+    \item À l'aide de la calculatrice, calculer $f(x)$ pour $x = 1{,}9$ ; $1{,}99$ ; $1{,}999$, puis pour $x = 2{,}1$ ; $2{,}01$ ; $2{,}001$.
+    \item De quel nombre $f(x)$ se rapproche-t-il lorsque $x$ se rapproche de $2$ ? Comparer avec $f(2)$.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item $f(2) = 2^2 = 4$.
+    \item On obtient :
+    \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    $x$ & $1{,}9$ & $1{,}99$ & $1{,}999$ & $2$ & $2{,}001$ & $2{,}01$ & $2{,}1$ \\
+    \hline
+    $f(x)$ & $3{,}61$ & $3{,}9601$ & $3{,}996001$ & $4$ & $4{,}004001$ & $4{,}0401$ & $4{,}41$ \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \item Lorsque $x$ se rapproche de $2$, $f(x)$ se rapproche de $4$, c'est-à-dire de $f(2)$. On note : $\lim_{x \to 2} f(x) = 4$.
+\end{enumerate}
+
+\needspace{6\baselineskip}
+\underline{\textbf{\textcolor{red}{Définition (intuitive)}}} \\
+Soit $a$ et $\ell$ deux nombres réels. On dit que $f$ a pour \textbf{limite} $\ell$ en $a$ lorsque $f(x)$ est aussi proche que l'on veut de $\ell$ dès que $x$ est suffisamment proche de $a$. On note $\lim_{x \to a} f(x) = \ell$ et on lit : « limite de $f(x)$ lorsque $x$ tend vers $a$ égale $\ell$ ».
+
+\needspace{20\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Fonction continue en $a$}}}}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Soit $f$ une fonction \textbf{définie en $a$}. On dit que $f$ est \textbf{continue en $a$} lorsque :
+$$\lim_{x \to a} f(x) = f(a)$$
+On dit que $f$ est \textbf{continue sur un intervalle} si elle est continue en chaque point de cet intervalle.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Interprétation graphique}}} \\
+Sur un intervalle où $f$ est continue, on peut tracer sa courbe \textbf{sans lever le crayon}.
+
+\medskip
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-1,-1) grid (5,4);
+\draw[->,thick] (-1,0) -- (5.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,4.4) node[left] {$y$};
+\draw[blue,very thick] plot[smooth] coordinates {(-0.8,0.5) (0.5,1.2) (2,2) (3.3,2.4) (4.8,3.6)};
+\draw[red,thick,dashed] (2,0) -- (2,2) -- (0,2);
+\fill[red] (2,2) circle (2.5pt);
+\node[below] at (2,0) {$a$};
+\node[left] at (0,2) {$f(a)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture} \\
+$f$ est \textbf{continue} en $a$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-1,-1) grid (5,4);
+\draw[->,thick] (-1,0) -- (5.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,4.4) node[left] {$y$};
+\draw[blue,very thick] plot[smooth] coordinates {(-0.8,0.3) (0.5,0.8) (2,1)};
+\draw[blue,very thick] plot[smooth] coordinates {(2,3) (3.3,3.2) (4.8,3.8)};
+\draw[red,thick,dashed] (2,0) -- (2,1) -- (0,1);
+\fill[red] (2,1) circle (2.5pt);
+\draw[blue,very thick,fill=white] (2,3) circle (2.5pt);
+\node[below] at (2,0) {$a$};
+\node[left] at (0,1) {$g(a)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture} \\
+$g$ n'est \textbf{pas continue} en $a$ : la courbe fait un saut.
+\end{minipage}
+
+\needspace{9\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Calcul de la limite}}}}
+\underline{\textbf{\textcolor{red}{Propriété (admise)}}}
+\begin{itemize}[label=\ding{228}]
+    \item Les fonctions \textbf{polynômes} sont continues en tout réel.
+    \item Les fonctions \textbf{rationnelles} sont continues en tout réel de leur ensemble de définition.
+    \item Si $P$ est un polynôme, la fonction $x \longmapsto \sqrt{P(x)}$ est continue en tout réel $a$ tel que $P(a) \geq 0$.
+\end{itemize}
+
+\underline{\textbf{\textcolor{red}{Méthode}}} \\
+Pour une fonction \textbf{continue en $a$}, il suffit de \textbf{remplacer $x$ par $a$} : \quad $\lim_{x \to a} f(x) = f(a)$.
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item $x \longmapsto 3x^2 - 5x + 1$ est un polynôme, donc $\lim_{x \to 2} (3x^2 - 5x + 1) = 3(2)^2 - 5(2) + 1 = 3$.
+    \item $x \longmapsto \frac{x + 5}{x + 2}$ est définie en $1$ (car $1 + 2 = 3 \neq 0$), donc $\lim_{x \to 1} \frac{x + 5}{x + 2} = \frac{1 + 5}{1 + 2} = 2$.
+    \item $x \longmapsto \sqrt{x + 1}$ est définie en $3$ (car $3 + 1 = 4 \geq 0$), donc $\lim_{x \to 3} \sqrt{x + 1} = \sqrt{4} = 2$.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\noindent\exerciceapp \\
+Calculer les limites suivantes :
+\begin{multicols}{3}
+\begin{enumerate}
+    \item $\lim_{x \to 2} (x^2 - 3x + 5)$
+    \item $\lim_{x \to -1} (2x^3 + x - 4)$
+    \item $\lim_{x \to 3} \frac{2x + 1}{x - 1}$
+\end{enumerate}
+\end{multicols}
+
+\noindent\correction
+\begin{multicols}{3}
+\begin{enumerate}
+    \item $\begin{aligned}[t]
+    &\lim_{x \to 2} (x^2 - 3x + 5) \\
+    &= 2^2 - 3(2) + 5 \\
+    &= 4 - 6 + 5 \\
+    &= 3
+    \end{aligned}$
+    \item $\begin{aligned}[t]
+    &\lim_{x \to -1} (2x^3 + x - 4) \\
+    &= 2(-1)^3 + (-1) - 4 \\
+    &= -2 - 1 - 4 \\
+    &= -7
+    \end{aligned}$
+    \item $\begin{aligned}[t]
+    &\lim_{x \to 3} \frac{2x + 1}{x - 1} \\
+    &= \frac{2(3) + 1}{3 - 1} \\
+    &= \frac{7}{2}
+    \end{aligned}$
+\end{enumerate}
+\end{multicols}
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{II. Limite à l'infini}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Approche intuitive}}}}
+\underline{\textbf{\textcolor{red}{Activité 2}}} \\
+On donne à $x$ des valeurs de plus en plus grandes :
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$x$ & $10$ & $100$ & $1\,000$ & $10\,000$ \\
+\hline
+$x^2$ & $100$ & $10\,000$ & $1\,000\,000$ & $100\,000\,000$ \\
+\hline
+\haut $\frac{1}{x}$ & $0{,}1$ & $0{,}01$ & $0{,}001$ & $0{,}0001$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item $x^2$ devient de plus en plus grand : on note $\lim_{x \to +\infty} x^2 = +\infty$.
+    \item $\frac{1}{x}$ se rapproche de plus en plus de $0$ : on note $\lim_{x \to +\infty} \frac{1}{x} = 0$.
+\end{itemize}
+
+\subsection*{\underline{\textbf{\textcolor{red}{2. Limites de référence}}}}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\haut $f(x)$ & $k$ (constante) & $x$ & $x^2$ & $x^3$ & $\frac{1}{x}$ & $\frac{1}{x^2}$ & $\sqrt{x}$ \\
+\hline
+\textbf{Limite en $+\infty$} & $k$ & $+\infty$ & $+\infty$ & $+\infty$ & $0$ & $0$ & $+\infty$ \\
+\hline
+\textbf{Limite en $-\infty$} & $k$ & $-\infty$ & $+\infty$ & $-\infty$ & $0$ & $0$ & non définie \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\underline{\textbf{\textcolor{red}{Remarque}}} \\
+Pour tout entier naturel $n \geq 1$, $\lim_{x \to +\infty} x^n = +\infty$. En $-\infty$, la limite de $x^n$ est $+\infty$ si $n$ est \textbf{pair} et $-\infty$ si $n$ est \textbf{impair}.
+
+\subsection*{\underline{\textbf{\textcolor{red}{3. Limite à l'infini d'un polynôme}}}}
+\underline{\textbf{\textcolor{red}{Théorème (admis)}}} \\
+En $+\infty$ et en $-\infty$, un polynôme a la même limite que son \textbf{monôme dominant} (monôme de plus haut degré) :
+$$\lim_{x \to \pm\infty} (a_n x^n + a_{n-1} x^{n-1} + \dots + a_0) = \lim_{x \to \pm\infty} a_n x^n$$
+
+\medskip
+\needspace{6\baselineskip}
+\noindent\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item $\lim_{x \to +\infty} (3x^2 - 5x + 1) = \lim_{x \to +\infty} 3x^2 = +\infty$ \quad et \quad $\lim_{x \to -\infty} (3x^2 - 5x + 1) = \lim_{x \to -\infty} 3x^2 = +\infty$.
+    \item $\lim_{x \to +\infty} (-2x^3 + x^2 - 7) = \lim_{x \to +\infty} (-2x^3) = -\infty$ \quad et \quad $\lim_{x \to -\infty} (-2x^3 + x^2 - 7) = \lim_{x \to -\infty} (-2x^3) = +\infty$.
+\end{itemize}
+
+\subsection*{\underline{\textbf{\textcolor{red}{4. Limite à l'infini d'une fonction rationnelle}}}}
+\underline{\textbf{\textcolor{red}{Théorème (admis)}}} \\
+En $+\infty$ et en $-\infty$, une fonction rationnelle a la même limite que le \textbf{quotient des monômes dominants} du numérateur et du dénominateur (quotient que l'on simplifie).
+
+\medskip
+\needspace{6\baselineskip}
+\noindent\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item $\lim_{x \to +\infty} \frac{3x^2 + x - 1}{x^2 + 4} = \lim_{x \to +\infty} \frac{3x^2}{x^2} = \lim_{x \to +\infty} 3 = 3$.
+    \item $\lim_{x \to -\infty} \frac{2x + 1}{x^2 - 3} = \lim_{x \to -\infty} \frac{2x}{x^2} = \lim_{x \to -\infty} \frac{2}{x} = 0$.
+    \item $\lim_{x \to -\infty} \frac{x^2 - 4x}{2x + 5} = \lim_{x \to -\infty} \frac{x^2}{2x} = \lim_{x \to -\infty} \frac{x}{2} = -\infty$.
+\end{itemize}
+
+\medskip
+\noindent\underline{\textbf{\textcolor{red}{Attention}}} \\
+Ces deux théorèmes ne s'utilisent \textbf{qu'en $+\infty$ ou en $-\infty$}, jamais en un réel $a$.
+
+\medskip
+\needspace{6\baselineskip}
+\noindent\exerciceapp \\
+Calculer les limites suivantes :
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\lim_{x \to -\infty} (x^3 + 4x^2 - 9)$
+    \item $\lim_{x \to +\infty} (5 + 2x - x^2)$
+    \item $\lim_{x \to +\infty} \frac{4x - 3}{2x + 7}$
+    \item $\lim_{x \to -\infty} \frac{x - 5}{x^3 + 1}$
+\end{enumerate}
+\end{multicols}
+
+\noindent\correction
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\begin{aligned}[t]
+    \lim_{x \to -\infty} (x^3 + 4x^2 - 9) &= \lim_{x \to -\infty} x^3 \\
+    &= -\infty
+    \end{aligned}$
+    \item $\begin{aligned}[t]
+    \lim_{x \to +\infty} (5 + 2x - x^2) &= \lim_{x \to +\infty} (-x^2) \\
+    &= -\infty
+    \end{aligned}$
+    \columnbreak
+    \item $\begin{aligned}[t]
+    \lim_{x \to +\infty} \frac{4x - 3}{2x + 7} &= \lim_{x \to +\infty} \frac{4x}{2x} \\
+    &= 2
+    \end{aligned}$
+    \item $\begin{aligned}[t]
+    \lim_{x \to -\infty} \frac{x - 5}{x^3 + 1} &= \lim_{x \to -\infty} \frac{x}{x^3} \\
+    &= \lim_{x \to -\infty} \frac{1}{x^2} \\
+    &= 0
+    \end{aligned}$
+\end{enumerate}
+\end{multicols}
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{III. Limite en $a$ d'une fonction non définie en $a$}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Limite à gauche, limite à droite}}}}
+\underline{\textbf{\textcolor{red}{Activité 3}}} \\[0.2cm]
+Soit la fonction $f$ définie sur $\mathbb{R}^*$ par $f(x) = \frac{1}{x}$. On donne à $x$ des valeurs de plus en plus proches de $0$ :
+
+\noindent
+\begin{minipage}[c]{0.62\textwidth}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-0{,}1$ & $-0{,}01$ & $-0{,}001$ & $0$ & $0{,}001$ & $0{,}01$ & $0{,}1$ \\
+\hline
+\haut $\frac{1}{x}$ & $-10$ & $-100$ & $-1000$ & \ding{54} & $1000$ & $100$ & $10$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item Lorsque $x$ se rapproche de $0$ en restant \textbf{plus grand} que $0$, $\frac{1}{x}$ devient de plus en plus grand : \\
+    $\lim_{x \to 0^+} \frac{1}{x} = +\infty$ \quad (limite \textbf{à droite} en $0$).
+    \item Lorsque $x$ se rapproche de $0$ en restant \textbf{plus petit} que $0$, $\frac{1}{x}$ devient de plus en plus petit (négatif) : \\
+    $\lim_{x \to 0^-} \frac{1}{x} = -\infty$ \quad (limite \textbf{à gauche} en $0$).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+\draw[very thin,gray!50] (-4,-4) grid (4,4);
+\draw[->,thick] (-4,0) -- (4.3,0) node[below] {$x$};
+\draw[->,thick] (0,-4) -- (0,4.3) node[left] {$y$};
+\draw[blue,very thick,domain=0.25:4,samples=80] plot (\x,{1/\x});
+\draw[blue,very thick,domain=-4:-0.25,samples=80] plot (\x,{1/\x});
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,1) {$1$};
+\node[blue] at (2.2,1.3) {$y=\frac{1}{x}$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\noindent\underline{\textbf{\textcolor{red}{Remarque}}}
+\begin{itemize}[label=\ding{111}]
+    \item $+\infty$ et $-\infty$ ne sont \textbf{pas} des nombres : ces symboles indiquent que $f(x)$ devient aussi grand (ou aussi petit) que l'on veut.
+    \item Lorsque la limite à gauche et la limite à droite en $a$ sont différentes, $f$ n'a \textbf{pas de limite} en $a$. La limite en $a$ existe seulement si elles sont \textbf{égales}.
+\end{itemize}
+
+\needspace{17\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Méthode de calcul}}}}
+On veut la limite en $a$ d'un quotient dont le \textbf{dénominateur s'annule en $a$}, mais pas le numérateur :
+\begin{enumerate}
+    \item on calcule la limite du numérateur : c'est un réel $k \neq 0$ ;
+    \item on étudie le \textbf{signe du dénominateur} à gauche et à droite de $a$ : il tend vers $0^-$ s'il est négatif, vers $0^+$ s'il est positif ;
+    \item on conclut avec la règle des signes :
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|}
+\hline
+ & \textbf{Dénominateur $\to 0^+$} & \textbf{Dénominateur $\to 0^-$} \\
+\hline
+\textbf{Numérateur $\to k > 0$} & $+\infty$ & $-\infty$ \\
+\hline
+\textbf{Numérateur $\to k < 0$} & $-\infty$ & $+\infty$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Si le numérateur s'annule \textbf{aussi} en $a$, on a une indétermination « $\frac{0}{0}$ » : voir la partie IV.
+
+\medskip
+\needspace{6\baselineskip}
+\noindent\underline{\exemple} \\[0.2cm]
+Étudions les limites de $f(x) = \frac{x + 3}{x - 2}$ en $2$. On a $\lim_{x \to 2} (x + 3) = 5 > 0$ et $\lim_{x \to 2} (x - 2) = 0$. \\
+Signe du dénominateur :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.5]{$x$/0.8, $x-2$/0.9}{$-\infty$, $2$, $+\infty$}
+\tkzTabLine{, -, z, +, }
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item À gauche de $2$ : $x - 2 \to 0^-$, donc $\lim_{x \to 2^-} f(x) = -\infty$.
+    \item À droite de $2$ : $x - 2 \to 0^+$, donc $\lim_{x \to 2^+} f(x) = +\infty$.
+\end{itemize}
+Les deux limites sont différentes : $f$ n'a pas de limite en $2$.
+
+\medskip
+\needspace{6\baselineskip}
+\underline{\exemple} \\[0.2cm]
+Étudions la limite de $f(x) = \frac{1}{(x - 1)^2}$ en $1$. Un carré est toujours positif, donc $(x - 1)^2 \to 0^+$ à gauche comme à droite de $1$. \\
+Ainsi $\lim_{x \to 1^-} f(x) = \lim_{x \to 1^+} f(x) = +\infty$. Les deux limites sont égales, donc $\lim_{x \to 1} f(x) = +\infty$.
+
+\medskip
+\needspace{6\baselineskip}
+\noindent\exerciceapp
+\begin{enumerate}
+    \item Soit $g(x) = \frac{2x + 1}{1 - x}$. Déterminer $\lim_{x \to 1^-} g(x)$ et $\lim_{x \to 1^+} g(x)$. $g$ a-t-elle une limite en $1$ ?
+    \item Soit $h(x) = \frac{-2}{(x + 3)^2}$. Déterminer $\lim_{x \to -3} h(x)$.
+\end{enumerate}
+
+\medskip
+\needspace{12\baselineskip}
+\noindent\correction
+\begin{enumerate}
+    \item On a $\lim_{x \to 1} (2x + 1) = 3 > 0$ et $\lim_{x \to 1} (1 - x) = 0$. Signe de $1 - x$ (attention, le coefficient de $x$ est négatif) :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.5]{$x$/0.8, $1-x$/0.9}{$-\infty$, $1$, $+\infty$}
+\tkzTabLine{, +, z, -, }
+\end{tikzpicture}
+\end{center}
+À gauche de $1$, $1 - x \to 0^+$, donc $\lim_{x \to 1^-} g(x) = +\infty$. \quad À droite de $1$, $1 - x \to 0^-$, donc $\lim_{x \to 1^+} g(x) = -\infty$. \\
+    Les deux limites sont différentes, donc $g$ n'a pas de limite en $1$.
+    \item Le numérateur vaut $-2 < 0$ et $(x + 3)^2 \to 0^+$ à gauche comme à droite de $-3$, donc $\lim_{x \to -3} h(x) = -\infty$.
+\end{enumerate}
+
+% =====================================================
+\needspace{12\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{IV. Reconnaître et lever une indétermination}}}}
+\subsection*{\underline{\textbf{\textcolor{red}{1. Opérations sur les limites}}}}
+Dans les tableaux suivants, $\ell$ et $\ell'$ sont des réels, et les limites de $f$ et $g$ sont prises au même endroit (en $a$, en $+\infty$ ou en $-\infty$). \FI{} signifie \textbf{forme indéterminée} : on ne peut pas conclure directement.
+
+\needspace{7\baselineskip}
+\underline{\textbf{\textcolor{red}{Limite d'une somme}}}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$\lim f$ & $\ell$ & $\ell$ & $\ell$ & $+\infty$ & $-\infty$ & $+\infty$ \\
+\hline
+$\lim g$ & $\ell'$ & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & $-\infty$ \\
+\hline
+$\lim (f + g)$ & $\ell + \ell'$ & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & \FI \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{7\baselineskip}
+\underline{\textbf{\textcolor{red}{Limite d'un produit}}}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$\lim f$ & $\ell$ & $\ell \neq 0$ & $\pm\infty$ & $0$ \\
+\hline
+$\lim g$ & $\ell'$ & $\pm\infty$ & $\pm\infty$ & $\pm\infty$ \\
+\hline
+$\lim (f \times g)$ & $\ell \times \ell'$ & $\pm\infty$ (règle des signes) & $\pm\infty$ (règle des signes) & \FI \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{7\baselineskip}
+\underline{\textbf{\textcolor{red}{Limite d'un quotient}}}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$\lim f$ & $\ell$ & $\ell$ & $\pm\infty$ & $\ell \neq 0$ ou $\pm\infty$ & $0$ & $\pm\infty$ \\
+\hline
+$\lim g$ & $\ell' \neq 0$ & $\pm\infty$ & $\ell' \neq 0$ & $0^+$ ou $0^-$ & $0$ & $\pm\infty$ \\
+\hline
+\haut $\lim \frac{f}{g}$ & $\frac{\ell}{\ell'}$ & $0$ & $\pm\infty$ (r. des signes) & $\pm\infty$ (r. des signes) & \FI & \FI \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{8\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Reconnaître une indétermination}}}}
+On cherche d'abord la limite de \textbf{chaque morceau} de l'expression, puis on regarde dans les tableaux.
+
+\medskip
+\noindent\textbf{À retenir :} il y a \textbf{quatre formes indéterminées} : \quad
+$\text{« } {+\infty} - \infty \text{ »}$, \quad $\text{« } 0 \times \infty \text{ »}$, \quad $\text{« } \frac{\infty}{\infty} \text{ »}$ \quad et \quad $\text{« } \frac{0}{0} \text{ »}$.
+
+\medskip
+\needspace{6\baselineskip}
+\underline{\exemple} \textbf{(sans indétermination)}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Somme :} $\lim_{x \to +\infty} x^2 = +\infty$ et $\lim_{x \to +\infty} \frac{1}{x} = 0$, donc $\lim_{x \to +\infty} \left(x^2 + \frac{1}{x}\right) = +\infty$.
+    \item \textbf{Produit :} $\lim_{x \to +\infty} (1 - x) = -\infty$ et $\lim_{x \to +\infty} \sqrt{x} = +\infty$, donc $\lim_{x \to +\infty} (1 - x)\sqrt{x} = -\infty$.
+    \item \textbf{Quotient :} $\lim_{x \to +\infty} 5 = 5$ et $\lim_{x \to +\infty} (x^2 + 3) = +\infty$, donc $\lim_{x \to +\infty} \frac{5}{x^2 + 3} = 0$.
+\end{itemize}
+
+\medskip
+\needspace{9\baselineskip}
+\exerciceapp \textbf{(reconnaître une indétermination)} \\
+Pour chaque limite, dire s'il s'agit d'une forme indéterminée, et laquelle. Calculer la limite s'il n'y a pas d'indétermination.
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\lim_{x \to +\infty} (x^2 - 3x)$
+    \item $\lim_{x \to 2} \frac{x^2 - 5x + 6}{x - 2}$
+    \columnbreak
+    \item $\lim_{x \to 1} \frac{x + 1}{(x - 1)^2}$
+    \item $\lim_{x \to +\infty} \frac{2x + 1}{x - 4}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{9\baselineskip}
+\correction
+\begin{enumerate}
+    \item $x^2 \to +\infty$ et $-3x \to -\infty$ : c'est la \FI{} « ${+\infty} - \infty$ ».
+    \item $x^2 - 5x + 6 \to 0$ et $x - 2 \to 0$ : c'est la \FI{} « $\frac{0}{0}$ ».
+    \item $x + 1 \to 2$ et $(x - 1)^2 \to 0^+$ (un carré est positif) : ce n'est \textbf{pas} une forme indéterminée. \\
+    On a $\lim_{x \to 1} \frac{x + 1}{(x - 1)^2} = +\infty$.
+    \item $2x + 1 \to +\infty$ et $x - 4 \to +\infty$ : c'est la \FI{} « $\frac{\infty}{\infty}$ ».
+\end{enumerate}
+Nous allons maintenant apprendre à lever les trois indéterminations trouvées.
+
+\needspace{12\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Lever une indétermination}}}}
+
+\noindent\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{À l'infini} (« ${+\infty} - \infty$ » ou « $\frac{\infty}{\infty}$ ») avec un polynôme ou une fonction rationnelle : on utilise les \textbf{monômes dominants} (partie II).
+    \item \textbf{En un réel $a$} (« $\frac{0}{0}$ ») avec une fonction rationnelle : $a$ est une racine du numérateur \textbf{et} du dénominateur. On les \textbf{factorise par $(x - a)$}, on simplifie, puis on remplace $x$ par $a$.
+\end{itemize}
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\exemple} \textbf{(indéterminations à l'infini)}
+\begin{itemize}[label=\ding{228}]
+    \item $\lim_{x \to +\infty} (x^2 - 3x)$ est de la forme « ${+\infty} - \infty$ ». On garde le monôme dominant : \\
+    $\lim_{x \to +\infty} (x^2 - 3x) = \lim_{x \to +\infty} x^2 = +\infty$.
+    \item $\lim_{x \to +\infty} \frac{2x + 1}{x - 4}$ est de la forme « $\frac{\infty}{\infty}$ ». On garde les monômes dominants : $\lim_{x \to +\infty} \frac{2x + 1}{x - 4} = \lim_{x \to +\infty} \frac{2x}{x} = 2$.
+\end{itemize}
+
+\medskip
+\needspace{6\baselineskip}
+\noindent\underline{\exemple} \\[0.2cm]
+Calculons $\lim_{x \to 2} \frac{x^2 - 5x + 6}{x - 2}$. En remplaçant $x$ par $2$, on trouve $\frac{4 - 10 + 6}{2 - 2}$, soit la \FI{} « $\frac{0}{0}$ ». \\
+Le trinôme $x^2 - 5x + 6$ a pour discriminant $\Delta = 25 - 24 = 1$ et pour racines $2$ et $3$, donc $x^2 - 5x + 6 = (x - 2)(x - 3)$.
+$$\begin{aligned}
+\lim_{x \to 2} \frac{x^2 - 5x + 6}{x - 2} &= \lim_{x \to 2} \frac{(x - 2)(x - 3)}{x - 2} \\
+&= \lim_{x \to 2} (x - 3) \\
+&= -1
+\end{aligned}$$
+
+\needspace{6\baselineskip}
+\noindent\underline{\exemple} \\[0.2cm]
+Calculons $\lim_{x \to 1} \frac{x^3 - 2x^2 - 5x + 6}{x - 1}$. On trouve la \FI{} « $\frac{0}{0}$ ». Dans le cours sur les polynômes, le tableau de Horner a donné $x^3 - 2x^2 - 5x + 6 = (x - 1)(x^2 - x - 6)$. Ainsi :
+$$\begin{aligned}
+\lim_{x \to 1} \frac{x^3 - 2x^2 - 5x + 6}{x - 1} &= \lim_{x \to 1} \frac{(x - 1)(x^2 - x - 6)}{x - 1} \\
+&= \lim_{x \to 1} (x^2 - x - 6) \\
+&= 1 - 1 - 6 \\
+&= -6
+\end{aligned}$$
+
+\needspace{6\baselineskip}
+\noindent\exerciceapp \\
+Calculer les limites suivantes :
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\lim_{x \to 3} \frac{x^2 - 9}{x - 3}$
+    \item $\lim_{x \to -1} \frac{2x^3 - x^2 - 5x - 2}{x + 1}$
+\end{enumerate}
+\end{multicols}
+
+\noindent\correction \\
+Dans les deux cas, on trouve la \FI{} « $\frac{0}{0}$ » : on factorise.
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\begin{aligned}[t]
+    \lim_{x \to 3} \frac{x^2 - 9}{x - 3} &= \lim_{x \to 3} \frac{(x - 3)(x + 3)}{x - 3} \\
+    &= \lim_{x \to 3} (x + 3) \\
+    &= 6
+    \end{aligned}$
+    \columnbreak
+    \item Par division euclidienne ou Horner :
+    $$2x^3 - x^2 - 5x - 2 = (x + 1)(2x^2 - 3x - 2)$$
+    $\begin{aligned}[t]
+    &\lim_{x \to -1} \frac{2x^3 - x^2 - 5x - 2}{x + 1} \\
+    &= \lim_{x \to -1} (2x^2 - 3x - 2) \\
+    &= 2 + 3 - 2 \\
+    &= 3
+    \end{aligned}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{16\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{4. Application : étudier la continuité en $a$}}}}
+\underline{\exemple} \\[0.1cm]
+Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \frac{x^2 - 5x + 6}{x - 2}$ si $x \neq 2$ et $f(2) = -1$. $f$ est-elle continue en $2$ ?
+\begin{itemize}[label=\ding{228}]
+    \item D'après l'énoncé, $f(2) = -1$.
+    \item On a calculé plus haut $\lim_{x \to 2} \frac{x^2 - 5x + 6}{x - 2} = -1$.
+\end{itemize}
+Donc $\lim_{x \to 2} f(x) = f(2)$ : la fonction $f$ est \textbf{continue en $2$}. Si l'on avait posé $f(2) = 5$, elle ne serait pas continue en $2$.
+
+\medskip
+\needspace{7\baselineskip}
+\exerciceapp \\[0.1cm]
+Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = \frac{x^2 - 1}{x - 1}$ si $x \neq 1$ et $g(1) = 3$. Étudier la continuité de $g$ en $1$.
+
+\medskip
+\needspace{8\baselineskip}
+\correction \\
+D'une part, $g(1) = 3$. D'autre part, on lève la \FI{} « $\frac{0}{0}$ » :
+$$\begin{aligned}
+\lim_{x \to 1} g(x) &= \lim_{x \to 1} \frac{(x - 1)(x + 1)}{x - 1} \\
+&= \lim_{x \to 1} (x + 1) \\
+&= 2
+\end{aligned}$$
+Comme $\lim_{x \to 1} g(x) \neq g(1)$, la fonction $g$ n'est \textbf{pas continue en $1$}.
+
+\end{document}
