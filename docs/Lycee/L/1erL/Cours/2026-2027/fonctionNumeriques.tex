@@ -1,0 +1,550 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% EXEMPLES
+\newcounter{exemple}
+\newcommand{\exemple}{%
+  \refstepcounter{exemple}%
+  \textbf{\textcolor{green!60!black}{Exemple \theexemple :}} \ignorespaces
+}
+
+% EXERCICES D'APPLICATION
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{%
+  \refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}} \ignorespaces
+}
+
+% CORRECTIONS
+\newcounter{correction}
+\newcommand{\correction}{%
+  \refstepcounter{correction}%
+  \textbf{\textcolor{myorange}{Correction \thecorrection :}} \ignorespaces
+}
+
+% Intervalles
+\newcommand{\intff}[2]{\mathopen{[}#1\,;#2\mathclose{]}}
+\newcommand{\intfo}[2]{\mathopen{[}#1\,;#2\mathclose{[}}
+\newcommand{\intof}[2]{\mathopen{]}#1\,;#2\mathclose{]}}
+\newcommand{\intoo}[2]{\mathopen{]}#1\,;#2\mathclose{[}}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Généralités sur les fonctions numériques}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{Introduction}
+Le prix à payer dépend de la quantité achetée, la distance parcourue dépend de la durée du trajet. Chaque fois qu'une quantité dépend d'une autre, on peut utiliser une \textbf{fonction}. Dans ce chapitre, nous apprenons à lire et à utiliser la notation d'une fonction, à trouver les nombres pour lesquels elle existe, puis à reconnaître si elle est paire ou impaire.
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{I. Fonction, image et antécédent}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Notion de fonction}}}}
+\underline{\textbf{\textcolor{red}{Activité 1}}} \\
+Au marché, le kilogramme de mangues coûte $500$ F CFA.
+\begin{enumerate}
+    \item Compléter le tableau :
+    \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|c|c|c|c|}
+    \hline
+    Quantité (en kg) & $1$ & $2$ & $3$ & $5$ \\
+    \hline
+    Prix (en F CFA) & & & & \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \item Exprimer le prix à payer pour $x$ kilogrammes.
+    \item Avec $2\,000$ F CFA, quelle quantité peut-on acheter ?
+\end{enumerate}
+
+\medskip
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item Les prix sont $500$, $1\,000$, $1\,500$ et $2\,500$ F CFA.
+    \item Pour $x$ kilogrammes, on paie $500x$. À chaque quantité $x$ correspond \textbf{un seul} prix. On dit que le prix est une \textbf{fonction} de la quantité et on note $f(x) = 500x$.
+    \item On cherche $x$ tel que $500x = 2\,000$, d'où $x = 4$. On peut acheter $4$ kg.
+\end{enumerate}
+
+\medskip
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Une \textbf{fonction numérique} $f$ est un procédé qui, à chaque nombre réel $x$, associe \textbf{au plus un} nombre réel, noté $f(x)$. On écrit :
+$$\begin{aligned}
+f : \mathbb{R} &\longrightarrow \mathbb{R} \\
+x &\longmapsto f(x)
+\end{aligned}$$
+
+\needspace{11\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Reconnaître la fonction, l'image et l'antécédent}}}}
+Dans l'égalité $f(a) = b$, chaque lettre a un rôle précis :
+
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\node[font=\Huge] (f) at (0,0) {$f$};
+\node[font=\Huge] at (0.55,0) {$($};
+\node[font=\Huge] (a) at (1,0) {$a$};
+\node[font=\Huge] at (1.45,0) {$)$};
+\node[font=\Huge] at (2.3,0) {$=$};
+\node[font=\Huge] (b) at (3.2,0) {$b$};
+\node[draw=green!60!black,thick,rounded corners,fill=white,align=center] (F) at (-3.6,-1.6) {$f$ est la \textbf{fonction}};
+\node[draw=blue,thick,rounded corners,fill=white,align=center] (A) at (1,-1.6) {$a$ est \textbf{un antécédent} de $b$};
+\node[draw=red,thick,rounded corners,fill=white,align=center] (B) at (6,-1.6) {$b$ est \textbf{l'image} de $a$};
+\draw[->,thick,green!60!black] (F.north) -- (f);
+\draw[->,thick,blue] (A) -- (a);
+\draw[->,thick,red] (B.north) -- (b);
+\end{tikzpicture}
+\end{center}
+
+\needspace{9\baselineskip}
+\underline{\exemple}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Notation} & \textbf{Fonction} & \textbf{Image} & \textbf{Antécédent} \\
+\hline
+$f(2) = 5$ & $f$ & $5$ est l'image de $2$ par $f$ & $2$ est un antécédent de $5$ par $f$ \\
+\hline
+$g(-1) = 0$ & $g$ & $0$ est l'image de $-1$ par $g$ & $-1$ est un antécédent de $0$ par $g$ \\
+\hline
+$h : 4 \longmapsto 7$ & $h$ & $7$ est l'image de $4$ par $h$ & $4$ est un antécédent de $7$ par $h$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\underline{\textbf{\textcolor{red}{Remarque}}}
+\begin{itemize}[label=\ding{111}]
+    \item Un nombre a \textbf{au plus une image}, mais il peut avoir \textbf{plusieurs antécédents}, un seul ou aucun.
+    \item Ne pas confondre $f$ et $f(x)$ : $f$ est la \textbf{fonction}, $f(x)$ est un \textbf{nombre}, l'image de $x$.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Calculer une image, chercher des antécédents}}}}
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{itemize}[label=\ding{228}]
+    \item Pour calculer l'\textbf{image} de $a$ : on \textbf{remplace $x$ par $a$} dans $f(x)$.
+    \item Pour trouver les \textbf{antécédents} de $b$ : on \textbf{résout l'équation $f(x) = b$}.
+\end{itemize}
+
+\needspace{14\baselineskip}
+\underline{\exemple} \\
+Soit $f(x) = x^2 - 3$, dont la courbe est tracée ci-contre.
+
+\begin{minipage}[c]{0.62\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Image de $-1$ :} $f(-1) = (-1)^2 - 3 = 1 - 3 = -2$.
+    \item \textbf{Antécédents de $1$ :}
+    $\begin{aligned}[t]
+    f(x) = 1 &\iff x^2 - 3 = 1 \\
+    &\iff x^2 = 4 \\
+    &\iff x = -2 \text{ ou } x = 2
+    \end{aligned}$ \\[0.1cm]
+    $1$ a deux antécédents : $-2$ et $2$.
+    \item \textbf{Antécédents de $-5$ :}
+    $\begin{aligned}[t]
+    f(x) = -5 &\iff x^2 - 3 = -5 \\
+    &\iff x^2 = -2
+    \end{aligned}$ \\[0.1cm]
+    C'est impossible, car un carré n'est jamais négatif : $-5$ n'a pas d'antécédent.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-3,-4) grid (3,3);
+\draw[->,thick] (-3,0) -- (3.4,0) node[below] {$x$};
+\draw[->,thick] (0,-4) -- (0,3.4) node[left] {$y$};
+\draw[blue,very thick,domain=-2.45:2.45,samples=80] plot (\x,{\x*\x-3});
+\draw[red,thick,dashed] (-2,0) -- (-2,1) -- (2,1) -- (2,0);
+\fill[red] (-2,1) circle (2.2pt) (2,1) circle (2.2pt);
+\node[below left] at (-1.95,0) {$-2$};
+\node[below right] at (1.95,0) {$2$};
+\node[above right] at (0,1) {$1$};
+\node[below left] at (0,0) {$O$};
+\node[blue] at (1.95,-2.4) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{8\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item Traduire chaque égalité par deux phrases, l'une avec le mot « image », l'autre avec le mot « antécédent » :
+    \quad a) $f(3) = -7$ \qquad b) $g(-2) = 9$.
+    \item Traduire par une égalité : « l'image de $5$ par $h$ est $1$ » ; « $0$ est un antécédent de $4$ par $k$ ».
+    \item Soit $f(x) = 2x + 3$. Calculer l'image de $4$, puis chercher l'antécédent de $1$.
+    \item Soit $g(x) = x^2 - 5x + 6$. Déterminer les antécédents de $0$ par $g$.
+\end{enumerate}
+
+\needspace{8\baselineskip}
+\correction
+\begin{enumerate}
+    \item a) L'image de $3$ par $f$ est $-7$ ; $3$ est un antécédent de $-7$ par $f$. \\
+    b) L'image de $-2$ par $g$ est $9$ ; $-2$ est un antécédent de $9$ par $g$.
+    \item $h(5) = 1$ \quad et \quad $k(0) = 4$.
+    \item \textbf{Image de $4$ :} $f(4) = 2(4) + 3 = 8 + 3 = 11$. \\[0.1cm]
+    \textbf{Antécédent de $1$ :}
+    $\begin{aligned}[t]
+    f(x) = 1 &\iff 2x + 3 = 1 \\
+    &\iff 2x = -2 \\
+    &\iff x = -1
+    \end{aligned}$ \\[0.1cm]
+    L'antécédent de $1$ par $f$ est $-1$.
+    \item On résout $g(x) = 0$, c'est-à-dire $x^2 - 5x + 6 = 0$. \\
+    $\Delta = (-5)^2 - 4(1)(6) = 25 - 24 = 1 > 0$, \quad $x_1 = \frac{5 - 1}{2} = 2$ \quad et \quad $x_2 = \frac{5 + 1}{2} = 3$. \\[0.1cm]
+    Les antécédents de $0$ par $g$ sont $2$ et $3$.
+\end{enumerate}
+
+% =====================================================
+\needspace{14\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{II. Ensemble de définition d'une fonction}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Définition}}}}
+\underline{\textbf{\textcolor{red}{Activité 2}}} \\[0.2cm]
+Soit $f(x) = \frac{1}{x - 2}$ et $g(x) = \sqrt{x - 3}$. À l'aide de la calculatrice, calculer si possible $f(5)$, $f(2)$, $g(7)$ et $g(1)$.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{itemize}[label=\ding{228}]
+    \item $f(5) = \frac{1}{3}$, mais $f(2)$ n'existe pas, car \textbf{on ne peut pas diviser par $0$}.
+    \item $g(7) = \sqrt{4} = 2$, mais $g(1)$ n'existe pas, car \textbf{la racine carrée d'un nombre négatif n'existe pas} dans $\mathbb{R}$.
+\end{itemize}
+
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+L'\textbf{ensemble de définition} d'une fonction $f$, noté $D_f$, est l'ensemble de tous les réels $x$ qui ont une image par $f$, c'est-à-dire pour lesquels on peut calculer $f(x)$.
+
+\needspace{16\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Méthode : les cas à connaître}}}}
+$P(x)$ et $Q(x)$ désignent des polynômes.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Forme de $f(x)$} & \textbf{Condition d'existence} & \textbf{Ce qu'il faut faire} \\
+\hline
+$P(x)$ & aucune & $D_f = \mathbb{R}$ \\
+\hline
+\haut $\frac{P(x)}{Q(x)}$ & $Q(x) \neq 0$ & résoudre $Q(x) = 0$ et \textbf{enlever} les solutions \\
+\hline
+\haut $\sqrt{P(x)}$ & $P(x) \geq 0$ & résoudre l'inéquation $P(x) \geq 0$ \\
+\hline
+\haut $\frac{P(x)}{\sqrt{Q(x)}}$ & $Q(x) > 0$ & résoudre l'inéquation $Q(x) > 0$ \\
+\hline
+\haut $\frac{\sqrt{P(x)}}{Q(x)}$ & $P(x) \geq 0$ \textbf{et} $Q(x) \neq 0$ & résoudre $P(x) \geq 0$, puis enlever les solutions de $Q(x) = 0$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{6\baselineskip}
+\underline{\exemple} \textbf{(polynôme)} \\[0.1cm]
+$f(x) = 2x^3 - 5x + 1$ est un polynôme, donc $D_f = \mathbb{R}$.
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\exemple} \textbf{(fonction rationnelle)} \\[0.2cm]
+$f(x) = \frac{x + 1}{2x - 6}$ existe si et seulement si $2x - 6 \neq 0$.
+$$\begin{aligned}
+2x - 6 = 0 &\iff 2x = 6 \\
+&\iff x = 3
+\end{aligned}$$
+Donc $D_f = \mathbb{R} \setminus \{3\} = \intoo{-\infty}{3} \cup \intoo{3}{+\infty}$.
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\exemple} \textbf{(racine carrée d'une expression du premier degré)} \\[0.1cm]
+$f(x) = \sqrt{2x - 4}$ existe si et seulement si $2x - 4 \geq 0$.
+$$\begin{aligned}
+2x - 4 \geq 0 &\iff 2x \geq 4 \\
+&\iff x \geq 2
+\end{aligned}$$
+Donc $D_f = \intfo{2}{+\infty}$.
+
+\medskip
+\needspace{12\baselineskip}
+\underline{\exemple} \textbf{(racine carrée d'un trinôme)} \\[0.1cm]
+$f(x) = \sqrt{x^2 - 5x + 6}$ existe si et seulement si $x^2 - 5x + 6 \geq 0$. \\
+Les racines du trinôme sont $2$ et $3$ (exercice d'application 1) et $a = 1 > 0$, d'où le tableau de signes :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=2.3]{$x$/0.8, $x^2-5x+6$/0.9}{$-\infty$, $2$, $3$, $+\infty$}
+\tkzTabLine{, +, z, -, z, +, }
+\end{tikzpicture}
+\end{center}
+On garde les intervalles où le signe est $+$, avec les racines : $D_f = \intof{-\infty}{2} \cup \intfo{3}{+\infty}$.
+
+\medskip
+\needspace{9\baselineskip}
+\underline{\exemple} \textbf{(racine carrée au dénominateur)} \\[0.2cm]
+$f(x) = \frac{3}{\sqrt{4 - x}}$ existe si et seulement si $4 - x > 0$ (strictement, car le dénominateur ne doit pas être nul).
+$$\begin{aligned}
+4 - x > 0 &\iff -x > -4 \\
+&\iff x < 4
+\end{aligned}$$
+Donc $D_f = \intoo{-\infty}{4}$.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Attention}}} \\
+Lorsqu'on multiplie ou divise une inéquation par un nombre \textbf{négatif}, on \textbf{change le sens} de l'inégalité.
+
+\medskip
+\needspace{9\baselineskip}
+\exerciceapp \\
+Déterminer l'ensemble de définition de chacune des fonctions suivantes :
+\begin{multicols}{3}
+\begin{enumerate}
+    \item $f(x) = x^3 - 4x + 1$
+    \item $f(x) = \frac{2x - 1}{x + 5}$
+    \item $f(x) = \frac{x + 3}{x^2 - 4}$
+    \item $f(x) = \sqrt{6 - 3x}$
+    \item $f(x) = \sqrt{-x^2 + x + 2}$
+    \item $f(x) = \frac{\sqrt{x + 1}}{x - 3}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{8\baselineskip}
+\correction
+\begin{enumerate}
+    \item $f$ est une fonction polynôme, donc $D_f = \mathbb{R}$.
+    \item $f(x)$ existe si et seulement si $x + 5 \neq 0$, c'est-à-dire $x \neq -5$. Donc $D_f = \mathbb{R} \setminus \{-5\}$.
+    \item $f(x)$ existe si et seulement si $x^2 - 4 \neq 0$. \\
+    $\begin{aligned}[t]
+    x^2 - 4 = 0 &\iff (x - 2)(x + 2) = 0 \\
+    &\iff x = 2 \text{ ou } x = -2
+    \end{aligned}$ \\[0.1cm]
+    Donc $D_f = \mathbb{R} \setminus \{-2\,;2\}$.
+    \item $f(x)$ existe si et seulement si $6 - 3x \geq 0$. \\
+    $\begin{aligned}[t]
+    6 - 3x \geq 0 &\iff -3x \geq -6 \\
+    &\iff x \leq 2
+    \end{aligned}$ \\[0.1cm]
+    Donc $D_f = \intof{-\infty}{2}$.
+    \needspace{11\baselineskip}
+    \item $f(x)$ existe si et seulement si $-x^2 + x + 2 \geq 0$. \\
+    $\Delta = 1^2 - 4(-1)(2) = 1 + 8 = 9 > 0$. Les racines sont $\frac{-1 - 3}{-2} = 2$ et $\frac{-1 + 3}{-2} = -1$. Comme $a = -1 < 0$ :
+    \begin{center}
+    \begin{tikzpicture}
+    \tkzTabInit[lgt=2.8,espcl=2.3]{$x$/0.8, $-x^2+x+2$/0.9}{$-\infty$, $-1$, $2$, $+\infty$}
+    \tkzTabLine{, -, z, +, z, -, }
+    \end{tikzpicture}
+    \end{center}
+    Donc $D_f = \intff{-1}{2}$.
+    \item $f(x)$ existe si et seulement si $x + 1 \geq 0$ \textbf{et} $x - 3 \neq 0$, c'est-à-dire $x \geq -1$ et $x \neq 3$. \\
+    Donc $D_f = \intfo{-1}{3} \cup \intoo{3}{+\infty}$.
+\end{enumerate}
+
+% =====================================================
+\needspace{14\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{III. Parité d'une fonction}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Ensemble symétrique par rapport à $0$}}}}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Un ensemble $D$ est \textbf{symétrique par rapport à $0$} si, pour tout $x$ de $D$, son opposé $-x$ appartient aussi à $D$.
+
+\medskip
+\needspace{7\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item $\mathbb{R}$, \; $\mathbb{R}^*$, \; $\intff{-3}{3}$ \; et \; $\mathbb{R} \setminus \{-2\,;2\}$ sont symétriques par rapport à $0$.
+    \item $\intfo{0}{+\infty}$ n'est pas symétrique par rapport à $0$ : il contient $5$ mais pas $-5$.
+    \item $\mathbb{R} \setminus \{1\}$ n'est pas symétrique par rapport à $0$ : il contient $-1$ mais pas $1$.
+\end{itemize}
+
+\needspace{22\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Fonction paire, fonction impaire}}}}
+\underline{\textbf{\textcolor{red}{Définitions}}} \\
+Soit $f$ une fonction dont l'ensemble de définition $D_f$ est \textbf{symétrique par rapport à $0$}.
+\begin{itemize}[label=\ding{228}]
+    \item $f$ est \textbf{paire} si, pour tout $x \in D_f$ : \quad $f(-x) = f(x)$.
+    \item $f$ est \textbf{impaire} si, pour tout $x \in D_f$ : \quad $f(-x) = -f(x)$.
+\end{itemize}
+
+\underline{\textbf{\textcolor{red}{Interprétation graphique}}} (dans un repère orthogonal)
+
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Fonction paire :} la courbe est symétrique \\ par rapport à l'\textbf{axe des ordonnées}. \\[0.2cm]
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-3,-1) grid (3,4);
+\draw[->,thick] (-3,0) -- (3.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,4.4) node[left] {$y$};
+\draw[blue,very thick,domain=-2:2,samples=80] plot (\x,{\x*\x});
+\draw[red,thick,dashed] (-1.5,0) -- (-1.5,2.25) -- (1.5,2.25) -- (1.5,0);
+\fill[red] (-1.5,2.25) circle (2.2pt) (1.5,2.25) circle (2.2pt);
+\node[below] at (-1.5,0) {$-x$};
+\node[below] at (1.5,0) {$x$};
+\node[below left] at (0,0) {$O$};
+\node[blue,right] at (1.95,3.4) {$y = x^2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Fonction impaire :} la courbe est symétrique \\ par rapport à l'\textbf{origine $O$} du repère. \\[0.2cm]
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-3,-3) grid (3,3);
+\draw[->,thick] (-3,0) -- (3.4,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,3.4) node[left] {$y$};
+\draw[blue,very thick,domain=-1.44:1.44,samples=80] plot (\x,{\x*\x*\x});
+\draw[red,thick,dashed] (1.25,0) -- (1.25,1.953) -- (-1.25,-1.953) -- (-1.25,0);
+\fill[red] (-1.25,-1.953) circle (2.2pt) (1.25,1.953) circle (2.2pt);
+\node[above] at (-1.25,0) {$-x$};
+\node[below] at (1.25,0) {$x$};
+\node[below right] at (0,0) {$O$};
+\node[blue,right] at (1.4,2.6) {$y = x^3$};
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{14\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Méthode pour étudier la parité}}}}
+\begin{enumerate}
+    \item Déterminer $D_f$ et vérifier qu'il est \textbf{symétrique par rapport à $0$}. S'il ne l'est pas, $f$ n'est \textbf{ni paire ni impaire} : c'est terminé.
+    \item Calculer $f(-x)$ en remplaçant $x$ par $(-x)$, \textbf{avec des parenthèses}, puis simplifier.
+    \item Comparer : si on retrouve $f(x)$, la fonction est \textbf{paire} ; si on trouve $-f(x)$, elle est \textbf{impaire} ; sinon, elle n'est \textbf{ni paire ni impaire}.
+\end{enumerate}
+
+\underline{\textbf{\textcolor{red}{Rappel}}} \quad $(-x)^2 = x^2$, \quad $(-x)^3 = -x^3$, \quad $(-x)^4 = x^4$ : le signe « $-$ » disparaît si l'exposant est pair et reste s'il est impair.
+
+\medskip
+\needspace{9\baselineskip}
+\underline{\exemple} \textbf{(fonction paire)} \\
+Soit $f(x) = 3x^2 - 4$. $D_f = \mathbb{R}$ est symétrique par rapport à $0$. Pour tout réel $x$ :
+$$\begin{aligned}
+f(-x) &= 3(-x)^2 - 4 \\
+&= 3x^2 - 4 \\
+&= f(x)
+\end{aligned}$$
+Donc $f$ est \textbf{paire}.
+
+\medskip
+\needspace{10\baselineskip}
+\underline{\exemple} \textbf{(fonction impaire)} \\
+Soit $f(x) = x^3 - 2x$. $D_f = \mathbb{R}$ est symétrique par rapport à $0$. Pour tout réel $x$ :
+$$\begin{aligned}
+f(-x) &= (-x)^3 - 2(-x) \\
+&= -x^3 + 2x \\
+&= -(x^3 - 2x) \\
+&= -f(x)
+\end{aligned}$$
+Donc $f$ est \textbf{impaire}.
+
+\medskip
+\needspace{7\baselineskip}
+\underline{\exemple} \textbf{(ni paire ni impaire)}
+\begin{itemize}[label=\ding{228}]
+    \item Soit $f(x) = x^2 + x$. $D_f = \mathbb{R}$ est symétrique par rapport à $0$, mais $f(1) = 2$ et $f(-1) = 0$. \\
+    On a $f(-1) \neq f(1)$ et $f(-1) \neq -f(1)$, donc $f$ n'est \textbf{ni paire ni impaire}.
+    \item Soit $g(x) = \frac{2x}{x - 1}$. $D_g = \mathbb{R} \setminus \{1\}$ n'est pas symétrique par rapport à $0$, donc $g$ n'est \textbf{ni paire ni impaire}.
+\end{itemize}
+
+\underline{\textbf{\textcolor{red}{Remarque}}} \\
+Pour montrer qu'une fonction n'est ni paire ni impaire, un \textbf{contre-exemple} suffit. En revanche, pour montrer qu'elle est paire ou impaire, il faut faire le calcul avec $x$ \textbf{quelconque}, pas seulement avec un nombre.
+
+\medskip
+\needspace{7\baselineskip}
+\exerciceapp \\
+Étudier la parité de chacune des fonctions suivantes :
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $f(x) = x^4 - 5x^2 + 1$
+    \item $f(x) = \frac{2x}{x^2 - 1}$
+    \columnbreak
+    \item $f(x) = x^2 - 3x + 1$
+    \item $f(x) = \sqrt{x - 2}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{8\baselineskip}
+\correction
+\begin{enumerate}
+    \item $D_f = \mathbb{R}$ est symétrique par rapport à $0$. Pour tout réel $x$ :
+    $\begin{aligned}[t]
+    f(-x) &= (-x)^4 - 5(-x)^2 + 1 \\
+    &= x^4 - 5x^2 + 1 \\
+    &= f(x)
+    \end{aligned}$ \\[0.1cm]
+    Donc $f$ est \textbf{paire}.
+    \needspace{8\baselineskip}
+    \item $x^2 - 1 = 0 \iff x = 1 \text{ ou } x = -1$, donc $D_f = \mathbb{R} \setminus \{-1\,;1\}$, qui est symétrique par rapport à $0$. \\[0.1cm]
+    Pour tout $x \in D_f$ :
+    $\begin{aligned}[t]
+    f(-x) &= \frac{2(-x)}{(-x)^2 - 1} \\
+    &= \frac{-2x}{x^2 - 1} \\
+    &= -f(x)
+    \end{aligned}$ \\[0.1cm]
+    Donc $f$ est \textbf{impaire}.
+    \item $D_f = \mathbb{R}$ est symétrique par rapport à $0$. On a $f(1) = 1 - 3 + 1 = -1$ et $f(-1) = 1 + 3 + 1 = 5$. \\
+    Comme $f(-1) \neq f(1)$ et $f(-1) \neq -f(1)$, $f$ n'est \textbf{ni paire ni impaire}.
+    \item $x - 2 \geq 0 \iff x \geq 2$, donc $D_f = \intfo{2}{+\infty}$. Cet ensemble n'est pas symétrique par rapport à $0$ : il contient $3$ mais pas $-3$. Donc $f$ n'est \textbf{ni paire ni impaire}.
+\end{enumerate}
+
+\end{document}
