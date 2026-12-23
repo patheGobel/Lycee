@@ -1,0 +1,624 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% EXEMPLES
+\newcounter{exemple}
+\newcommand{\exemple}{%
+  \refstepcounter{exemple}%
+  \textbf{\textcolor{green!60!black}{Exemple \theexemple :}} \ignorespaces
+}
+
+% EXERCICES D'APPLICATION
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{%
+  \refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}} \ignorespaces
+}
+
+% CORRECTIONS
+\newcounter{correction}
+\newcommand{\correction}{%
+  \refstepcounter{correction}%
+  \textbf{\textcolor{myorange}{Correction \thecorrection :}} \ignorespaces
+}
+
+% Forme indéterminée
+\newcommand{\FI}{\textbf{\textcolor{red}{F.I.}}}
+
+% Intervalles
+\newcommand{\intff}[2]{\mathopen{[}#1\,;#2\mathclose{]}}
+\newcommand{\intfo}[2]{\mathopen{[}#1\,;#2\mathclose{[}}
+\newcommand{\intof}[2]{\mathopen{]}#1\,;#2\mathclose{]}}
+\newcommand{\intoo}[2]{\mathopen{]}#1\,;#2\mathclose{[}}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Dérivabilité}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{Introduction}
+Un prix qui augmente, une température qui baisse, une voiture qui accélère : dans la vie courante, on s'intéresse souvent à la \textbf{façon dont une quantité varie}. La dérivée est l'outil qui mesure cette variation. Elle permet de savoir si une fonction augmente ou diminue, et où elle atteint sa plus grande ou sa plus petite valeur.
+
+\medskip
+\textbf{À la fin de ce chapitre, l'élève doit être capable de :}
+\begin{itemize}[label=\ding{228}]
+    \item calculer le nombre dérivé d'une fonction en $a$ ;
+    \item interpréter graphiquement le nombre dérivé et déterminer l'équation d'une tangente ;
+    \item calculer la fonction dérivée d'une fonction ;
+    \item utiliser le signe de la dérivée pour étudier les variations d'une fonction.
+\end{itemize}
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{I. Nombre dérivé en $a$}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Approche}}}}
+\underline{\textbf{\textcolor{red}{Activité 1}}} \\
+Soit la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x^2$. Pour $x \neq 1$, on pose $T(x) = \frac{f(x) - f(1)}{x - 1}$.
+\begin{enumerate}
+    \item Montrer que $T(x) = \frac{x^2 - 1}{x - 1}$.
+    \item Quelle forme indéterminée obtient-on lorsque $x$ tend vers $1$ ?
+    \item Lever cette indétermination et calculer $\lim_{x \to 1} T(x)$.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item $f(x) = x^2$ et $f(1) = 1$, donc $T(x) = \frac{x^2 - 1}{x - 1}$.
+    \item $x^2 - 1 \to 0$ et $x - 1 \to 0$ : c'est la \FI{} « $\frac{0}{0}$ ».
+    \item $\begin{aligned}[t]
+    \lim_{x \to 1} T(x) &= \lim_{x \to 1} \frac{(x - 1)(x + 1)}{x - 1} \\
+    &= \lim_{x \to 1} (x + 1) \\
+    &= 2
+    \end{aligned}$ \\[0.1cm]
+    Cette limite est un nombre réel. On dit que $f$ est \textbf{dérivable en $1$} et que son \textbf{nombre dérivé en $1$} est $2$. On note $f'(1) = 2$.
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Définition}}}}
+Soit $f$ une fonction définie sur un intervalle contenant $a$.
+\begin{itemize}[label=\ding{228}]
+    \item Le quotient $\frac{f(x) - f(a)}{x - a}$ (avec $x \neq a$) est appelé \textbf{taux d'accroissement} de $f$ entre $a$ et $x$.
+    \item On dit que $f$ est \textbf{dérivable en $a$} si ce quotient a une \textbf{limite finie} lorsque $x$ tend vers $a$. Cette limite est le \textbf{nombre dérivé} de $f$ en $a$, noté $f'(a)$ (on lit « $f$ prime de $a$ ») :
+    $$f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}$$
+\end{itemize}
+
+\needspace{8\baselineskip}
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{enumerate}
+    \item Calculer $f(a)$.
+    \item Écrire $\frac{f(x) - f(a)}{x - a}$ et simplifier par $(x - a)$, après avoir factorisé.
+    \item Calculer la limite en $a$. Si c'est un nombre réel, $f$ est dérivable en $a$ et cette limite est $f'(a)$.
+\end{enumerate}
+
+\needspace{11\baselineskip}
+\underline{\exemple} \\
+Soit $f(x) = x^2 - 3x + 1$. Étudions la dérivabilité de $f$ en $2$. On a $f(2) = 4 - 6 + 1 = -1$.
+$$\begin{aligned}
+\lim_{x \to 2} \frac{f(x) - f(2)}{x - 2} &= \lim_{x \to 2} \frac{x^2 - 3x + 1 - (-1)}{x - 2} \\
+&= \lim_{x \to 2} \frac{x^2 - 3x + 2}{x - 2} \\
+&= \lim_{x \to 2} \frac{(x - 1)(x - 2)}{x - 2} \\
+&= \lim_{x \to 2} (x - 1) \\
+&= 1
+\end{aligned}$$
+Donc $f$ est dérivable en $2$ et $f'(2) = 1$.
+
+\medskip
+\needspace{10\baselineskip}
+\underline{\exemple} \textbf{(fonction non dérivable)} \\
+Soit $f(x) = \sqrt{x}$. Étudions la dérivabilité de $f$ en $0$. On a $f(0) = 0$ et, pour $x > 0$, $x = \sqrt{x} \times \sqrt{x}$.
+$$\begin{aligned}
+\lim_{x \to 0^+} \frac{f(x) - f(0)}{x - 0} &= \lim_{x \to 0^+} \frac{\sqrt{x}}{x} \\
+&= \lim_{x \to 0^+} \frac{1}{\sqrt{x}} \\
+&= +\infty
+\end{aligned}$$
+La limite n'est pas un nombre réel, donc $f$ n'est \textbf{pas dérivable en $0$}.
+
+\medskip
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Propriété (admise)}}} \\
+Si $f$ est dérivable en $a$, alors $f$ est \textbf{continue en $a$}. La réciproque est fausse : $x \longmapsto \sqrt{x}$ est continue en $0$, mais elle n'est pas dérivable en $0$.
+
+\medskip
+\needspace{6\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item Soit $f(x) = 2x^2 + x$. Montrer que $f$ est dérivable en $-1$ et calculer $f'(-1)$.
+    \item Soit $g(x) = x^3$. Montrer que $g$ est dérivable en $1$ et calculer $g'(1)$.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\correction
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $f(-1) = 2 - 1 = 1$. \\[0.1cm]
+    $\begin{aligned}[t]
+    &\lim_{x \to -1} \frac{f(x) - f(-1)}{x - (-1)} \\
+    &= \lim_{x \to -1} \frac{2x^2 + x - 1}{x + 1} \\
+    &= \lim_{x \to -1} \frac{(x + 1)(2x - 1)}{x + 1} \\
+    &= \lim_{x \to -1} (2x - 1) \\
+    &= -3
+    \end{aligned}$ \\[0.1cm]
+    Donc $f$ est dérivable en $-1$ et $f'(-1) = -3$.
+    \columnbreak
+    \item $g(1) = 1$. \\[0.1cm]
+    $\begin{aligned}[t]
+    &\lim_{x \to 1} \frac{g(x) - g(1)}{x - 1} \\
+    &= \lim_{x \to 1} \frac{x^3 - 1}{x - 1} \\
+    &= \lim_{x \to 1} \frac{(x - 1)(x^2 + x + 1)}{x - 1} \\
+    &= \lim_{x \to 1} (x^2 + x + 1) \\
+    &= 3
+    \end{aligned}$ \\[0.1cm]
+    Donc $g$ est dérivable en $1$ et $g'(1) = 3$.
+\end{enumerate}
+\end{multicols}
+
+% =====================================================
+\needspace{18\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{II. Interprétation graphique : la tangente}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Tangente à une courbe}}}}
+\begin{minipage}[c]{0.6\textwidth}
+Soit $(\mathcal{C}_f)$ la courbe de $f$ et $A$ le point de $(\mathcal{C}_f)$ d'abscisse $a$. Soit $M$ un autre point de la courbe, d'abscisse $x$.
+\begin{itemize}[label=\ding{228}]
+    \item Le taux d'accroissement $\frac{f(x) - f(a)}{x - a}$ est le \textbf{coefficient directeur} de la droite $(AM)$.
+    \item Lorsque $x$ se rapproche de $a$, le point $M$ se rapproche de $A$ et la droite $(AM)$ se rapproche d'une droite $(T)$ : c'est la \textbf{tangente} à $(\mathcal{C}_f)$ en $A$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\clip (-1.6,-1) rectangle (3.4,4.2);
+\draw[very thin,gray!50] (-2,-1) grid (4,5);
+\draw[blue,very thick,domain=-1.6:3,samples=80] plot (\x,{0.5*\x*\x});
+\draw[red,very thick] (-1,-1.5) -- (4,3.5);
+\draw[green!50!black,thick,dashed] (0,-1.3) -- (4,5.9);
+\draw[green!50!black,thick,dashed] (0,-0.9) -- (4,4.7);
+\end{scope}
+\begin{scope}
+\draw[->,thick] (-1.6,0) -- (3.7,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,4.5) node[left] {$y$};
+\end{scope}
+\fill (1,0.5) circle (2pt) node[above left] {$A$};
+\fill (2.6,3.38) circle (2pt) node[left] {$M$};
+\fill (1.8,1.62) circle (2pt);
+\draw[dashed] (1,0) node[below] {$a$} -- (1,0.5);
+\draw[dashed] (2.6,0) node[below] {$x$} -- (2.6,3.38);
+\node[red] at (3.1,2.05) {$(T)$};
+\node[below left] at (0,0) {$O$};
+\node[blue] at (-1.1,1.4) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\textbf{\textcolor{red}{Propriété}}} \\
+Si $f$ est dérivable en $a$, le nombre dérivé $f'(a)$ est le \textbf{coefficient directeur de la tangente} à $(\mathcal{C}_f)$ au point d'abscisse $a$. Une équation de cette tangente est :
+$$y = f'(a)(x - a) + f(a)$$
+
+\underline{\textbf{\textcolor{red}{Remarque}}} \\
+Si $f'(a) = 0$, la tangente est \textbf{horizontale} (parallèle à l'axe des abscisses).
+
+\needspace{9\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Déterminer l'équation d'une tangente}}}}
+\underline{\exemple} \\
+Soit $f(x) = x^2 - 3x + 1$. Déterminons l'équation de la tangente $(T)$ à $(\mathcal{C}_f)$ au point d'abscisse $2$. \\
+D'après l'exemple 1, $f(2) = -1$ et $f'(2) = 1$.
+$$\begin{aligned}
+y &= f'(2)(x - 2) + f(2) \\
+&= 1(x - 2) - 1 \\
+&= x - 3
+\end{aligned}$$
+Donc $(T) : y = x - 3$.
+
+\medskip
+\needspace{6\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item Soit $f(x) = 2x^2 + x$. Déterminer l'équation de la tangente à $(\mathcal{C}_f)$ au point d'abscisse $-1$.
+    \item La tangente à la courbe d'une fonction $g$ au point d'abscisse $3$ a pour équation $y = 4x - 7$. Donner $g'(3)$ et $g(3)$.
+\end{enumerate}
+
+\needspace{8\baselineskip}
+\correction
+\begin{enumerate}
+    \item On a vu que $f(-1) = 1$ et $f'(-1) = -3$ (exercice d'application 1). \\[0.1cm]
+    $\begin{aligned}[t]
+    y &= f'(-1)(x - (-1)) + f(-1) \\
+    &= -3(x + 1) + 1 \\
+    &= -3x - 2
+    \end{aligned}$ \\[0.1cm]
+    La tangente a pour équation $y = -3x - 2$.
+    \item $g'(3)$ est le coefficient directeur de la tangente, donc $g'(3) = 4$. Le point d'abscisse $3$ est à la fois sur la courbe et sur la tangente, donc $g(3) = 4(3) - 7 = 5$.
+\end{enumerate}
+
+% =====================================================
+\needspace{24\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{III. Fonction dérivée}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Définition et dérivées usuelles}}}}
+On dit que $f$ est \textbf{dérivable sur un intervalle $I$} si elle est dérivable en chaque point de $I$. La fonction qui, à chaque $x$ de $I$, associe le nombre dérivé $f'(x)$ s'appelle la \textbf{fonction dérivée} de $f$ et se note $f'$. \\
+Grâce au tableau suivant (admis), on n'a plus besoin de calculer une limite à chaque fois :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Fonction $f(x)$} & \textbf{Dérivée $f'(x)$} & \textbf{$f$ est dérivable sur} \\
+\hline
+$k$ (constante) & $0$ & $\mathbb{R}$ \\
+\hline
+$x$ & $1$ & $\mathbb{R}$ \\
+\hline
+$ax + b$ & $a$ & $\mathbb{R}$ \\
+\hline
+$x^2$ & $2x$ & $\mathbb{R}$ \\
+\hline
+$x^3$ & $3x^2$ & $\mathbb{R}$ \\
+\hline
+$x^n$ \; ($n \in \mathbb{N}$, $n \geq 2$) & $nx^{n-1}$ & $\mathbb{R}$ \\
+\hline
+\haut $\frac{1}{x}$ & $-\frac{1}{x^2}$ & $\intoo{-\infty}{0}$ et $\intoo{0}{+\infty}$ \\
+\hline
+\haut $\sqrt{x}$ & $\frac{1}{2\sqrt{x}}$ & $\intoo{0}{+\infty}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{17\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Opérations sur les dérivées}}}}
+$u$ et $v$ sont deux fonctions dérivables sur un intervalle $I$ et $k$ est un réel.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Opération} & \textbf{Fonction} & \textbf{Dérivée} \\
+\hline
+Somme & $u + v$ & $u' + v'$ \\
+\hline
+Produit par un réel & $k\,u$ & $k\,u'$ \\
+\hline
+Produit & $u \times v$ & $u'v + uv'$ \\
+\hline
+\haut Inverse ($v \neq 0$ sur $I$) & $\frac{1}{v}$ & $-\frac{v'}{v^2}$ \\
+\hline
+\haut Quotient ($v \neq 0$ sur $I$) & $\frac{u}{v}$ & $\frac{u'v - uv'}{v^2}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\underline{\textbf{\textcolor{red}{Conséquence}}} \\
+Les \textbf{polynômes} sont dérivables sur $\mathbb{R}$. Les \textbf{fonctions rationnelles} sont dérivables sur chaque intervalle de leur ensemble de définition.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Attention}}} \\
+La dérivée d'un produit n'est \textbf{pas} le produit des dérivées, et la dérivée d'un quotient n'est \textbf{pas} le quotient des dérivées.
+
+\medskip
+\needspace{7\baselineskip}
+\underline{\exemple} \textbf{(polynôme)} \\
+Soit $f(x) = 2x^3 - 5x^2 + 4x - 7$, dérivable sur $\mathbb{R}$. On dérive terme à terme :
+$$\begin{aligned}
+f'(x) &= 2 \times 3x^2 - 5 \times 2x + 4 \times 1 - 0 \\
+&= 6x^2 - 10x + 4
+\end{aligned}$$
+
+\needspace{9\baselineskip}
+\underline{\exemple} \textbf{(produit)} \\
+Soit $f(x) = (2x + 1)(x^2 - 3)$, dérivable sur $\mathbb{R}$. On pose $u(x) = 2x + 1$ et $v(x) = x^2 - 3$, donc $u'(x) = 2$ et $v'(x) = 2x$.
+$$\begin{aligned}
+f'(x) &= u'(x)v(x) + u(x)v'(x) \\
+&= 2(x^2 - 3) + (2x + 1)(2x) \\
+&= 2x^2 - 6 + 4x^2 + 2x \\
+&= 6x^2 + 2x - 6
+\end{aligned}$$
+
+\needspace{12\baselineskip}
+\underline{\exemple} \textbf{(quotient)} \\[0.2cm]
+Soit $f(x) = \frac{2x + 1}{x - 1}$, dérivable sur $\intoo{-\infty}{1}$ et sur $\intoo{1}{+\infty}$. On pose $u(x) = 2x + 1$ et $v(x) = x - 1$, donc $u'(x) = 2$ et $v'(x) = 1$.
+$$\begin{aligned}
+f'(x) &= \frac{u'(x)v(x) - u(x)v'(x)}{(v(x))^2} \\
+&= \frac{2(x - 1) - (2x + 1) \times 1}{(x - 1)^2} \\
+&= \frac{2x - 2 - 2x - 1}{(x - 1)^2} \\
+&= \frac{-3}{(x - 1)^2}
+\end{aligned}$$
+
+\needspace{7\baselineskip}
+\exerciceapp \\
+Calculer la dérivée de chacune des fonctions suivantes :
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $f(x) = x^4 - 3x^2 + 5x - 1$
+    \item $f(x) = (x^2 + 1)(3x - 2)$
+    \columnbreak
+    \item $f(x) = \frac{3x - 2}{x + 1}$
+    \item $f(x) = \frac{1}{x^2 + 1}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{14\baselineskip}
+\correction
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $f'(x) = 4x^3 - 6x + 5$.
+    \item $u(x) = x^2 + 1$ et $v(x) = 3x - 2$, \\
+    $u'(x) = 2x$ et $v'(x) = 3$. \\[0.1cm]
+    $\begin{aligned}[t]
+    f'(x) &= 2x(3x - 2) + (x^2 + 1) \times 3 \\
+    &= 6x^2 - 4x + 3x^2 + 3 \\
+    &= 9x^2 - 4x + 3
+    \end{aligned}$
+    \columnbreak
+    \item $u(x) = 3x - 2$ et $v(x) = x + 1$, \\
+    $u'(x) = 3$ et $v'(x) = 1$. \\[0.1cm]
+    $\begin{aligned}[t]
+    f'(x) &= \frac{3(x + 1) - (3x - 2) \times 1}{(x + 1)^2} \\
+    &= \frac{3x + 3 - 3x + 2}{(x + 1)^2} \\
+    &= \frac{5}{(x + 1)^2}
+    \end{aligned}$
+    \item $v(x) = x^2 + 1$ et $v'(x) = 2x$, donc \\[0.1cm]
+    $f'(x) = -\frac{v'(x)}{(v(x))^2} = \frac{-2x}{(x^2 + 1)^2}$.
+\end{enumerate}
+\end{multicols}
+
+% =====================================================
+\needspace{20\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{IV. Dérivée et sens de variation}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Signe de la dérivée et variations}}}}
+\underline{\textbf{\textcolor{red}{Activité 2}}} \\
+\begin{minipage}[c]{0.62\textwidth}
+On considère $f(x) = x^2$, dont la courbe est tracée ci-contre.
+\begin{enumerate}
+    \item D'après la courbe, sur quel intervalle $f$ est-elle décroissante ? croissante ?
+    \item Calculer $f'(x)$ et étudier son signe.
+    \item Que remarque-t-on ?
+\end{enumerate}
+
+\medskip
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item $f$ est décroissante sur $\intof{-\infty}{0}$ et croissante sur $\intfo{0}{+\infty}$.
+    \item $f'(x) = 2x$ est négatif si $x < 0$ et positif si $x > 0$.
+    \item Lorsque $f'(x)$ est négatif, la courbe \textbf{descend} ; lorsque $f'(x)$ est positif, la courbe \textbf{monte}.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-3,-1) grid (3,5);
+\draw[->,thick] (-3,0) -- (3.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,5.4) node[left] {$y$};
+\draw[blue,very thick,domain=-2.2:2.2,samples=80] plot (\x,{\x*\x});
+\draw[red,very thick] (-1.9,3.12) -- (-0.5,-0.24);
+\draw[red,very thick] (0.5,-0.24) -- (1.9,3.12);
+\fill[red] (-1.2,1.44) circle (2.4pt) (1.2,1.44) circle (2.4pt);
+\node[below left] at (0,0) {$O$};
+\node[blue] at (1.1,4.4) {$y=x^2$};
+\end{tikzpicture} \\
+{\small En rouge : une tangente qui descend et une tangente qui monte.}
+\end{minipage}
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\textbf{\textcolor{red}{Théorème (admis)}}} \\
+Soit $f$ une fonction dérivable sur un intervalle $I$.
+\begin{itemize}[label=\ding{228}]
+    \item Si $f'(x) > 0$ sur $I$ (sauf peut-être en quelques points où $f'$ s'annule), alors $f$ est \textbf{strictement croissante} sur $I$.
+    \item Si $f'(x) < 0$ sur $I$ (sauf peut-être en quelques points où $f'$ s'annule), alors $f$ est \textbf{strictement décroissante} sur $I$.
+    \item Si $f'(x) = 0$ pour tout $x$ de $I$, alors $f$ est \textbf{constante} sur $I$.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\underline{\textbf{\textcolor{red}{Extremum}}} \\
+Si $f'$ \textbf{s'annule en $a$ en changeant de signe}, alors $f$ admet un \textbf{extremum} en $a$, qui vaut $f(a)$ : un \textbf{maximum} relatif si $f'$ passe de $+$ à $-$, un \textbf{minimum} relatif si $f'$ passe de $-$ à $+$.
+
+\needspace{9\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Méthode pour étudier les variations}}}}
+\begin{enumerate}
+    \item Déterminer $D_f$ et les limites aux bornes de $D_f$.
+    \item Calculer $f'(x)$.
+    \item Résoudre $f'(x) = 0$ et étudier le \textbf{signe de $f'(x)$}.
+    \item Dresser le \textbf{tableau de variations}, avec les limites et les extremums.
+\end{enumerate}
+
+\needspace{17\baselineskip}
+\underline{\exemple} \textbf{(polynôme du second degré)} \\
+Soit $f(x) = x^2 - 4x + 3$. $D_f = \mathbb{R}$ et $\lim_{x \to -\infty} f(x) = \lim_{x \to +\infty} f(x) = +\infty$. \\
+$f'(x) = 2x - 4$. \quad $f'(x) = 0 \iff x = 2$. \quad $f(2) = 4 - 8 + 3 = -1$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3.5]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.6}{$-\infty$, $2$, $+\infty$}
+\tkzTabLine{, -, z, +, }
+\tkzTabVar{+/ $+\infty$, -/ $-1$, +/ $+\infty$}
+\end{tikzpicture}
+\end{center}
+$f$ est strictement décroissante sur $\intof{-\infty}{2}$ et strictement croissante sur $\intfo{2}{+\infty}$. Elle admet un minimum en $2$, égal à $-1$.
+
+\medskip
+\needspace{24\baselineskip}
+\underline{\exemple} \textbf{(polynôme du troisième degré)} \\
+Soit $f(x) = x^3 - 3x + 1$. $D_f = \mathbb{R}$, $\lim_{x \to -\infty} f(x) = -\infty$ et $\lim_{x \to +\infty} f(x) = +\infty$.
+$$\begin{aligned}
+f'(x) &= 3x^2 - 3 \\
+&= 3(x - 1)(x + 1)
+\end{aligned}$$
+$f'(x)$ est un trinôme de racines $-1$ et $1$, avec $a = 3 > 0$ : il est positif à l'extérieur des racines et négatif à l'intérieur. \\
+$f(-1) = -1 + 3 + 1 = 3$ \quad et \quad $f(1) = 1 - 3 + 1 = -1$.
+
+\medskip
+\begin{minipage}[c]{0.62\textwidth}
+\centering
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=2.6]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.8}{$-\infty$, $-1$, $1$, $+\infty$}
+\tkzTabLine{, +, z, -, z, +, }
+\tkzTabVar{-/ $-\infty$, +/ $3$, -/ $-1$, +/ $+\infty$}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+\draw[very thin,gray!50] (-3,-2) grid (3,4);
+\draw[->,thick] (-3,0) -- (3.4,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,4.4) node[left] {$y$};
+\draw[blue,very thick,domain=-2.1:2.1,samples=100] plot (\x,{\x*\x*\x-3*\x+1});
+\draw[red,thick,<->] (-1.8,3) -- (-0.2,3);
+\draw[red,thick,<->] (0.2,-1) -- (1.8,-1);
+\fill[red] (-1,3) circle (2.4pt) (1,-1) circle (2.4pt);
+\node[below left] at (0,0) {$O$};
+\node[blue] at (2.55,2) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+$f$ admet un maximum relatif en $-1$, égal à $3$, et un minimum relatif en $1$, égal à $-1$. En ces points, la tangente est horizontale.
+
+\medskip
+\needspace{17\baselineskip}
+\underline{\exemple} \textbf{(fonction rationnelle)} \\[0.2cm]
+Soit $f(x) = \frac{2x + 1}{x - 1}$. $D_f = \mathbb{R} \setminus \{1\}$. On a $\lim_{x \to \pm\infty} f(x) = 2$, \; $\lim_{x \to 1^-} f(x) = -\infty$ \; et \; $\lim_{x \to 1^+} f(x) = +\infty$. \\[0.1cm]
+D'après l'exemple 6, $f'(x) = \frac{-3}{(x - 1)^2}$. Comme $-3 < 0$ et $(x - 1)^2 > 0$, $f'(x) < 0$ sur $D_f$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3.5]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.8}{$-\infty$, $1$, $+\infty$}
+\tkzTabLine{, -, d, -, }
+\tkzTabVar{+/ $2$, -D+/ $-\infty$ / $+\infty$, -/ $2$}
+\end{tikzpicture}
+\end{center}
+$f$ est strictement décroissante sur $\intoo{-\infty}{1}$ et sur $\intoo{1}{+\infty}$. La double barre indique que $f$ n'est pas définie en $1$.
+
+\medskip
+\needspace{6\baselineskip}
+\exerciceapp \\
+Étudier les variations de chacune des fonctions suivantes et dresser son tableau de variations :
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $f(x) = -x^2 + 6x - 5$
+    \columnbreak
+    \item $g(x) = x^3 - 6x^2 + 9x + 1$
+\end{enumerate}
+\end{multicols}
+
+\needspace{15\baselineskip}
+\correction
+\begin{enumerate}
+    \item $D_f = \mathbb{R}$ et $\lim_{x \to -\infty} f(x) = \lim_{x \to +\infty} f(x) = -\infty$. \\
+    $f'(x) = -2x + 6$. \quad $f'(x) = 0 \iff x = 3$. \quad $f(3) = -9 + 18 - 5 = 4$.
+    \begin{center}
+    \begin{tikzpicture}
+    \tkzTabInit[lgt=2,espcl=3.5]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.6}{$-\infty$, $3$, $+\infty$}
+    \tkzTabLine{, +, z, -, }
+    \tkzTabVar{-/ $-\infty$, +/ $4$, -/ $-\infty$}
+    \end{tikzpicture}
+    \end{center}
+    $f$ admet un maximum en $3$, égal à $4$.
+    \needspace{17\baselineskip}
+    \item $D_g = \mathbb{R}$, $\lim_{x \to -\infty} g(x) = -\infty$ et $\lim_{x \to +\infty} g(x) = +\infty$. \\
+    $g'(x) = 3x^2 - 12x + 9$. \quad $\Delta = (-12)^2 - 4(3)(9) = 144 - 108 = 36 > 0$. \\
+    Les racines sont $x_1 = \frac{12 - 6}{6} = 1$ et $x_2 = \frac{12 + 6}{6} = 3$. \\[0.1cm]
+    $g(1) = 1 - 6 + 9 + 1 = 5$ \quad et \quad $g(3) = 27 - 54 + 27 + 1 = 1$.
+    \begin{center}
+    \begin{tikzpicture}
+    \tkzTabInit[lgt=2,espcl=2.8]{$x$/0.8, $g'(x)$/0.8, $g(x)$/1.8}{$-\infty$, $1$, $3$, $+\infty$}
+    \tkzTabLine{, +, z, -, z, +, }
+    \tkzTabVar{-/ $-\infty$, +/ $5$, -/ $1$, +/ $+\infty$}
+    \end{tikzpicture}
+    \end{center}
+    $g$ admet un maximum relatif en $1$, égal à $5$, et un minimum relatif en $3$, égal à $1$.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\exerciceapp \textbf{(situation concrète)} \\
+Une vendeuse de jus de bissap estime que, si elle prépare $x$ litres de jus par jour ($0 \leq x \leq 20$), son bénéfice, en \textbf{centaines de francs CFA}, est $B(x) = -x^2 + 20x - 50$.
+\begin{enumerate}
+    \item Calculer $B'(x)$ et dresser le tableau de variations de $B$ sur $\intff{0}{20}$.
+    \item Combien de litres doit-elle préparer pour avoir le plus grand bénéfice ? Quel est ce bénéfice ?
+\end{enumerate}
+
+\needspace{14\baselineskip}
+\correction
+\begin{enumerate}
+    \item $B'(x) = -2x + 20$. \quad $B'(x) = 0 \iff x = 10$. \\
+    $B(0) = -50$, \quad $B(10) = -100 + 200 - 50 = 50$ \quad et \quad $B(20) = -400 + 400 - 50 = -50$.
+    \begin{center}
+    \begin{tikzpicture}
+    \tkzTabInit[lgt=2,espcl=3.5]{$x$/0.8, $B'(x)$/0.8, $B(x)$/1.6}{$0$, $10$, $20$}
+    \tkzTabLine{, +, z, -, }
+    \tkzTabVar{-/ $-50$, +/ $50$, -/ $-50$}
+    \end{tikzpicture}
+    \end{center}
+    \item Le bénéfice est maximal pour $x = 10$. Elle doit préparer \textbf{$10$ litres} par jour. Son bénéfice est alors de $50$ centaines de francs, soit \textbf{$5\,000$ F CFA}.
+\end{enumerate}
+
+\end{document}
