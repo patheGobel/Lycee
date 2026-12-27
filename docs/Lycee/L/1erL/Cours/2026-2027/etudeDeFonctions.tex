@@ -1,0 +1,740 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% EXEMPLES
+\newcounter{exemple}
+\newcommand{\exemple}{%
+  \refstepcounter{exemple}%
+  \textbf{\textcolor{green!60!black}{Exemple \theexemple :}} \ignorespaces
+}
+
+% EXERCICES D'APPLICATION
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{%
+  \refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}} \ignorespaces
+}
+
+% CORRECTIONS
+\newcounter{correction}
+\newcommand{\correction}{%
+  \refstepcounter{correction}%
+  \textbf{\textcolor{myorange}{Correction \thecorrection :}} \ignorespaces
+}
+
+% Forme indéterminée
+\newcommand{\FI}{\textbf{\textcolor{red}{F.I.}}}
+
+% Double barre bien visible dans les tableaux
+\tkzTabSetup[doubledistance=2.5pt]
+\tikzset{double style/.append style={line width=1.2pt}}
+
+% Repère avec quadrillage : \repere{xmin}{ymin}{xmax}{ymax}
+\newcommand{\repere}[4]{%
+\draw[very thin,gray!50] (#1,#2) grid (#3,#4);
+\draw[->,thick] (#1,0) -- (#3+0.4,0) node[below] {$x$};
+\draw[->,thick] (0,#2) -- (0,#4+0.4) node[left] {$y$};
+\node[below left] at (0,0) {\small $O$};
+\draw (1,0.08) -- (1,-0.08) node[below] {\small $1$};
+\draw (0.08,1) -- (-0.08,1) node[left] {\small $1$};}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Étude de fonctions}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{Introduction}
+Étudier une fonction, c'est rassembler tout ce que l'on sait sur elle (ensemble de définition, parité, limites, dérivée, variations) pour pouvoir \textbf{tracer sa courbe}. Ce chapitre utilise donc tous les chapitres précédents.
+
+\medskip
+\textbf{À la fin de ce chapitre, l'élève doit être capable de :}
+\begin{itemize}[label=\ding{228}]
+    \item étudier une fonction et tracer sa courbe représentative ;
+    \item étudier une fonction polynôme du second degré, du troisième degré ou bicarrée ;
+    \item étudier les fonctions homographiques : $x \mapsto \frac{1}{x}$, \; $x \mapsto \frac{k}{x}$ \; et \; $x \mapsto \frac{ax + b}{cx + d}$ \; ($c \neq 0$) ;
+    \item étudier les fonctions $x \mapsto x^2$ et $x \mapsto \sqrt{x}$.
+\end{itemize}
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{I. Étudier une fonction}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Plan d'étude}}}}
+Pour étudier une fonction $f$, on suit toujours les mêmes étapes :
+\begin{enumerate}
+    \item \textbf{Ensemble de définition :} déterminer $D_f$.
+    \item \textbf{Parité :} regarder si $f$ est paire ou impaire (la courbe est alors symétrique).
+    \item \textbf{Limites :} calculer les limites aux bornes de $D_f$ et en déduire les asymptotes éventuelles.
+    \item \textbf{Dérivée :} calculer $f'(x)$ et étudier son signe.
+    \item \textbf{Tableau de variations :} le dresser avec les limites et les extremums.
+    \item \textbf{Courbe :} chercher quelques points, puis tracer.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Asymptotes}}}}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Asymptote verticale :} si $f$ a une limite infinie en $a$ (à gauche ou à droite), la droite d'équation $\boldsymbol{x = a}$ est asymptote verticale à la courbe.
+    \item \textbf{Asymptote horizontale :} si $f$ a pour limite un réel $\ell$ en $+\infty$ ou en $-\infty$, la droite d'équation $\boldsymbol{y = \ell}$ est asymptote horizontale à la courbe.
+\end{itemize}
+La courbe se rapproche de plus en plus de son asymptote.
+
+% =====================================================
+\needspace{16\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{II. Tracer la courbe représentative d'une fonction}}}}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+La \textbf{courbe représentative} de $f$, notée $(\mathcal{C}_f)$, est l'ensemble des points de coordonnées $(x\,;\,f(x))$, avec $x \in D_f$.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{enumerate}
+    \item Tracer le repère, avec une unité adaptée, puis les \textbf{asymptotes} s'il y en a.
+    \item Placer les \textbf{extremums} : en ces points, la tangente est horizontale.
+    \item Placer les \textbf{points d'intersection avec les axes} :
+    \begin{itemize}[label=\ding{111}]
+        \item avec l'axe des ordonnées : on calcule $f(0)$, si $0 \in D_f$ ;
+        \item avec l'axe des abscisses : on résout $f(x) = 0$.
+    \end{itemize}
+    \item Compléter par un \textbf{tableau de valeurs}.
+    \item Relier les points \textbf{à main levée}, sans règle, en respectant le tableau de variations.
+\end{enumerate}
+
+% =====================================================
+\needspace{24\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{III. Fonction polynôme du second degré}}}}
+\underline{\exemple} \\
+Étudions $f(x) = x^2 - 2x - 3$ et traçons sa courbe.
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Ensemble de définition :} $f$ est un polynôme, donc $D_f = \mathbb{R}$.
+    \item \textbf{Parité :} $f(1) = -4$ et $f(-1) = 0$, donc $f$ n'est ni paire ni impaire.
+    \item \textbf{Limites :} $\lim_{x \to -\infty} f(x) = \lim_{x \to -\infty} x^2 = +\infty$ \; et \; $\lim_{x \to +\infty} f(x) = \lim_{x \to +\infty} x^2 = +\infty$.
+    \item \textbf{Dérivée :} $f'(x) = 2x - 2$.
+    $\begin{aligned}[t]
+    f'(x) = 0 &\iff 2x = 2 \\
+    &\iff x = 1
+    \end{aligned}$ \\
+    $f'(x) < 0$ si $x < 1$ et $f'(x) > 0$ si $x > 1$. De plus, $f(1) = 1 - 2 - 3 = -4$.
+\end{itemize}
+
+\needspace{17\baselineskip}
+\begin{minipage}[c]{0.62\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Tableau de variations :}
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=3.2]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.6}{$-\infty$, $1$, $+\infty$}
+\tkzTabLine{, -, z, +, }
+\tkzTabVar{+/ $+\infty$, -/ $-4$, +/ $+\infty$}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Intersection avec les axes :} $f(0) = -3$. \\
+    $f(x) = 0$ : $\Delta = 4 + 12 = 16$, d'où $x = -1$ ou $x = 3$.
+    \item \textbf{Tableau de valeurs :}
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+\hline
+$f(x)$ & $5$ & $0$ & $-3$ & $-4$ & $-3$ & $0$ & $5$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.66]
+\repere{-3}{-5}{5}{6}
+\draw[green!50!black,thick,dashed] (1,-5) -- (1,6);
+\node[green!50!black] at (1.95,5.5) {\small $x = 1$};
+\draw[blue,very thick,domain=-2.1:4.1,samples=80] plot (\x,{\x*\x-2*\x-3});
+\draw[red,thick,<->] (0,-4) -- (2,-4);
+\fill[red] (1,-4) circle (3pt) (-1,0) circle (3pt) (3,0) circle (3pt) (0,-3) circle (3pt);
+\node[blue] at (4.6,3.4) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{7\baselineskip}
+\underline{\textbf{\textcolor{red}{À retenir}}} \\
+La courbe de $f(x) = ax^2 + bx + c$ ($a \neq 0$) est une \textbf{parabole}. Son sommet a pour abscisse $\alpha = -\frac{b}{2a}$ et la droite d'équation $x = \alpha$ est son \textbf{axe de symétrie}.
+\begin{itemize}[label=\ding{228}]
+    \item Si $a > 0$, la parabole est tournée vers le \textbf{haut} : $f$ a un \textbf{minimum} en $\alpha$.
+    \item Si $a < 0$, la parabole est tournée vers le \textbf{bas} : $f$ a un \textbf{maximum} en $\alpha$.
+\end{itemize}
+
+\needspace{4\baselineskip}
+\exerciceapp \\
+Étudier la fonction $f(x) = -x^2 + 4x - 3$ et tracer sa courbe.
+
+\needspace{18\baselineskip}
+\correction
+
+\medskip
+\begin{minipage}[c]{0.64\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item $D_f = \mathbb{R}$. $f(1) = 0$ et $f(-1) = -8$ : ni paire ni impaire.
+    \item $\lim_{x \to -\infty} f(x) = -\infty$ et $\lim_{x \to +\infty} f(x) = -\infty$.
+    \item $f'(x) = -2x + 4$ s'annule en $2$. \; $f(2) = -4 + 8 - 3 = 1$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=3.2]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.6}{$-\infty$, $2$, $+\infty$}
+\tkzTabLine{, +, z, -, }
+\tkzTabVar{-/ $-\infty$, +/ $1$, -/ $-\infty$}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item $f(0) = -3$. \; $f(x) = 0$ : $\Delta = 16 - 12 = 4$, d'où $x = 1$ ou $x = 3$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{-1}{-5}{5}{2}
+\draw[blue,very thick,domain=-0.4:4.4,samples=80] plot (\x,{-\x*\x+4*\x-3});
+\draw[red,thick,<->] (1.2,1) -- (2.8,1);
+\fill[red] (2,1) circle (3pt) (1,0) circle (3pt) (3,0) circle (3pt) (0,-3) circle (3pt) (4,-3) circle (3pt);
+\node[blue] at (2.2,-3.3) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+% =====================================================
+\needspace{24\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{IV. Fonction polynôme du troisième degré}}}}
+\underline{\exemple} \\
+Étudions $f(x) = x^3 - 3x^2 + 4$ et traçons sa courbe.
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Ensemble de définition :} $D_f = \mathbb{R}$.
+    \item \textbf{Parité :} $f(1) = 2$ et $f(-1) = 0$, donc $f$ n'est ni paire ni impaire.
+    \item \textbf{Limites :} $\lim_{x \to -\infty} f(x) = \lim_{x \to -\infty} x^3 = -\infty$ \; et \; $\lim_{x \to +\infty} f(x) = \lim_{x \to +\infty} x^3 = +\infty$.
+    \item \textbf{Dérivée :} $f'(x) = 3x^2 - 6x$.
+    $\begin{aligned}[t]
+    f'(x) = 0 &\iff 3x(x - 2) = 0 \\
+    &\iff x = 0 \text{ ou } x = 2
+    \end{aligned}$ \\
+    $f'(x)$ est un trinôme avec $a = 3 > 0$ : il est positif à l'extérieur des racines et négatif à l'intérieur. \\
+    $f(0) = 4$ \; et \; $f(2) = 8 - 12 + 4 = 0$.
+\end{itemize}
+
+\needspace{18\baselineskip}
+\begin{minipage}[c]{0.64\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Tableau de variations :}
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=2.5]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.7}{$-\infty$, $0$, $2$, $+\infty$}
+\tkzTabLine{, +, z, -, z, +, }
+\tkzTabVar{-/ $-\infty$, +/ $4$, -/ $0$, +/ $+\infty$}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Intersection avec les axes :} $f(0) = 4$. On sait que $f(2) = 0$ : par Horner, on trouve $f(x) = (x - 2)(x^2 - x - 2)$, puis $f(x) = (x - 2)^2(x + 1)$. Donc $f(x) = 0$ pour $x = 2$ ou $x = -1$.
+    \item \textbf{Tableau de valeurs :}
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-1$ & $0$ & $1$ & $2$ & $3$ \\
+\hline
+$f(x)$ & $0$ & $4$ & $2$ & $0$ & $4$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.78]
+\repere{-2}{-3}{4}{6}
+\draw[blue,very thick,domain=-1.27:3.19,samples=100] plot (\x,{\x*\x*\x-3*\x*\x+4});
+\draw[red,thick,<->] (-0.8,4) -- (0.8,4);
+\draw[red,thick,<->] (1.2,0) -- (2.8,0);
+\fill[red] (0,4) circle (2.7pt) (2,0) circle (2.7pt) (-1,0) circle (2.7pt) (1,2) circle (2.7pt) (3,4) circle (2.7pt);
+\node[blue] at (2.4,4.7) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{4\baselineskip}
+\exerciceapp \\
+Étudier la fonction $f(x) = -x^3 + 3x$ et tracer sa courbe. On montrera d'abord que $f$ est impaire.
+
+\needspace{22\baselineskip}
+\correction
+
+\medskip
+\begin{minipage}[c]{0.66\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item $D_f = \mathbb{R}$, symétrique par rapport à $0$. \\[0.1cm]
+    $\begin{aligned}[t]
+    f(-x) &= -(-x)^3 + 3(-x) \\
+    &= x^3 - 3x \\
+    &= -f(x)
+    \end{aligned}$ \\[0.1cm]
+    $f$ est impaire : $(\mathcal{C}_f)$ est symétrique par rapport à $O$.
+    \item $\lim_{x \to -\infty} f(x) = +\infty$ \; et \; $\lim_{x \to +\infty} f(x) = -\infty$.
+    \item $f'(x) = -3x^2 + 3 = -3(x - 1)(x + 1)$ s'annule en $-1$ et $1$. \\
+    $f(-1) = 1 - 3 = -2$ \; et \; $f(1) = -1 + 3 = 2$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=2.5]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.7}{$-\infty$, $-1$, $1$, $+\infty$}
+\tkzTabLine{, -, z, +, z, -, }
+\tkzTabVar{+/ $+\infty$, -/ $-2$, +/ $2$, -/ $-\infty$}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item $f(x) = 0 \iff x(3 - x^2) = 0$, d'où $x = 0$, $x = \sqrt{3}$ ou $x = -\sqrt{3}$ \; ($\sqrt{3} \approx 1{,}7$).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.78]
+\repere{-3}{-4}{3}{4}
+\draw[blue,very thick,domain=-2.19:2.19,samples=100] plot (\x,{-\x*\x*\x+3*\x});
+\draw[red,thick,<->] (-1.7,-2) -- (-0.3,-2);
+\draw[red,thick,<->] (0.3,2) -- (1.7,2);
+\fill[red] (-1,-2) circle (2.7pt) (1,2) circle (2.7pt) (1.732,0) circle (2.7pt) (-1.732,0) circle (2.7pt) (0,0) circle (2.7pt);
+\node[blue] at (-1.1,3.2) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+% =====================================================
+\needspace{26\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{V. Fonction polynôme bicarrée}}}}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Une fonction \textbf{bicarrée} est une fonction de la forme $f(x) = ax^4 + bx^2 + c$ avec $a \neq 0$. Elle ne contient que des puissances paires de $x$ : elle est donc \textbf{toujours paire}, et sa courbe est symétrique par rapport à l'axe des ordonnées.
+
+\medskip
+\underline{\exemple} \\
+Étudions $f(x) = x^4 - 2x^2 - 3$ et traçons sa courbe.
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Ensemble de définition :} $D_f = \mathbb{R}$, symétrique par rapport à $0$.
+    \item \textbf{Parité :}
+    $\begin{aligned}[t]
+    f(-x) &= (-x)^4 - 2(-x)^2 - 3 \\
+    &= x^4 - 2x^2 - 3 \\
+    &= f(x)
+    \end{aligned}$ \\
+    Donc $f$ est paire.
+    \item \textbf{Limites :} $\lim_{x \to -\infty} f(x) = \lim_{x \to -\infty} x^4 = +\infty$ \; et \; $\lim_{x \to +\infty} f(x) = \lim_{x \to +\infty} x^4 = +\infty$.
+    \item \textbf{Dérivée :}
+    $\begin{aligned}[t]
+    f'(x) &= 4x^3 - 4x \\
+    &= 4x(x^2 - 1)
+    \end{aligned}$ \\
+    $f'(x) = 0$ pour $x = 0$, $x = 1$ ou $x = -1$. \quad $f(0) = -3$ \; et \; $f(1) = f(-1) = 1 - 2 - 3 = -4$.
+\end{itemize}
+
+\needspace{20\baselineskip}
+\begin{minipage}[c]{0.66\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Tableau de variations :}
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.6,espcl=2.1]{$x$/0.8, $4x$/0.7, $x^2-1$/0.7, $f'(x)$/0.8, $f(x)$/1.7}{$-\infty$, $-1$, $0$, $1$, $+\infty$}
+\tkzTabLine{, -, t, -, z, +, t, +, }
+\tkzTabLine{, +, z, -, t, -, z, +, }
+\tkzTabLine{, -, z, +, z, -, z, +, }
+\tkzTabVar{+/ $+\infty$, -/ $-4$, +/ $-3$, -/ $-4$, +/ $+\infty$}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Intersection avec l'axe des abscisses :} on résout $x^4 - 2x^2 - 3 = 0$ en posant $X = x^2$ : \; $X^2 - 2X - 3 = 0$, d'où $X = -1$ ou $X = 3$. \\
+    $x^2 = -1$ est impossible ; $x^2 = 3$ donne $x = \sqrt{3}$ ou $x = -\sqrt{3}$.
+    \item \textbf{Autres points :} $f(2) = f(-2) = 16 - 8 - 3 = 5$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{-3}{-5}{3}{6}
+\draw[blue,very thick,domain=-2.03:2.03,samples=100] plot (\x,{\x*\x*\x*\x-2*\x*\x-3});
+\draw[red,thick,<->] (-1.6,-4) -- (-0.4,-4);
+\draw[red,thick,<->] (0.4,-4) -- (1.6,-4);
+\draw[red,thick,<->] (-0.6,-3) -- (0.6,-3);
+\fill[red] (-1,-4) circle (2.8pt) (1,-4) circle (2.8pt) (0,-3) circle (2.8pt) (1.732,0) circle (2.8pt) (-1.732,0) circle (2.8pt) (2,5) circle (2.8pt) (-2,5) circle (2.8pt);
+\node[blue] at (1.05,3.4) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{5\baselineskip}
+\exerciceapp \\[0.1cm]
+Étudier la fonction $f(x) = -\frac{1}{4}x^4 + 2x^2$ et tracer sa courbe.
+
+\needspace{24\baselineskip}
+\correction
+
+\medskip
+\begin{minipage}[c]{0.62\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item $D_f = \mathbb{R}$ et $f$ est bicarrée, donc paire.
+    \item $\lim_{x \to -\infty} f(x) = -\infty$ \; et \; $\lim_{x \to +\infty} f(x) = -\infty$.
+    \item $f'(x) = -x^3 + 4x = x(4 - x^2)$ s'annule en $-2$, $0$ et $2$. \\
+    $f(0) = 0$ \; et \; $f(2) = f(-2) = -4 + 8 = 4$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.6,espcl=1.95]{$x$/0.8, $x$/0.7, $4-x^2$/0.7, $f'(x)$/0.8, $f(x)$/1.7}{$-\infty$, $-2$, $0$, $2$, $+\infty$}
+\tkzTabLine{, -, t, -, z, +, t, +, }
+\tkzTabLine{, -, z, +, t, +, z, -, }
+\tkzTabLine{, +, z, -, z, +, z, -, }
+\tkzTabVar{-/ $-\infty$, +/ $4$, -/ $0$, +/ $4$, -/ $-\infty$}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.7]
+\repere{-4}{-4}{4}{5}
+\draw[blue,very thick,domain=-3.1:3.1,samples=100] plot (\x,{-0.25*\x*\x*\x*\x+2*\x*\x});
+\draw[red,thick,<->] (-2.8,4) -- (-1.2,4);
+\draw[red,thick,<->] (1.2,4) -- (2.8,4);
+\fill[red] (-2,4) circle (2.9pt) (2,4) circle (2.9pt) (0,0) circle (2.9pt) (2.828,0) circle (2.9pt) (-2.828,0) circle (2.9pt);
+\node[blue] at (2.1,-2.5) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+\begin{itemize}[label=\ding{228}]
+    \item $f(x) = 0 \iff x^2\left(2 - \frac{1}{4}x^2\right) = 0$, d'où $x = 0$ ou $x^2 = 8$, c'est-à-dire $x = \sqrt{8}$ ou $x = -\sqrt{8}$ \; ($\sqrt{8} \approx 2{,}8$).
+\end{itemize}
+
+% =====================================================
+\needspace{26\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{VI. Fonctions homographiques}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. La fonction $x \mapsto \frac{1}{x}$}}}}
+\begin{minipage}[c]{0.63\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item $D_f = \mathbb{R}^*$, symétrique par rapport à $0$.
+    \item $f(-x) = \frac{1}{-x} = -\frac{1}{x} = -f(x)$, donc $f$ est \textbf{impaire}.
+    \item $\lim_{x \to -\infty} f(x) = \lim_{x \to +\infty} f(x) = 0$ : \; asymptote horizontale $y = 0$.
+    \item $\lim_{x \to 0^-} f(x) = -\infty$, \; $\lim_{x \to 0^+} f(x) = +\infty$ : \; asymptote verticale $x = 0$.
+    \item $f'(x) = -\frac{1}{x^2} < 0$ sur $\mathbb{R}^*$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=3.2]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.7}{$-\infty$, $0$, $+\infty$}
+\tkzTabLine{, -, d, -, }
+\tkzTabVar{+/ $0$, -D+/ $-\infty$ / $+\infty$, -/ $0$}
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.68]
+\repere{-4}{-4}{4}{4}
+\draw[blue,very thick,domain=0.25:4,samples=80] plot (\x,{1/\x});
+\draw[blue,very thick,domain=-4:-0.25,samples=80] plot (\x,{1/\x});
+\node[blue] at (2.2,1.4) {$y = \frac{1}{x}$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+La courbe est une \textbf{hyperbole}. Elle est symétrique par rapport à l'origine $O$.
+
+\needspace{22\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Les fonctions $x \mapsto \frac{k}{x}$ \; ($k \neq 0$)}}}}
+On a $D_f = \mathbb{R}^*$, $f$ est impaire et $f'(x) = -\frac{k}{x^2}$ : \textbf{le sens de variation dépend du signe de $k$}. Les asymptotes sont encore les deux axes du repère, d'équations $x = 0$ et $y = 0$.
+
+\medskip
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\textbf{Si $k > 0$} : $f'(x) < 0$ \\[0.2cm]
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.2,espcl=2.5]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.6}{$-\infty$, $0$, $+\infty$}
+\tkzTabLine{, -, d, -, }
+\tkzTabVar{+/ $0$, -D+/ $-\infty$ / $+\infty$, -/ $0$}
+\end{tikzpicture} \\[0.2cm]
+\begin{tikzpicture}[scale=0.55]
+\repere{-4}{-4}{4}{4}
+\draw[blue,very thick,domain=0.5:4,samples=80] plot (\x,{2/\x});
+\draw[blue,very thick,domain=-4:-0.5,samples=80] plot (\x,{2/\x});
+\node[blue] at (2.9,2.3) {$y = \frac{2}{x}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\textbf{Si $k < 0$} : $f'(x) > 0$ \\[0.2cm]
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.2,espcl=2.5]{$x$/0.7, $f'(x)$/0.7, $f(x)$/1.6}{$-\infty$, $0$, $+\infty$}
+\tkzTabLine{, +, d, +, }
+\tkzTabVar{-/ $0$, +D-/ $+\infty$ / $-\infty$, +/ $0$}
+\end{tikzpicture} \\[0.2cm]
+\begin{tikzpicture}[scale=0.55]
+\repere{-4}{-4}{4}{4}
+\draw[blue,very thick,domain=0.5:4,samples=80] plot (\x,{-2/\x});
+\draw[blue,very thick,domain=-4:-0.5,samples=80] plot (\x,{-2/\x});
+\node[blue] at (-2.9,2.6) {$y = -\frac{2}{x}$};
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{24\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Les fonctions $x \mapsto \frac{ax + b}{cx + d}$ \; ($c \neq 0$)}}}}
+On suppose aussi $ad - bc \neq 0$ (sinon, la fonction est constante).
+
+\medskip
+\underline{\textbf{\textcolor{red}{À retenir}}}
+\begin{itemize}[label=\ding{228}]
+    \item $D_f = \mathbb{R} \setminus \left\{-\frac{d}{c}\right\}$ \; et \; $f'(x) = \frac{ad - bc}{(cx + d)^2}$ : $f'(x)$ a toujours le \textbf{signe de $ad - bc$}.
+    \item La courbe est une \textbf{hyperbole}. Ses asymptotes sont les droites d'équations $x = -\frac{d}{c}$ et $y = \frac{a}{c}$.
+    \item Le point d'intersection des asymptotes, $\Omega\left(-\frac{d}{c}\,;\,\frac{a}{c}\right)$, est le \textbf{centre de symétrie} de la courbe.
+\end{itemize}
+
+\needspace{13\baselineskip}
+\underline{\exemple} \\[0.2cm]
+Étudions $f(x) = \frac{x + 2}{x - 1}$ et traçons sa courbe.
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Ensemble de définition :} $x - 1 \neq 0 \iff x \neq 1$, donc $D_f = \mathbb{R} \setminus \{1\}$. \\
+    Il n'est pas symétrique par rapport à $0$ : $f$ n'est ni paire ni impaire.
+    \item \textbf{Limites à l'infini :} $\lim_{x \to \pm\infty} f(x) = \lim_{x \to \pm\infty} \frac{x}{x} = 1$. La droite $y = 1$ est asymptote horizontale.
+    \item \textbf{Limites en $1$ :} $\lim_{x \to 1} (x + 2) = 3 > 0$. À gauche de $1$, $x - 1 \to 0^-$, donc $\lim_{x \to 1^-} f(x) = -\infty$ ; à droite, $x - 1 \to 0^+$, donc $\lim_{x \to 1^+} f(x) = +\infty$. La droite $x = 1$ est asymptote verticale.
+    \item \textbf{Dérivée :}
+    $\begin{aligned}[t]
+    f'(x) &= \frac{1 \times (x - 1) - (x + 2) \times 1}{(x - 1)^2} \\
+    &= \frac{-3}{(x - 1)^2}
+    \end{aligned}$ \\[0.1cm]
+    Donc $f'(x) < 0$ sur $D_f$.
+\end{itemize}
+
+\needspace{18\baselineskip}
+\begin{minipage}[c]{0.58\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Tableau de variations :}
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=3]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.7}{$-\infty$, $1$, $+\infty$}
+\tkzTabLine{, -, d, -, }
+\tkzTabVar{+/ $1$, -D+/ $-\infty$ / $+\infty$, -/ $1$}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Intersection avec les axes :} $f(0) = -2$ \; et \; $f(x) = 0 \iff x + 2 = 0 \iff x = -2$.
+    \item \textbf{Tableau de valeurs :}
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $0$ & $1$ & $2$ & $4$ \\
+\hline
+$f(x)$ & $0$ & $-2$ & \ding{54} & $4$ & $2$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.6]
+\repere{-5}{-5}{7}{7}
+\draw[red,thick,dashed] (1,-5) -- (1,7);
+\draw[red,thick,dashed] (-5,1) -- (7,1);
+\node[red] at (2.1,-4.4) {\small $x = 1$};
+\node[red] at (-4,1.5) {\small $y = 1$};
+\draw[blue,very thick,domain=1.5:7,samples=80] plot (\x,{1+3/(\x-1)});
+\draw[blue,very thick,domain=-5:0.5,samples=80] plot (\x,{1+3/(\x-1)});
+\fill[red] (-2,0) circle (3pt) (0,-2) circle (3pt) (2,4) circle (3pt) (4,2) circle (3pt);
+\fill (1,1) circle (3pt) node[above left] {$\Omega$};
+\node[blue] at (3.8,3.6) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{5\baselineskip}
+\exerciceapp \\[0.1cm]
+Étudier la fonction $f(x) = \frac{x - 1}{x + 2}$ et tracer sa courbe avec ses asymptotes.
+
+\needspace{24\baselineskip}
+\correction
+\begin{itemize}[label=\ding{228}]
+    \item $D_f = \mathbb{R} \setminus \{-2\}$, non symétrique par rapport à $0$ : ni paire ni impaire.
+    \item $\lim_{x \to \pm\infty} f(x) = \lim_{x \to \pm\infty} \frac{x}{x} = 1$ : la droite $y = 1$ est asymptote horizontale.
+    \item $\lim_{x \to -2} (x - 1) = -3 < 0$, donc $\lim_{x \to -2^-} f(x) = +\infty$ \; et \; $\lim_{x \to -2^+} f(x) = -\infty$ : la droite $x = -2$ est asymptote verticale.
+\end{itemize}
+\begin{minipage}[c]{0.58\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item $\begin{aligned}[t]
+    f'(x) &= \frac{1 \times (x + 2) - (x - 1) \times 1}{(x + 2)^2} \\
+    &= \frac{3}{(x + 2)^2} > 0
+    \end{aligned}$
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=3]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.7}{$-\infty$, $-2$, $+\infty$}
+\tkzTabLine{, +, d, +, }
+\tkzTabVar{-/ $1$, +D-/ $+\infty$ / $-\infty$, +/ $1$}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[label=\ding{228}]
+    \item $f(0) = -\frac{1}{2}$ \; et \; $f(x) = 0 \iff x = 1$. \\
+    Autres points : $f(-1) = -2$, \; $f(-3) = 4$, \; $f(-5) = 2$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.6]
+\repere{-8}{-5}{4}{6}
+\draw[red,thick,dashed] (-2,-5) -- (-2,6);
+\draw[red,thick,dashed] (-8,1) -- (4,1);
+\node[red] at (-3.3,-4.4) {\small $x = -2$};
+\node[red] at (3,1.5) {\small $y = 1$};
+\draw[blue,very thick,domain=-1.5:4,samples=80] plot (\x,{1-3/(\x+2)});
+\draw[blue,very thick,domain=-8:-2.6,samples=80] plot (\x,{1-3/(\x+2)});
+\fill[red] (1,0) circle (3pt) (0,-0.5) circle (3pt) (-1,-2) circle (3pt) (-3,4) circle (3pt) (-5,2) circle (3pt);
+\fill (-2,1) circle (3pt) node[above right] {$\Omega$};
+\node[blue] at (-5,3.4) {$(\mathcal{C}_f)$};
+\end{tikzpicture}
+\end{minipage}
+
+% =====================================================
+\needspace{22\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{VII. Les fonctions $x \mapsto x^2$ et $x \mapsto \sqrt{x}$}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. La fonction $x \mapsto x^2$}}}}
+\begin{minipage}[c]{0.63\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item $D_f = \mathbb{R}$ et $f(-x) = (-x)^2 = x^2 = f(x)$ : $f$ est \textbf{paire}.
+    \item $\lim_{x \to -\infty} x^2 = +\infty$ \; et \; $\lim_{x \to +\infty} x^2 = +\infty$.
+    \item $f'(x) = 2x$, du signe de $x$. \; $f(0) = 0$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=3.2]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.6}{$-\infty$, $0$, $+\infty$}
+\tkzTabLine{, -, z, +, }
+\tkzTabVar{+/ $+\infty$, -/ $0$, +/ $+\infty$}
+\end{tikzpicture}
+\end{center}
+La courbe est une \textbf{parabole} de sommet $O$, symétrique par rapport à l'axe des ordonnées.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+\repere{-3}{-1}{3}{6}
+\draw[blue,very thick,domain=-2.4:2.4,samples=80] plot (\x,{\x*\x});
+\fill[red] (0,0) circle (2.8pt) (1,1) circle (2.8pt) (-1,1) circle (2.8pt) (2,4) circle (2.8pt) (-2,4) circle (2.8pt);
+\node[blue] at (0.95,4.6) {$y = x^2$};
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{20\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. La fonction $x \mapsto \sqrt{x}$}}}}
+\begin{itemize}[label=\ding{228}]
+    \item $\sqrt{x}$ existe si et seulement si $x \geq 0$, donc $D_f = \mathopen{[}0\,;+\infty\mathclose{[}$. Il n'est pas symétrique par rapport à $0$ : $f$ n'est ni paire ni impaire.
+    \item $f(0) = 0$ \; et \; $\lim_{x \to +\infty} \sqrt{x} = +\infty$.
+    \item $f$ n'est pas dérivable en $0$ (cours sur la dérivabilité). Pour $x > 0$, $f'(x) = \frac{1}{2\sqrt{x}} > 0$.
+\end{itemize}
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.5,espcl=4]{$x$/0.8, $f'(x)$/0.8, $f(x)$/1.6}{$0$, $+\infty$}
+\tkzTabLine{d, +, }
+\tkzTabVar{-/ $0$, +/ $+\infty$}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.58\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+\repere{-1}{-1}{10}{4}
+\draw[blue,very thick,domain=0:3.16,samples=80] plot ({\x*\x},\x);
+\fill[red] (0,0) circle (2.5pt) (1,1) circle (2.5pt) (4,2) circle (2.5pt) (9,3) circle (2.5pt);
+\node[blue] at (6,3.1) {$y = \sqrt{x}$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{8\baselineskip}
+\exerciceapp \\
+Sans calculatrice, comparer les nombres suivants en utilisant les variations de $x \mapsto x^2$ et de $x \mapsto \sqrt{x}$ :
+\begin{multicols}{3}
+\begin{enumerate}
+    \item $(1{,}2)^2$ et $(1{,}3)^2$
+    \item $(-3{,}1)^2$ et $(-2{,}9)^2$
+    \item $\sqrt{5}$ et $\sqrt{7}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{8\baselineskip}
+\correction
+\begin{enumerate}
+    \item $0 < 1{,}2 < 1{,}3$ et $x \mapsto x^2$ est strictement \textbf{croissante} sur $\mathopen{[}0\,;+\infty\mathclose{[}$, donc $(1{,}2)^2 < (1{,}3)^2$.
+    \item $-3{,}1 < -2{,}9 < 0$ et $x \mapsto x^2$ est strictement \textbf{décroissante} sur $\mathopen{]}-\infty\,;0\mathclose{]}$, donc $(-3{,}1)^2 > (-2{,}9)^2$ : l'ordre est inversé.
+    \item $5 < 7$ et $x \mapsto \sqrt{x}$ est strictement \textbf{croissante} sur $\mathopen{[}0\,;+\infty\mathclose{[}$, donc $\sqrt{5} < \sqrt{7}$.
+\end{enumerate}
+
+\end{document}

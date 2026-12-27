@@ -1,0 +1,665 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% EXEMPLES
+\newcounter{exemple}
+\newcommand{\exemple}{%
+  \refstepcounter{exemple}%
+  \textbf{\textcolor{green!60!black}{Exemple \theexemple :}} \ignorespaces
+}
+
+% EXERCICES D'APPLICATION
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{%
+  \refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}} \ignorespaces
+}
+
+% CORRECTIONS
+\newcounter{correction}
+\newcommand{\correction}{%
+  \refstepcounter{correction}%
+  \textbf{\textcolor{myorange}{Correction \thecorrection :}} \ignorespaces
+}
+
+% Forme indéterminée
+\newcommand{\FI}{\textbf{\textcolor{red}{F.I.}}}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Suites numériques}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{Introduction}
+Une épargne qui augmente chaque mois, une population qui grandit chaque année, un message transmis de personne en personne : ces situations donnent des nombres qui se suivent dans un certain ordre. Les \textbf{suites numériques} permettent de les décrire et de faire des prévisions.
+
+\medskip
+\textbf{À la fin de ce chapitre, l'élève doit être capable de :}
+\begin{itemize}[label=\ding{228}]
+    \item reconnaître une suite arithmétique, une suite géométrique ;
+    \item calculer un terme de rang donné ;
+    \item calculer la somme des $n$ premiers termes d'une suite arithmétique ou géométrique ;
+    \item résoudre des problèmes en utilisant ces suites.
+\end{itemize}
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{I. Notion de suite numérique}}}}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Une \textbf{suite numérique} est une liste ordonnée de nombres réels. On la note $(u_n)$.
+\begin{itemize}[label=\ding{228}]
+    \item $u_n$ (on lit « $u$ indice $n$ ») est le \textbf{terme de rang $n$} ; $n$ est un entier naturel.
+    \item $u_{n+1}$ est le terme \textbf{qui suit} $u_n$, et $u_{n-1}$ est celui qui le \textbf{précède}.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\underline{\textbf{\textcolor{red}{Deux façons de définir une suite}}}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Par une formule explicite :} on calcule $u_n$ directement à partir de $n$.
+    \item \textbf{Par récurrence :} on donne le premier terme et une relation qui permet de passer d'un terme au suivant.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item $u_n = n^2 + 1$ : \quad $u_0 = 1$, \; $u_1 = 2$, \; $u_2 = 5$, \; $u_{10} = 101$.
+    \item $v_0 = 1$ et $v_{n+1} = 2v_n + 3$ : \quad $v_1 = 2 \times 1 + 3 = 5$, \; $v_2 = 2 \times 5 + 3 = 13$, \; $v_3 = 2 \times 13 + 3 = 29$.
+\end{itemize}
+
+\underline{\textbf{\textcolor{red}{Attention}}} \\
+Ne pas confondre $u_{n+1}$ (le terme suivant) et $u_n + 1$ (le terme $u_n$ augmenté de $1$).
+
+% =====================================================
+\needspace{16\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{II. Suites arithmétiques}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Reconnaître une suite arithmétique}}}}
+\underline{\textbf{\textcolor{red}{Activité 1}}} \\
+Awa épargne $1\,000$ F CFA le premier mois. Ensuite, elle dépose chaque mois $500$ F de plus que le mois précédent. On note $u_n$ le dépôt du $n$-ième mois.
+\begin{enumerate}
+    \item Donner $u_1$, $u_2$, $u_3$ et $u_4$.
+    \item Comment passe-t-on d'un terme au suivant ? Exprimer $u_{n+1}$ en fonction de $u_n$.
+\end{enumerate}
+
+\needspace{6\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item $u_1 = 1\,000$, \; $u_2 = 1\,500$, \; $u_3 = 2\,000$ \; et \; $u_4 = 2\,500$.
+    \item On ajoute \textbf{toujours le même nombre}, $500$ : \; $u_{n+1} = u_n + 500$. On dit que la suite est \textbf{arithmétique} de \textbf{raison} $500$.
+\end{enumerate}
+
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Une suite $(u_n)$ est \textbf{arithmétique} s'il existe un réel $r$ tel que, pour tout $n$ : \quad $u_{n+1} = u_n + r$. \\
+Le nombre $r$ est la \textbf{raison} de la suite.
+
+\medskip
+\needspace{6\baselineskip}
+\underline{\textbf{\textcolor{red}{Méthode}}} \\
+On calcule la \textbf{différence} $u_{n+1} - u_n$ :
+\begin{itemize}[label=\ding{228}]
+    \item si elle est \textbf{constante} (elle ne dépend pas de $n$), la suite est arithmétique et cette constante est la raison $r$ ;
+    \item pour montrer qu'une suite n'est \textbf{pas} arithmétique, il suffit de trouver deux différences qui ne sont pas égales.
+\end{itemize}
+
+\needspace{13\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item Soit $u_n = 3n + 2$. \\
+    $\begin{aligned}[t]
+    u_{n+1} - u_n &= [3(n + 1) + 2] - (3n + 2) \\
+    &= 3n + 5 - 3n - 2 \\
+    &= 3
+    \end{aligned}$ \\[0.1cm]
+    La différence est constante : $(u_n)$ est arithmétique de raison $r = 3$ et de premier terme $u_0 = 2$.
+    \item Soit $v_n = n^2$. On a $v_0 = 0$, $v_1 = 1$ et $v_2 = 4$, donc $v_1 - v_0 = 1$ et $v_2 - v_1 = 3$. \\
+    Comme $1 \neq 3$, $(v_n)$ n'est pas arithmétique.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\exerciceapp \\
+Dire si chaque suite est arithmétique. Si oui, donner sa raison et son premier terme.
+\begin{multicols}{3}
+\begin{enumerate}
+    \item $u_n = 5 - 2n$
+    \item $v_n = n^2 + 1$
+    \item $w_0 = 4$ et $w_{n+1} = w_n + 7$
+\end{enumerate}
+\end{multicols}
+
+\needspace{11\baselineskip}
+\correction
+\begin{enumerate}
+    \item $\begin{aligned}[t]
+    u_{n+1} - u_n &= [5 - 2(n + 1)] - (5 - 2n) \\
+    &= 3 - 2n - 5 + 2n \\
+    &= -2
+    \end{aligned}$ \\[0.1cm]
+    $(u_n)$ est arithmétique de raison $r = -2$ et de premier terme $u_0 = 5$.
+    \item $v_0 = 1$, $v_1 = 2$ et $v_2 = 5$. On a $v_1 - v_0 = 1$ et $v_2 - v_1 = 3$, donc $(v_n)$ n'est pas arithmétique.
+    \item $w_{n+1} - w_n = 7$ : $(w_n)$ est arithmétique de raison $r = 7$ et de premier terme $w_0 = 4$.
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Calculer un terme de rang donné}}}}
+Pour aller de $u_0$ à $u_n$, on ajoute $n$ fois la raison :
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\foreach \i/\t in {0/u_0,2/u_1,4/u_2,6/u_3,10/u_n}
+  \node[draw=blue,thick,rounded corners,fill=white,minimum width=0.9cm,minimum height=0.65cm] (n\i) at (\i,0) {$\t$};
+\node (pt) at (8,0) {$\cdots$};
+\foreach \a/\b in {n0/n2,n2/n4,n4/n6,n6/pt,pt/n10}
+  \draw[->,red,thick] (\a.north) to[bend left=35] node[above] {\small $+r$} (\b.north);
+\end{tikzpicture}
+\end{center}
+
+\underline{\textbf{\textcolor{red}{Propriété}}} \\
+Si $(u_n)$ est arithmétique de raison $r$, alors :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{On connaît} & \textbf{Formule} \\
+\hline
+$u_0$ & $u_n = u_0 + nr$ \\
+\hline
+$u_1$ & $u_n = u_1 + (n - 1)r$ \\
+\hline
+$u_p$ (terme de rang $p$) & $u_n = u_p + (n - p)r$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{13\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item $(u_n)$ est arithmétique, avec $u_0 = 3$ et $r = 4$. On a $u_n = 3 + 4n$, donc $u_{10} = 3 + 4 \times 10 = 43$.
+    \item $(v_n)$ est arithmétique, avec $v_3 = 11$ et $v_8 = 26$. Calculons sa raison et $v_0$. \\[0.1cm]
+    $\begin{aligned}[t]
+    v_8 = v_3 + (8 - 3)r &\iff 26 = 11 + 5r \\
+    &\iff 5r = 15 \\
+    &\iff r = 3
+    \end{aligned}$ \\[0.1cm]
+    Puis $v_3 = v_0 + 3r$, donc $v_0 = 11 - 3 \times 3 = 2$. Ainsi $v_n = 2 + 3n$.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item $(u_n)$ est arithmétique, avec $u_1 = 7$ et $r = -2$. Exprimer $u_n$ en fonction de $n$, puis calculer $u_{15}$. Quel est le rang du terme égal à $-41$ ?
+    \item $(v_n)$ est arithmétique, avec $v_2 = 5$ et $v_6 = 17$. Calculer la raison, $v_0$ et $v_{20}$.
+\end{enumerate}
+
+\needspace{14\baselineskip}
+\correction
+\begin{enumerate}
+    \item $\begin{aligned}[t]
+    u_n &= u_1 + (n - 1)r \\
+    &= 7 - 2(n - 1) \\
+    &= 9 - 2n
+    \end{aligned}$ \\[0.1cm]
+    $u_{15} = 9 - 2 \times 15 = -21$. \\[0.1cm]
+    $\begin{aligned}[t]
+    u_n = -41 &\iff 9 - 2n = -41 \\
+    &\iff -2n = -50 \\
+    &\iff n = 25
+    \end{aligned}$ \\[0.1cm]
+    Le terme égal à $-41$ est le terme de rang $25$.
+    \item $v_6 = v_2 + 4r$, donc $17 = 5 + 4r$, d'où $r = 3$. \\
+    $v_0 = v_2 - 2r = 5 - 6 = -1$ \; et \; $v_{20} = v_0 + 20r = -1 + 60 = 59$.
+\end{enumerate}
+
+\needspace{16\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Somme des $n$ premiers termes d'une suite arithmétique}}}}
+\underline{\textbf{\textcolor{red}{Activité 2}}} \\
+On veut calculer $S = 1 + 2 + 3 + \dots + 99 + 100$ sans tout additionner. On écrit la somme dans les deux sens :
+$$\begin{array}{rcccccccccc}
+S &=& 1 &+& 2 &+& \cdots &+& 99 &+& 100 \\
+S &=& 100 &+& 99 &+& \cdots &+& 2 &+& 1 \\
+\hline
+2S &=& 101 &+& 101 &+& \cdots &+& 101 &+& 101
+\end{array}$$
+Il y a $100$ fois le nombre $101$, donc $2S = 100 \times 101$ et $S = \frac{100 \times 101}{2} = 5\,050$.
+
+\medskip
+\needspace{9\baselineskip}
+\underline{\textbf{\textcolor{red}{Propriété}}} \\
+La somme $S$ de termes consécutifs d'une suite arithmétique est :
+$$S = \text{(nombre de termes)} \times \frac{\text{premier terme} + \text{dernier terme}}{2}$$
+En particulier, la somme des $n$ premiers termes est :
+\begin{itemize}[label=\ding{228}]
+    \item si le premier terme est $u_1$ : \quad $S = u_1 + u_2 + \dots + u_n = \frac{n(u_1 + u_n)}{2}$ ;
+    \item si le premier terme est $u_0$ : \quad $S = u_0 + u_1 + \dots + u_{n-1} = \frac{n(u_0 + u_{n-1})}{2}$.
+\end{itemize}
+
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Attention au nombre de termes}}} \\
+De $u_p$ à $u_n$, il y a $n - p + 1$ termes. Par exemple, de $u_0$ à $u_9$, il y a $9 - 0 + 1 = 10$ termes.
+
+\medskip
+\needspace{10\baselineskip}
+\underline{\exemple} \\
+$(u_n)$ est arithmétique, avec $u_0 = 3$ et $r = 4$. Calculons la somme $S$ de ses $10$ premiers termes. \\
+Le premier terme est $u_0 = 3$ et le dixième est $u_9 = 3 + 4 \times 9 = 39$.
+$$\begin{aligned}
+S &= 10 \times \frac{u_0 + u_9}{2} \\
+&= 10 \times \frac{3 + 39}{2} \\
+&= 210
+\end{aligned}$$
+
+\needspace{5\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item $(u_n)$ est arithmétique, avec $u_1 = 2$ et $r = 3$. Calculer la somme de ses $20$ premiers termes.
+    \item Calculer $T = 5 + 10 + 15 + \dots + 100$.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\correction
+\begin{multicols}{2}
+\begin{enumerate}
+    \item Le vingtième terme est \\
+    $u_{20} = 2 + 19 \times 3 = 59$. \\[0.1cm]
+    $\begin{aligned}[t]
+    S &= 20 \times \frac{u_1 + u_{20}}{2} \\
+    &= 20 \times \frac{2 + 59}{2} \\
+    &= 610
+    \end{aligned}$
+    \columnbreak
+    \item Ce sont les termes d'une suite arithmétique de raison $5$, de premier terme $u_1 = 5$ : $u_n = 5n$. \\
+    $5n = 100$ donne $n = 20$ : il y a $20$ termes. \\[0.1cm]
+    $\begin{aligned}[t]
+    T &= 20 \times \frac{5 + 100}{2} \\
+    &= 1\,050
+    \end{aligned}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{17\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{4. Résoudre un problème avec une suite arithmétique}}}}
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{enumerate}
+    \item Définir la suite : dire ce que représente $u_n$ et donner le premier terme.
+    \item Reconnaître la suite : si l'on \textbf{ajoute} (ou retranche) toujours le même nombre, elle est arithmétique.
+    \item Traduire la question : un terme, un rang ou une somme ?
+    \item Calculer, puis répondre par une phrase.
+\end{enumerate}
+
+\needspace{8\baselineskip}
+\underline{\exemple} \\
+Une salle de spectacle a $15$ rangées. La première compte $20$ places et chaque rangée en compte $4$ de plus que la précédente. Combien y a-t-il de places au total ? \\
+Soit $u_n$ le nombre de places de la $n$-ième rangée. $(u_n)$ est arithmétique, avec $u_1 = 20$ et $r = 4$.
+\begin{itemize}[label=\ding{228}]
+    \item Dernière rangée : $u_{15} = 20 + 14 \times 4 = 76$ places.
+    \item Total : $S = 15 \times \frac{20 + 76}{2} = 15 \times 48 = 720$. La salle compte \textbf{$720$ places}.
+\end{itemize}
+
+\needspace{7\baselineskip}
+\exerciceapp \\
+On reprend l'épargne d'Awa (activité 1) : $u_1 = 1\,000$ et $r = 500$.
+\begin{enumerate}
+    \item Quel est son dépôt du douzième mois ?
+    \item Combien a-t-elle épargné en tout après $12$ mois ?
+    \item Quel mois son dépôt sera-t-il de $10\,000$ F ?
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\correction
+\begin{enumerate}
+    \item $u_{12} = 1\,000 + 11 \times 500 = 6\,500$. Le douzième mois, elle dépose $6\,500$ F.
+    \item $S = 12 \times \frac{1\,000 + 6\,500}{2} = 45\,000$. Elle a épargné $45\,000$ F en tout.
+    \item $\begin{aligned}[t]
+    u_n = 10\,000 &\iff 1\,000 + 500(n - 1) = 10\,000 \\
+    &\iff 500(n - 1) = 9\,000 \\
+    &\iff n - 1 = 18 \\
+    &\iff n = 19
+    \end{aligned}$ \\[0.1cm]
+    Son dépôt sera de $10\,000$ F le dix-neuvième mois.
+\end{enumerate}
+
+% =====================================================
+\needspace{16\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{III. Suites géométriques}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Reconnaître une suite géométrique}}}}
+\underline{\textbf{\textcolor{red}{Activité 3}}} \\
+Le premier jour, $3$ personnes reçoivent un message. Chaque jour suivant, chaque personne qui a reçu le message la veille l'envoie à $3$ nouvelles personnes. On note $u_n$ le nombre de personnes qui reçoivent le message le $n$-ième jour.
+\begin{enumerate}
+    \item Donner $u_1$, $u_2$, $u_3$ et $u_4$.
+    \item Comment passe-t-on d'un terme au suivant ? Exprimer $u_{n+1}$ en fonction de $u_n$.
+\end{enumerate}
+
+\needspace{6\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item $u_1 = 3$, \; $u_2 = 9$, \; $u_3 = 27$ \; et \; $u_4 = 81$.
+    \item On multiplie \textbf{toujours par le même nombre}, $3$ : \; $u_{n+1} = 3u_n$. On dit que la suite est \textbf{géométrique} de \textbf{raison} $3$.
+\end{enumerate}
+
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Une suite $(u_n)$ est \textbf{géométrique} s'il existe un réel $q$ tel que, pour tout $n$ : \quad $u_{n+1} = q \times u_n$. \\
+Le nombre $q$ est la \textbf{raison} de la suite. Dans ce cours, on prend $q \neq 0$ et un premier terme non nul.
+
+\medskip
+\needspace{6\baselineskip}
+\underline{\textbf{\textcolor{red}{Méthode}}} \\
+Si les termes ne sont pas nuls, on calcule le \textbf{quotient} $\frac{u_{n+1}}{u_n}$ :
+\begin{itemize}[label=\ding{228}]
+    \item s'il est \textbf{constant}, la suite est géométrique et cette constante est la raison $q$ ;
+    \item pour montrer qu'une suite n'est \textbf{pas} géométrique, il suffit de trouver deux quotients qui ne sont pas égaux.
+\end{itemize}
+
+\needspace{13\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item Soit $u_n = 5 \times 2^n$. \\
+    $\begin{aligned}[t]
+    \frac{u_{n+1}}{u_n} &= \frac{5 \times 2^{n+1}}{5 \times 2^n} \\
+    &= 2
+    \end{aligned}$ \\[0.1cm]
+    Le quotient est constant : $(u_n)$ est géométrique de raison $q = 2$ et de premier terme $u_0 = 5$.
+    \item Soit $v_n = n^2 + 1$. On a $v_0 = 1$, $v_1 = 2$ et $v_2 = 5$, donc $\frac{v_1}{v_0} = 2$ et $\frac{v_2}{v_1} = \frac{5}{2}$. \\
+    Comme $2 \neq \frac{5}{2}$, $(v_n)$ n'est pas géométrique.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\exerciceapp \\
+Dire si chaque suite est géométrique. Si oui, donner sa raison et son premier terme.
+\begin{multicols}{3}
+\begin{enumerate}
+    \item $u_n = 4 \times 3^n$
+    \item $v_n = 2n + 1$
+    \item $w_n = \frac{3}{2^n}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{12\baselineskip}
+\correction
+\begin{enumerate}
+    \item $\frac{u_{n+1}}{u_n} = \frac{4 \times 3^{n+1}}{4 \times 3^n} = 3$ : $(u_n)$ est géométrique de raison $q = 3$ et de premier terme $u_0 = 4$.
+    \item $v_0 = 1$, $v_1 = 3$ et $v_2 = 5$. On a $\frac{v_1}{v_0} = 3$ et $\frac{v_2}{v_1} = \frac{5}{3}$, donc $(v_n)$ n'est pas géométrique.
+    \item $\begin{aligned}[t]
+    \frac{w_{n+1}}{w_n} &= \frac{3}{2^{n+1}} \times \frac{2^n}{3} \\
+    &= \frac{1}{2}
+    \end{aligned}$ \\[0.1cm]
+    $(w_n)$ est géométrique de raison $q = \frac{1}{2}$ et de premier terme $w_0 = 3$.
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Calculer un terme de rang donné}}}}
+Pour aller de $u_0$ à $u_n$, on multiplie $n$ fois par la raison :
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\foreach \i/\t in {0/u_0,2/u_1,4/u_2,6/u_3,10/u_n}
+  \node[draw=blue,thick,rounded corners,fill=white,minimum width=0.9cm,minimum height=0.65cm] (n\i) at (\i,0) {$\t$};
+\node (pt) at (8,0) {$\cdots$};
+\foreach \a/\b in {n0/n2,n2/n4,n4/n6,n6/pt,pt/n10}
+  \draw[->,red,thick] (\a.north) to[bend left=35] node[above] {\small $\times q$} (\b.north);
+\end{tikzpicture}
+\end{center}
+
+\underline{\textbf{\textcolor{red}{Propriété}}} \\
+Si $(u_n)$ est géométrique de raison $q$, alors :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{On connaît} & \textbf{Formule} \\
+\hline
+$u_0$ & $u_n = u_0 \times q^n$ \\
+\hline
+$u_1$ & $u_n = u_1 \times q^{n-1}$ \\
+\hline
+$u_p$ (terme de rang $p$) & $u_n = u_p \times q^{n-p}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{13\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item $(u_n)$ est géométrique, avec $u_0 = 3$ et $q = 2$. On a $u_n = 3 \times 2^n$, donc $u_6 = 3 \times 2^6 = 3 \times 64 = 192$.
+    \item $(v_n)$ est géométrique, avec $v_2 = 18$ et $v_5 = 486$. Calculons sa raison et $v_0$. \\[0.1cm]
+    $\begin{aligned}[t]
+    v_5 = v_2 \times q^{5-2} &\iff 486 = 18q^3 \\
+    &\iff q^3 = 27 \\
+    &\iff q = 3
+    \end{aligned}$ \\[0.1cm]
+    Puis $v_2 = v_0 \times q^2$, donc $v_0 = \frac{18}{9} = 2$. Ainsi $v_n = 2 \times 3^n$.
+\end{itemize}
+
+\needspace{5\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item $(u_n)$ est géométrique, avec $u_1 = 5$ et $q = 2$. Exprimer $u_n$ en fonction de $n$, puis calculer $u_8$.
+    \item $(v_n)$ est géométrique, avec $v_2 = 12$ et $v_5 = 96$. Calculer la raison, $v_0$ et $v_7$.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\correction
+\begin{enumerate}
+    \item $u_n = u_1 \times q^{n-1} = 5 \times 2^{n-1}$. \quad $u_8 = 5 \times 2^7 = 5 \times 128 = 640$.
+    \item $\begin{aligned}[t]
+    v_5 = v_2 \times q^3 &\iff 96 = 12q^3 \\
+    &\iff q^3 = 8 \\
+    &\iff q = 2
+    \end{aligned}$ \\[0.1cm]
+    $v_0 = \frac{v_2}{q^2} = \frac{12}{4} = 3$ \; et \; $v_7 = v_0 \times q^7 = 3 \times 128 = 384$.
+\end{enumerate}
+
+\needspace{16\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Somme des $n$ premiers termes d'une suite géométrique}}}}
+\underline{\textbf{\textcolor{red}{Activité 4}}} \\
+On veut calculer $S = 1 + 2 + 4 + 8 + 16 + 32$, somme de $6$ termes d'une suite géométrique de raison $2$. On multiplie $S$ par la raison, puis on soustrait :
+$$\begin{array}{rcl}
+S &=& 1 + 2 + 4 + 8 + 16 + 32 \\
+2S &=& \phantom{1 + {}} 2 + 4 + 8 + 16 + 32 + 64 \\
+\hline
+S - 2S &=& 1 - 64
+\end{array}$$
+Presque tous les termes disparaissent. Donc $S(1 - 2) = 1 - 2^6$ et $S = \frac{1 - 2^6}{1 - 2} = 63$.
+
+\medskip
+\needspace{10\baselineskip}
+\underline{\textbf{\textcolor{red}{Propriété}}} \\
+La somme $S$ de termes consécutifs d'une suite géométrique de raison $q \neq 1$ est :
+$$S = \text{(premier terme)} \times \frac{1 - q^{\text{nombre de termes}}}{1 - q}$$
+En particulier, la somme des $n$ premiers termes est :
+\begin{itemize}[label=\ding{228}]
+    \item si le premier terme est $u_1$ : \quad $S = u_1 + u_2 + \dots + u_n = u_1 \times \frac{1 - q^n}{1 - q}$ ;
+    \item si le premier terme est $u_0$ : \quad $S = u_0 + u_1 + \dots + u_{n-1} = u_0 \times \frac{1 - q^n}{1 - q}$.
+\end{itemize}
+Si $q = 1$, tous les termes sont égaux et $S = \text{(nombre de termes)} \times \text{(premier terme)}$.
+
+\medskip
+\needspace{9\baselineskip}
+\underline{\exemple} \\
+$(u_n)$ est géométrique, avec $u_0 = 3$ et $q = 2$. Calculons la somme $S$ de ses $8$ premiers termes.
+$$\begin{aligned}
+S &= u_0 \times \frac{1 - q^8}{1 - q} \\
+&= 3 \times \frac{1 - 256}{1 - 2} \\
+&= 3 \times 255 \\
+&= 765
+\end{aligned}$$
+
+\needspace{5\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item $(u_n)$ est géométrique, avec $u_1 = 5$ et $q = 2$. Calculer la somme de ses $10$ premiers termes.
+    \item Calculer $T = 1 + 3 + 9 + \dots + 729$.
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\correction
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\begin{aligned}[t]
+    S &= u_1 \times \frac{1 - q^{10}}{1 - q} \\
+    &= 5 \times \frac{1 - 1\,024}{1 - 2} \\
+    &= 5 \times 1\,023 \\
+    &= 5\,115
+    \end{aligned}$
+    \columnbreak
+    \item Ce sont les termes d'une suite géométrique de raison $3$ : $u_n = 3^n$. Comme $729 = 3^6$, on va de $u_0$ à $u_6$ : il y a $7$ termes. \\[0.1cm]
+    $\begin{aligned}[t]
+    T &= 1 \times \frac{1 - 3^7}{1 - 3} \\
+    &= \frac{1 - 2\,187}{-2} \\
+    &= 1\,093
+    \end{aligned}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{17\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{4. Résoudre un problème avec une suite géométrique}}}}
+La méthode est la même que pour les suites arithmétiques. Une situation où l'on \textbf{multiplie} toujours par le même nombre donne une suite géométrique. C'est le cas des \textbf{pourcentages} répétés :
+\begin{itemize}[label=\ding{228}]
+    \item augmenter de $t\,\%$, c'est multiplier par $1 + \frac{t}{100}$ \quad (exemple : $+5\,\%$ revient à $\times\, 1{,}05$) ;
+    \item diminuer de $t\,\%$, c'est multiplier par $1 - \frac{t}{100}$ \quad (exemple : $-20\,\%$ revient à $\times\, 0{,}8$).
+\end{itemize}
+
+\needspace{11\baselineskip}
+\underline{\exemple} \\
+Un village compte $2\,000$ habitants et sa population augmente de $5\,\%$ par an. On note $u_n$ la population après $n$ années. \\
+$u_0 = 2\,000$ et $u_{n+1} = 1{,}05\,u_n$ : $(u_n)$ est géométrique de raison $q = 1{,}05$, donc $u_n = 2\,000 \times (1{,}05)^n$.
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Population après $3$ ans :} $u_3 = 2\,000 \times (1{,}05)^3 = 2\,315{,}25$, soit environ $2\,315$ habitants.
+    \item \textbf{Quand dépassera-t-elle $2\,500$ habitants ?} À la calculatrice : $u_4 \approx 2\,431$ et $u_5 \approx 2\,553$. Ce sera donc après $5$ ans.
+\end{itemize}
+
+\needspace{7\baselineskip}
+\exerciceapp \\
+On reprend le message de l'activité 3 : $u_1 = 3$ et $q = 3$.
+\begin{enumerate}
+    \item Combien de personnes reçoivent le message le sixième jour ?
+    \item Combien de personnes l'ont reçu en tout après $6$ jours ?
+    \item Quel jour, pour la première fois, plus de $2\,000$ personnes reçoivent-elles le message ?
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\correction
+\begin{enumerate}
+    \item $u_n = 3 \times 3^{n-1} = 3^n$, donc $u_6 = 3^6 = 729$. Le sixième jour, $729$ personnes reçoivent le message.
+    \item $\begin{aligned}[t]
+    S &= 3 \times \frac{1 - 3^6}{1 - 3} \\
+    &= 3 \times \frac{-728}{-2} \\
+    &= 1\,092
+    \end{aligned}$ \\[0.1cm]
+    En tout, $1\,092$ personnes ont reçu le message.
+    \item $u_6 = 729$ et $u_7 = 3^7 = 2\,187 > 2\,000$ : c'est le septième jour.
+\end{enumerate}
+
+\needspace{7\baselineskip}
+\exerciceapp \\
+Une moto achetée $600\,000$ F CFA perd chaque année $20\,\%$ de sa valeur. On note $v_n$ sa valeur après $n$ années.
+\begin{enumerate}
+    \item Montrer que $(v_n)$ est géométrique et exprimer $v_n$ en fonction de $n$.
+    \item Quelle est la valeur de la moto après $3$ ans ?
+    \item Après combien d'années vaudra-t-elle moins de $200\,000$ F ?
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\correction
+\begin{enumerate}
+    \item $\begin{aligned}[t]
+    v_{n+1} &= v_n - \frac{20}{100}v_n \\
+    &= 0{,}8\,v_n
+    \end{aligned}$ \\[0.1cm]
+    $(v_n)$ est géométrique de raison $q = 0{,}8$, avec $v_0 = 600\,000$. Donc $v_n = 600\,000 \times (0{,}8)^n$.
+    \item $v_3 = 600\,000 \times (0{,}8)^3 = 600\,000 \times 0{,}512 = 307\,200$. Après $3$ ans, la moto vaut $307\,200$ F.
+    \item $v_4 = 245\,760$ et $v_5 = 196\,608 < 200\,000$ : ce sera après $5$ ans.
+\end{enumerate}
+
+% =====================================================
+\needspace{17\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{À retenir}}}}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|}
+\hline
+ & \textbf{Suite arithmétique} & \textbf{Suite géométrique} \\
+\hline
+\textbf{Passer au terme suivant} & on \textbf{ajoute} $r$ : \; $u_{n+1} = u_n + r$ & on \textbf{multiplie} par $q$ : \; $u_{n+1} = q\,u_n$ \\
+\hline
+\haut \textbf{Reconnaître} & $u_{n+1} - u_n$ est constant & $\frac{u_{n+1}}{u_n}$ est constant \\
+\hline
+\textbf{Terme général avec $u_0$} & $u_n = u_0 + nr$ & $u_n = u_0 \times q^n$ \\
+\hline
+\textbf{Terme général avec $u_1$} & $u_n = u_1 + (n - 1)r$ & $u_n = u_1 \times q^{n-1}$ \\
+\hline
+\haut \textbf{Somme de $N$ termes} & $N \times \frac{\text{premier} + \text{dernier}}{2}$ & $\text{premier} \times \frac{1 - q^N}{1 - q}$ \; ($q \neq 1$) \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}
