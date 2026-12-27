@@ -1,0 +1,517 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+\newif\ifcorrige
+\corrigetrue      % remplacer par \corrigefalse pour la version élève
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C7 : Tracé de courbes}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\et}{\quad\text{et}\quad}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\newtcolorbox{cadre}[3][breakable]{enhanced,#1,colback=#2!5,colframe=#2,
+  fonttitle=\bfseries,title={#3},boxrule=0.7pt,arc=2pt,before skip=8pt,after skip=8pt}
+\newenvironment{definition}{\begin{cadre}{vert}{Définition}}{\end{cadre}}
+\newenvironment{propriete}{\begin{cadre}{vert}{Propriété}}{\end{cadre}}
+\newenvironment{methode}{\begin{cadre}{orangec}{Méthode}}{\end{cadre}}
+\newenvironment{attention}{\begin{cadre}{red!75!black}{Attention}}{\end{cadre}}
+\newcounter{exo}
+\newenvironment{exercice}{\refstepcounter{exo}\begin{cadre}[unbreakable]{orangec}{Exercice d'application \theexo}}{\end{cadre}}
+\newcommand{\exemple}{\par\medskip\textbf{\textcolor{vert}{Exemple.}}\ }
+\newcommand{\cor}[1]{\par\Needspace{5\baselineskip}\medskip\textbf{\textcolor{orangec}{Exercice #1.}}\ }
+
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+
+\colorlet{bleu}{blue!70!black}
+\pgfplotsset{repere/.style={axis lines=middle,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\small},xlabel={$x$},ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)},anchor=north west},ylabel style={at={(ticklabel* cs:1)},anchor=south east},
+  xticklabel style={/pgf/number format/use comma},yticklabel style={/pgf/number format/use comma},
+  enlargelimits=false,clip=false,width=\linewidth},
+  courbe/.style={orangec,very thick,no marks,samples=80},
+  courbeb/.style={vert,very thick,no marks,samples=80},
+  pts/.style={only marks,mark=*,mark size=1.8pt,black}}
+\tikzset{lecture/.style={bleu,thick,dashed}}
+\newcommand{\C}{\mathcal{C}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\LARGE\bfseries Chapitre 7 : Tracé de courbes}\\[3pt]
+Durée : 6 heures
+\end{tcolorbox}
+
+\begin{cadre}{vert}{Objectif : à la fin du chapitre, l'élève doit être capable de}
+tracer point par point les courbes citées au programme :
+\[y=x^2\qquad\quad y=x^3\qquad\quad y=\frac1x\qquad\quad y=\sqrt x\qquad\quad y=\abs{x}\]
+\end{cadre}
+
+%=====================================================
+\section{Tracer une courbe point par point}
+
+\begin{cadre}[unbreakable]{orangec}{Activité}
+On considère un carré de côté $x$ (en cm) et on note $f(x)=x^2$ son aire (en cm$^2$).
+\begin{enumerate}[nosep]
+\item Recopier et compléter le tableau :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+$x$ & $0$ & $1$ & $1{,}5$ & $2$ & $3$\\\hline
+$f(x)$ & & & & &\\\hline
+\end{tabular}
+\end{center}
+\item Placer dans un repère les points de coordonnées $\cp{x}{f(x)}$.
+\item Ces points sont-ils alignés ? Peut-on les joindre à la règle ?
+\end{enumerate}
+\end{cadre}
+
+\textbf{Réponses.} 1. On trouve $0$ ; $1$ ; $2{,}25$ ; $4$ ; $9$.\\
+3. Non, les points ne sont pas alignés. On les joint \textbf{à main levée}, par une ligne régulière et sans cassure.
+
+\begin{definition}
+Soit $f$ une fonction. La \textbf{courbe représentative} de $f$, notée $(\C_f)$, est l'ensemble des points $M\cp{x}{y}$ tels que $y=f(x)$. On dit que $(\C_f)$ a pour équation $y=f(x)$.
+\end{definition}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On cherche pour quels réels $x$ on peut calculer $f(x)$.
+\item On dresse un \textbf{tableau de valeurs} avec assez de points, négatifs et positifs si possible.
+\item On choisit une échelle adaptée et on place les points $\cp{x}{f(x)}$.
+\item On joint les points à main levée, dans l'ordre des abscisses croissantes.
+\end{enumerate}
+\end{methode}
+
+\begin{methode}
+Pour savoir si un point $A\cp{x_A}{y_A}$ appartient à $(\C_f)$, on calcule $f(x_A)$ et on compare avec $y_A$ :\\
+si $f(x_A)=y_A$, alors $A\in(\C_f)$ ; sinon, $A\notin(\C_f)$.
+\end{methode}
+
+%=====================================================
+\Needspace{25\baselineskip}
+\section{Courbe d'équation $y=x^2$}
+
+On peut calculer $x^2$ pour tout réel $x$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+$x$ & $-3$ & $-2$ & $-1$ & $-0{,}5$ & $0$ & $0{,}5$ & $1$ & $2$ & $3$\\\hline
+$x^2$ & $9$ & $4$ & $1$ & $0{,}25$ & $0$ & $0{,}25$ & $1$ & $4$ & $9$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{minipage}{0.48\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=7.6cm,xmin=-4,xmax=4,ymin=-1,ymax=10,xtick={-3,...,3},ytick={1,...,9}]
+\addplot[courbe,domain=-3.12:3.12]{x^2};
+\addplot[pts] coordinates {(-3,9) (-2,4) (-1,1) (-0.5,0.25) (0,0) (0.5,0.25) (1,1) (2,4) (3,9)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\begin{cadre}{vert}{À retenir}
+\begin{itemize}[nosep]
+\item Cette courbe est une \textbf{parabole} de sommet $O$.
+\item Elle est \textbf{symétrique par rapport à l'axe des ordonnées}, car $(-x)^2=x^2$.
+\item Elle est au-dessus de l'axe des abscisses, car $x^2\ge0$.
+\item La fonction $x\mapsto x^2$ est décroissante pour $x\le0$ et croissante pour $x\ge0$.
+\end{itemize}
+\end{cadre}
+\end{minipage}
+
+\begin{attention}
+$(-3)^2=9$, et non $-9$ : le carré d'un nombre négatif est positif. Sur la calculatrice, on met les parenthèses.
+\end{attention}
+
+\begin{exercice}
+Soit $(\C)$ la courbe d'équation $y=x^2$.
+\begin{enumerate}[nosep]
+\item Les points $A\cp{-4}{16}$, $B\cp{1{,}5}{2{,}5}$ et $C\cp{\sqrt3}{3}$ appartiennent-ils à $(\C)$ ?
+\item Résoudre graphiquement $x^2=4$, puis lire des valeurs approchées des solutions de $x^2=2$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}
+Soit $g(x)=-x^2+4$. Dresser un tableau de valeurs pour les entiers de $-3$ à $3$, puis tracer la courbe de $g$ point par point.
+\end{exercice}
+
+%=====================================================
+\Needspace{25\baselineskip}
+\section{Courbe d'équation $y=x^3$}
+
+On peut calculer $x^3$ pour tout réel $x$. Les valeurs sont arrondies à $0{,}1$ près si nécessaire.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+$x$ & $-2$ & $-1{,}5$ & $-1$ & $-0{,}5$ & $0$ & $0{,}5$ & $1$ & $1{,}5$ & $2$\\\hline
+$x^3$ & $-8$ & $-3{,}4$ & $-1$ & $-0{,}1$ & $0$ & $0{,}1$ & $1$ & $3{,}4$ & $8$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{minipage}{0.48\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=8.2cm,xmin=-3,xmax=3,ymin=-9,ymax=9,xtick={-2,-1,1,2},ytick={-8,-6,...,8}]
+\addplot[courbe,domain=-2.05:2.05]{x^3};
+\addplot[pts] coordinates {(-2,-8) (-1.5,-3.375) (-1,-1) (-0.5,-0.125) (0,0) (0.5,0.125) (1,1) (1.5,3.375) (2,8)};
+\end{axis}
+\end{tikzpicture}
+
+\emph{Les deux axes n'ont pas la même échelle.}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\begin{cadre}{vert}{À retenir}
+\begin{itemize}[nosep]
+\item La courbe passe par l'origine $O$.
+\item Elle est \textbf{symétrique par rapport à l'origine} $O$, car $(-x)^3=-x^3$.
+\item $x^3$ a le même signe que $x$ : la courbe est sous l'axe des abscisses pour $x<0$ et au-dessus pour $x>0$.
+\item La fonction $x\mapsto x^3$ est croissante sur $\R$.
+\end{itemize}
+\end{cadre}
+\end{minipage}
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Calculer l'image de $-1{,}2$ par la fonction $x\mapsto x^3$.
+\item Résoudre graphiquement $x^3=-1$, puis lire une valeur approchée de la solution de $x^3=5$.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{27\baselineskip}
+\section{Courbe d'équation $y=\dfrac1x$}
+
+On ne peut pas diviser par $0$ : on calcule $\dfrac1x$ pour tout réel $x\neq0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c||c|c|c|c|c|}\hline
+$x$ & $-4$ & $-2$ & $-1$ & $-0{,}5$ & $-0{,}25$ & $0{,}25$ & $0{,}5$ & $1$ & $2$ & $4$\\\hline
+$1/x$ & $-0{,}25$ & $-0{,}5$ & $-1$ & $-2$ & $-4$ & $4$ & $2$ & $1$ & $0{,}5$ & $0{,}25$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{minipage}{0.48\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=\linewidth,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,...,4},ytick={-4,...,4}]
+\addplot[courbe,domain=-4.8:-0.21]{1/x};\addplot[courbe,domain=0.21:4.8]{1/x};
+\addplot[pts] coordinates {(-4,-0.25) (-2,-0.5) (-1,-1) (-0.5,-2) (-0.25,-4) (0.25,4) (0.5,2) (1,1) (2,0.5) (4,0.25)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\begin{cadre}{vert}{À retenir}
+\begin{itemize}[nosep]
+\item Cette courbe est une \textbf{hyperbole}. Elle est formée de \textbf{deux branches}.
+\item Elle est \textbf{symétrique par rapport à l'origine} $O$.
+\item Elle se rapproche des axes sans jamais les toucher.
+\item La fonction $x\mapsto\frac1x$ est décroissante sur $]{-}\infty\,;\,0[$ et décroissante sur $]0\,;\,+\infty[$.
+\end{itemize}
+\end{cadre}
+\end{minipage}
+
+\begin{attention}
+On ne relie jamais les deux branches : il n'y a pas de point d'abscisse $0$ sur la courbe.
+\end{attention}
+
+\begin{exercice}
+Soit $h(x)=\dfrac2x$. Pour quels réels $x$ peut-on calculer $h(x)$ ? Dresser un tableau de valeurs avec $x=-4\,;\,-2\,;\,-1\,;\,-0{,}5\,;\,0{,}5\,;\,1\,;\,2\,;\,4$, puis tracer la courbe de $h$.
+\end{exercice}
+
+%=====================================================
+\Needspace{22\baselineskip}
+\section{Courbe d'équation $y=\sqrt x$}
+
+La racine carrée d'un nombre strictement négatif n'existe pas dans $\R$ : on calcule $\sqrt x$ pour $x\ge0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$x$ & $0$ & $0{,}25$ & $1$ & $2$ & $4$ & $6$ & $9$\\\hline
+$\sqrt x$ & $0$ & $0{,}5$ & $1$ & $\approx1{,}4$ & $2$ & $\approx2{,}4$ & $3$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{minipage}{0.55\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=5cm,xmin=-1,xmax=10,ymin=-0.8,ymax=4,xtick={1,...,9},ytick={1,2,3}]
+\addplot[courbe,domain=0:3.1,variable=\t] ({t^2},{t});
+\addplot[pts] coordinates {(0,0) (0.25,0.5) (1,1) (2,1.414) (4,2) (6,2.449) (9,3)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\begin{cadre}{vert}{À retenir}
+\begin{itemize}[nosep]
+\item La courbe part de l'origine $O$ et se trouve à droite de l'axe des ordonnées.
+\item La fonction $x\mapsto\sqrt x$ est croissante sur $[0\,;\,+\infty[$ : la courbe monte, de moins en moins vite.
+\end{itemize}
+\end{cadre}
+\end{minipage}
+
+\begin{exercice}
+Soit $(\C)$ la courbe d'équation $y=\sqrt x$.
+\begin{enumerate}[nosep]
+\item Calculer l'ordonnée du point de $(\C)$ d'abscisse $6{,}25$.
+\item Trouver l'abscisse du point de $(\C)$ d'ordonnée $1{,}5$.
+\item Le point $D\cp{-4}{2}$ appartient-il à $(\C)$ ?
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{22\baselineskip}
+\section{Courbe d'équation $y=\abs{x}$}
+
+On peut calculer $\abs{x}$ pour tout réel $x$. On rappelle que $\abs{x}=x$ si $x\ge0$ et $\abs{x}=-x$ si $x\le0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$x$ & $-4$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $4$\\\hline
+$\abs{x}$ & $4$ & $2$ & $1$ & $0$ & $1$ & $2$ & $4$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=5.6cm,xmin=-5,xmax=5,ymin=-1,ymax=5,xtick={-4,...,4},ytick={1,...,4}]
+\addplot[courbe,samples=3,domain=-4.6:4.6]{abs(x)};
+\addplot[pts] coordinates {(-4,4) (-2,2) (-1,1) (0,0) (1,1) (2,2) (4,4)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\begin{cadre}{vert}{À retenir}
+\begin{itemize}[nosep]
+\item La courbe est formée de \textbf{deux demi-droites} d'origine $O$ : ici, on utilise la règle.
+\item Elle est \textbf{symétrique par rapport à l'axe des ordonnées}, car $\abs{-x}=\abs{x}$.
+\item La fonction $x\mapsto\abs{x}$ est décroissante pour $x\le0$ et croissante pour $x\ge0$.
+\end{itemize}
+\end{cadre}
+\end{minipage}
+
+\begin{exercice}
+Soit $k(x)=\abs{x}-2$. Dresser un tableau de valeurs pour les entiers de $-4$ à $4$, tracer la courbe de $k$, puis résoudre graphiquement $k(x)=0$.
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Bilan}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|}\hline
+\textbf{Équation} & \textbf{Valeurs de $x$ possibles} & \textbf{Nature ou forme} & \textbf{Symétrie}\\\hline
+$y=x^2$ & $\R$ & parabole & axe des ordonnées\\\hline
+$y=x^3$ & $\R$ & une seule branche, croissante & origine $O$\\\hline
+$y=1/x$ & $x\neq0$ & hyperbole (deux branches) & origine $O$\\\hline
+$y=\sqrt x$ & $x\ge0$ & une branche partant de $O$ & aucune\\\hline
+$y=\abs{x}$ & $\R$ & deux demi-droites & axe des ordonnées\\\hline
+\end{tabular}
+\end{center}
+
+La symétrie permet de gagner du temps : on calcule les valeurs pour $x\ge0$ et on complète la courbe par symétrie.
+
+\begin{exercice}
+\textbf{Exercice de synthèse.}
+\begin{enumerate}[nosep]
+\item Tracer dans un même repère la courbe $(\C)$ d'équation $y=x^2$ et la droite $(D)$ d'équation $y=x+2$, pour $x$ compris entre $-3$ et $3$.
+\item Lire les coordonnées des points d'intersection de $(\C)$ et $(D)$.
+\item Retrouver ce résultat en résolvant l'équation $x^2=x+2$.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\ifcorrige
+\newpage
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Correction des exercices d'application}
+\end{tcolorbox}
+
+\cor{1}
+
+\begin{minipage}{0.53\linewidth}
+\textbf{1.} On compare le carré de l'abscisse et l'ordonnée.
+\begin{itemize}[nosep]
+\item $(-4)^2=16$, donc $A\in(\C)$.
+\item $1{,}5^2=2{,}25\neq2{,}5$, donc $B\notin(\C)$.
+\item $\left(\sqrt3\right)^2=3$, donc $C\in(\C)$.
+\end{itemize}
+\textbf{2.} On lit les abscisses des points de $(\C)$ d'ordonnée $4$ : $x=-2$ ou $x=2$, donc $S=\{-2\,;\,2\}$.
+
+Pour l'ordonnée $2$, on lit $x\approx-1{,}4$ ou $x\approx1{,}4$ (les valeurs exactes sont $-\sqrt2$ et $\sqrt2$).
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=5.8cm,xmin=-3.3,xmax=3.3,ymin=-0.8,ymax=6,xtick={-3,...,3},ytick={1,...,5}]
+\addplot[courbe,domain=-2.35:2.35]{x^2};
+\draw[lecture] (axis cs:-2,0)--(axis cs:-2,4)--(axis cs:2,4)--(axis cs:2,0);
+\draw[vert,thick,dashed] (axis cs:-1.414,0)--(axis cs:-1.414,2)--(axis cs:1.414,2)--(axis cs:1.414,0);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\Needspace{15\baselineskip}
+\cor{2}
+
+\begin{minipage}{0.53\linewidth}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$x$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$\\\hline
+$g(x)$ & $-5$ & $0$ & $3$ & $4$ & $3$ & $0$ & $-5$\\\hline
+\end{tabular}
+\end{center}
+Par exemple :
+\[\begin{aligned}
+g(-3)&=-(-3)^2+4\\
+&=-9+4\\
+&=-5
+\end{aligned}\]
+La courbe est symétrique par rapport à l'axe des ordonnées. Son point le plus haut est $\cp{0}{4}$.
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=6.6cm,xmin=-4,xmax=4,ymin=-6,ymax=5.5,xtick={-3,...,3},ytick={-5,...,5}]
+\addplot[courbeb,domain=-3.1:3.1]{-x^2+4};
+\addplot[pts] coordinates {(-3,-5) (-2,0) (-1,3) (0,4) (1,3) (2,0) (3,-5)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\Needspace{8\baselineskip}
+\cor{3}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+(-1{,}2)^3&=(-1{,}2)\times(-1{,}2)\times(-1{,}2)\\
+&=1{,}44\times(-1{,}2)\\
+&=-1{,}728
+\end{aligned}$
+\item Le point de la courbe d'ordonnée $-1$ a pour abscisse $-1$, donc $S=\{-1\}$.\\
+Pour $x^3=5$, on lit $x\approx1{,}7$. Contrôle : $1{,}7^3=4{,}913$, proche de $5$.
+\end{enumerate}
+
+\Needspace{17\baselineskip}
+\cor{4}
+
+\begin{minipage}{0.53\linewidth}
+On peut calculer $h(x)$ pour tout réel $x\neq0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $-4$ & $-2$ & $-1$ & $-0{,}5$\\\hline
+$h(x)$ & $-0{,}5$ & $-1$ & $-2$ & $-4$\\\hline
+\end{tabular}
+
+\medskip
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $0{,}5$ & $1$ & $2$ & $4$\\\hline
+$h(x)$ & $4$ & $2$ & $1$ & $0{,}5$\\\hline
+\end{tabular}
+\end{center}
+La courbe a deux branches, symétriques par rapport à $O$. On ne les relie pas.
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=\linewidth,xmin=-5,xmax=5,ymin=-5,ymax=5,xtick={-4,...,4},ytick={-4,...,4}]
+\addplot[courbeb,domain=-4.8:-0.42]{2/x};\addplot[courbeb,domain=0.42:4.8]{2/x};
+\addplot[pts] coordinates {(-4,-0.5) (-2,-1) (-1,-2) (-0.5,-4) (0.5,4) (1,2) (2,1) (4,0.5)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\Needspace{8\baselineskip}
+\cor{5}
+\begin{enumerate}
+\item $\sqrt{6{,}25}=2{,}5$ car $2{,}5^2=6{,}25$. L'ordonnée est $2{,}5$.
+\item $\begin{aligned}[t]
+\sqrt x=1{,}5&\Leftrightarrow x=1{,}5^2\\
+&\Leftrightarrow x=2{,}25
+\end{aligned}$\\[4pt]
+L'abscisse est $2{,}25$.
+\item Non : l'abscisse de $D$ est négative et $\sqrt{-4}$ n'existe pas dans $\R$, donc $D\notin(\C)$.
+\end{enumerate}
+
+\Needspace{14\baselineskip}
+\cor{6}
+
+\begin{minipage}{0.53\linewidth}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+$x$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$\\\hline
+$k(x)$ & $2$ & $1$ & $0$ & $-1$ & $-2$ & $-1$ & $0$ & $1$ & $2$\\\hline
+\end{tabular}
+\end{center}
+La courbe est formée de deux demi-droites d'origine $\cp{0}{-2}$. Elle coupe l'axe des abscisses aux points d'abscisses $-2$ et $2$, donc $k(x)=0$ a pour ensemble de solutions $S=\{-2\,;\,2\}$.
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=5.4cm,xmin=-5,xmax=5,ymin=-3,ymax=3.4,xtick={-4,...,4},ytick={-2,...,3}]
+\addplot[courbeb,samples=3,domain=-4.6:4.6]{abs(x)-2};
+\addplot[pts] coordinates {(-4,2) (-3,1) (-2,0) (-1,-1) (0,-2) (1,-1) (2,0) (3,1) (4,2)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\Needspace{20\baselineskip}
+\cor{7}
+
+\begin{minipage}{0.53\linewidth}
+\textbf{1.} Pour $(D)$, on place par exemple $\cp{0}{2}$ et $\cp{1}{3}$.
+
+\textbf{2.} On lit $A\cp{-1}{1}$ et $B\cp{2}{4}$.
+
+\textbf{3.} $x^2=x+2\Leftrightarrow x^2-x-2=0$.
+\[\begin{aligned}
+\Delta&=(-1)^2-4\times1\times(-2)\\
+&=9
+\end{aligned}\]
+\[\begin{aligned}
+x_1&=\frac{1-3}{2}\\
+&=-1
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_2&=\frac{1+3}{2}\\
+&=2
+\end{aligned}\]
+Pour $x=-1$, $y=1$ ; pour $x=2$, $y=4$. On retrouve $A$ et $B$.
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}
+\begin{tikzpicture}
+\begin{axis}[repere,height=8cm,xmin=-4,xmax=4,ymin=-1.5,ymax=10,xtick={-3,...,3},ytick={-1,...,9}]
+\addplot[courbe,domain=-3:3]{x^2};
+\addplot[courbeb,samples=2,domain=-3:3]{x+2};
+\addplot[pts] coordinates {(-1,1) (2,4)};
+\node[left=3pt,font=\footnotesize] at (axis cs:-1,1){$A$};\node[right=3pt,font=\footnotesize] at (axis cs:2,4){$B$};
+\node[orangec,font=\footnotesize,left] at (axis cs:-2.6,6.8){$(\C)$};\node[vert,font=\footnotesize,below right] at (axis cs:2.6,4.7){$(D)$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\fi
+
+\end{document}
