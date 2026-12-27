@@ -1,0 +1,587 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% EXEMPLES
+\newcounter{exemple}
+\newcommand{\exemple}{%
+  \refstepcounter{exemple}%
+  \textbf{\textcolor{green!60!black}{Exemple \theexemple :}} \ignorespaces
+}
+
+% EXERCICES D'APPLICATION
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{%
+  \refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}} \ignorespaces
+}
+
+% CORRECTIONS
+\newcounter{correction}
+\newcommand{\correction}{%
+  \refstepcounter{correction}%
+  \textbf{\textcolor{myorange}{Correction \thecorrection :}} \ignorespaces
+}
+
+% Forme indéterminée
+\newcommand{\FI}{\textbf{\textcolor{red}{F.I.}}}
+
+% -----------------------------------------------------
+% FIGURES : repère et nuage de la série « heures / notes »
+% -----------------------------------------------------
+\newcommand{\reperenotes}{%
+\draw[very thin,gray!50,xstep=1,ystep=2] (0,0) grid (10,16);
+\draw[->,thick] (0,0) -- (10.7,0) node[anchor=north east,yshift=-13pt] {\small $x$ (heures)};
+\draw[->,thick] (0,0) -- (0,17.3) node[right] {\small $y$ (note)};
+\foreach \i in {1,...,10} \node[below] at (\i,0) {\small $\i$};
+\foreach \j in {2,4,...,16} \node[left] at (0,\j) {\small $\j$};
+\node[below left] at (0,0) {\small $O$};}
+\newcommand{\nuagenotes}{%
+\foreach \a/\b in {1/5,2/7,3/7,4/9,5/9,6/11,7/11,8/13}
+  \node[blue,font=\large] at (\a,\b) {$\boldsymbol{\times}$};}
+
+% Repère et nuage de la série « publicité / recettes »
+\newcommand{\nuagepub}{%
+\draw[very thin,gray!50,xstep=2,ystep=4] (8,36) grid (26,72);
+\draw[->,thick] (8,36) -- (27.2,36) node[anchor=north east,yshift=-13pt] {\small $x$ (publicité)};
+\draw[->,thick] (8,36) -- (8,75) node[right] {\small $y$ (recettes)};
+\foreach \i in {8,10,...,26} \node[below] at (\i,36) {\small $\i$};
+\foreach \j in {36,40,...,72} \node[left] at (8,\j) {\small $\j$};
+\foreach \a/\b in {10/40,12/46,14/46,16/52,18/56,20/60}
+  \node[blue,font=\large] at (\a,\b) {$\boldsymbol{\times}$};}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Statistiques}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{Introduction}
+Un élève qui révise davantage a-t-il de meilleures notes ? Une boutique qui fait plus de publicité vend-elle plus ? Pour répondre, on étudie \textbf{deux quantités en même temps} et on cherche s'il existe un lien entre elles. Ce lien permet ensuite de faire des prévisions.
+
+\medskip
+\textbf{À la fin de ce chapitre, l'élève doit être capable de :}
+\begin{itemize}[label=\ding{228}]
+    \item représenter un nuage de points ;
+    \item tracer à main levée la droite d'ajustement ;
+    \item déterminer une approximation de la droite d'ajustement par la méthode de Mayer.
+\end{itemize}
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{I. Représenter un nuage de points}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Série statistique à deux variables}}}}
+\underline{\textbf{\textcolor{red}{Activité 1}}} \\
+On a demandé à $8$ élèves leur nombre $x$ d'heures de révision avant un devoir, puis on a relevé leur note $y$ sur $20$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+Heures de révision $x_i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+\hline
+Note $y_i$ & $5$ & $7$ & $7$ & $9$ & $9$ & $11$ & $11$ & $13$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+    \item Combien d'informations a-t-on sur chaque élève ?
+    \item Dans un repère, placer les points de coordonnées $(x_i\,;y_i)$.
+    \item Que peut-on dire de la note lorsque le nombre d'heures de révision augmente ?
+\end{enumerate}
+
+\needspace{17\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+
+\begin{minipage}[c]{0.46\textwidth}
+\begin{enumerate}
+    \item On a \textbf{deux} informations sur chaque élève : son nombre d'heures de révision et sa note.
+    \item On place les points $(1\,;5)$, $(2\,;7)$, $(3\,;7)$, etc. On obtient la figure ci-contre.
+    \item Dans l'ensemble, la note \textbf{augmente} avec le nombre d'heures. Les points sont presque \textbf{alignés}.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.51\textwidth}
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.36cm]
+\reperenotes
+\nuagenotes
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{7\baselineskip}
+\underline{\textbf{\textcolor{red}{Définitions}}}
+\begin{itemize}[label=\ding{228}]
+    \item Lorsqu'on relève deux valeurs $x_i$ et $y_i$ pour chaque individu d'une population, on obtient une \textbf{série statistique à deux variables} (ou série double).
+    \item Dans un repère orthogonal, l'ensemble des points $M_i(x_i\,;y_i)$ s'appelle le \textbf{nuage de points} de la série.
+\end{itemize}
+
+\needspace{7\baselineskip}
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{enumerate}
+    \item Tracer deux axes : $x$ en abscisses, $y$ en ordonnées. Écrire ce que représente chaque axe.
+    \item Choisir une \textbf{échelle régulière} sur chaque axe. Si les valeurs sont grandes, l'axe peut commencer à un autre nombre que $0$.
+    \item Placer chaque point avec une croix, \textbf{sans relier les points}.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Forme du nuage}}}}
+La forme du nuage renseigne sur le lien entre les deux quantités :
+
+\medskip
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.55]
+\draw[->,thick] (0,0) -- (5.5,0) node[below] {$x$};
+\draw[->,thick] (0,0) -- (0,4.6) node[left] {$y$};
+\foreach \a/\b in {0.6/0.7,1.2/1.4,1.8/1.4,2.4/2.3,3/2.4,3.7/3.2,4.3/3.3,4.8/4}
+  \node[blue] at (\a,\b) {$\boldsymbol{\times}$};
+\end{tikzpicture} \\
+Points presque alignés, \\ $y$ \textbf{augmente} avec $x$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.55]
+\draw[->,thick] (0,0) -- (5.5,0) node[below] {$x$};
+\draw[->,thick] (0,0) -- (0,4.6) node[left] {$y$};
+\foreach \a/\b in {0.6/4,1.2/3.3,1.8/3.3,2.4/2.4,3/2.4,3.7/1.5,4.3/1.4,4.8/0.7}
+  \node[blue] at (\a,\b) {$\boldsymbol{\times}$};
+\end{tikzpicture} \\
+Points presque alignés, \\ $y$ \textbf{diminue} quand $x$ augmente.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.55]
+\draw[->,thick] (0,0) -- (5.5,0) node[below] {$x$};
+\draw[->,thick] (0,0) -- (0,4.6) node[left] {$y$};
+\foreach \a/\b in {0.7/3.4,1.2/1,1.9/2.6,2.4/4,2.8/0.8,3.5/2.9,4.2/1.3,4.7/3.7}
+  \node[blue] at (\a,\b) {$\boldsymbol{\times}$};
+\end{tikzpicture} \\
+Points dispersés : \\ \textbf{pas de lien} visible.
+\end{minipage}
+
+\medskip
+Une droite n'a d'intérêt que si les points sont \textbf{presque alignés}.
+
+\needspace{10\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Point moyen}}}}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Soit une série double de $N$ points. On appelle \textbf{point moyen} du nuage le point $G(\overline{x}\,;\overline{y})$, où $\overline{x}$ est la moyenne des $x_i$ et $\overline{y}$ la moyenne des $y_i$ :
+$$\overline{x} = \frac{x_1 + x_2 + \dots + x_N}{N} \qquad \text{et} \qquad \overline{y} = \frac{y_1 + y_2 + \dots + y_N}{N}$$
+
+\needspace{9\baselineskip}
+\underline{\exemple} \\
+Calculons le point moyen de la série de l'activité 1 ($N = 8$) :
+$$\begin{aligned}
+\overline{x} &= \frac{1 + 2 + 3 + 4 + 5 + 6 + 7 + 8}{8} \\
+&= \frac{36}{8} \\
+&= 4{,}5
+\end{aligned}
+\qquad \qquad
+\begin{aligned}
+\overline{y} &= \frac{5 + 7 + 7 + 9 + 9 + 11 + 11 + 13}{8} \\
+&= \frac{72}{8} \\
+&= 9
+\end{aligned}$$
+Le point moyen est $G(4{,}5\,;9)$ : en moyenne, ces élèves ont révisé $4{,}5$ heures et ont obtenu $9$ sur $20$.
+
+\medskip
+\needspace{10\baselineskip}
+\exerciceapp \\
+Pendant $6$ mois, une boutique a noté ses dépenses de publicité $x$ et ses recettes $y$, en milliers de francs CFA :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Publicité $x_i$ & $10$ & $12$ & $14$ & $16$ & $18$ & $20$ \\
+\hline
+Recettes $y_i$ & $40$ & $46$ & $46$ & $52$ & $56$ & $60$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+    \item Représenter le nuage de points. On commencera l'axe des abscisses à $8$ et l'axe des ordonnées à $36$.
+    \item Calculer les coordonnées du point moyen $G$ et le placer.
+\end{enumerate}
+
+\needspace{17\baselineskip}
+\correction
+
+\begin{minipage}[c]{0.43\textwidth}
+\begin{enumerate}
+    \item Voir la figure ci-contre.
+    \item $\begin{aligned}[t]
+    \overline{x} &= \frac{10 + 12 + 14 + 16 + 18 + 20}{6} \\
+    &= \frac{90}{6} \\
+    &= 15
+    \end{aligned}$ \\[0.2cm]
+    $\begin{aligned}[t]
+    \overline{y} &= \frac{40 + 46 + 46 + 52 + 56 + 60}{6} \\
+    &= \frac{300}{6} \\
+    &= 50
+    \end{aligned}$ \\[0.1cm]
+    Donc $G(15\,;50)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\centering
+\begin{tikzpicture}[x=0.42cm,y=0.15cm]
+\nuagepub
+\fill[red] (15,50) circle (3pt) node[below right] {$G$};
+\end{tikzpicture}
+\end{minipage}
+
+% =====================================================
+\needspace{16\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{II. Tracer à main levée la droite d'ajustement}}}}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Lorsque les points d'un nuage sont presque alignés, on peut tracer une droite qui passe \textbf{le plus près possible de tous les points}. On l'appelle \textbf{droite d'ajustement} du nuage. Tracer cette droite \og à main levée \fg, c'est la placer \textbf{à vue d'œil}, sans calculer son équation (on peut utiliser une règle).
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{enumerate}
+    \item Placer le point moyen $G$ : la droite doit passer par $G$.
+    \item Faire pivoter la règle autour de $G$ pour suivre la direction du nuage.
+    \item Laisser à peu près \textbf{autant de points au-dessus qu'en dessous} de la droite, puis tracer.
+\end{enumerate}
+
+\needspace{19\baselineskip}
+\underline{\exemple} \\
+Traçons à main levée une droite d'ajustement de la série de l'activité 1, puis utilisons-la.
+
+\medskip
+\begin{minipage}[c]{0.45\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item On place $G(4{,}5\,;9)$ et on trace une droite qui passe par $G$ en suivant le nuage.
+    \item \textbf{Estimer une note :} pour $9$ heures de révision, on part de $9$ sur l'axe des abscisses, on monte jusqu'à la droite, puis on lit l'ordonnée. On trouve \textbf{environ $14$}.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.36cm]
+\reperenotes
+\draw[red,very thick] (0.2,4.27) -- (10,15.05);
+\nuagenotes
+\draw[green!50!black,thick,dashed,->] (9,0) -- (9,13.95);
+\draw[green!50!black,thick,dashed,->] (9,13.95) -- (0,13.95);
+\fill[red] (4.5,9) circle (3pt) node[below right] {$G$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{6\baselineskip}
+\underline{\textbf{\textcolor{red}{Remarque}}} \\
+Deux élèves peuvent tracer deux droites un peu différentes : les réponses lues sur le graphique sont donc \textbf{approchées}. Pour que tout le monde obtienne la même droite, il faut une méthode de calcul : c'est le but de la \textbf{méthode de Mayer}.
+
+\medskip
+\needspace{6\baselineskip}
+\exerciceapp \\
+On reprend la boutique de l'exercice d'application 1.
+\begin{enumerate}
+    \item Tracer à main levée une droite d'ajustement du nuage, passant par $G$.
+    \item Estimer graphiquement les recettes pour $24$ milliers de francs de publicité.
+\end{enumerate}
+
+\needspace{17\baselineskip}
+\correction
+
+\begin{minipage}[c]{0.43\textwidth}
+\begin{enumerate}
+    \item On trace une droite qui passe par $G(15\,;50)$ et qui suit le nuage. Une droite proche de celle de la figure est acceptée.
+    \item On part de $24$ sur l'axe des abscisses. On lit \textbf{environ $68$} : les recettes seraient d'environ $68\,000$ F. \\
+    Toute réponse entre $66$ et $70$ est acceptable.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\centering
+\begin{tikzpicture}[x=0.42cm,y=0.15cm]
+\draw[red,very thick] (8.4,36.8) -- (25.6,71.2);
+\nuagepub
+\draw[green!50!black,thick,dashed,->] (24,36) -- (24,68);
+\draw[green!50!black,thick,dashed,->] (24,68) -- (8,68);
+\fill[red] (15,50) circle (3pt) node[below right] {$G$};
+\end{tikzpicture}
+\end{minipage}
+
+% =====================================================
+\needspace{18\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{III. Droite d'ajustement par la méthode de Mayer}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Principe}}}}
+On partage le nuage en \textbf{deux groupes}, on calcule le point moyen de chaque groupe, puis on trace la droite qui passe par ces deux points moyens. Cette droite s'appelle la \textbf{droite de Mayer}.
+
+\medskip
+\needspace{12\baselineskip}
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{enumerate}
+    \item \textbf{Ranger} les points dans l'ordre croissant des $x_i$.
+    \item \textbf{Partager} la série en deux groupes de même effectif. Si le nombre de points est impair, un groupe a un point de plus que l'autre.
+    \item \textbf{Calculer} les points moyens $G_1(\overline{x_1}\,;\overline{y_1})$ et $G_2(\overline{x_2}\,;\overline{y_2})$ des deux groupes.
+    \item \textbf{Déterminer l'équation} $y = ax + b$ de la droite $(G_1G_2)$ :
+    $$a = \frac{\overline{y_2} - \overline{y_1}}{\overline{x_2} - \overline{x_1}} \qquad \text{et} \qquad b = \overline{y_1} - a\,\overline{x_1}$$
+\end{enumerate}
+
+\underline{\textbf{\textcolor{red}{Propriété (admise)}}} \\
+La droite de Mayer passe par le point moyen $G$ de la série. On peut s'en servir pour \textbf{vérifier} ses calculs.
+
+\needspace{16\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Application}}}}
+\underline{\exemple} \\
+Déterminons la droite de Mayer de la série de l'activité 1. Les $x_i$ sont déjà rangés. On fait deux groupes de $4$ points :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c||c|c|c|c|}
+\hline
+ & \multicolumn{4}{c||}{\textbf{Groupe 1}} & \multicolumn{4}{c|}{\textbf{Groupe 2}} \\
+\hline
+$x_i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+\hline
+$y_i$ & $5$ & $7$ & $7$ & $9$ & $9$ & $11$ & $11$ & $13$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{8\baselineskip}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Groupe 1 :} $\overline{x_1} = \frac{1 + 2 + 3 + 4}{4} = 2{,}5$ \; et \; $\overline{y_1} = \frac{5 + 7 + 7 + 9}{4} = 7$, \; donc $G_1(2{,}5\,;7)$.
+    \item \textbf{Groupe 2 :} $\overline{x_2} = \frac{5 + 6 + 7 + 8}{4} = 6{,}5$ \; et \; $\overline{y_2} = \frac{9 + 11 + 11 + 13}{4} = 11$, \; donc $G_2(6{,}5\,;11)$.
+\end{itemize}
+
+\needspace{18\baselineskip}
+\begin{minipage}[c]{0.46\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Équation de $(G_1G_2)$ :} \\[0.1cm]
+    $\begin{aligned}[t]
+    a &= \frac{\overline{y_2} - \overline{y_1}}{\overline{x_2} - \overline{x_1}} \\
+    &= \frac{11 - 7}{6{,}5 - 2{,}5} \\
+    &= 1
+    \end{aligned}
+    \qquad
+    \begin{aligned}[t]
+    b &= \overline{y_1} - a\,\overline{x_1} \\
+    &= 7 - 1 \times 2{,}5 \\
+    &= 4{,}5
+    \end{aligned}$ \\[0.2cm]
+    La droite de Mayer a pour équation :
+    $$\boldsymbol{y = x + 4{,}5}$$
+    \item \textbf{Vérification avec $G(4{,}5\,;9)$ :} \\
+    $4{,}5 + 4{,}5 = 9$. La droite passe bien par $G$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.51\textwidth}
+\centering
+\begin{tikzpicture}[x=0.75cm,y=0.36cm]
+\reperenotes
+\draw[red,very thick] (0,4.5) -- (10,14.5);
+\nuagenotes
+\fill[red] (2.5,7) circle (3pt) node[below right] {$G_1$};
+\fill[red] (6.5,11) circle (3pt) node[below right] {$G_2$};
+\fill (4.5,9) circle (3pt) node[below right] {$G$};
+\node[red] at (8.1,15) {$y = x + 4{,}5$};
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{14\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Faire une estimation}}}}
+L'équation $y = ax + b$ permet d'estimer une valeur que l'on ne connaît pas :
+\begin{itemize}[label=\ding{228}]
+    \item on connaît $x$ : on \textbf{remplace $x$} dans l'équation pour trouver $y$ ;
+    \item on connaît $y$ : on \textbf{résout l'équation} pour trouver $x$.
+\end{itemize}
+
+\underline{\exemple} \\
+Avec la droite $y = x + 4{,}5$ de l'exemple précédent :
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Note estimée pour $9$ heures de révision :} $y = 9 + 4{,}5 = 13{,}5$. On peut espérer environ $13{,}5$ sur $20$.
+    \item \textbf{Nombre d'heures estimé pour avoir $15$ :}
+    $\begin{aligned}[t]
+    x + 4{,}5 = 15 &\iff x = 15 - 4{,}5 \\
+    &\iff x = 10{,}5
+    \end{aligned}$ \\
+    Il faudrait environ $10{,}5$ heures de révision.
+\end{itemize}
+
+\needspace{6\baselineskip}
+\underline{\textbf{\textcolor{red}{Attention}}}
+\begin{itemize}[label=\ding{111}]
+    \item Une estimation n'est \textbf{pas une certitude} : un élève qui révise $9$ heures n'aura pas forcément $13{,}5$.
+    \item Plus on s'éloigne des valeurs observées, moins l'estimation est fiable. Pour $20$ heures, la formule donnerait $24{,}5$ sur $20$, ce qui est impossible !
+\end{itemize}
+
+\needspace{7\baselineskip}
+\exerciceapp \\
+On reprend la boutique de l'exercice d'application 1.
+\begin{enumerate}
+    \item Déterminer l'équation de la droite de Mayer, puis vérifier qu'elle passe par $G$.
+    \item Estimer les recettes pour $25$ milliers de francs de publicité.
+    \item Quelle dépense de publicité faut-il prévoir pour espérer $80$ milliers de francs de recettes ?
+\end{enumerate}
+
+\needspace{11\baselineskip}
+\correction
+\begin{enumerate}
+    \item \textbf{Groupe 1 :} $\overline{x_1} = \frac{10 + 12 + 14}{3} = 12$ \; et \; $\overline{y_1} = \frac{40 + 46 + 46}{3} = 44$, \; donc $G_1(12\,;44)$. \\[0.1cm]
+    \textbf{Groupe 2 :} $\overline{x_2} = \frac{16 + 18 + 20}{3} = 18$ \; et \; $\overline{y_2} = \frac{52 + 56 + 60}{3} = 56$, \; donc $G_2(18\,;56)$. \\[0.2cm]
+    $\begin{aligned}[t]
+    a &= \frac{56 - 44}{18 - 12} \\
+    &= \frac{12}{6} \\
+    &= 2
+    \end{aligned}
+    \qquad \qquad
+    \begin{aligned}[t]
+    b &= 44 - 2 \times 12 \\
+    &= 44 - 24 \\
+    &= 20
+    \end{aligned}$ \\[0.1cm]
+    La droite de Mayer a pour équation $y = 2x + 20$. \\
+    Vérification avec $G(15\,;50)$ : $2 \times 15 + 20 = 50$. La droite passe bien par $G$.
+    \item $y = 2 \times 25 + 20 = 70$. On peut espérer environ $70$ milliers de francs, soit $70\,000$ F de recettes.
+    \item $\begin{aligned}[t]
+    2x + 20 = 80 &\iff 2x = 60 \\
+    &\iff x = 30
+    \end{aligned}$ \\
+    Il faut prévoir environ $30$ milliers de francs, soit $30\,000$ F de publicité.
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\exerciceapp \textbf{(exercice de synthèse)} \\
+Une commerçante essaie plusieurs prix pour son jus de bissap. Elle note le prix $x$ d'une bouteille, en francs CFA, et le nombre $y$ de bouteilles vendues dans la journée :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+Prix $x_i$ & $150$ & $100$ & $225$ & $175$ & $250$ & $125$ & $200$ \\
+\hline
+Bouteilles vendues $y_i$ & $71$ & $92$ & $38$ & $59$ & $30$ & $78$ & $52$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+    \item Ranger la série dans l'ordre croissant des prix, puis représenter le nuage de points.
+    \item Un ajustement par une droite est-il justifié ? Que devient $y$ lorsque $x$ augmente ?
+    \item Déterminer l'équation de la droite de Mayer, avec $4$ points dans le premier groupe et $3$ dans le second.
+    \item Estimer le nombre de bouteilles vendues pour un prix de $160$ F.
+    \item Peut-on utiliser cette droite pour un prix de $400$ F ?
+\end{enumerate}
+
+\needspace{26\baselineskip}
+\correction
+\begin{enumerate}
+    \item Série rangée :
+    \begin{center}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{|c|c|c|c|c||c|c|c|}
+    \hline
+     & \multicolumn{4}{c||}{\textbf{Groupe 1}} & \multicolumn{3}{c|}{\textbf{Groupe 2}} \\
+    \hline
+    $x_i$ & $100$ & $125$ & $150$ & $175$ & $200$ & $225$ & $250$ \\
+    \hline
+    $y_i$ & $92$ & $78$ & $71$ & $59$ & $52$ & $38$ & $30$ \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \begin{center}
+    \begin{tikzpicture}[x=0.042cm,y=0.06cm]
+    \draw[very thin,gray!50,xstep=25,ystep=10,shift={(75,20)}] (0,0) grid (200,80);
+    \draw[->,thick] (75,20) -- (287,20) node[right] {\small $x$ (prix)};
+    \draw[->,thick] (75,20) -- (75,107) node[right] {\small $y$ (bouteilles)};
+    \foreach \i in {75,100,...,275} \node[below] at (\i,20) {\small $\i$};
+    \foreach \j in {20,30,...,100} \node[left] at (75,\j) {\small $\j$};
+    \draw[red,very thick] (85,96) -- (268,22.8);
+    \foreach \a/\b in {100/92,125/78,150/71,175/59,200/52,225/38,250/30}
+      \node[blue,font=\large] at (\a,\b) {$\boldsymbol{\times}$};
+    \fill[red] (137.5,75) circle (3pt) node[above right] {$G_1$};
+    \fill[red] (225,40) circle (3pt) node[above right] {$G_2$};
+    \node[red] at (237,72) {$y = -0{,}4x + 130$};
+    \end{tikzpicture}
+    \end{center}
+    \item Oui, car les points sont presque alignés. Lorsque le prix $x$ augmente, le nombre $y$ de bouteilles vendues diminue.
+    \needspace{12\baselineskip}
+    \item $\overline{x_1} = \frac{100 + 125 + 150 + 175}{4} = 137{,}5$ \; et \; $\overline{y_1} = \frac{92 + 78 + 71 + 59}{4} = 75$, \; donc $G_1(137{,}5\,;75)$. \\[0.1cm]
+    $\overline{x_2} = \frac{200 + 225 + 250}{3} = 225$ \; et \; $\overline{y_2} = \frac{52 + 38 + 30}{3} = 40$, \; donc $G_2(225\,;40)$. \\[0.2cm]
+    $\begin{aligned}[t]
+    a &= \frac{40 - 75}{225 - 137{,}5} \\
+    &= \frac{-35}{87{,}5} \\
+    &= -0{,}4
+    \end{aligned}
+    \qquad \qquad
+    \begin{aligned}[t]
+    b &= 75 - (-0{,}4) \times 137{,}5 \\
+    &= 75 + 55 \\
+    &= 130
+    \end{aligned}$ \\[0.1cm]
+    La droite de Mayer a pour équation $y = -0{,}4x + 130$.
+    \item $y = -0{,}4 \times 160 + 130 = -64 + 130 = 66$. Elle peut espérer vendre environ $66$ bouteilles.
+    \item $y = -0{,}4 \times 400 + 130 = -30$. Un nombre de bouteilles ne peut pas être négatif : $400$ F est trop éloigné des prix observés, la droite n'est plus utilisable.
+\end{enumerate}
+
+\end{document}
