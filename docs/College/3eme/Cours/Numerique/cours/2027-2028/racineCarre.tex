@@ -1,4 +1,5 @@
 \documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
 
 %=========================================================
 %                   ENCODAGE ET POLICES
@@ -23,7 +24,8 @@
 \usepackage{float}
 \usepackage{array,multirow}
 \usepackage{enumitem}
-\usepackage{color, soul}
+\usepackage{needspace}
+\usepackage{fancyhdr}
 
 %=========================================================
 %                GRAPHISMES ET COULEURS
@@ -45,9 +47,65 @@
 %=========================================================
 %                   COULEURS ET STYLES
 %=========================================================
-\definecolor{myred}{RGB}{180, 40, 40}
-\definecolor{myblue}{RGB}{20, 50, 120}
-\definecolor{mygreen}{RGB}{30, 120, 40}
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{5\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Racine carrée et nombres réels}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
 
 %=========================================================
 %                       FILIGRANE
@@ -56,7 +114,7 @@
     \AtTextCenter{
         \makebox[0pt]{
             \rotatebox{45}{
-                \textcolor[gray]{0.92}{
+                \textcolor[gray]{0.95}{
                     \fontsize{5cm}{5cm}\selectfont PGB
                 }
             }
@@ -67,13 +125,14 @@
 \begin{document}
 
 % En-tête
-\begin{center}
-    \Large\textbf{\underline{\textcolor{myred}{Racine Carrée et Nombres Réels}}}\\[0.2cm]
-    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 3\ieme{}}\\[0.1cm]
-    \textbf{Durée : 12 heures} \hfill \textbf{Année scolaire : 2026 -- 2027}
-\end{center}
-\hrule
-\vspace{0.3cm}
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Racine Carrée et Nombres Réels}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 12 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
 
 %=========================================================
 %    [AJOUT] Objectifs du programme
@@ -101,11 +160,8 @@
 %=========================================================
 %    I. Définitions et notations, valeur exacte et valeur approchée
 %=========================================================
-\section*{\color{myred}I. Définitions et notations, valeur exacte et valeur approchée}
-
-
-\subsection*{\color{myred}1) Activité}
-
+\partie{I}{Définitions et notations, valeur exacte et valeur approchée}
+\begin{activite}{1) Activité}
 On considère un carré $ABCD$ de côté $3$ cm.
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
@@ -120,9 +176,11 @@ On considère un carré $ABCD$ de côté $3$ cm.
     \item Peut-on écrire cette longueur sous la forme d'un nombre
     décimal ayant un nombre fini de chiffres après la virgule ?
 \end{enumerate}
+\end{activite}
+
 
 % [AJOUT]
-\subsection*{\color{myred} Correction de l'activité}
+\begin{correction}{Correction de l'activité}
 \begin{enumerate}[label=\textbf{\arabic*.}]
     \item L'aire du carré $ABCD$ est $3 \times 3 = 3^2 = 9\ \text{cm}^2$.
     \item $5^2 = 25$, donc le carré d'aire $25\ \text{cm}^2$ a pour côté $5$ cm.\\
@@ -131,13 +189,13 @@ On considère un carré $ABCD$ de côté $3$ cm.
     \item La calculatrice donne $\sqrt{10} \approx 3{,}16227766$, donc $\sqrt{10} \approx 3{,}16$ au centième près.
     \item Non. L'écriture décimale de $\sqrt{10}$ ne s'arrête jamais ; la calculatrice n'en affiche que les premiers chiffres.
 \end{enumerate}
+\end{correction}
 
-\subsection*{\color{myred} 2) Définitions et notations}
 
-\begin{tcolorbox}[colback=red!5!white,colframe=myred,title=]
+\begin{retenir}[2) Définitions et notations]
 La \textbf{racine carrée} d'un nombre positif ou nul $a$,
 notée $\sqrt{a}$, est le nombre positif dont le carré est égal à $a$.
-\end{tcolorbox}
+\end{retenir}
 
 \textbf{Exemples :}
 \[
@@ -149,12 +207,14 @@ notée $\sqrt{a}$, est le nombre positif dont le carré est égal à $a$.
 
 \noindent \textbf{Conséquences immédiates de la définition :}
 
+\begin{retenir}[Propriété]
 Pour tout nombre positif ou nul $a$, on a :
 \[
 (\sqrt{a})^2=a
 \qquad \text{et} \qquad
 \sqrt{a^2}=a.
 \]
+\end{retenir}
 
 \noindent \textbf{NB :}
 Le symbole $\sqrt{\phantom{a}}$ est appelé \textit{radical}.
@@ -162,13 +222,15 @@ Le symbole $\sqrt{\phantom{a}}$ est appelé \textit{radical}.
 La racine carrée d'un nombre négatif n'existe pas. Par exemple, $\sqrt{-4}$
 n'est pas définie dans le cadre de cette leçon.
 
-\noindent \textbf{Exercice d'application :} Calculer ou simplifier si possible : 
+\begin{exercice}{Exercice d'application}
+Calculer ou simplifier si possible : 
 \[
 A = \sqrt{121} \quad ; \quad B = (\sqrt{15})^2 \quad ; \quad C = \sqrt{(-7)^2} \quad ; \quad D = \sqrt{-25} \quad ; \quad E = (3\sqrt{2})^2
 \]
+\end{exercice}
 
-\vspace{0.3cm}
-\noindent \textbf{Correction de l'Exercice :}
+
+\begin{correction}{Correction de l'exercice}
 \begin{itemize}
     \item $\mathbf{A = \sqrt{121} = 11}$ (car $11^2 = 121$).
     \item $\mathbf{B = (\sqrt{15})^2 = 15}$ (par définition, $(\sqrt{a})^2 = a$ pour $a \ge 0$).
@@ -176,12 +238,10 @@ A = \sqrt{121} \quad ; \quad B = (\sqrt{15})^2 \quad ; \quad C = \sqrt{(-7)^2} \
     \item $\mathbf{D = \sqrt{-25}}$ : \textbf{impossible}, car le nombre sous le radical est négatif ($-25 < 0$).
     \item $\mathbf{E = (3\sqrt{2})^2 = 3^2 \times (\sqrt{2})^2 = 9 \times 2 = 18}$.
 \end{itemize}
+\end{correction}
 
-\vspace{0.4cm}
-\hrule
-\vspace{0.4cm}
-\subsection*{\color{myred} 3) Valeur exacte et valeur approchée}
 
+\rubrique{3) Valeur exacte et valeur approchée}
 \begin{itemize}
     \item \textbf{Valeur exacte :}
 
@@ -198,6 +258,7 @@ A = \sqrt{121} \quad ; \quad B = (\sqrt{15})^2 \quad ; \quad C = \sqrt{(-7)^2} \
     \sqrt{7}\approx 2{,}64575131.
     \]
 
+    \needspace{4\baselineskip}
     Au millième près :
     \begin{itemize}
         \item $2{,}645$ est une valeur approchée par défaut ;
@@ -205,7 +266,7 @@ A = \sqrt{121} \quad ; \quad B = (\sqrt{15})^2 \quad ; \quad C = \sqrt{(-7)^2} \
     \end{itemize}
 \end{itemize}
 
-\subsection*{\color{myred} Exercice d'application}
+\begin{exercice}{Exercice d'application}
  Soit $B = \sqrt{11}$.
 \begin{enumerate}[label=\alph*)]
     \item Calcule $B^2$.
@@ -214,9 +275,10 @@ A = \sqrt{121} \quad ; \quad B = (\sqrt{15})^2 \quad ; \quad C = \sqrt{(-7)^2} \
     \item Donne la valeur approchée de $B$ à $0{,}01$ près par excès.
     \item Encadre $B$ à $10^{-2}$ près.
 \end{enumerate}
+\end{exercice}
 
-\subsection*{\color{myred} Correction de l'exercice}
 
+\begin{correction}{Correction de l'exercice}
 \begin{enumerate}[label=\alph*)]
     \item $B^2 = (\sqrt{11})^2 = 11$.
     \item La valeur exacte de $B$ est $\mathbf{\sqrt{11}}$.
@@ -224,21 +286,24 @@ A = \sqrt{121} \quad ; \quad B = (\sqrt{15})^2 \quad ; \quad C = \sqrt{(-7)^2} \
     \item La valeur approchée de $B$ à $0{,}01$ près par excès est $\mathbf{3{,}32}$.
     \item L'encadrement de $B$ à $10^{-2}$ près ($0{,}01$ près) est : $\mathbf{3{,}31 < \sqrt{11} < 3{,}32}$.
 \end{enumerate}
+\end{correction}
+
 
 %=========================================================
 %    II. Nombres irrationnels : ensemble IR des nombres réels
 %=========================================================
-\section*{\color{myred}II. Nombres irrationnels : ensemble $\mathbb{R}$ des nombres réels}
-
-\subsection*{\color{myred} 1) Activité}
+\partie{II}{Nombres irrationnels : ensemble $\mathbb{R}$ des nombres réels}
+\begin{activite}{1) Activité}
 \begin{enumerate}
     \item À l'aide d’une calculatrice, détermine : $\sqrt{3}$, $\sqrt{29}$, $\sqrt{2}$, $\pi$, $\sqrt{196}$.
     \item Parmi ces nombres, quels sont ceux qui ne sont pas des nombres rationnels ?
 Ceux qui sont des nombres rationnels ?
 \end{enumerate} 
+\end{activite}
+
 
 % [AJOUT]
-\subsection*{\color{myred} Correction de l'activité}
+\begin{correction}{Correction de l'activité}
 \begin{enumerate}
     \item La calculatrice affiche :
     \[
@@ -247,8 +312,10 @@ Ceux qui sont des nombres rationnels ?
     \item $\sqrt{196} = 14 = \frac{14}{1}$ est un nombre rationnel.\\
     $\sqrt{3}$, $\sqrt{29}$, $\sqrt{2}$ et $\pi$ ne sont pas des nombres rationnels : on ne peut pas les écrire sous forme de fraction de deux entiers. On dit qu'ils sont \textbf{irrationnels}.
 \end{enumerate}
+\end{correction}
 
-\subsection*{\color{myred} 2) Définitions et notations}
+
+\rubrique{2) Définitions et notations}
 \begin{itemize}
     \item \textbf{Nombres rationnels ($\mathbb{Q}$) :} Nombres pouvant s'écrire sous forme de fraction $\frac{p}{q}$ (avec $p \in \mathbb{Z}$ et $q \in \mathbb{N}^*$).
     \item \textbf{Nombres irrationnels :} Nombres qui ne peuvent pas s'écrire sous forme de fraction (leurs écritures décimales sont infinies et non périodiques, ex : $\sqrt{2}$, $\pi$).
@@ -261,14 +328,14 @@ $
 $
 
 % [AJOUT]
-\pagebreak[3]
-\begin{minipage}{\linewidth}
+
+\medskip\noindent\begin{minipage}{\linewidth}
 \noindent \textbf{Notations à connaître :}
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
 \begin{tabular}{|c|l|}
 \hline
-\textbf{Notation} & \textbf{Ensemble désigné} \\ \hline
+\rowcolor{myblue!12}\textbf{Notation} & \textbf{Ensemble désigné} \\ \hline
 $\mathbb{R}$ & tous les nombres réels \\ \hline
 $\mathbb{R}^*$ & les réels non nuls \\ \hline
 $\mathbb{R}_+$ & les réels positifs ou nuls \\ \hline
@@ -278,9 +345,10 @@ $\mathbb{R}_+^*$ & les réels strictement positifs \\ \hline
 \end{center}
 \end{minipage}
 
+\medskip
 \textit{Exemples :} $\sqrt{2} \in \mathbb{R}$ ; $\sqrt{2} \notin \mathbb{Q}$ ; $-\sqrt{3} \in \mathbb{R}_-$ ; $0 \notin \mathbb{R}^*$.
 
-\subsection*{\color{myred} 3) Exercices d'application}
+\begin{exercice}{3) Exercices d'application}
 \textbf{Exercice 1 :} Parmi les nombres suivants, indiquez ceux qui appartiennent à $\mathbb{Q}$ et ceux qui appartiennent à l'ensemble des irrationnels :
 \[
 -3 \quad ; \quad \frac{5}{2} \quad ; \quad \sqrt{9} \quad ; \quad \sqrt{7} \quad ; \quad \pi \quad ; \quad \frac{5}{7} \quad ; \quad \frac{4}{13}
@@ -291,8 +359,10 @@ $\mathbb{R}_+^*$ & les réels strictement positifs \\ \hline
 \[
 \sqrt{5} \ldots \mathbb{Q} \quad ; \quad \sqrt{5} \ldots \mathbb{R} \quad ; \quad -\sqrt{16} \ldots \mathbb{Z} \quad ; \quad \sqrt{0{,}25} \ldots \mathbb{D} \quad ; \quad -\sqrt{3} \ldots \mathbb{R}_+ \quad ; \quad \pi \ldots \mathbb{R}_+^*
 \]
+\end{exercice}
 
-\subsection*{\color{myred} Correction des exercices}
+
+\begin{correction}{Correction des exercices}
 \noindent \textbf{Exercice 1 :}
 \begin{itemize}
     \item Appartiennent à $\mathbb{Q}$ : $-3$ ; $\frac{5}{2}$ ; $\sqrt{9}$ (car $\sqrt{9} = 3$) ; $\frac{5}{7}$ ; $\frac{4}{13}$.
@@ -304,21 +374,23 @@ $\mathbb{R}_+^*$ & les réels strictement positifs \\ \hline
     \item $-\sqrt{16} \in \mathbb{Z}$ (car $-\sqrt{16} = -4$) \quad et \quad $\sqrt{0{,}25} \in \mathbb{D}$ (car $\sqrt{0{,}25} = 0{,}5$) ;
     \item $-\sqrt{3} \notin \mathbb{R}_+$ (car $-\sqrt{3} < 0$) \quad et \quad $\pi \in \mathbb{R}_+^*$.
 \end{itemize}
+\end{correction}
+
 
 %=========================================================
 %    III. Propriétés de la racine carrée
 %=========================================================
-\section*{\color{myred}III. Propriétés de la racine carrée}
-
-\subsection*{\color{myred} 1) Activité}
+\partie{III}{Propriétés de la racine carrée}
+\begin{activite}{1) Activité}
 Calculer et comparer :
 \begin{enumerate}
     \item $\sqrt{9} \times \sqrt{16}$ et $\sqrt{9 \times 16}$
    \item $\frac{\sqrt{36}}{\sqrt{4}}$ et $\sqrt{\frac{36}{4}}$
 \end{enumerate}
+\end{activite}
 
-\subsection*{\color{myred} Correction de l'activité}
 
+\begin{correction}{Correction de l'activité}
 \begin{enumerate}
     \item \textbf{Calcul et comparaison de $\sqrt{9} \times \sqrt{16}$ et $\sqrt{9 \times 16}$}
     \begin{itemize}
@@ -347,8 +419,10 @@ Calculer et comparer :
     \end{itemize}
     
 \end{enumerate}
+\end{correction}
 
-\subsection*{\color{myred} 2) Propriétés}
+
+\begin{retenir}[2) Propriétés]
 \begin{itemize}
     \item \textbf{Produit :} La racine carrée du produit de deux nombres réels positifs est égale au produit des racines de ces deux réels. 
   $$\sqrt{a \times b} = \sqrt{a} \times \sqrt{b} \quad (\text{pour } a \ge 0, b \ge 0)$$
@@ -357,21 +431,24 @@ Calculer et comparer :
   $$\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}$$
   \textit{Exemple :} $\sqrt{\frac{9}{16}} = \frac{\sqrt{9}}{\sqrt{16}} = \frac{3}{4}$.
 \end{itemize}
+\end{retenir}
 
-\begin{tcolorbox}[colback=red!10!white,colframe=myred,title=\textbf{Attention / Erreur fréquente}]
+\begin{retenir}[Attention : erreur fréquente]
 \textbf{La racine carrée d'une somme n'est pas la somme des racines carrées ! En général :}
 $$\sqrt{a + b} \neq \sqrt{a} + \sqrt{b} \quad \text{et} \quad \sqrt{a - b} \neq \sqrt{a} - \sqrt{b}$$
 \textit{Contre-exemple :} $\sqrt{9 + 16} = \sqrt{25} = 5$, alors que $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$. Or $5 \neq 7$.
-\end{tcolorbox}
+\end{retenir}
 
 % [AJOUT]
-\subsection*{\color{myred} 3) Exercice d'application}
+\begin{exercice}{3) Exercice d'application}
 Calcule sans calculatrice :
 \[
 A = \sqrt{2} \times \sqrt{8} \quad ; \quad B = \sqrt{\frac{49}{81}} \quad ; \quad C = \frac{\sqrt{75}}{\sqrt{3}} \quad ; \quad D = \sqrt{64 + 36}
 \]
+\end{exercice}
 
-\subsection*{\color{myred} Correction}
+
+\begin{correction}{Correction}
 \[
 \begin{aligned}
 A &= \sqrt{2} \times \sqrt{8} \\
@@ -400,15 +477,15 @@ D &= \sqrt{64 + 36} \\
 \end{aligned}
 \]
 \textit{Remarque :} pour $D$, écrire $\sqrt{64} + \sqrt{36} = 8 + 6 = 14$ serait faux.
+\end{correction}
+
 
 %=========================================================
 %    IV. Calculs sur les radicaux
 %=========================================================
-\section*{\color{myred}IV. Calculs sur les radicaux}
-
-\subsection*{\color{myblue}A. Sommes algébriques}
-
-\subsubsection*{\color{myred} 1) Activité}
+\partie{IV}{Calculs sur les radicaux}
+\souspartie{A}{Sommes algébriques}
+\begin{activite}{1) Activité}
 \begin{enumerate}[label=\alph*)]
     \item Écris les radicaux suivants sous la forme $a\sqrt{b}$ avec $a \in \mathbb{N}$ et $b \in \mathbb{N}$ :
     \[
@@ -419,9 +496,10 @@ D &= \sqrt{64 + 36} \\
     C = \sqrt{18} + 2\sqrt{50} + 3\sqrt{32} \qquad \text{et} \qquad D = \sqrt{50} - \sqrt{32} + \sqrt{48}
     \]
 \end{enumerate}
+\end{activite}
 
-\subsubsection*{\color{myred} Correction de l'activité}
 
+\begin{correction}{Correction de l'activité}
 \begin{enumerate}[label=\alph*)]
     \item \textbf{Écriture sous la forme $a\sqrt{b}$ avec $a, b \in \mathbb{N}$ :}
     
@@ -457,8 +535,10 @@ D &= \sqrt{64 + 36} \\
         \end{align*}
     \end{itemize}
 \end{enumerate}
+\end{correction}
 
-\subsubsection*{\color{myred} 2) Propriétés}
+
+\begin{retenir}[2) Propriétés]
 \begin{itemize}
     \item Quels que soient les réels $b$ et $c$ et le réel positif $a$, on a :
     \[
@@ -476,7 +556,9 @@ D &= \sqrt{64 + 36} \\
     \]
 \end{itemize}
 \end{itemize}
-\subsubsection*{\color{myred} Exemples}
+\end{retenir}
+
+\begin{exemple}{Exemples}
 \[
 \begin{aligned}
 B &= \sqrt{45} - 2\sqrt{5} + \sqrt{20} \\
@@ -492,14 +574,18 @@ E &= \sqrt{5} + \sqrt{20} - \sqrt{80} \\
   &= \mathbf{-\sqrt{5}}
 \end{aligned}
 \]
+\end{exemple}
 
-\subsubsection*{\color{myred} Exercice d'application}
+
+\begin{exercice}{Exercice d'application}
 Calculer et simplifier les expressions suivantes :
 \[
 B = \sqrt{3^{8}} \quad ; \quad C = \sqrt{3^{5}} \quad ; \quad D = \sqrt{3^{11}}
 \]
+\end{exercice}
 
-\noindent \textbf{Correction :}
+
+\begin{correction}{Correction}
 \[
 \begin{aligned}
 B &= \sqrt{3^{8}} \\
@@ -522,17 +608,20 @@ D &= \sqrt{3^{11}} \\
   &= \mathbf{243\sqrt{3}}
 \end{aligned}
 \]
+\end{correction}
 
-\subsection*{\color{myblue}B. Expressions conjuguées ; rendre rationnel le dénominateur}
 
-\subsubsection*{\color{myred} 1) Activité}
+\souspartie{B}{Expressions conjuguées ; rendre rationnel le dénominateur}
+\begin{activite}{1) Activité}
 Soient les nombres :
 \[
 F = \frac{5}{\sqrt{2}} \quad ; \quad G = \frac{4}{3\sqrt{7}} \quad ; \quad H = \frac{1}{\sqrt{6} - 2}
 \]
 Multiplie chacun de ces nombres par le nombre qui convient pour obtenir un dénominateur sans radical.
+\end{activite}
+
 % [AJOUT]
-\subsubsection*{\color{myred} Correction de l'activité}
+\begin{correction}{Correction de l'activité}
 On multiplie le numérateur et le dénominateur par $\sqrt{2}$ pour $F$, par $\sqrt{7}$ pour $G$ et par $\sqrt{6} + 2$ pour $H$ :
 \[
 \begin{aligned}
@@ -555,22 +644,27 @@ H &= \frac{1}{\sqrt{6} - 2} \\
   &= \mathbf{\frac{\sqrt{6} + 2}{2}}
 \end{aligned}
 \]
+\end{correction}
 
-\subsubsection*{\color{myred} 2) Vocabulaire}
+
+\rubrique{2) Vocabulaire}
 \begin{itemize}
 \item Le conjugué de $(a + \sqrt{b})$ est $(a - \sqrt{b})$.
 \item Le conjugué de $(\sqrt{a} - \sqrt{b})$ est $(\sqrt{a} + \sqrt{b})$.
 \end{itemize}
-\subsubsection*{\color{myred} Exemple}
+\begin{exemple}{Exemple}
 \begin{itemize}
     \item L'expression conjuguée de $7 + \sqrt{5}$ est $7 - \sqrt{5}$.
     \item L'expression conjuguée de $\sqrt{3} - \sqrt{2}$ est $\sqrt{3} + \sqrt{2}$.
 \end{itemize}
-\subsubsection*{\color{myred} 3) Méthode et Exemple}
+\end{exemple}
+
+\begin{retenir}[3) Méthode]
 \begin{itemize}
     \item Si le dénominateur est de la forme $b\sqrt{a}$, on multiplie le numérateur et le dénominateur par $\sqrt{a}$.
     \item Si le dénominateur est une somme ou une différence comportant un ou deux radicaux, on multiplie le numérateur et le dénominateur par l'expression conjuguée du dénominateur, puis on utilise $(x-y)(x+y) = x^2 - y^2$.
 \end{itemize}
+\end{retenir}
 
 \noindent \textit{Exemple :}
 \[
@@ -581,13 +675,15 @@ H &= \frac{1}{\sqrt{6} - 2} \\
   &= \mathbf{\sqrt{3} + 1}
 \end{aligned}
 \]
-\subsubsection*{\color{myred} Exercice d'application}
+\begin{exercice}{Exercice d'application}
 Rends rationnel le dénominateur de chacun des quotients suivants :
 \[
 I = \frac{2 - \sqrt{3}}{4 + \sqrt{7}} \quad ; \quad J = \frac{1 + \sqrt{5}}{\sqrt{3} - 6} \quad ; \quad K = \frac{7}{\sqrt{6} - \sqrt{5}}
 \]
+\end{exercice}
+
 % [AJOUT]
-\subsubsection*{\color{myred} Correction}
+\begin{correction}{Correction}
 \[
 \begin{aligned}
 I &= \frac{2 - \sqrt{3}}{4 + \sqrt{7}} \\
@@ -611,18 +707,24 @@ K &= \frac{7}{\sqrt{6} - \sqrt{5}} \\
   &= \mathbf{7\sqrt{6} + 7\sqrt{5}}
 \end{aligned}
 \]
+\end{correction}
 
-\subsection*{\color{myblue}C. Comparaison de réels comportant des radicaux}
-\subsubsection*{\color{myred} 1) Activité}
+
+\souspartie{C}{Comparaison de réels comportant des radicaux}
+\begin{activite}{1) Activité}
 Comparer $2\sqrt{3}$ et $3\sqrt{2}$ en comparant leurs carrés.
+\end{activite}
+
 
 % [AJOUT]
-\subsubsection*{\color{myred} Correction de l'activité}
+\begin{correction}{Correction de l'activité}
 $(2\sqrt{3})^2 = 4 \times 3 = 12$ \quad et \quad $(3\sqrt{2})^2 = 9 \times 2 = 18$.
 
 Les deux nombres sont positifs et $12 < 18$, donc $\mathbf{2\sqrt{3} < 3\sqrt{2}}$.
+\end{correction}
 
-\subsubsection*{\color{myred} 2) Propriétés et Exemples}
+
+\begin{retenir}[2) Propriétés]
 \begin{itemize}
     \item Pour tous nombres réels \textbf{positifs} $a$ et $b$ :
     \[
@@ -631,22 +733,25 @@ Les deux nombres sont positifs et $12 < 18$, donc $\mathbf{2\sqrt{3} < 3\sqrt{2}
     \item Deux nombres \textbf{négatifs} sont rangés dans l'ordre contraire de leurs opposés : $a < b \iff -a > -b$.
     \item Un nombre négatif est toujours inférieur à un nombre positif.
 \end{itemize}
+\end{retenir}
 
 \noindent \textit{Exemple 1 :} Comparons $5$ et $2\sqrt{6}$, puis donnons le signe de $5 - 2\sqrt{6}$.
 
 $5^2 = 25$ et $(2\sqrt{6})^2 = 4 \times 6 = 24$. Comme $25 > 24$, on a $5 > 2\sqrt{6}$, donc $5 - 2\sqrt{6} > 0$.
 
+\needspace{3\baselineskip}
 \noindent \textit{Exemple 2 :} Comparons $-3\sqrt{5}$ et $-2\sqrt{11}$.
 
 $(3\sqrt{5})^2 = 45$ et $(2\sqrt{11})^2 = 44$. Comme $45 > 44$, on a $3\sqrt{5} > 2\sqrt{11}$, donc $-3\sqrt{5} < -2\sqrt{11}$.
 
-\subsubsection*{\color{myred} 3) Exercice d'application}
-
+\begin{exercice}{3) Exercice d'application}
 Simplifier et ranger par ordre croissant : 
 $A = 3\sqrt{8}$ ; $B = 2\sqrt{18}$ ; $C = 5\sqrt{2}$ ; $D = 4\sqrt{3}$.
+\end{exercice}
+
 
 % [AJOUT]
-\subsubsection*{\color{myred} Correction}
+\begin{correction}{Correction}
 \[
 \begin{aligned}
 A &= 3\sqrt{4 \times 2} \\
@@ -665,20 +770,23 @@ $C = 5\sqrt{2}$ et $D = 4\sqrt{3}$ sont déjà simplifiés. On compare les carr�
 A^2 = B^2 = 36 \times 2 = 72 \quad ; \quad C^2 = 25 \times 2 = 50 \quad ; \quad D^2 = 16 \times 3 = 48
 \]
 Comme $48 < 50 < 72$, on obtient $D < C < A = B$, c'est-à-dire : $\mathbf{4\sqrt{3} < 5\sqrt{2} < 3\sqrt{8} = 2\sqrt{18}}$.
+\end{correction}
+
 
 %---------------------------------------------------------
 % [AJOUT] D. Valeur numérique
 %---------------------------------------------------------
-\subsection*{\color{myblue}D. Valeur numérique d'une expression littérale dans $\mathbb{R}$}
-
-\subsubsection*{\color{myred} 1) Activité}
+\souspartie{D}{Valeur numérique d'une expression littérale dans $\mathbb{R}$}
+\begin{activite}{1) Activité}
 On donne l'expression $P = 2x^2 - 3x + 1$.
 \begin{enumerate}[label=\alph*)]
     \item Calcule $P$ pour $x = 2$.
     \item Calcule la valeur exacte de $P$ pour $x = \sqrt{2}$.
 \end{enumerate}
+\end{activite}
 
-\subsubsection*{\color{myred} Correction de l'activité}
+
+\begin{correction}{Correction de l'activité}
 \[
 \begin{aligned}
 \text{a) Pour } x = 2 : \quad P &= 2 \times 2^2 - 3 \times 2 + 1 \\
@@ -692,8 +800,10 @@ On donne l'expression $P = 2x^2 - 3x + 1$.
   &= \mathbf{5 - 3\sqrt{2}}
 \end{aligned}
 \]
+\end{correction}
 
-\subsubsection*{\color{myred} 2) Méthode}
+
+\rubrique{2) Méthode}
 Pour calculer la valeur numérique d'une expression littérale :
 \begin{enumerate}[label=\textbf{\arabic*.}]
     \item on remplace chaque lettre par sa valeur, en mettant des parenthèses ;
@@ -702,15 +812,17 @@ Pour calculer la valeur numérique d'une expression littérale :
 \end{enumerate}
 Le résultat laissé avec ses radicaux est la \textbf{valeur exacte} de l'expression.
 
-\subsubsection*{\color{myred} 3) Exercice d'application}
+\begin{exercice}{3) Exercice d'application}
 Calcule la valeur exacte de chaque expression :
 \begin{enumerate}[label=\alph*)]
     \item $A = x^2 - 2x + 3$ pour $x = \sqrt{5}$, puis pour $x = 1 - \sqrt{2}$ ;
     \item $B = \frac{x+1}{x-1}$ pour $x = \sqrt{3}$ ;
     \item $C = a^2 + ab - b^2$ pour $a = 2\sqrt{3}$ et $b = \sqrt{3}$.
 \end{enumerate}
+\end{exercice}
 
-\subsubsection*{\color{myred} Correction}
+
+\begin{correction}{Correction}
 \noindent a) Pour $x = \sqrt{5}$ (à gauche) et pour $x = 1 - \sqrt{2}$ (à droite) :
 \[
 \begin{aligned}
@@ -741,21 +853,24 @@ C &= (2\sqrt{3})^2 + 2\sqrt{3} \times \sqrt{3} - (\sqrt{3})^2 \\
   &= \mathbf{15}
 \end{aligned}
 \]
+\end{correction}
+
 
 %---------------------------------------------------------
 % [AJOUT] E. Encadrement et valeur approchée
 %---------------------------------------------------------
-\subsection*{\color{myblue}E. Encadrement et valeur approchée d'une expression comportant un radical}
-
-\subsubsection*{\color{myred} 1) Activité}
+\souspartie{E}{Encadrement et valeur approchée d'une expression comportant un radical}
+\begin{activite}{1) Activité}
 On donne $2{,}236 < \sqrt{5} < 2{,}237$.
 \begin{enumerate}[label=\alph*)]
     \item Encadre $3\sqrt{5}$, puis $2 + 3\sqrt{5}$.
     \item Encadre $-2\sqrt{5}$, puis $1 - 2\sqrt{5}$.
     \item Déduis-en la valeur approchée de $2 + 3\sqrt{5}$ à $0{,}1$ près par défaut. Vérifie avec la calculatrice.
 \end{enumerate}
+\end{activite}
 
-\subsubsection*{\color{myred} Correction de l'activité}
+
+\begin{correction}{Correction de l'activité}
 \[
 \begin{aligned}
 \text{a)}\quad & 2{,}236 < \sqrt{5} < 2{,}237 \\
@@ -773,19 +888,20 @@ On donne $2{,}236 < \sqrt{5} < 2{,}237$.
 \]
 c) D'après a), $8{,}7 < 2 + 3\sqrt{5} < 8{,}8$, donc la valeur approchée de $2 + 3\sqrt{5}$ à $0{,}1$ près par défaut est $\mathbf{8{,}7}$.
 La calculatrice affiche $8{,}7082039\ldots$, ce qui confirme le résultat.
+\end{correction}
 
-\subsubsection*{\color{myred} 2) Règles et méthode}
-\begin{tcolorbox}[colback=red!5!white,colframe=myred]
+
+\begin{retenir}[2) Règles et méthode]
 Si $m < x < M$, alors :
 \begin{itemize}
     \item pour tout réel $c$ : $m + c < x + c < M + c$ ;
     \item si $k > 0$ : $km < kx < kM$ \quad (l'ordre est conservé) ;
     \item si $k < 0$ : $kM < kx < km$ \quad (\textbf{l'ordre est inversé}).
 \end{itemize}
-\end{tcolorbox}
+\end{retenir}
 \noindent \textbf{Méthode :} s'il y a un radical au dénominateur, on commence par le supprimer. On part ensuite de l'encadrement du radical, on multiplie, puis on ajoute, et on lit la valeur approchée demandée.
 
-\subsubsection*{\color{myred} 3) Exercices d'application}
+\begin{exercice}{3) Exercices d'application}
 \noindent \textbf{Exercice 1 :} On donne $1{,}732 < \sqrt{3} < 1{,}733$. Encadre $A = 5 - 2\sqrt{3}$, puis donne sa valeur approchée à $10^{-2}$ près par défaut.
 
 \noindent \textbf{Exercice 2 :} Soient $a = 7 + 2\sqrt{2}$ \quad et \quad $b = 7 - 2\sqrt{2}$.
@@ -794,8 +910,10 @@ Si $m < x < M$, alors :
     \item Sachant que $1{,}414 < \sqrt{2} < 1{,}415$, encadre $\frac{a}{b}$, puis donne sa valeur approchée à $10^{-2}$ près par défaut.
     \item Montre que $a + b$ et $a^2 + b^2$ sont des entiers.
 \end{enumerate}
+\end{exercice}
 
-\subsubsection*{\color{myred} Correction des exercices}
+
+\begin{correction}{Correction des exercices}
 \noindent \textbf{Exercice 1 :}
 \[
 \begin{aligned}
@@ -842,17 +960,20 @@ a^2 + b^2 &= (7 + 2\sqrt{2})^2 + (7 - 2\sqrt{2})^2 \\
 \end{aligned}
 \]
 $14$ et $114$ sont bien des entiers.
+\end{correction}
+
 
 %=========================================================
 %    V. Valeur absolue d’un réel
 %=========================================================
-\section*{\color{myred}V. Valeur absolue d’un réel}
-
-\subsection*{\color{myred} 1) Activité}
+\partie{V}{Valeur absolue d’un réel}
+\begin{activite}{1) Activité}
 Quelle est la distance entre $0$ et $5$ sur une droite graduée ? Entre $0$ et $-5$ ?
+\end{activite}
+
 
 % [AJOUT]
-\subsection*{\color{myred} Correction de l'activité}
+\begin{correction}{Correction de l'activité}
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
     \draw[->] (-6.5,0) -- (6.5,0);
@@ -862,12 +983,16 @@ Quelle est la distance entre $0$ et $5$ sur une droite graduée ? Entre $0$ et $
 \end{tikzpicture}
 \end{center}
 La distance entre $0$ et $5$ est $5$ ; la distance entre $0$ et $-5$ est aussi $5$. On écrit $|5| = 5$ et $|{-}5| = 5$.
+\end{correction}
 
-\subsection*{\color{myred} 2) Définition}
+
+\begin{retenir}[2) Définition]
 La valeur absolue d'un nombre réel $x$, notée $|x|$, représente sa distance à zéro. Elle est toujours positive ou nulle.
 \[
 |x| = \begin{cases} x & \text{si } x \ge 0 \\ -x & \text{si } x < 0 \end{cases}
 \]
+\end{retenir}
+
 \textit{Exemples :} 
 
 $|{-}7| = 7$
@@ -875,8 +1000,7 @@ $|{-}7| = 7$
 $|\sqrt{3} - 2| = 2 - \sqrt{3}$ (car $\sqrt{3} < 2$).
 
 % [AJOUT]
-\subsection*{\color{myred} 3) Propriétés}
-\begin{tcolorbox}[colback=red!5!white,colframe=myred]
+\begin{retenir}[3) Propriétés]
 Pour tous réels $x$ et $y$ :
 \begin{itemize}
     \item $|x| \ge 0$ \quad et \quad $|x| = 0 \iff x = 0$ ;
@@ -886,10 +1010,10 @@ Pour tous réels $x$ et $y$ :
     \item $\left|\frac{x}{y}\right| = \frac{|x|}{|y|}$ \quad (avec $y \neq 0$) ;
     \item $|x|^2 = x^2$.
 \end{itemize}
-\end{tcolorbox}
+\end{retenir}
 \noindent \textbf{Attention :} en général, $|x + y| \neq |x| + |y|$. Par exemple, $|{-}5 + 3| = |{-}2| = 2$, alors que $|{-}5| + |3| = 8$.
 
-\subsection*{\color{myred} 4) Exercice d'application}
+\begin{exercice}{4) Exercice d'application}
 \begin{enumerate}[label=\textbf{\arabic*)}]
     \item Écris sans le symbole de la valeur absolue :
     \[
@@ -898,8 +1022,10 @@ Pour tous réels $x$ et $y$ :
     \item Calcule la distance entre $-\sqrt{2}$ et $3\sqrt{2}$ sur une droite graduée.
     \item Simplifie $E = |\sqrt{5} - 3| + |\sqrt{5} - 2|$.
 \end{enumerate}
+\end{exercice}
 
-\subsection*{\color{myred} Correction}
+
+\begin{correction}{Correction}
 \noindent \textbf{1)}
 \[
 \begin{aligned}
@@ -930,22 +1056,27 @@ E &= |\sqrt{5} - 3| + |\sqrt{5} - 2| \\
   &= \mathbf{1}
 \end{aligned}
 \]
+\end{correction}
+
 
 %=========================================================
 %    VI. Racine carrée du carré d’un réel
 %=========================================================
-\section*{\color{myred}VI. Racine carrée du carré d’un réel}
-
-\subsection*{\color{myred} 1) Activité}
+\partie{VI}{Racine carrée du carré d’un réel}
+\begin{activite}{1) Activité}
 Calculer $\sqrt{5^2}$ et $\sqrt{(-5)^2}$. Que constate-t-on ?
+\end{activite}
+
 
 % [AJOUT]
-\subsection*{\color{myred} Correction de l'activité}
+\begin{correction}{Correction de l'activité}
 $\sqrt{5^2} = \sqrt{25} = 5$ \quad et \quad $\sqrt{(-5)^2} = \sqrt{25} = 5$.
 
 On constate que les deux résultats sont égaux à $5$, avec $5 = |5| = |{-}5|$.
+\end{correction}
 
-\subsection*{\color{myred} 2) Propriété}
+
+\begin{retenir}[2) Propriété]
 Pour tout nombre réel $x$, on a :
 $\sqrt{x^2} = |x|$
 
@@ -954,6 +1085,7 @@ $\sqrt{x^2} = |x|$
     \item Si $x \ge 0$, alors $\sqrt{x^2} = x$.
     \item Si $x < 0$, alors $\sqrt{x^2} = -x$ (qui est un nombre positif).
 \end{itemize}
+\end{retenir}
 
 \noindent \textit{Exemple type d'examen :}
 
@@ -970,19 +1102,16 @@ E &= \sqrt{(1 - \sqrt{2})^2} \\
 \end{aligned}
 \]
 
-\subsection*{\color{myred} 3) Exercice d'application}
-
+\begin{exercice}{3) Exercice d'application}
 Écris sans radical les nombres réels suivants :
 \[
 \sqrt{(-30)^2} \quad ; \quad \sqrt{(5 - \sqrt{6})^2} \quad ; \quad \sqrt{(2x - 1)^2} \quad ; \quad \sqrt{(3 + \sqrt{5})^2} \quad ; \quad \sqrt{(3 - \sqrt{7})^2}
 \]
+\end{exercice}
 
-\vspace{0.3cm}
-\hrule
-\vspace{0.3cm}
 
-\subsection*{\color{myred} Correction}
 
+\begin{correction}{Correction}
 Pour tout nombre réel $a$, on utilise la propriété : $\sqrt{a^2} = |a|$.
 
 \begin{itemize}
@@ -1002,4 +1131,6 @@ Pour tout nombre réel $a$, on utilise la propriété : $\sqrt{a^2} = |a|$.
     Comme $3 = \sqrt{9}$ et $\sqrt{9} > \sqrt{7}$, on a $3 - \sqrt{7} > 0$. \\
     Donc : $|3 - \sqrt{7}| = \mathbf{3 - \sqrt{7}}$
 \end{itemize}
+\end{correction}
+
 \end{document}
