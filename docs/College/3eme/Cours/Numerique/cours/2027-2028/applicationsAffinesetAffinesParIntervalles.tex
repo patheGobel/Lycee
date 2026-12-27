@@ -1,0 +1,820 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Applications affines}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Applications affines et affines par intervalles}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 7 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Déterminer l'expression littérale d'une application affine. \hfill (I.C)
+    \item Calculer des images et des antécédents à partir de l'expression littérale. \hfill (I.A, III)
+    \item Établir des tableaux de valeurs en utilisant l'expression littérale. \hfill (I.B)
+    \item Résoudre un problème se ramenant à une application affine. \hfill (IV)
+    \item Représenter graphiquement une application affine dans un repère orthonormal. \hfill (II.A, III)
+    \item Déterminer des images ou des antécédents à partir de la représentation graphique. \hfill (II.B)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. APPLICATION AFFINE
+%=========================================================
+\partie{I}{Applications affines}
+\souspartie{A}{Définition, images et antécédents}
+
+\begin{activite}{1) Activité}
+Un taxi demande $500$ F au départ, puis $200$ F par kilomètre parcouru.
+\begin{enumerate}
+    \item Quel est le prix d'un trajet de $3$ km ? de $10$ km ?
+    \item On note $x$ la distance en kilomètres et $p(x)$ le prix en francs. Exprime $p(x)$ en fonction de $x$.
+    \item Un client a payé $1\,900$ F. Quelle distance a-t-il parcourue ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Pour $3$ km : $200 \times 3 + 500 = 1\,100$ F. Pour $10$ km : $200 \times 10 + 500 = 2\,500$ F.
+    \item $p(x) = 200x + 500$.
+    \item On cherche $x$ tel que $p(x) = 1\,900$ :
+    \[
+    \begin{aligned}
+    200x + 500 = 1\,900 &\iff 200x = 1\,400 \\
+      &\iff x = 7
+    \end{aligned}
+    \]
+    Il a parcouru $\mathbf{7}$ \textbf{km}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définitions]
+\begin{itemize}
+    \item Une \mot{application affine} est une application $f$ de $\R$ dans $\R$ qui, à tout réel $x$, associe le réel $f(x) = ax + b$, où $a$ et $b$ sont deux réels donnés.
+    \item Le réel $a$ est le \mot{coefficient} de l'application affine ; $b$ est le \mot{terme constant}.
+    \item Le nombre $f(x)$ est l'\mot{image} de $x$. Si $f(x) = y$, on dit que $x$ est un \mot{antécédent} de $y$.
+\end{itemize}
+\textbf{Cas particuliers :} si $b = 0$, $f(x) = ax$ et $f$ est \textbf{linéaire} ; si $a = 0$, $f(x) = b$ et $f$ est \textbf{constante}.
+\end{retenir}
+
+\begin{retenir}[Méthode : images et antécédents]
+\begin{itemize}
+    \item Pour calculer l'\textbf{image} d'un nombre, on remplace $x$ par ce nombre dans $f(x)$.
+    \item Pour calculer l'\textbf{antécédent} d'un nombre $y$, on résout l'équation $f(x) = y$.
+\end{itemize}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Parmi ces applications, lesquelles sont affines ? Donne alors $a$ et $b$.
+    \[
+    f(x) = 3x - 5 \quad ; \quad g(x) = x^2 + 1 \quad ; \quad h(x) = -2x \quad ; \quad k(x) = 4 \quad ; \quad m(x) = \frac{2 - x}{3}
+    \]
+    \item Soit $f$ l'application affine définie par $f(x) = -2x + 3$.
+    \begin{enumerate}
+        \item Calcule les images de $0$, $-1$, $\frac{1}{2}$ et $\sqrt{2}$.
+        \item Calcule les antécédents de $7$ et de $0$.
+    \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item Sont affines :
+    \begin{itemize}
+        \item $f$, avec $a = 3$ et $b = -5$ ;
+        \item $h$, avec $a = -2$ et $b = 0$ (elle est linéaire) ;
+        \item $k$, avec $a = 0$ et $b = 4$ (elle est constante) ;
+        \item $m$, car $m(x) = -\frac{1}{3}x + \frac{2}{3}$, avec $a = -\frac{1}{3}$ et $b = \frac{2}{3}$.
+    \end{itemize}
+    $g$ n'est pas affine, à cause du terme $x^2$.
+    \needspace{12\baselineskip}
+    \item (a) Images :
+    \begin{itemize}
+        \item $f(0) = -2 \times 0 + 3 = \mathbf{3}$ \quad et \quad $f(-1) = -2 \times (-1) + 3 = \mathbf{5}$ ;
+        \item $f\left(\frac{1}{2}\right) = -2 \times \frac{1}{2} + 3 = \mathbf{2}$ \quad et \quad $f(\sqrt{2}) = \mathbf{3 - 2\sqrt{2}}$.
+    \end{itemize}
+    (b) Antécédents :
+    \[
+    \begin{aligned}
+    f(x) = 7 &\iff -2x + 3 = 7 \\
+      &\iff -2x = 4 \\
+      &\iff x = \mathbf{-2}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    f(x) = 0 &\iff -2x + 3 = 0 \\
+      &\iff -2x = -3 \\
+      &\iff x = \mathbf{\frac{3}{2}}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Tableau de valeurs}
+
+\begin{activite}{1) Activité}
+Soit $f$ l'application affine définie par $f(x) = 2x - 3$.
+\begin{enumerate}
+    \item Recopie et complète le tableau de valeurs :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}c|c|c|c|c|c|}
+    \hline
+    $x$ & $-2$ & $-1$ & $0$ & $1$ & $3$ \\ \hline
+    $f(x)$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\ \hline
+    \end{tabular}
+    \end{center}
+    \item Calcule $\frac{f(1) - f(-1)}{1 - (-1)}$ et $\frac{f(3) - f(0)}{3 - 0}$. Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item On calcule par exemple $f(-2) = 2 \times (-2) - 3 = -7$.
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}c|c|c|c|c|c|}
+    \hline
+    $x$ & $-2$ & $-1$ & $0$ & $1$ & $3$ \\ \hline
+    $f(x)$ & $-7$ & $-5$ & $-3$ & $-1$ & $3$ \\ \hline
+    \end{tabular}
+    \end{center}
+    \item $\frac{f(1) - f(-1)}{1 - (-1)} = \frac{-1 - (-5)}{2} = 2$ \quad et \quad $\frac{f(3) - f(0)}{3 - 0} = \frac{3 - (-3)}{3} = 2$.
+
+    \smallskip
+    On trouve toujours $2$ : c'est le coefficient $a$ de l'application affine.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+Soit $f$ une application affine de coefficient $a$. Pour tous réels $x_1$ et $x_2$ différents :
+\[
+a = \frac{f(x_1) - f(x_2)}{x_1 - x_2}
+\]
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Soit $g$ l'application affine définie par $g(x) = -\frac{1}{2}x + 2$. Recopie et complète le tableau :
+\begin{center}
+\begin{tabular}{|>{\bfseries}c|c|c|c|c|c|}
+\hline
+$x$ & $-4$ & $-2$ & $0$ & $\dots$ & $\dots$ \\ \hline
+$g(x)$ & $\dots$ & $\dots$ & $\dots$ & $0$ & $-1$ \\ \hline
+\end{tabular}
+\end{center}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Images :} $g(-4) = 2 + 2 = 4$ ; \quad $g(-2) = 1 + 2 = 3$ ; \quad $g(0) = 2$.
+
+\textbf{Antécédents de} $0$ \textbf{et de} $-1$ :
+\[
+\begin{aligned}
+-\frac{1}{2}x + 2 = 0 &\iff -\frac{1}{2}x = -2 \\
+  &\iff x = 4
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+-\frac{1}{2}x + 2 = -1 &\iff -\frac{1}{2}x = -3 \\
+  &\iff x = 6
+\end{aligned}
+\]
+\begin{center}
+\begin{tabular}{|>{\bfseries}c|c|c|c|c|c|}
+\hline
+$x$ & $-4$ & $-2$ & $0$ & $\mathbf{4}$ & $\mathbf{6}$ \\ \hline
+$g(x)$ & $\mathbf{4}$ & $\mathbf{3}$ & $\mathbf{2}$ & $0$ & $-1$ \\ \hline
+\end{tabular}
+\end{center}
+\end{correction}
+
+\souspartie{C}{Déterminer l'expression littérale}
+
+\begin{activite}{1) Activité}
+$f$ est une application affine telle que $f(1) = 5$ et $f(3) = 9$. On cherche $a$ et $b$ tels que $f(x) = ax + b$.
+\begin{enumerate}
+    \item Calcule $a$ avec la propriété précédente.
+    \item Utilise $f(1) = 5$ pour trouver $b$, puis écris $f(x)$ et vérifie avec $f(3)$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $a = \frac{f(3) - f(1)}{3 - 1} = \frac{9 - 5}{2} = 2$, donc $f(x) = 2x + b$.
+    \item On utilise $f(1) = 5$ :
+    \[
+    \begin{aligned}
+    f(1) = 5 &\iff 2 \times 1 + b = 5 \\
+      &\iff b = 3
+    \end{aligned}
+    \]
+    Donc $f(x) = \mathbf{2x + 3}$. \textit{Vérification :} $f(3) = 2 \times 3 + 3 = 9$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode : trouver $f(x)$ à partir de deux images]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On calcule $a = \frac{f(x_1) - f(x_2)}{x_1 - x_2}$.
+    \item On remplace $x$ par $x_1$ dans $f(x) = ax + b$ pour trouver $b$.
+    \item On écrit $f(x)$ et on vérifie avec la deuxième image.
+\end{enumerate}
+\textit{Autre méthode :} résoudre le système $\begin{cases} ax_1 + b = f(x_1) \\ ax_2 + b = f(x_2) \end{cases}$ d'inconnues $a$ et $b$.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Détermine l'expression littérale de chaque application :
+\begin{enumerate}
+    \item $f$ est affine, $f(2) = 1$ et $f(-1) = 7$.
+    \item $g$ est affine de coefficient $3$ et $g(2) = -1$.
+    \item $h$ est linéaire et $h(4) = -6$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $a = \frac{f(2) - f(-1)}{2 - (-1)} = \frac{1 - 7}{3} = -2$, donc $f(x) = -2x + b$. On utilise $f(2) = 1$ :
+    \[
+    \begin{aligned}
+    -2 \times 2 + b = 1 &\iff b = 1 + 4 \\
+      &\iff b = 5
+    \end{aligned}
+    \]
+    Donc $f(x) = \mathbf{-2x + 5}$. \textit{Vérification :} $f(-1) = 2 + 5 = 7$.
+    \item $g(x) = 3x + b$ et $g(2) = -1$ :
+    \[
+    \begin{aligned}
+    3 \times 2 + b = -1 &\iff b = -1 - 6 \\
+      &\iff b = -7
+    \end{aligned}
+    \]
+    Donc $g(x) = \mathbf{3x - 7}$.
+    \item $h(x) = ax$ et $h(4) = -6$ :
+    \[
+    \begin{aligned}
+    4a = -6 &\iff a = -\frac{6}{4} \\
+      &\iff a = -\frac{3}{2}
+    \end{aligned}
+    \]
+    Donc $h(x) = -\frac{3}{2}x$.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    II. REPRÉSENTATION GRAPHIQUE
+%=========================================================
+\partie{II}{Représentation graphique d'une application affine}
+\souspartie{A}{Représenter une application affine}
+
+\begin{activite}{1) Activité}
+On reprend l'application $f$ définie par $f(x) = 2x - 3$.
+\begin{enumerate}
+    \item Dans un repère orthonormal, place les points de coordonnées $(x\,;\,f(x))$ pour $x = 0$, $1$, $2$ et $3$.
+    \item Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Les points sont $(0\,;\,-3)$, $(1\,;\,-1)$, $(2\,;\,1)$ et $(3\,;\,3)$.
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[repere,xmin=-3.5,xmax=5.5,ymin=-4,ymax=4.4]
+    \addplot[droite,myblue,domain=-0.45:3.6] {2*x-3};
+    \addplot[only marks,mark=*,mark size=2.3pt,myred] coordinates {(0,-3) (1,-1) (2,1) (3,3)};
+    \node[myblue,right] at (axis cs:3.55,3.9) {$(D_f)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    \item Les points sont \textbf{alignés} sur la droite d'équation $y = 2x - 3$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriétés]
+\begin{itemize}
+    \item Dans un repère, la représentation graphique de l'application affine $f(x) = ax + b$ est la \textbf{droite d'équation} $y = ax + b$. Elle passe par le point $(0\,;\,b)$.
+    \item Si $f$ est linéaire ($b = 0$), la droite passe par l'\textbf{origine} du repère.
+    \item Si $a > 0$, $f$ est \textbf{croissante} (la droite \og monte \fg{}) ; si $a < 0$, $f$ est \textbf{décroissante} (la droite \og descend \fg{}) ; si $a = 0$, $f$ est \textbf{constante} (la droite est parallèle à l'axe des abscisses).
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[Méthode : tracer la représentation graphique]
+On choisit deux valeurs de $x$, on calcule leurs images, on place les deux points et on trace la droite. Un troisième point permet de contrôler le tracé.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Dans un même repère orthonormal, représente les applications suivantes et donne leur sens de variation :
+\[
+f(x) = -x + 2 \quad ; \quad g(x) = \frac{1}{2}x + 1 \quad ; \quad h(x) = 3 \quad ; \quad k(x) = -2x
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|}
+\hline\tete
+Application & $f(x) = -x+2$ & $g(x) = \tfrac{1}{2}x+1$ & $h(x) = 3$ & $k(x) = -2x$ \\ \hline
+Deux points & $(0\,;\,2)$ et $(2\,;\,0)$ & $(0\,;\,1)$ et $(2\,;\,2)$ & $(0\,;\,3)$ et $(2\,;\,3)$ & $(0\,;\,0)$ et $(1\,;\,-2)$ \\ \hline
+Variation & décroissante & croissante & constante & décroissante \\ \hline
+\end{tabular}
+\end{center}
+\needspace{15\baselineskip}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-4.5,xmax=5.5,ymin=-3.5,ymax=4.6]
+\addplot[droite,myblue,domain=-2:5] {-x+2};
+\addplot[droite,myred,domain=-4.2:5.2] {x/2+1};
+\addplot[droite,mygreen,domain=-4.2:5.2] {3};
+\addplot[droite,myorange,domain=-2.1:1.6] {-2*x};
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,2) (2,0)};
+\addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(0,1) (2,2)};
+\addplot[only marks,mark=*,mark size=2pt,mygreen] coordinates {(0,3) (2,3)};
+\addplot[only marks,mark=*,mark size=2pt,myorange] coordinates {(0,0) (1,-2)};
+\node[myblue,right] at (axis cs:5,-3) {$(D_f)$};
+\node[myred,right] at (axis cs:5.2,3.75) {$(D_g)$};
+\node[mygreen,right] at (axis cs:5.2,2.9) {$(D_h)$};
+\node[myorange,right] at (axis cs:1.6,-3) {$(D_k)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\needspace{27\baselineskip}
+\souspartie{B}{Lecture graphique d'images et d'antécédents}
+
+\begin{activite}{1) Activité}
+La droite $(D_f)$ ci-dessous représente une application affine $f$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-2.5,xmax=5.6,ymin=-2.6,ymax=5]
+\addplot[droite,myblue,domain=-1.6:5.2] {3-x};
+\node[myblue,right] at (axis cs:-1.4,4.7) {$(D_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Place le point de $(D_f)$ d'abscisse $1$. Quelle est son ordonnée ? Déduis-en $f(1)$.
+    \item Place le point de $(D_f)$ d'ordonnée $-1$. Quelle est son abscisse ? Déduis-en l'antécédent de $-1$.
+\end{enumerate}
+\end{activite}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-2.5,xmax=5.6,ymin=-2.6,ymax=5]
+\addplot[droite,myblue,domain=-1.6:5.2] {3-x};
+\draw[->,dashed,thick,mygreen] (axis cs:1,0) -- (axis cs:1,2) -- (axis cs:0,2);
+\draw[->,dashed,thick,myred] (axis cs:0,-1) -- (axis cs:4,-1) -- (axis cs:4,0);
+\addplot[only marks,mark=*,mark size=2.5pt,mygreen] coordinates {(1,2)};
+\addplot[only marks,mark=*,mark size=2.5pt,myred] coordinates {(4,-1)};
+\node[mygreen,right] at (axis cs:1.15,2.3) {$f(1) = 2$};
+\node[myred,right] at (axis cs:4.2,0.7) {$f(4) = -1$};
+\node[myblue,right] at (axis cs:-1.4,4.7) {$(D_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Le point de $(D_f)$ d'abscisse $1$ a pour ordonnée $2$ : $\mathbf{f(1) = 2}$.
+    \item Le point de $(D_f)$ d'ordonnée $-1$ a pour abscisse $4$ : l'antécédent de $-1$ est $\mathbf{4}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode : lecture graphique]
+\begin{itemize}
+    \item \textbf{Image de} $m$ : on part de $m$ sur l'axe des \textbf{abscisses}, on va verticalement jusqu'à la droite, puis horizontalement jusqu'à l'axe des ordonnées, où on lit $f(m)$.
+    \item \textbf{Antécédent de} $n$ : on part de $n$ sur l'axe des \textbf{ordonnées}, on va horizontalement jusqu'à la droite, puis verticalement jusqu'à l'axe des abscisses, où on lit l'antécédent.
+\end{itemize}
+\end{retenir}
+
+\needspace{23\baselineskip}
+\begin{exercice}{3) Exercice d'application}
+La droite $(D_g)$ représente une application affine $g$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-3.6,xmax=5,ymin=-4.8,ymax=4]
+\addplot[droite,myred,domain=-2.4:3.2] {1.5*x-1};
+\addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(0,-1) (2,2) (-2,-4)};
+\node[myred,right] at (axis cs:3.2,3.6) {$(D_g)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Lis sur le graphique les images de $0$ et de $2$, puis l'antécédent de $-4$.
+    \item Détermine l'expression littérale de $g$.
+    \item Retrouve par le calcul l'antécédent de $-4$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On lit $g(0) = \mathbf{-1}$ et $g(2) = \mathbf{2}$. L'antécédent de $-4$ est $\mathbf{-2}$.
+    \item $a = \frac{g(2) - g(0)}{2 - 0} = \frac{2 - (-1)}{2} = \frac{3}{2}$ \quad et \quad $b = g(0) = -1$. \quad Donc $g(x) = \frac{3}{2}x - 1$.
+    \item On résout $g(x) = -4$ :
+    \[
+    \begin{aligned}
+    \frac{3}{2}x - 1 = -4 &\iff \frac{3}{2}x = -3 \\
+      &\iff x = -3 \times \frac{2}{3} \\
+      &\iff x = \mathbf{-2}
+    \end{aligned}
+    \]
+    On retrouve la valeur lue sur le graphique.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. APPLICATIONS AFFINES PAR INTERVALLES
+%=========================================================
+\partie{III}{Applications affines par intervalles}
+
+\begin{activite}{1) Activité}
+Dans une boutique, une photocopie coûte $25$ F jusqu'à la $20$\ieme{}. À partir de la $21$\ieme{}, chaque copie supplémentaire coûte $15$ F. On note $f(x)$ le prix, en francs, de $x$ photocopies.
+\begin{enumerate}
+    \item Calcule le prix de $10$, $20$ et $30$ photocopies.
+    \item Exprime $f(x)$ en fonction de $x$ si $0 \le x \le 20$, puis si $x > 20$.
+    \item L'application $f$ a-t-elle la même expression sur les deux intervalles ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $f(10) = 25 \times 10 = 250$ F ; \quad $f(20) = 25 \times 20 = 500$ F ; \quad $f(30) = 500 + 15 \times 10 = 650$ F.
+    \item Si $0 \le x \le 20$ : $f(x) = 25x$. \quad Si $x > 20$ :
+    \[
+    \begin{aligned}
+    f(x) &= 500 + 15(x - 20) \\
+      &= 500 + 15x - 300 \\
+      &= 15x + 200
+    \end{aligned}
+    \]
+    \item Non : l'expression change à partir de $20$. Mais sur chaque intervalle, elle est de la forme $ax + b$.
+\end{enumerate}
+\needspace{12\baselineskip}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xlabel={Nombre de photocopies},ylabel={Prix (en F)},xmin=0,xmax=42,ymin=0,ymax=900,xtick={0,10,...,40},ytick={0,250,500,650,800}]
+\addplot[line width=1.4pt,myblue,domain=0:20,samples=2,mark=none] {25*x};
+\addplot[line width=1.4pt,myred,domain=20:40,samples=2,mark=none] {15*x+200};
+\addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(20,500)};
+\node[myblue,font=\small,rotate=0,right] at (axis cs:10,200) {$25x$};
+\node[myred,font=\small,right] at (axis cs:31,580) {$15x+200$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\begin{retenir}[2) Définition]
+Une application est \mot{affine par intervalles} si son ensemble de départ est partagé en intervalles et si, sur \textbf{chacun} de ces intervalles, elle a une expression de la forme $ax + b$.
+
+Sa représentation graphique est formée de \textbf{morceaux de droites} (segments ou demi-droites).
+\end{retenir}
+
+\begin{retenir}[Méthode]
+\begin{itemize}
+    \item \textbf{Image :} on cherche d'abord \textbf{dans quel intervalle} se trouve $x$, puis on utilise l'expression correspondante.
+    \item \textbf{Antécédents :} on résout $f(x) = y$ sur \textbf{chaque} intervalle et on ne garde que les solutions qui sont dans cet intervalle.
+    \item \textbf{Représentation :} on trace chaque morceau sur son intervalle, en calculant les images des bornes.
+    \item \textbf{Valeur absolue :} on utilise $|A| = A$ si $A \ge 0$ et $|A| = -A$ si $A \le 0$ pour supprimer les barres.
+\end{itemize}
+\end{retenir}
+
+\needspace{26\baselineskip}
+\begin{exemple}{Exemple}
+Soit $f$ définie par $f(x) = \begin{cases} x + 3 & \text{si } x \le -1 \\ 2 & \text{si } -1 \le x \le 2 \\ -x + 4 & \text{si } x \ge 2 \end{cases}$
+\begin{itemize}
+    \item $-3 \le -1$, donc $f(-3) = -3 + 3 = 0$ ; \quad $0$ est entre $-1$ et $2$, donc $f(0) = 2$ ; \quad $5 \ge 2$, donc $f(5) = -5 + 4 = -1$.
+    \item Antécédents de $1$ : $x + 3 = 1$ donne $x = -2$ (convient, car $-2 \le -1$) ; $2 = 1$ est impossible ; $-x + 4 = 1$ donne $x = 3$ (convient, car $3 \ge 2$). Les antécédents de $1$ sont $-2$ et $3$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,height=6.6cm,width=12cm,xmin=-5.5,xmax=6.5,ymin=-2.6,ymax=3.4]
+\addplot[droite,myblue,domain=-5.3:-1] {x+3};
+\addplot[droite,mygreen,domain=-1:2] {2};
+\addplot[droite,myred,domain=2:6.3] {-x+4};
+\addplot[only marks,mark=*,mark size=2.2pt,black] coordinates {(-1,2) (2,2)};
+\node[myblue,left] at (axis cs:-2.6,1) {$x+3$};
+\node[mygreen,above] at (axis cs:0.8,2) {$2$};
+\node[myred,right] at (axis cs:3.2,1.1) {$-x+4$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Soit $g(x) = |x - 2| + 1$.
+\begin{enumerate}
+    \item Écris $g(x)$ sans barres de valeur absolue.
+    \item Calcule $g(0)$ et $g(5)$, puis les antécédents de $3$.
+    \item Représente $g$ dans un repère orthonormal.
+\end{enumerate}
+\textbf{Exercice 2 :} Soit $h(x) = |x + 1| + |x - 2|$. Écris $h(x)$ sans barres de valeur absolue, puis représente $h$.
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\begin{enumerate}
+    \item Si $x \ge 2$ : $x - 2 \ge 0$, donc $g(x) = x - 2 + 1 = x - 1$.\\
+    Si $x \le 2$ : $x - 2 \le 0$, donc $g(x) = -(x - 2) + 1 = -x + 3$. \quad Ainsi $g(x) = \begin{cases} -x + 3 & \text{si } x \le 2 \\ x - 1 & \text{si } x \ge 2 \end{cases}$
+    \item $0 \le 2$, donc $g(0) = -0 + 3 = \mathbf{3}$ ; \quad $5 \ge 2$, donc $g(5) = 5 - 1 = \mathbf{4}$.\\
+    Antécédents de $3$ : $-x + 3 = 3$ donne $x = 0$ (convient, car $0 \le 2$) ; $x - 1 = 3$ donne $x = 4$ (convient, car $4 \ge 2$). Les antécédents de $3$ sont $\mathbf{0}$ et $\mathbf{4}$.
+    \item On utilise les points $(0\,;\,3)$, $(2\,;\,1)$ et $(4\,;\,3)$ : voir la représentation de $g$ après l'exercice 2.
+\end{enumerate}
+\needspace{11\baselineskip}
+\textbf{Exercice 2 :} $x + 1$ s'annule pour $x = -1$ et $x - 2$ s'annule pour $x = 2$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.2,espcl=3.4]{$x$/0.7,$|x+1|$/0.7,$|x-2|$/0.7,$h(x)$/0.7}{$-\infty$,$-1$,$2$,$+\infty$}
+\tkzTabLine{,-x-1,t,x+1,t,x+1,}
+\tkzTabLine{,-x+2,t,-x+2,t,x-2,}
+\tkzTabLine{,-2x+1,t,3,t,2x-1,}
+\end{tikzpicture}
+\end{center}
+Ainsi $h(x) = \begin{cases} -2x + 1 & \text{si } x \le -1 \\ 3 & \text{si } -1 \le x \le 2 \\ 2x - 1 & \text{si } x \ge 2 \end{cases}$ \quad On utilise les points $(-2\,;\,5)$, $(-1\,;\,3)$, $(2\,;\,3)$ et $(3\,;\,5)$.
+
+\needspace{14\baselineskip}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=9cm,height=7.6cm,xmin=-2.6,xmax=5.6,ymin=-1.4,ymax=6,title={\textbf{Représentation de} $g$},title style={yshift=3mm}]
+\addplot[droite,myblue,domain=-2:2] {-x+3};
+\addplot[droite,myblue,domain=2:5.4] {x-1};
+\addplot[only marks,mark=*,mark size=2.2pt,myred] coordinates {(0,3) (2,1) (4,3)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[repere,width=9cm,height=7.6cm,xmin=-3.6,xmax=4.6,ymin=-1.4,ymax=6,title={\textbf{Représentation de} $h$},title style={yshift=3mm}]
+\addplot[droite,myblue,domain=-2.4:-1] {-2*x+1};
+\addplot[droite,myblue,domain=-1:2] {3};
+\addplot[droite,myblue,domain=2:3.4] {2*x-1};
+\addplot[only marks,mark=*,mark size=2.2pt,myred] coordinates {(-2,5) (-1,3) (2,3) (3,5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+%=========================================================
+%    IV. PROBLÈMES
+%=========================================================
+\partie{IV}{Problèmes se ramenant à une application affine}
+
+\begin{activite}{1) Activité}
+Une citerne de $1\,000$ L contient déjà $120$ L d'eau. On ouvre un robinet qui verse $20$ L par minute.
+\begin{enumerate}
+    \item On note $V(t)$ le volume d'eau, en litres, après $t$ minutes. Exprime $V(t)$ en fonction de $t$.
+    \item Quel est le volume d'eau après $10$ minutes ?
+    \item Au bout de combien de temps la citerne sera-t-elle pleine ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $V(t) = 20t + 120$ : c'est une application affine de coefficient $20$.
+    \item $V(10) = 20 \times 10 + 120 = \mathbf{320}$ \textbf{L}.
+    \item On cherche $t$ tel que $V(t) = 1\,000$ :
+    \[
+    \begin{aligned}
+    20t + 120 = 1\,000 &\iff 20t = 880 \\
+      &\iff t = 44
+    \end{aligned}
+    \]
+    La citerne sera pleine au bout de $\mathbf{44}$ \textbf{minutes}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On choisit la variable et on précise les valeurs qu'elle peut prendre.
+    \item On écrit l'application : $b$ est la valeur de \textbf{départ} et $a$ ce qui s'ajoute (ou s'enlève) à \textbf{chaque unité}.
+    \item On traduit la question : calculer une \textbf{image}, un \textbf{antécédent}, ou comparer deux applications.
+    \item On répond par une phrase, avec l'unité.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Un cybercafé propose deux tarifs. \textbf{Tarif A :} $100$ F par heure. \textbf{Tarif B :} un abonnement de $1\,000$ F par mois, puis $50$ F par heure.
+\begin{enumerate}
+    \item Exprime les prix $A(x)$ et $B(x)$ pour $x$ heures dans le mois.
+    \item Représente $A$ et $B$ dans un même repère ($1$ cm pour $5$ heures et $1$ cm pour $500$ F).
+    \item À partir de quelle durée le tarif B est-il le moins cher ? Réponds graphiquement, puis par le calcul.
+\end{enumerate}
+\textbf{Exercice 2 :} On allume une bougie. Sa hauteur est une application affine $h$ du temps. Après $1$ heure, elle mesure $18$ cm ; après $3$ heures, elle mesure $12$ cm.
+\begin{enumerate}
+    \item Détermine $h(t)$, où $t$ est le temps en heures.
+    \item Quelle était la hauteur de la bougie au départ ?
+    \item Au bout de combien de temps sera-t-elle entièrement consumée ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\begin{enumerate}
+    \item $A(x) = 100x$ \quad et \quad $B(x) = 50x + 1\,000$, avec $x \ge 0$.
+    \needspace{14\baselineskip}
+    \item Pour $A$ : points $(0\,;\,0)$ et $(30\,;\,3\,000)$. Pour $B$ : points $(0\,;\,1\,000)$ et $(30\,;\,2\,500)$.
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[xlabel={Durée (en heures)},ylabel={Prix (en F)},xmin=0,xmax=33,ymin=0,ymax=3400,xtick={0,5,...,30},ytick={0,500,...,3000},/pgf/number format/1000 sep={\,},width=11cm,height=6.6cm]
+    \addplot[line width=1.4pt,myblue,domain=0:32,samples=2,mark=none] {100*x};
+    \addplot[line width=1.4pt,myred,domain=0:32,samples=2,mark=none] {50*x+1000};
+    \draw[dashed,thick,mygreen] (axis cs:20,0) -- (axis cs:20,2000) -- (axis cs:0,2000);
+    \addplot[only marks,mark=*,mark size=2.6pt,mygreen] coordinates {(20,2000)};
+    \node[myblue,font=\small,left] at (axis cs:28.5,3000) {tarif A};
+    \node[myred,font=\small,right] at (axis cs:27.5,2100) {tarif B};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    \item \textbf{Graphiquement :} les droites se coupent au point $(20\,;\,2\,000)$. Après $20$ heures, la droite du tarif B est en dessous.
+
+    \textbf{Par le calcul :}
+    \[
+    \begin{aligned}
+    B(x) < A(x) &\iff 50x + 1\,000 < 100x \\
+      &\iff 1\,000 < 50x \\
+      &\iff x > 20
+    \end{aligned}
+    \]
+    Le tarif B est le moins cher pour \textbf{plus de} $\mathbf{20}$ \textbf{heures} par mois.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\textbf{Exercice 2 :}
+\begin{enumerate}
+    \item $h(t) = at + b$ avec $h(1) = 18$ et $h(3) = 12$, donc $a = \frac{h(3) - h(1)}{3 - 1} = \frac{12 - 18}{2} = -3$. On utilise $h(1) = 18$ :
+    \[
+    \begin{aligned}
+    -3 \times 1 + b = 18 &\iff b = 21
+    \end{aligned}
+    \]
+    Donc $h(t) = \mathbf{-3t + 21}$. \textit{Vérification :} $h(3) = -9 + 21 = 12$.
+    \item $h(0) = 21$ : au départ, la bougie mesurait $\mathbf{21}$ \textbf{cm}.
+    \item La bougie est consumée quand $h(t) = 0$ :
+    \[
+    \begin{aligned}
+    -3t + 21 = 0 &\iff 3t = 21 \\
+      &\iff t = 7
+    \end{aligned}
+    \]
+    Elle sera entièrement consumée au bout de $\mathbf{7}$ \textbf{heures}.
+\end{enumerate}
+\end{correction}
+
+\end{document}
