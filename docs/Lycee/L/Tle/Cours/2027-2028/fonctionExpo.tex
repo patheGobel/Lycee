@@ -1,0 +1,872 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{propriete}[1][Propriété]{colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=#1}
+\newtcolorbox{methode}{colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{correction}
+\newcommand{\correction}{\par\needspace{4\baselineskip}\medskip\refstepcounter{correction}%
+  \textbf{\textcolor{mygreen}{Correction de l'exercice d'application \thecorrection~:}}\par}
+\newcommand{\correctionactivite}{\par\needspace{4\baselineskip}\medskip
+  \textbf{\textcolor{mygreen}{Correction de l'activité~:}}\par}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Fonction exponentielle népérienne}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin du chapitre, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$]
+  \item reconnaître et utiliser les formules qui relient \( \ln \) et l'exponentielle ;
+  \item résoudre des équations et des inéquations avec l'exponentielle ;
+  \item étudier et représenter les fonctions \( e^x \) ; \( xe^x \) ; \( \frac{x}{e^x} \) ;
+  \item étudier et représenter une fonction simple où intervient l'exponentielle.
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Fonction logarithme népérien ; bijection.
+  \item Calcul avec les puissances ; équations du second degré.
+  \item Limites, dérivées, tableau de variations, asymptotes.
+\end{itemize}
+
+\section*{Durée}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Séance} & \textbf{Contenu (6 heures)} \\ \hline
+1 h & Activité ; définition ; formules reliant \( \ln \) et \( \exp \) \\ \hline
+1 h & Propriétés de calcul ; équations et inéquations \\ \hline
+1 h & Dérivées et limites \\ \hline
+2 h & Études de fonctions \\ \hline
+1 h & Exercices de renforcement \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Activité d'introduction}
+\begin{enumerate}
+  \item Avec la touche \( e^x \) de la calculatrice, compléter le tableau (arrondir à 0,01) :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+  \hline
+  \( x \) & \( -2 \) & \( -1 \) & 0 & 0,5 & 1 & 2 & 3 \\ \hline
+  \( e^x \) & & & & & & & \\ \hline
+  \end{tabular}
+  \end{center}
+  \item Quel est le signe de \( e^x \) ? La fonction semble-t-elle croissante ou décroissante ?
+  \item Calculer \( \ln(e^2) \), \( \ln(e^{-1}) \) et \( e^{\ln5} \). Que remarque-t-on ?
+\end{enumerate}
+
+\correctionactivite
+\begin{enumerate}
+  \item On obtient :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+  \hline
+  \( x \) & \( -2 \) & \( -1 \) & 0 & 0,5 & 1 & 2 & 3 \\ \hline
+  \( e^x \) & 0,14 & 0,37 & 1 & 1,65 & 2,72 & 7,39 & 20,09 \\ \hline
+  \end{tabular}
+  \end{center}
+  \item Toutes les valeurs sont strictement positives, même si \( x<0 \). La fonction semble croissante.
+  \item \( \ln(e^2)=2 \) ; \( \ln(e^{-1})=-1 \) ; \( e^{\ln5}=5 \). On retrouve le nombre de départ :
+        les touches \( \ln \) et \( e^x \) font des opérations \textbf{inverses}.
+\end{enumerate}
+
+%=========================================================
+\partie{I. Définition et propriétés}
+%=========================================================
+
+\souspartie{1. Définition et formules reliant \( \ln \) et l'exponentielle}
+La fonction \( \ln \) est continue et strictement croissante sur \( \oo{0}{\pinf} \) : c'est une bijection
+de \( \oo{0}{\pinf} \) vers \( \R \). Tout réel \( Y \) a donc un antécédent unique par \( \ln \).
+
+\begin{propriete}[Définition]
+La \textbf{fonction exponentielle népérienne}, notée \( \exp \) ou \( x\mapsto e^x \), est la fonction
+réciproque de la fonction \( \ln \). Elle est définie sur \( \R \).
+\end{propriete}
+
+\begin{propriete}[Formules à retenir]
+\begin{enumerate}[label=\textbf{\alph*)},nosep]
+  \item Pour tout \( X>0 \) et tout réel \( Y \) :
+        \( \ln X=Y \) \textbf{si et seulement si} \( X=e^Y \).
+  \item Pour tout \( X>0 \) : \( e^{\ln X}=X \).
+  \item Pour tout réel \( Y \) : \( \ln(e^Y)=Y \).
+\end{enumerate}
+\end{propriete}
+
+\textbf{Conséquences :} \( e^0=1 \) ; \( e^1=e\approx2{,}718 \) ; et, pour tout réel \( x \),
+\( e^x>0 \).
+
+\exemple
+\begin{itemize}[label=$\bullet$]
+  \item \( \ln x=3\Leftrightarrow x=e^3 \) \quad (formule a) ;
+  \item \( e^x=5\Leftrightarrow x=\ln5 \) \quad (formule a) ;
+  \item \( e^{\ln7}=7 \) \quad (formule b) ;
+  \item \( \ln(e^{-4})=-4 \) \quad (formule c).
+\end{itemize}
+
+\exerciceapp
+\begin{enumerate}
+  \item Simplifier \( A=e^{\ln5}+\ln(e^2) \) et \( B=e^{3\ln2} \).
+  \item Résoudre \( \ln x=-2 \), puis \( e^x=10 \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item On utilise les formules b et c, puis \( 3\ln2=\ln(2^3) \) :
+\[
+\begin{aligned}
+A &= 5+2\\
+  &= 7
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+B &= e^{\ln(2^3)}\\
+  &= 2^3\\
+  &= 8
+\end{aligned}
+\]
+  \item Avec la formule a : \( \ln x=-2\Leftrightarrow x=e^{-2} \), donc \( S=\{e^{-2}\} \).
+        \( e^x=10\Leftrightarrow x=\ln10 \), donc \( S=\{\ln10\} \).
+\end{enumerate}
+
+\souspartie{2. Propriétés de calcul}
+\begin{propriete}
+Pour tous réels \( a \) et \( b \), et tout entier \( n \) :
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{l@{\qquad\qquad}l}
+\textbf{Produit :} \( e^a\times e^b=e^{a+b} \) & \textbf{Inverse :} \( \frac{1}{e^a}=e^{-a} \)\\
+\textbf{Quotient :} \( \frac{e^a}{e^b}=e^{a-b} \) & \textbf{Puissance :} \( (e^a)^n=e^{na} \)\\
+\multicolumn{2}{l}{\textbf{Racine carrée :} \( \sqrt{e^a}=e^{\frac a2} \)}
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\begin{attention}
+\( e^{a+b} \) n'est \textbf{pas} égal à \( e^a+e^b \).
+\end{attention}
+
+\exemple Simplifions \( A=\frac{e^5\times e^{-2}}{e}+(e^2)^3 \).
+\[
+\begin{aligned}
+A &= \frac{e^{5-2}}{e^1}+e^{2\times3}\\
+  &= e^{3-1}+e^6\\
+  &= e^2+e^6
+\end{aligned}
+\]
+
+\exerciceapp Simplifier :
+\begin{enumerate}
+  \item \( A=\frac{e^3\times e^{-5}}{e^2} \)
+  \item \( B=(e^x+e^{-x})^2-(e^x-e^{-x})^2 \)
+  \item \( C=\frac{e^{2x}-1}{e^x+1} \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item On ajoute les exposants en haut, puis on soustrait celui du bas :
+\[
+\begin{aligned}
+A &= \frac{e^{-2}}{e^2}\\
+  &= e^{-2-2}\\
+  &= e^{-4}
+\end{aligned}
+\]
+  \item On développe avec les identités remarquables, sachant que \( e^x\times e^{-x}=e^0=1 \) :
+\[
+\begin{aligned}
+B &= (e^{2x}+2+e^{-2x})-(e^{2x}-2+e^{-2x})\\
+  &= e^{2x}+2+e^{-2x}-e^{2x}+2-e^{-2x}\\
+  &= 4
+\end{aligned}
+\]
+  \item On écrit \( e^{2x}=(e^x)^2 \) et on factorise :
+\[
+\begin{aligned}
+C &= \frac{(e^x)^2-1^2}{e^x+1}\\
+  &= \frac{(e^x-1)(e^x+1)}{e^x+1}\\
+  &= e^x-1
+\end{aligned}
+\]
+\end{enumerate}
+
+%=========================================================
+\partie{II. Équations et inéquations}
+%=========================================================
+\begin{propriete}
+Pour tous réels \( a \) et \( b \) :
+\[ e^a=e^b\Leftrightarrow a=b \qquad\text{et}\qquad e^a<e^b\Leftrightarrow a<b. \]
+Si \( k>0 \) :
+\[ e^x=k\Leftrightarrow x=\ln k \qquad\text{et}\qquad e^x<k\Leftrightarrow x<\ln k. \]
+Si \( k\leq0 \) : \( e^x=k \) et \( e^x<k \) n'ont \textbf{aucune solution}, car \( e^x>0 \).
+\end{propriete}
+
+\exemple Résolvons \( e^{2x-3}=e^{x+1} \).
+\[
+\begin{aligned}
+e^{2x-3}=e^{x+1} &\Leftrightarrow 2x-3=x+1\\
+                 &\Leftrightarrow x=4
+\end{aligned}
+\]
+Donc \( S=\{4\} \).
+
+\exemple Résolvons \( e^{2x}-3e^x+2=0 \).
+
+On pose \( X=e^x \), avec \( X>0 \). Comme \( e^{2x}=(e^x)^2 \), l'équation devient
+\( X^2-3X+2=0 \) : \( \Delta=1 \), \( X_1=1 \) et \( X_2=2 \), tous deux strictement positifs.
+\[ e^x=1\Leftrightarrow x=0 \qquad\text{et}\qquad e^x=2\Leftrightarrow x=\ln2 \]
+Donc \( S=\{0\,;\ln2\} \).
+
+\exemple Résolvons \( e^{3x-1}\leq1 \).
+\[
+\begin{aligned}
+e^{3x-1}\leq1 &\Leftrightarrow e^{3x-1}\leq e^0\\
+              &\Leftrightarrow 3x-1\leq0\\
+              &\Leftrightarrow x\leq\frac13
+\end{aligned}
+\]
+Donc \( S=\of{\minf}{\tfrac13} \).
+
+\exerciceapp Résoudre dans \( \R \) :
+\begin{enumerate}
+  \item \( e^x=1 \)
+  \item \( e^x<2 \)
+  \item \( e^{x+3}=5 \)
+  \item \( e^{2x-1}>e^{x+3} \)
+  \item \( e^x+4=0 \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( e^x=e^0\Leftrightarrow x=0 \), donc \( S=\{0\} \).
+  \item \( e^x<2\Leftrightarrow x<\ln2 \), donc \( S=\oo{\minf}{\ln2} \).
+  \item On prend le logarithme :
+\[
+\begin{aligned}
+e^{x+3}=5 &\Leftrightarrow x+3=\ln5\\
+          &\Leftrightarrow x=\ln5-3
+\end{aligned}
+\]
+        Donc \( S=\{\ln5-3\} \).
+  \item On compare les exposants :
+\[
+\begin{aligned}
+e^{2x-1}>e^{x+3} &\Leftrightarrow 2x-1>x+3\\
+                 &\Leftrightarrow x>4
+\end{aligned}
+\]
+        Donc \( S=\oo{4}{\pinf} \).
+  \item \( e^x+4=0\Leftrightarrow e^x=-4 \), ce qui est impossible car \( e^x>0 \). Donc
+        \( S=\varnothing \).
+\end{enumerate}
+
+%=========================================================
+\partie{III. Dérivée et limites}
+%=========================================================
+
+\souspartie{1. Dérivée}
+\begin{propriete}
+\begin{itemize}[label=$\bullet$]
+  \item La fonction exponentielle est dérivable sur \( \R \) et \( (e^x)'=e^x \).
+  \item \( x\mapsto e^{u(x)} \) est définie lorsque \( u(x) \) est défini. Là où \( u \) est dérivable,
+        \( \left(e^{u}\right)'=u'\,e^{u} \).
+\end{itemize}
+\end{propriete}
+
+\exemple
+\begin{itemize}[label=$\bullet$]
+  \item \( f(x)=e^{-3x+1} \) : \( D_f=\R \). Avec \( u(x)=-3x+1 \) et \( u'(x)=-3 \), on obtient
+        \( f'(x)=-3e^{-3x+1} \).
+  \item \( g(x)=e^{\sqrt{2x-1}} \) : il faut \( 2x-1\geq0 \), donc \( D_g=\fo{\tfrac12}{\pinf} \).
+        La fonction \( u(x)=\sqrt{2x-1} \) est dérivable seulement sur \( \oo{\tfrac12}{\pinf} \), avec
+        \( u'(x)=\frac{1}{\sqrt{2x-1}} \). Donc, pour \( x>\frac12 \),
+        \( g'(x)=\frac{1}{\sqrt{2x-1}}\,e^{\sqrt{2x-1}} \).
+\end{itemize}
+
+\exerciceapp Déterminer \( D_f \) et \( f'(x) \) :
+\begin{enumerate}
+  \item \( f(x)=e^{x^2-3x+2} \)
+  \item \( f(x)=e^{\frac{x-1}{x+1}} \)
+  \item \( f(x)=(x+2)e^{-x} \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( D_f=\R \) et \( f'(x)=(2x-3)e^{x^2-3x+2} \).
+  \item Il faut \( x+1\neq0 \) : \( D_f=\R\setminus\{-1\} \). Avec \( u(x)=\frac{x-1}{x+1} \),
+        \( u'(x)=\frac{(x+1)-(x-1)}{(x+1)^2}=\frac{2}{(x+1)^2} \). Donc
+        \( f'(x)=\frac{2}{(x+1)^2}\,e^{\frac{x-1}{x+1}} \).
+  \item \( D_f=\R \). On dérive un produit, avec \( (e^{-x})'=-e^{-x} \) :
+\[
+\begin{aligned}
+f'(x) &= 1\times e^{-x}+(x+2)\times(-e^{-x})\\
+      &= e^{-x}(1-x-2)\\
+      &= (-x-1)e^{-x}
+\end{aligned}
+\]
+\end{enumerate}
+
+\souspartie{2. Limites}
+\begin{propriete}[Limites à retenir]
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{l@{\qquad\qquad}l}
+\( \limi{x\to\minf}e^x=0 \) & \( \limi{x\to\pinf}e^x=\pinf \)\\
+\( \limi{x\to\minf}xe^x=0 \) & \( \limi{x\to\pinf}\frac{e^x}{x}=\pinf \)\\
+\( \limi{x\to\minf}x^ne^x=0 \) \ (\( n\geq1 \)) & \( \limi{x\to\pinf}\frac{e^x}{x^n}=\pinf \) \ (\( n\geq1 \))\\
+\( \limi{x\to\pinf}\frac{x}{e^x}=0 \) & \( \limi{x\to0}\frac{e^x-1}{x}=1 \)
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\exemple
+\begin{itemize}[label=$\bullet$]
+  \item \( \limi{x\to\minf}(x^2-5e^x)=\pinf \), car \( x^2 \) tend vers \( \pinf \) et \( 5e^x \) tend
+        vers 0.
+  \item \( \limi{x\to\minf}(3xe^x+2)=3\times0+2=2 \).
+  \item \( \limi{x\to\pinf}(e^x-x) \) est une F.I. du type \( +\infty-\infty \). On met \( x \) en
+        facteur : \( e^x-x=x\left(\frac{e^x}{x}-1\right) \). Les deux facteurs tendent vers \( \pinf \),
+        donc \( \limi{x\to\pinf}(e^x-x)=\pinf \).
+\end{itemize}
+
+\exerciceapp Calculer :
+\begin{enumerate}
+  \item \( \limi{x\to\minf}(x+2)e^x \)
+  \item \( \limi{x\to\pinf}(e^x-3x) \)
+  \item \( \limi{x\to\pinf}e^{-x+1} \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item On développe : \( (x+2)e^x=xe^x+2e^x \). Les deux termes tendent vers 0, donc la limite est 0.
+  \item C'est une F.I. On écrit \( e^x-3x=x\left(\frac{e^x}{x}-3\right) \). Les deux facteurs tendent
+        vers \( \pinf \), donc la limite est \( \pinf \).
+  \item \( \limi{x\to\pinf}(-x+1)=\minf \) et l'exponentielle tend vers 0 en \( \minf \), donc la limite
+        est 0.
+\end{enumerate}
+
+%=========================================================
+\partie{IV. Étude de la fonction \( x\mapsto e^x \)}
+%=========================================================
+\textbf{Ensemble de définition :} \( \R \).
+
+\textbf{Limites :} \( \limi{x\to\minf}e^x=0 \), donc la droite \( y=0 \) est une asymptote horizontale en
+\( \minf \). \( \limi{x\to\pinf}e^x=\pinf \).
+
+\textbf{Dérivée :} \( (e^x)'=e^x>0 \) : la fonction est strictement croissante sur \( \R \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.4]{$x$/.7,$(e^x)'$/.7,$e^x$/1.8}{$-\infty$,$0$,$1$,$+\infty$}
+\tkzTabLine{,+,t,+,t,+,}
+\tkzTabVar{-/$0$,R/,R/,+/$+\infty$}
+\tkzTabIma{1}{4}{2}{$1$}
+\tkzTabIma{1}{4}{3}{$e$}
+\end{tikzpicture}
+\end{center}
+
+\needspace{10cm}
+\textbf{Courbe :} en 0, la tangente a pour équation \( y=1\times(x-0)+1=x+1 \). Comme
+\( \frac{e^x}{x} \) tend vers \( \pinf \), la courbe a une branche parabolique de direction \( (Oy) \) en
+\( \pinf \).
+
+Dans un repère orthonormé, les courbes de \( e^x \) et de \( \ln x \) sont \textbf{symétriques par rapport
+à la droite} \( y=x \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=0.8cm,y=0.8cm,xmin=-4.5,xmax=6.5,ymin=-3.5,ymax=5.6]
+  \addplot[courbe,domain=-4.4:1.72]{exp(x)};
+  \addplot[gray,very thick,domain=-3.5:1.86,variable=\t]({exp(\t)},{\t});
+  \addplot[asym] coordinates {(-3.4,-3.4)(5.5,5.5)};
+  \addplot[tgte] coordinates {(-2.2,-1.2)(2,3)};
+  \pt{0,1}{above left}{}\pt{1,2.718}{left}{}
+  \draw[dashed,gray] (axis cs:1,0)--(axis cs:1,2.718)--(axis cs:0,2.718);
+  \node[left,font=\small] at (axis cs:-0.15,2.6) {$e$};
+  \fill[gray] (axis cs:1,0) circle (2.2pt); \fill[gray] (axis cs:2.718,1) circle (2.2pt);
+  \node[myblue,font=\small] at (axis cs:2.6,5) {$y=e^x$};
+  \node[gray,font=\small] at (axis cs:5.4,0.8) {$y=\ln x$};
+  \node[myred,font=\small] at (axis cs:5.3,4.3) {$y=x$};
+  \node[mygreen,font=\small] at (axis cs:-3.3,-0.95) {$y=x+1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+%=========================================================
+\partie{V. Études de fonctions avec l'exponentielle}
+%=========================================================
+
+\begin{methode}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Pour les limites, on cherche à faire apparaître \( xe^x \), \( \frac{e^x}{x} \) ou
+        \( \frac{x}{e^x} \).
+  \item Pour la dérivée, on met \( e^x \) en facteur. Comme \( e^x>0 \), le signe de \( f'(x) \) est
+        celui de l'autre facteur.
+\end{itemize}
+\end{methode}
+
+\needspace{6cm}
+\souspartie{1. Fonctions \( xe^x \) et \( \frac{x}{e^x} \)}
+\exemple Étudions \( f(x)=xe^x \) sur \( D_f=\R \).
+
+\textbf{Limites :} \( \limi{x\to\minf}xe^x=0 \) : la droite \( y=0 \) est asymptote en \( \minf \).
+\( \limi{x\to\pinf}xe^x=\pinf \).
+
+\textbf{Dérivée :}
+\[
+\begin{aligned}
+f'(x) &= 1\times e^x+x\times e^x\\
+      &= (x+1)e^x
+\end{aligned}
+\]
+\( f'(x) \) a le signe de \( x+1 \). \( f(-1)=-e^{-1}=-\frac1e\approx-0{,}37 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.8}{$-\infty$,$-1$,$+\infty$}
+\tkzTabLine{,-,z,+,}
+\tkzTabVar{+/$0$,-/$-\frac1e$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points utiles :} \( f(-2)\approx-0{,}27 \) ; \( f(0)=0 \) ; \( f(1)=e\approx2{,}72 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=1.1cm,y=1.1cm,xmin=-5.5,xmax=2.3,ymin=-0.9,ymax=3.8]
+  \addplot[courbe,domain=-5.4:1.2]{x*exp(x)};
+  \addplot[tgte] coordinates {(-1.7,-0.368)(-0.3,-0.368)};
+  \pt{-1,-0.368}{below}{}\pt{-2,-0.27}{above}{}\pt{0,0}{above left}{}\pt{1,2.718}{right}{}
+  \node[myblue,font=\small] at (axis cs:1.6,3.4) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\exemple Étudions \( g(x)=\frac{x}{e^x} \) sur \( D_g=\R \) (car \( e^x\neq0 \)).
+
+\textbf{Limites :} en \( \minf \), \( g(x)=x\times e^{-x} \), avec \( x \) qui tend vers \( \minf \) et
+\( e^{-x} \) vers \( \pinf \) : \( \limi{x\to\minf}g(x)=\minf \). En \( \pinf \),
+\( \limi{x\to\pinf}\frac{x}{e^x}=0 \) : la droite \( y=0 \) est asymptote.
+
+\textbf{Dérivée :}
+\[
+\begin{aligned}
+g'(x) &= \frac{1\times e^x-x\times e^x}{(e^x)^2}\\
+      &= \frac{(1-x)e^x}{(e^x)^2}\\
+      &= \frac{1-x}{e^x}
+\end{aligned}
+\]
+\( g'(x) \) a le signe de \( 1-x \). \( g(1)=\frac1e\approx0{,}37 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$g'(x)$/.7,$g(x)$/1.8}{$-\infty$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,}
+\tkzTabVar{-/$-\infty$,+/$\frac1e$,-/$0$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points utiles :} \( g(-1)=-e\approx-2{,}72 \) ; \( g(0)=0 \) ; \( g(2)\approx0{,}27 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=1.1cm,y=1.1cm,xmin=-2.3,xmax=5.6,ymin=-3.7,ymax=1.2]
+  \addplot[courbe,domain=-1.2:5.4]{x*exp(-x)};
+  \addplot[tgte] coordinates {(0.3,0.368)(1.7,0.368)};
+  \pt{1,0.368}{above}{}\pt{2,0.27}{below}{}\pt{0,0}{below right}{}\pt{-1,-2.718}{left}{}
+  \node[myblue,font=\small] at (axis cs:-0.4,-3.3) {$(C_g)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Remarque :} \( g(-x)=-xe^x=-f(x) \). Les courbes de \( xe^x \) et de \( \frac{x}{e^x} \) sont
+symétriques l'une de l'autre par rapport à l'origine \( O \).
+
+\souspartie{2. Autres fonctions simples}
+\exemple Étudions \( f(x)=(x-1)e^x \) sur \( D_f=\R \).
+
+\textbf{Limites :} en \( \minf \), \( f(x)=xe^x-e^x \) et les deux termes tendent vers 0 :
+\( \limi{x\to\minf}f(x)=0 \), la droite \( y=0 \) est asymptote. En \( \pinf \), \( x-1 \) et \( e^x \)
+tendent vers \( \pinf \) : \( \limi{x\to\pinf}f(x)=\pinf \).
+
+\textbf{Dérivée :}
+\[
+\begin{aligned}
+f'(x) &= 1\times e^x+(x-1)e^x\\
+      &= (1+x-1)e^x\\
+      &= xe^x
+\end{aligned}
+\]
+\( f'(x) \) a le signe de \( x \). \( f(0)=-1 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$0$,$+\infty$}
+\tkzTabLine{,-,z,+,}
+\tkzTabVar{+/$0$,-/$-1$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points utiles :} \( f(-2)\approx-0{,}41 \) ; \( f(-1)\approx-0{,}74 \) ; \( f(1)=0 \) ;
+\( f(1{,}5)\approx2{,}24 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=1cm,y=1cm,xmin=-5.5,xmax=2.8,ymin=-1.7,ymax=3.7]
+  \addplot[courbe,domain=-5.4:1.7]{(x-1)*exp(x)};
+  \addplot[tgte] coordinates {(-0.7,-1)(0.7,-1)};
+  \pt{0,-1}{below right}{}\pt{-2,-0.406}{below}{}\pt{-1,-0.736}{below}{}\pt{1,0}{below right}{}\pt{1.5,2.241}{right}{}
+  \node[myblue,font=\small] at (axis cs:2.2,3.2) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\exerciceapp Soit \( f(x)=\frac{e^x-1}{e^x+1} \).
+\begin{enumerate}
+  \item Déterminer \( D_f \).
+  \item Calculer les limites aux bornes de \( D_f \).
+  \item Étudier la parité de \( f \).
+  \item Calculer \( f'(x) \), puis dresser le tableau de variations.
+  \item Déterminer les points d'intersection de \( (C_f) \) avec les axes.
+  \item Déterminer une équation de la tangente au point d'abscisse 0.
+  \item Dresser un tableau de valeurs, puis tracer \( (C_f) \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( e^x>0 \), donc \( e^x+1>0 \) : le dénominateur ne s'annule jamais et \( D_f=\R \).
+  \item En \( \minf \), \( e^x \) tend vers 0 : \( \limi{x\to\minf}f(x)=\frac{0-1}{0+1}=-1 \).
+
+        En \( \pinf \), c'est une F.I. du type \( \frac{\infty}{\infty} \). On met \( e^x \) en facteur
+        en haut et en bas :
+\[
+\begin{aligned}
+f(x) &= \frac{e^x(1-e^{-x})}{e^x(1+e^{-x})}\\
+     &= \frac{1-e^{-x}}{1+e^{-x}}
+\end{aligned}
+\]
+        Comme \( e^{-x} \) tend vers 0, \( \limi{x\to\pinf}f(x)=1 \).
+
+        Les droites \( y=-1 \) (en \( \minf \)) et \( y=1 \) (en \( \pinf \)) sont asymptotes.
+  \item On multiplie le numérateur et le dénominateur par \( e^x \) :
+\[
+\begin{aligned}
+f(-x) &= \frac{e^{-x}-1}{e^{-x}+1}\\
+      &= \frac{1-e^x}{1+e^x}\\
+      &= -f(x)
+\end{aligned}
+\]
+        \( f \) est impaire : l'origine \( O \) est centre de symétrie de \( (C_f) \).
+  \item On dérive un quotient :
+\[
+\begin{aligned}
+f'(x) &= \frac{e^x(e^x+1)-(e^x-1)e^x}{(e^x+1)^2}\\
+      &= \frac{e^{2x}+e^x-e^{2x}+e^x}{(e^x+1)^2}\\
+      &= \frac{2e^x}{(e^x+1)^2}
+\end{aligned}
+\]
+        Donc \( f'(x)>0 \) : \( f \) est strictement croissante sur \( \R \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=5]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$+\infty$}
+\tkzTabLine{,+,}
+\tkzTabVar{-/$-1$,+/$1$}
+\end{tikzpicture}
+\end{center}
+  \item \( f(0)=0 \), et \( f(x)=0\Leftrightarrow e^x=1\Leftrightarrow x=0 \). La courbe coupe les deux
+        axes au seul point \( O(0\,;0) \).
+  \item \( f(0)=0 \) et \( f'(0)=\frac{2}{2^2}=\frac12 \), donc la tangente a pour équation
+        \( y=\frac12x \).
+  \item Pour \( x<0 \), on utilise la symétrie par rapport à \( O \).
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\( x \) & 0 & 1 & 2 & 3 \\ \hline
+\( f(x) \) & 0 & 0,46 & 0,76 & 0,91 \\ \hline
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=1.1cm,y=1.6cm,xmin=-5.5,xmax=5.7,ymin=-1.5,ymax=1.6]
+  \addplot[courbe,domain=-5.4:5.4]{(exp(x)-1)/(exp(x)+1)};
+  \addplot[asym] coordinates {(-5.5,-1)(5.5,-1)};
+  \addplot[asym] coordinates {(-5.5,1)(5.5,1)};
+  \addplot[tgte] coordinates {(-2.4,-1.2)(2.4,1.2)};
+  \pt{0,0}{below right}{}\pt{1,0.462}{right}{}\pt{2,0.762}{below right}{}\pt{3,0.905}{below}{}
+  \pt{-1,-0.462}{left}{}\pt{-2,-0.762}{left}{}\pt{-3,-0.905}{above}{}
+  \node[myred,font=\small] at (axis cs:-4.6,1.2) {$y=1$};
+  \node[myred,font=\small] at (axis cs:4.5,-1.2) {$y=-1$};
+  \node[mygreen,font=\small] at (axis cs:3.1,1.32) {$y=\frac12x$};
+  \node[myblue,font=\small] at (axis cs:4.4,0.6) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\begin{bilan}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \( \ln X=Y\Leftrightarrow X=e^Y \) (\( X>0 \)) ; \quad \( e^{\ln X}=X \) (\( X>0 \)) ; \quad
+        \( \ln(e^Y)=Y \).
+  \item Pour tout réel \( x \), \( e^x>0 \). \quad \( e^{a+b}=e^a\times e^b \) ;
+        \( e^{a-b}=\frac{e^a}{e^b} \) ; \( (e^a)^n=e^{na} \).
+  \item \textbf{Équations} : on compare les exposants, ou on pose \( X=e^x \) avec \( X>0 \).
+  \item \textbf{Dérivée} : \( (e^x)'=e^x \) et \( (e^u)'=u'e^u \).
+  \item \textbf{Limites} : \( \limi{x\to\minf}xe^x=0 \) ; \( \limi{x\to\pinf}\frac{e^x}{x}=\pinf \).
+\end{itemize}
+\end{bilan}
+
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice Résoudre dans \( \R \) :
+\begin{enumerate}
+  \item \( e^{2x-1}=1 \)
+  \item \( 2e^x-3\leq0 \)
+  \item \( e^{x-4}=e^{2x-3} \)
+  \item \( e^{2x}+e^x-2\geq0 \)
+  \item \( 3(e^x)^2-2e^x-1=0 \)
+  \item \( \frac{e^{2x-1}}{e^{1+x}}<e^3 \)
+\end{enumerate}
+
+\exercice Déterminer \( D_f \) et \( f'(x) \) :
+\begin{enumerate}
+  \item \( f(x)=x^2e^x \)
+  \item \( f(x)=e^{\frac1x} \)
+  \item \( f(x)=\frac{e^x}{x} \)
+\end{enumerate}
+
+\exercice Soit \( f(x)=e^x-x \).
+\begin{enumerate}
+  \item Calculer les limites de \( f \) en \( \minf \) et en \( \pinf \).
+  \item Montrer que la droite \( y=-x \) est une asymptote oblique en \( \minf \).
+  \item Étudier les variations de \( f \), puis tracer la droite et la courbe.
+\end{enumerate}
+
+\exercice Étudier et représenter la fonction \( f(x)=(2-x)e^x \).
+
+\exercice Une ville compte 2\,000 habitants. On estime que, dans \( t \) années, elle en comptera
+\( N(t)=2\,000\,e^{0{,}03t} \).
+\begin{enumerate}
+  \item Calculer le nombre d'habitants dans 10 ans (arrondir à l'unité).
+  \item Au bout de combien d'années entières la population dépassera-t-elle 3\,000 habitants ?
+\end{enumerate}
+
+%=========================================================
+% CORRIGÉ DES EXERCICES DE RENFORCEMENT : supprimer d'ici jusqu'à
+% \end{document} (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé des exercices de renforcement}}}
+\end{center}
+
+\souspartie{Exercice 1}
+\begin{enumerate}
+  \item \( e^{2x-1}=e^0\Leftrightarrow2x-1=0\Leftrightarrow x=\frac12 \). Donc
+        \( S=\left\{\frac12\right\} \).
+  \item On isole \( e^x \) :
+\[
+\begin{aligned}
+2e^x-3\leq0 &\Leftrightarrow e^x\leq\frac32\\
+            &\Leftrightarrow x\leq\ln\left(\frac32\right)
+\end{aligned}
+\]
+        Donc \( S=\of{\minf}{\ln\tfrac32} \).
+  \item \( x-4=2x-3\Leftrightarrow x=-1 \). Donc \( S=\{-1\} \).
+  \item On pose \( X=e^x \), avec \( X>0 \) : \( X^2+X-2\geq0 \). \( \Delta=9 \), les racines sont
+        \( -2 \) et 1. Le trinôme est positif si \( X\leq-2 \) ou \( X\geq1 \). Comme \( X>0 \), il reste
+        \( X\geq1 \) :
+\[
+\begin{aligned}
+e^x\geq1 &\Leftrightarrow e^x\geq e^0\\
+         &\Leftrightarrow x\geq0
+\end{aligned}
+\]
+        Donc \( S=\fo{0}{\pinf} \).
+  \item On pose \( X=e^x \), avec \( X>0 \) : \( 3X^2-2X-1=0 \). \( \Delta=16 \), \( X_1=-\frac13 \) et
+        \( X_2=1 \). On rejette \( -\frac13 \), qui est négatif. \( e^x=1\Leftrightarrow x=0 \), donc
+        \( S=\{0\} \).
+  \item On soustrait les exposants :
+\[
+\begin{aligned}
+\frac{e^{2x-1}}{e^{1+x}}<e^3 &\Leftrightarrow e^{(2x-1)-(1+x)}<e^3\\
+                             &\Leftrightarrow e^{x-2}<e^3\\
+                             &\Leftrightarrow x-2<3\\
+                             &\Leftrightarrow x<5
+\end{aligned}
+\]
+        Donc \( S=\oo{\minf}{5} \).
+\end{enumerate}
+
+\souspartie{Exercice 2}
+\begin{enumerate}
+  \item \( D_f=\R \) et \( f'(x)=2xe^x+x^2e^x=x(x+2)e^x \).
+  \item \( D_f=\R\setminus\{0\} \). Avec \( u(x)=\frac1x \) et \( u'(x)=-\frac{1}{x^2} \), on obtient
+        \( f'(x)=-\frac{1}{x^2}\,e^{\frac1x} \).
+  \item \( D_f=\R\setminus\{0\} \) et
+        \( f'(x)=\frac{e^x\times x-e^x\times1}{x^2}=\frac{(x-1)e^x}{x^2} \).
+\end{enumerate}
+
+\souspartie{Exercice 3}
+\begin{enumerate}
+  \item En \( \minf \), \( e^x \) tend vers 0 et \( -x \) vers \( \pinf \), donc
+        \( \limi{x\to\minf}f(x)=\pinf \). En \( \pinf \), \( \limi{x\to\pinf}f(x)=\pinf \)
+        (partie III).
+  \item \( f(x)-(-x)=e^x \) et \( \limi{x\to\minf}e^x=0 \). Donc la droite \( y=-x \) est une asymptote
+        oblique en \( \minf \).
+  \item \( f'(x)=e^x-1 \) et \( e^x-1>0\Leftrightarrow x>0 \). \( f(0)=1 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$0$,$+\infty$}
+\tkzTabLine{,-,z,+,}
+\tkzTabVar{+/$+\infty$,-/$1$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+        Points utiles : \( f(-1)\approx1{,}37 \) ; \( f(1)\approx1{,}72 \) ; \( f(2)\approx5{,}39 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=0.8cm,y=0.8cm,xmin=-5.5,xmax=3.5,ymin=-1.6,ymax=5.8]
+  \addplot[courbe,domain=-5.4:2.05]{exp(x)-x};
+  \addplot[asym] coordinates {(-5.5,5.5)(1.4,-1.4)};
+  \addplot[tgte] coordinates {(-0.7,1)(0.7,1)};
+  \pt{0,1}{above right}{}\pt{-1,1.37}{above}{}\pt{1,1.72}{right}{}\pt{2,5.39}{right}{}
+  \node[myred,font=\small] at (axis cs:-3.9,2.2) {$y=-x$};
+  \node[myblue,font=\small] at (axis cs:2.5,3.8) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\souspartie{Exercice 4}
+\textbf{Ensemble de définition :} \( D_f=\R \).
+
+\textbf{Limites :} en \( \minf \), \( f(x)=2e^x-xe^x \) et les deux termes tendent vers 0 :
+\( \limi{x\to\minf}f(x)=0 \), la droite \( y=0 \) est asymptote. En \( \pinf \), \( 2-x \) tend vers
+\( \minf \) et \( e^x \) vers \( \pinf \) : \( \limi{x\to\pinf}f(x)=\minf \).
+
+\textbf{Dérivée :}
+\[
+\begin{aligned}
+f'(x) &= -1\times e^x+(2-x)e^x\\
+      &= (1-x)e^x
+\end{aligned}
+\]
+\( f'(x) \) a le signe de \( 1-x \). \( f(1)=e\approx2{,}72 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,}
+\tkzTabVar{-/$0$,+/$e$,-/$-\infty$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points utiles :} \( f(-1)\approx1{,}10 \) ; \( f(0)=2 \) ; \( f(2)=0 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=0.9cm,y=0.9cm,xmin=-5.5,xmax=3.6,ymin=-2.7,ymax=3.7]
+  \addplot[courbe,domain=-5.4:2.27]{(2-x)*exp(x)};
+  \addplot[tgte] coordinates {(0.3,2.718)(1.7,2.718)};
+  \pt{1,2.718}{above}{}\pt{0,2}{above left}{}\pt{-1,1.10}{above left}{}\pt{2,0}{above right}{}
+  \node[myblue,font=\small] at (axis cs:2.8,-1.5) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\souspartie{Exercice 5}
+\begin{enumerate}
+  \item \( N(10)=2\,000\,e^{0{,}3}\approx2\,700 \) habitants.
+  \item On résout \( N(t)>3\,000 \) :
+\[
+\begin{aligned}
+2\,000\,e^{0{,}03t}>3\,000 &\Leftrightarrow e^{0{,}03t}>1{,}5\\
+                           &\Leftrightarrow 0{,}03t>\ln(1{,}5)\\
+                           &\Leftrightarrow t>\frac{\ln(1{,}5)}{0{,}03}\approx13{,}5
+\end{aligned}
+\]
+        La population dépassera 3\,000 habitants au bout de 14 ans.
+\end{enumerate}
+
+\end{document}
