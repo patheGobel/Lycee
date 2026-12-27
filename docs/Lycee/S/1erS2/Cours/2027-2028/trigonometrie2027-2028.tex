@@ -1,0 +1,971 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+% Cercle trigonométrique : \cercle[échelle]{code TikZ}{légende} (rayon 1, points en coordonnées polaires)
+\newcommand{\cercle}[3][1.45]{%
+\begin{tikzpicture}[scale=#1,>=latex,baseline=(current bounding box.north)]
+  \let\frac\tfrac % petites fractions dans les figures
+  \draw[->] (-1.35,0)--(1.45,0); \draw[->] (0,-1.35)--(0,1.45);
+  \draw[thick] (0,0) circle (1);
+  #2
+  \node[below,align=center,font=\small] at (0,-1.45) {#3};
+\end{tikzpicture}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Angles orientés et trigonométrie}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 10 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Utiliser la relation de Chasles et les relations entre les mesures d'un angle orienté ; calculer une mesure principale.
+  \item Restituer et utiliser les formules d'addition, de duplication et de linéarisation.
+  \item Résoudre les équations $\cos x=\cos a$, $\sin x=\sin a$, $\tan x=\tan a$ et celles qui s'y ramènent.
+  \item Résoudre les inéquations $\cos x\leq\cos a$, $\sin x\leq\sin a$, $\tan x\leq\tan a$.
+  \item Utiliser ces acquis pour résoudre des problèmes.
+\end{itemize}
+\end{tcolorbox}
+
+\setlength{\parskip}{3pt plus 1pt}
+
+Le plan est \textbf{orienté} : le sens positif (ou direct) est le sens contraire des aiguilles d'une montre. Le repère $(O,\vec i,\vec j)$ est orthonormé direct et $\mathcal C$ est le cercle trigonométrique, de centre $O$ et de rayon $1$.
+
+\section*{I. Angles orientés}
+
+\subsection*{1. Activité}
+
+On part du point $A(1,0)$ et on parcourt le cercle $\mathcal C$ : dans le sens positif si le nombre est positif, dans l'autre sens s'il est négatif.
+\begin{enumerate}
+  \item Placer le point $M$ obtenu après un parcours de longueur $\frac\pi3$.
+  \item Quels points obtient-on avec $\frac{\pi}{3}+2\pi$ ? avec $\frac\pi3-2\pi$ ? Écrire ces nombres sous la forme d'une seule fraction.
+  \item Donner tous les nombres qui conduisent au point $M$. Lequel appartient à $\ii{]}{-\pi}{\pi}{]}$ ?
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{minipage}[c]{0.66\linewidth}
+\begin{enumerate}
+  \item Le point $M$ est placé sur la figure.
+  \item La longueur du cercle est $2\pi$. Ajouter ou retirer $2\pi$ revient à faire un tour complet : on obtient le même point $M$. On a $\frac\pi3+2\pi=\frac{7\pi}{3}$ et $\frac\pi3-2\pi=-\frac{5\pi}{3}$.
+  \item Ce sont les nombres $\frac\pi3+2k\pi$, avec $k\in\Z$. Le seul qui appartient à $\ii{]}{-\pi}{\pi}{]}$ est $\frac\pi3$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.3\linewidth}
+\centering
+\cercle{%
+  \draw[red,very thick,->] (1.09,0) arc (0:58:1.09);
+  \draw[blue,thick,->] (0.8,0) arc (0:-298:0.8);
+  \draw (0,0)--(60:1); \fill (60:1) circle (1.3pt); \node at (62:1.3) {$M$};
+  \fill (1,0) circle (1.3pt) node[below right]{$A$};
+  \node[red] at (28:1.32) {$\frac\pi3$}; \node[blue] at (215:0.48) {$-\frac{5\pi}{3}$};
+}{}
+\end{minipage}
+
+\subsection*{2. Mesures d'un angle orienté}
+
+\begin{minipage}[c]{0.66\linewidth}
+\paragraph{Définition :} Soit $\vec u$ et $\vec v$ deux vecteurs non nuls. Le couple $(\vec u,\vec v)$ définit un \textbf{angle orienté}, noté $(\vec u,\vec v)$.
+
+\paragraph{Propriété :} Si $\alpha$ est une mesure de $(\vec u,\vec v)$, alors les autres mesures de cet angle sont les nombres $\alpha+2k\pi$, avec $k\in\Z$. On écrit :
+\[
+(\vec u,\vec v)=\alpha\ [2\pi]\qquad\text{(lire « $\alpha$ modulo $2\pi$ »)}
+\]
+Deux mesures d'un même angle orienté diffèrent donc d'un multiple de $2\pi$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.3\linewidth}
+\centering
+\begin{tikzpicture}[scale=1,>=latex]
+  \draw[->,very thick,blue] (0,0)--(2.4,0.3) node[right]{$\vec u$};
+  \draw[->,very thick,red] (0,0)--(0.9,2) node[above]{$\vec v$};
+  \draw[->,thick] (7:0.9) arc (7:64:0.9);
+  \node at (36:1.2) {$\alpha$};
+\end{tikzpicture}
+\end{minipage}
+
+\exemple $\frac{9\pi}{4}$ et $-\frac{7\pi}{4}$ sont deux mesures d'un même angle, car $\frac{9\pi}{4}-\left(-\frac{7\pi}{4}\right)=\frac{16\pi}{4}=4\pi=2\times 2\pi$. En revanche, $\frac{5\pi}{3}$ et $\frac{2\pi}{3}$ ne le sont pas : leur différence $\pi$ n'est pas un multiple de $2\pi$.
+
+\subsection*{3. Mesure principale}
+
+\paragraph{Définition :} Parmi toutes les mesures d'un angle orienté, une seule appartient à $\ii{]}{-\pi}{\pi}{]}$ : c'est sa \textbf{mesure principale}.
+
+Voici quatre méthodes pour la calculer. On les applique toutes au même angle, de mesure $\frac{47\pi}{6}$, pour les comparer.
+
+\paragraph{Méthode 1 : l'encadrement.} On cherche l'entier $k$ tel que $-\pi<\alpha+2k\pi\leq\pi$. C'est la méthode la plus sûre, mais la plus longue.
+\[
+\begin{aligned}
+-\pi<\frac{47\pi}{6}+2k\pi\leq\pi&\iff -1<\frac{47}{6}+2k\leq 1\\
+&\iff -\frac{53}{6}<2k\leq-\frac{41}{6}\\
+&\iff -\frac{53}{12}<k\leq-\frac{41}{12}
+\end{aligned}
+\]
+Or $-\frac{53}{12}\approx-4{,}4$ et $-\frac{41}{12}\approx-3{,}4$, donc $k=-4$. La mesure principale est $\frac{47\pi}{6}-8\pi=-\frac\pi6$.
+
+\paragraph{Méthode 2 : le multiple pair le plus proche.} On cherche, près du numérateur, un multiple du dénominateur qui donne un nombre \textbf{pair} de fois $\pi$. Ici, $48=6\times 8$ et $8$ est pair :
+\[
+\frac{47\pi}{6}=\frac{48\pi-\pi}{6}=8\pi-\frac\pi6\qquad\text{: la mesure principale est }-\frac\pi6.
+\]
+
+\begin{tcolorbox}[colback=green!5,colframe=green!45!black,title=\textbf{Méthode 3 (rapide) : la division euclidienne par $2b$}]
+Pour un angle de mesure $\frac{a\pi}{b}$, avec $a\in\Z$ et $b\in\mathbb N^*$, on divise $a$ par $2b$ : $a=2b\times q+r$, avec $0\leq r<2b$.
+\begin{itemize}[leftmargin=*]
+  \item Si $r\leq b$, la mesure principale est $\frac{r\pi}{b}$.
+  \item Si $r>b$, la mesure principale est $\frac{(r-2b)\pi}{b}$.
+\end{itemize}
+\end{tcolorbox}
+\textit{Pourquoi ?} $\frac{a\pi}{b}=\frac{(2bq+r)\pi}{b}=2q\pi+\frac{r\pi}{b}$ : on retire $q$ tours complets et il reste $\frac{r\pi}{b}$, compris entre $0$ et $2\pi$. S'il dépasse $\pi$, on retire encore un tour.
+
+Pour $\frac{47\pi}{6}$ : $2b=12$ et $47=12\times 3+11$. Comme $11>6$, on calcule $11-12=-1$ : la mesure principale est $-\frac\pi6$.
+
+\begin{tcolorbox}[colback=green!5,colframe=green!45!black,title=\textbf{Méthode 4 (rapide, avec la calculatrice) : le nombre de tours}]
+\begin{enumerate}
+  \item On calcule le nombre de tours $\frac{\alpha}{2\pi}$, puis on l'arrondit à l'\textbf{entier le plus proche} $n$.
+  \item La mesure principale est $\alpha-2n\pi$.
+\end{enumerate}
+Si $\frac{\alpha}{2\pi}$ est juste au milieu de deux entiers (par exemple $2{,}5$), la mesure principale est $\pi$.
+\end{tcolorbox}
+Pour $\frac{47\pi}{6}$ : $\frac{47}{12}\approx 3{,}92$, donc $n=4$ et la mesure principale est $\frac{47\pi}{6}-8\pi=-\frac\pi6$.
+
+\exemple \textbf{Entraînement avec la méthode 3.}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Mesure} & $2b$ & \textbf{Division de $a$ par $2b$} & \textbf{Comparaison de $r$ et $b$} & \textbf{Mesure principale}\\ \hline
+\rule[-13pt]{0pt}{32pt}$\frac{17\pi}{4}$ & $8$ & $17=8\times 2+1$ & $1\leq 4$ & $\frac\pi4$\\ \hline
+\rule[-13pt]{0pt}{32pt}$\frac{29\pi}{3}$ & $6$ & $29=6\times 4+5$ & $5>3$, donc $5-6=-1$ & $-\frac\pi3$\\ \hline
+\rule[-13pt]{0pt}{32pt}$-\frac{37\pi}{5}$ & $10$ & $-37=10\times(-4)+3$ & $3\leq 5$ & $\frac{3\pi}{5}$\\ \hline
+$15\pi$ & $2$ & $15=2\times 7+1$ & $1\leq 1$ & $\pi$\\ \hline
+\end{tabular}
+\end{center}
+\textbf{Attention :} si $a$ est négatif, le reste $r$ doit rester \textbf{positif ou nul}. On écrit $-37=10\times(-4)+3$, et non $-37=10\times(-3)-7$.
+
+\exemple \textbf{Une mesure sans $\pi$, avec la méthode 4.} Pour un angle de mesure $10$ radians : $\frac{10}{2\pi}\approx 1{,}59$, donc $n=2$. La mesure principale est $10-4\pi\approx-2{,}57$ radians.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Situation} & \textbf{Méthode conseillée}\\ \hline
+petit numérateur, calcul de tête & méthode 2 (multiple pair le plus proche)\\ \hline
+grand numérateur, sans calculatrice & méthode 3 (division par $2b$)\\ \hline
+calculatrice autorisée, ou mesure sans $\pi$ & méthode 4 (nombre de tours)\\ \hline
+justification détaillée demandée & méthode 1 (encadrement)\\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Piège à éviter :} avec la méthode 2, le multiple de $\pi$ doit être \textbf{pair}. $\frac{10\pi}{3}=3\pi+\frac\pi3$ ne permet pas de conclure, car $3$ est impair. On écrit $\frac{10\pi}{3}=4\pi-\frac{2\pi}{3}$ : la mesure principale est $-\frac{2\pi}{3}$.
+
+\subsection*{4. Relation de Chasles et conséquences}
+
+\paragraph{Relation de Chasles :} Pour tous vecteurs non nuls $\vec u$, $\vec v$ et $\vec w$ :
+\[
+(\vec u,\vec v)+(\vec v,\vec w)=(\vec u,\vec w)\ [2\pi]
+\]
+
+\paragraph{Conséquences :}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|l|}
+\hline
+$(\vec v,\vec u)=-(\vec u,\vec v)\ [2\pi]$ & $(-\vec u,-\vec v)=(\vec u,\vec v)\ [2\pi]$\\ \hline
+$(\vec u,-\vec v)=(\vec u,\vec v)+\pi\ [2\pi]$ & $(-\vec u,\vec v)=(\vec u,\vec v)+\pi\ [2\pi]$\\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item $\vec u$ et $\vec v$ sont colinéaires si et seulement si $(\vec u,\vec v)=0\ [2\pi]$ (même sens) ou $(\vec u,\vec v)=\pi\ [2\pi]$ (sens contraires).
+  \item $\vec u$ et $\vec v$ sont orthogonaux si et seulement si $(\vec u,\vec v)=\frac\pi2\ [2\pi]$ ou $(\vec u,\vec v)=-\frac\pi2\ [2\pi]$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=1,>=latex,baseline=(current bounding box.south)]
+  \draw[->,very thick,blue] (0,0)--(2.4,0) node[right]{$\vec u$};
+  \draw[->,very thick,red] (0,0)--(50:2.2) node[above right]{$\vec v$};
+  \draw[->,very thick,green!50!black] (0,0)--(120:2) node[above]{$\vec w$};
+  \draw[->,thick] (0:0.8) arc (0:50:0.8); \draw[->,thick] (50:1) arc (50:120:1); \draw[->,thick,dashed] (0:1.4) arc (0:120:1.4);
+  \node[below] at (1,-0.3) {Relation de Chasles};
+\end{tikzpicture}\hspace{2.5cm}
+\begin{tikzpicture}[scale=1,>=latex,baseline=(current bounding box.south)]
+  \draw[->,very thick,blue] (0,0)--(2.2,0) node[right]{$\vec u$};
+  \draw[->,very thick,red] (0,0)--(50:1.8) node[above right]{$\vec v$};
+  \draw[->,very thick,red!50,dashed] (0,0)--(230:1.4) node[left]{$-\vec v$};
+  \draw[->,thick] (0:0.7) arc (0:50:0.7); \draw[->,thick,dashed] (0:1) arc (0:230:1);
+  \node[below] at (0.8,-1.2) {$(\vec u,-\vec v)=(\vec u,\vec v)+\pi$};
+\end{tikzpicture}
+\end{center}
+
+\exemple $ABC$ est un triangle équilatéral de sens direct : $(\vv{AB},\vv{AC})=(\vv{BC},\vv{BA})=\frac\pi3\ [2\pi]$. Calculons $(\vv{AB},\vv{BC})$ :
+\begin{minipage}[c]{0.62\linewidth}
+\[
+\begin{aligned}
+(\vv{AB},\vv{BC})&=(\vv{AB},\vv{BA})+(\vv{BA},\vv{BC})\ [2\pi]\\
+&=\pi-(\vv{BC},\vv{BA})\ [2\pi]\\
+&=\pi-\frac\pi3\ [2\pi]\\
+&=\frac{2\pi}{3}\ [2\pi]
+\end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.9,>=latex]
+  \draw[thick] (0,0)--(2.4,0)--(60:2.4)--cycle;
+  \draw[->,blue,very thick] (0,0)--(2.4,0); \draw[->,red,very thick] (2.4,0)--(60:2.4);
+  \draw[->,thick] (0.5,0) arc (0:60:0.5);
+  \draw[dashed] (2.4,0)--(3.5,0); \draw[->,thick] (2.95,0) arc (0:120:0.55);
+  \node[right] at (2.85,0.55) {$\frac{2\pi}{3}$};
+  \node[left] at (0,0) {$A$}; \node[below] at (2.4,0) {$B$}; \node[above] at (60:2.4) {$C$};
+\end{tikzpicture}
+\end{minipage}
+
+\besoin{5cm}
+\paragraph{Application 1 :}
+\begin{enumerate}
+  \item Déterminer la mesure principale des angles de mesures $\frac{25\pi}{6}$, $-\frac{19\pi}{4}$ et $\frac{2027\pi}{3}$.
+  \item On donne $(\vec u,\vec v)=\frac\pi4\ [2\pi]$ et $(\vec u,\vec w)=-\frac{2\pi}{3}\ [2\pi]$. Calculer $(\vec v,\vec w)$ et $(-\vec v,\vec w)$.
+  \item $ABC$ est un triangle rectangle isocèle en $A$ et $ACD$ est un triangle équilatéral, tous deux de sens direct. Calculer $(\vv{AB},\vv{AD})$ et $(\vv{CB},\vv{CD})$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item
+  \begin{itemize}
+    \item $\frac{25\pi}{6}=\frac{24\pi}{6}+\frac\pi6=4\pi+\frac\pi6$ : la mesure principale est $\frac\pi6$.
+    \item $-\frac{19\pi}{4}=-\frac{16\pi}{4}-\frac{3\pi}{4}=-4\pi-\frac{3\pi}{4}$ : la mesure principale est $-\frac{3\pi}{4}$.
+    \item Pour $\frac{2027\pi}{3}$, on divise $2027$ par $2\times 3=6$ (méthode 3) : $2027=6\times 337+5$. Comme $5>3$, on calcule $5-6=-1$ : la mesure principale est $-\frac\pi3$.
+  \end{itemize}
+  \item D'après la relation de Chasles :
+  \[
+  \begin{aligned}
+  (\vec v,\vec w)&=(\vec v,\vec u)+(\vec u,\vec w)\ [2\pi]\\
+  &=-\frac\pi4-\frac{2\pi}{3}\ [2\pi]\\
+  &=-\frac{11\pi}{12}\ [2\pi]
+  \end{aligned}
+  \qquad\qquad
+  \begin{aligned}
+  (-\vec v,\vec w)&=(\vec v,\vec w)+\pi\ [2\pi]\\
+  &=-\frac{11\pi}{12}+\pi\ [2\pi]\\
+  &=\frac{\pi}{12}\ [2\pi]
+  \end{aligned}
+  \]
+  \item On a $(\vv{AB},\vv{AC})=\frac\pi2$, $(\vv{CA},\vv{CB})=\frac\pi4$ et $(\vv{AC},\vv{AD})=(\vv{CD},\vv{CA})=\frac\pi3$, modulo $2\pi$. Donc :
+
+  \begin{minipage}[c]{0.62\linewidth}
+  \[
+  \begin{aligned}
+  (\vv{AB},\vv{AD})&=(\vv{AB},\vv{AC})+(\vv{AC},\vv{AD})\ [2\pi]\\
+  &=\frac\pi2+\frac\pi3\ [2\pi]\\
+  &=\frac{5\pi}{6}\ [2\pi]
+  \end{aligned}
+  \]
+  \[
+  \begin{aligned}
+  (\vv{CB},\vv{CD})&=(\vv{CB},\vv{CA})+(\vv{CA},\vv{CD})\ [2\pi]\\
+  &=-\frac\pi4-\frac\pi3\ [2\pi]\\
+  &=-\frac{7\pi}{12}\ [2\pi]
+  \end{aligned}
+  \]
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.34\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=1.15,>=latex]
+    \coordinate (A) at (0,0); \coordinate (B) at (2,0); \coordinate (C) at (0,2); \coordinate (D) at (150:2);
+    \draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);
+    \draw (0.2,0)--(0.2,0.2)--(0,0.2);
+    \draw[->,red,thick] (0.55,0) arc (0:150:0.55);
+    \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$}; \node[left] at (D) {$D$};
+  \end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+
+\besoin{9cm}
+\section*{II. Formules de trigonométrie}
+
+\subsection*{1. Rappels}
+
+\begin{minipage}[c]{0.63\linewidth}
+Soit $x$ un réel et $M$ le point de $\mathcal C$ tel que $(\vec i,\vv{OM})=x\ [2\pi]$. Alors $M$ a pour coordonnées $(\cos x,\sin x)$.
+\begin{itemize}
+  \item $\cos^2x+\sin^2x=1$, \ $-1\leq\cos x\leq 1$ et $-1\leq\sin x\leq 1$.
+  \item $\tan x=\frac{\sin x}{\cos x}$ si $x\neq\frac\pi2+k\pi$, avec $k\in\Z$.
+  \item $\cos(x+2k\pi)=\cos x$ et $\sin(x+2k\pi)=\sin x$, avec $k\in\Z$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\linewidth}
+\centering
+\cercle[1.6]{%
+  \draw[blue,very thick] (0,0)--(0.766,0); \draw[red,very thick] (0,0)--(0,0.643);
+  \draw[dashed] (0.766,0)--(40:1)--(0,0.643); \draw[thick] (0,0)--(40:1);
+  \fill (40:1) circle (1.2pt); \node at (38:1.18) {$M$};
+  \draw[->] (0.3,0) arc (0:40:0.3); \node at (20:0.42) {$x$};
+  \node[blue,below] at (0.45,0) {$\cos x$}; \node[red,left] at (0,0.4) {$\sin x$};
+}{}
+\end{minipage}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$x$ & $0$ & \rule[-13pt]{0pt}{32pt}$\frac\pi6$ & $\frac\pi4$ & $\frac\pi3$ & $\frac\pi2$ & $\pi$\\ \hline
+$\cos x$ & $1$ & \rule[-13pt]{0pt}{32pt}$\frac{\sqrt3}{2}$ & $\frac{\sqrt2}{2}$ & $\frac12$ & $0$ & $-1$\\ \hline
+$\sin x$ & $0$ & \rule[-13pt]{0pt}{32pt}$\frac12$ & $\frac{\sqrt2}{2}$ & $\frac{\sqrt3}{2}$ & $1$ & $0$\\ \hline
+$\tan x$ & $0$ & \rule[-13pt]{0pt}{32pt}$\frac{\sqrt3}{3}$ & $1$ & $\sqrt3$ & non définie & $0$\\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Angles associés :}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$\cos(-x)=\cos x$ & $\cos(\pi-x)=-\cos x$ & $\cos(\pi+x)=-\cos x$ & \rule[-13pt]{0pt}{32pt}$\cos\left(\frac\pi2-x\right)=\sin x$\\ \hline
+$\sin(-x)=-\sin x$ & $\sin(\pi-x)=\sin x$ & $\sin(\pi+x)=-\sin x$ & \rule[-13pt]{0pt}{32pt}$\sin\left(\frac\pi2-x\right)=\cos x$\\ \hline
+\end{tabular}
+\end{center}
+
+\besoin{8cm}
+\subsection*{2. Formules d'addition}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Pour tous réels $a$ et $b$}]
+\[
+\begin{aligned}
+\cos(a-b)&=\cos a\cos b+\sin a\sin b\\
+\cos(a+b)&=\cos a\cos b-\sin a\sin b
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\sin(a-b)&=\sin a\cos b-\cos a\sin b\\
+\sin(a+b)&=\sin a\cos b+\cos a\sin b
+\end{aligned}
+\]
+Lorsque ces tangentes existent : $\tan(a+b)=\frac{\tan a+\tan b}{1-\tan a\tan b}$ \quad et \quad $\tan(a-b)=\frac{\tan a-\tan b}{1+\tan a\tan b}$.
+\end{tcolorbox}
+
+\textit{Démonstration de la première formule.} Soit $A(\cos a,\sin a)$ et $B(\cos b,\sin b)$ deux points de $\mathcal C$. On calcule $\vv{OA}\cdot\vv{OB}$ de deux façons :
+\begin{itemize}
+  \item avec les normes et l'angle : $(\vv{OB},\vv{OA})=a-b\ [2\pi]$, donc $\vv{OA}\cdot\vv{OB}=1\times 1\times\cos(a-b)$ ;
+  \item avec les coordonnées : $\vv{OA}\cdot\vv{OB}=\cos a\cos b+\sin a\sin b$.
+\end{itemize}
+On obtient $\cos(a+b)$ en remplaçant $b$ par $-b$, puis les formules du sinus avec $\sin x=\cos\left(\frac\pi2-x\right)$.
+
+\exemple Calculons $\cos\frac{\pi}{12}$ et $\tan\frac{\pi}{12}$, sachant que $\frac{\pi}{12}=\frac\pi3-\frac\pi4$ :
+\[
+\begin{aligned}
+\cos\frac{\pi}{12}&=\cos\frac\pi3\cos\frac\pi4+\sin\frac\pi3\sin\frac\pi4\\
+&=\frac12\times\frac{\sqrt2}{2}+\frac{\sqrt3}{2}\times\frac{\sqrt2}{2}\\
+&=\frac{\sqrt2+\sqrt6}{4}
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\tan\frac{\pi}{12}&=\frac{\tan\frac\pi3-\tan\frac\pi4}{1+\tan\frac\pi3\tan\frac\pi4}\\
+&=\frac{\sqrt3-1}{1+\sqrt3}\\
+&=\frac{(\sqrt3-1)^2}{(\sqrt3+1)(\sqrt3-1)}\\
+&=2-\sqrt3
+\end{aligned}
+\]
+
+\subsection*{3. Formules de duplication}
+
+On prend $b=a$ dans les formules d'addition :
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Pour tout réel $a$}]
+\[
+\begin{aligned}
+\cos 2a&=\cos^2a-\sin^2a\\
+&=2\cos^2a-1\\
+&=1-2\sin^2a
+\end{aligned}
+\qquad\qquad
+\sin 2a=2\sin a\cos a
+\qquad\qquad
+\tan 2a=\frac{2\tan a}{1-\tan^2a}\ \text{ (si elles existent)}
+\]
+\end{tcolorbox}
+
+\exemple Soit $a\in\ii{]}{\frac\pi2}{\pi}{[}$ tel que $\sin a=\frac35$. Calculons $\cos a$, $\cos 2a$ et $\sin 2a$.
+
+$\cos^2a=1-\sin^2a=1-\frac{9}{25}=\frac{16}{25}$. Or $\cos a<0$ sur $\ii{]}{\frac\pi2}{\pi}{[}$, donc $\cos a=-\frac45$. Ainsi :
+\[
+\cos 2a=1-2\sin^2a=1-\frac{18}{25}=\frac{7}{25}
+\qquad\text{et}\qquad
+\sin 2a=2\times\frac35\times\left(-\frac45\right)=-\frac{24}{25}
+\]
+
+\subsection*{4. Formules de linéarisation}
+
+Linéariser, c'est transformer un produit ou une puissance de cosinus et de sinus en une \textbf{somme}.
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Pour tous réels $a$ et $b$}]
+\[
+\cos^2a=\frac{1+\cos 2a}{2}\qquad\qquad\sin^2a=\frac{1-\cos 2a}{2}\qquad\qquad\sin a\cos a=\frac{\sin 2a}{2}
+\]
+\[
+\begin{aligned}
+\cos a\cos b&=\frac12\left[\cos(a+b)+\cos(a-b)\right]\\
+\sin a\sin b&=\frac12\left[\cos(a-b)-\cos(a+b)\right]\\
+\sin a\cos b&=\frac12\left[\sin(a+b)+\sin(a-b)\right]
+\end{aligned}
+\]
+\end{tcolorbox}
+
+\exemple
+\begin{itemize}
+  \item \textbf{Valeur de $\cos\frac\pi8$ :} $\cos^2\frac\pi8=\frac{1+\cos\frac\pi4}{2}=\frac{2+\sqrt2}{4}$. Or $\frac\pi8\in\ii{]}{0}{\frac\pi2}{[}$, donc $\cos\frac\pi8>0$ et $\cos\frac\pi8=\frac{\sqrt{2+\sqrt2}}{2}$.
+  \item \textbf{Linéarisation d'un produit :} $\cos 3x\cos x=\frac12(\cos 4x+\cos 2x)$.
+  \item \textbf{Linéarisation de $\sin^2x\cos^2x$ :}
+  \[
+  \begin{aligned}
+  \sin^2x\cos^2x&=\left(\frac{\sin 2x}{2}\right)^2\\
+  &=\frac14\times\frac{1-\cos 4x}{2}\\
+  &=\frac{1-\cos 4x}{8}
+  \end{aligned}
+  \]
+\end{itemize}
+
+\besoin{5cm}
+\paragraph{Application 2 :}
+\begin{enumerate}
+  \item Calculer les valeurs exactes de $\cos\frac{5\pi}{12}$ et $\sin\frac{5\pi}{12}$.
+  \item Montrer que, pour tout $x\neq\frac\pi2+k\pi$ ($k\in\Z$), $\frac{\sin 2x}{1+\cos 2x}=\tan x$. En déduire $\tan\frac\pi8$.
+  \item Linéariser $\cos^4x$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item On écrit $\frac{5\pi}{12}=\frac\pi4+\frac\pi6$ :
+  \[
+  \begin{aligned}
+  \cos\frac{5\pi}{12}&=\cos\frac\pi4\cos\frac\pi6-\sin\frac\pi4\sin\frac\pi6\\
+  &=\frac{\sqrt2}{2}\times\frac{\sqrt3}{2}-\frac{\sqrt2}{2}\times\frac12\\
+  &=\frac{\sqrt6-\sqrt2}{4}
+  \end{aligned}
+  \qquad\qquad
+  \begin{aligned}
+  \sin\frac{5\pi}{12}&=\sin\frac\pi4\cos\frac\pi6+\cos\frac\pi4\sin\frac\pi6\\
+  &=\frac{\sqrt2}{2}\times\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\times\frac12\\
+  &=\frac{\sqrt6+\sqrt2}{4}
+  \end{aligned}
+  \]
+  \item Si $x\neq\frac\pi2+k\pi$, alors $\cos x\neq 0$ et :
+  \[
+  \begin{aligned}
+  \frac{\sin 2x}{1+\cos 2x}&=\frac{2\sin x\cos x}{2\cos^2x}\\
+  &=\frac{\sin x}{\cos x}\\
+  &=\tan x
+  \end{aligned}
+  \qquad\qquad
+  \begin{aligned}
+  \tan\frac\pi8&=\frac{\sin\frac\pi4}{1+\cos\frac\pi4}\\
+  &=\frac{\sqrt2}{2+\sqrt2}\\
+  &=\frac{\sqrt2(2-\sqrt2)}{4-2}\\
+  &=\sqrt2-1
+  \end{aligned}
+  \]
+  \item On utilise deux fois la formule du carré :
+  \[
+  \begin{aligned}
+  \cos^4x&=\left(\frac{1+\cos 2x}{2}\right)^2\\
+  &=\frac14\left(1+2\cos 2x+\cos^22x\right)\\
+  &=\frac14\left(1+2\cos 2x+\frac{1+\cos 4x}{2}\right)\\
+  &=\frac38+\frac12\cos 2x+\frac18\cos 4x
+  \end{aligned}
+  \]
+\end{enumerate}
+
+\besoin{10cm}
+\section*{III. Équations trigonométriques}
+
+\subsection*{1. Équations fondamentales}
+
+\begin{center}
+\cercle[1.5]{%
+  \draw[red,thick] (0.6428,-1.15)--(0.6428,1.15); \draw (0,0)--(50:1) (0,0)--(-50:1);
+  \fill[red] (50:1) circle (1.6pt) (-50:1) circle (1.6pt);
+  \node[right] at (50:1.06) {$a$}; \node[right] at (-50:1.06) {$-a$}; \node[below left,font=\small,inner sep=1pt] at (0.63,-0.03) {$\cos a$};
+}{\textbf{Même cosinus}}\hfill
+\cercle[1.5]{%
+  \draw[red,thick] (-1.15,0.6428)--(1.15,0.6428); \draw (0,0)--(40:1) (0,0)--(140:1);
+  \fill[red] (40:1) circle (1.6pt) (140:1) circle (1.6pt);
+  \node[above right] at (40:0.98) {$a$}; \node[above left] at (140:0.96) {$\pi-a$}; \node[above left,font=\small,inner sep=1pt] at (0,0.66) {$\sin a$};
+}{\textbf{Même sinus}}\hfill
+\cercle[1.5]{%
+  \draw[gray] (1,-1.2)--(1,1.3); \draw[red,thick] (-1,-0.839)--(1.2,1.007);
+  \fill[red] (40:1) circle (1.6pt) (220:1) circle (1.6pt); \fill[blue] (1,0.839) circle (1.6pt);
+  \node at (50:0.8) {$a$}; \node[left] at (222:1) {$a+\pi$}; \node[blue,right,font=\small] at (1,0.75) {$\tan a$};
+}{\textbf{Même tangente}}
+\end{center}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Pour $k\in\Z$}]
+\[
+\begin{aligned}
+\cos x=\cos a&\iff x=a+2k\pi\ \text{ ou }\ x=-a+2k\pi\\
+\sin x=\sin a&\iff x=a+2k\pi\ \text{ ou }\ x=\pi-a+2k\pi\\
+\tan x=\tan a&\iff x=a+k\pi
+\end{aligned}
+\]
+Pour la tangente, $a$ et $x$ doivent être différents de $\frac\pi2+k\pi$.
+\end{tcolorbox}
+
+\textbf{Remarque :} si $m>1$ ou $m<-1$, les équations $\cos x=m$ et $\sin x=m$ n'ont pas de solution. L'équation $\tan x=m$ a des solutions pour tout réel $m$.
+
+\exemple Résolvons dans $\R$, puis dans $\ii{]}{-\pi}{\pi}{]}$ :
+\begin{itemize}
+  \item $\cos x=\frac12\iff\cos x=\cos\frac\pi3\iff x=\frac\pi3+2k\pi$ ou $x=-\frac\pi3+2k\pi$. Dans $\ii{]}{-\pi}{\pi}{]}$ : $S=\left\{-\frac\pi3,\frac\pi3\right\}$.
+  \item $\sin x=-\frac{\sqrt2}{2}\iff\sin x=\sin\left(-\frac\pi4\right)\iff x=-\frac\pi4+2k\pi$ ou $x=\pi+\frac\pi4+2k\pi=\frac{5\pi}{4}+2k\pi$. Dans $\ii{]}{-\pi}{\pi}{]}$ : $S=\left\{-\frac{3\pi}{4},-\frac\pi4\right\}$, car $\frac{5\pi}{4}-2\pi=-\frac{3\pi}{4}$.
+  \item $\tan x=\sqrt3\iff\tan x=\tan\frac\pi3\iff x=\frac\pi3+k\pi$. Dans $\ii{]}{-\pi}{\pi}{]}$ : $S=\left\{-\frac{2\pi}{3},\frac\pi3\right\}$.
+\end{itemize}
+
+\newpage
+\subsection*{2. Équations se ramenant aux équations fondamentales}
+
+\exemple \textbf{L'inconnue est dans une expression.} Résolvons $\cos\left(2x-\frac\pi3\right)=\frac{\sqrt3}{2}$, avec $k\in\Z$ :
+\[
+\begin{aligned}
+\cos\left(2x-\frac\pi3\right)=\cos\frac\pi6
+&\iff 2x-\frac\pi3=\frac\pi6+2k\pi\ \text{ ou }\ 2x-\frac\pi3=-\frac\pi6+2k\pi\\
+&\iff 2x=\frac\pi2+2k\pi\ \text{ ou }\ 2x=\frac\pi6+2k\pi\\
+&\iff x=\frac\pi4+k\pi\ \text{ ou }\ x=\frac{\pi}{12}+k\pi
+\end{aligned}
+\]
+
+\exemple \textbf{Un cosinus et un sinus.} Résolvons $\cos x=\sin 2x$. On utilise $\sin 2x=\cos\left(\frac\pi2-2x\right)$ :
+\[
+\begin{aligned}
+\cos x=\cos\left(\frac\pi2-2x\right)
+&\iff x=\frac\pi2-2x+2k\pi\ \text{ ou }\ x=-\frac\pi2+2x+2k\pi\\
+&\iff 3x=\frac\pi2+2k\pi\ \text{ ou }\ x=\frac\pi2-2k\pi\\
+&\iff x=\frac\pi6+\frac{2k\pi}{3}\ \text{ ou }\ x=\frac\pi2+2k'\pi\qquad(k,k'\in\Z)
+\end{aligned}
+\]
+
+\exemple \textbf{Équation du second degré.} Résolvons $2\cos^2x-3\cos x+1=0$. On pose $X=\cos x$, avec $-1\leq X\leq 1$ :
+\[
+\begin{aligned}
+2X^2-3X+1=0&\iff(X-1)(2X-1)=0\\
+&\iff X=1\ \text{ ou }\ X=\frac12
+\end{aligned}
+\]
+$\cos x=1\iff x=2k\pi$ et $\cos x=\frac12\iff x=\pm\frac\pi3+2k\pi$. Donc $x=2k\pi$, $x=\frac\pi3+2k\pi$ ou $x=-\frac\pi3+2k\pi$.
+
+\besoin{7cm}
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : résoudre $a\cos x+b\sin x=c$, avec $(a,b)\neq(0,0)$}]
+\begin{enumerate}
+  \item On calcule $r=\sqrt{a^2+b^2}$ et on met $r$ en facteur : $r\left(\frac ar\cos x+\frac br\sin x\right)=c$.
+  \item On cherche $\varphi$ tel que $\cos\varphi=\frac ar$ et $\sin\varphi=\frac br$. La formule d'addition donne $a\cos x+b\sin x=r\cos(x-\varphi)$.
+  \item On résout $\cos(x-\varphi)=\frac cr$.
+\end{enumerate}
+\end{tcolorbox}
+
+\exemple Résolvons $\sqrt3\cos x+\sin x=1$. On a $r=\sqrt{3+1}=2$ :
+\[
+\begin{aligned}
+\sqrt3\cos x+\sin x=1&\iff 2\left(\frac{\sqrt3}{2}\cos x+\frac12\sin x\right)=1\\
+&\iff\cos\frac\pi6\cos x+\sin\frac\pi6\sin x=\frac12\\
+&\iff\cos\left(x-\frac\pi6\right)=\cos\frac\pi3\\
+&\iff x-\frac\pi6=\frac\pi3+2k\pi\ \text{ ou }\ x-\frac\pi6=-\frac\pi3+2k\pi\\
+&\iff x=\frac\pi2+2k\pi\ \text{ ou }\ x=-\frac\pi6+2k\pi
+\end{aligned}
+\]
+
+\besoin{5cm}
+\paragraph{Application 3 :} Résoudre dans $\R$ les équations suivantes. Pour la première, donner aussi les solutions dans $\ii{]}{-\pi}{\pi}{]}$.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $2\cos x+\sqrt2=0$
+  \item $\sin 3x=\sin\left(x+\frac\pi2\right)$
+  \item $\tan 2x=1$
+  \item $2\sin^2x+\sin x-1=0$
+  \item $\cos x-\sin x=1$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Correction de l'application 3}
+Dans toute la correction, $k\in\Z$.
+\begin{enumerate}
+  \item $2\cos x+\sqrt2=0\iff\cos x=-\frac{\sqrt2}{2}\iff\cos x=\cos\frac{3\pi}{4}\iff x=\frac{3\pi}{4}+2k\pi$ ou $x=-\frac{3\pi}{4}+2k\pi$.
+
+  Dans $\ii{]}{-\pi}{\pi}{]}$ : $S=\left\{-\frac{3\pi}{4},\frac{3\pi}{4}\right\}$.
+  \item On applique la formule du sinus :
+  \[
+  \begin{aligned}
+  \sin 3x=\sin\left(x+\frac\pi2\right)
+  &\iff 3x=x+\frac\pi2+2k\pi\ \text{ ou }\ 3x=\pi-x-\frac\pi2+2k\pi\\
+  &\iff 2x=\frac\pi2+2k\pi\ \text{ ou }\ 4x=\frac\pi2+2k\pi\\
+  &\iff x=\frac\pi4+k\pi\ \text{ ou }\ x=\frac\pi8+\frac{k\pi}{2}
+  \end{aligned}
+  \]
+  \item $\tan 2x=1\iff\tan 2x=\tan\frac\pi4\iff 2x=\frac\pi4+k\pi\iff x=\frac\pi8+\frac{k\pi}{2}$.
+  \item On pose $X=\sin x$ : $2X^2+X-1=0\iff(2X-1)(X+1)=0\iff X=\frac12$ ou $X=-1$.
+  \begin{itemize}
+    \item $\sin x=\frac12\iff x=\frac\pi6+2k\pi$ ou $x=\frac{5\pi}{6}+2k\pi$ ;
+    \item $\sin x=-1\iff x=-\frac\pi2+2k\pi$.
+  \end{itemize}
+  \item $r=\sqrt{1+1}=\sqrt2$, donc :
+  \[
+  \begin{aligned}
+  \cos x-\sin x=1&\iff\sqrt2\left(\frac{\sqrt2}{2}\cos x-\frac{\sqrt2}{2}\sin x\right)=1\\
+  &\iff\cos\left(x+\frac\pi4\right)=\frac{\sqrt2}{2}\\
+  &\iff x+\frac\pi4=\frac\pi4+2k\pi\ \text{ ou }\ x+\frac\pi4=-\frac\pi4+2k\pi\\
+  &\iff x=2k\pi\ \text{ ou }\ x=-\frac\pi2+2k\pi
+  \end{aligned}
+  \]
+\end{enumerate}
+
+\besoin{12cm}
+\section*{IV. Inéquations trigonométriques}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : résoudre une inéquation avec le cercle trigonométrique}]
+\begin{enumerate}
+  \item On résout l'équation correspondante et on place les points solutions sur le cercle.
+  \item On repasse en couleur l'arc qui convient : à \textbf{gauche} de la droite verticale pour $\cos x\leq\cos a$, \textbf{sous} la droite horizontale pour $\sin x\leq\sin a$.
+  \item On lit les solutions dans l'intervalle demandé, en tournant dans le \textbf{sens positif}. Pour résoudre dans $\R$, on ajoute $2k\pi$ aux bornes ($k\pi$ pour la tangente).
+\end{enumerate}
+\end{tcolorbox}
+
+\exemple Résolvons dans $\ii{]}{-\pi}{\pi}{]}$ les inéquations $\cos x\leq\frac12$, $\sin x\leq\frac{\sqrt2}{2}$ et $\tan x\leq 1$.
+
+\begin{center}
+\cercle[1.55]{%
+  \draw[dashed] (0.5,-1.15)--(0.5,1.15);
+  \draw[red,line width=2.2pt] (60:1) arc (60:300:1);
+  \fill[red] (60:1) circle (1.8pt) (-60:1) circle (1.8pt);
+  \node[right] at (62:1.1) {$\frac\pi3$}; \node[right] at (-62:1.1) {$-\frac\pi3$}; \node[above left] at (-0.98,0) {$\pi$};
+  \node[below right,font=\small,inner sep=1pt] at (0.5,-0.03) {$\frac12$};
+}{$\cos x\leq\frac12$}\hfill
+\cercle[1.55]{%
+  \draw[dashed] (-1.15,0.7071)--(1.15,0.7071);
+  \draw[red,line width=2.2pt] (135:1) arc (135:405:1);
+  \fill[red] (45:1) circle (1.8pt) (135:1) circle (1.8pt);
+  \node[above right] at (45:1) {$\frac\pi4$}; \node[above left] at (135:1) {$\frac{3\pi}{4}$}; \node[above left] at (-0.98,0) {$\pi$};
+}{$\sin x\leq\frac{\sqrt2}{2}$}\hfill
+\cercle[1.55]{%
+  \draw[gray] (1,-1.3)--(1,1.3); \draw[dashed] (-0.85,-0.85)--(1.15,1.15);
+  \draw[red,line width=2.2pt] (-90:1) arc (-90:45:1); \draw[red,line width=2.2pt] (90:1) arc (90:225:1);
+  \fill[red] (45:1) circle (1.8pt) (225:1) circle (1.8pt);
+  \filldraw[red,fill=white,thick] (90:1) circle (1.8pt) (-90:1) circle (1.8pt);
+  \node at (47:0.72) {$\frac\pi4$}; \node[left] at (228:1.02) {$-\frac{3\pi}{4}$};
+  \node[above right] at (90:1) {$\frac\pi2$}; \node[below right] at (-90:0.98) {$-\frac\pi2$};
+}{$\tan x\leq 1$}
+\end{center}
+\begin{itemize}
+  \item $\cos x\leq\frac12$ : $S=\ii{]}{-\pi}{-\frac\pi3}{]}\cup\ii{[}{\frac\pi3}{\pi}{]}$. Dans $\R$, les solutions sont les intervalles $\ii{[}{\frac\pi3+2k\pi}{\frac{5\pi}{3}+2k\pi}{]}$, $k\in\Z$.
+  \item $\sin x\leq\frac{\sqrt2}{2}$ : $S=\ii{]}{-\pi}{\frac\pi4}{]}\cup\ii{[}{\frac{3\pi}{4}}{\pi}{]}$. Dans $\R$, les solutions sont les intervalles $\ii{[}{-\frac{5\pi}{4}+2k\pi}{\frac\pi4+2k\pi}{]}$, $k\in\Z$.
+  \item $\tan x\leq 1$ : $S=\ii{]}{-\pi}{-\frac{3\pi}{4}}{]}\cup\ii{]}{-\frac\pi2}{\frac\pi4}{]}\cup\ii{]}{\frac\pi2}{\pi}{]}$. Dans $\R$, les solutions sont les intervalles $\ii{]}{-\frac\pi2+k\pi}{\frac\pi4+k\pi}{]}$, $k\in\Z$.
+\end{itemize}
+\textbf{Attention :} pour la tangente, $-\frac\pi2$ et $\frac\pi2$ sont toujours exclus.
+
+\paragraph{Application 4 :} Résoudre dans l'intervalle indiqué.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $\cos x\leq-\frac{\sqrt3}{2}$ dans $\ii{]}{-\pi}{\pi}{]}$
+  \item $\sin x>\frac12$ dans $\ii{]}{-\pi}{\pi}{]}$
+  \item $\tan x\leq-\sqrt3$ dans $\ii{]}{-\frac\pi2}{\frac\pi2}{[}$
+  \item $2\cos^2x-\cos x\leq 0$ dans $\ii{]}{-\pi}{\pi}{]}$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Correction de l'application 4}
+\begin{center}
+\cercle[1.15]{%
+  \draw[dashed] (-0.866,-1.1)--(-0.866,1.1); \draw[red,line width=2.2pt] (150:1) arc (150:210:1);
+  \fill[red] (150:1) circle (2.2pt) (210:1) circle (2.2pt);
+  \node[left] at (143:1.12) {$\frac{5\pi}{6}$}; \node[left] at (217:1.1) {$-\frac{5\pi}{6}$};
+}{Question 1}\hfill
+\cercle[1.15]{%
+  \draw[dashed] (-1.1,0.5)--(1.1,0.5); \draw[red,line width=2.2pt] (30:1) arc (30:150:1);
+  \filldraw[red,fill=white,thick] (30:1) circle (2.2pt) (150:1) circle (2.2pt);
+  \node[right] at (30:1.08) {$\frac\pi6$}; \node[left] at (150:1.08) {$\frac{5\pi}{6}$};
+}{Question 2}\hfill
+\cercle[1.15]{%
+  \draw[dashed] (0,0)--(-60:1.3); \draw[red,line width=2.2pt] (-90:1) arc (-90:-60:1);
+  \fill[red] (-60:1) circle (2.2pt); \filldraw[red,fill=white,thick] (-90:1) circle (2.2pt);
+  \node[right] at (-56:1.08) {$-\frac\pi3$}; \node[left] at (-0.05,-1.2) {$-\frac\pi2$};
+}{Question 3}\hfill
+\cercle[1.15]{%
+  \draw[dashed] (0.5,-1.1)--(0.5,1.1); \draw[red,line width=2.2pt] (60:1) arc (60:90:1); \draw[red,line width=2.2pt] (-90:1) arc (-90:-60:1);
+  \fill[red] (60:1) circle (2.2pt) (90:1) circle (2.2pt) (-60:1) circle (2.2pt) (-90:1) circle (2.2pt);
+  \node[right] at (60:1.1) {$\frac\pi3$}; \node[left] at (-0.05,1.2) {$\frac\pi2$}; \node[right] at (-60:1.1) {$-\frac\pi3$}; \node[left] at (-0.05,-1.2) {$-\frac\pi2$};
+}{Question 4}
+\end{center}
+\begin{enumerate}
+  \item $-\frac{\sqrt3}{2}=\cos\frac{5\pi}{6}$. On garde l'arc situé à gauche : $S=\ii{]}{-\pi}{-\frac{5\pi}{6}}{]}\cup\ii{[}{\frac{5\pi}{6}}{\pi}{]}$.
+  \item $\frac12=\sin\frac\pi6=\sin\frac{5\pi}{6}$. On garde l'arc situé strictement au-dessus : $S=\ii{]}{\frac\pi6}{\frac{5\pi}{6}}{[}$.
+  \item $-\sqrt3=\tan\left(-\frac\pi3\right)$ et la fonction tangente est croissante sur $\ii{]}{-\frac\pi2}{\frac\pi2}{[}$ : $S=\ii{]}{-\frac\pi2}{-\frac\pi3}{]}$.
+  \item On factorise :
+  \[
+  \begin{aligned}
+  2\cos^2x-\cos x\leq 0&\iff\cos x(2\cos x-1)\leq 0\\
+  &\iff 0\leq\cos x\leq\frac12
+  \end{aligned}
+  \]
+  Donc $S=\ii{[}{-\frac\pi2}{-\frac\pi3}{]}\cup\ii{[}{\frac\pi3}{\frac\pi2}{]}$.
+\end{enumerate}
+
+\besoin{9cm}
+\section*{V. Résolution de problèmes}
+
+\paragraph{Application 5 :}
+\begin{enumerate}
+  \item \textbf{La grande roue.} La hauteur, en mètres, d'une nacelle d'une grande roue à l'instant $t$ (en minutes) est $h(t)=12-10\cos\left(\frac{\pi t}{3}\right)$, pour $0\leq t\leq 6$.
+  \begin{enumerate}
+    \item Quelle est la hauteur de la nacelle au départ ? Quelle est sa hauteur maximale et à quel instant est-elle atteinte ?
+    \item À quels instants la nacelle est-elle à $17$ m de hauteur ? Pendant combien de temps est-elle à $17$ m ou plus ?
+  \end{enumerate}
+  \item \textbf{Le rectangle d'aire maximale.} $M$ est un point du quart de cercle de centre $O$ et de rayon $10$ cm, et $OHMK$ est un rectangle (voir figure). On note $\theta$ une mesure en radians de l'angle $\widehat{HOM}$, avec $0<\theta<\frac\pi2$. Montrer que l'aire du rectangle est $50\sin 2\theta$, puis trouver $\theta$ pour que cette aire soit maximale.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62,>=latex,baseline=(current bounding box.south)]
+  \draw[thick] (0,2.4) circle (2); \fill (0,2.4) circle (2pt);
+  \foreach \a in {0,45,...,315} \draw[gray] (0,2.4)--+(\a:2);
+  \foreach \a in {0,45,...,315} \fill[blue!60] ($(0,2.4)+(\a:2)$) circle (4pt);
+  \fill[red] (0,0.4) circle (5pt); \draw[thick] (-1.1,0)--(0,2.4)--(1.1,0); \draw[thick] (-3,0)--(3,0);
+  \draw[->,red,thick] ($(0,2.4)+(-80:2.5)$) arc (-80:-35:2.5);
+  \node[below] at (0,-0.1) {sol};
+\end{tikzpicture}\hspace{2.5cm}
+\begin{tikzpicture}[scale=2.6,>=latex,baseline=(current bounding box.south)]
+  \fill[blue!10] (0,0) rectangle (0.8192,0.5736);
+  \draw[thick] (0,0)--(1,0) arc (0:90:1)--cycle;
+  \draw[blue,thick] (0.8192,0)--(35:1)--(0,0.5736); \draw[red,thick] (0,0)--(35:1);
+  \draw[->] (0.25,0) arc (0:35:0.25); \node at (17:0.35) {$\theta$};
+  \node[below left] at (0,0) {$O$}; \node[below] at (0.8192,0) {$H$}; \node[right] at (35:1.02) {$M$}; \node[left] at (0,0.5736) {$K$};
+  \node[red,above] at (0.36,0.28) {$10$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Correction de l'application 5}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item $h(0)=12-10\cos 0=2$ : la nacelle est à $2$ m au départ. Comme $\cos\left(\frac{\pi t}{3}\right)\geq -1$, on a $h(t)\leq 22$. Pour $0\leq t\leq 6$, on a $0\leq\frac{\pi t}{3}\leq 2\pi$, donc $\cos\left(\frac{\pi t}{3}\right)=-1\iff\frac{\pi t}{3}=\pi\iff t=3$. La hauteur maximale est $22$ m, atteinte au bout de $3$ minutes.
+    \item On résout $h(t)=17$, avec $0\leq\frac{\pi t}{3}\leq 2\pi$ :
+    \[
+    \begin{aligned}
+    12-10\cos\left(\frac{\pi t}{3}\right)=17&\iff\cos\left(\frac{\pi t}{3}\right)=-\frac12\\
+    &\iff\frac{\pi t}{3}=\frac{2\pi}{3}\ \text{ ou }\ \frac{\pi t}{3}=\frac{4\pi}{3}\\
+    &\iff t=2\ \text{ ou }\ t=4
+    \end{aligned}
+    \]
+    De même, $h(t)\geq 17\iff\cos\left(\frac{\pi t}{3}\right)\leq-\frac12\iff 2\leq t\leq 4$. La nacelle est à $17$ m aux instants $t=2$ et $t=4$ ; elle est à $17$ m ou plus pendant $2$ minutes.
+  \end{enumerate}
+  \item Dans le triangle $OHM$ rectangle en $H$, $OH=10\cos\theta$ et $HM=10\sin\theta$. L'aire est donc, en cm$^2$ :
+  \[
+  \begin{aligned}
+  OH\times HM&=100\cos\theta\sin\theta\\
+  &=50\times 2\sin\theta\cos\theta\\
+  &=50\sin 2\theta
+  \end{aligned}
+  \]
+  Comme $\sin 2\theta\leq 1$, l'aire est au plus égale à $50$. Pour $0<2\theta<\pi$, on a $\sin 2\theta=1\iff 2\theta=\frac\pi2\iff\theta=\frac\pi4$. L'aire est maximale pour $\theta=\frac\pi4$ et vaut $50$ cm$^2$ : le rectangle est alors un carré.
+\end{enumerate}
+\end{document}
