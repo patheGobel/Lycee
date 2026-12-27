@@ -1,0 +1,754 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{propriete}[1][Propriété]{colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=#1}
+\newtcolorbox{methode}{colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{correction}
+\newcommand{\correction}{\par\needspace{4\baselineskip}\medskip\refstepcounter{correction}%
+  \textbf{\textcolor{mygreen}{Correction de l'exercice d'application \thecorrection~:}}\par}
+\newcommand{\correctionactivite}{\par\needspace{4\baselineskip}\medskip
+  \textbf{\textcolor{mygreen}{Correction de l'activité~:}}\par}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+
+
+\newcommand{\Cb}[2]{C_{#1}^{#2}}   % parties à p éléments
+\newcommand{\Ar}[2]{A_{#1}^{#2}}   % suites à p éléments distincts
+\newcommand{\card}{\mathrm{card}\,}
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Probabilités}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin du chapitre, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item calculer la probabilité d'un événement lorsque les événements élémentaires sont
+        équiprobables ;
+  \item calculer la probabilité d'un événement dans le cas de non-équiprobabilité.
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Ensembles : intersection, réunion, complémentaire, cardinal.
+  \item Chapitre \og Dénombrement \fg{} de \( 1^{\text{ère}} \) L : suites à \( p \) éléments non
+        distincts (\( n^p \)), suites à \( p \) éléments distincts (\( \Ar np \)), parties à \( p \)
+        éléments (\( \Cb np \)).
+  \item Calcul avec les fractions et les pourcentages.
+\end{itemize}
+
+\section*{Durée}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Séance} & \textbf{Contenu (6 heures)} \\ \hline
+1 h & Activité ; vocabulaire des événements \\ \hline
+1 h & Probabilité d'un événement ; propriétés \\ \hline
+2 h & Équiprobabilité ; lien avec le dénombrement \\ \hline
+1 h & Non-équiprobabilité \\ \hline
+1 h & Exercices de renforcement \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Activité d'introduction}
+On lance un dé équilibré à 6 faces, numérotées de 1 à 6, et on lit le numéro obtenu.
+\begin{enumerate}
+  \item Peut-on prévoir le résultat ? Quels sont les résultats possibles ?
+  \item Awa gagne si le numéro est pair. Modou gagne si le numéro est supérieur ou égal à 5. Donner les
+        résultats favorables à chacun.
+  \item Qui a le plus de chances de gagner ? Exprimer la chance de chacun par une fraction.
+\end{enumerate}
+
+\correctionactivite
+\begin{enumerate}
+  \item On ne peut pas prévoir le résultat. Les résultats possibles sont 1 ; 2 ; 3 ; 4 ; 5 ; 6.
+  \item Awa gagne avec 2 ; 4 ; 6. Modou gagne avec 5 ; 6.
+  \item Awa a 3 chances sur 6, soit \( \frac36=\frac12 \). Modou a 2 chances sur 6, soit
+        \( \frac26=\frac13 \). Awa a le plus de chances de gagner.
+\end{enumerate}
+
+%=========================================================
+\partie{I. Vocabulaire}
+%=========================================================
+
+\souspartie{1. Expérience aléatoire et événements}
+\begin{propriete}[Définitions]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Une expérience est \textbf{aléatoire} si on connaît tous les résultats possibles, sans pouvoir
+        prévoir lequel se produira.
+  \item L'\textbf{univers}, noté \( \Omega \), est l'ensemble de tous les résultats possibles. Chaque
+        résultat est une \textbf{éventualité}.
+  \item Un \textbf{événement} est une partie de \( \Omega \). Il est \textbf{réalisé} si le résultat
+        obtenu lui appartient.
+  \item Un événement \textbf{élémentaire} contient une seule éventualité.
+  \item \( \Omega \) est l'événement \textbf{certain} ; \( \varnothing \) est l'événement
+        \textbf{impossible}.
+\end{itemize}
+\end{propriete}
+
+\souspartie{2. Opérations sur les événements}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|l|l|}
+\hline
+\textbf{Notation} & \textbf{Lecture} & \textbf{Signification} \\ \hline
+\( A\cap B \) & \( A \) et \( B \) & les deux événements sont réalisés \\ \hline
+\( A\cup B \) & \( A \) ou \( B \) & au moins un des deux est réalisé \\ \hline
+\( \overline A \) & contraire de \( A \) & \( A \) n'est pas réalisé \\ \hline
+\( A\cap B=\varnothing \) & \( A \) et \( B \) incompatibles & ils ne peuvent pas être réalisés ensemble \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+    \clip (0,0) circle (1); \fill[myblue!35] (1.1,0) circle (1);
+  \end{scope}
+  \draw (-1.5,-1.3) rectangle (2.6,1.3); \draw[thick] (0,0) circle (1); \draw[thick] (1.1,0) circle (1);
+  \node at (-0.5,0) {$A$}; \node at (1.6,0) {$B$}; \node at (0.55,-1.75) {$A\cap B$};
+  \begin{scope}[xshift=5.6cm]
+    \fill[myblue!35] (0,0) circle (1); \fill[myblue!35] (1.1,0) circle (1);
+    \draw (-1.5,-1.3) rectangle (2.6,1.3); \draw[thick] (0,0) circle (1); \draw[thick] (1.1,0) circle (1);
+    \node at (-0.5,0) {$A$}; \node at (1.6,0) {$B$}; \node at (0.55,-1.75) {$A\cup B$};
+  \end{scope}
+  \begin{scope}[xshift=11.2cm]
+    \fill[myblue!35] (-1.5,-1.3) rectangle (2.6,1.3); \fill[white] (0.55,0) circle (1);
+    \draw (-1.5,-1.3) rectangle (2.6,1.3); \draw[thick] (0.55,0) circle (1);
+    \node at (0.55,0) {$A$}; \node at (0.55,-1.75) {$\overline A$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exemple On lance un dé : \( \Omega=\{1\,;2\,;3\,;4\,;5\,;6\} \). On considère \( A \) : \og le numéro est
+pair \fg{} et \( B \) : \og le numéro est supérieur ou égal à 5 \fg{}.
+\begin{itemize}[label=$\bullet$]
+  \item \( A=\{2\,;4\,;6\} \) et \( B=\{5\,;6\} \).
+  \item \( A\cap B=\{6\} \) ; \quad \( A\cup B=\{2\,;4\,;5\,;6\} \) ; \quad
+        \( \overline A=\{1\,;3\,;5\} \).
+  \item Avec \( C=\{1\,;3\} \), \( A\cap C=\varnothing \) : \( A \) et \( C \) sont incompatibles.
+\end{itemize}
+
+\exerciceapp Un sac contient 10 jetons numérotés de 1 à 10. On tire un jeton au hasard. On considère
+\( A \) : \og le numéro est un multiple de 3 \fg{}, \( B \) : \og le numéro est strictement supérieur
+à 6 \fg{} et \( C \) : \og le numéro est un multiple de 5 \fg{}.
+\begin{enumerate}
+  \item Écrire \( \Omega \), \( A \), \( B \) et \( C \).
+  \item Déterminer \( A\cap B \), \( A\cup B \) et \( \overline A \).
+  \item \( A \) et \( C \) sont-ils incompatibles ?
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( \Omega=\{1\,;2\,;3\,;4\,;5\,;6\,;7\,;8\,;9\,;10\} \) ; \( A=\{3\,;6\,;9\} \) ;
+        \( B=\{7\,;8\,;9\,;10\} \) ; \( C=\{5\,;10\} \).
+  \item \( A\cap B=\{9\} \) ; \( A\cup B=\{3\,;6\,;7\,;8\,;9\,;10\} \) ;
+        \( \overline A=\{1\,;2\,;4\,;5\,;7\,;8\,;10\} \).
+  \item \( A\cap C=\varnothing \), donc \( A \) et \( C \) sont incompatibles.
+\end{enumerate}
+
+%=========================================================
+\partie{II. Probabilité d'un événement}
+%=========================================================
+\begin{propriete}[Définition]
+À chaque éventualité, on associe un nombre positif, appelé sa \textbf{probabilité}. La somme de toutes
+ces probabilités est égale à \textbf{1}.
+
+La probabilité d'un événement \( A \), notée \( p(A) \), est la \textbf{somme} des probabilités des
+éventualités qui le composent.
+\end{propriete}
+
+\begin{propriete}[Propriétés]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \( 0\leq p(A)\leq1 \) ; \quad \( p(\Omega)=1 \) ; \quad \( p(\varnothing)=0 \).
+  \item \textbf{Contraire :} \( p(\overline A)=1-p(A) \).
+  \item \textbf{Réunion :} \( p(A\cup B)=p(A)+p(B)-p(A\cap B) \).
+  \item Si \( A \) et \( B \) sont \textbf{incompatibles} : \( p(A\cup B)=p(A)+p(B) \).
+\end{itemize}
+\end{propriete}
+
+\begin{attention}
+Une probabilité n'est jamais négative et ne dépasse jamais 1. Si on trouve \( \frac53 \) ou \( -0{,}2 \),
+il y a une erreur.
+\end{attention}
+
+\exemple On donne \( p(A)=0{,}6 \), \( p(B)=0{,}5 \) et \( p(A\cap B)=0{,}3 \).
+\[
+\begin{aligned}
+p(\overline A) &= 1-p(A)\\
+               &= 1-0{,}6\\
+               &= 0{,}4
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+p(A\cup B) &= p(A)+p(B)-p(A\cap B)\\
+           &= 0{,}6+0{,}5-0{,}3\\
+           &= 0{,}8
+\end{aligned}
+\]
+
+\exerciceapp On donne \( p(A)=\frac12 \), \( p(B)=\frac13 \) et \( p(A\cup B)=\frac34 \).
+\begin{enumerate}
+  \item Calculer \( p(\overline B) \).
+  \item Calculer \( p(A\cap B) \). \( A \) et \( B \) sont-ils incompatibles ?
+  \item Calculer la probabilité que ni \( A \) ni \( B \) ne soit réalisé.
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( p(\overline B)=1-\frac13=\frac23 \).
+  \item On utilise la formule de la réunion :
+\[
+\begin{aligned}
+p(A\cap B) &= p(A)+p(B)-p(A\cup B)\\
+           &= \frac12+\frac13-\frac34\\
+           &= \frac{6+4-9}{12}\\
+           &= \frac{1}{12}
+\end{aligned}
+\]
+        \( p(A\cap B)\neq0 \), donc \( A \) et \( B \) ne sont pas incompatibles.
+  \item C'est le contraire de \( A\cup B \) : \( 1-\frac34=\frac14 \).
+\end{enumerate}
+
+%=========================================================
+\partie{III. Cas d'équiprobabilité}
+%=========================================================
+
+\souspartie{1. Formule}
+\begin{propriete}
+Les événements élémentaires sont \textbf{équiprobables} lorsqu'ils ont tous la même probabilité. Dans ce
+cas :
+\[ p(A)=\frac{\card A}{\card\Omega}
+       =\frac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}} \]
+\end{propriete}
+
+\textbf{Comment reconnaître l'équiprobabilité ?} L'énoncé contient des mots comme : \og dé équilibré \fg{},
+\og pièce non truquée \fg{}, \og au hasard \fg{}, \og boules indiscernables au toucher \fg{}, \og cartes
+bien battues \fg{}.
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On vérifie qu'il y a équiprobabilité.
+  \item On compte tous les cas possibles : \( \card\Omega \).
+  \item On compte les cas favorables à \( A \) : \( \card A \).
+  \item On calcule le quotient et on simplifie.
+\end{enumerate}
+\end{methode}
+
+\needspace{8cm}
+\souspartie{2. Compter avec un tableau ou un arbre}
+\exemple On lance deux dés équilibrés, un rouge et un bleu, et on calcule la somme des numéros.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textcolor{myred}{rouge} \( \backslash \) \textcolor{myblue}{bleu} & \textbf1 & \textbf2 & \textbf3 & \textbf4 & \textbf5 & \textbf6 \\ \hline
+\textbf1 & 2 & 3 & 4 & 5 & 6 & \textcolor{myred}{\textbf7} \\ \hline
+\textbf2 & 3 & 4 & 5 & 6 & \textcolor{myred}{\textbf7} & 8 \\ \hline
+\textbf3 & 4 & 5 & 6 & \textcolor{myred}{\textbf7} & 8 & 9 \\ \hline
+\textbf4 & 5 & 6 & \textcolor{myred}{\textbf7} & 8 & 9 & 10 \\ \hline
+\textbf5 & 6 & \textcolor{myred}{\textbf7} & 8 & 9 & 10 & 11 \\ \hline
+\textbf6 & \textcolor{myred}{\textbf7} & 8 & 9 & 10 & 11 & 12 \\ \hline
+\end{tabular}
+\end{center}
+Il y a \( 6\times6=36 \) cas possibles, tous équiprobables.
+\begin{itemize}[label=$\bullet$]
+  \item \( A \) : \og la somme est 7 \fg{}. Il y a 6 cas favorables :
+        \( p(A)=\frac{6}{36}=\frac16 \).
+  \item \( B \) : \og la somme est au moins 11 \fg{}. Il y a 3 cas favorables (11 ; 11 ; 12) :
+        \( p(B)=\frac{3}{36}=\frac{1}{12} \).
+\end{itemize}
+
+\exemple On lance trois fois une pièce non truquée. On note P pour pile et F pour face.
+\begin{center}
+\begin{tikzpicture}[grow=right,level distance=2.4cm,
+  level 1/.style={sibling distance=2.6cm},level 2/.style={sibling distance=1.3cm},
+  level 3/.style={sibling distance=0.65cm},every node/.style={font=\small}]
+\node{}
+  child{node{F} child{node{F} child{node{F \ \ (FFF)}} child{node{P \ \ (FFP)}}}
+                child{node{P} child{node{F \ \ (FPF)}} child{node{P \ \ (FPP)}}}}
+  child{node{P} child{node{F} child{node{F \ \ (PFF)}} child{node{P \ \ (PFP)}}}
+                child{node{P} child{node{F \ \ (PPF)}} child{node{P \ \ (PPP)}}}};
+\end{tikzpicture}
+\end{center}
+Il y a \( 2^3=8 \) cas possibles, tous équiprobables.
+\begin{itemize}[label=$\bullet$]
+  \item \( A \) : \og obtenir exactement deux fois pile \fg{}. \( A=\{\text{PPF}\,;\text{PFP}\,;\text{FPP}\} \),
+        donc \( p(A)=\frac38 \).
+  \item \( B \) : \og obtenir au moins une fois pile \fg{}. Le contraire est \( \overline B=\{\text{FFF}\} \),
+        donc \( p(B)=1-\frac18=\frac78 \).
+\end{itemize}
+
+\begin{attention}
+Pour un événement avec \og \textbf{au moins un} \fg{}, il est souvent plus simple de passer par
+l'événement contraire : \og aucun \fg{}.
+\end{attention}
+
+\exerciceapp Dans une classe de 40 élèves, on a relevé ceux qui jouent au football :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|}
+\hline
+ & \textbf{Filles} & \textbf{Garçons} & \textbf{Total} \\ \hline
+\textbf{Football} & 6 & 12 & 18 \\ \hline
+\textbf{Pas de football} & 18 & 4 & 22 \\ \hline
+\textbf{Total} & 24 & 16 & 40 \\ \hline
+\end{tabular}
+\end{center}
+On choisit un élève au hasard. On note \( F \) : \og c'est une fille \fg{} et \( S \) : \og l'élève joue au
+football \fg{}. Calculer \( p(F) \), \( p(S) \), \( p(F\cap S) \), puis \( p(F\cup S) \).
+
+\correction
+L'élève est choisi au hasard : il y a équiprobabilité et \( \card\Omega=40 \).
+\begin{enumerate}[label=$\bullet$]
+  \item \( p(F)=\frac{24}{40}=\frac35 \) ; \quad \( p(S)=\frac{18}{40}=\frac{9}{20} \) ; \quad
+        \( p(F\cap S)=\frac{6}{40}=\frac{3}{20} \).
+  \item On utilise la formule de la réunion :
+\[
+\begin{aligned}
+p(F\cup S) &= p(F)+p(S)-p(F\cap S)\\
+           &= \frac{24}{40}+\frac{18}{40}-\frac{6}{40}\\
+           &= \frac{36}{40}\\
+           &= \frac{9}{10}
+\end{aligned}
+\]
+\end{enumerate}
+
+\needspace{11cm}
+\souspartie{3. Compter avec le dénombrement}
+En \( 1^{\text{ère}} \) L, on a appris à \textbf{compter} les possibilités sans les écrire toutes. En
+probabilités, on s'en sert \textbf{deux fois} : pour calculer \( \card\Omega \), puis \( \card A \).
+
+\textbf{Rappel :} on choisit \( p \) éléments parmi \( n \), et on se pose les deux questions.
+\begin{center}
+\begin{tikzpicture}[>=stealth,
+  q/.style={draw=myred,thick,rounded corners,fill=white,align=center,inner sep=5pt},
+  r/.style={draw=myblue,thick,fill=white,align=center,inner sep=5pt,font=\small}]
+\node[q] (a) at (0,0) {\textbf{L'ordre compte-t-il ?}};
+\node[q] (b) at (-3.6,-1.8) {\textbf{Peut-on répéter ?}};
+\node[r] (c) at (5.2,-4.7) {Partie à $p$ éléments\\ (tirage \textbf{simultané})\\[0.1cm] $\Cb{n}{p}$};
+\node[r] (d) at (-6.6,-4.7) {Suite à $p$ éléments\\ non distincts\\ (successif \textbf{avec} remise)\\[0.1cm] $n^p$};
+\node[r] (e) at (-0.6,-4.7) {Suite à $p$ éléments\\ distincts\\ (successif \textbf{sans} remise)\\[0.1cm] $\Ar{n}{p}$};
+\draw[->,thick] (a) -- node[left=6pt] {oui} (b);
+\draw[->,thick] (a) -- node[above right] {non} (c);
+\draw[->,thick] (b) -- node[left=4pt] {oui} (d);
+\draw[->,thick] (b) -- node[right=4pt] {non} (e);
+\end{tikzpicture}
+\end{center}
+
+\exemple \textbf{Du dénombrement à la probabilité.} On choisit au hasard un comité de 4 personnes parmi
+6 femmes et 3 hommes. Quelle est la probabilité de l'événement \( A \) : \og le comité compte exactement
+3 femmes et 1 homme \fg{} ?
+
+L'ordre ne compte pas : un comité est une partie à 4 éléments.
+\begin{itemize}[label=$\bullet$]
+  \item Nombre de comités possibles :
+        \( \card\Omega=\Cb94=\frac{9\times8\times7\times6}{4\times3\times2\times1}=126 \).
+  \item Nombre de comités favorables : \( \card A=\Cb63\times\Cb31=20\times3=60 \).
+\end{itemize}
+Le choix se fait au hasard, donc il y a équiprobabilité :
+\( p(A)=\frac{60}{126}=\frac{10}{21} \).
+
+\exemple Une urne contient 5 boules rouges et 3 boules vertes, indiscernables au toucher. On tire
+\textbf{simultanément} 2 boules.
+
+Le tirage est simultané, donc c'est une partie à 2 éléments :
+\( \card\Omega=\Cb82=\frac{8\times7}{2\times1}=28 \). Tous les tirages sont équiprobables.
+\begin{itemize}[label=$\bullet$]
+  \item \( A \) : \og tirer 2 boules rouges \fg{}. \( \card A=\Cb52=10 \), donc
+        \( p(A)=\frac{10}{28}=\frac{5}{14} \).
+  \item \( B \) : \og tirer une boule de chaque couleur \fg{}.
+        \( \card B=\Cb51\times\Cb31=5\times3=15 \), donc \( p(B)=\frac{15}{28} \).
+  \item \( C \) : \og tirer au moins une boule verte \fg{}. C'est le contraire de \( A \) :
+        \( p(C)=1-\frac{5}{14}=\frac{9}{14} \).
+\end{itemize}
+
+\exemple Avec la même urne, on tire \textbf{successivement} 2 boules. Calculons la probabilité de \( A \) :
+\og tirer 2 boules rouges \fg{}.
+\begin{itemize}[label=$\bullet$]
+  \item \textbf{Avec remise} (éléments non distincts) : \( \card\Omega=8^2=64 \) et \( \card A=5^2=25 \), donc
+        \( p(A)=\frac{25}{64} \).
+  \item \textbf{Sans remise} (éléments distincts) : \( \card\Omega=\Ar82=8\times7=56 \) et \( \card A=\Ar52=5\times4=20 \), donc
+        \( p(A)=\frac{20}{56}=\frac{5}{14} \).
+\end{itemize}
+
+\exerciceapp Un sac contient 4 boules blanches et 6 boules noires, indiscernables au toucher. On tire
+simultanément 3 boules. Calculer la probabilité de chaque événement :
+\begin{enumerate}
+  \item \( A \) : \og tirer 3 boules noires \fg{}
+  \item \( B \) : \og tirer exactement une boule blanche \fg{}
+  \item \( C \) : \og tirer au moins une boule blanche \fg{}
+\end{enumerate}
+
+\correction
+Les boules sont indiscernables : il y a équiprobabilité. Le tirage est simultané (partie à 3 éléments), donc
+\( \card\Omega=\Cb{10}{3}=\frac{10\times9\times8}{3\times2\times1}=120 \).
+\begin{enumerate}
+  \item \( \card A=\Cb63=20 \), donc \( p(A)=\frac{20}{120}=\frac16 \).
+  \item On tire 1 blanche et 2 noires : \( \card B=\Cb41\times\Cb62=4\times15=60 \), donc
+        \( p(B)=\frac{60}{120}=\frac12 \).
+  \item \( C \) est le contraire de \( A \) : \( p(C)=1-\frac16=\frac56 \).
+\end{enumerate}
+
+\exerciceapp Un club compte 4 filles et 3 garçons. On tire au sort un président, puis un secrétaire,
+parmi les autres membres. Calculer la probabilité de chaque événement :
+\begin{enumerate}
+  \item \( A \) : \og les deux responsables sont des filles \fg{}
+  \item \( B \) : \og le président est une fille et le secrétaire est un garçon \fg{}
+  \item \( D \) : \og les deux responsables sont de sexes différents \fg{}
+\end{enumerate}
+
+\correction
+L'ordre compte et une personne ne peut pas être choisie deux fois : c'est une suite à 2 éléments distincts,
+donc \( \card\Omega=\Ar72=7\times6=42 \).
+\begin{enumerate}
+  \item \( \card A=\Ar42=4\times3=12 \), donc \( p(A)=\frac{12}{42}=\frac27 \).
+  \item \( \card B=4\times3=12 \), donc \( p(B)=\frac{12}{42}=\frac27 \).
+  \item Le président est une fille et le secrétaire un garçon, ou l'inverse :
+        \( \card D=4\times3+3\times4=24 \), donc \( p(D)=\frac{24}{42}=\frac47 \).
+\end{enumerate}
+
+%=========================================================
+\partie{IV. Cas de non-équiprobabilité}
+%=========================================================
+Quand un dé est \textbf{truqué}, ou quand les résultats n'ont pas tous la même chance de se produire, on ne
+peut \textbf{plus} utiliser la formule \( \frac{\card A}{\card\Omega} \).
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On écrit la probabilité de chaque éventualité, avec une inconnue si nécessaire.
+  \item On utilise le fait que la \textbf{somme} de toutes les probabilités est égale à 1.
+  \item On calcule \( p(A) \) en \textbf{additionnant} les probabilités des éventualités de \( A \).
+\end{enumerate}
+\end{methode}
+
+\exemple On fait tourner la roue ci-dessous. La probabilité d'une couleur est égale à la part qu'elle
+occupe.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \fill[red!55] (0,0) -- (90:1.6) arc (90:270:1.6) -- cycle;
+  \fill[blue!40] (0,0) -- (270:1.6) arc (270:378:1.6) -- cycle;
+  \fill[green!50!black!45] (0,0) -- (18:1.6) arc (18:90:1.6) -- cycle;
+  \draw[thick] (0,0) circle (1.6) (0,0)--(90:1.6) (0,0)--(270:1.6) (0,0)--(18:1.6);
+  \node[font=\small,align=center] at (180:0.85) {rouge\\50 \%};
+  \node[font=\small,align=center] at (324:0.95) {bleu\\30 \%};
+  \node[font=\small,align=center] at (54:0.98) {vert\\20 \%};
+\end{tikzpicture}
+\end{center}
+Il y a 3 résultats possibles, mais ils ne sont pas équiprobables : \( p(\text{rouge})=0{,}5 \) et non
+\( \frac13 \).
+\begin{itemize}[label=$\bullet$]
+  \item On vérifie : \( 0{,}5+0{,}3+0{,}2=1 \).
+  \item La probabilité d'obtenir rouge ou vert est \( 0{,}5+0{,}2=0{,}7 \).
+\end{itemize}
+
+\exemple Un dé est truqué : le 6 a deux fois plus de chances de sortir que chacun des autres numéros.
+Calculons la probabilité d'obtenir un numéro pair.
+
+On note \( x \) la probabilité de 1. Alors \( p_1=p_2=p_3=p_4=p_5=x \) et \( p_6=2x \).
+\[
+\begin{aligned}
+p_1+p_2+p_3+p_4+p_5+p_6 &= 1\\
+5x+2x &= 1\\
+x &= \frac17
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+p(\text{pair}) &= p_2+p_4+p_6\\
+               &= \frac17+\frac17+\frac27\\
+               &= \frac47
+\end{aligned}
+\]
+Avec un dé équilibré, on aurait trouvé \( \frac12 \).
+
+\exerciceapp Une pièce est truquée : pile a trois fois plus de chances de sortir que face. Calculer la
+probabilité de chaque côté.
+On pourra noter \( x \) la probabilité de face.
+
+\correction
+On note \( p(F)=x \) et \( p(P)=3x \).
+\begin{enumerate}[label=$\bullet$]
+  \item La somme est égale à 1 :
+\[
+\begin{aligned}
+x+3x &= 1\\
+4x &= 1\\
+x &= \frac14
+\end{aligned}
+\]
+  \item Donc \( p(F)=\frac14 \) et \( p(P)=\frac34 \).
+\end{enumerate}
+
+\exerciceapp On lance un dé truqué. Les probabilités sont données par le tableau :
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\textbf{Numéro} & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+\textbf{Probabilité} & 0,1 & 0,2 & 0,1 & \( x \) & \( 2x \) & \( x \) \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Calculer \( x \).
+  \item Calculer la probabilité de \( A \) : \og le numéro est pair \fg{} et de \( B \) : \og le numéro est
+        supérieur ou égal à 5 \fg{}.
+  \item Calculer \( p(A\cap B) \) et \( p(A\cup B) \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item La somme est égale à 1 :
+\[
+\begin{aligned}
+0{,}1+0{,}2+0{,}1+x+2x+x &= 1\\
+0{,}4+4x &= 1\\
+4x &= 0{,}6\\
+x &= 0{,}15
+\end{aligned}
+\]
+        Donc \( p_4=0{,}15 \), \( p_5=0{,}3 \) et \( p_6=0{,}15 \).
+  \item \( p(A)=p_2+p_4+p_6=0{,}2+0{,}15+0{,}15=0{,}5 \) \quad et \quad
+        \( p(B)=p_5+p_6=0{,}3+0{,}15=0{,}45 \).
+  \item \( A\cap B=\{6\} \), donc \( p(A\cap B)=0{,}15 \).
+\[
+\begin{aligned}
+p(A\cup B) &= p(A)+p(B)-p(A\cap B)\\
+           &= 0{,}5+0{,}45-0{,}15\\
+           &= 0{,}8
+\end{aligned}
+\]
+\end{enumerate}
+
+\begin{bilan}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|}
+\hline
+ & \textbf{Équiprobabilité} & \textbf{Non-équiprobabilité} \\ \hline
+\textbf{Indices} & équilibré, au hasard, indiscernables & truqué, tableau de probabilités \\ \hline
+\textbf{Calcul} & \( p(A)=\dfrac{\card A}{\card\Omega} \) & somme des probabilités dans \( A \) \\[5pt] \hline
+\textbf{On doit} & compter les cas & vérifier que la somme totale est 1 \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Dans tous les cas :} \( p(\overline A)=1-p(A) \) \quad et \quad
+\( p(A\cup B)=p(A)+p(B)-p(A\cap B) \).
+\end{bilan}
+
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice On tire au hasard une carte d'un jeu de 32 cartes. Ce jeu contient 4 couleurs (cœur, carreau,
+trèfle, pique) de 8 cartes chacune, dont un roi. Calculer la probabilité d'obtenir :
+\begin{enumerate}
+  \item un roi ;
+  \item un cœur ;
+  \item un roi ou un cœur ;
+  \item ni un roi ni un cœur.
+\end{enumerate}
+
+\exercice Une urne contient 3 boules rouges, 4 boules bleues et 2 boules vertes, indiscernables au
+toucher. On tire simultanément 2 boules. Calculer la probabilité d'obtenir :
+\begin{enumerate}
+  \item deux boules de la même couleur ;
+  \item deux boules de couleurs différentes ;
+  \item au moins une boule rouge.
+\end{enumerate}
+
+\exercice \textit{(suite de l'exercice de synthèse du chapitre \og Dénombrement \fg{})} Le code d'un
+téléphone est formé de 4 chiffres, choisis au hasard parmi les chiffres de 0 à 9.
+\begin{enumerate}
+  \item Combien y a-t-il de codes possibles ?
+  \item Calculer la probabilité que les 4 chiffres soient tous différents.
+  \item En déduire la probabilité qu'au moins un chiffre soit répété.
+  \item Calculer la probabilité que le code se termine par un chiffre pair.
+\end{enumerate}
+
+\exercice Un dé est truqué : 1, 2 et 3 ont la même probabilité \( x \) ; 4, 5 et 6 ont chacun la
+probabilité \( 2x \).
+\begin{enumerate}
+  \item Calculer \( x \).
+  \item Calculer la probabilité d'obtenir un numéro pair.
+  \item Calculer la probabilité d'obtenir un numéro supérieur ou égal à 4.
+\end{enumerate}
+
+\exercice Dans un lycée de 600 élèves, 45\,\% viennent en taxi, 30\,\% en moto, 15\,\% à pied et les autres
+à vélo. On choisit un élève au hasard et on regarde son moyen de transport.
+\begin{enumerate}
+  \item Calculer la probabilité que l'élève vienne à vélo.
+  \item Les quatre moyens de transport sont-ils équiprobables ?
+  \item Calculer la probabilité que l'élève vienne en taxi ou en moto.
+  \item Calculer la probabilité qu'il ne vienne pas en moto.
+  \item Combien d'élèves viennent à pied ?
+\end{enumerate}
+
+%=========================================================
+% CORRIGÉ DES EXERCICES DE RENFORCEMENT : supprimer d'ici jusqu'à
+% \end{document} (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé des exercices de renforcement}}}
+\end{center}
+
+\souspartie{Exercice 1}
+La carte est tirée au hasard : il y a équiprobabilité et \( \card\Omega=32 \). On note \( R \) : \og obtenir
+un roi \fg{} et \( C \) : \og obtenir un cœur \fg{}.
+\begin{enumerate}
+  \item \( p(R)=\frac{4}{32}=\frac18 \).
+  \item \( p(C)=\frac{8}{32}=\frac14 \).
+  \item Une seule carte est à la fois un roi et un cœur : le roi de cœur. Donc
+        \( p(R\cap C)=\frac{1}{32} \).
+\[
+\begin{aligned}
+p(R\cup C) &= p(R)+p(C)-p(R\cap C)\\
+           &= \frac{4}{32}+\frac{8}{32}-\frac{1}{32}\\
+           &= \frac{11}{32}
+\end{aligned}
+\]
+  \item C'est le contraire de \( R\cup C \) : \( 1-\frac{11}{32}=\frac{21}{32} \).
+\end{enumerate}
+
+\souspartie{Exercice 2}
+Il y a 9 boules et équiprobabilité : \( \card\Omega=\Cb92=\frac{9\times8}{2\times1}=36 \).
+\begin{enumerate}
+  \item Deux rouges, deux bleues ou deux vertes : \( \Cb32+\Cb42+\Cb22=3+6+1=10 \) cas. La probabilité est
+        \( \frac{10}{36}=\frac{5}{18} \).
+  \item C'est l'événement contraire : \( 1-\frac{5}{18}=\frac{13}{18} \).
+  \item Le contraire est \og aucune boule rouge \fg{} : on tire 2 boules parmi les 6 autres, soit
+        \( \Cb62=15 \) cas.
+\[
+\begin{aligned}
+p &= 1-\frac{15}{36}\\
+  &= \frac{21}{36}\\
+  &= \frac{7}{12}
+\end{aligned}
+\]
+\end{enumerate}
+
+\souspartie{Exercice 3}
+\begin{enumerate}
+  \item L'ordre compte et la répétition est permise (suite à 4 éléments non distincts) :
+        \( \card\Omega=10^4=10\,000 \) codes, tous équiprobables.
+  \item Les chiffres sont différents (suite à 4 éléments distincts) :
+        \( \Ar{10}{4}=10\times9\times8\times7=5\,040 \) codes. La probabilité est
+        \( \frac{5\,040}{10\,000}=0{,}504 \).
+  \item C'est l'événement contraire : \( 1-0{,}504=0{,}496 \).
+  \item Il y a 10 choix pour chacun des trois premiers chiffres et 5 choix pour le dernier :
+        \( 10^3\times5=5\,000 \) codes. La probabilité est \( \frac{5\,000}{10\,000}=\frac12 \).
+\end{enumerate}
+
+\souspartie{Exercice 4}
+\begin{enumerate}
+  \item La somme est égale à 1 :
+\[
+\begin{aligned}
+3x+3\times2x &= 1\\
+9x &= 1\\
+x &= \frac19
+\end{aligned}
+\]
+        Donc \( p_1=p_2=p_3=\frac19 \) et \( p_4=p_5=p_6=\frac29 \).
+  \item \( p(\text{pair})=p_2+p_4+p_6=\frac19+\frac29+\frac29=\frac59 \).
+  \item \( p_4+p_5+p_6=\frac69=\frac23 \).
+\end{enumerate}
+
+\souspartie{Exercice 5}
+\begin{enumerate}
+  \item La somme des probabilités est 1 : \( 1-(0{,}45+0{,}30+0{,}15)=0{,}10 \).
+  \item Non : les probabilités 0,45 ; 0,30 ; 0,15 et 0,10 sont différentes.
+  \item Les deux événements sont incompatibles : \( 0{,}45+0{,}30=0{,}75 \).
+  \item C'est l'événement contraire : \( 1-0{,}30=0{,}70 \).
+  \item \( 600\times0{,}15=90 \) élèves viennent à pied.
+\end{enumerate}
+
+\end{document}
