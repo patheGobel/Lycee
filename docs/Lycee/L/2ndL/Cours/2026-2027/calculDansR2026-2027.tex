@@ -1,0 +1,696 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe de seconde}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+\newif\ifcorrige
+\corrigetrue      % remplacer par \corrigefalse pour la version élève
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C1 : Calculs dans $\mathbb{R}$}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\et}{\quad\text{et}\quad}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\newtcolorbox{cadre}[3][breakable]{enhanced,#1,colback=#2!5,colframe=#2,
+  fonttitle=\bfseries,title={#3},boxrule=0.7pt,arc=2pt,before skip=8pt,after skip=8pt}
+\newenvironment{definition}{\begin{cadre}{vert}{Définition}}{\end{cadre}}
+\newenvironment{propriete}{\begin{cadre}{vert}{Propriété}}{\end{cadre}}
+\newenvironment{methode}{\begin{cadre}{orangec}{Méthode}}{\end{cadre}}
+\newenvironment{attention}{\begin{cadre}{red!75!black}{Attention}}{\end{cadre}}
+\newcounter{exo}
+\newenvironment{exercice}{\refstepcounter{exo}\begin{cadre}[unbreakable]{orangec}{Exercice d'application \theexo}}{\end{cadre}}
+\newcommand{\exemple}{\par\medskip\textbf{\textcolor{vert}{Exemple.}}\ }
+\newcommand{\cor}[1]{\par\needspace{5\baselineskip}\medskip\textbf{\textcolor{orangec}{Exercice #1.}}\ }
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\LARGE\bfseries Chapitre 1 : Calculs dans $\mathbb{R}$}\\[3pt]
+Durée : 9 heures
+\end{tcolorbox}
+
+\begin{cadre}{vert}{Objectifs : à la fin du chapitre, l'élève doit être capable de}
+\begin{enumerate}[nosep]
+\item utiliser les égalités remarquables pour développer et réduire une expression ;
+\item factoriser une expression ;
+\item résoudre les équations $\abs{ax+b}=\abs{cx+d}$ et les inéquations $\abs{x}\le a$ et $\abs{x}\ge a$ ;
+\item simplifier une expression contenant des radicaux ;
+\item résoudre une équation à une inconnue ;
+\item résoudre une inéquation et un système d'inéquations à une inconnue ;
+\item traduire un problème de la vie courante en équation du premier degré et le résoudre ;
+\item traduire un problème de la vie courante en inéquation du premier degré et le résoudre.
+\end{enumerate}
+\end{cadre}
+
+%=====================================================
+\section{Développer et réduire}
+
+\begin{definition}
+\textbf{Développer} un produit, c'est l'écrire sous la forme d'une somme.\\
+\textbf{Réduire} une somme, c'est regrouper les termes de même degré.
+\end{definition}
+
+\begin{propriete}
+Pour tous réels $a$, $b$, $c$, $d$ et $k$ :
+\[k(a+b)=ka+kb \qquad\qquad (a+b)(c+d)=ac+ad+bc+bd\]
+\textbf{Égalités remarquables :}
+\[\begin{aligned}
+(a+b)^2&=a^2+2ab+b^2\\
+(a-b)^2&=a^2-2ab+b^2\\
+(a-b)(a+b)&=a^2-b^2
+\end{aligned}\]
+\end{propriete}
+
+\exemple Développer et réduire $A=(3x+5)^2$, $B=(2x-7)^2$, $C=(4x-3)(4x+3)$ et $D=(x+2)^2-(2x-1)(x+3)$.
+\[\begin{aligned}
+A&=(3x)^2+2\times 3x\times 5+5^2\\
+ &=9x^2+30x+25
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+B&=(2x)^2-2\times 2x\times 7+7^2\\
+ &=4x^2-28x+49
+\end{aligned}\]
+\[\begin{aligned}
+C&=(4x)^2-3^2\\
+ &=16x^2-9
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+D&=(x^2+4x+4)-(2x^2+6x-x-3)\\
+ &=x^2+4x+4-2x^2-5x+3\\
+ &=-x^2-x+7
+\end{aligned}\]
+
+\begin{attention}
+En général $(a+b)^2\neq a^2+b^2$. Par exemple $(1+2)^2=9$ alors que $1^2+2^2=5$.\\
+Un signe $-$ devant une parenthèse change \textbf{tous} les signes à l'intérieur.
+\end{attention}
+
+\begin{exercice}
+Développer et réduire :\quad
+$E=(x-4)^2+(2x+1)^2$ \quad et \quad $F=(3x-2)(3x+2)-(x+5)^2$.
+\end{exercice}
+
+%=====================================================
+\section{Factoriser}
+
+\begin{definition}
+\textbf{Factoriser} une somme, c'est l'écrire sous la forme d'un produit.
+\end{definition}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On cherche un \textbf{facteur commun} : $ka+kb=k(a+b)$.
+\item Sinon, on cherche une \textbf{égalité remarquable} :
+\[a^2+2ab+b^2=(a+b)^2 \qquad a^2-2ab+b^2=(a-b)^2 \qquad a^2-b^2=(a-b)(a+b)\]
+\item Parfois, on factorise d'abord une partie de l'expression pour faire apparaître un facteur commun.
+\end{enumerate}
+\end{methode}
+
+\exemple Factoriser $A=(x+1)(2x-3)+(x+1)(x+5)$, $B=9x^2-12x+4$, $C=(2x+1)^2-25$ et $D=x^2-9+(x-3)(2x+1)$.
+\[\begin{aligned}
+A&=(x+1)\left[(2x-3)+(x+5)\right]\\
+ &=(x+1)(3x+2)
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+B&=(3x)^2-2\times 3x\times 2+2^2\\
+ &=(3x-2)^2
+\end{aligned}\]
+\[\begin{aligned}
+C&=(2x+1)^2-5^2\\
+ &=(2x+1-5)(2x+1+5)\\
+ &=(2x-4)(2x+6)\\
+ &=4(x-2)(x+3)
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+D&=(x-3)(x+3)+(x-3)(2x+1)\\
+ &=(x-3)\left[(x+3)+(2x+1)\right]\\
+ &=(x-3)(3x+4)
+\end{aligned}\]
+
+\begin{exercice}
+Factoriser :
+\begin{multicols}{2}
+$E=5x(x-2)-3(x-2)$
+
+$F=x^2+10x+25$
+
+$G=16x^2-49$
+
+$H=(x+4)^2-(2x-1)^2$
+\end{multicols}
+\end{exercice}
+
+%=====================================================
+\section{Valeur absolue}
+\subsection{Définition et propriétés}
+
+\begin{definition}
+La \textbf{valeur absolue} d'un réel $x$, notée $\abs{x}$, est définie par :
+\[\abs{x}=\begin{cases} x & \text{si } x\ge 0\\ -x & \text{si } x\le 0\end{cases}\]
+Sur une droite graduée d'origine $O$, $\abs{x}$ est la distance de $O$ au point d'abscisse $x$.
+\end{definition}
+
+\exemple $\abs{5}=5$ ; \quad $\abs{-3}=3$ ; \quad $\abs{\sqrt2-2}=2-\sqrt2$ car $\sqrt2-2<0$.
+
+\begin{propriete}
+Pour tous réels $x$ et $y$ :
+\[\abs{x}\ge 0 \qquad \abs{-x}=\abs{x} \qquad \abs{xy}=\abs{x}\times\abs{y} \qquad \abs{x}=0\Leftrightarrow x=0\]
+\end{propriete}
+
+\subsection{Équations $\abs{ax+b}=\abs{cx+d}$}
+
+\begin{propriete}
+Deux réels ont la même valeur absolue si et seulement si ils sont égaux ou opposés :
+\[\abs{ax+b}=\abs{cx+d}\ \Leftrightarrow\ ax+b=cx+d \ou ax+b=-(cx+d)\]
+\end{propriete}
+
+\exemple Résoudre dans $\R$ : $\abs{2x-1}=\abs{x+4}$.
+\[\begin{aligned}
+\abs{2x-1}=\abs{x+4}
+&\Leftrightarrow 2x-1=x+4 \ou 2x-1=-(x+4)\\
+&\Leftrightarrow 2x-x=4+1 \ou 2x+x=-4+1\\
+&\Leftrightarrow x=5 \ou 3x=-3\\
+&\Leftrightarrow x=5 \ou x=-1
+\end{aligned}\]
+Donc $S=\{-1\,;\,5\}$.
+
+\exemple Résoudre dans $\R$ : $\abs{3x+2}=\abs{3x-4}$.
+\[\begin{aligned}
+\abs{3x+2}=\abs{3x-4}
+&\Leftrightarrow 3x+2=3x-4 \ou 3x+2=-3x+4\\
+&\Leftrightarrow 2=-4\ \text{(impossible)} \ou 6x=2\\
+&\Leftrightarrow x=\tfrac13
+\end{aligned}\]
+Donc $S=\left\{\tfrac13\right\}$.
+
+\subsection{Inéquations $\abs{x}\le a$ et $\abs{x}\ge a$}
+
+\begin{propriete}
+\renewcommand{\arraystretch}{1.5}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & $\abs{x}\le a$ & $\abs{x}\ge a$\\ \hline
+$a>0$ & $-a\le x\le a$ ; \ $S=[-a\,;\,a]$ & $x\le -a$ ou $x\ge a$ ; \ $S=\,]{-}\infty\,;\,-a]\cup[a\,;\,+\infty[$\\ \hline
+$a=0$ & $S=\{0\}$ & $S=\R$\\ \hline
+$a<0$ & $S=\varnothing$ & $S=\R$\\ \hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\exemple
+\begin{itemize}[nosep]
+\item $\abs{x}\le 3\Leftrightarrow -3\le x\le 3$, donc $S=[-3\,;\,3]$ :
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (-5,0)--(5,0);
+\draw[vert,line width=2pt] (-3,0)--(3,0);
+\node[vert] at (-3,0) {\Large$[$}; \node[vert] at (3,0) {\Large$]$};
+\draw (0,-0.1)--(0,0.1);
+\node[below=5pt] at (-3,0) {$-3$}; \node[below=5pt] at (0,0) {$0$}; \node[below=5pt] at (3,0) {$3$};
+\end{tikzpicture}
+\end{center}
+\item $\abs{x}\ge 2\Leftrightarrow x\le -2$ ou $x\ge 2$, donc $S=\,]{-}\infty\,;\,-2]\cup[2\,;\,+\infty[$ :
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (-5,0)--(5,0);
+\draw[vert,line width=2pt] (-5,0)--(-2,0); \draw[vert,line width=2pt] (2,0)--(4.8,0);
+\node[vert] at (-2,0) {\Large$]$}; \node[vert] at (2,0) {\Large$[$};
+\draw (0,-0.1)--(0,0.1);
+\node[below=5pt] at (-2,0) {$-2$}; \node[below=5pt] at (0,0) {$0$}; \node[below=5pt] at (2,0) {$2$};
+\end{tikzpicture}
+\end{center}
+\item $\abs{x}\le -1$ : impossible car $\abs{x}\ge0$, donc $S=\varnothing$.
+\item $\abs{x}\ge -4$ : toujours vrai, donc $S=\R$.
+\end{itemize}
+
+\begin{exercice}
+Résoudre dans $\R$ :
+\begin{multicols}{2}
+\begin{enumerate}[label=\alph*),nosep]
+\item $\abs{x+5}=\abs{2x-1}$
+\item $\abs{x}\le \tfrac72$
+\item $\abs{x}\ge 5$
+\item $\abs{x}\le 0$
+\end{enumerate}
+\end{multicols}
+\end{exercice}
+
+%=====================================================
+\section{Calculs avec les radicaux}
+
+\begin{definition}
+Soit $a$ un réel positif ou nul. La \textbf{racine carrée} de $a$, notée $\sqrt a$, est le réel positif ou nul dont le carré est $a$ :
+\quad $\sqrt a\ge 0$ \ et \ $\left(\sqrt a\right)^2=a$.
+\end{definition}
+
+\begin{propriete}
+\begin{itemize}[nosep]
+\item Pour $a\ge0$ et $b\ge0$ : $\sqrt{ab}=\sqrt a\times\sqrt b$ ; \quad si de plus $b>0$ : $\sqrt{\dfrac ab}=\dfrac{\sqrt a}{\sqrt b}$.
+\item Pour tout réel $a$ : $\sqrt{a^2}=\abs{a}$.
+\end{itemize}
+\end{propriete}
+
+\begin{attention}
+En général $\sqrt{a+b}\neq\sqrt a+\sqrt b$. Par exemple $\sqrt{9+16}=5$ alors que $\sqrt9+\sqrt{16}=7$.
+\end{attention}
+
+\exemple Simplifier $A=\sqrt{12}+5\sqrt{27}-2\sqrt{75}$ et $B=\left(\sqrt5+2\right)^2$.
+\[\begin{aligned}
+A&=\sqrt{4\times3}+5\sqrt{9\times3}-2\sqrt{25\times3}\\
+ &=2\sqrt3+15\sqrt3-10\sqrt3\\
+ &=7\sqrt3
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+B&=\left(\sqrt5\right)^2+2\times\sqrt5\times2+2^2\\
+ &=5+4\sqrt5+4\\
+ &=9+4\sqrt5
+\end{aligned}\]
+
+\begin{methode}
+\textbf{Rendre rationnel un dénominateur}
+\begin{itemize}[nosep]
+\item Si le dénominateur est $\sqrt b$, on multiplie le numérateur et le dénominateur par $\sqrt b$.
+\item S'il est de la forme $a+\sqrt b$, on les multiplie par l'\textbf{expression conjuguée} $a-\sqrt b$ (et inversement).
+\end{itemize}
+\end{methode}
+
+\exemple
+\[\begin{aligned}
+\frac{6}{\sqrt3}&=\frac{6\times\sqrt3}{\sqrt3\times\sqrt3}\\
+&=\frac{6\sqrt3}{3}\\
+&=2\sqrt3
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\frac{4}{3+\sqrt5}&=\frac{4\left(3-\sqrt5\right)}{\left(3+\sqrt5\right)\left(3-\sqrt5\right)}\\
+&=\frac{4\left(3-\sqrt5\right)}{9-5}\\
+&=3-\sqrt5
+\end{aligned}\]
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Simplifier :\quad $C=3\sqrt8-\sqrt{32}+\sqrt{18}$ \quad et \quad $D=\left(2\sqrt3-1\right)\left(2\sqrt3+1\right)$.
+\item Écrire sans radical au dénominateur :\quad $E=\dfrac{5}{\sqrt5}$ \quad et \quad $F=\dfrac{2}{\sqrt3-1}$.
+\item Développer $\left(\sqrt2-1\right)^2$, puis simplifier $G=\sqrt{3-2\sqrt2}$.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\section{Équations à une inconnue}
+
+\begin{definition}
+\textbf{Résoudre} dans $\R$ une équation d'inconnue $x$, c'est trouver l'ensemble $S$ de tous les réels $x$ pour lesquels l'égalité est vraie.
+\end{definition}
+
+\begin{propriete}
+\begin{itemize}[nosep]
+\item Si $a\neq0$ : $ax+b=0\Leftrightarrow x=-\tfrac ba$.
+\item \textbf{Produit nul :} $A\times B=0\Leftrightarrow A=0$ ou $B=0$.
+\item \textbf{Quotient :} une équation avec $x$ au dénominateur n'a de sens que si ce dénominateur est non nul.
+\end{itemize}
+\end{propriete}
+
+\exemple Résoudre dans $\R$ : $\dfrac{x+1}{2}-\dfrac{x-2}{3}=1$ \ puis \ $(2x-6)(x+5)=0$.
+\[\begin{aligned}
+&\frac{x+1}{2}-\frac{x-2}{3}=1\\
+\Leftrightarrow\ &3(x+1)-2(x-2)=6\\
+\Leftrightarrow\ &3x+3-2x+4=6\\
+\Leftrightarrow\ &x=-1
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+&(2x-6)(x+5)=0\\
+\Leftrightarrow\ &2x-6=0 \ou x+5=0\\
+\Leftrightarrow\ &x=3 \ou x=-5
+\end{aligned}\]
+Donc $S=\{-1\}$ pour la première équation et $S=\{-5\,;\,3\}$ pour la seconde.
+
+\exemple Résoudre dans $\R$ : $\dfrac{x+3}{x-2}=2$.
+
+L'équation a un sens si $x-2\neq0$, c'est-à-dire $x\neq2$. Pour $x\neq2$ :
+\[\begin{aligned}
+\frac{x+3}{x-2}=2
+&\Leftrightarrow x+3=2(x-2)\\
+&\Leftrightarrow x+3=2x-4\\
+&\Leftrightarrow x=7
+\end{aligned}\]
+Comme $7\neq2$, $S=\{7\}$.
+
+\begin{exercice}
+Résoudre dans $\R$ :
+\begin{multicols}{2}
+\begin{enumerate}[label=\alph*),nosep]
+\item $7x-4=3x+8$
+\item $2(x-3)=2x+1$
+\item $(x-2)^2=9$
+\item $\dfrac{2x+1}{x-3}=3$
+\end{enumerate}
+\end{multicols}
+\end{exercice}
+
+%=====================================================
+\section{Inéquations et systèmes d'inéquations à une inconnue}
+\subsection{Inéquations}
+
+\begin{propriete}
+\begin{itemize}[nosep]
+\item On peut ajouter ou soustraire un même nombre aux deux membres d'une inéquation.
+\item On peut multiplier ou diviser les deux membres par un même nombre \textbf{strictement positif} : le sens de l'inégalité est conservé.
+\item Si on multiplie ou divise par un nombre \textbf{strictement négatif}, le sens de l'inégalité \textbf{change}.
+\end{itemize}
+\end{propriete}
+
+\exemple Résoudre dans $\R$ : $3x+5\le11$ \ puis \ $-2x+7<1$.
+\[\begin{aligned}
+3x+5\le11&\Leftrightarrow 3x\le6\\
+&\Leftrightarrow x\le2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+-2x+7<1&\Leftrightarrow -2x<-6\\
+&\Leftrightarrow x>3 \quad\text{(on divise par $-2<0$)}
+\end{aligned}\]
+Donc $S=\,]{-}\infty\,;\,2]$ pour la première et $S=\,]3\,;\,+\infty[$ pour la seconde.
+
+\exemple Résoudre dans $\R$ : $(x-2)(-x+5)\ge0$.
+
+On a $x-2=0\Leftrightarrow x=2$ et $-x+5=0\Leftrightarrow x=5$. On dresse un tableau de signes :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+$\begin{array}{|c|lcccccr|}
+\hline
+x & -\infty & & 2 & & 5 & & +\infty\\ \hline
+x-2 & & - & 0 & + & | & + & \\ \hline
+-x+5 & & + & | & + & 0 & - & \\ \hline
+(x-2)(-x+5) & & - & 0 & + & 0 & - & \\ \hline
+\end{array}$
+\end{center}
+Donc $S=[2\,;\,5]$.
+
+\subsection{Systèmes d'inéquations}
+
+\begin{methode}
+On résout chaque inéquation séparément. L'ensemble des solutions du système est l'\textbf{intersection} des ensembles trouvés : $S=S_1\cap S_2$.
+\end{methode}
+
+\exemple Résoudre dans $\R$ le système $\begin{cases}2x-1>3\\3x-4\le11\end{cases}$
+\[\begin{aligned}
+\begin{cases}2x-1>3\\3x-4\le11\end{cases}
+&\Leftrightarrow\begin{cases}2x>4\\3x\le15\end{cases}\\[4pt]
+&\Leftrightarrow\begin{cases}x>2\\x\le5\end{cases}
+\end{aligned}\]
+$S_1=\,]2\,;\,+\infty[$ et $S_2=\,]{-}\infty\,;\,5]$, donc $S=S_1\cap S_2=\,]2\,;\,5]$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (-1,0)--(8,0);
+\draw[vert,line width=2pt] (2,0)--(5,0);
+\node[vert] at (2,0) {\Large$]$}; \node[vert] at (5,0) {\Large$]$};
+\draw (0,-0.1)--(0,0.1);
+\node[below=5pt] at (0,0) {$0$}; \node[below=5pt] at (2,0) {$2$}; \node[below=5pt] at (5,0) {$5$};
+\end{tikzpicture}
+\end{center}
+
+\begin{exercice}
+Résoudre dans $\R$ :
+\begin{multicols}{2}
+\begin{enumerate}[label=\alph*),itemsep=4pt]
+\item $4x-1\ge2x+9$
+\item $5-3x>14$
+\item $(x+3)(2x-8)<0$
+\item $\begin{cases}x+4\ge1\\2x-3<5\end{cases}$
+\item $\begin{cases}x-1>4\\3x+2\le8\end{cases}$
+\end{enumerate}
+\end{multicols}
+\end{exercice}
+
+%=====================================================
+\section{Problèmes de la vie courante}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item \textbf{Choix de l'inconnue} : on note $x$ la quantité cherchée et on précise les valeurs possibles.
+\item \textbf{Mise en équation} (ou en inéquation) : on traduit l'énoncé.
+\item \textbf{Résolution}.
+\item \textbf{Vérification et conclusion} : on répond par une phrase.
+\end{enumerate}
+\end{methode}
+
+\subsection{Problèmes conduisant à une équation}
+
+\exemple Moussa a 14 ans et son père a 44 ans. Dans combien d'années l'âge du père sera-t-il le double de celui de Moussa ?
+
+\emph{Choix de l'inconnue :} soit $x$ le nombre d'années cherché ($x\ge0$).\\
+\emph{Mise en équation :} dans $x$ années, Moussa aura $14+x$ ans et son père $44+x$ ans, donc $44+x=2(14+x)$.\\
+\emph{Résolution :}
+\[\begin{aligned}
+44+x=2(14+x)&\Leftrightarrow 44+x=28+2x\\
+&\Leftrightarrow x=16
+\end{aligned}\]
+\emph{Vérification :} $14+16=30$, $44+16=60$ et $60=2\times30$.\\
+\emph{Conclusion :} l'âge du père sera le double de celui de Moussa dans 16 ans.
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Un champ rectangulaire a un périmètre de 260 m. Sa longueur dépasse sa largeur de 30 m. Calculer ses dimensions.
+\item On partage 90\,000 F entre Ali, Fatou et Binta. Fatou reçoit le double de la part d'Ali et Binta reçoit 10\,000 F de plus qu'Ali. Calculer la part de chacun.
+\end{enumerate}
+\end{exercice}
+
+\subsection{Problèmes conduisant à une inéquation}
+
+\exemple Un opérateur téléphonique propose deux tarifs. Tarif A : un abonnement de 2\,000 F puis 50 F la minute. Tarif B : 80 F la minute, sans abonnement. À partir de combien de minutes entières le tarif A est-il plus avantageux ?
+
+\emph{Choix de l'inconnue :} soit $x$ le nombre de minutes ($x$ entier naturel).\\
+\emph{Mise en inéquation :} le tarif A coûte $2000+50x$ et le tarif B coûte $80x$, donc $2000+50x<80x$.\\
+\emph{Résolution :}
+\[\begin{aligned}
+2000+50x<80x&\Leftrightarrow -30x<-2000\\
+&\Leftrightarrow x>\frac{200}{3}
+\end{aligned}\]
+Or $\dfrac{200}{3}\approx66{,}7$ et $x$ est entier.\\
+\emph{Vérification :} pour 67 minutes, A coûte 5\,350 F et B coûte 5\,360 F.\\
+\emph{Conclusion :} le tarif A est plus avantageux à partir de 67 minutes.
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Une classe organise une sortie à la cascade de Dindéfélo avec un budget de 150\,000 F. Le transport coûte 60\,000 F au total et le repas 1\,500 F par élève. Combien d'élèves au maximum peuvent participer ?
+\item Un jardin rectangulaire a une longueur de 12 m et une largeur de $x$ mètres. On veut que son périmètre ne dépasse pas 40 m et que son aire soit au moins égale à 72 m$^2$. Quelles sont les valeurs possibles de $x$ ?
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\ifcorrige
+\newpage
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Correction des exercices d'application}
+\end{tcolorbox}
+
+\cor{1}
+\[\begin{aligned}
+E&=(x^2-8x+16)+(4x^2+4x+1)\\
+ &=5x^2-4x+17
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+F&=(9x^2-4)-(x^2+10x+25)\\
+ &=9x^2-4-x^2-10x-25\\
+ &=8x^2-10x-29
+\end{aligned}\]
+
+\cor{2}
+\[\begin{aligned}
+E&=5x(x-2)-3(x-2)\\
+ &=(x-2)(5x-3)
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+F&=x^2+2\times x\times5+5^2\\
+ &=(x+5)^2
+\end{aligned}\]
+\[\begin{aligned}
+G&=(4x)^2-7^2\\
+ &=(4x-7)(4x+7)
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+H&=\left[(x+4)-(2x-1)\right]\left[(x+4)+(2x-1)\right]\\
+ &=(-x+5)(3x+3)\\
+ &=3(5-x)(x+1)
+\end{aligned}\]
+
+\cor{3}
+\begin{enumerate}[label=\alph*)]
+\item $\begin{aligned}[t]
+\abs{x+5}=\abs{2x-1}
+&\Leftrightarrow x+5=2x-1 \ou x+5=-2x+1\\
+&\Leftrightarrow -x=-6 \ou 3x=-4\\
+&\Leftrightarrow x=6 \ou x=-\tfrac43
+\end{aligned}$\\[4pt]
+Donc $S=\left\{-\tfrac43\,;\,6\right\}$.
+\item $\abs{x}\le\tfrac72\Leftrightarrow-\tfrac72\le x\le\tfrac72$, donc $S=\left[-\tfrac72\,;\,\tfrac72\right]$.
+\item $\abs{x}\ge5\Leftrightarrow x\le-5$ ou $x\ge5$, donc $S=\,]{-}\infty\,;\,-5]\cup[5\,;\,+\infty[$.
+\item Une valeur absolue est positive ou nulle, donc $\abs{x}\le0\Leftrightarrow\abs{x}=0\Leftrightarrow x=0$ et $S=\{0\}$.
+\end{enumerate}
+
+\cor{4}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+C&=3\sqrt{4\times2}-\sqrt{16\times2}+\sqrt{9\times2}\\
+ &=6\sqrt2-4\sqrt2+3\sqrt2\\
+ &=5\sqrt2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+D&=\left(2\sqrt3\right)^2-1^2\\
+ &=12-1\\
+ &=11
+\end{aligned}$
+\item $\begin{aligned}[t]
+E&=\frac{5\sqrt5}{\sqrt5\times\sqrt5}\\
+ &=\frac{5\sqrt5}{5}\\
+ &=\sqrt5
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+F&=\frac{2\left(\sqrt3+1\right)}{\left(\sqrt3-1\right)\left(\sqrt3+1\right)}\\
+ &=\frac{2\left(\sqrt3+1\right)}{3-1}\\
+ &=\sqrt3+1
+\end{aligned}$
+\item $\begin{aligned}[t]
+\left(\sqrt2-1\right)^2&=2-2\sqrt2+1\\
+&=3-2\sqrt2
+\end{aligned}
+\qquad\text{d'où}\qquad
+\begin{aligned}[t]
+G&=\sqrt{\left(\sqrt2-1\right)^2}\\
+ &=\abs{\sqrt2-1}\\
+ &=\sqrt2-1\quad\text{car }\sqrt2>1
+\end{aligned}$
+\end{enumerate}
+
+\cor{5}
+\begin{enumerate}[label=\alph*)]
+\item $\begin{aligned}[t]
+7x-4=3x+8&\Leftrightarrow 4x=12\\
+&\Leftrightarrow x=3
+\end{aligned}$\\[4pt]
+Donc $S=\{3\}$.
+\item $\begin{aligned}[t]
+2(x-3)=2x+1&\Leftrightarrow 2x-6=2x+1\\
+&\Leftrightarrow -6=1\quad\text{(impossible)}
+\end{aligned}$\\[4pt]
+Donc $S=\varnothing$.
+\item $\begin{aligned}[t]
+(x-2)^2=9&\Leftrightarrow (x-2)^2-3^2=0\\
+&\Leftrightarrow (x-5)(x+1)=0\\
+&\Leftrightarrow x=5 \ou x=-1
+\end{aligned}$\\[4pt]
+Donc $S=\{-1\,;\,5\}$.
+\item L'équation a un sens si $x\neq3$. Pour $x\neq3$ :\\[4pt]
+$\begin{aligned}[t]
+\frac{2x+1}{x-3}=3&\Leftrightarrow 2x+1=3(x-3)\\
+&\Leftrightarrow 2x+1=3x-9\\
+&\Leftrightarrow x=10
+\end{aligned}$\\[4pt]
+Comme $10\neq3$, $S=\{10\}$.
+\end{enumerate}
+
+\cor{6}
+\begin{enumerate}[label=\alph*)]
+\item $\begin{aligned}[t]
+4x-1\ge2x+9&\Leftrightarrow 2x\ge10\\
+&\Leftrightarrow x\ge5
+\end{aligned}$\\[4pt]
+Donc $S=[5\,;\,+\infty[$.
+\item $\begin{aligned}[t]
+5-3x>14&\Leftrightarrow -3x>9\\
+&\Leftrightarrow x<-3
+\end{aligned}$\\[4pt]
+Donc $S=\,]{-}\infty\,;\,-3[$.
+\item $x+3=0\Leftrightarrow x=-3$ et $2x-8=0\Leftrightarrow x=4$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+$\begin{array}{|c|lcccccr|}
+\hline
+x & -\infty & & -3 & & 4 & & +\infty\\ \hline
+x+3 & & - & 0 & + & | & + & \\ \hline
+2x-8 & & - & | & - & 0 & + & \\ \hline
+(x+3)(2x-8) & & + & 0 & - & 0 & + & \\ \hline
+\end{array}$
+\end{center}
+Donc $S=\,]{-}3\,;\,4[$.
+\item $\begin{aligned}[t]
+\begin{cases}x+4\ge1\\2x-3<5\end{cases}
+&\Leftrightarrow\begin{cases}x\ge-3\\x<4\end{cases}
+\end{aligned}$\quad donc $S=[-3\,;\,4[$.
+\item $\begin{aligned}[t]
+\begin{cases}x-1>4\\3x+2\le8\end{cases}
+&\Leftrightarrow\begin{cases}x>5\\x\le2\end{cases}
+\end{aligned}$\quad Aucun réel ne vérifie les deux conditions, donc $S=\varnothing$.
+\end{enumerate}
+
+\cor{7}
+\begin{enumerate}
+\item Soit $x$ la largeur du champ en mètres ($x>0$). La longueur est $x+30$.\\[4pt]
+$\begin{aligned}[t]
+2(x+x+30)=260&\Leftrightarrow 4x+60=260\\
+&\Leftrightarrow 4x=200\\
+&\Leftrightarrow x=50
+\end{aligned}$\\[4pt]
+Vérification : $2\times(50+80)=260$. Le champ a une largeur de 50 m et une longueur de 80 m.
+\item Soit $x$ la part d'Ali en francs. Fatou reçoit $2x$ et Binta $x+10\,000$.\\[4pt]
+$\begin{aligned}[t]
+x+2x+(x+10\,000)=90\,000&\Leftrightarrow 4x=80\,000\\
+&\Leftrightarrow x=20\,000
+\end{aligned}$\\[4pt]
+Vérification : $20\,000+40\,000+30\,000=90\,000$. Ali reçoit 20\,000 F, Fatou 40\,000 F et Binta 30\,000 F.
+\end{enumerate}
+
+\cor{8}
+\begin{enumerate}
+\item Soit $x$ le nombre d'élèves ($x$ entier naturel).\\[4pt]
+$\begin{aligned}[t]
+60\,000+1\,500x\le150\,000&\Leftrightarrow 1\,500x\le90\,000\\
+&\Leftrightarrow x\le60
+\end{aligned}$\\[4pt]
+Au maximum 60 élèves peuvent participer.
+\item Le périmètre est $2(12+x)$ et l'aire est $12x$, avec $x>0$.\\[4pt]
+$\begin{aligned}[t]
+\begin{cases}2(12+x)\le40\\12x\ge72\end{cases}
+&\Leftrightarrow\begin{cases}12+x\le20\\x\ge6\end{cases}\\[4pt]
+&\Leftrightarrow\begin{cases}x\le8\\x\ge6\end{cases}
+\end{aligned}$\\[4pt]
+La largeur doit être comprise entre 6 m et 8 m : $x\in[6\,;\,8]$.
+\end{enumerate}
+\fi
+
+\end{document}
