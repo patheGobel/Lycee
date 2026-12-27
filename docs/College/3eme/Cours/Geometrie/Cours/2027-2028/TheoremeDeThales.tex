@@ -1,0 +1,812 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Figures de géométrie : droites parallèles et points
+\tikzset{para/.style={thick,myred}}
+\newcommand{\points}[1]{\foreach \p in {#1} {\draw[thick,fill=white] (\p) circle (1.6pt);}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Le théorème de Thalès}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Le théorème de Thalès}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 12 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Reconnaître une configuration de Thalès. \hfill (I)
+    \item Restituer le théorème de Thalès et sa conséquence dans le cas du triangle. \hfill (I)
+    \item Restituer le théorème de Thalès dans le cas du trapèze. \hfill (III)
+    \item Restituer la réciproque du théorème de Thalès. \hfill (II)
+    \item Utiliser le théorème de Thalès dans le cas du trapèze pour calculer des longueurs. \hfill (III)
+    \item Utiliser le théorème de Thalès pour calculer des longueurs. \hfill (I)
+    \item Utiliser le théorème de Thalès pour partager un segment dans un rapport donné. \hfill (IV)
+    \item Utiliser le théorème de Thalès pour placer un point d'abscisse connue sur une droite graduée. \hfill (V)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. THÉORÈME DIRECT ET CONSÉQUENCE
+%=========================================================
+\partie{I}{Le théorème de Thalès direct et sa conséquence}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Tracer un triangle $ABC$ tel que $AB = AC = 3$ cm et $BC = 4{,}8$ cm.
+    \begin{itemize}
+        \item Placer un point $M$ sur la droite $(AB)$, n'appartenant pas à la demi-droite $[AB)$, tel que $AM = 2$ cm.
+        \item Construire la parallèle à la droite $(BC)$ passant par $M$ : elle coupe la droite $(AC)$ en $N$.
+    \end{itemize}
+    \item Mesurer les segments $[AN]$ et $[MN]$.
+    \item Comparer les quotients $\dfrac{AB}{AM}$, $\dfrac{AC}{AN}$ et $\dfrac{BC}{MN}$.
+    \item Construire une figure semblable avec d'autres dimensions et calculer à nouveau les quotients de la question 3. Que peux-tu conjecturer ?
+\end{enumerate}
+\end{activite}
+
+\needspace{13\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,-1.8); \coordinate (C) at (-2.4,-1.8);
+    \coordinate (M) at (-1.6,1.2); \coordinate (N) at (1.6,1.2);
+    \draw[para] ($(M)!-0.25!(N)$) -- ($(M)!1.25!(N)$);
+    \draw[para] ($(C)!-0.15!(B)$) -- ($(C)!1.15!(B)$);
+    \draw[thick] (M) -- (B) (N) -- (C);
+    \points{A,B,C,M,N}
+    \node[above left] at (M) {$M$}; \node[above right] at (N) {$N$};
+    \node[below left] at (C) {$C$}; \node[below right] at (B) {$B$}; \node[right=3pt] at (A) {$A$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item $M \in (AB)$ et $M \notin [AB)$, donc $A$ est entre $M$ et $B$. De même, $A$ est entre $N$ et $C$. On obtient une configuration dite \og en papillon \fg{}.
+    \item On mesure $AN = 2$ cm et $MN = 3{,}2$ cm (la figure est en vraie grandeur).
+    \item Les trois quotients sont égaux :
+    \[
+        \dfrac{AB}{AM} = \dfrac{3}{2} = 1{,}5 \qquad ; \qquad \dfrac{AC}{AN} = \dfrac{3}{2} = 1{,}5 \qquad ; \qquad \dfrac{BC}{MN} = \dfrac{4{,}8}{3{,}2} = 1{,}5
+    \]
+    \item Avec, par exemple, $AB = 6$ cm, $AC = 9$ cm, $BC = 7{,}5$ cm et $AM = 4$ cm, on mesure $AN = 6$ cm et $MN = 5$ cm. On obtient encore trois quotients égaux : $\dfrac{6}{4} = \dfrac{9}{6} = \dfrac{7{,}5}{5} = 1{,}5$.
+
+    \smallskip
+    \textbf{Conjecture :} si les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et si les droites $(BC)$ et $(MN)$ sont parallèles, alors les longueurs des côtés des triangles $ABC$ et $AMN$ sont proportionnelles.
+\end{enumerate}
+\end{correction}
+
+\needspace{17\baselineskip}
+\begin{retenir}[2) Reconnaître une configuration de Thalès]
+Deux triangles sont \mot{en position de Thalès} s'ils sont formés par deux droites \textbf{sécantes} coupées par deux droites \textbf{parallèles}. Il y a trois configurations :
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}
+    \coordinate (A) at (2,4); \coordinate (B) at (0,0); \coordinate (C) at (4,0);
+    \coordinate (M) at ($(A)!0.5!(B)$); \coordinate (N) at ($(A)!0.5!(C)$);
+    \draw[thick] (A) -- (B) (A) -- (C); \draw[para] (M) -- (N) (B) -- (C); \points{A,B,C,M,N}
+    \node[above] at (A) {$A$}; \node[left] at (M) {$M$}; \node[right] at (N) {$N$}; \node[below] at (B) {$B$}; \node[below] at (C) {$C$};
+    \node[font=\small] at (2,-1.2) {$M \in [AB]$ et $N \in [AC]$};
+\end{scope}
+\begin{scope}[xshift=7cm]
+    \coordinate (A) at (2,4); \coordinate (M) at (0,0); \coordinate (N) at (4,0);
+    \coordinate (B) at ($(A)!0.5!(M)$); \coordinate (C) at ($(A)!0.5!(N)$);
+    \draw[thick] (A) -- (M) (A) -- (N); \draw[para] (M) -- (N) (B) -- (C); \points{A,B,C,M,N}
+    \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below] at (M) {$M$}; \node[below] at (N) {$N$};
+    \node[font=\small] at (2,-1.2) {$B \in [AM]$ et $C \in [AN]$};
+\end{scope}
+\begin{scope}[xshift=14cm]
+    \coordinate (A) at (2,2.4); \coordinate (B) at (4,0); \coordinate (C) at (0,0);
+    \coordinate (M) at ($(A)!-0.65!(B)$); \coordinate (N) at ($(A)!-0.65!(C)$);
+    \draw[thick] (M) -- (B) (N) -- (C); \draw[para] (M) -- (N) (B) -- (C); \points{A,B,C,M,N}
+    \node[right=3pt] at (A) {$A$}; \node[above] at (M) {$M$}; \node[above] at (N) {$N$}; \node[below] at (B) {$B$}; \node[below] at (C) {$C$};
+    \node[font=\small] at (2,-1.2) {$A \in [MB]$ et $A \in [NC]$ (papillon)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{retenir}
+
+\begin{retenir}[3) Théorème de Thalès]
+Soit deux droites $(BM)$ et $(CN)$ sécantes en un point $A$. Si la droite $(MN)$ est parallèle à la droite $(BC)$, alors :
+\[
+\dfrac{AM}{AB} = \dfrac{AN}{AC}
+\]
+\end{retenir}
+
+\begin{retenir}[4) Conséquence du théorème de Thalès]
+Soit deux droites $(BM)$ et $(CN)$ sécantes en un point $A$. Si la droite $(MN)$ est parallèle à la droite $(BC)$, alors :
+\[
+\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}
+\]
+\end{retenir}
+
+\noindent \textbf{Remarque : laquelle utiliser ?}
+\begin{itemize}
+    \item \textbf{Le théorème :} pour calculer une longueur située sur les \textbf{droites sécantes}.
+    \item \textbf{La conséquence :} quand la question porte sur un des côtés situés sur les droites \textbf{parallèles}.
+\end{itemize}
+
+\begin{retenir}[5) Méthode : calculer une longueur]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On écrit les conditions (droites sécantes et droites parallèles).
+    \item On écrit l'égalité des quotients.
+    \item On remplace les longueurs connues par leurs valeurs.
+    \item On calcule la longueur inconnue à l'aide d'un produit en croix.
+\end{enumerate}
+\end{retenir}
+
+\needspace{20\baselineskip}
+\begin{exemple}{Exemple}
+Dans le triangle $ABC$, $M \in [AB]$ et $N \in [AC]$. On donne $AM = 2$ cm, $AB = 5$ cm, $AC = 7$ cm et $BC = 6$ cm. La droite $(MN)$ est parallèle à $(BC)$. Calculons $AN$ et $MN$.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+    \coordinate (B) at (0,0); \coordinate (C) at (6,0); \coordinate (A) at (1,4.899);
+    \coordinate (M) at ($(A)!0.4!(B)$); \coordinate (N) at ($(A)!0.4!(C)$);
+    \draw[thick] (A) -- (B) (A) -- (C); \draw[para] (B) -- (C) (M) -- (N); \points{A,B,C,M,N}
+    \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[left] at (M) {$M$}; \node[right=2pt] at (N) {$N$};
+\end{tikzpicture}
+\end{center}
+Les droites $(AB)$ et $(AC)$ sont sécantes en $A$ et les droites $(MN)$ et $(BC)$ sont parallèles.
+\[
+\begin{aligned}
+&\text{D'après le théorème de Thalès :} \\
+&\dfrac{AM}{AB} = \dfrac{AN}{AC} \\
+&\dfrac{2}{5} = \dfrac{AN}{7} \\
+&AN = \dfrac{2 \times 7}{5} \\
+&AN = \mathbf{2{,}8} \textbf{ cm}
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+&\text{D'après la conséquence du théorème :} \\
+&\dfrac{AM}{AB} = \dfrac{MN}{BC} \\
+&\dfrac{2}{5} = \dfrac{MN}{6} \\
+&MN = \dfrac{2 \times 6}{5} \\
+&MN = \mathbf{2{,}4} \textbf{ cm}
+\end{aligned}
+\]
+\end{exemple}
+
+\begin{exercice}{6) Exercices d'application}
+\textbf{Exercice 1 :} Pour chaque figure, dis s'il s'agit d'une configuration de Thalès. Si oui, écris l'égalité des trois quotients.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}
+    \coordinate (O) at (2,1.8); \coordinate (T) at (0,0); \coordinate (U) at (4.4,0);
+    \coordinate (R) at ($(O)!-0.6!(U)$); \coordinate (S) at ($(O)!-0.6!(T)$);
+    \draw[thick] (R) -- (U) (S) -- (T); \draw[para] (R) -- (S) (T) -- (U); \points{O,R,S,T,U}
+    \node[right=4pt] at (O) {$O$}; \node[above] at (R) {$R$}; \node[above] at (S) {$S$}; \node[below] at (T) {$T$}; \node[below] at (U) {$U$};
+    \node[font=\small] at (2.2,-1.2) {a) $(RS) \parallel (TU)$};
+\end{scope}
+\begin{scope}[xshift=7cm]
+    \coordinate (I) at (1.5,3.2); \coordinate (J) at (0,0); \coordinate (K) at (4.4,0);
+    \coordinate (L) at ($(I)!0.35!(J)$); \coordinate (P) at ($(I)!0.7!(K)$);
+    \draw[thick] (I) -- (J) -- (K) -- cycle (L) -- (P); \points{I,J,K,L,P}
+    \node[above] at (I) {$I$}; \node[below] at (J) {$J$}; \node[below] at (K) {$K$}; \node[left] at (L) {$L$}; \node[right] at (P) {$P$};
+    \node[font=\small] at (2.2,-1.2) {b) $(LP)$ et $(JK)$ ne sont pas parallèles};
+\end{scope}
+\begin{scope}[xshift=14.5cm]
+    \coordinate (E) at (3,3.2); \coordinate (F) at (0,0); \coordinate (G) at (4.4,0);
+    \coordinate (Q) at ($(E)!0.6!(F)$); \coordinate (V) at ($(E)!0.6!(G)$);
+    \draw[thick] (E) -- (F) (E) -- (G); \draw[para] (Q) -- (V) (F) -- (G); \points{E,F,G,Q,V}
+    \node[above] at (E) {$E$}; \node[below] at (F) {$F$}; \node[below] at (G) {$G$}; \node[left] at (Q) {$Q$}; \node[right] at (V) {$V$};
+    \node[font=\small] at (2.2,-1.2) {c) $(QV) \parallel (FG)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Exercice 2 :} Les points $F$, $G$, $H$ sont alignés dans cet ordre et les points $E$, $G$, $D$ le sont également. Les droites $(EF)$ et $(HD)$ sont parallèles. On donne $GH = 15$ cm ; $GF = 6$ cm ; $GD = 14{,}2$ cm et $HD = 7{,}3$ cm. Calcule les longueurs $EF$ et $EG$.
+
+\smallskip
+\textbf{Exercice 3 :} Un bâton vertical de $1{,}5$ m est planté à $2$ m du bout $S$ de l'ombre d'un arbre. Le bout de l'ombre du bâton est aussi en $S$. L'ombre de l'arbre mesure $12$ m. Calcule la hauteur de l'arbre.
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\begin{itemize}
+    \item \textbf{a)} Oui : $(RU)$ et $(ST)$ sont sécantes en $O$ et $(RS) \parallel (TU)$ (papillon). \quad $\dfrac{OR}{OU} = \dfrac{OS}{OT} = \dfrac{RS}{UT}$
+    \item \textbf{b)} Non : les droites $(LP)$ et $(JK)$ ne sont pas parallèles.
+    \item \textbf{c)} Oui : $(EF)$ et $(EG)$ sont sécantes en $E$ et $(QV) \parallel (FG)$. \quad $\dfrac{EQ}{EF} = \dfrac{EV}{EG} = \dfrac{QV}{FG}$
+\end{itemize}
+
+\needspace{18\baselineskip}
+\textbf{Exercice 2 :}
+
+\smallskip
+\begin{minipage}{0.30\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.29]
+    \coordinate (G) at (0,0); \coordinate (H) at (-5.25,-14.05); \coordinate (D) at (2.05,-14.05);
+    \coordinate (F) at ($(G)!-0.4!(H)$); \coordinate (E) at ($(G)!-0.4!(D)$);
+    \draw[thick] (F) -- (H) (E) -- (D); \draw[para] (E) -- (F) (H) -- (D); \points{D,E,F,G,H}
+    \node[above] at (E) {$E$}; \node[above] at (F) {$F$}; \node[right=3pt] at (G) {$G$}; \node[below] at (H) {$H$}; \node[below] at (D) {$D$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.67\linewidth}
+Les droites $(FH)$ et $(ED)$ sont sécantes en $G$ et les droites $(EF)$ et $(HD)$ sont parallèles. D'après la conséquence du théorème de Thalès :
+\[
+\dfrac{GF}{GH} = \dfrac{GE}{GD} = \dfrac{EF}{HD}
+\]
+\[
+\begin{aligned}
+\dfrac{6}{15} &= \dfrac{EF}{7{,}3} \\
+EF &= \dfrac{6 \times 7{,}3}{15} \\
+EF &= \mathbf{2{,}92} \textbf{ cm}
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\dfrac{6}{15} &= \dfrac{GE}{14{,}2} \\
+GE &= \dfrac{6 \times 14{,}2}{15} \\
+GE &= \mathbf{5{,}68} \textbf{ cm}
+\end{aligned}
+\]
+\end{minipage}
+
+\needspace{15\baselineskip}
+\medskip
+\textbf{Exercice 3 :}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    \coordinate (S) at (0,0); \coordinate (P) at (2,0); \coordinate (B) at (2,1.5); \coordinate (R) at (12,0); \coordinate (H) at (12,9);
+    \begin{scope}[yscale=0.55]
+    \coordinate (B) at (2,1.5); \coordinate (H) at (12,9);
+    \end{scope}
+    \draw[thick] (S) -- (R) (S) -- (H); \draw[para,line width=1.6pt] (P) -- (B) (R) -- (H);
+    \draw (P) ++(-0.25,0) -- ++(0,0.25) -- ++(0.25,0); \draw (R) ++(-0.3,0) -- ++(0,0.3) -- ++(0.3,0);
+    \points{S,P,B,R,H}
+    \node[below left] at (S) {$S$}; \node[above left] at (B) {$B$}; \node[below] at (P) {$P$}; \node[below] at (R) {$R$}; \node[above] at (H) {$H$};
+    \node[myred,right] at (12,2.5) {arbre : ?};
+    \draw[<->] (0,-1) -- (2,-1) node[midway,below] {\small $2$ m};
+    \draw[<->] (0,-2.1) -- (12,-2.1) node[midway,below] {\small $12$ m};
+\end{tikzpicture}
+\end{center}
+Le bâton $[PB]$ et l'arbre $[RH]$ sont verticaux, donc $(PB) \parallel (RH)$. Les droites $(PR)$ et $(BH)$ sont sécantes en $S$. D'après la conséquence du théorème de Thalès :
+\[
+\begin{aligned}
+\dfrac{SP}{SR} &= \dfrac{PB}{RH} \\
+\dfrac{2}{12} &= \dfrac{1{,}5}{RH} \\
+RH &= \dfrac{12 \times 1{,}5}{2} \\
+RH &= \mathbf{9} \textbf{ m}
+\end{aligned}
+\]
+L'arbre mesure $9$ m. \textit{(La figure n'est pas à l'échelle.)}
+\end{correction}
+
+%=========================================================
+%    II. RÉCIPROQUE
+%=========================================================
+\partie{II}{La réciproque du théorème de Thalès}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Construis un triangle $ABC$ tel que $AB = 6$ cm, $AC = 9$ cm et $BC = 7{,}5$ cm. Place $M$ sur $[AB]$ tel que $AM = 4$ cm et $N$ sur $[AC]$ tel que $AN = 6$ cm.
+    \item Calcule et compare $\dfrac{AM}{AB}$ et $\dfrac{AN}{AC}$.
+    \item Avec la règle et l'équerre, que remarques-tu pour les droites $(MN)$ et $(BC)$ ?
+\end{enumerate}
+\end{activite}
+
+\needspace{13\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+    \coordinate (B) at (0,0); \coordinate (C) at (7.5,0); \coordinate (A) at (0.75,5.953);
+    \coordinate (M) at ($(A)!0.66667!(B)$); \coordinate (N) at ($(A)!0.66667!(C)$);
+    \draw[thick] (A) -- (B) (A) -- (C); \draw[para] (B) -- (C) (M) -- (N); \points{A,B,C,M,N}
+    \node[above] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[left] at (M) {$M$}; \node[right=2pt] at (N) {$N$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Voir la figure (réduite).
+    \item $\dfrac{AM}{AB} = \dfrac{4}{6} = \dfrac{2}{3}$ \quad et \quad $\dfrac{AN}{AC} = \dfrac{6}{9} = \dfrac{2}{3}$. Les deux quotients sont \textbf{égaux}.
+    \item Les droites $(MN)$ et $(BC)$ semblent \textbf{parallèles}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Réciproque du théorème de Thalès]
+Soit deux droites $(BM)$ et $(CN)$ sécantes en un point $A$. Si les points $A$, $B$, $M$ d'une part et $A$, $C$, $N$ d'autre part sont alignés \textbf{dans le même ordre}, et si $\dfrac{AM}{AB} = \dfrac{AN}{AC}$, alors les droites $(MN)$ et $(BC)$ sont \textbf{parallèles}.
+\end{retenir}
+
+\noindent \textbf{Déductogramme :}
+\begin{center}
+\begin{tikzpicture}[box/.style={draw=myblue,fill=myblue!6,rounded corners=2pt,align=center,inner sep=6pt,font=\small}]
+    \node[box] (b1) at (0,0) {$(BM)$ et $(CN)$\\sécantes en $A$};
+    \node[box] (b2) at (5,0) {$A, M, B$ alignés dans le\\même ordre que $A, N, C$};
+    \node[box] (b3) at (9.7,0) {$\dfrac{AM}{AB} = \dfrac{AN}{AC}$};
+    \node[box,draw=mygreen,fill=mygreen!8] (b4) at (5,-2.2) {$(MN) \parallel (BC)$};
+    \node[font=\bfseries,myblue] at (-2.4,0) {Si};
+    \node[font=\bfseries,mygreen] at (2.6,-2.2) {Alors};
+    \draw[-{Stealth},thick] (b1.south) -- (b4.north west);
+    \draw[-{Stealth},thick] (b2.south) -- (b4.north);
+    \draw[-{Stealth},thick] (b3.south) -- (b4.north east);
+\end{tikzpicture}
+\end{center}
+
+\begin{retenir}[3) Méthode : deux droites sont-elles parallèles ?]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On calcule \textbf{séparément} les deux rapports $\dfrac{AM}{AB}$ et $\dfrac{AN}{AC}$. On n'écrit pas qu'ils sont égaux au départ : c'est ce qu'on veut savoir.
+    \item On \textbf{compare} les deux résultats (avec des fractions, pas avec des valeurs approchées).
+    \item \textbf{S'ils sont égaux} et si les points sont dans le même ordre, les droites sont parallèles, d'après la \textbf{réciproque}.\\
+    \textbf{S'ils sont différents}, les droites ne sont pas parallèles : si elles l'étaient, le théorème de Thalès donnerait des rapports égaux.
+\end{enumerate}
+\end{retenir}
+
+\begin{exemple}{Exemple}
+Dans un triangle $ABC$, $M \in [AB]$ et $N \in [AC]$, avec $AM = 2$ cm, $AB = 5$ cm, $AN = 2{,}8$ cm et $AC = 7$ cm. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?
+\[
+\text{D'une part : } \dfrac{AM}{AB} = \dfrac{2}{5} = 0{,}4 \qquad\qquad \text{D'autre part : } \dfrac{AN}{AC} = \dfrac{2{,}8}{7} = 0{,}4
+\]
+$\dfrac{AM}{AB} = \dfrac{AN}{AC}$ et les points $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés dans le même ordre. D'après la réciproque du théorème de Thalès, les droites $(MN)$ et $(BC)$ sont \textbf{parallèles}.
+\end{exemple}
+
+\begin{exercice}{4) Exercice d'application}
+\begin{enumerate}
+    \item Les points $A$, $E$, $B$ sont alignés dans cet ordre, ainsi que les points $A$, $F$, $C$. On donne $AE = 3$ cm, $AB = 7$ cm, $AF = 4{,}5$ cm et $AC = 10{,}5$ cm. Les droites $(EF)$ et $(BC)$ sont-elles parallèles ?
+    \item Dans un triangle $RST$, $K \in [RS]$ et $L \in [RT]$. On donne $RK = 4$ cm, $RS = 6$ cm, $RL = 5$ cm et $RT = 8$ cm. Les droites $(KL)$ et $(ST)$ sont-elles parallèles ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On calcule séparément : $\dfrac{AE}{AB} = \dfrac{3}{7}$ \quad et \quad $\dfrac{AF}{AC} = \dfrac{4{,}5}{10{,}5} = \dfrac{45}{105} = \dfrac{3}{7}$.
+
+    \smallskip
+    Les rapports sont égaux et les points $A$, $E$, $B$ et $A$, $F$, $C$ sont alignés dans le même ordre. D'après la réciproque du théorème de Thalès, les droites $(EF)$ et $(BC)$ sont \textbf{parallèles}.
+    \item On calcule séparément : $\dfrac{RK}{RS} = \dfrac{4}{6} = \dfrac{16}{24}$ \quad et \quad $\dfrac{RL}{RT} = \dfrac{5}{8} = \dfrac{15}{24}$.
+
+    \smallskip
+    Les rapports sont différents, donc les droites $(KL)$ et $(ST)$ \textbf{ne sont pas parallèles}.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. TRAPÈZE
+%=========================================================
+\partie{III}{Le théorème de Thalès dans le cas du trapèze}
+
+\begin{activite}{1) Activité}
+$ABCD$ est un trapèze de bases $[AB]$ et $[DC]$. $M$ est un point de $[AD]$. La parallèle à $(DC)$ passant par $M$ coupe la diagonale $[AC]$ en $P$ et le côté $[BC]$ en $N$.
+\begin{enumerate}
+    \item Dans le triangle $ADC$, montre que $\dfrac{AM}{AD} = \dfrac{AP}{AC}$.
+    \item Dans le triangle $CAB$, montre que $\dfrac{CP}{CA} = \dfrac{CN}{CB}$.
+    \item Déduis-en que $\dfrac{AM}{AD} = \dfrac{BN}{BC}$.
+\end{enumerate}
+\end{activite}
+
+\needspace{12\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \coordinate (D) at (0,0); \coordinate (C) at (7,0); \coordinate (A) at (1.5,3.6); \coordinate (B) at (5,3.6);
+    \coordinate (M) at ($(A)!0.4!(D)$); \coordinate (N) at ($(B)!0.4!(C)$); \coordinate (P) at ($(A)!0.4!(C)$);
+    \draw[thick] (A) -- (D) (B) -- (C); \draw[thick,dashed] (A) -- (C); \draw[para] (A) -- (B) (D) -- (C) (M) -- (N);
+    \points{A,B,C,D,M,N,P}
+    \node[above] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below] at (C) {$C$}; \node[below] at (D) {$D$}; \node[left] at (M) {$M$}; \node[right] at (N) {$N$}; \node[below left] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item $(AD)$ et $(AC)$ sont sécantes en $A$ et $(MP) \parallel (DC)$. D'après le théorème de Thalès, $\dfrac{AM}{AD} = \dfrac{AP}{AC}$.
+    \item $(CA)$ et $(CB)$ sont sécantes en $C$ et $(PN) \parallel (AB)$. D'après le théorème de Thalès, $\dfrac{CP}{CA} = \dfrac{CN}{CB}$.
+    \item $P \in [AC]$ et $N \in [BC]$, donc $AP = AC - CP$ et $BN = BC - CN$ :
+    \[
+    \begin{aligned}
+    \dfrac{AM}{AD} &= \dfrac{AP}{AC} \\
+      &= 1 - \dfrac{CP}{CA} \\
+      &= 1 - \dfrac{CN}{CB} \\
+      &= \dfrac{BN}{BC}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+\needspace{20\baselineskip}
+\begin{retenir}[2) Théorème de Thalès dans le trapèze]
+Soit $ABCD$ un trapèze de bases $[AB]$ et $[DC]$, $M$ un point de $(AD)$ et $N$ un point de $(BC)$.
+
+Si $(AB) \parallel (MN) \parallel (DC)$, alors :
+\[
+\dfrac{AM}{AD} = \dfrac{BN}{BC} \qquad ; \qquad \dfrac{AM}{MD} = \dfrac{BN}{NC} \qquad ; \qquad \dfrac{DM}{DA} = \dfrac{CN}{CB}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+\foreach \dx/\hg/\hd/\mg/\md/\bd/\bg in {0/A/B/M/N/C/D,7.5/M/N/A/B/C/D,15/A/B/D/C/N/M}{
+\begin{scope}[xshift=\dx cm]
+    \coordinate (a) at (0,3); \coordinate (b) at (3,3); \coordinate (c) at (4,0); \coordinate (d) at (-1,0); \coordinate (m) at (-0.5,1.5); \coordinate (n) at (3.5,1.5);
+    \draw[thick] (a) -- (d) (b) -- (c); \draw[para] (a) -- (b) (m) -- (n) (d) -- (c); \points{a,b,c,d,m,n}
+    \node[above] at (a) {$\hg$}; \node[above] at (b) {$\hd$}; \node[left] at (m) {$\mg$}; \node[right] at (n) {$\md$}; \node[below] at (c) {$\bd$}; \node[below] at (d) {$\bg$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\textbf{Attention :} ces égalités concernent seulement les \textbf{côtés non parallèles}. Pour calculer $MN$, il faut tracer une diagonale et utiliser Thalès dans deux triangles.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Soit $ABCD$ un trapèze de bases $[AB]$ et $[DC]$ tel que $AB = 5$ cm, $DC = 10$ cm, $AD = 6$ cm et $BC = 9$ cm. Soit $M$ le point du segment $[AD]$ tel que $AM = 2$ cm. La parallèle à $(AB)$ passant par $M$ coupe $[BC]$ en $N$ et la diagonale $[AC]$ en $P$.
+\begin{enumerate}
+    \item Justifie que $(AB) \parallel (MN) \parallel (DC)$.
+    \item Calcule la longueur $BN$, puis déduis-en $NC$.
+    \item Calcule $MP$ et $PN$, puis déduis-en $MN$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+    \coordinate (D) at (0,0); \coordinate (C) at (10,0); \coordinate (A) at (-2,5.657); \coordinate (B) at (3,5.657);
+    \coordinate (M) at ($(A)!0.33333!(D)$); \coordinate (N) at ($(B)!0.33333!(C)$); \coordinate (P) at ($(A)!0.33333!(C)$);
+    \draw[thick] (A) -- (D) (B) -- (C); \draw[thick,dashed] (A) -- (C); \draw[para] (A) -- (B) (D) -- (C) (M) -- (N);
+    \points{A,B,C,D,M,N,P}
+    \node[above] at (A) {$A$}; \node[above] at (B) {$B$}; \node[below] at (C) {$C$}; \node[below] at (D) {$D$}; \node[left] at (M) {$M$}; \node[right=2pt] at (N) {$N$}; \node[below left] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Par construction, $(MN) \parallel (AB)$. De plus, $(AB) \parallel (DC)$ car ce sont les bases du trapèze. Deux droites parallèles à une même troisième sont parallèles entre elles : $(AB) \parallel (MN) \parallel (DC)$.
+    \needspace{8\baselineskip}
+    \item D'après le théorème de Thalès dans le trapèze :
+    \[
+    \begin{aligned}
+    \dfrac{AM}{AD} &= \dfrac{BN}{BC} \\
+    \dfrac{2}{6} &= \dfrac{BN}{9} \\
+    BN &= \dfrac{2 \times 9}{6} \\
+    BN &= \mathbf{3} \textbf{ cm}
+    \end{aligned}
+    \]
+    $N \in [BC]$, donc $NC = BC - BN = 9 - 3 = \mathbf{6}$ \textbf{cm}.
+    \needspace{12\baselineskip}
+    \item On utilise la conséquence du théorème de Thalès dans deux triangles :
+    \[
+    \begin{aligned}
+    &\text{Triangle } ADC,\ (MP) \parallel (DC) : \\
+    &\dfrac{AM}{AD} = \dfrac{MP}{DC} \\
+    &\dfrac{2}{6} = \dfrac{MP}{10} \\
+    &MP = \dfrac{2 \times 10}{6} = \dfrac{10}{3} \text{ cm}
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    &\text{Triangle } CAB,\ (PN) \parallel (AB) : \\
+    &\dfrac{CN}{CB} = \dfrac{PN}{AB} \\
+    &\dfrac{6}{9} = \dfrac{PN}{5} \\
+    &PN = \dfrac{6 \times 5}{9} = \dfrac{10}{3} \text{ cm}
+    \end{aligned}
+    \]
+    $P \in [MN]$, donc $MN = MP + PN = \dfrac{10}{3} + \dfrac{10}{3} = \dfrac{20}{3} \approx \mathbf{6{,}7}$ \textbf{cm}.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    IV. PARTAGER UN SEGMENT
+%=========================================================
+\partie{IV}{Partager un segment dans un rapport donné}
+
+\begin{activite}{1) Activité}
+On veut placer sur un segment $[AB]$ de longueur $7$ cm le point $M$ tel que $\dfrac{AM}{AB} = \dfrac{3}{5}$, \textbf{sans mesurer} $AM$.
+\begin{enumerate}
+    \item Trace $[AB]$ et une demi-droite $[Ax)$ qui n'est pas portée par $(AB)$.
+    \item Avec le compas, reporte sur $[Ax)$ cinq longueurs égales : on obtient $A_1$, $A_2$, $A_3$, $A_4$ et $A_5$.
+    \item Trace $(A_5B)$, puis la parallèle à $(A_5B)$ passant par $A_3$. Elle coupe $[AB]$ en $M$.
+    \item Démontre que $\dfrac{AM}{AB} = \dfrac{3}{5}$ et calcule $AM$.
+\end{enumerate}
+\end{activite}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction de l'activité}
+\textbf{1.}, \textbf{2.} et \textbf{3.} Construction :
+\begin{center}
+\begin{tikzpicture}
+    \coordinate (A) at (0,0); \coordinate (B) at (7,0); \coordinate (M) at (4.2,0);
+    \foreach \k in {1,...,5} \coordinate (A\k) at (0.95*\k,0.62*\k);
+    \draw[thick] (A) -- (B); \draw (A) -- (5.6,3.655) node[right] {$x$};
+    \draw[para] (A5) -- (B) (A3) -- (M);
+    \foreach \k in {1,...,5} {\draw[thick] ($(A\k)!2.5pt!90:(A)$) -- ($(A\k)!2.5pt!-90:(A)$); \node[above left,font=\small] at (A\k) {$A_{\k}$};}
+    \points{A,B,M}
+    \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{center}
+\textbf{4.} Les droites $(AB)$ et $(Ax)$ sont sécantes en $A$ et $(A_3M) \parallel (A_5B)$. D'après le théorème de Thalès :
+\[
+\begin{aligned}
+\dfrac{AM}{AB} &= \dfrac{AA_3}{AA_5} \\
+  &= \dfrac{3}{5}
+\end{aligned}
+\]
+car $[AA_3]$ contient $3$ longueurs égales et $[AA_5]$ en contient $5$. Donc $AM = \dfrac{3}{5} \times 7 = \mathbf{4{,}2}$ \textbf{cm}.
+\end{correction}
+
+\begin{retenir}[{2) Méthode : partager un segment $[AB]$}]
+Pour placer $M \in [AB]$ tel que $\dfrac{AM}{AB} = \dfrac{p}{q}$ (avec $p$ et $q$ entiers, $0 < p < q$) :
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item on trace une demi-droite $[Ax)$ et on y reporte $\mathbf{q}$ longueurs égales au compas ;
+    \item on joint le \textbf{dernier} point $A_q$ à $B$ ;
+    \item on trace la parallèle à $(A_qB)$ passant par $\mathbf{A_p}$ : elle coupe $[AB]$ en $M$.
+\end{enumerate}
+\textbf{Autre forme du rapport :} si on donne $\dfrac{MA}{MB} = \dfrac{p}{r}$, le segment est partagé en $p + r$ parts égales. On a donc $\dfrac{AM}{AB} = \dfrac{p}{p + r}$.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Trace deux segments $[CD]$ de longueur $8$ cm.
+\begin{enumerate}
+    \item Sur le premier, construis le point $E$ de $[CD]$ tel que $\dfrac{CE}{CD} = \dfrac{2}{3}$.
+    \item Sur le second, construis le point $F$ de $[CD]$ tel que $\dfrac{FC}{FD} = \dfrac{3}{4}$.
+    \item Calcule $CE$ et $CF$ pour contrôler tes constructions (arrondis au millimètre).
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On reporte $3$ longueurs égales, on joint $C_3$ à $D$, puis on trace la parallèle à $(C_3D)$ passant par $C_2$.
+    \item $\dfrac{FC}{FD} = \dfrac{3}{4}$ : il y a $3 + 4 = 7$ parts, donc $\dfrac{CF}{CD} = \dfrac{3}{7}$. On reporte $7$ longueurs égales, on joint $C_7$ à $D$, puis on trace la parallèle à $(C_7D)$ passant par $C_3$.
+    \needspace{9\baselineskip}
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+\begin{scope}
+    \coordinate (C) at (0,0); \coordinate (D) at (8,0); \coordinate (E) at (5.3333,0);
+    \foreach \k in {1,2,3} \coordinate (C\k) at (1.5*\k,0.85*\k);
+    \draw[thick] (C) -- (D); \draw (C) -- (5.2,2.947);
+    \draw[para] (C3) -- (D) (C2) -- (E);
+    \foreach \k in {1,2,3} {\draw[thick] ($(C\k)!2.5pt!90:(C)$) -- ($(C\k)!2.5pt!-90:(C)$); \node[above left,font=\small] at (C\k) {$C_{\k}$};}
+    \points{C,D,E} \node[below] at (C) {$C$}; \node[below] at (D) {$D$}; \node[below] at (E) {$E$};
+\end{scope}
+\begin{scope}[xshift=9.4cm]
+    \coordinate (C) at (0,0); \coordinate (D) at (8,0); \coordinate (F) at (3.4286,0);
+    \foreach \k in {1,...,7} \coordinate (C\k) at (0.75*\k,0.42*\k);
+    \draw[thick] (C) -- (D); \draw (C) -- (5.7,3.192);
+    \draw[para] (C7) -- (D) (C3) -- (F);
+    \foreach \k in {1,...,7} {\draw[thick] ($(C\k)!2.5pt!90:(C)$) -- ($(C\k)!2.5pt!-90:(C)$); \node[above left,font=\scriptsize] at (C\k) {$C_{\k}$};}
+    \points{C,D,F} \node[below] at (C) {$C$}; \node[below] at (D) {$D$}; \node[below] at (F) {$F$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+    \item $CE = \dfrac{2}{3} \times 8 = \dfrac{16}{3} \approx \mathbf{5{,}3}$ \textbf{cm} \quad et \quad $CF = \dfrac{3}{7} \times 8 = \dfrac{24}{7} \approx \mathbf{3{,}4}$ \textbf{cm}.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    V. DROITE GRADUÉE
+%=========================================================
+\partie{V}{Placer un point d'abscisse connue sur une droite graduée}
+
+\begin{activite}{1) Activité}
+$(D)$ est une droite graduée de repère $(O\,;\,I)$, avec $OI = 3$ cm. On veut placer le point $P$ d'abscisse $\dfrac{5}{3}$.
+\begin{enumerate}
+    \item L'écriture décimale de $\dfrac{5}{3}$ permet-elle de placer $P$ exactement ?
+    \item Trace une demi-droite $[Ox)$ et reporte cinq longueurs égales : $A_1$, $A_2$, $A_3$, $A_4$, $A_5$.
+    \item Trace $(A_3I)$, puis la parallèle à $(A_3I)$ passant par $A_5$. Elle coupe $(D)$ en $P$.
+    \item Démontre que $P$ a pour abscisse $\dfrac{5}{3}$.
+\end{enumerate}
+\end{activite}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Non : $\dfrac{5}{3} = 1{,}666\ldots$ a une écriture décimale illimitée.\\[1mm] On obtiendrait seulement une position approchée.
+    \item et \textbf{\textcolor{myblue}{3.}} \ Construction :
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \coordinate (O) at (0,0); \coordinate (I) at (3,0); \coordinate (P) at (5,0);
+    \foreach \k in {1,...,5} \coordinate (A\k) at (0.75*\k,0.58*\k);
+    \draw[thick,->] (-1.5,0) -- (7.5,0) node[right] {$(D)$}; \draw (O) -- (4.5,3.48) node[right] {$x$};
+    \draw[para] (A3) -- (I) (A5) -- (P);
+    \foreach \k in {1,...,5} {\draw[thick] ($(A\k)!2.5pt!90:(O)$) -- ($(A\k)!2.5pt!-90:(O)$); \node[above left,font=\small] at (A\k) {$A_{\k}$};}
+    \foreach \a/\t in {0/0,3/1,6/2} \draw[thick] (\a,0.1) -- (\a,-0.1) node[below] {\small $\t$};
+    \points{O,I,P}
+    \node[above left] at (O) {$O$}; \node[above right] at (I) {$I$}; \node[above right] at (P) {$P$}; \node[below=2pt,myred] at (P) {\small $\frac{5}{3}$};
+\end{tikzpicture}
+\end{center}
+    \setcounter{enumi}{3}
+    \item Les droites $(OI)$ et $(Ox)$ sont sécantes en $O$ et $(A_5P) \parallel (A_3I)$. D'après le théorème de Thalès :
+    \[
+    \begin{aligned}
+    \dfrac{OP}{OI} &= \dfrac{OA_5}{OA_3} \\
+      &= \dfrac{5}{3}
+    \end{aligned}
+    \]
+    De plus, $P$ est du même côté que $I$ par rapport à $O$, donc son abscisse est positive : c'est $\dfrac{5}{3}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode : placer le point d'abscisse $\tfrac{p}{q}$]
+Sur une droite graduée de repère $(O\,;\,I)$ ($p$ et $q$ entiers strictement positifs) :
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item on trace une demi-droite $[Ox)$ et on y reporte des longueurs égales : $A_1$, $A_2$, \dots{} ;
+    \item on joint $\mathbf{A_q}$ (le \textbf{dénominateur}) au point $I$ ;
+    \item on trace la parallèle à $(A_qI)$ passant par $\mathbf{A_p}$ (le \textbf{numérateur}) : elle coupe la droite graduée au point cherché.
+\end{enumerate}
+\textbf{Abscisse négative} $-\dfrac{p}{q}$ : on reporte les $p$ longueurs sur la demi-droite \textbf{opposée} à $[Ox)$ (configuration en papillon).
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Sur une droite graduée de repère $(O\,;\,I)$ avec $OI = 3$ cm, construis le point $R$ d'abscisse $\dfrac{7}{4}$, puis sur une autre figure le point $T$ d'abscisse $-\dfrac{2}{3}$. Justifie chaque construction.
+\end{exercice}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction}
+\textbf{Point} $R$ : on reporte $7$ longueurs égales, on joint $A_4$ à $I$, puis on trace la parallèle à $(A_4I)$ passant par $A_7$.
+\needspace{11\baselineskip}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \coordinate (O) at (0,0); \coordinate (I) at (3,0); \coordinate (R) at (5.25,0);
+    \foreach \k in {1,...,7} \coordinate (A\k) at (0.62*\k,0.45*\k);
+    \draw[thick,->] (-1.5,0) -- (7.5,0) node[right] {$(D)$}; \draw (O) -- (4.8,3.484) node[right] {$x$};
+    \draw[para] (A4) -- (I) (A7) -- (R);
+    \foreach \k in {1,...,7} {\draw[thick] ($(A\k)!2.5pt!90:(O)$) -- ($(A\k)!2.5pt!-90:(O)$); \node[above left,font=\scriptsize] at (A\k) {$A_{\k}$};}
+    \foreach \a/\t in {0/0,3/1,6/2} \draw[thick] (\a,0.1) -- (\a,-0.1) node[below] {\small $\t$};
+    \points{O,I,R}
+    \node[above left] at (O) {$O$}; \node[above right] at (I) {$I$}; \node[above right] at (R) {$R$}; \node[below=2pt,myred] at (R) {\small $\frac{7}{4}$};
+\end{tikzpicture}
+\end{center}
+$(A_7R) \parallel (A_4I)$, donc d'après le théorème de Thalès, $\dfrac{OR}{OI} = \dfrac{OA_7}{OA_4} = \dfrac{7}{4}$. Comme $R \in [OI)$, l'abscisse de $R$ est $\dfrac{7}{4}$.
+
+\medskip
+\textbf{Point} $T$ : on reporte $3$ longueurs égales sur $[Ox)$ et $2$ longueurs égales sur la demi-droite opposée ($B_1$ et $B_2$). On joint $A_3$ à $I$, puis on trace la parallèle à $(A_3I)$ passant par $B_2$.
+\needspace{13\baselineskip}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \coordinate (O) at (0,0); \coordinate (I) at (3,0); \coordinate (T) at (-2,0);
+    \foreach \k in {1,2,3} \coordinate (A\k) at (0.75*\k,0.62*\k);
+    \foreach \k in {1,2} \coordinate (B\k) at (-0.75*\k,-0.62*\k);
+    \draw[thick,->] (-4,0) -- (5,0) node[right] {$(D)$}; \draw (-2.1,-1.736) -- (2.9,2.397) node[right] {$x$};
+    \draw[para] (A3) -- (I) (B2) -- (T);
+    \foreach \k in {1,2,3} {\draw[thick] ($(A\k)!2.5pt!90:(O)$) -- ($(A\k)!2.5pt!-90:(O)$); \node[above left,font=\small] at (A\k) {$A_{\k}$};}
+    \foreach \k in {1,2} {\draw[thick] ($(B\k)!2.5pt!90:(O)$) -- ($(B\k)!2.5pt!-90:(O)$); \node[below right,font=\small] at (B\k) {$B_{\k}$};}
+    \foreach \a/\t in {-3/-1,3/1} \draw[thick] (\a,0.1) -- (\a,-0.1) node[below] {\small $\t$};
+    \points{O,I,T}
+    \node[above left] at (O) {$O$}; \node[above right] at (I) {$I$}; \node[above=2pt] at (T) {$T\!\left(\textcolor{myred}{-\tfrac{2}{3}}\right)$};
+\end{tikzpicture}
+\end{center}
+$(B_2T) \parallel (A_3I)$, donc $\dfrac{OT}{OI} = \dfrac{OB_2}{OA_3} = \dfrac{2}{3}$. Comme $T$ et $I$ sont de part et d'autre de $O$, l'abscisse de $T$ est $-\dfrac{2}{3}$.
+\end{correction}
+
+\end{document}
