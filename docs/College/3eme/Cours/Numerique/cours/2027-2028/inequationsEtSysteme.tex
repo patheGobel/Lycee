@@ -1,0 +1,612 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Systèmes d'inéquations}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Inéquations et systèmes d'inéquations à deux inconnues}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 8 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Vérifier qu'un couple est solution ou non d'une inéquation à deux inconnues. \hfill (I.A)
+    \item Résoudre graphiquement dans $\R^2$ une inéquation du premier degré à deux inconnues. \hfill (I.B)
+    \item Vérifier qu'un couple est solution ou non d'un système de deux inéquations. \hfill (II.A)
+    \item Résoudre graphiquement dans $\R^2$ un système de deux inéquations. \hfill (II.B)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. INÉQUATION À DEUX INCONNUES
+%=========================================================
+\partie{I}{Inéquation du premier degré à deux inconnues}
+\souspartie{A}{Vérifier qu'un couple est solution}
+
+\begin{activite}{1) Activité}
+Awa a $1\,000$ F. Elle veut acheter $x$ cahiers à $200$ F l'un et $y$ stylos à $100$ F l'un.
+\begin{enumerate}
+    \item Exprime la dépense en fonction de $x$ et $y$. Quelle condition doit-elle respecter ?
+    \item Montre que cette condition s'écrit $2x + y \le 10$.
+    \item Peut-elle acheter $3$ cahiers et $2$ stylos ? $4$ cahiers et $3$ stylos ? $5$ cahiers et aucun stylo ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item La dépense est $200x + 100y$. Elle ne doit pas dépasser $1\,000$ F : $200x + 100y \le 1\,000$.
+    \item On divise les deux membres par $100$, qui est positif : $2x + y \le 10$.
+    \item On remplace $x$ et $y$ dans $2x + y$ :
+    \begin{itemize}
+        \item $3$ cahiers et $2$ stylos : $2 \times 3 + 2 = 8$ et $8 \le 10$. C'est possible.
+        \item $4$ cahiers et $3$ stylos : $2 \times 4 + 3 = 11$ et $11 > 10$. Ce n'est pas possible.
+        \item $5$ cahiers et $0$ stylo : $2 \times 5 + 0 = 10$ et $10 \le 10$. C'est possible.
+    \end{itemize}
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définitions]
+\begin{itemize}
+    \item Une \mot{inéquation du premier degré à deux inconnues} $x$ et $y$ est une inéquation qui peut s'écrire sous l'une des formes :
+    \[
+    ax + by < c \quad ; \quad ax + by \le c \quad ; \quad ax + by > c \quad ; \quad ax + by \ge c
+    \]
+    où $a$, $b$ et $c$ sont des réels donnés, $a$ et $b$ n'étant pas tous les deux nuls.
+    \item Un couple $(x_0\,;\,y_0)$ est \mot{solution} de l'inéquation si l'inégalité est vraie quand on remplace $x$ par $x_0$ et $y$ par $y_0$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[Méthode : vérifier un couple]
+On remplace $x$ par le premier nombre et $y$ par le second, on calcule, puis on regarde si l'inégalité est vraie.
+
+\textbf{Attention :} si les deux membres sont \textbf{égaux}, le couple est solution avec $\le$ ou $\ge$, mais il ne l'est pas avec $<$ ou $>$.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Parmi les couples $(0\,;\,0)$, $(2\,;\,0)$, $(4\,;\,1)$ et $(1\,;\,-1)$, lesquels sont solutions de $3x - 2y < 6$ ?
+    \item Même question pour l'inéquation $3x - 2y \le 6$.
+    \item Le couple $(-1\,;\,2)$ est-il solution de $x + 4y - 5 \ge 0$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On calcule $3x - 2y$ pour chaque couple :
+    \begin{itemize}
+        \item $(0\,;\,0)$ : $3 \times 0 - 2 \times 0 = 0$ et $0 < 6$. Ce couple est \textbf{solution}.
+        \item $(2\,;\,0)$ : $3 \times 2 - 2 \times 0 = 6$ ; or $6 < 6$ est faux. Ce couple \textbf{n'est pas solution}.
+        \item $(4\,;\,1)$ : $3 \times 4 - 2 \times 1 = 10$ et $10 > 6$. Ce couple \textbf{n'est pas solution}.
+        \item $(1\,;\,-1)$ : $3 \times 1 - 2 \times (-1) = 5$ et $5 < 6$. Ce couple est \textbf{solution}.
+    \end{itemize}
+    \item $6 \le 6$ est vrai, donc $(2\,;\,0)$ devient solution. Les solutions sont $(0\,;\,0)$, $(2\,;\,0)$ et $(1\,;\,-1)$.
+    \item $-1 + 4 \times 2 - 5 = 2$ et $2 \ge 0$ : oui, $(-1\,;\,2)$ est solution.
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Résolution graphique}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Dans un repère orthonormé, trace la droite $(D)$ d'équation $x + y = 3$.
+    \item Place les points $O(0\,;\,0)$, $A(1\,;\,1)$, $B(-1\,;\,2)$, $C(3\,;\,2)$ et $E(2\,;\,3)$.
+    \item Pour chaque point, calcule $x + y$ et compare le résultat à $3$. Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $(D)$ passe par $(0\,;\,3)$ et $(3\,;\,0)$.
+    \needspace{15\baselineskip}
+    \item Graphique :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,,xmin=-3.5,xmax=5.5,ymin=-1.7,ymax=4.7]
+\draw[line width=1.4pt,myblue] (axis cs:-1.7,4.7) -- (axis cs:4.7,-1.7);
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,3) (3,0)};
+\node[myblue,fill=white,inner sep=1.5pt,font=\small] at (axis cs:4.6,-0.9) {$(D)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:-2.1,0.6) {$x+y<3$};
+\node[myorange,fill=white,inner sep=1.5pt,font=\small] at (axis cs:4.3,3.6) {$x+y>3$};
+\addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(0,0)};
+\node[mygreen,below left,font=\small] at (axis cs:0,0) {$O$};
+\addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(1,1)};
+\node[mygreen,left,font=\small] at (axis cs:1,1) {$A$};
+\addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(-1,2)};
+\node[mygreen,left,font=\small] at (axis cs:-1,2) {$B$};
+\addplot[only marks,mark=*,mark size=2.2pt,myorange] coordinates {(3,2)};
+\node[myorange,right,font=\small] at (axis cs:3,2) {$C$};
+\addplot[only marks,mark=*,mark size=2.2pt,myorange] coordinates {(2,3)};
+\node[myorange,right,font=\small] at (axis cs:2,3) {$E$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+    \item Résultats :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+    \hline\tete
+    Point & $O(0\,;\,0)$ & $A(1\,;\,1)$ & $B(-1\,;\,2)$ & $C(3\,;\,2)$ & $E(2\,;\,3)$ \\ \hline
+    $x+y$ & $0$ & $2$ & $1$ & $5$ & $5$ \\ \hline
+    Comparaison & $< 3$ & $< 3$ & $< 3$ & $> 3$ & $> 3$ \\ \hline
+    \end{tabular}
+    \end{center}
+    Les points situés d'un \textbf{même côté} de $(D)$ vérifient tous la \textbf{même inégalité}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+La droite $(D)$ d'équation $ax + by = c$ partage le plan en deux \mot{demi-plans} :
+\begin{itemize}
+    \item dans l'un, tous les points vérifient $ax + by < c$ ;
+    \item dans l'autre, tous les points vérifient $ax + by > c$.
+\end{itemize}
+Les solutions d'une inéquation à deux inconnues sont donc les coordonnées des points d'un \textbf{demi-plan}. Pour le reconnaître, il suffit de \textbf{tester un seul point} qui n'est pas sur $(D)$.
+\end{retenir}
+
+\begin{retenir}[Méthode : résoudre graphiquement une inéquation]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On trace la droite $(D)$ d'équation $ax + by = c$ : en \textbf{trait plein} pour $\le$ ou $\ge$ (la droite fait partie des solutions), en \textbf{pointillés} pour $<$ ou $>$ (elle n'en fait pas partie).
+    \item On teste un point qui n'est pas sur $(D)$. Le plus simple est $O(0\,;\,0)$, si $(D)$ ne passe pas par $O$.
+    \item Si le couple testé est solution, on garde le demi-plan qui contient ce point ; sinon, on garde l'autre.
+    \item On \textbf{hachure le demi-plan qui ne convient pas}, puis on conclut par une phrase.
+\end{enumerate}
+\end{retenir}
+
+\needspace{21\baselineskip}
+\begin{exemple}{Exemple}
+Résolvons graphiquement $2x - y < 2$.
+\begin{itemize}
+    \item La droite $(D)$ d'équation $2x - y = 2$ passe par $(1\,;\,0)$ et $(0\,;\,-2)$. L'inégalité est stricte : pointillés.
+    \item Test avec $O(0\,;\,0)$ : $2 \times 0 - 0 = 0$ et $0 < 2$ est vrai. On garde le demi-plan qui contient $O$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,height=7.4cm,xmin=-3.5,xmax=4.5,ymin=-3.5,ymax=3.5]
+\fill[pattern=north east lines,pattern color=myblue!55] (axis cs:-0.75,-3.5) -- (axis cs:4.5,-3.5) -- (axis cs:4.5,3.5) -- (axis cs:2.75,3.5) -- cycle;
+\draw[line width=1.4pt,myblue,dashed] (axis cs:-0.75,-3.5) -- (axis cs:2.75,3.5);
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(1,0) (0,-2)};
+\node[myblue,fill=white,inner sep=1.5pt,font=\small] at (axis cs:3.15,2.7) {$(D)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:-1.9,1.5) {\textbf{solutions}};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Les solutions sont les coordonnées des points du demi-plan \textbf{non hachuré}, droite $(D)$ \textbf{non comprise}.
+\end{exemple}
+
+\begin{exercice}{3) Exercice d'application}
+Résous graphiquement dans $\R^2$ chacune des inéquations suivantes (un repère pour chacune) :
+\[
+\text{a) } x + 2y \le 4 \qquad ; \qquad \text{b) } x - y > 0 \qquad ; \qquad \text{c) } x \ge 2
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{itemize}
+    \item \textbf{a)} $(D_1)$ : $x + 2y = 4$ passe par $(0\,;\,2)$ et $(4\,;\,0)$, en trait plein. Test avec $O$ : $0 \le 4$ est vrai. On garde le demi-plan qui contient $O$, droite $(D_1)$ comprise.
+    \item \textbf{b)} $(D_2)$ : $x - y = 0$ passe par $(0\,;\,0)$ et $(2\,;\,2)$, en pointillés. Elle passe par $O$, donc on teste un autre point, par exemple $(1\,;\,0)$ : $1 - 0 = 1$ et $1 > 0$ est vrai. On garde le demi-plan qui contient $(1\,;\,0)$, droite $(D_2)$ non comprise.
+    \item \textbf{c)} $(D_3)$ : $x = 2$ est parallèle à l'axe des ordonnées, en trait plein. Test avec $O$ : $0 \ge 2$ est faux. On garde le demi-plan qui \textbf{ne contient pas} $O$, droite $(D_3)$ comprise.
+\end{itemize}
+\needspace{12\baselineskip}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,petit,xtick distance=1,ytick distance=1,width=6.7cm,height=6.7cm,title={a) $x+2y\le 4$},xmin=-2.5,xmax=4.6,ymin=-2.5,ymax=4.2]
+\fill[pattern=north east lines,pattern color=myblue!55] (axis cs:-2.5,3.25) -- (axis cs:4.6,-0.3) -- (axis cs:4.6,4.2) -- (axis cs:-2.5,4.2) -- cycle;
+\draw[line width=1.4pt,myblue] (axis cs:-2.5,3.25) -- (axis cs:4.6,-0.3);
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,2) (4,0)};
+\node[myblue,fill=white,inner sep=1.5pt,font=\small] at (axis cs:-1.6,3.6) {$(D_1)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:0.2,-1.5) {\textbf{solutions}};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[repere,petit,xtick distance=1,ytick distance=1,width=6.7cm,height=6.7cm,title={b) $x-y>0$},xmin=-2.5,xmax=4.6,ymin=-2.5,ymax=4.2]
+\fill[pattern=north east lines,pattern color=myred!55] (axis cs:-2.5,-2.5) -- (axis cs:-2.5,-2.5) -- (axis cs:4.2,4.2) -- (axis cs:-2.5,4.2) -- cycle;
+\draw[line width=1.4pt,myred,dashed] (axis cs:-2.5,-2.5) -- (axis cs:4.2,4.2);
+\addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(0,0) (2,2)};
+\node[myred,fill=white,inner sep=1.5pt,font=\small] at (axis cs:2.6,3.6) {$(D_2)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:2.6,-1.5) {\textbf{solutions}};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[repere,petit,xtick distance=1,ytick distance=1,width=6.7cm,height=6.7cm,title={c) $x\ge 2$},xmin=-2.5,xmax=4.6,ymin=-2.5,ymax=4.2]
+\fill[pattern=north east lines,pattern color=mygreen!55] (axis cs:-2.5,-2.5) -- (axis cs:2,-2.5) -- (axis cs:2,4.2) -- (axis cs:-2.5,4.2) -- cycle;
+\draw[line width=1.4pt,mygreen] (axis cs:2,-2.5) -- (axis cs:2,4.2);
+\addplot[only marks,mark=*,mark size=2pt,mygreen] coordinates {(2,0)};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:1.2,3.6) {$(D_3)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:3.3,1.6) {\textbf{solutions}};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Dans chaque cas, les solutions sont les coordonnées des points de la partie \textbf{non hachurée}.
+\end{correction}
+
+%=========================================================
+%    II. SYSTÈMES D'INÉQUATIONS
+%=========================================================
+\partie{II}{Systèmes de deux inéquations à deux inconnues}
+\souspartie{A}{Vérifier qu'un couple est solution}
+
+\begin{activite}{1) Activité}
+On cherche deux nombres $x$ et $y$ dont la somme ne dépasse pas $5$ et dont la différence $x - y$ est strictement supérieure à $1$.
+\begin{enumerate}
+    \item Écris les deux inéquations que doivent vérifier $x$ et $y$.
+    \item Les couples $(3\,;\,1)$, $(2\,;\,2)$ et $(5\,;\,1)$ conviennent-ils ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $x + y \le 5$ \quad et \quad $x - y > 1$.
+    \item On teste les deux inéquations pour chaque couple :
+    \begin{itemize}
+        \item $(3\,;\,1)$ : $3 + 1 = 4 \le 5$ et $3 - 1 = 2 > 1$. Les deux sont vraies : il convient.
+        \item $(2\,;\,2)$ : $2 + 2 = 4 \le 5$, mais $2 - 2 = 0$ n'est pas supérieur à $1$ : il ne convient pas.
+        \item $(5\,;\,1)$ : $5 + 1 = 6$ et $6 > 5$ : il ne convient pas.
+    \end{itemize}
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définition et méthode]
+Un couple est \mot{solution d'un système} de deux inéquations s'il est solution des \textbf{deux inéquations à la fois}.
+\begin{itemize}
+    \item Pour montrer qu'il est solution, il faut vérifier les \textbf{deux} inégalités.
+    \item Dès qu'\textbf{une seule} inégalité est fausse, le couple n'est pas solution.
+\end{itemize}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Parmi les couples $(0\,;\,0)$, $(1\,;\,2)$, $(3\,;\,0)$, $(0\,;\,1)$ et $(2\,;\,-1)$, lesquels sont solutions du système
+$\begin{cases} 2x + y < 6 \\ x - 3y \ge -3 \end{cases}$ ?
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline\tete
+\textbf{Couple} & $\mathbf{2x + y < 6}$ & $\mathbf{x - 3y \ge -3}$ & \textbf{Conclusion} \\ \hline
+$(0\,;\,0)$ & $0 < 6$ : vrai & $0 \ge -3$ : vrai & \textbf{solution} \\ \hline
+$(1\,;\,2)$ & $4 < 6$ : vrai & $-5 \ge -3$ : faux & pas solution \\ \hline
+$(3\,;\,0)$ & $6 < 6$ : faux & $3 \ge -3$ : vrai & pas solution \\ \hline
+$(0\,;\,1)$ & $1 < 6$ : vrai & $-3 \ge -3$ : vrai & \textbf{solution} \\ \hline
+$(2\,;\,-1)$ & $3 < 6$ : vrai & $5 \ge -3$ : vrai & \textbf{solution} \\ \hline
+\end{tabular}
+\end{center}
+\end{correction}
+
+\souspartie{B}{Résolution graphique d'un système}
+
+\begin{activite}{1) Activité}
+On considère le système $\begin{cases} x + y \le 4 \\ 2x - y \ge -1 \end{cases}$
+\begin{enumerate}
+    \item Dans un même repère orthonormé, trace la droite $(D_1)$ d'équation $x + y = 4$ et la droite $(D_2)$ d'équation $2x - y = -1$.
+    \item Hachure le demi-plan qui ne convient pas pour la première inéquation, puis pour la seconde.
+    \item Que représente la partie du plan qui n'est pas hachurée ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $(D_1)$ passe par $(0\,;\,4)$ et $(4\,;\,0)$ ; $(D_2)$ passe par $(0\,;\,1)$ et $(-1\,;\,-1)$. Les deux sont en trait plein.
+    \needspace{16\baselineskip}
+    \item Test avec $O$ : $0 \le 4$ est vrai et $0 \ge -1$ est vrai. Pour chaque droite, on garde le côté de $O$ et on hachure l'autre.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,,xmin=-3.5,xmax=6,ymin=-2.5,ymax=5.5]
+\fill[pattern=north east lines,pattern color=myblue!55] (axis cs:6,-2) -- (axis cs:6,5.5) -- (axis cs:-1.5,5.5) -- cycle;
+\fill[pattern=north west lines,pattern color=myred!55] (axis cs:-3.5,-2.5) -- (axis cs:-1.75,-2.5) -- (axis cs:2.25,5.5) -- (axis cs:-3.5,5.5) -- cycle;
+\draw[line width=1.4pt,myblue] (axis cs:-1.5,5.5) -- (axis cs:6,-2);
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,4) (4,0)};
+\draw[line width=1.4pt,myred] (axis cs:-1.75,-2.5) -- (axis cs:2.25,5.5);
+\addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(0,1) (-1,-1)};
+\node[myblue,fill=white,inner sep=1.5pt,font=\small] at (axis cs:5.4,-0.7) {$(D_1)$};
+\node[myred,fill=white,inner sep=1.5pt,font=\small] at (axis cs:2.9,5) {$(D_2)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:2,-1.5) {\textbf{solutions}};
+\addplot[only marks,mark=*,mark size=2.2pt,black] coordinates {(1,3)};
+\node[black,right=3pt,font=\small] at (axis cs:1,3) {$(1\,;\,3)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+    \item Ses points vérifient les \textbf{deux} inéquations. La partie non hachurée, droites $(D_1)$ et $(D_2)$ comprises, représente les solutions du système.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode : résoudre graphiquement un système]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On trace les deux droites dans un \textbf{même repère} (trait plein ou pointillés).
+    \item Pour chaque inéquation, on teste un point et on hachure le demi-plan qui ne convient pas.
+    \item Les solutions du système sont les coordonnées des points de la partie \textbf{non hachurée}.
+    \item On précise si les droites qui la limitent sont comprises ou non.
+\end{enumerate}
+\textit{Contrôle :} on choisit un point de la partie non hachurée et on vérifie les deux inéquations.
+\end{retenir}
+
+\needspace{23\baselineskip}
+\begin{exemple}{Exemple}
+Résolvons graphiquement $\begin{cases} x - y < 1 \\ x + 2y > 4 \end{cases}$
+\begin{itemize}
+    \item $(D_1)$ : $x - y = 1$ passe par $(1\,;\,0)$ et $(0\,;\,-1)$. Test avec $O$ : $0 < 1$ est vrai, on garde le côté de $O$.
+    \item $(D_2)$ : $x + 2y = 4$ passe par $(0\,;\,2)$ et $(4\,;\,0)$. Test avec $O$ : $0 > 4$ est faux, on garde l'autre côté.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,height=7.6cm,xmin=-3.5,xmax=6,ymin=-2.5,ymax=5]
+\fill[pattern=north east lines,pattern color=myblue!55] (axis cs:-1.5,-2.5) -- (axis cs:6,-2.5) -- (axis cs:6,5) -- (axis cs:6,5) -- cycle;
+\fill[pattern=north west lines,pattern color=myred!55] (axis cs:-3.5,3.75) -- (axis cs:-3.5,-2.5) -- (axis cs:6,-2.5) -- (axis cs:6,-1) -- cycle;
+\draw[line width=1.4pt,myblue,dashed] (axis cs:-1.5,-2.5) -- (axis cs:6,5);
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(1,0) (0,-1)};
+\draw[line width=1.4pt,myred,dashed] (axis cs:-3.5,3.75) -- (axis cs:6,-1);
+\addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(0,2) (4,0)};
+\node[myblue,fill=white,inner sep=1.5pt,font=\small] at (axis cs:5,3.2) {$(D_1)$};
+\node[myred,fill=white,inner sep=1.5pt,font=\small] at (axis cs:-2.7,2.7) {$(D_2)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:1.6,4) {\textbf{solutions}};
+\addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(1,3)};
+\node[mygreen,right=1pt,font=\small] at (axis cs:1,3) {$(1\,;\,3)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Les solutions sont les coordonnées des points de la partie non hachurée, droites \textbf{non comprises}. \textit{Contrôle} avec $(1\,;\,3)$ : $1 - 3 = -2 < 1$ et $1 + 6 = 7 > 4$.
+\end{exemple}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Résous graphiquement dans $\R^2$ les systèmes suivants :
+\[
+\text{a) } \begin{cases} x + 2y \le 6 \\ 2x - y \ge 2 \end{cases}
+\qquad\qquad
+\text{b) } \begin{cases} x + y < 3 \\ x + y \ge -1 \end{cases}
+\]
+Pour le système a), lis sur le graphique si les couples $(3\,;\,1)$ et $(1\,;\,1)$ sont solutions, puis vérifie par le calcul.
+
+\smallskip
+\textbf{Exercice 2 :} Pour la fête de l'école, Fatou prépare $x$ gâteaux vendus $200$ F l'un et $y$ jus vendus $100$ F l'un. Elle peut préparer au plus $6$ articles et veut une recette d'au moins $800$ F.
+\begin{enumerate}
+    \item Traduis ces informations par un système de deux inéquations.
+    \item Résous graphiquement ce système (on prendra $x \ge 0$ et $y \ge 0$).
+    \item $x$ et $y$ sont des nombres entiers. Donne tous les choix possibles.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+
+\textbf{a)} $(D_1)$ : $x + 2y = 6$ passe par $(0\,;\,3)$ et $(6\,;\,0)$. Test avec $O$ : $0 \le 6$ est vrai, on garde le côté de $O$.
+
+$(D_2)$ : $2x - y = 2$ passe par $(1\,;\,0)$ et $(0\,;\,-2)$. Test avec $O$ : $0 \ge 2$ est faux, on garde l'autre côté.
+
+\textbf{b)} $(D_1)$ : $x + y = 3$ passe par $(0\,;\,3)$ et $(3\,;\,0)$, en pointillés. $(D_2)$ : $x + y = -1$ passe par $(0\,;\,-1)$ et $(-1\,;\,0)$, en trait plein. Avec $O$ : $0 < 3$ et $0 \ge -1$ sont vrais, on garde le côté de $O$ pour chaque droite.
+
+\needspace{14\baselineskip}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,tick label style={font=\tiny},width=9.2cm,height=7.2cm,title={\textbf{Système a)}},xmin=-1.8,xmax=6.6,ymin=-2.6,ymax=4.2]
+\fill[pattern=north east lines,pattern color=myblue!55] (axis cs:-1.8,3.9) -- (axis cs:6.6,-0.3) -- (axis cs:6.6,4.2) -- (axis cs:-1.8,4.2) -- cycle;
+\fill[pattern=north west lines,pattern color=myred!55] (axis cs:-1.8,-2.6) -- (axis cs:-0.3,-2.6) -- (axis cs:3.1,4.2) -- (axis cs:-1.8,4.2) -- cycle;
+\draw[line width=1.4pt,myblue] (axis cs:-1.8,3.9) -- (axis cs:6.6,-0.3);
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,3) (6,0)};
+\draw[line width=1.4pt,myred] (axis cs:-0.3,-2.6) -- (axis cs:3.1,4.2);
+\addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(1,0) (0,-2)};
+\node[myblue,fill=white,inner sep=1.5pt,font=\small] at (axis cs:-1.1,2.9) {$(D_1)$};
+\node[myred,fill=white,inner sep=1.5pt,font=\small] at (axis cs:3.6,3.8) {$(D_2)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:3.5,-1.5) {\textbf{solutions}};
+\addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(3,1)};
+\node[mygreen,below,font=\small] at (axis cs:3,1) {$(3\,;\,1)$};
+\addplot[only marks,mark=*,mark size=2.2pt,black] coordinates {(1,1)};
+\node[black,above=1pt,fill=white,inner sep=1pt,font=\small] at (axis cs:1,1) {$(1\,;\,1)$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[repere,tick label style={font=\tiny},width=9.2cm,height=7.2cm,title={\textbf{Système b)}},xmin=-3.6,xmax=4.8,ymin=-2.8,ymax=4]
+\fill[pattern=north east lines,pattern color=myblue!55] (axis cs:4.8,-1.8) -- (axis cs:4.8,4) -- (axis cs:-1,4) -- cycle;
+\fill[pattern=north west lines,pattern color=myred!55] (axis cs:-3.6,2.6) -- (axis cs:-3.6,-2.8) -- (axis cs:1.8,-2.8) -- cycle;
+\draw[line width=1.4pt,myblue,dashed] (axis cs:-1,4) -- (axis cs:4.8,-1.8);
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,3) (3,0)};
+\draw[line width=1.4pt,myred] (axis cs:-3.6,2.6) -- (axis cs:1.8,-2.8);
+\addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(0,-1) (-1,0)};
+\node[myblue,fill=white,inner sep=1.5pt,font=\small] at (axis cs:4.2,-0.5) {$(D_1)$};
+\node[myred,fill=white,inner sep=1.5pt,font=\small] at (axis cs:-3,1.2) {$(D_2)$};
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (axis cs:-1.3,2.1) {\textbf{solutions}};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textit{Conclusion pour a) :} les solutions sont les coordonnées des points de la partie non hachurée, droites comprises. Le point $(3\,;\,1)$ est dans cette partie, le point $(1\,;\,1)$ n'y est pas. \textit{Vérification :}
+\begin{itemize}
+    \item $(3\,;\,1)$ : $3 + 2 = 5 \le 6$ et $6 - 1 = 5 \ge 2$. Il est \textbf{solution}.
+    \item $(1\,;\,1)$ : $1 + 2 = 3 \le 6$, mais $2 - 1 = 1$ et $1 < 2$. Il \textbf{n'est pas solution}.
+\end{itemize}
+\textit{Conclusion pour b) :} les droites sont parallèles. Les solutions sont les coordonnées des points de la \textbf{bande} située entre elles, droite $(D_2)$ comprise et droite $(D_1)$ non comprise.
+
+\medskip
+\textbf{Exercice 2 :}
+\begin{enumerate}
+    \item Au plus $6$ articles : $x + y \le 6$. \quad Recette d'au moins $800$ F : $200x + 100y \ge 800$, soit $2x + y \ge 8$.
+    \[
+    \begin{cases} x + y \le 6 \\ 2x + y \ge 8 \end{cases}
+    \]
+    \needspace{18\baselineskip}
+    \item $(D_1)$ : $x + y = 6$ passe par $(0\,;\,6)$ et $(6\,;\,0)$. Avec $O$ : $0 \le 6$ est vrai, on garde le côté de $O$.\\
+    $(D_2)$ : $2x + y = 8$ passe par $(4\,;\,0)$ et $(2\,;\,4)$. Avec $O$ : $0 \ge 8$ est faux, on garde l'autre côté.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xlabel={$x$ (gâteaux)},ylabel={$y$ (jus)},xmin=0,xmax=7.6,ymin=0,ymax=7]
+\fill[pattern=north east lines,pattern color=myblue!55] (axis cs:0,6) -- (axis cs:6,0) -- (axis cs:7.6,0) -- (axis cs:7.6,7) -- (axis cs:0,7) -- cycle;
+\fill[pattern=north west lines,pattern color=myred!55] (axis cs:0,0) -- (axis cs:4,0) -- (axis cs:0.5,7) -- (axis cs:0,7) -- cycle;
+\draw[line width=1.4pt,myblue] (axis cs:0,6) -- (axis cs:6,0);
+\addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,6) (6,0)};
+\draw[line width=1.4pt,myred] (axis cs:0.5,7) -- (axis cs:4,0);
+\addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(4,0) (2,4)};
+\node[myblue,fill=white,inner sep=1.5pt,font=\small] at (axis cs:6.9,0.6) {$(D_1)$};
+\node[myred,fill=white,inner sep=1.5pt,font=\small] at (axis cs:1.3,6.5) {$(D_2)$};
+\addplot[only marks,mark=*,mark size=3pt,mygreen] coordinates {(2,4) (3,2) (3,3) (4,0) (4,1) (4,2) (5,0) (5,1) (6,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+    \item On relève les points à coordonnées entières de la partie non hachurée, bords compris :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+    \hline\tete
+    Nombre de gâteaux $x$ & $2$ & $3$ & $4$ & $5$ & $6$ \\ \hline
+    Nombre de jus $y$ & $4$ & $2$ ou $3$ & $0$, $1$ ou $2$ & $0$ ou $1$ & $0$ \\ \hline
+    \end{tabular}
+    \end{center}
+    Fatou a $\mathbf{9}$ \textbf{choix} possibles. Par exemple, avec $3$ gâteaux et $3$ jus, elle prépare $6$ articles et gagne $3 \times 200 + 3 \times 100 = 900$ F.
+\end{enumerate}
+\end{correction}
+
+\end{document}
