@@ -1,0 +1,703 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Transformations du plan}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 8 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Restituer les propriétés de la composée de deux transformations du plan.
+  \item Déterminer et utiliser l'expression analytique d'une transformation.
+  \item Reconnaître une transformation par son expression analytique.
+  \item Utiliser les transformations et leurs composées pour résoudre des problèmes : incidence, lieux géométriques, optimisation, constructions.
+\end{itemize}
+\end{tcolorbox}
+
+\setlength{\parskip}{3pt plus 1pt}
+
+Le plan est orienté. Quand on utilise des coordonnées, il est muni d'un repère orthonormé direct $(O,\vec i,\vec j)$.
+
+\section*{I. Rappels sur les transformations usuelles}
+
+\subsection*{1. Activité}
+
+On note $s_1$ la symétrie par rapport à l'axe des abscisses et $s_2$ la symétrie par rapport à l'axe des ordonnées.
+\begin{enumerate}
+  \item Soit $M(x,y)$. Donner les coordonnées de $M_1=s_1(M)$, puis de $M_2=s_2(M_1)$. Quelle transformation unique fait passer de $M$ à $M_2$ ?
+  \item On note $s_3$ et $s_4$ les symétries par rapport aux droites d'équations $x=1$ et $x=3$. Donner les coordonnées de $M_3=s_3(M)$, puis de $M_4=s_4(M_3)$. Quelle transformation unique fait passer de $M$ à $M_4$ ?
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item $M_1(x,-y)$, puis $M_2(-x,-y)$. Le point $O$ est le milieu de $[MM_2]$ : c'est la \textbf{symétrie de centre $O$}.
+  \item $M_3(2-x,y)$, puis $M_4$ a pour abscisse $6-(2-x)=x+4$ : $M_4(x+4,y)$. On a $\vv{MM_4}=4\vec i$ : c'est la \textbf{translation de vecteur $4\vec i$}. Les deux axes sont distants de $2$, et $4=2\times 2$.
+\end{enumerate}
+
+\subsection*{2. Définitions}
+
+\paragraph{Définition :} Une \textbf{transformation} du plan est une application bijective $f$ du plan dans lui-même : tout point $M'$ du plan a un unique antécédent $M$. La transformation qui, à $M'$, associe $M$ est sa \textbf{réciproque} $f^{-1}$. Un point $M$ est \textbf{invariant} si $f(M)=M$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|l|l|c|l|}
+\hline
+\textbf{Transformation} & \textbf{$M'$ est l'image de $M$ si\dots} & \textbf{Invariants} & \textbf{Réciproque}\\ \hline
+translation $t_{\vec u}$ \ ($\vec u\neq\vec 0$) & $\vv{MM'}=\vec u$ & aucun & $t_{-\vec u}$\\ \hline
+symétrie centrale $s_\Omega$ & $\vv{\Omega M'}=-\vv{\Omega M}$ & $\Omega$ & $s_\Omega$\\ \hline
+symétrie orthogonale $s_{(D)}$ & si $M\notin(D)$, $(D)$ est la médiatrice de $[MM']$ & points de $(D)$ & $s_{(D)}$\\ \hline
+homothétie $h(\Omega,k)$ \ ($k\neq 0$, $k\neq 1$) & $\vv{\Omega M'}=k\,\vv{\Omega M}$ & $\Omega$ & $h\left(\Omega,\tfrac1k\right)$\\ \hline
+rotation $r(\Omega,\theta)$ \ ($\theta\neq 0\ [2\pi]$) & $\Omega M'=\Omega M$ et $(\vv{\Omega M},\vv{\Omega M'})=\theta\ [2\pi]$ & $\Omega$ & $r(\Omega,-\theta)$\\ \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,>=latex,baseline=(current bounding box.south)]
+  \draw[->,blue,thick] (0,0)--(2.2,0.9) node[midway,below right]{$\vec u$}; \fill (0,0) circle (2pt) node[left]{$M$}; \fill[red] (2.2,0.9) circle (2pt) node[above]{$M'$};
+  \node at (1,-1.1) {translation};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.72,>=latex,baseline=(current bounding box.south)]
+  \draw (0,0)--(2.6,1.2); \fill (0,0) circle (2pt) node[left]{$M$}; \fill[blue] (1.3,0.6) circle (2pt) node[below right]{$\Omega$}; \fill[red] (2.6,1.2) circle (2pt) node[above]{$M'$};
+  \node at (1.3,-1.1) {sym. centrale};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.72,>=latex,baseline=(current bounding box.south)]
+  \draw[blue,thick] (1.2,-0.6)--(1.2,1.6) node[right]{$(D)$}; \draw[dashed] (0,0.5)--(2.4,0.5); \draw (1.2,0.7)--(1.4,0.7)--(1.4,0.5);
+  \fill (0,0.5) circle (2pt) node[left]{$M$}; \fill[red] (2.4,0.5) circle (2pt) node[right]{$M'$};
+  \node at (1.2,-1.1) {sym. orthogonale};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.72,>=latex,baseline=(current bounding box.south)]
+  \draw (0,0)--(2.8,1.4); \fill[blue] (0,0) circle (2pt) node[left]{$\Omega$}; \fill (1.4,0.7) circle (2pt) node[above left]{$M$}; \fill[red] (2.8,1.4) circle (2pt) node[above]{$M'$};
+  \node at (1.4,-1.1) {homothétie ($k=2$)};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.72,>=latex,baseline=(current bounding box.south)]
+  \draw (0,0)--(10:2) (0,0)--(70:2); \draw[->,blue,thick] (10:0.8) arc (10:70:0.8); \node[blue] at (40:1.1) {$\theta$}; \draw[dashed] (10:2) arc (10:70:2);
+  \fill[blue] (0,0) circle (2pt) node[left]{$\Omega$}; \fill (10:2) circle (2pt) node[right]{$M$}; \fill[red] (70:2) circle (2pt) node[above]{$M'$};
+  \node at (1,-1.1) {rotation};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{3. Propriétés de conservation}
+
+\begin{itemize}
+  \item Toutes ces transformations conservent l'\textbf{alignement}, le \textbf{parallélisme}, les \textbf{milieux} (et les barycentres), les \textbf{angles géométriques} et le \textbf{contact} (tangence, intersection).
+  \item Translations, symétries et rotations conservent aussi les \textbf{distances} : ce sont des \textbf{isométries}.
+  \item Une homothétie de rapport $k$ multiplie les \textbf{longueurs par $|k|$} et les \textbf{aires par $k^2$}. Elle transforme une droite en une droite \textbf{parallèle}.
+  \item L'image d'un cercle de centre $A$ et de rayon $R$ est un cercle de centre $f(A)$, de rayon $R$ (isométrie) ou $|k|R$ (homothétie).
+\end{itemize}
+
+\besoin{8cm}
+\section*{II. Composée de deux transformations}
+
+\subsection*{1. Définition}
+
+\begin{minipage}[c]{0.62\linewidth}
+La \textbf{composée} de $f$ suivie de $g$ est la transformation notée $g\circ f$, définie par $(g\circ f)(M)=g(f(M))$. On applique \textbf{d'abord $f$, puis $g$}.
+\begin{itemize}
+  \item En général, $g\circ f\neq f\circ g$.
+  \item $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\begin{tikzpicture}[>=latex]
+  \node (a) at (0,0) {$M$}; \node (b) at (2,0) {$f(M)$}; \node (c) at (4.4,0) {$g(f(M))$};
+  \draw[->,thick,blue] (a)--(b) node[midway,above]{$f$}; \draw[->,thick,red] (b)--(c) node[midway,above]{$g$};
+  \draw[->,thick,green!50!black] (a) to[bend right=35] node[midway,below]{$g\circ f$} (c);
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{2. Composées à connaître}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Composée} & \textbf{Résultat}\\ \hline
+$t_{\vec v}\circ t_{\vec u}$ & translation $t_{\vec u+\vec v}$\\ \hline
+$s_B\circ s_A$ & translation de vecteur $2\vv{AB}$\\ \hline
+$s_{(D')}\circ s_{(D)}$, avec $(D)\parallel(D')$ & translation de vecteur $2\vv{HH'}$ ($H\in(D)$, $H'$ projeté orthogonal de $H$ sur $(D')$)\\ \hline
+$s_{(D')}\circ s_{(D)}$, avec $(D)$, $(D')$ sécantes en $\Omega$ & rotation $r(\Omega,2\alpha)$, où $\alpha=(\vec d,\vec d')$ ($\vec d$ dirige $(D)$, $\vec d'$ dirige $(D')$)\\ \hline
+$s_{(D')}\circ s_{(D)}$, avec $(D)\perp(D')$ en $\Omega$ & symétrie centrale $s_\Omega$ (cas $\alpha=\pm\frac\pi2$)\\ \hline
+$r(\Omega',\theta')\circ r(\Omega,\theta)$ & rotation d'angle $\theta+\theta'$ si $\theta+\theta'\neq 0\ [2\pi]$ ; translation ou identité sinon\\ \hline
+$h(\Omega',k')\circ h(\Omega,k)$ & homothétie de rapport $kk'$ si $kk'\neq 1$ ; translation ou identité sinon\\ \hline
+$t_{\vec u}\circ h(\Omega,k)$ \ et \ $h(\Omega,k)\circ t_{\vec u}$ & homothéties de rapport $k$ (centres différents si $\vec u\neq\vec 0$)\\ \hline
+\end{tabular}
+\end{center}
+Si les deux rotations (ou les deux homothéties) ont le même centre $\Omega$, la composée est aussi de centre $\Omega$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=latex,baseline=(current bounding box.south)]
+  \draw[blue,thick] (1,-0.7)--(1,2) node[above]{$(D)$}; \draw[orange!90!black,thick] (3,-0.7)--(3,2) node[above]{$(D')$};
+  \fill (0.2,1) circle (2pt) node[left]{$M$}; \fill (1.8,1) circle (2pt) node[above]{$M_1$}; \fill[red] (4.2,1) circle (2pt) node[right]{$M'$};
+  \draw[dashed] (0.2,1)--(4.2,1);
+  \draw[->,thick] (1,0)--(3,0) node[midway,above]{$\vv{HH'}$}; \fill (1,0) circle (1.5pt) node[below left]{$H$}; \fill (3,0) circle (1.5pt) node[below right]{$H'$};
+  \node at (2,-1.2) {axes parallèles : $\vv{MM'}=2\vv{HH'}$};
+\end{tikzpicture}\hspace{2cm}
+\begin{tikzpicture}[scale=0.85,>=latex,baseline=(current bounding box.south)]
+  \draw[blue,thick] (-0.6,-0.105)--(3.6,0.635) node[right]{$(D)$}; \draw[orange!90!black,thick] (-0.4,-0.48)--(2,2.38) node[above]{$(D')$};
+  \draw (0,0)--(-10:2.6) (0,0)--(30:2.6) (0,0)--(70:2.6); \draw[dashed] (-10:2.6) arc (-10:70:2.6);
+  \fill (-10:2.6) circle (2pt) node[right]{$M$}; \fill (30:2.6) circle (2pt) node[above right]{$M_1$}; \fill[red] (70:2.6) circle (2pt) node[above]{$M'$};
+  \draw[->,thick] (10:1.2) arc (10:50:1.2); \node at (20:1.45) {$\alpha$}; \fill (0,0) circle (2pt) node[above left]{$\Omega$};
+  \node at (1.5,-1.2) {axes sécants : $(\vv{\Omega M},\vv{\Omega M'})=2\alpha$};
+\end{tikzpicture}
+\end{center}
+
+\textit{Démonstration (deux symétries centrales).} Soit $M_1=s_A(M)$ et $M'=s_B(M_1)$. $A$ est le milieu de $[MM_1]$ et $B$ est le milieu de $[M_1M']$, donc :
+\[
+\begin{aligned}
+\vv{MM'}&=\vv{MM_1}+\vv{M_1M'}\\
+&=2\vv{AM_1}+2\vv{M_1B}\\
+&=2\vv{AB}
+\end{aligned}
+\]
+
+\textit{Démonstration (axes sécants).} Soit $M\neq\Omega$, $M_1=s_{(D)}(M)$ et $M'=s_{(D')}(M_1)$. On a $\Omega M=\Omega M_1=\Omega M'$. Les droites $(D)$ et $(D')$ portent les bissectrices des angles $(\vv{\Omega M},\vv{\Omega M_1})$ et $(\vv{\Omega M_1},\vv{\Omega M'})$, donc, modulo $2\pi$ :
+\[
+\begin{aligned}
+(\vv{\Omega M},\vv{\Omega M'})&=(\vv{\Omega M},\vv{\Omega M_1})+(\vv{\Omega M_1},\vv{\Omega M'})\\
+&=2(\vec d,\vv{\Omega M_1})+2(\vv{\Omega M_1},\vec d')\\
+&=2(\vec d,\vec d')
+\end{aligned}
+\]
+
+\exemple $ABCD$ est un carré de sens direct et de centre $O$.
+
+\begin{minipage}[c]{0.7\linewidth}
+\begin{itemize}
+  \item $s_{(CD)}\circ s_{(AB)}$ : les axes sont parallèles et $D$ est le projeté orthogonal de $A$ sur $(CD)$. C'est la translation de vecteur $2\vv{AD}$.
+  \item $s_{(AC)}\circ s_{(AB)}$ : les axes se coupent en $A$ et $(\vv{AB},\vv{AC})=\frac\pi4$. C'est la rotation $r\left(A,\frac\pi2\right)$. On vérifie : $B$ a pour image $s_{(AC)}(B)=D$.
+  \item $s_{(AB)}\circ s_{(AC)}$ : $(\vv{AC},\vv{AB})=-\frac\pi4$. C'est $r\left(A,-\frac\pi2\right)$ : l'ordre compte.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.27\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (0,0) rectangle (2,2); \draw (0,0)--(2,2) (2,0)--(0,2);
+  \node[below left] at (0,0) {$A$}; \node[below right] at (2,0) {$B$}; \node[above right] at (2,2) {$C$}; \node[above left] at (0,2) {$D$}; \node[right] at (1.05,1) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\paragraph{Application 1 :} $ABCD$ est un carré de sens direct et de centre $O$. Déterminer la nature et les éléments caractéristiques de :
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $t_{\vv{AB}}\circ t_{\vv{AD}}$
+  \item $s_C\circ s_A$
+  \item $s_{(BD)}\circ s_{(AC)}$
+  \item $h(A,2)\circ h(A,-3)$
+  \item $h\left(B,\frac12\right)\circ h(A,2)$
+  \item $r\left(A,\frac\pi2\right)\circ r\left(C,\frac\pi2\right)$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item Translation de vecteur $\vv{AD}+\vv{AB}=\vv{AC}$.
+  \item Translation de vecteur $2\vv{AC}$.
+  \item Les diagonales sont perpendiculaires en $O$ : c'est la symétrie centrale $s_O$.
+  \item Même centre : c'est l'homothétie $h(A,-6)$.
+  \item $2\times\frac12=1$, donc c'est une translation (ou l'identité). On cherche l'image de $A$ : $h(A,2)$ laisse $A$ invariant, puis $h\left(B,\frac12\right)$ transforme $A$ en le milieu $I$ de $[AB]$. C'est la translation de vecteur $\vv{AI}=\frac12\vv{AB}$.
+  \item $\frac\pi2+\frac\pi2=\pi\neq 0\ [2\pi]$ : c'est une rotation d'angle $\pi$, donc une symétrie centrale. De plus, $r\left(C,\frac\pi2\right)$ transforme $D$ en $B$ et $r\left(A,\frac\pi2\right)$ transforme $B$ en $D$. Le point $D$ est invariant : c'est la symétrie $s_D$.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : déterminer une composée}]
+\begin{enumerate}
+  \item On trouve la \textbf{nature} avec le tableau (somme des angles, produit des rapports, position des axes).
+  \item Pour une translation, on cherche l'\textbf{image d'un point} bien choisi : elle donne le vecteur.
+  \item Pour une rotation ou une homothétie, on cherche un \textbf{point invariant} : c'est le centre.
+\end{enumerate}
+\end{tcolorbox}
+
+\section*{III. Expression analytique d'une transformation}
+
+\subsection*{1. Définition et formules}
+
+L'expression analytique de $f$ donne les coordonnées $(x',y')$ de $M'=f(M)$ en fonction des coordonnées $(x,y)$ de $M$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l||l|l|}
+\hline
+\textbf{Transformation} & \textbf{Expression} & \textbf{Transformation} & \textbf{Expression}\\ \hline
+translation de vecteur $\vec u(a,b)$ & $\begin{cases}x'=x+a\\y'=y+b\end{cases}$ & sym. d'axe $(Ox)$ & $\begin{cases}x'=x\\y'=-y\end{cases}$\\ \hline
+sym. de centre $\Omega(a,b)$ & $\begin{cases}x'=2a-x\\y'=2b-y\end{cases}$ & sym. d'axe $(Oy)$ & $\begin{cases}x'=-x\\y'=y\end{cases}$\\ \hline
+homothétie de centre $\Omega(a,b)$, rapport $k$ & $\begin{cases}x'=k(x-a)+a\\y'=k(y-b)+b\end{cases}$ & sym. d'axe $x=a$ & $\begin{cases}x'=2a-x\\y'=y\end{cases}$\\ \hline
+rotation de centre $O$, angle $\theta$ & $\begin{cases}x'=x\cos\theta-y\sin\theta\\y'=x\sin\theta+y\cos\theta\end{cases}$ & sym. d'axe $y=x$ & $\begin{cases}x'=y\\y'=x\end{cases}$\\ \hline
+\end{tabular}
+\end{center}
+Pour une rotation de centre $\Omega(a,b)$, on remplace $x$, $y$, $x'$, $y'$ par $x-a$, $y-b$, $x'-a$, $y'-b$.
+
+\textit{Démonstration (rotation de centre $O$).} On pose $OM=\rho$ et $(\vec i,\vv{OM})=\alpha$ : $x=\rho\cos\alpha$ et $y=\rho\sin\alpha$. Alors $OM'=\rho$ et $(\vec i,\vv{OM'})=\alpha+\theta$, donc $x'=\rho\cos(\alpha+\theta)=\rho\cos\alpha\cos\theta-\rho\sin\alpha\sin\theta=x\cos\theta-y\sin\theta$. On procède de même pour $y'$ avec $\sin(\alpha+\theta)$.
+
+\newpage
+\subsection*{2. Déterminer une expression analytique}
+
+\exemple \textbf{Homothétie et rotation.}
+\begin{itemize}
+  \item $h$ de centre $\Omega(1,-2)$ et de rapport $3$ : $\begin{cases}x'=3(x-1)+1\\y'=3(y+2)-2\end{cases}$, soit $\begin{cases}x'=3x-2\\y'=3y+4\end{cases}$
+  \item $r$ de centre $\Omega(1,2)$ et d'angle $\frac\pi2$ : $\begin{cases}x'-1=-(y-2)\\y'-2=x-1\end{cases}$, soit $\begin{cases}x'=-y+3\\y'=x+1\end{cases}$
+\end{itemize}
+
+\exemple \textbf{Symétrie orthogonale d'axe $(D) : x-y+1=0$.} Le vecteur $\vec n(1,-1)$ est normal à $(D)$, donc $\vv{MM'}=\lambda\vec n$, c'est-à-dire $x'=x+\lambda$ et $y'=y-\lambda$. Le milieu $\left(x+\frac\lambda2,\,y-\frac\lambda2\right)$ de $[MM']$ est sur $(D)$ :
+\[
+\begin{aligned}
+\left(x+\frac\lambda2\right)-\left(y-\frac\lambda2\right)+1=0&\iff x-y+\lambda+1=0\\
+&\iff\lambda=y-x-1
+\end{aligned}
+\]
+En remplaçant $\lambda$ : $\begin{cases}x'=y-1\\y'=x+1\end{cases}$
+
+\subsection*{3. Utiliser une expression analytique}
+
+\exemple On reprend $h : \begin{cases}x'=3x-2\\y'=3y+4\end{cases}$
+\begin{itemize}
+  \item \textbf{Image d'un point :} $A(2,1)$ a pour image $A'(4,7)$.
+  \item \textbf{Image de la droite $(D) : x+y-1=0$ :} on exprime $x$ et $y$ en fonction de $x'$ et $y'$ : $x=\frac{x'+2}{3}$ et $y=\frac{y'-4}{3}$.
+  \[
+  \begin{aligned}
+  M\in(D)&\iff\frac{x'+2}{3}+\frac{y'-4}{3}-1=0\\
+  &\iff x'+y'-5=0
+  \end{aligned}
+  \]
+  L'image de $(D)$ est la droite d'équation $x+y-5=0$, parallèle à $(D)$.
+  \item \textbf{Image du cercle de centre $O$ et de rayon $2$ :} c'est le cercle de centre $h(O)$, de coordonnées $(-2,4)$, et de rayon $3\times 2=6$.
+\end{itemize}
+
+\subsection*{4. Reconnaître une transformation}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : reconnaître une transformation par son expression analytique}]
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l|l}
+\textbf{Forme de l'expression} & \textbf{Conclusion}\\ \hline
+$x'=x+a$ ; $y'=y+b$ & translation de vecteur $\vec u(a,b)$\\ \hline
+$x'=kx+c$ ; $y'=ky+d$ \ ($k\neq 0$, $k\neq 1$) & homothétie de rapport $k$ (sym. centrale si $k=-1$)\\ \hline
+$x'=ax-by+c$ ; $y'=bx+ay+d$ \ ($a^2+b^2=1$, $a\neq 1$) & rotation d'angle $\theta$ : $\cos\theta=a$ et $\sin\theta=b$\\ \hline
+$x'=ax+by+c$ ; $y'=bx-ay+d$ \ ($a^2+b^2=1$) & sym. orthogonale, s'il existe une droite d'invariants\\
+\end{tabular}
+
+\medskip
+On trouve le \textbf{centre} ou l'\textbf{axe} en cherchant les points invariants : on résout $x'=x$ et $y'=y$.
+\end{tcolorbox}
+
+\exemple
+\begin{itemize}
+  \item $\begin{cases}x'=-2x+6\\y'=-2y-3\end{cases}$ : homothétie de rapport $-2$. Points invariants : $x=-2x+6$ et $y=-2y-3$ donnent $x=2$ et $y=-1$. Le centre est $\Omega(2,-1)$.
+  \item $\begin{cases}x'=-y+4\\y'=x+2\end{cases}$ : ici $a=0$ et $b=1$, donc c'est une rotation d'angle $\frac\pi2$. Points invariants : $x=-y+4$ et $y=x+2$ donnent $x=1$ et $y=3$. Le centre est $\Omega(1,3)$.
+  \item $\begin{cases}x'=y+2\\y'=x-2\end{cases}$ : ici $a=0$ et $b=1$ (dernière forme). Les points invariants vérifient $x=y+2$ et $y=x-2$, qui sont la même équation : c'est la symétrie orthogonale d'axe $(D) : x-y-2=0$.
+\end{itemize}
+
+\besoin{5cm}
+\paragraph{Application 2 :}
+\begin{enumerate}
+  \item Soit $t$ la translation de vecteur $\vec u(3,-1)$ et $h$ l'homothétie de centre $\Omega(2,1)$ et de rapport $-2$.
+  \begin{enumerate}
+    \item Donner les expressions analytiques de $t$ et de $h$.
+    \item Déterminer les expressions analytiques de $t\circ h$ et de $h\circ t$, puis leur nature et leurs éléments caractéristiques.
+  \end{enumerate}
+  \item Reconnaître les transformations suivantes :
+
+  \smallskip
+  $f_1 : \begin{cases}x'=x-2\\y'=y+5\end{cases}$\hspace{2cm} $f_2 : \begin{cases}x'=-x+4\\y'=-y-2\end{cases}$
+
+  \smallskip
+  $f_3 : \begin{cases}x'=\tfrac12x-\tfrac{\sqrt3}{2}y\\[2pt]y'=\tfrac{\sqrt3}{2}x+\tfrac12y\end{cases}$\hspace{1.2cm} $f_4 : \begin{cases}x'=-x+6\\y'=y\end{cases}$
+  \item Déterminer une équation de l'image de la droite $(D) : y=2x+1$ par la rotation $r\left(O,\frac\pi2\right)$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item $t : \begin{cases}x'=x+3\\y'=y-1\end{cases}$ \quad et \quad $h : \begin{cases}x'=-2(x-2)+2=-2x+6\\y'=-2(y-1)+1=-2y+3\end{cases}$
+    \item On applique la première transformation, puis la seconde :
+    \[
+    t\circ h : \begin{cases}x'=(-2x+6)+3=-2x+9\\y'=(-2y+3)-1=-2y+2\end{cases}
+    \qquad
+    h\circ t : \begin{cases}x'=-2(x+3)+6=-2x\\y'=-2(y-1)+3=-2y+5\end{cases}
+    \]
+    Ce sont deux homothéties de rapport $-2$. On cherche les points invariants :
+    \begin{itemize}
+      \item pour $t\circ h$ : $3x=9$ et $3y=2$, donc le centre est $\Omega_1\left(3,\frac23\right)$ ;
+      \item pour $h\circ t$ : $3x=0$ et $3y=5$, donc le centre est $\Omega_2\left(0,\frac53\right)$.
+    \end{itemize}
+    On remarque que $t\circ h\neq h\circ t$.
+  \end{enumerate}
+  \item
+  \begin{itemize}
+    \item $f_1$ est la translation de vecteur $\vec u(-2,5)$.
+    \item $f_2$ est la symétrie centrale ($k=-1$) de centre $\Omega(2,-1)$, car $2x=4$ et $2y=-2$.
+    \item $f_3$ est la rotation de centre $O$ et d'angle $\frac\pi3$, car $\cos\theta=\frac12$ et $\sin\theta=\frac{\sqrt3}{2}$.
+    \item $f_4$ est la symétrie orthogonale d'axe $x=3$, car $x'=x\iff x=3$ et $y'=y$ pour tout $y$.
+  \end{itemize}
+  \item $r : \begin{cases}x'=-y\\y'=x\end{cases}$, donc $x=y'$ et $y=-x'$. Ainsi :
+  \[
+  \begin{aligned}
+  M\in(D)&\iff -x'=2y'+1\\
+  &\iff x'+2y'+1=0
+  \end{aligned}
+  \]
+  L'image de $(D)$ est la droite d'équation $x+2y+1=0$, perpendiculaire à $(D)$.
+\end{enumerate}
+
+\section*{IV. Utiliser les transformations pour résoudre des problèmes}
+
+\subsection*{1. Problème d'incidence (alignement, concours)}
+
+\exemple $ABCD$ est un trapèze de bases $[AB]$ et $[CD]$, avec $AB\neq CD$. $O$ est le point d'intersection des diagonales, $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[CD]$. Montrons que $O$, $I$ et $J$ sont alignés.
+
+\begin{minipage}[c]{0.62\linewidth}
+Comme $(AB)\parallel(CD)$, d'après le théorème de Thalès, il existe une homothétie $h$ de centre $O$ qui transforme $A$ en $C$ et $B$ en $D$ (son rapport est négatif).
+
+Une homothétie conserve les milieux : l'image du milieu $I$ de $[AB]$ est le milieu $J$ de $[CD]$.
+
+Or le centre, un point et son image sont alignés. Donc $O$, $I$ et $J$ sont alignés.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (3.5,2.5); \coordinate (D) at (1,2.5);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle; \draw[blue] (A)--(C) (B)--(D); \draw[red,thick] (2.55,-0.5)--(2.2,3);
+  \foreach \x/\y/\n/\p in {0/0/A/below left,5/0/B/below right,3.5/2.5/C/above right,1/2.5/D/above left,2.5/0/I/below left,2.25/2.5/J/above right,2.333/1.667/O/right} \fill (\x,\y) circle (1.8pt) node[\p]{$\n$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{2. Lieu géométrique}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : déterminer le lieu d'un point $N$ lié à un point variable $M$}]
+On trouve une transformation \textbf{fixe} $f$ telle que $N=f(M)$. Si $M$ décrit une figure $\mathcal F$, alors $N$ décrit l'image $f(\mathcal F)$.
+\end{tcolorbox}
+
+\exemple $A$ et $B$ sont deux points fixes d'un cercle $\mathcal C$ de centre $O$ et de rayon $R$. $M$ est un point variable de $\mathcal C$, distinct de $A$ et de $B$. Quel est le lieu du centre de gravité $G$ du triangle $ABM$ ?
+
+\begin{minipage}[c]{0.65\linewidth}
+Soit $I$ le milieu de $[AB]$, qui est fixe. Le centre de gravité vérifie $\vv{IG}=\frac13\vv{IM}$, donc $G$ est l'image de $M$ par l'homothétie $h\left(I,\frac13\right)$.
+
+Quand $M$ décrit $\mathcal C$ privé de $A$ et $B$, le point $G$ décrit l'image de $\mathcal C$ : le cercle de centre $O'=h(O)$ et de rayon $\frac R3$, \textbf{privé} des images $A'$ et $B'$ de $A$ et $B$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (A) at (210:2); \coordinate (B) at (330:2); \coordinate (M) at (45:2); \coordinate (I) at (0,-1);
+  \coordinate (G) at ($(I)!1/3!(M)$); \coordinate (P) at ($(I)!1/3!(0,0)$);
+  \draw[thick] (0,0) circle (2); \draw (A)--(B)--(M)--cycle; \draw[dashed] (I)--(M); \draw[red,thick] (P) circle (0.667);
+  \filldraw[red,fill=white,thick] ($(I)!1/3!(A)$) circle (1.8pt) ($(I)!1/3!(B)$) circle (1.8pt);
+  \fill (A) circle (1.6pt) node[left]{$A$} (B) circle (1.6pt) node[right]{$B$} (M) circle (1.6pt) node[above right]{$M$} (0,0) circle (1.6pt) node[left]{$O$} (I) circle (1.6pt) node[below]{$I$}; \fill[red] (G) circle (1.8pt) node[right]{$G$};
+\end{tikzpicture}
+\end{minipage}
+
+\newpage
+\subsection*{3. Problème de construction}
+
+\exemple On donne un point $A$ et deux droites $(d_1)$ et $(d_2)$. Construire un triangle équilatéral $ABC$ de sens direct, avec $B\in(d_1)$ et $C\in(d_2)$.
+
+\begin{minipage}[c]{0.62\linewidth}
+\textbf{Analyse.} Si $ABC$ est équilatéral direct, alors $C=r(B)$, où $r=r\left(A,\frac\pi3\right)$. Comme $B\in(d_1)$, le point $C$ appartient à $r(d_1)=(d_1')$. Donc $C$ est un point commun à $(d_1')$ et $(d_2)$.
+
+\textbf{Construction.}
+\begin{itemize}
+  \item On construit $(d_1')$, image de $(d_1)$ par $r$.
+  \item Si $(d_1')$ et $(d_2)$ sont sécantes, on note $C$ leur point d'intersection.
+  \item On construit $B$, image de $C$ par $r\left(A,-\frac\pi3\right)$. Alors $B\in(d_1)$.
+\end{itemize}
+Il y a une solution unique si $(d_1')$ et $(d_2)$ sont sécantes.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95,>=latex]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,1); \coordinate (C) at (0.634,3.098);
+  \fill[green!12] (A)--(B)--(C)--cycle; \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[blue,thick] (3,-0.6)--(3,3.9) node[above]{$(d_1)$}; \draw[orange!90!black,thick] (-1.2,3.098)--(3.6,3.098) node[above]{$(d_2)$};
+  \draw[blue,dashed,thick] ($(C)+(1.732,-1)$)--($(C)+(-1.732,1)$) node[above]{$(d_1')$};
+  \draw[->,red,thick] (18.4:0.8) arc (18.4:78.4:0.8); \node[red] at (48:1.15) {$\frac\pi3$};
+  \fill (A) circle (1.8pt) node[below]{$A$} (B) circle (1.8pt) node[right]{$B$} (C) circle (1.8pt) node[above right]{$C$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{4. Problème d'optimisation}
+
+\exemple $A$ et $B$ sont deux points situés du même côté d'une droite $(d)$. Déterminer le point $M$ de $(d)$ pour lequel la somme $AM+MB$ est minimale.
+
+\begin{minipage}[c]{0.62\linewidth}
+Soit $A'=s_{(d)}(A)$. Pour tout point $M$ de $(d)$, on a $AM=A'M$, car la symétrie conserve les distances. Donc :
+\[
+\begin{aligned}
+AM+MB&=A'M+MB\\
+&\geq A'B
+\end{aligned}
+\]
+L'égalité a lieu quand $M$ est sur le segment $[A'B]$. Le point cherché est l'intersection $M_0$ de $(d)$ et de $[A'B]$, et la somme minimale est $A'B$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \draw[blue,thick] (-0.3,0)--(6.5,0) node[above]{$(d)$};
+  \draw[red,very thick] (1,3)--(4,0)--(6,2); \draw[red,dashed,thick] (1,-3)--(4,0); \draw[gray,dashed] (1,3)--(1,-3) (1,3)--(2.4,0)--(6,2);
+  \fill (1,3) circle (2.4pt) node[left]{$A$} (6,2) circle (2.4pt) node[above]{$B$} (1,-3) circle (2.4pt) node[left]{$A'$} (4,0) circle (2.4pt) node[below right]{$M_0$} (2.4,0) circle (2pt) node[below]{$M$};
+\end{tikzpicture}
+\end{minipage}
+
+\paragraph{Application 3 :}
+\begin{enumerate}
+  \item \textbf{Optimisation (le puits).} Un puits doit être creusé au bord d'une route rectiligne, prise comme axe des abscisses, pour alimenter deux villages $A(1,3)$ et $B(6,2)$ (unité : le kilomètre). Où placer le puits $M$ pour que la longueur totale de tuyaux $AM+MB$ soit minimale ? Quelle est cette longueur ?
+  \item \textbf{Lieu (avec une composée).} $A$ et $B$ sont deux points fixes et $\mathcal C$ est un cercle de centre $O$ et de rayon $R$. À tout point $M$ de $\mathcal C$, on associe $M_1=s_A(M)$, puis $M_2=s_B(M_1)$. Quel est le lieu de $M_2$ quand $M$ décrit $\mathcal C$ ?
+  \item \textbf{Construction.} On donne un point $A$, un cercle $\mathcal C$ et une droite $(d)$. Construire un point $M$ de $\mathcal C$ et un point $N$ de $(d)$ tels que $A$ soit le milieu de $[MN]$. Discuter le nombre de solutions.
+  \item \textbf{Deux carrés.} $ABC$ est un triangle de sens direct. On construit à l'extérieur les carrés $ABDE$ et $ACFG$. Montrer que $EC=BG$ et que $(EC)\perp(BG)$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item Le symétrique de $A$ par rapport à $(Ox)$ est $A'(1,-3)$. D'après l'exemple précédent, le puits est à l'intersection de $[A'B]$ et de $(Ox)$. La droite $(A'B)$ a pour coefficient directeur $\frac{2-(-3)}{6-1}=1$, donc pour équation $y=x-4$. Pour $y=0$, on trouve $x=4$ : le puits est en $M(4,0)$.
+
+  La longueur minimale est $A'B=\sqrt{5^2+5^2}=5\sqrt2\approx 7{,}07$ km.
+  \item $M_2=(s_B\circ s_A)(M)$ et $s_B\circ s_A$ est la translation de vecteur $2\vv{AB}$, qui est fixe. Le lieu de $M_2$ est donc l'image de $\mathcal C$ par cette translation : le cercle de rayon $R$ et de centre $O'$ tel que $\vv{OO'}=2\vv{AB}$.
+  \item \textbf{Analyse.} $A$ est le milieu de $[MN]$ si et seulement si $M=s_A(N)$. Comme $N\in(d)$, le point $M$ appartient à $(d')=s_A(d)$ et à $\mathcal C$.
+
+  \begin{minipage}[c]{0.6\linewidth}
+  \textbf{Construction.} On trace $(d')=s_A(d)$. On note $M$ un point commun à $(d')$ et $\mathcal C$, puis $N=s_A(M)$, qui est sur $(d)$.
+
+  \textbf{Discussion.} Il y a autant de solutions que de points communs à $(d')$ et $\mathcal C$ : $2$ si $(d')$ coupe $\mathcal C$, $1$ si $(d')$ est tangente à $\mathcal C$, $0$ sinon.
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.36\linewidth}
+  \centering
+  \begin{tikzpicture}[scale=0.7]
+    \draw[thick] (0,2.6) circle (1.5); \node at (-1.5,3.9) {$\mathcal C$};
+    \draw[blue,thick] (-2.6,-1.6)--(5,-1.6) node[above]{$(d)$}; \draw[blue,dashed,thick] (-2.6,2)--(5,2) node[above]{$(d')$};
+    \draw[red] (1.375,2)--(1.625,-1.6); \draw[orange!90!black] (-1.375,2)--(4.375,-1.6);
+    \fill (1.5,0.2) circle (2.4pt) node[right,xshift=2pt]{$A$};
+    \fill[red] (1.375,2) circle (2.4pt) node[above right]{$M$} (1.625,-1.6) circle (2.4pt) node[below]{$N$};
+    \fill[orange!90!black] (-1.375,2) circle (2.4pt) node[above right]{$M'$} (4.375,-1.6) circle (2.4pt) node[below]{$N'$};
+  \end{tikzpicture}
+  \end{minipage}
+  \item \begin{minipage}[t]{0.6\linewidth}
+  Soit $r=r\left(A,\frac\pi2\right)$. Les carrés sont extérieurs au triangle de sens direct $ABC$, donc :
+  \begin{itemize}
+    \item $AE=AB$ et $(\vv{AE},\vv{AB})=\frac\pi2\ [2\pi]$ : $r(E)=B$ ;
+    \item $AC=AG$ et $(\vv{AC},\vv{AG})=\frac\pi2\ [2\pi]$ : $r(C)=G$.
+  \end{itemize}
+  Le segment $[EC]$ a pour image $[BG]$. Une rotation conserve les distances, donc $EC=BG$. Comme son angle est $\frac\pi2$, les droites $(EC)$ et $(BG)$ sont perpendiculaires.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}
+  \vspace{0pt}\centering
+  \begin{tikzpicture}[scale=0.72]
+    \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (1,2); \coordinate (D) at (3,-3); \coordinate (E) at (0,-3); \coordinate (F) at (-1,3); \coordinate (G) at (-2,1);
+    \fill[green!12] (A)--(B)--(C)--cycle; \draw[thick] (A)--(B)--(C)--cycle; \draw[blue] (A)--(B)--(D)--(E)--cycle (A)--(C)--(F)--(G)--cycle;
+    \draw[red,thick] (E)--(C) (B)--(G);
+    \foreach \n/\p in {A/left,B/right,C/right,D/below,E/below,F/above,G/left} \node[\p] at (\n) {$\n$};
+  \end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+\end{document}
