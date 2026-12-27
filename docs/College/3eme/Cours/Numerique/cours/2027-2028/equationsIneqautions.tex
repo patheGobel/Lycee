@@ -1,0 +1,941 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Équations et inéquations à une inconnue}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Équations et inéquations à une inconnue}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 9 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Résoudre dans $\R$ des équations du type $|ax+b| = c$ et $|ax+b| = |cx+d|$. \hfill (II)
+    \item Résoudre dans $\R$ des problèmes en utilisant les équations. \hfill (IV)
+    \item Résoudre dans $\R$ une équation se ramenant au type $ax^2+b = 0$. \hfill (III)
+    \item Résoudre dans $\R$ une inéquation produit du type $(ax+b)(cx+d) < 0$ en utilisant des systèmes ou un tableau de signes. \hfill (V.B)
+    \item Résoudre une inéquation se ramenant au type $ax^2+b < 0$. \hfill (V.C)
+    \item Résoudre des problèmes en utilisant les inéquations. \hfill (VI)
+    \item Vérifier qu'un nombre réel est solution d'une équation. \hfill (I)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. VÉRIFIER UNE SOLUTION
+%=========================================================
+\partie{I}{Vérifier qu'un réel est solution d'une équation}
+
+\begin{activite}{1) Activité}
+On donne l'équation $(E)$ : $3x - 5 = x + 1$.
+\begin{enumerate}
+    \item Calcule $3x-5$ et $x+1$ pour $x = 2$. Les deux résultats sont-ils égaux ?
+    \item Même question pour $x = 3$.
+    \item Lequel de ces deux nombres est solution de $(E)$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Pour $x = 2$ : $3 \times 2 - 5 = 1$ et $2 + 1 = 3$. Les résultats sont différents.
+    \item Pour $x = 3$ : $3 \times 3 - 5 = 4$ et $3 + 1 = 4$. Les résultats sont égaux.
+    \item $3$ est solution de $(E)$ ; $2$ n'est pas solution de $(E)$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définitions]
+\begin{itemize}
+    \item Une \mot{équation} à une inconnue $x$ est une égalité dans laquelle $x$ est un nombre que l'on cherche.
+    \item Un réel est \mot{solution} de l'équation si l'égalité est vraie quand on remplace $x$ par ce réel.
+    \item \mot{Résoudre} une équation dans $\R$, c'est trouver toutes ses solutions réelles. On les écrit dans un ensemble noté $S$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[Méthode : vérifier une solution]
+On remplace $x$ par le nombre donné dans le \textbf{premier membre}, puis dans le \textbf{second membre}, en calculant séparément. Si les deux résultats sont égaux, le nombre est solution ; sinon, il ne l'est pas.
+\end{retenir}
+
+\rubrique{3) Rappels}
+\begin{itemize}
+    \item Si $a \neq 0$, l'équation $ax + b = 0$ a une seule solution : $x = -\frac{b}{a}$.
+    \item \textbf{Produit nul :} un produit est nul si, et seulement si, l'un au moins de ses facteurs est nul :
+    \[
+    (ax+b)(cx+d) = 0 \iff ax+b = 0 \ \text{ ou } \ cx+d = 0
+    \]
+\end{itemize}
+
+\begin{exercice}{4) Exercice d'application}
+\begin{enumerate}
+    \item Parmi les nombres $-2$, $0$ et $5$, lesquels sont solutions de $x^2 - 3x - 10 = 0$ ?
+    \item $\sqrt{5}$ est-il solution de $2x^2 - 10 = 0$ ?
+    \item $-1$ est-il solution de $|2x - 3| = 5$ ?
+    \item Résous dans $\R$ : \quad a) $4x - 7 = 2x + 5$ \quad ; \quad b) $(2x-1)(x+4) = 0$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On remplace $x$ par chaque nombre dans $x^2 - 3x - 10$ :
+    \begin{itemize}
+        \item $(-2)^2 - 3 \times (-2) - 10 = 4 + 6 - 10 = 0$ : $-2$ est solution ;
+        \item $0^2 - 3 \times 0 - 10 = -10 \neq 0$ : $0$ n'est pas solution ;
+        \item $5^2 - 3 \times 5 - 10 = 25 - 15 - 10 = 0$ : $5$ est solution.
+    \end{itemize}
+    \item $2 \times (\sqrt{5})^2 - 10 = 2 \times 5 - 10 = 0$ : oui, $\sqrt{5}$ est solution.
+    \item $|2 \times (-1) - 3| = |{-}5| = 5$ : oui, $-1$ est solution.
+    \item On isole $x$ dans a) ; on utilise la règle du produit nul dans b) :
+    \[
+    \begin{aligned}
+    \text{a)}\quad 4x - 7 = 2x + 5 &\iff 4x - 2x = 5 + 7 \\
+      &\iff 2x = 12 \\
+      &\iff x = 6
+    \end{aligned}
+\]
+\[
+\begin{aligned}
+    \text{b)}\quad (2x-1)(x+4) = 0 &\iff 2x - 1 = 0 \ \text{ ou } \ x + 4 = 0 \\
+      &\iff x = \frac{1}{2} \ \text{ ou } \ x = -4
+    \end{aligned}
+    \]
+    a) $S = \{6\}$ \qquad\qquad b) $S = \left\{-4\,;\,\frac{1}{2}\right\}$
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    II. ÉQUATIONS AVEC VALEUR ABSOLUE
+%=========================================================
+\partie{II}{Équations avec valeur absolue}
+\souspartie{A}{Équations du type $|ax+b| = c$}
+
+\begin{activite}{1) Activité}
+On rappelle que $|x|$ est la distance entre $x$ et $0$ sur la droite graduée.
+\begin{enumerate}
+    \item Quels sont les nombres situés à une distance $3$ de $0$ ? Déduis-en les solutions de $|x| = 3$.
+    \item Résous $|x| = 0$.
+    \item L'équation $|x| = -2$ a-t-elle des solutions ? Pourquoi ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+    \draw[->] (-5.5,0) -- (5.5,0);
+    \foreach \x in {-5,...,5} \draw (\x,0.1) -- (\x,-0.1) node[below] {\small $\x$};
+    \draw[<->,thick,myred] (0,0.45) -- (3,0.45) node[midway,above] {\small distance $3$};
+    \draw[<->,thick,myblue] (-3,0.45) -- (0,0.45) node[midway,above] {\small distance $3$};
+    \fill[myred] (3,0) circle (2.5pt); \fill[myblue] (-3,0) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Ce sont $3$ et $-3$. L'équation $|x| = 3$ a donc deux solutions : $S = \{-3\,;\,3\}$.
+    \item Le seul nombre à une distance nulle de $0$ est $0$ : $S = \{0\}$.
+    \item Non : une valeur absolue est une distance, elle n'est jamais négative. $S = \varnothing$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+Pour résoudre $|ax+b| = c$, on regarde d'abord le signe de $c$ :
+\begin{itemize}
+    \item si $c < 0$ : l'équation n'a \textbf{aucune solution}, $S = \varnothing$ ;
+    \item si $c = 0$ : $|ax+b| = 0 \iff ax+b = 0$ ;
+    \item si $c > 0$ : $|ax+b| = c \iff ax+b = c \ \text{ ou } \ ax+b = -c$.
+\end{itemize}
+\end{retenir}
+
+\begin{exemple}{Exemple}
+Résolvons $|2x-3| = 5$. Comme $5 > 0$ :
+\[
+\begin{aligned}
+|2x-3| = 5 &\iff 2x - 3 = 5 \ \text{ ou } \ 2x - 3 = -5 \\
+  &\iff 2x = 8 \ \text{ ou } \ 2x = -2 \\
+  &\iff x = 4 \ \text{ ou } \ x = -1
+\end{aligned}
+\]
+\textit{Vérification :} $|2 \times 4 - 3| = |5| = 5$ et $|2 \times (-1) - 3| = |{-}5| = 5$. Donc $S = \mathbf{\{-1\,;\,4\}}$.
+\end{exemple}
+
+\begin{exercice}{3) Exercice d'application}
+Résous dans $\R$ :
+\[
+\text{a) } |3x+6| = 9 \quad ; \quad \text{b) } |x-4| = 0 \quad ; \quad \text{c) } |2x+1| = -3 \quad ; \quad \text{d) } |5-2x| = 1 \quad ; \quad \text{e) } 2|x+1| - 6 = 0
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+\[
+\begin{aligned}
+\text{a)}\quad |3x+6| = 9 &\iff 3x+6 = 9 \ \text{ ou } \ 3x+6 = -9 \\
+  &\iff 3x = 3 \ \text{ ou } \ 3x = -15 \\
+  &\iff x = 1 \ \text{ ou } \ x = -5 \qquad\quad S = \mathbf{\{-5\,;\,1\}}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\text{d)}\quad |5-2x| = 1 &\iff 5-2x = 1 \ \text{ ou } \ 5-2x = -1 \\
+  &\iff -2x = -4 \ \text{ ou } \ -2x = -6 \\
+  &\iff x = 2 \ \text{ ou } \ x = 3 \qquad\quad S = \mathbf{\{2\,;\,3\}}
+\end{aligned}
+\]
+b) $|x-4| = 0 \iff x - 4 = 0 \iff x = 4$. \quad $S = \mathbf{\{4\}}$
+
+c) Une valeur absolue ne peut pas être égale à $-3$, car $-3 < 0$. \quad $S = \varnothing$
+
+e) On isole d'abord la valeur absolue :
+\[
+\begin{aligned}
+2|x+1| - 6 = 0 &\iff |x+1| = 3 \\
+  &\iff x+1 = 3 \ \text{ ou } \ x+1 = -3 \\
+  &\iff x = 2 \ \text{ ou } \ x = -4 \qquad\quad S = \mathbf{\{-4\,;\,2\}}
+\end{aligned}
+\]
+\end{correction}
+
+\souspartie{B}{Équations du type $|ax+b| = |cx+d|$}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Compare $|4|$ et $|{-}4|$, puis $|7|$ et $|7|$, puis $|4|$ et $|{-}7|$.
+    \item Que peut-on dire de deux nombres qui ont la même valeur absolue ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $|4| = |{-}4| = 4$ ; $|7| = |7| = 7$ ; $|4| = 4$ et $|{-}7| = 7$, donc $|4| \neq |{-}7|$.
+    \item Deux nombres qui ont la même valeur absolue sont soit \textbf{égaux}, soit \textbf{opposés}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+\[
+|ax+b| = |cx+d| \iff ax+b = cx+d \ \text{ ou } \ ax+b = -(cx+d)
+\]
+\textbf{Attention :} dans la deuxième équation, le signe $-$ change le signe de \textbf{tous} les termes de $cx+d$.
+\end{retenir}
+
+\begin{exemple}{Exemple}
+Résolvons $|2x+1| = |x-4|$ :
+\[
+\begin{aligned}
+|2x+1| = |x-4| &\iff 2x+1 = x-4 \ \text{ ou } \ 2x+1 = -(x-4) \\
+  &\iff 2x - x = -4 - 1 \ \text{ ou } \ 2x+1 = -x+4 \\
+  &\iff x = -5 \ \text{ ou } \ 3x = 3 \\
+  &\iff x = -5 \ \text{ ou } \ x = 1
+\end{aligned}
+\]
+\textit{Vérification :} pour $x = -5$, $|{-}9| = |{-}9|$ ; pour $x = 1$, $|3| = |{-}3|$. Donc $S = \mathbf{\{-5\,;\,1\}}$.
+\end{exemple}
+
+\begin{exercice}{3) Exercice d'application}
+Résous dans $\R$ : \qquad a) $|3x-2| = |x+6|$ \qquad ; \qquad b) $|x-3| = |x+5|$.
+\end{exercice}
+
+\begin{correction}{Correction}
+\[
+\begin{aligned}
+\text{a)}\quad |3x-2| = |x+6| &\iff 3x-2 = x+6 \ \text{ ou } \ 3x-2 = -x-6 \\
+  &\iff 2x = 8 \ \text{ ou } \ 4x = -4 \\
+  &\iff x = 4 \ \text{ ou } \ x = -1 \qquad\quad S = \mathbf{\{-1\,;\,4\}}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\text{b)}\quad |x-3| = |x+5| &\iff x-3 = x+5 \ \text{ ou } \ x-3 = -x-5 \\
+  &\iff 0x = 8 \ \text{(impossible)} \ \text{ ou } \ 2x = -2 \\
+  &\iff x = -1 \qquad\quad S = \mathbf{\{-1\}}
+\end{aligned}
+\]
+\end{correction}
+
+%=========================================================
+%    III. ax²+b=0
+%=========================================================
+\partie{III}{Équations se ramenant au type $ax^2+b = 0$}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Quels sont les nombres dont le carré est égal à $49$ ?
+    \item Factorise $x^2 - 49$, puis résous $x^2 - 49 = 0$. Compare avec la question 1.
+    \item Existe-t-il un réel dont le carré est égal à $-4$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $7^2 = 49$ et $(-7)^2 = 49$ : ce sont $7$ et $-7$.
+    \item On utilise $a^2 - b^2 = (a-b)(a+b)$ :
+    \[
+    \begin{aligned}
+    x^2 - 49 = 0 &\iff (x-7)(x+7) = 0 \\
+      &\iff x - 7 = 0 \ \text{ ou } \ x + 7 = 0 \\
+      &\iff x = 7 \ \text{ ou } \ x = -7
+    \end{aligned}
+    \]
+    $S = \{-7\,;\,7\}$. On retrouve les deux nombres de la question 1.
+    \item Non, car le carré d'un réel est toujours positif ou nul.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété et méthode]
+Pour résoudre une équation se ramenant à $ax^2 + b = 0$ (avec $a \neq 0$), on isole $x^2$ pour obtenir $x^2 = k$ :
+\begin{itemize}
+    \item si $k > 0$ : \textbf{deux solutions}, $S = \{-\sqrt{k}\,;\,\sqrt{k}\}$ ;
+    \item si $k = 0$ : \textbf{une seule solution}, $S = \{0\}$ ;
+    \item si $k < 0$ : \textbf{aucune solution} dans $\R$, $S = \varnothing$.
+\end{itemize}
+\end{retenir}
+
+\begin{exemple}{Exemples}
+\[
+\begin{aligned}
+2x^2 - 18 = 0 &\iff 2x^2 = 18 \\
+  &\iff x^2 = 9 \\
+  &\iff x = 3 \ \text{ ou } \ x = -3 \\
+  & S = \mathbf{\{-3\,;\,3\}}
+\end{aligned}
+\qquad\quad
+\begin{aligned}
+3x^2 - 15 = 0 &\iff 3x^2 = 15 \\
+  &\iff x^2 = 5 \\
+  &\iff x = \sqrt{5} \ \text{ ou } \ x = -\sqrt{5} \\
+  & S = \{-\sqrt{5}\,;\,\sqrt{5}\}
+\end{aligned}
+\]
+$x^2 + 4 = 0 \iff x^2 = -4$ : impossible, car $-4 < 0$. \quad $S = \varnothing$.
+\end{exemple}
+
+\begin{exercice}{3) Exercice d'application}
+Résous dans $\R$ :
+\[
+\text{a) } 4x^2 - 25 = 0 \quad ; \quad \text{b) } 5x^2 + 20 = 0 \quad ; \quad \text{c) } 3x^2 - 2 = x^2 + 10 \quad ; \quad \text{d) } (x+2)^2 = 4x + 13
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+\[
+\begin{aligned}
+\text{a)}\quad 4x^2 - 25 = 0 &\iff x^2 = \frac{25}{4} \\
+  &\iff x = \frac{5}{2} \ \text{ ou } \ x = -\frac{5}{2} \\
+  & S = \left\{-\frac{5}{2}\,;\,\frac{5}{2}\right\}
+\end{aligned}
+\qquad\quad
+\begin{aligned}
+\text{b)}\quad 5x^2 + 20 = 0 &\iff 5x^2 = -20 \\
+  &\iff x^2 = -4 \ \text{(impossible)} \\
+  & S = \varnothing
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\text{c)}\quad 3x^2 - 2 = x^2 + 10 &\iff 3x^2 - x^2 = 10 + 2 \\
+  &\iff 2x^2 = 12 \\
+  &\iff x^2 = 6 \\
+  &\iff x = \sqrt{6} \ \text{ ou } \ x = -\sqrt{6} \\
+  & S = \{-\sqrt{6}\,;\,\sqrt{6}\}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\text{d)}\quad (x+2)^2 = 4x+13 &\iff x^2 + 4x + 4 = 4x + 13 \\
+  &\iff x^2 = 13 - 4 \\
+  &\iff x^2 = 9 \\
+  &\iff x = 3 \ \text{ ou } \ x = -3 \\
+  & S = \mathbf{\{-3\,;\,3\}}
+\end{aligned}
+\]
+\end{correction}
+
+%=========================================================
+%    IV. PROBLÈMES ET ÉQUATIONS
+%=========================================================
+\partie{IV}{Problèmes et équations}
+
+\begin{activite}{1) Activité}
+Awa achète $3$ cahiers au même prix et un stylo à $150$ F. Elle paie $1\,200$ F en tout. Quel est le prix d'un cahier ?
+\begin{enumerate}
+    \item On note $x$ le prix d'un cahier en francs. Exprime la dépense totale en fonction de $x$.
+    \item Écris une équation, résous-la, puis réponds à la question.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Les $3$ cahiers coûtent $3x$ et le stylo $150$ F. La dépense totale est $3x + 150$.
+    \item On résout l'équation $3x + 150 = 1\,200$ :
+    \[
+    \begin{aligned}
+    3x + 150 = 1\,200 &\iff 3x = 1\,050 \\
+      &\iff x = 350
+    \end{aligned}
+    \]
+    \textit{Vérification :} $3 \times 350 + 150 = 1\,050 + 150 = 1\,200$. Un cahier coûte $\mathbf{350}$ \textbf{F}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode : résoudre un problème]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Choix de l'inconnue :} on précise ce que représente $x$, son unité et les valeurs qu'il peut prendre.
+    \item \textbf{Mise en équation :} on traduit l'énoncé par une égalité.
+    \item \textbf{Résolution} de l'équation.
+    \item \textbf{Vérification et conclusion :} on rejette les solutions qui n'ont pas de sens dans le problème, puis on répond par une phrase.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Un père a $40$ ans et son fils a $12$ ans. Dans combien d'années l'âge du père sera-t-il le double de l'âge du fils ?
+
+\smallskip
+\textbf{Exercice 2 :} La longueur d'un champ rectangulaire est le triple de sa largeur. Son aire est $1\,200\ \text{m}^2$. Calcule ses dimensions, puis son périmètre.
+
+\smallskip
+\textbf{Exercice 3 :} Sur une route, Moussa se trouve à $8$ km de la borne kilométrique $45$. Écris une équation avec une valeur absolue et trouve à quelle borne il peut être.
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :} Soit $x$ le nombre d'années cherché ($x \ge 0$). Dans $x$ années, le père aura $40+x$ ans et le fils $12+x$ ans.
+\[
+\begin{aligned}
+40 + x = 2(12 + x) &\iff 40 + x = 24 + 2x \\
+  &\iff 40 - 24 = 2x - x \\
+  &\iff x = 16
+\end{aligned}
+\]
+\textit{Vérification :} $40 + 16 = 56$ et $12 + 16 = 28$, avec $56 = 2 \times 28$. Ce sera dans $\mathbf{16}$ \textbf{ans}.
+
+\smallskip
+\textbf{Exercice 2 :} Soit $x$ la largeur en mètres ($x > 0$). La longueur est $3x$ et l'aire est $3x \times x = 3x^2$.
+\[
+\begin{aligned}
+3x^2 = 1\,200 &\iff x^2 = 400 \\
+  &\iff x = 20 \ \text{ ou } \ x = -20
+\end{aligned}
+\]
+Une largeur est positive, donc on rejette $-20$. La largeur est $\mathbf{20}$ \textbf{m} et la longueur $3 \times 20 = \mathbf{60}$ \textbf{m}.
+
+Le périmètre est $2 \times (20 + 60) = \mathbf{160}$ \textbf{m}.
+
+\smallskip
+\textbf{Exercice 3 :} Soit $x$ le numéro de la borne où se trouve Moussa. La distance entre $x$ et $45$ est $|x-45|$.
+\[
+\begin{aligned}
+|x-45| = 8 &\iff x - 45 = 8 \ \text{ ou } \ x - 45 = -8 \\
+  &\iff x = 53 \ \text{ ou } \ x = 37
+\end{aligned}
+\]
+Moussa se trouve à la borne $\mathbf{37}$ ou à la borne $\mathbf{53}$.
+\end{correction}
+
+%=========================================================
+%    V. INÉQUATIONS
+%=========================================================
+\partie{V}{Inéquations à une inconnue}
+\souspartie{A}{Rappels : inéquations du premier degré et systèmes}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item On sait que $2 < 6$. Multiplie les deux membres par $3$, puis par $-3$. Dans quel cas le sens de l'inégalité change-t-il ?
+    \item Résous l'inéquation $2x - 6 < 0$ et représente ses solutions sur une droite graduée.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Par $3$ : $6 < 18$, le sens ne change pas. Par $-3$ : $-6 > -18$, le sens \textbf{change}.
+    \item $2x - 6 < 0 \iff 2x < 6 \iff x < 3$. \quad $S = \,]{-\infty}\,;\,3[$
+    \begin{center}
+    \begin{tikzpicture}[>=Stealth]
+        \draw[line width=2.5pt,mygreen] (-3.5,0) -- (3,0);
+        \draw[->] (-3.5,0) -- (6,0);
+        \foreach \x in {-3,...,5} \draw (\x,0.1) -- (\x,-0.1) node[below=2.5pt] {\small $\x$};
+        \draw[line width=1.6pt,mygreen] (3.18,0.24) -- (3,0.24) -- (3,-0.24) -- (3.18,-0.24);
+        \node[mygreen,above] at (0,0.15) {\small solutions};
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Règles]
+\begin{itemize}
+    \item On peut ajouter ou soustraire un même nombre aux deux membres d'une inéquation.
+    \item On peut multiplier ou diviser les deux membres par un nombre \textbf{positif} non nul : le sens est conservé.
+    \item Si on multiplie ou divise par un nombre \textbf{négatif}, on \textbf{change le sens} de l'inégalité.
+    \item Les solutions d'un \mot{système} de deux inéquations sont les réels qui vérifient \textbf{les deux à la fois}.
+\end{itemize}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Résous dans $\R$ :
+\[
+\text{a) } 3x - 7 \le 5 \qquad ; \qquad \text{b) } -2x + 1 < 9 \qquad ; \qquad \text{c) } \begin{cases} x - 1 > 0 \\ 2x - 10 < 0 \end{cases}
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+\[
+\begin{aligned}
+\text{a)}\quad 3x - 7 \le 5 &\iff 3x \le 12 \\
+  &\iff x \le 4 \\
+  & S = \,]{-\infty}\,;\,4]
+\end{aligned}
+\qquad
+\begin{aligned}
+\text{b)}\quad -2x+1 < 9 &\iff -2x < 8 \\
+  &\iff x > -4 \\
+  & S = \,]{-4}\,;\,+\infty[
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\text{c)}\quad \begin{cases} x-1 > 0 \\ 2x-10 < 0 \end{cases} &\iff \begin{cases} x > 1 \\ x < 5 \end{cases} \\
+  & S = \,]1\,;\,5[
+\end{aligned}
+\]
+\textit{Remarque :} dans b), on a divisé par $-2$, donc le sens de l'inégalité a changé.
+\end{correction}
+
+\souspartie{B}{Inéquations produit : $(ax+b)(cx+d) < 0$}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Donne le signe des produits : $3 \times 5$ ; $(-3) \times (-5)$ ; $3 \times (-5)$ ; $(-3) \times 5$.
+    \item À quelle condition le produit de deux nombres est-il strictement négatif ?
+    \item $0$ est-il solution de $(x-2)(x+3) < 0$ ? Et $4$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Les deux premiers produits sont positifs ; les deux derniers sont négatifs.
+    \item Un produit de deux nombres est strictement négatif quand les deux nombres sont de \textbf{signes contraires}.
+    \item Pour $x = 0$ : $(-2) \times 3 = -6 < 0$, donc $0$ est solution. Pour $x = 4$ : $2 \times 7 = 14 > 0$, donc $4$ n'est pas solution.
+\end{enumerate}
+\end{correction}
+
+\rubrique{2) Première méthode : avec des systèmes}
+\begin{retenir}[Propriété]
+Un produit est négatif quand ses facteurs sont de signes contraires, et positif quand ils sont de même signe :
+\[
+A \times B < 0 \iff \begin{cases} A > 0 \\ B < 0 \end{cases} \text{ ou } \begin{cases} A < 0 \\ B > 0 \end{cases}
+\qquad\qquad
+A \times B > 0 \iff \begin{cases} A > 0 \\ B > 0 \end{cases} \text{ ou } \begin{cases} A < 0 \\ B < 0 \end{cases}
+\]
+La solution est la \textbf{réunion} des solutions des deux systèmes.
+\end{retenir}
+
+\begin{exemple}{Exemple}
+Résolvons $(x-2)(x+3) < 0$ :
+\[
+\begin{aligned}
+(x-2)(x+3) < 0 &\iff \begin{cases} x-2 > 0 \\ x+3 < 0 \end{cases} \text{ ou } \begin{cases} x-2 < 0 \\ x+3 > 0 \end{cases} \\[2mm]
+  &\iff \begin{cases} x > 2 \\ x < -3 \end{cases} \text{ ou } \begin{cases} x < 2 \\ x > -3 \end{cases}
+\end{aligned}
+\]
+Le premier système est impossible : un nombre ne peut pas être à la fois supérieur à $2$ et inférieur à $-3$. Le second donne $-3 < x < 2$. Donc $S = \,]{-3}\,;\,2[$.
+\end{exemple}
+
+\rubrique{3) Deuxième méthode : avec un tableau de signes}
+\begin{retenir}[Signe de $ax+b$]
+L'expression $ax+b$ ($a \neq 0$) s'annule pour $x = -\frac{b}{a}$. Elle est du \textbf{signe de $a$ à droite} de cette valeur, et du \textbf{signe contraire de $a$ à gauche}.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.6,espcl=3.8]{$x$/1.1,$ax+b$/0.9}{$-\infty$,$-\frac{b}{a}$,$+\infty$}
+\tkzTabLine{,\text{signe de }-a,z,\text{signe de }a,}
+\end{tikzpicture}
+\end{center}
+\end{retenir}
+
+\begin{retenir}[Méthode]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On cherche la valeur qui annule chaque facteur.
+    \item On place ces valeurs dans l'ordre croissant sur la première ligne du tableau.
+    \item On écrit le signe de chaque facteur, puis celui du produit avec la règle des signes.
+    \item On lit les intervalles qui conviennent. Les bornes sont exclues pour $<$ et $>$, incluses pour $\le$ et $\ge$.
+\end{enumerate}
+\end{retenir}
+
+\needspace{15\baselineskip}
+\begin{exemple}{Exemple}
+Reprenons $(x-2)(x+3) < 0$. On a $x - 2 = 0 \iff x = 2$ et $x + 3 = 0 \iff x = -3$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3.4,espcl=2.6]{$x$/0.8,$x-2$/0.8,$x+3$/0.8,$(x-2)(x+3)$/0.8}{$-\infty$,$-3$,$2$,$+\infty$}
+\tkzTabLine{,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+Le produit est strictement négatif entre $-3$ et $2$ : $S = \,]{-3}\,;\,2[$. On retrouve le résultat de la première méthode.
+\end{exemple}
+
+\begin{exercice}{4) Exercice d'application}
+\begin{enumerate}
+    \item Résous avec des systèmes : $(x-1)(x-4) < 0$.
+    \item Résous avec un tableau de signes : \quad a) $(2x-4)(3-x) > 0$ \quad ; \quad b) $(x+5)(2x-1) \ge 0$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{1.}
+\[
+\begin{aligned}
+(x-1)(x-4) < 0 &\iff \begin{cases} x-1 > 0 \\ x-4 < 0 \end{cases} \text{ ou } \begin{cases} x-1 < 0 \\ x-4 > 0 \end{cases} \\[2mm]
+  &\iff \begin{cases} x > 1 \\ x < 4 \end{cases} \text{ ou } \begin{cases} x < 1 \\ x > 4 \end{cases} \text{ (impossible)} \\[2mm]
+  &\iff 1 < x < 4 \qquad\quad S = \,]1\,;\,4[
+\end{aligned}
+\]
+\needspace{11\baselineskip}
+\textbf{2. a)} $2x - 4 = 0 \iff x = 2$ et $3 - x = 0 \iff x = 3$. Dans $3-x$, le coefficient de $x$ est $-1$ : le signe est $+$ à gauche de $3$ et $-$ à droite.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3.4,espcl=2.6]{$x$/0.8,$2x-4$/0.8,$3-x$/0.8,$(2x-4)(3-x)$/0.8}{$-\infty$,$2$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,t,+,z,-,}
+\tkzTabLine{,-,z,+,z,-,}
+\end{tikzpicture}
+\end{center}
+Le produit est strictement positif entre $2$ et $3$ : $S = \,]2\,;\,3[$.
+
+\needspace{11\baselineskip}
+\textbf{b)} $x + 5 = 0 \iff x = -5$ et $2x - 1 = 0 \iff x = \frac{1}{2}$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3.4,espcl=2.6]{$x$/1.1,$x+5$/0.8,$2x-1$/0.8,$(x+5)(2x-1)$/0.8}{$-\infty$,$-5$,$\frac{1}{2}$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,}
+\tkzTabLine{,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+On garde les intervalles où le produit est positif, avec les bornes : $S = \,]{-\infty}\,;\,-5] \cup \left[\frac{1}{2}\,;\,+\infty\right[$.
+\end{correction}
+
+\souspartie{C}{Inéquations se ramenant au type $ax^2+b < 0$}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Factorise $x^2 - 9$.
+    \item Déduis-en, avec un tableau de signes, les solutions de $x^2 - 9 < 0$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $x^2 - 9 = x^2 - 3^2 = (x-3)(x+3)$.
+    \item Les facteurs s'annulent pour $x = 3$ et $x = -3$ :
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3.4,espcl=2.6]{$x$/0.8,$x-3$/0.8,$x+3$/0.8,$x^2-9$/0.8}{$-\infty$,$-3$,$3$,$+\infty$}
+\tkzTabLine{,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+Donc $S = \,]{-3}\,;\,3[$.
+\end{correction}
+
+\begin{retenir}[2) Méthode]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On met tous les termes dans le même membre pour obtenir $ax^2 + b < 0$ (ou $>$, $\le$, $\ge$).
+    \item On met $a$ en facteur, puis on factorise avec $A^2 - B^2 = (A-B)(A+B)$.
+    \item On termine avec un tableau de signes (ou avec des systèmes).
+\end{enumerate}
+\textbf{Résultat à connaître.} Si $k > 0$ : \quad $x^2 < k \iff -\sqrt{k} < x < \sqrt{k}$ \quad et \quad $x^2 > k \iff x < -\sqrt{k} \ \text{ ou } \ x > \sqrt{k}$.
+
+\smallskip
+\textbf{Si on ne peut pas factoriser :} on utilise $x^2 \ge 0$. Par exemple, $x^2 + 4 \ge 4 > 0$ pour tout réel $x$ : l'inéquation $x^2 + 4 < 0$ n'a aucune solution, et $x^2 + 4 > 0$ est vraie pour tout réel.
+\end{retenir}
+
+\begin{exemple}{Exemple}
+Résolvons $2x^2 - 8 < 0$ :
+\[
+\begin{aligned}
+2x^2 - 8 < 0 &\iff 2(x^2 - 4) < 0 \\
+  &\iff x^2 - 4 < 0 \quad \text{(on divise par } 2 > 0) \\
+  &\iff (x-2)(x+2) < 0 \\
+  &\iff -2 < x < 2 \qquad\quad S = \,]{-2}\,;\,2[
+\end{aligned}
+\]
+\end{exemple}
+
+\begin{exercice}{3) Exercice d'application}
+Résous dans $\R$ :
+\[
+\text{a) } x^2 - 16 \le 0 \quad ; \quad \text{b) } 3x^2 - 6 > 0 \quad ; \quad \text{c) } x^2 + 1 < 0 \quad ; \quad \text{d) } 5x^2 - 3 < 2x^2 + 24
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+a) $x^2 - 16 = (x-4)(x+4)$ s'annule pour $x = 4$ et $x = -4$ :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3.4,espcl=2.6]{$x$/0.8,$x-4$/0.8,$x+4$/0.8,$x^2-16$/0.8}{$-\infty$,$-4$,$4$,$+\infty$}
+\tkzTabLine{,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+L'inégalité est large ($\le$), donc on garde les bornes : $S = [-4\,;\,4]$.
+
+\needspace{12\baselineskip}
+b) $3x^2 - 6 = 3(x^2 - 2) = 3(x-\sqrt{2})(x+\sqrt{2})$. Comme $3 > 0$, il suffit d'étudier $(x-\sqrt{2})(x+\sqrt{2})$ :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3.4,espcl=2.6]{$x$/0.8,$x-\sqrt{2}$/0.8,$x+\sqrt{2}$/0.8,$3x^2-6$/0.8}{$-\infty$,$-\sqrt{2}$,$\sqrt{2}$,$+\infty$}
+\tkzTabLine{,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+Donc $S = \,]{-\infty}\,;\,-\sqrt{2}[\ \cup\ ]\sqrt{2}\,;\,+\infty[$.
+
+c) Pour tout réel $x$, $x^2 \ge 0$, donc $x^2 + 1 \ge 1 > 0$. L'inéquation $x^2 + 1 < 0$ n'a pas de solution : $S = \varnothing$.
+
+d)
+\[
+\begin{aligned}
+5x^2 - 3 < 2x^2 + 24 &\iff 3x^2 - 27 < 0 \\
+  &\iff x^2 - 9 < 0 \\
+  &\iff (x-3)(x+3) < 0 \\
+  &\iff -3 < x < 3 \qquad\quad S = \,]{-3}\,;\,3[
+\end{aligned}
+\]
+\end{correction}
+
+%=========================================================
+%    VI. PROBLÈMES ET INÉQUATIONS
+%=========================================================
+\partie{VI}{Problèmes et inéquations}
+
+\begin{activite}{1) Activité}
+Pour aller au marché, une commerçante a le choix entre deux tarifs de transport :
+\begin{itemize}
+    \item \textbf{Tarif A :} $500$ F par trajet ;
+    \item \textbf{Tarif B :} un abonnement de $3\,000$ F par mois, plus $200$ F par trajet.
+\end{itemize}
+\begin{enumerate}
+    \item On note $x$ le nombre de trajets dans le mois. Exprime le prix payé avec chaque tarif.
+    \item À partir de combien de trajets le tarif B est-il le moins cher ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Tarif A : $500x$. \qquad Tarif B : $3\,000 + 200x$.
+    \item Le tarif B est le moins cher lorsque :
+    \[
+    \begin{aligned}
+    3\,000 + 200x < 500x &\iff 3\,000 < 300x \\
+      &\iff x > 10
+    \end{aligned}
+    \]
+    $x$ est un nombre entier : le tarif B est le moins cher à partir de $\mathbf{11}$ \textbf{trajets}.
+    
+    \textit{Vérification :} pour $11$ trajets, A coûte $5\,500$ F et B coûte $5\,200$ F.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode]
+On suit les mêmes étapes que pour les équations : choix de l'inconnue, mise en inéquation, résolution, conclusion.
+\begin{itemize}
+    \item \og au moins \fg{} se traduit par $\ge$ ; \og au plus \fg{} ou \og ne pas dépasser \fg{} par $\le$ ; \og plus de \fg{} par $>$ ; \og moins de \fg{} par $<$.
+    \item On tient compte de la situation : une longueur est positive, un nombre d'objets est entier, une note est entre $0$ et $20$.
+\end{itemize}
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Fatou a obtenu $11$, $9$ et $13$ à ses trois premiers devoirs. Quelle note doit-elle avoir au quatrième devoir pour que sa moyenne soit au moins égale à $12$ ?
+
+\smallskip
+\textbf{Exercice 2 :} Un cultivateur veut semer un terrain carré de côté $x$ mètres. Les semences coûtent $500$ F par mètre carré et il ne veut pas dépasser $40\,500$ F. Quelles sont les valeurs possibles de $x$ ?
+
+\smallskip
+\textbf{Exercice 3 :} Le bénéfice d'une vendeuse, en milliers de francs, est donné par $B = (x-2)(8-x)$, où $x$ est le nombre de centaines de beignets vendus. Pour quelles valeurs de $x$ le bénéfice est-il strictement positif ?
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :} Soit $x$ la quatrième note, avec $0 \le x \le 20$.
+\[
+\begin{aligned}
+\frac{11 + 9 + 13 + x}{4} \ge 12 &\iff 33 + x \ge 48 \\
+  &\iff x \ge 15
+\end{aligned}
+\]
+Fatou doit avoir une note comprise entre $\mathbf{15}$ et $\mathbf{20}$.
+
+\smallskip
+\textbf{Exercice 2 :} L'aire du terrain est $x^2$ et le prix des semences est $500x^2$, avec $x > 0$.
+\[
+\begin{aligned}
+500x^2 \le 40\,500 &\iff x^2 \le 81 \\
+  &\iff x^2 - 81 \le 0 \\
+  &\iff (x-9)(x+9) \le 0 \\
+  &\iff -9 \le x \le 9
+\end{aligned}
+\]
+Comme $x > 0$, on obtient $0 < x \le 9$ : le côté du terrain ne doit pas dépasser $\mathbf{9}$ \textbf{m}.
+
+\needspace{12\baselineskip}
+\smallskip
+\textbf{Exercice 3 :} On résout $(x-2)(8-x) > 0$. Les facteurs s'annulent pour $x = 2$ et $x = 8$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3.4,espcl=2.6]{$x$/0.8,$x-2$/0.8,$8-x$/0.8,$(x-2)(8-x)$/0.8}{$0$,$2$,$8$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,t,+,z,-,}
+\tkzTabLine{,-,z,+,z,-,}
+\end{tikzpicture}
+\end{center}
+Le bénéfice est strictement positif pour $2 < x < 8$, c'est-à-dire si elle vend plus de $\mathbf{200}$ et moins de $\mathbf{800}$ beignets.
+\end{correction}
+
+\end{document}
