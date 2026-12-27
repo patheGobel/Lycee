@@ -1,0 +1,666 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+% Diagramme de Venn à deux ensembles : \venn{coloriage}{étiquettes}{légende}
+\newcommand{\venn}[3]{%
+\begin{tikzpicture}[scale=0.62,baseline=(current bounding box.north)]
+  \begin{scope}\clip (-2.9,-1.6) rectangle (2.9,1.8); #1 \end{scope}
+  \draw[thick] (-2.9,-1.6) rectangle (2.9,1.8);
+  \node[below right,font=\small] at (-2.9,1.8) {$E$};
+  #2
+  \node[below,align=center,font=\small] at (0,-1.7) {#3};
+\end{tikzpicture}}
+% Cases à remplir : \cases{nombre/légende,...}
+\newcommand{\casesrem}[1]{%
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \foreach \n/\t [count=\i] in {#1} {\draw[thick,fill=blue!6] (1.9*\i,0) rectangle +(1.3,0.9); \node[blue,font=\large\bfseries] at (1.9*\i+0.65,0.45) {\n}; \node[below,font=\small] at (1.9*\i+0.65,0) {\t}; \ifnum\i>1 \node at (1.9*\i-0.3,0.45) {$\times$};\fi}
+\end{tikzpicture}}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Dénombrement}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 8 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Reconnaître réunion, intersection, ensembles disjoints, complémentaire ; calculer des cardinaux.
+  \item Reconnaître et dénombrer des $p$-listes, des arrangements, des permutations, des combinaisons.
+  \item Utiliser des représentations (diagrammes, tableaux, arbres) pour dénombrer.
+  \item Modéliser des situations concrètes pour résoudre des problèmes de dénombrement.
+  \item Restituer et utiliser la formule du binôme de Newton.
+\end{itemize}
+\end{tcolorbox}
+
+\setlength{\parskip}{3pt plus 1pt}
+
+\section*{I. Ensembles finis et cardinaux}
+
+\subsection*{1. Activité}
+
+Dans une classe de $40$ élèves, $22$ jouent au football, $15$ jouent au basket et $7$ jouent aux deux.
+\begin{enumerate}
+  \item Représenter la situation par un diagramme et compléter le nombre d'élèves dans chaque zone.
+  \item Combien d'élèves jouent au football ou au basket ? Pourquoi n'est-ce pas $22+15$ ?
+  \item Combien d'élèves ne pratiquent aucun de ces deux sports ?
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{minipage}[c]{0.6\linewidth}
+\begin{enumerate}
+  \item On commence par la partie commune : $7$. Football seulement : $22-7=15$. Basket seulement : $15-7=8$.
+  \item $15+7+8=30$ élèves jouent au football ou au basket. Dans $22+15=37$, les $7$ élèves qui pratiquent les deux sports sont comptés deux fois : $22+15-7=30$.
+  \item $40-30=10$ élèves ne pratiquent aucun de ces sports.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (-2.9,-1.7) rectangle (2.9,2);
+  \fill[blue!12] (-0.8,0) circle (1.4); \fill[orange!18] (0.8,0) circle (1.4);
+  \begin{scope}\clip (-0.8,0) circle (1.4); \fill[green!25] (0.8,0) circle (1.4);\end{scope}
+  \draw[thick,blue!60!black] (-0.8,0) circle (1.4); \draw[thick,orange!80!black] (0.8,0) circle (1.4);
+  \node[blue!60!black] at (-1.3,1.65) {Football}; \node[orange!80!black] at (1.3,1.65) {Basket};
+  \node at (-1.3,0) {$15$}; \node at (0,0) {$7$}; \node at (1.3,0) {$8$}; \node at (2.5,-1.35) {$10$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{2. Vocabulaire des ensembles}
+
+Soit $E$ un ensemble fini, $A$ et $B$ deux parties de $E$.
+\begin{center}
+\venn{\fill[blue!30] (-0.7,0) circle (1.15); \fill[blue!30] (0.7,0) circle (1.15);}{\draw[thick] (-0.7,0) circle (1.15) (0.7,0) circle (1.15); \node at (-1.7,1.2) {$A$}; \node at (1.7,1.2) {$B$};}{\textbf{Réunion $A\cup B$}\\ dans $A$ ou dans $B$}\hfill
+\venn{\begin{scope}\clip (-0.7,0) circle (1.15); \fill[blue!30] (0.7,0) circle (1.15);\end{scope}}{\draw[thick] (-0.7,0) circle (1.15) (0.7,0) circle (1.15); \node at (-1.7,1.2) {$A$}; \node at (1.7,1.2) {$B$};}{\textbf{Intersection $A\cap B$}\\ dans $A$ et dans $B$}\hfill
+\venn{\fill[blue!15] (-1.35,0) circle (1); \fill[orange!20] (1.35,0) circle (1);}{\draw[thick] (-1.35,0) circle (1) (1.35,0) circle (1); \node at (-1.35,0) {$A$}; \node at (1.35,0) {$B$};}{\textbf{Ensembles disjoints}\\ $A\cap B=\varnothing$}\hfill
+\venn{\fill[blue!30] (-2.9,-1.6) rectangle (2.9,1.8); \fill[white] (0,0) circle (1.2);}{\draw[thick] (0,0) circle (1.2); \node at (0,0) {$A$}; \node at (2.2,-1.1) {$\overline A$};}{\textbf{Complémentaire $\overline A$}\\ dans $E$, pas dans $A$}
+\end{center}
+\begin{itemize}
+  \item \textbf{Appartenance :} $x\in A$ se lit « $x$ appartient à $A$ ». \textbf{Inclusion :} $A\subset E$ signifie que tout élément de $A$ est dans $E$.
+  \item \textbf{Cardinal :} $\Card(E)$ est le nombre d'éléments de $E$. En particulier, $\Card(\varnothing)=0$.
+\end{itemize}
+
+\exemple $E=\{1,2,\ldots,10\}$, $A=\{2,4,6,8,10\}$, $B=\{3,6,9\}$ et $C=\{1,5\}$. Alors $A\cup B=\{2,3,4,6,8,9,10\}$, $A\cap B=\{6\}$ et $\overline A=\{1,3,5,7,9\}$. $A$ et $C$ sont disjoints. On a $6\in A$, mais $7\notin A$.
+
+\subsection*{3. Propriétés des cardinaux}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{$A$ et $B$ sont deux parties d'un ensemble fini $E$ ; $F$ est un ensemble fini}]
+\begin{itemize}[leftmargin=*]
+  \item $\Card(A\cup B)=\Card(A)+\Card(B)-\Card(A\cap B)$. Si $A$ et $B$ sont disjoints : $\Card(A\cup B)=\Card(A)+\Card(B)$.
+  \item $\Card(\overline A)=\Card(E)-\Card(A)$.
+  \item $E\times F$ est l'ensemble des couples $(x,y)$ avec $x\in E$ et $y\in F$ : $\Card(E\times F)=\Card(E)\times\Card(F)$.
+\end{itemize}
+\end{tcolorbox}
+
+\exemple Un restaurant propose $3$ plats (riz, mafé, yassa) et $2$ desserts (fruit, yaourt). Un menu est un couple (plat, dessert) : il y a $3\times 2=6$ menus. On le voit avec un \textbf{tableau} :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & \textbf{riz} & \textbf{mafé} & \textbf{yassa}\\ \hline
+\textbf{fruit} & (riz, fruit) & (mafé, fruit) & (yassa, fruit)\\ \hline
+\textbf{yaourt} & (riz, yaourt) & (mafé, yaourt) & (yassa, yaourt)\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Application 1 :}
+\begin{enumerate}
+  \item Sur $60$ élèves interrogés, $38$ aiment les maths, $27$ aiment les sciences physiques et $15$ aiment les deux. Combien aiment au moins une de ces matières ? seulement les maths ? aucune des deux ?
+  \item Combien d'entiers de $1$ à $100$ sont divisibles par $2$ ou par $5$ ? Combien ne sont divisibles ni par $2$ ni par $5$ ?
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item Soit $M$ et $P$ les ensembles d'élèves qui aiment les maths et les sciences physiques.
+  \[
+  \begin{aligned}
+  \Card(M\cup P)&=\Card(M)+\Card(P)-\Card(M\cap P)\\
+  &=38+27-15\\
+  &=50
+  \end{aligned}
+  \]
+  $50$ élèves aiment au moins une matière, $38-15=23$ aiment seulement les maths et $60-50=10$ n'en aiment aucune.
+  \item Soit $A$ l'ensemble des multiples de $2$ et $B$ celui des multiples de $5$. $\Card(A)=50$, $\Card(B)=20$ et $A\cap B$ est l'ensemble des multiples de $10$, donc $\Card(A\cap B)=10$. Ainsi $\Card(A\cup B)=50+20-10=60$. Il y a $100-60=40$ entiers divisibles ni par $2$ ni par $5$.
+\end{enumerate}
+
+\newpage
+\section*{II. $p$-listes, arrangements, permutations}
+
+Dans cette partie, $E$ est un ensemble à $n$ éléments et $p$ est un entier, $p\geq 1$.
+
+\subsection*{1. $p$-listes}
+
+\paragraph{Définition :} Une \textbf{$p$-liste} de $E$ est une suite \textbf{ordonnée} de $p$ éléments de $E$, avec \textbf{répétitions possibles}.
+
+\begin{minipage}[c]{0.55\linewidth}
+\paragraph{Propriété :} Le nombre de $p$-listes d'un ensemble à $n$ éléments est $\boxed{\,n^p\,}$.
+
+En effet, on a $n$ choix pour chacune des $p$ places.
+
+\exemple On lance une pièce $3$ fois de suite et on note P (pile) ou F (face). Un résultat, comme (P, F, P), est une $3$-liste de $\{\text{P},\text{F}\}$. L'\textbf{arbre} montre qu'il y a $2^3=8$ résultats.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \foreach \i/\a in {1/P,-1/F} {
+    \draw (0,0)--(1.4,1.6*\i); \node[fill=white,inner sep=2pt] at (1.6,1.6*\i) {\a};
+    \foreach \j/\b in {1/P,-1/F} {
+      \draw (1.85,1.6*\i)--(3.2,1.6*\i+0.8*\j); \node[fill=white,inner sep=2pt] at (3.4,1.6*\i+0.8*\j) {\b};
+      \foreach \k/\c in {1/P,-1/F} {\draw (3.65,1.6*\i+0.8*\j)--(5,1.6*\i+0.8*\j+0.4*\k) node[right]{\c\quad\small(\a, \b, \c)};}}}
+  \node[font=\small] at (1.6,-3.4) {$1^{\text{er}}$}; \node[font=\small] at (3.4,-3.4) {$2^{\text{e}}$}; \node[font=\small] at (5.2,-3.4) {$3^{\text{e}}$};
+\end{tikzpicture}
+\end{minipage}
+
+\exemple
+\begin{itemize}
+  \item \textbf{Code :} un code de téléphone est formé de $4$ chiffres. C'est une $4$-liste d'un ensemble à $10$ éléments : il y a $10^4=10\,000$ codes.
+  \item \textbf{QCM :} un QCM a $5$ questions, avec $3$ réponses proposées à chaque question. Il y a $3^5=243$ façons d'y répondre, en choisissant une réponse par question.
+\end{itemize}
+
+\besoin{7cm}
+\subsection*{2. Arrangements}
+
+\paragraph{Définition :} Un \textbf{arrangement} de $p$ éléments de $E$ ($1\leq p\leq n$) est une suite \textbf{ordonnée} de $p$ éléments de $E$ \textbf{deux à deux distincts} (sans répétition).
+
+\paragraph{Factorielle :} Pour $n\geq 1$, $n!=1\times 2\times 3\times\cdots\times n$, et par convention $0!=1$. Par exemple, $4!=24$ et $\frac{10!}{8!}=10\times 9=90$.
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Nombre d'arrangements de $p$ éléments parmi $n$}]
+\[
+\Anp np=\underbrace{n(n-1)(n-2)\cdots(n-p+1)}_{p\text{ facteurs}}=\frac{n!}{(n-p)!}
+\]
+\end{tcolorbox}
+En effet, on a $n$ choix pour la première place, $n-1$ pour la deuxième, et ainsi de suite.
+
+\exemple \textbf{Le podium.} $8$ athlètes courent une finale. Un podium (or, argent, bronze) est un arrangement de $3$ athlètes parmi $8$. On remplit trois \textbf{cases} :
+\begin{center}
+\casesrem{8/or,7/argent,6/bronze}\qquad donc $\Anp 83=8\times 7\times 6=336$ podiums.
+\end{center}
+
+\subsection*{3. Permutations}
+
+\paragraph{Définition :} Une \textbf{permutation} de $E$ est un arrangement de tous les éléments de $E$. Il y a $\boxed{\,\Anp nn=n!\,}$ permutations de $E$.
+
+\exemple L'arbre de gauche donne les $\Anp 42=4\times 3=12$ arrangements de $2$ éléments de $\{a,b,c,d\}$. L'arbre de droite donne les $3!=6$ permutations de $\{a,b,c\}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+  \foreach \i/\a/\l in {1/a/{b,c,d},2/b/{a,c,d},3/c/{a,b,d},4/d/{a,b,c}} {
+    \draw (0,0)--(1.7,{1.65*(2.5-\i)}); \node[fill=white,inner sep=2pt] at (1.9,{1.65*(2.5-\i)}) {$\a$};
+    \foreach \b [count=\j] in \l {\draw (2.15,{1.65*(2.5-\i)})--(3.9,{1.65*(2.5-\i)+0.5*(2-\j)}) node[right]{$\b$\quad\small$(\a,\b)$};}}
+\end{tikzpicture}\hspace{2cm}
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+  \foreach \i/\a/\b/\c in {1/a/b/c,2/b/a/c,3/c/a/b} {
+    \draw (0,0)--(1.5,{1.7*(2-\i)}); \node[fill=white,inner sep=2pt] at (1.7,{1.7*(2-\i)}) {$\a$};
+    \draw (1.95,{1.7*(2-\i)})--(3.2,{1.7*(2-\i)+0.4}); \node at (3.4,{1.7*(2-\i)+0.4}) {$\b$}; \draw (3.65,{1.7*(2-\i)+0.4})--(4.7,{1.7*(2-\i)+0.4}) node[right]{$\c$\quad\small$(\a,\b,\c)$};
+    \draw (1.95,{1.7*(2-\i)})--(3.2,{1.7*(2-\i)-0.4}); \node at (3.4,{1.7*(2-\i)-0.4}) {$\c$}; \draw (3.65,{1.7*(2-\i)-0.4})--(4.7,{1.7*(2-\i)-0.4}) node[right]{$\b$\quad\small$(\a,\c,\b)$};}
+\end{tikzpicture}
+\end{center}
+
+\exemple
+\begin{itemize}
+  \item On range $5$ livres différents sur une étagère : il y a $5!=120$ rangements.
+  \item Une \textbf{anagramme} du mot MATHS est une permutation de ses $5$ lettres, toutes différentes : il y en a $5!=120$.
+\end{itemize}
+
+\besoin{5cm}
+\paragraph{Application 2 :}
+\begin{enumerate}
+  \item Avec les chiffres $1$, $2$, $3$, $4$, $5$, $6$, combien peut-on former de nombres de trois chiffres :
+  \begin{enumerate}
+    \item si les chiffres peuvent se répéter ?
+    \item si les chiffres sont deux à deux distincts ?
+    \item si les chiffres sont deux à deux distincts et si le nombre est pair ?
+  \end{enumerate}
+  \item Un club de $12$ membres élit un président, un secrétaire et un trésorier, sans cumul de postes. Combien y a-t-il de bureaux possibles ?
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Un nombre est une $3$-liste de $\{1,2,3,4,5,6\}$ : il y en a $6^3=216$.
+    \item Un nombre est un arrangement de $3$ éléments parmi $6$ : il y en a $\Anp 63=6\times 5\times 4=120$.
+    \item On commence par la contrainte : le chiffre des unités doit être $2$, $4$ ou $6$.
+
+    \begin{center}\casesrem{5/centaines,4/dizaines,3/unités}\qquad donc $5\times 4\times 3=60$ nombres.\end{center}
+  \end{enumerate}
+  \item L'ordre compte (les postes sont différents) et il n'y a pas de répétition : $\Anp{12}{3}=12\times 11\times 10=1\,320$ bureaux.
+\end{enumerate}
+
+\section*{III. Combinaisons}
+
+\subsection*{1. Définition et formule}
+
+\paragraph{Définition :} Une \textbf{combinaison} de $p$ éléments de $E$ ($0\leq p\leq n$) est une \textbf{partie} de $E$ à $p$ éléments. L'\textbf{ordre ne compte pas} et il n'y a pas de répétition.
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Nombre de combinaisons de $p$ éléments parmi $n$}]
+\[
+\Cnp np=\frac{\Anp np}{p!}=\frac{n!}{p!\,(n-p)!}\qquad\text{(aussi noté }\tbinom np\text{)}
+\]
+\end{tcolorbox}
+
+\exemple Prenons $E=\{a,b,c,d\}$ et $p=2$. Chaque partie à $2$ éléments donne $2!=2$ arrangements :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Combinaisons} & $\{a,b\}$ & $\{a,c\}$ & $\{a,d\}$ & $\{b,c\}$ & $\{b,d\}$ & $\{c,d\}$\\ \hline
+\textbf{Arrangements} & $(a,b)\ (b,a)$ & $(a,c)\ (c,a)$ & $(a,d)\ (d,a)$ & $(b,c)\ (c,b)$ & $(b,d)\ (d,b)$ & $(c,d)\ (d,c)$\\ \hline
+\end{tabular}
+\end{center}
+Les $12$ arrangements se regroupent par $2$ : $\Cnp 42=\frac{12}{2}=6$.
+
+\exemple On choisit $3$ délégués, de même rôle, parmi $10$ élèves : $\Cnp{10}{3}=\frac{10\times 9\times 8}{3\times 2\times 1}=120$ choix.
+
+\subsection*{2. Propriétés et triangle de Pascal}
+
+\begin{minipage}[c]{0.55\linewidth}
+\begin{itemize}
+  \item $\Cnp n0=\Cnp nn=1$ \ et \ $\Cnp n1=n$.
+  \item \textbf{Symétrie :} $\Cnp n{n-p}=\Cnp np$. Choisir $p$ éléments, c'est aussi choisir les $n-p$ éléments que l'on laisse.
+  \item \textbf{Relation de Pascal :} pour $1\leq p\leq n-1$,
+  \[
+  \Cnp np=\Cnp{n-1}{p-1}+\Cnp{n-1}{p}
+  \]
+  En effet, on fixe un élément $x$ de $E$ : une partie à $p$ éléments contient $x$ ($\Cnp{n-1}{p-1}$ cas) ou ne le contient pas ($\Cnp{n-1}{p}$ cas).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \node[font=\small] at (-1.1,0.8) {$n\,\backslash\,p$};
+  \foreach \p in {0,...,6} \node[font=\small,blue] at (\p,0.8) {$\p$};
+  \foreach \n/\l in {0/{1},1/{1,1},2/{1,2,1},3/{1,3,3,1},4/{1,4,6,4,1},5/{1,5,10,10,5,1},6/{1,6,15,20,15,6,1}} {
+    \node[font=\small,blue] at (-1.1,-0.7*\n) {$\n$};
+    \foreach \v [count=\j from 0] in \l \node at (\j,-0.7*\n) {$\v$};}
+  \draw (-0.5,1.1)--(-0.5,-4.5) (-1.6,0.45)--(6.4,0.45);
+  \draw[red,thick] (0.65,-2.45) rectangle (2.4,-3.15+0.05); \draw[red,thick] (2,-3.5) circle (0.33);
+  \draw[->,red,thick] (2,-2.4-0.68)--(2,-3.17);
+\end{tikzpicture}
+
+\small Triangle de Pascal : $4+6=10$
+\end{minipage}
+
+\subsection*{3. Reconnaître la situation}
+
+\begin{center}
+\begin{tikzpicture}[>=latex,box/.style={draw,thick,rounded corners,align=center,inner sep=5pt},res/.style={box,fill=green!12}]
+  \node[box,fill=orange!15] (o) at (0,0) {\textbf{L'ordre compte-t-il ?}};
+  \node[box,fill=orange!15] (r) at (-3.6,-1.7) {\textbf{Répétitions possibles ?}};
+  \node[res] (c) at (5.2,-1.7) {\textbf{Combinaison}\\ $\Cnp np$};
+  \node[res] (l) at (-6.3,-3.8) {\textbf{$p$-liste}\\ $n^p$};
+  \node[res] (a) at (-0.9,-3.8) {\textbf{Arrangement}\\ $\Anp np$ \ (permutation si $p=n$ : $n!$)};
+  \draw[->,thick] (o)--(r) node[midway,above left]{oui}; \draw[->,thick] (o)--(c) node[midway,above right]{non};
+  \draw[->,thick] (r)--(l) node[midway,above left]{oui}; \draw[->,thick] (r)--(a) node[midway,above right]{non};
+\end{tikzpicture}
+\end{center}
+(Dans le cas « non » à droite, les éléments choisis sont distincts : il n'y a pas de répétition.)
+
+\exemple \textbf{Les trois tirages.} Une urne contient $10$ boules numérotées. On tire $3$ boules :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|l|l|}
+\hline
+\textbf{Tirage} & \textbf{Ordre ? Répétition ?} & \textbf{Modèle} & \textbf{Nombre de tirages}\\ \hline
+successif \textbf{avec remise} & oui ; oui & $3$-liste & $10^3=1\,000$\\ \hline
+successif \textbf{sans remise} & oui ; non & arrangement & $\Anp{10}{3}=10\times 9\times 8=720$\\ \hline
+\textbf{simultané} & non ; non & combinaison & $\Cnp{10}{3}=120$\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Application 3 :} Une urne contient $10$ boules discernables : $5$ rouges, $3$ noires et $2$ blanches.
+\begin{enumerate}
+  \item On tire simultanément $3$ boules. Déterminer le nombre de tirages :
+  \begin{enumerate}
+    \item possibles ;
+    \item contenant une boule de chaque couleur ;
+    \item contenant exactement deux boules rouges ;
+    \item de trois boules de même couleur ;
+    \item contenant au moins une boule rouge.
+  \end{enumerate}
+  \item On tire successivement $3$ boules. Combien de tirages donnent trois boules rouges, avec remise ? sans remise ?
+\end{enumerate}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Un tirage est une combinaison de $3$ boules parmi $10$ : $\Cnp{10}{3}=120$.
+    \item Une rouge \textbf{et} une noire \textbf{et} une blanche : on multiplie. $\Cnp 51\times\Cnp 31\times\Cnp 21=5\times 3\times 2=30$.
+    \item Deux rouges \textbf{et} une boule parmi les $5$ autres : $\Cnp 52\times\Cnp 51=10\times 5=50$.
+    \item Trois rouges \textbf{ou} trois noires (il n'y a que deux blanches) : on additionne. $\Cnp 53+\Cnp 33=10+1=11$.
+    \item On utilise le \textbf{complémentaire}, « aucune rouge » : $\Cnp{10}{3}-\Cnp 53=120-10=110$.
+  \end{enumerate}
+  \item Avec remise : $5^3=125$. Sans remise : $\Anp 53=5\times 4\times 3=60$.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : résoudre un problème de dénombrement}]
+\begin{enumerate}
+  \item On écrit un exemple de résultat et on choisit le modèle : $p$-liste, arrangement ou combinaison.
+  \item « \textbf{et} » : on \textbf{multiplie}. « \textbf{ou} » (cas disjoints) : on \textbf{additionne}.
+  \item « \textbf{au moins un} » : on passe souvent par le \textbf{complémentaire}.
+  \item S'il y a une contrainte, on commence par elle.
+\end{enumerate}
+\end{tcolorbox}
+
+\besoin{9cm}
+\section*{IV. Formule du binôme de Newton}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Pour tous réels $a$ et $b$ et tout entier $n\geq 1$}]
+\[
+(a+b)^n=\sum_{k=0}^{n}\Cnp nk\,a^{n-k}b^k=a^n+\Cnp n1a^{n-1}b+\Cnp n2a^{n-2}b^2+\cdots+\Cnp n{n-1}ab^{n-1}+b^n
+\]
+\end{tcolorbox}
+\textit{Pourquoi ?} On développe $(a+b)(a+b)\cdots(a+b)$, avec $n$ facteurs. On obtient $a^{n-k}b^k$ en choisissant $b$ dans $k$ facteurs parmi $n$ et $a$ dans les autres : il y a $\Cnp nk$ façons de le faire.
+
+\textbf{En pratique :} on lit les coefficients sur la ligne $n$ du triangle de Pascal. Les puissances de $a$ diminuent, celles de $b$ augmentent.
+
+\exemple
+\begin{itemize}
+  \item Ligne $4$ : $1$, $4$, $6$, $4$, $1$.
+  \[
+  \begin{aligned}
+  (x+2)^4&=x^4+4x^3\times 2+6x^2\times 2^2+4x\times 2^3+2^4\\
+  &=x^4+8x^3+24x^2+32x+16
+  \end{aligned}
+  \]
+  \item Ligne $3$ : $1$, $3$, $3$, $1$. Pour une différence, on écrit $(2x-1)^3=(2x+(-1))^3$ : les signes alternent.
+  \[
+  \begin{aligned}
+  (2x-1)^3&=(2x)^3-3(2x)^2+3(2x)-1\\
+  &=8x^3-12x^2+6x-1
+  \end{aligned}
+  \]
+\end{itemize}
+
+\exemple \textbf{Un seul coefficient.} Cherchons le coefficient de $x^3$ dans $(2x+3)^5$.
+
+Le terme général est $\Cnp 5k(2x)^{5-k}3^k$. On veut $5-k=3$, donc $k=2$ : le terme est $\Cnp 52(2x)^3\times 3^2=10\times 8x^3\times 9=720x^3$. Le coefficient est $720$.
+
+\exemple \textbf{Nombre de parties d'un ensemble.} Avec $a=b=1$ : $\Cnp n0+\Cnp n1+\cdots+\Cnp nn=2^n$. Un ensemble à $n$ éléments a donc $2^n$ parties. Par exemple, $\{a,b,c\}$ a $2^3=8$ parties.
+
+\paragraph{Application 4 :}
+\begin{enumerate}
+  \item Développer $(x-2)^5$ et $(1+\sqrt2)^4$.
+  \item Calculer $101^3$ sans calculatrice.
+  \item Déterminer le coefficient de $x^6$ dans le développement de $\left(x^2+\frac1x\right)^9$, pour $x\neq 0$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 4}
+\begin{enumerate}
+  \item Ligne $5$ : $1$, $5$, $10$, $10$, $5$, $1$. Ligne $4$ : $1$, $4$, $6$, $4$, $1$.
+  \[
+  \begin{aligned}
+  (x-2)^5&=x^5-5x^4\times 2+10x^3\times 4-10x^2\times 8+5x\times 16-32\\
+  &=x^5-10x^4+40x^3-80x^2+80x-32
+  \end{aligned}
+  \]
+  \[
+  \begin{aligned}
+  (1+\sqrt2)^4&=1+4\sqrt2+6\times 2+4\times 2\sqrt2+4\\
+  &=17+12\sqrt2
+  \end{aligned}
+  \]
+  \item $101^3=(100+1)^3=1\,000\,000+3\times 10\,000+3\times 100+1=1\,030\,301$.
+  \item Le terme général est :
+  \[
+  \begin{aligned}
+  \Cnp 9k\left(x^2\right)^{9-k}\left(\frac1x\right)^k&=\Cnp 9k\,x^{18-2k}\,x^{-k}\\
+  &=\Cnp 9k\,x^{18-3k}
+  \end{aligned}
+  \]
+  On veut $18-3k=6$, donc $k=4$. Le coefficient est $\Cnp 94=\frac{9\times 8\times 7\times 6}{4\times 3\times 2\times 1}=126$.
+\end{enumerate}
+
+\besoin{8cm}
+\section*{V. Résolution de problèmes}
+
+\paragraph{Application 5 :}
+\begin{enumerate}
+  \item \textbf{Le comité.} Un groupe compte $8$ filles, dont Awa, et $6$ garçons, dont Moussa. On forme un comité de $4$ personnes. Combien y a-t-il de comités :
+  \begin{enumerate}
+    \item au total ?
+    \item formés de $2$ filles et $2$ garçons ?
+    \item contenant au moins une fille ?
+    \item où Awa et Moussa ne sont pas ensemble ?
+  \end{enumerate}
+  \item \textbf{Le tournoi.} $12$ équipes participent à un tournoi où chaque équipe rencontre une seule fois chacune des autres. Combien y a-t-il de matchs ?
+  \item \textbf{Les chemins.} Sur le quadrillage ci-dessous, on va de $A$ à $B$ en se déplaçant uniquement vers la droite ou vers le haut. Combien y a-t-il de chemins ?
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[gray] (0,0) grid (4,3);
+  \draw[red,line width=2pt] (0,0)--(1,0)--(1,1)--(3,1)--(3,3)--(4,3);
+  \fill (0,0) circle (3pt) node[below left]{$A$}; \fill (4,3) circle (3pt) node[above right]{$B$};
+  \node[red,right] at (4.4,1.2) {Exemple : D H D D H H D};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Correction de l'application 5}
+\begin{enumerate}
+  \item Un comité est une combinaison : l'ordre ne compte pas.
+  \begin{enumerate}
+    \item $\Cnp{14}{4}=\frac{14\times 13\times 12\times 11}{4\times 3\times 2\times 1}=1\,001$ comités.
+    \item $\Cnp 82\times\Cnp 62=28\times 15=420$ comités.
+    \item On retire les comités formés seulement de garçons : $\Cnp{14}{4}-\Cnp 64=1\,001-15=986$ comités.
+    \item On retire les comités qui contiennent Awa et Moussa. Il reste alors $2$ personnes à choisir parmi les $12$ autres : $\Cnp{12}{2}=66$. Donc $1\,001-66=935$ comités.
+  \end{enumerate}
+  \item Un match est une partie à $2$ éléments de l'ensemble des équipes : $\Cnp{12}{2}=\frac{12\times 11}{2}=66$ matchs.
+  \item Un chemin comporte $7$ déplacements : $4$ vers la droite (D) et $3$ vers le haut (H). Il suffit de choisir la place des $3$ lettres H parmi les $7$ : $\Cnp 73=\frac{7\times 6\times 5}{3\times 2\times 1}=35$ chemins.
+\end{enumerate}
+\end{document}
