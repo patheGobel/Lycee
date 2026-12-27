@@ -1,0 +1,555 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns,babel}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+\newif\ifcorrige
+\corrigetrue      % remplacer par \corrigefalse pour la version élève
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C2 : Systèmes à deux inconnues}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\et}{\quad\text{et}\quad}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\newtcolorbox{cadre}[3][breakable]{enhanced,#1,colback=#2!5,colframe=#2,
+  fonttitle=\bfseries,title={#3},boxrule=0.7pt,arc=2pt,before skip=8pt,after skip=8pt}
+\newenvironment{definition}{\begin{cadre}{vert}{Définition}}{\end{cadre}}
+\newenvironment{propriete}{\begin{cadre}{vert}{Propriété}}{\end{cadre}}
+\newenvironment{methode}{\begin{cadre}{orangec}{Méthode}}{\end{cadre}}
+\newenvironment{attention}{\begin{cadre}{red!75!black}{Attention}}{\end{cadre}}
+\newcounter{exo}
+\newenvironment{exercice}{\refstepcounter{exo}\begin{cadre}[unbreakable]{orangec}{Exercice d'application \theexo}}{\end{cadre}}
+\newcommand{\exemple}{\par\medskip\textbf{\textcolor{vert}{Exemple.}}\ }
+\newcommand{\cor}[1]{\par\Needspace{5\baselineskip}\medskip\textbf{\textcolor{orangec}{Exercice #1.}}\ }
+
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+% \repere{xmin}{ymin}{xmax}{ymax} : quadrillage et axes gradués
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#2) grid (#3,#4);
+  \draw[->,thick] (#1,0)--(#3+0.5,0) node[below]{$x$};
+  \draw[->,thick] (0,#2)--(0,#4+0.5) node[left]{$y$};
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};}
+\tikzset{da/.style={orangec,very thick},db/.style={vert,very thick},
+  ha/.style={pattern=north east lines,pattern color=orangec!75},
+  hb/.style={pattern=north west lines,pattern color=vert!75},
+  hc/.style={pattern=horizontal lines,pattern color=gray}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\LARGE\bfseries Chapitre 2 : Systèmes d'équations et d'inéquations\\ du premier degré à deux inconnues}\\[3pt]
+Durée : 9 heures
+\end{tcolorbox}
+
+\begin{cadre}{vert}{Objectifs : à la fin du chapitre, l'élève doit être capable de}
+\begin{enumerate}[nosep]
+\item résoudre un système d'équations par la méthode de substitution ;
+\item résoudre un système d'équations par la méthode d'addition ;
+\item résoudre un système d'équations par la méthode graphique ;
+\item traduire une situation simple de la vie courante par un système d'équations ;
+\item résoudre un système d'inéquations par la méthode graphique ;
+\item traduire une situation simple de la vie courante par un système d'inéquations.
+\end{enumerate}
+\end{cadre}
+
+%=====================================================
+\section{Notion de système d'équations}
+
+\begin{cadre}[unbreakable]{orangec}{Activité}
+À la boutique, Awa achète 2 cahiers et 1 stylo pour 800 F. Modou achète 1 cahier et 1 stylo pour 500 F.
+\begin{enumerate}[nosep]
+\item Un cahier à 250 F et un stylo à 300 F : ces prix conviennent-ils pour l'achat d'Awa ? pour celui de Modou ?
+\item Même question avec un cahier à 300 F et un stylo à 200 F.
+\item On note $x$ le prix d'un cahier et $y$ celui d'un stylo. Traduire chaque achat par une égalité.
+\end{enumerate}
+\end{cadre}
+
+\textbf{Réponses.} 1. $2\times250+300=800$ mais $250+300=550\neq500$ : ces prix conviennent pour Awa, pas pour Modou.\\
+2. $2\times300+200=800$ et $300+200=500$ : ces prix conviennent pour les deux.\\
+3. $2x+y=800$ et $x+y=500$. Les deux égalités doivent être vraies \textbf{en même temps}.
+
+\begin{definition}
+Un \textbf{système de deux équations du premier degré à deux inconnues} $x$ et $y$ s'écrit :
+\[\begin{cases}ax+by=c\\ a'x+b'y=c'\end{cases}\]
+où $a$, $b$, $c$, $a'$, $b'$ et $c'$ sont des réels donnés.\\
+Une \textbf{solution} est un couple $\cp{x}{y}$ qui vérifie \textbf{les deux équations à la fois}.\\
+\textbf{Résoudre} le système, c'est trouver l'ensemble $S$ de tous ses couples solutions.
+\end{definition}
+
+\begin{attention}
+L'ordre compte : $\cp{2}{3}$ et $\cp{3}{2}$ sont deux couples différents. On écrit toujours $x$ en premier.
+\end{attention}
+
+%=====================================================
+\section{Résolution par substitution}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item Dans l'une des équations, on exprime une inconnue en fonction de l'autre (on choisit de préférence une inconnue de coefficient $1$ ou $-1$).
+\item On remplace cette inconnue par son expression dans l'autre équation.
+\item On résout l'équation à une inconnue obtenue.
+\item On calcule la seconde inconnue, puis on vérifie.
+\end{enumerate}
+\end{methode}
+
+\exemple Résoudre dans $\R\times\R$ : $\begin{cases}2x+y=7\\3x-2y=0\end{cases}$
+\[\begin{aligned}
+\begin{cases}2x+y=7\\3x-2y=0\end{cases}
+&\Leftrightarrow\begin{cases}y=7-2x\\3x-2(7-2x)=0\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}y=7-2x\\7x-14=0\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}y=7-2\times2\\x=2\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=2\\y=3\end{cases}
+\end{aligned}\]
+\emph{Vérification :} $2\times2+3=7$ et $3\times2-2\times3=0$. \quad Donc $S=\{\cp{2}{3}\}$.
+
+\begin{exercice}
+Résoudre dans $\R\times\R$ par substitution :\quad
+a) $\begin{cases}x+3y=5\\2x-y=3\end{cases}$ \qquad
+b) $\begin{cases}4x-y=5\\3x+2y=12\end{cases}$
+\end{exercice}
+
+%=====================================================
+\section{Résolution par addition}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On multiplie chaque équation par un nombre non nul bien choisi, pour que les coefficients d'une inconnue deviennent \textbf{opposés}.
+\item On additionne membre à membre : cette inconnue disparaît.
+\item On résout l'équation obtenue, puis on calcule l'autre inconnue et on vérifie.
+\end{enumerate}
+\end{methode}
+
+\Needspace{14\baselineskip}
+\exemple Résoudre dans $\R\times\R$ : $\begin{cases}2x+3y=13\\5x-2y=4\end{cases}$
+
+On élimine $y$ : on multiplie la première équation par $2$ et la seconde par $3$.
+\[\begin{aligned}
+\begin{cases}2x+3y=13 & (\times2)\\5x-2y=4 & (\times3)\end{cases}
+&\Leftrightarrow\begin{cases}4x+6y=26\\15x-6y=12\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}19x=38 &\text{(somme des deux équations)}\\2x+3y=13\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=2\\4+3y=13\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=2\\y=3\end{cases}
+\end{aligned}\]
+\emph{Vérification :} $2\times2+3\times3=13$ et $5\times2-2\times3=4$. \quad Donc $S=\{\cp{2}{3}\}$.
+
+\exemple \textbf{Deux cas particuliers.}
+\begin{itemize}
+\item $\begin{cases}x+2y=3 & (\times(-2))\\2x+4y=10\end{cases}$ \ donne par addition $0=4$, ce qui est impossible : $S=\varnothing$.
+\item $\begin{cases}x+2y=3 & (\times(-2))\\2x+4y=6\end{cases}$ \ donne $0=0$, toujours vrai : les deux équations sont équivalentes. Il y a une \textbf{infinité} de solutions, tous les couples $\cp{x}{y}$ tels que $x+2y=3$.
+\end{itemize}
+
+\begin{exercice}
+Résoudre dans $\R\times\R$ par addition :\quad
+a) $\begin{cases}x+y=7\\x-y=3\end{cases}$ \qquad
+b) $\begin{cases}3x+2y=4\\2x-5y=9\end{cases}$
+\end{exercice}
+
+%=====================================================
+\section{Résolution graphique d'un système d'équations}
+
+\begin{propriete}
+Si $a$ et $b$ ne sont pas tous les deux nuls, l'ensemble des points $M\cp{x}{y}$ du plan tels que $ax+by=c$ est une \textbf{droite}.\\
+Les solutions d'un système de deux équations sont donc les coordonnées des \textbf{points communs} aux deux droites.
+\end{propriete}
+
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tikzpicture}[scale=0.55]
+\draw[da] (0,0)--(4,3);\draw[db] (0,3)--(4,0);\fill (2,1.5) circle(3pt);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.55]
+\draw[da] (0,0)--(4,2);\draw[db] (0,1.2)--(4,3.2);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.55]
+\draw[orangec,line width=3.5pt] (0,0.5)--(4,2.5);\draw[vert,line width=1.2pt,dash pattern=on 6pt off 5pt] (0,0.5)--(4,2.5);
+\end{tikzpicture}\\
+\textbf{Droites sécantes}&\textbf{Droites strictement parallèles}&\textbf{Droites confondues}\\
+une seule solution&aucune solution&une infinité de solutions
+\end{tabular}
+\end{center}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item Pour chaque équation, on trouve deux points de la droite à l'aide d'un tableau de valeurs.
+\item On trace les deux droites dans un même repère.
+\item On lit les coordonnées du point d'intersection, puis on vérifie par le calcul.
+\end{enumerate}
+\end{methode}
+
+\exemple Résoudre graphiquement : $\begin{cases}x+y=5\\2x-y=1\end{cases}$
+
+\begin{minipage}{0.5\linewidth}
+$(D_1)$ : $x+y=5$, soit $y=-x+5$.
+\begin{center}\begin{tabular}{|c|c|c|}\hline $x$&$0$&$5$\\\hline $y$&$5$&$0$\\\hline\end{tabular}\end{center}
+$(D_2)$ : $2x-y=1$, soit $y=2x-1$.
+\begin{center}\begin{tabular}{|c|c|c|}\hline $x$&$0$&$1$\\\hline $y$&$-1$&$1$\\\hline\end{tabular}\end{center}
+Les droites se coupent au point $A\cp{2}{3}$.
+
+\emph{Vérification :} $2+3=5$ et $2\times2-3=1$.
+
+Donc $S=\{\cp{2}{3}\}$.
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{-1}{-2}{6}{6}
+\draw[da] (-1,6)--(6,-1) node[pos=0.85,above right]{$(D_1)$};
+\draw[db] (-0.5,-2)--(3.5,6) node[pos=0.93,right]{$(D_2)$};
+\draw[dashed] (2,0)--(2,3)--(0,3);\fill (2,3) circle(2.5pt) node[right=3pt]{$A$};
+\node[below,font=\scriptsize] at (2,0){$2$};\node[left,font=\scriptsize] at (0,3){$3$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{attention}
+Une lecture graphique peut manquer de précision : on vérifie toujours le couple lu dans les deux équations.
+\end{attention}
+
+\begin{exercice}
+Résoudre graphiquement :\quad
+a) $\begin{cases}x+y=4\\x-y=2\end{cases}$ \qquad
+b) $\begin{cases}2x-y=1\\2x-y=-2\end{cases}$
+\end{exercice}
+
+%=====================================================
+\section{Problèmes conduisant à un système d'équations}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item \textbf{Choix des inconnues} : on précise ce que représentent $x$ et $y$.
+\item \textbf{Mise en système} : on traduit chaque information par une équation.
+\item \textbf{Résolution} par la méthode la plus adaptée.
+\item \textbf{Vérification et conclusion} : on répond par une phrase.
+\end{enumerate}
+\end{methode}
+
+\Needspace{16\baselineskip}
+\exemple 120 personnes assistent à un match au lycée. Un élève paie 200 F et un adulte 500 F. La recette est de 36\,000 F. Combien y a-t-il d'élèves et d'adultes ?
+
+\emph{Choix des inconnues :} soit $x$ le nombre d'élèves et $y$ le nombre d'adultes.\\
+\emph{Mise en système et résolution :}
+\[\begin{aligned}
+\begin{cases}x+y=120\\200x+500y=36\,000\end{cases}
+&\Leftrightarrow\begin{cases}x+y=120\\2x+5y=360 &\text{(on divise par $100$)}\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=120-y\\2(120-y)+5y=360\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=120-y\\3y=120\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=80\\y=40\end{cases}
+\end{aligned}\]
+\emph{Vérification :} $80+40=120$ et $200\times80+500\times40=16\,000+20\,000=36\,000$.\\
+\emph{Conclusion :} il y a 80 élèves et 40 adultes.
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Un éleveur possède des poules et des moutons. Il compte 30 têtes et 84 pattes. Combien a-t-il de poules et de moutons ?
+\item 3 kg de riz et 2 kg de sucre coûtent 2\,500 F. 5 kg de riz et 1 kg de sucre coûtent 2\,650 F. Calculer le prix d'un kilogramme de riz et celui d'un kilogramme de sucre.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\section{Résolution graphique d'un système d'inéquations}
+\subsection{Inéquation du premier degré à deux inconnues}
+
+\begin{propriete}
+La droite $(D)$ d'équation $ax+by+c=0$ partage le plan en deux \textbf{demi-plans}. Dans l'un, $ax+by+c>0$ ; dans l'autre, $ax+by+c<0$.
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On trace la droite $(D)$ d'équation $ax+by+c=0$.
+\item On choisit un \textbf{point test} qui n'est pas sur $(D)$, par exemple $O\cp{0}{0}$, et on remplace $x$ et $y$ par ses coordonnées dans l'inéquation.
+\item Si l'inégalité est vraie, les solutions sont dans le demi-plan qui contient ce point ; sinon, dans l'autre.
+\item On \textbf{hachure} le demi-plan qui \textbf{ne convient pas}.
+\end{enumerate}
+Avec $\le$ ou $\ge$, la droite fait partie des solutions (trait plein). Avec $<$ ou $>$, elle n'en fait pas partie (trait en pointillés).
+\end{methode}
+
+\Needspace{13\baselineskip}
+\exemple Résoudre graphiquement $x+2y-4\le0$.
+
+\begin{minipage}{0.52\linewidth}
+On trace $(D)$ : $x+2y-4=0$.
+\begin{center}\begin{tabular}{|c|c|c|}\hline $x$&$0$&$4$\\\hline $y$&$2$&$0$\\\hline\end{tabular}\end{center}
+Point test $O\cp{0}{0}$ : $0+2\times0-4=-4$ et $-4\le0$ est vrai.
+
+Les solutions sont les coordonnées des points du demi-plan qui contient $O$ (partie non hachurée), droite $(D)$ comprise.
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.68]
+\repere{-2}{-1}{5}{4}
+\fill[ha] (-2,3)--(5,-0.5)--(5,4)--(-2,4)--cycle;
+\draw[da] (-2,3)--(5,-0.5) node[pos=0.2,above right,fill=white,inner sep=1pt]{$(D)$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection{Système d'inéquations}
+
+\begin{methode}
+On traite chaque inéquation dans \textbf{le même repère} en hachurant à chaque fois la partie qui ne convient pas. Les solutions du système sont les coordonnées des points de la partie restée \textbf{non hachurée}.
+\end{methode}
+
+\Needspace{18\baselineskip}
+\exemple Résoudre graphiquement : $\begin{cases}x+y-5\le0\\2x-y-1\ge0\end{cases}$
+
+\begin{minipage}{0.52\linewidth}
+On trace $(D_1)$ : $x+y-5=0$ et $(D_2)$ : $2x-y-1=0$ (droites déjà étudiées, sécantes en $A\cp{2}{3}$).
+
+Point test $O\cp{0}{0}$ :
+\begin{itemize}[nosep]
+\item $0+0-5\le0$ est \textbf{vrai} : on garde le demi-plan de frontière $(D_1)$ contenant $O$ ;
+\item $2\times0-0-1\ge0$ est \textbf{faux} : on garde le demi-plan de frontière $(D_2)$ ne contenant pas $O$.
+\end{itemize}
+Les solutions sont les coordonnées des points de la partie non hachurée, frontières comprises.
+
+\emph{Contrôle :} $\cp{3}{1}$ est dans cette partie ; on a bien $3+1-5=-1\le0$ et $2\times3-1-1=4\ge0$.
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.7]
+\repere{-1}{-2}{6}{6}
+\fill[ha] (-1,6)--(6,-1)--(6,6)--cycle;
+\fill[hb] (-0.5,-2)--(3.5,6)--(-1,6)--(-1,-2)--cycle;
+\draw[da] (-1,6)--(6,-1) node[pos=0.8,above right,fill=white,inner sep=1pt]{$(D_1)$};
+\draw[db] (-0.5,-2)--(3.5,6) node[pos=0.55,left=3pt,fill=white,inner sep=1pt]{$(D_2)$};
+\fill (2,3) circle(2.5pt) node[below right=1pt]{$A$};
+\fill (3,1) circle(2pt);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{exercice}
+Résoudre graphiquement :\quad
+a) $2x-y+2\ge0$ \qquad
+b) $\begin{cases}x+y-4\le0\\x-y-2\le0\end{cases}$
+\end{exercice}
+
+%=====================================================
+\section{Problèmes conduisant à un système d'inéquations}
+
+\exemple Une classe dispose de 3\,000 F pour acheter des livres à 500 F et des cahiers à 250 F. Elle veut au moins 8 articles en tout.
+\begin{enumerate}[nosep]
+\item Traduire la situation par un système d'inéquations et le résoudre graphiquement.
+\item Peut-elle acheter 3 livres et 6 cahiers ? 5 livres et 3 cahiers ?
+\item Combien de livres peut-elle acheter au maximum ?
+\end{enumerate}
+
+\begin{minipage}{0.54\linewidth}
+\textbf{1.} Soit $x$ le nombre de livres et $y$ le nombre de cahiers ($x$ et $y$ entiers naturels).
+\[\begin{aligned}
+\begin{cases}x\ge0\ ;\ y\ge0\\500x+250y\le3\,000\\x+y\ge8\end{cases}
+&\Leftrightarrow\begin{cases}x\ge0\ ;\ y\ge0\\2x+y\le12\\x+y\ge8\end{cases}
+\end{aligned}\]
+$(D_1)$ : $2x+y=12$ passe par $\cp{0}{12}$ et $\cp{6}{0}$.\\
+$(D_2)$ : $x+y=8$ passe par $\cp{0}{8}$ et $\cp{8}{0}$.
+
+Avec $O$ : $0\le12$ est vrai, $0\ge8$ est faux.\\
+Les achats possibles sont les points à \textbf{coordonnées entières} de la partie non hachurée, bords compris.
+
+\textbf{2.} $\cp{3}{6}$ : $2\times3+6=12\le12$ et $3+6=9\ge8$, donc oui.\\
+$\cp{5}{3}$ : $2\times5+3=13>12$, donc non.
+
+\textbf{3.} Le point le plus à droite est $B\cp{4}{4}$ : au maximum 4 livres (avec 4 cahiers).
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}\centering
+\begin{tikzpicture}[scale=0.55]
+\repere{-1}{-1}{9}{13}
+\fill[hc] (-1,-1)--(0,-1)--(0,13)--(-1,13)--cycle;
+\fill[hc] (0,-1)--(9,-1)--(9,0)--(0,0)--cycle;
+\fill[ha] (0,12)--(6,0)--(9,0)--(9,13)--(0,13)--cycle;
+\fill[hb] (0,8)--(8,0)--(0,0)--cycle;
+\draw[da] (-0.5,13)--(6.5,-1) node[pos=0.3,right=4pt,fill=white,inner sep=1pt]{$(D_1)$};
+\draw[db] (-1,9)--(9,-1) node[pos=0.88,above right,fill=white,inner sep=1pt]{$(D_2)$};
+\fill (4,4) circle(3.5pt) node[right=4pt,fill=white,inner sep=1pt]{$B$};
+\fill (3,6) circle(3pt);
+\node[left,font=\scriptsize,fill=white,inner sep=1pt] at (-0.1,12){$12$};\node[left,font=\scriptsize,fill=white,inner sep=1pt] at (-0.1,8){$8$};
+\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (6,-0.1){$6$};\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (8,-0.1){$8$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{exercice}
+Pour une sortie, un lycée loue des voitures de 5 places et des minibus de 15 places. Il faut transporter au moins 60 élèves, avec 8 véhicules au maximum. On note $x$ le nombre de voitures et $y$ le nombre de minibus.
+\begin{enumerate}[nosep]
+\item Traduire la situation par un système d'inéquations et le résoudre graphiquement.
+\item Peut-on louer 4 voitures et 2 minibus ? 3 voitures et 4 minibus ?
+\item Quel est le nombre minimum de minibus à louer ?
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\ifcorrige
+\newpage
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Correction des exercices d'application}
+\end{tcolorbox}
+
+\cor{1}
+\[\begin{aligned}
+\text{a) }\begin{cases}x+3y=5\\2x-y=3\end{cases}
+&\Leftrightarrow\begin{cases}x=5-3y\\2(5-3y)-y=3\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=5-3y\\-7y=-7\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=2\\y=1\end{cases}
+\end{aligned}
+\qquad
+\begin{aligned}
+\text{b) }\begin{cases}4x-y=5\\3x+2y=12\end{cases}
+&\Leftrightarrow\begin{cases}y=4x-5\\3x+2(4x-5)=12\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}y=4x-5\\11x=22\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=2\\y=3\end{cases}
+\end{aligned}\]
+a) $S=\{\cp{2}{1}\}$ \qquad b) $S=\{\cp{2}{3}\}$
+
+\cor{2}
+\[\begin{aligned}
+\text{a) }\begin{cases}x+y=7\\x-y=3\end{cases}
+&\Leftrightarrow\begin{cases}2x=10\\x+y=7\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=5\\y=2\end{cases}
+\end{aligned}
+\qquad
+\begin{aligned}
+\text{b) }\begin{cases}3x+2y=4 & (\times5)\\2x-5y=9 & (\times2)\end{cases}
+&\Leftrightarrow\begin{cases}15x+10y=20\\4x-10y=18\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}19x=38\\3x+2y=4\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=2\\y=-1\end{cases}
+\end{aligned}\]
+a) $S=\{\cp{5}{2}\}$ \qquad b) $S=\{\cp{2}{-1}\}$
+
+\cor{3}
+
+\begin{minipage}[t]{0.48\linewidth}
+a) $(D_1)$ : $y=-x+4$ passe par $\cp{0}{4}$ et $\cp{4}{0}$.\\
+$(D_2)$ : $y=x-2$ passe par $\cp{0}{-2}$ et $\cp{2}{0}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\repere{-1}{-3}{5}{5}
+\draw[da] (-1,5)--(5,-1) node[pos=0.25,right=3pt]{$(D_1)$};
+\draw[db] (-1,-3)--(5,3) node[pos=0.92,above left]{$(D_2)$};
+\fill (3,1) circle(3pt);
+\draw[dashed] (3,0)--(3,1)--(0,1);\node[below,font=\scriptsize] at (3,0){$3$};
+\end{tikzpicture}
+\end{center}
+Point commun : $\cp{3}{1}$.\\
+Vérification : $3+1=4$ et $3-1=2$.\\
+$S=\{\cp{3}{1}\}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+b) $(D_1)$ : $y=2x-1$ passe par $\cp{0}{-1}$ et $\cp{1}{1}$.\\
+$(D_2)$ : $y=2x+2$ passe par $\cp{0}{2}$ et $\cp{-1}{0}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\repere{-3}{-3}{4}{5}
+\draw[da] (-1,-3)--(3,5) node[pos=0.8,right=3pt]{$(D_1)$};
+\draw[db] (-2.5,-3)--(1.5,5) node[pos=0.25,left=3pt]{$(D_2)$};
+\end{tikzpicture}
+\end{center}
+Les droites sont strictement parallèles (même coefficient directeur $2$, ordonnées à l'origine différentes) : aucun point commun.\\
+$S=\varnothing$
+\end{minipage}
+
+\cor{4}
+\begin{enumerate}
+\item Soit $x$ le nombre de poules (2 pattes) et $y$ le nombre de moutons (4 pattes).\\[4pt]
+$\begin{aligned}
+\begin{cases}x+y=30\\2x+4y=84\end{cases}
+&\Leftrightarrow\begin{cases}x=30-y\\2(30-y)+4y=84\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=30-y\\2y=24\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=18\\y=12\end{cases}
+\end{aligned}$\\[4pt]
+Vérification : $18+12=30$ et $2\times18+4\times12=84$. L'éleveur a 18 poules et 12 moutons.
+\item Soit $x$ le prix en francs d'un kilogramme de riz et $y$ celui d'un kilogramme de sucre.\\[4pt]
+$\begin{aligned}
+\begin{cases}3x+2y=2\,500\\5x+y=2\,650\end{cases}
+&\Leftrightarrow\begin{cases}3x+2(2\,650-5x)=2\,500\\y=2\,650-5x\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}-7x=-2\,800\\y=2\,650-5x\end{cases}\\[3pt]
+&\Leftrightarrow\begin{cases}x=400\\y=650\end{cases}
+\end{aligned}$\\[4pt]
+Vérification : $3\times400+2\times650=2\,500$ et $5\times400+650=2\,650$. Le riz coûte 400 F le kilogramme et le sucre 650 F.
+\end{enumerate}
+
+\cor{5}
+
+\begin{minipage}[t]{0.48\linewidth}
+a) $(D)$ : $2x-y+2=0$ passe par $\cp{0}{2}$ et $\cp{-1}{0}$.\\
+Avec $O$ : $0-0+2\ge0$ est vrai, on garde le côté de $O$.
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\repere{-3}{-3}{4}{5}
+\fill[ha] (-2.5,-3)--(1.5,5)--(-3,5)--(-3,-3)--cycle;
+\draw[da] (-2.5,-3)--(1.5,5) node[pos=0.85,right=4pt]{$(D)$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+b) $(D_1)$ : $x+y-4=0$ et $(D_2)$ : $x-y-2=0$.\\
+Avec $O$ : $-4\le0$ et $-2\le0$ sont vrais, on garde le côté de $O$ pour les deux droites.
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\repere{-2}{-3}{5}{5}
+\fill[ha] (-1,5)--(5,-1)--(5,5)--cycle;
+\fill[hb] (-1,-3)--(5,3)--(5,-3)--cycle;
+\draw[da] (-1,5)--(5,-1) node[pos=0.25,right=5pt,fill=white,inner sep=1pt]{$(D_1)$};
+\draw[db] (-1,-3)--(5,3) node[pos=0.25,right=5pt,fill=white,inner sep=1pt]{$(D_2)$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+Dans les deux cas, les solutions sont les coordonnées des points de la partie non hachurée, frontières comprises.
+
+\Needspace{20\baselineskip}
+\cor{6}
+
+\begin{minipage}{0.54\linewidth}
+\textbf{1.} $x$ et $y$ sont des entiers naturels.
+\[\begin{aligned}
+\begin{cases}x\ge0\ ;\ y\ge0\\5x+15y\ge60\\x+y\le8\end{cases}
+&\Leftrightarrow\begin{cases}x\ge0\ ;\ y\ge0\\x+3y\ge12\\x+y\le8\end{cases}
+\end{aligned}\]
+$(D_1)$ : $x+3y=12$ passe par $\cp{0}{4}$ et $\cp{6}{2}$.\\
+$(D_2)$ : $x+y=8$ passe par $\cp{0}{8}$ et $\cp{8}{0}$.
+
+Avec $O$ : $0\ge12$ est faux, $0\le8$ est vrai.\\
+Les locations possibles sont les points à coordonnées entières de la partie non hachurée, bords compris.
+
+\textbf{2.} $\cp{4}{2}$ : $4+3\times2=10<12$, donc non (50 places).\\
+$\cp{3}{4}$ : $3+3\times4=15\ge12$ et $3+4=7\le8$, donc oui.
+
+\textbf{3.} Le point le plus bas de la partie non hachurée est $B\cp{6}{2}$ : il faut au minimum 2 minibus (avec 6 voitures).
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\repere{-1}{-1}{9}{9}
+\fill[hc] (-1,-1)--(0,-1)--(0,9)--(-1,9)--cycle;
+\fill[hc] (0,-1)--(9,-1)--(9,0)--(0,0)--cycle;
+\fill[ha] (0,4)--(9,1)--(9,0)--(0,0)--cycle;
+\fill[hb] (0,8)--(8,0)--(9,0)--(9,9)--(0,9)--cycle;
+\draw[da] (-1,4.333)--(9,1) node[pos=0.35,below=5pt,fill=white,inner sep=1pt]{$(D_1)$};
+\draw[db] (-1,9)--(9,-1) node[pos=0.35,right=6pt,fill=white,inner sep=1pt]{$(D_2)$};
+\fill (6,2) circle(3.5pt) node[above right,fill=white,inner sep=1pt]{$B$};
+\fill (3,4) circle(3pt);
+\node[left,font=\scriptsize,fill=white,inner sep=1pt] at (-0.1,8){$8$};\node[left,font=\scriptsize,fill=white,inner sep=1pt] at (-0.1,3.6){$4$};
+\node[below,font=\scriptsize,fill=white,inner sep=1pt] at (8,-0.1){$8$};
+\end{tikzpicture}
+\end{minipage}
+\fi
+
+\end{document}
