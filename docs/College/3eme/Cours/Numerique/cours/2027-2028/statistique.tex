@@ -1,0 +1,1067 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Statistiques}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Statistiques}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 12 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Regrouper en classes une série brute. \hfill (II)
+    \item Déterminer le tableau des effectifs cumulés croissants ou décroissants. \hfill (III.1)
+    \item Déterminer le tableau des fréquences cumulées croissantes ou décroissantes. \hfill (III.2)
+    \item Construire un histogramme. \hfill (IV.1)
+    \item Interpréter un graphique représentant une série statistique. \hfill (IV.7)
+    \item Déterminer la moyenne, la classe modale. \hfill (V.1, V.3)
+    \item Construire un diagramme cumulatif. \hfill (IV.4, IV.5)
+    \item Déterminer, graphiquement et par le calcul, la médiane. \hfill (V.2)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. RAPPEL
+%=========================================================
+\partie{I}{Rappel : vocabulaire de base}
+
+\begin{activite}{1) Situation introductive}
+À la suite d'un devoir de mathématiques, un professeur relève les notes (sur $20$) obtenues par un groupe de $12$ élèves de 3\textsuperscript{ème} :
+\begin{center}
+$10 \quad 12 \quad 10 \quad 14 \quad 12 \quad 14 \quad 12 \quad 16 \quad 16 \quad 12 \quad 10 \quad 13$
+\end{center}
+\end{activite}
+
+\rubrique{2) Vocabulaire}
+\begin{itemize}
+    \item \mot{Série statistique} : Ces données (les $12$ notes relevées) forment \textbf{une série statistique}.
+    \item \mot{Population} : L'ensemble des $12$ élèves interrogés constitue \textbf{la population} étudiée. \\
+    \textit{Exemples :} les élèves d'une classe de 3\textsuperscript{ème} ; les élèves du lycée ; les habitants d'un village ou d'un pays...
+    \item \mot{Échantillon} : C'est un ensemble d'individus prélevés dans une population déterminée (une partie de la population). \\
+    \textit{Exemple :} Les $5$ élèves assis au premier rang de la classe forment un échantillon de la classe.
+    \item \mot{Individu} : Chaque élève de ce groupe est un \textbf{individu}.
+    \item \mot{Caractère} : C'est la propriété étudiée sur la population. Dans l'exemple, le caractère (ou la variable) étudié est \textbf{la note obtenue au devoir}.
+    \begin{itemize}
+        \item \mot{Caractère quantitatif} : Un caractère est dit quantitatif s'il est mesurable par un nombre. \\
+        \textit{Exemples :} une note, l'âge, la taille, le poids d'un élève, le nombre de frères et sœurs, le salaire d'un employé.
+        \begin{itemize}
+            \item Il est \mot{discret} s'il ne prend que des valeurs isolées. \textit{Exemple :} le nombre de frères et sœurs.
+            \item Il est \mot{continu} s'il peut prendre toutes les valeurs d'un intervalle. \textit{Exemple :} la taille.
+        \end{itemize}
+        \item \mot{Caractère qualitatif} : Un caractère est dit qualitatif s'il est repérable sans être mesurable par un nombre. \\
+        \textit{Exemples :} le sport préféré, le quartier d'habitation, la nationalité, le sexe, le moyen de transport utilisé pour venir à l'école.
+    \end{itemize}
+    \item \mot{Modalité} : C'est la valeur (ou qualité) prise par un caractère. \\
+    \textit{Exemple :} Les modalités de la série précédente sont les différentes notes obtenues : $\mathbf{10}$ ; $\mathbf{12}$ ; $\mathbf{13}$ ; $\mathbf{14}$ ; $\mathbf{16}$.
+    \item \mot{Les valeurs extrêmes} : Ce sont la plus petite et la plus grande valeur prise par le caractère. \\
+    \textit{Exemple des notes obtenues :} la note minimale est $10$ et la note maximale est $16$.
+    \item \mot{L'étendue d'une série statistique} : L'étendue d'une série statistique est la différence entre la plus grande et la plus petite des valeurs du caractère. \textbf{C'est un indicateur de dispersion.} \\
+    \textit{Exemple :} $\text{Étendue} = 16 - 10 = 6\text{ points}$.
+    \item \mot{L'effectif total ($N$)} : C'est le nombre total d'individus de la population (la somme de tous les effectifs partiels). \\
+    \textit{Exemple :} Dans la série précédente, l'effectif total est le nombre total de copies corrigées : $N = \mathbf{12}$.
+    \item \mot{L'effectif partiel ($n_i$)} : C'est le nombre d'individus correspondant à une modalité donnée du caractère. \\
+    \textit{Exemple :} L'effectif de la note $12$ est $4$ (la note $12/20$ apparaît $4$ fois).
+    \item \mot{La fréquence ($f_i$)} : La fréquence d'une valeur est le quotient de l'effectif partiel de cette valeur par l'effectif total. Elle est toujours comprise entre $0$ et $1$, et la somme de toutes les fréquences vaut $1$.
+    \[
+        \text{Fréquence} = \frac{\text{Effectif partiel}}{\text{Effectif total}} = \frac{n_i}{N} \qquad \text{ou} \qquad \text{Pourcentage} = \text{Fréquence} \times 100
+    \]
+    \textit{Exemple :} La fréquence de la note $10$ est $\frac{3}{12} = 0{,}25$ (soit $25\,\%$ des élèves du groupe ont eu $10/20$).
+\end{itemize}
+
+\begin{exercice}{3) Exercice d'application}
+Lors d'une enquête réalisée auprès de $20$ élèves d'une classe de 3\textsuperscript{ème} sur leur moyen de transport habituel pour se rendre au lycée, on a recueilli les réponses suivantes :
+\begin{center}
+$\text{Pied} \;;\; \text{Vélo} \;;\; \text{Pied} \;;\; \text{Bus} \;;\; \text{Pied} \;;\; \text{Moto} \;;\; \text{Pied} \;;\; \text{Bus} \;;\; \text{Vélo} \;;\; \text{Pied} \;;\;$\\
+$\text{Bus} \;;\; \text{Pied} \;;\; \text{Moto} \;;\; \text{Pied} \;;\; \text{Bus} \;;\; \text{Vélo} \;;\; \text{Pied} \;;\; \text{Bus} \;;\; \text{Pied} \;;\; \text{Vélo}$.
+\end{center}
+
+\begin{enumerate}
+    \item Quel est le caractère étudié ? Est-il qualitatif ou quantitatif ?
+    \item Quelles sont les modalités de ce caractère ?
+    \item Recopie et complète le tableau suivant :
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Moyen de transport & \textbf{Pied} & \textbf{Vélo} & \textbf{Bus} & \textbf{Moto} & \textbf{Total} \\
+\hline
+Effectif ($n_i$) & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\
+\hline
+Fréquence ($f_i$) & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\
+\hline
+Pourcentage ($\%$) & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Quel pourcentage des élèves interrogés viennent à pied ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item Le caractère étudié est le moyen de transport utilisé pour se rendre au lycée. Il est \textbf{qualitatif}, car il ne se mesure pas par un nombre.
+    \item Les modalités sont : Pied, Vélo, Bus et Moto.
+    \needspace{9\baselineskip}
+    \item Tableau complété :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+    \hline\tete
+    Moyen de transport & \textbf{Pied} & \textbf{Vélo} & \textbf{Bus} & \textbf{Moto} & \textbf{Total} \\ \hline
+    Effectif ($n_i$) & $9$ & $4$ & $5$ & $2$ & $20$ \\ \hline
+    Fréquence ($f_i$) & $0{,}45$ & $0{,}20$ & $0{,}25$ & $0{,}10$ & $1$ \\ \hline
+    Pourcentage ($\%$) & $45$ & $20$ & $25$ & $10$ & $100$ \\ \hline
+    \end{tabular}
+    \end{center}
+    \textit{Détail pour \og Pied \fg{} :} $f = \frac{9}{20} = 0{,}45$, soit $45\,\%$.
+    \item $\mathbf{45\,\%}$ des élèves interrogés viennent à pied.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    II. REGROUPEMENT EN CLASSES
+%=========================================================
+\partie{II}{Regroupement par intervalles : classe, amplitude et centre}
+
+\begin{activite}{1) Activité}
+Lors d'un contrôle d'éducation physique et sportive (EPS) en classe de 3\textsuperscript{ème}, on a relevé le nombre de tours de terrain effectués en $10\text{ minutes}$ par $24$ élèves :
+\begin{center}
+$4 \;;\; 7 \;;\; 5 \;;\; 9 \;;\; 12 \;;\; 6 \;;\; 8 \;;\; 11 \;;\; 5 \;;\; 10 \;;\; 14 \;;\; 7 \;;\;$\\
+$8 \;;\; 6 \;;\; 13 \;;\; 9 \;;\; 7 \;;\; 11 \;;\; 8 \;;\; 15 \;;\; 6 \;;\; 10 \;;\; 9 \;;\; 12$.
+\end{center}
+
+\begin{enumerate}
+    \item Regroupe ces données dans les intervalles suivants : $[4\,;\,7[$, $[7\,;\,10[$, $[10\,;\,13[$ et $[13\,;\,16[$ (chaque valeur appartenant à l'intervalle $[a\,;\,b[$ vérifie $a \le x < b$).
+    \item Complète le tableau suivant en indiquant l'effectif de chaque intervalle :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+    \hline\tete
+    Intervalle & $[4\,;\,7[$ & $[7\,;\,10[$ & $[10\,;\,13[$ & $[13\,;\,16[$ & \textbf{Total} \\ \hline
+    Effectif & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\ \hline
+    \end{tabular}
+    \end{center}
+    \item Pour chaque intervalle $[a\,;\,b[$, calcule :
+    \begin{enumerate}
+        \item la différence $b - a$ ;
+        \item la demi-somme $\dfrac{a + b}{2}$.
+    \end{enumerate}
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Regroupement des données selon la condition $a \le x < b$ :
+    \begin{itemize}
+        \item Dans $[4\,;\,7[$ : $4 \;;\; 5 \;;\; 5 \;;\; 6 \;;\; 6 \;;\; 6$ (soit $6$ élèves).
+        \item Dans $[7\,;\,10[$ : $7 \;;\; 7 \;;\; 7 \;;\; 8 \;;\; 8 \;;\; 8 \;;\; 9 \;;\; 9 \;;\; 9$ (soit $9$ élèves).
+        \item Dans $[10\,;\,13[$ : $10 \;;\; 10 \;;\; 11 \;;\; 11 \;;\; 12 \;;\; 12$ (soit $6$ élèves).
+        \item Dans $[13\,;\,16[$ : $13 \;;\; 14 \;;\; 15$ (soit $3$ élèves).
+    \end{itemize}
+
+    \needspace{9\baselineskip}
+    \item Tableau complété :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+    \hline\tete
+    Intervalle & $[4\,;\,7[$ & $[7\,;\,10[$ & $[10\,;\,13[$ & $[13\,;\,16[$ & \textbf{Total} \\ \hline
+    Effectif & $6$ & $9$ & $6$ & $3$ & $24$ \\ \hline
+    \end{tabular}
+    \end{center}
+    \item Calculs pour chaque intervalle $[a\,;\,b[$ :
+    \begin{itemize}
+        \item \textbf{[4 ; 7[ :} $b - a = 7 - 4 = 3$ \qquad et \qquad $\dfrac{a + b}{2} = \dfrac{4 + 7}{2} = 5{,}5$.
+        \item \textbf{[7 ; 10[ :} $b - a = 10 - 7 = 3$ \qquad et \qquad $\dfrac{a + b}{2} = \dfrac{7 + 10}{2} = 8{,}5$.
+        \item \textbf{[10 ; 13[ :} $b - a = 13 - 10 = 3$ \qquad et \qquad $\dfrac{a + b}{2} = \dfrac{10 + 13}{2} = 11{,}5$.
+        \item \textbf{[13 ; 16[ :} $b - a = 16 - 13 = 3$ \qquad et \qquad $\dfrac{a + b}{2} = \dfrac{13 + 16}{2} = 14{,}5$.
+    \end{itemize}
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[{2) Vocabulaire : classe, amplitude et centre d'une classe}]
+\begin{itemize}
+    \item \mot{Classe :} Lorsqu'une série statistique quantitative comporte beaucoup de valeurs distinctes, on regroupe les données en intervalles appelés \textbf{classes}. Une classe notée $[a\,;\,b[$ (avec $a < b$) regroupe toutes les valeurs $x$ telles que $a \le x < b$.
+    \item \mot{Amplitude d'une classe :} L'amplitude de la classe $[a\,;\,b[$ est le nombre positif égal à la différence entre la borne supérieure et la borne inférieure :
+    \[
+        \text{Amplitude} = b - a
+    \]
+    \emph{Exemple :} L'amplitude de la classe $[4\,;\,7[$ est $7 - 4 = 3$.
+    \item \mot{Centre d'une classe :} Le centre de la classe $[a\,;\,b[$ est la demi-somme de ses bornes :
+    \[
+        c = \frac{a + b}{2}
+    \]
+    \emph{Exemple :} Le centre de la classe $[4\,;\,7[$ est $\dfrac{4 + 7}{2} = 5{,}5$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[3) Méthode : regrouper en classes une série brute]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On repère la plus petite et la plus grande valeur, puis on calcule l'étendue.
+    \item On choisit une amplitude et des classes qui se suivent sans se chevaucher : $[a\,;\,b[$, $[b\,;\,c[$, \dots{} Toutes les valeurs doivent y être.
+    \item On compte les valeurs de chaque classe. Une valeur égale à une borne va dans la classe qui \textbf{commence} par cette borne.
+    \item On vérifie que la somme des effectifs est égale à l'effectif total $N$.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{4) Exercice d'application}
+Voici les tailles (en cm) de $20$ élèves d'une classe de 3\textsuperscript{ème} :
+\begin{center}
+$162 \;;\; 157 \;;\; 165 \;;\; 160 \;;\; 153 \;;\; 164 \;;\; 171 \;;\; 159 \;;\; 161 \;;\; 155 \;;$\\
+$168 \;;\; 162 \;;\; 151 \;;\; 160 \;;\; 156 \;;\; 163 \;;\; 154 \;;\; 167 \;;\; 164 \;;\; 158$.
+\end{center}
+\begin{enumerate}
+    \item Quel est le caractère étudié ? Quelle est sa nature ?
+    \item Calcule l'étendue de la série.
+    \item Regroupe ces tailles en classes d'amplitude $5$, la première classe étant $[150\,;\,155[$. Donne l'effectif et le centre de chaque classe.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item Le caractère étudié est la taille des élèves. Il est quantitatif continu.
+    \item $\text{Étendue} = 171 - 151 = \mathbf{20\text{ cm}}$.
+    \needspace{9\baselineskip}
+    \item Regroupement en classes :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|c|}
+    \hline\tete
+    Classe & $[150\,;\,155[$ & $[155\,;\,160[$ & $[160\,;\,165[$ & $[165\,;\,170[$ & $[170\,;\,175[$ & \textbf{Total} \\ \hline
+    Effectif & $3$ & $5$ & $8$ & $3$ & $1$ & $20$ \\ \hline
+    Centre & $152{,}5$ & $157{,}5$ & $162{,}5$ & $167{,}5$ & $172{,}5$ & -- \\ \hline
+    \end{tabular}
+    \end{center}
+    \textit{Attention aux bornes :} $155$ est dans $[155\,;\,160[$, $160$ est dans $[160\,;\,165[$ et $165$ est dans $[165\,;\,170[$.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. EFFECTIFS CUMULÉS, FRÉQUENCES CUMULÉES
+%=========================================================
+\partie{III}{Effectifs cumulés, fréquences cumulées}
+
+\rubrique{1) Effectifs cumulés}
+\sousrubrique{a) Cas d'un caractère discret}
+\begin{retenir}[Définitions]
+\begin{itemize}
+    \item \textbf{Effectif cumulé croissant (ECC) :} L'\textbf{ECC} d'une modalité est le nombre d'individus qui présentent une valeur du caractère \textbf{\textit{inférieure ou égale}} à ladite modalité. On fait \textbf{\textit{la somme des effectifs associés aux modalités inférieures ou égales à la modalité}}.
+    \item \textbf{Effectif cumulé décroissant (ECD) :} L'\textbf{ECD} d'une modalité est le nombre d'individus qui présentent une valeur du caractère \textbf{\textit{supérieure ou égale}} à ladite modalité. On fait \textbf{\textit{la somme des effectifs associés aux modalités supérieures ou égales à la modalité}}.
+\end{itemize}
+\end{retenir}
+
+\needspace{9\baselineskip}
+\noindent\textbf{Exemple :} Si on considère la série des notes (sur $20$) obtenues par $12$ élèves de 3\textsuperscript{ème} :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline\tete
+\textbf{Note ($x_i$)} & \textbf{10} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{16} & \textbf{Total} \\
+\hline
+Effectif ($n_i$) & $3$ & $4$ & $1$ & $2$ & $2$ & $12$ \\
+\hline
+\textbf{ECC} & $3$ & $7$ & $8$ & $10$ & $12$ & -- \\
+\hline
+\textbf{ECD} & $12$ & $9$ & $5$ & $4$ & $2$ & -- \\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item L'ECC de $12$ est $7$, ce qui signifie que $7$ élèves ont une note inférieure ou égale à $12$.
+    \item L'ECD de $12$ est $9$, ce qui signifie que $9$ élèves ont une note supérieure ou égale à $12$.
+\end{itemize}
+
+\sousrubrique{b) Cas d'un regroupement en classes}
+\begin{retenir}[Définitions]
+\begin{itemize}
+    \item L'\textbf{ECC} associé à la classe $[a\,;\,b[$ est le nombre d'individus dont la valeur du caractère est \textbf{\textit{inférieure à $b$}} (on cumule les effectifs de la classe et des classes précédentes).
+    \item L'\textbf{ECD} associé à la classe $[a\,;\,b[$ est le nombre d'individus dont la valeur du caractère est \textbf{\textit{supérieure ou égale à $a$}} (on cumule les effectifs de la classe et des classes suivantes).
+\end{itemize}
+\end{retenir}
+
+\needspace{9\baselineskip}
+\noindent\textbf{Exemple :} Reprenons la série du nombre de tours de terrain effectués en $10\text{ minutes}$ par $24$ élèves (partie II) :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline\tete
+\textbf{Classe} & \textbf{[4 ; 7[} & \textbf{[7 ; 10[} & \textbf{[10 ; 13[} & \textbf{[13 ; 16[} & \textbf{Total} \\
+\hline
+Effectif ($n_i$) & $6$ & $9$ & $6$ & $3$ & $24$ \\
+\hline
+\textbf{ECC} & $6$ & $15$ & $21$ & $24$ & -- \\
+\hline
+\textbf{ECD} & $24$ & $18$ & $9$ & $3$ & -- \\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item L'ECC de la classe $[7\,;\,10[$ est $15$, ce qui signifie que $15$ élèves ont effectué strictement moins de $10$ tours.
+    \item L'ECD de la classe $[7\,;\,10[$ est $18$, ce qui signifie que $18$ élèves ont effectué au moins $7$ tours.
+\end{itemize}
+
+\rubrique{2) Fréquences cumulées}
+\begin{retenir}[Définitions]
+\begin{itemize}
+    \item \textbf{Fréquence cumulée croissante (FCC) :} C'est le quotient de l'effectif cumulé croissant par l'effectif total $N$ :
+    \[
+        \text{FCC} = \frac{\text{ECC}}{N}
+    \]
+    \item \textbf{Fréquence cumulée décroissante (FCD) :} C'est le quotient de l'effectif cumulé décroissant par l'effectif total $N$ :
+    \[
+        \text{FCD} = \frac{\text{ECD}}{N}
+    \]
+\end{itemize}
+\end{retenir}
+
+\noindent\textbf{Exemple 1 :} En reprenant la série des $12$ notes ($N = 12$) :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline\tete
+\textbf{Note ($x_i$)} & \textbf{10} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{16} & \textbf{Total} \\
+\hline
+Effectif ($n_i$) & $3$ & $4$ & $1$ & $2$ & $2$ & $12$ \\
+\hline
+\textbf{ECC} & $3$ & $7$ & $8$ & $10$ & $12$ & -- \\
+\hline
+\haut\textbf{FCC} & $\dfrac{3}{12} = 0{,}25$ & $\dfrac{7}{12} \approx 0{,}58$ & $\dfrac{8}{12} \approx 0{,}67$ & $\dfrac{10}{12} \approx 0{,}83$ & $\dfrac{12}{12} = 1$ & -- \\
+\hline
+\textbf{ECD} & $12$ & $9$ & $5$ & $4$ & $2$ & -- \\
+\hline
+\haut\textbf{FCD} & $\dfrac{12}{12} = 1$ & $\dfrac{9}{12} = 0{,}75$ & $\dfrac{5}{12} \approx 0{,}42$ & $\dfrac{4}{12} \approx 0{,}33$ & $\dfrac{2}{12} \approx 0{,}17$ & -- \\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item Pour la note $12$ : $\text{FCC} = \dfrac{7}{12} \approx 0{,}58$ (soit environ $58\,\%$ des élèves ont une note inférieure ou égale à $12$) ; $\text{FCD} = \dfrac{9}{12} = 0{,}75$ (soit $75\,\%$ des élèves ont une note supérieure ou égale à $12$).
+\end{itemize}
+
+\needspace{9\baselineskip}
+\noindent\textbf{Exemple 2 :} Avec la série des tours de terrain, regroupée en classes ($N = 24$) :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline\tete
+\textbf{Classe} & $[4\,;\,7[$ & $[7\,;\,10[$ & $[10\,;\,13[$ & $[13\,;\,16[$ & \textbf{Total} \\ \hline
+Effectif ($n_i$) & $6$ & $9$ & $6$ & $3$ & $24$ \\ \hline
+\haut\textbf{FCC} & $\dfrac{6}{24} = 0{,}25$ & $\dfrac{15}{24} = 0{,}625$ & $\dfrac{21}{24} = 0{,}875$ & $\dfrac{24}{24} = 1$ & -- \\ \hline
+\haut\textbf{FCD} & $\dfrac{24}{24} = 1$ & $\dfrac{18}{24} = 0{,}75$ & $\dfrac{9}{24} = 0{,}375$ & $\dfrac{3}{24} = 0{,}125$ & -- \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item $62{,}5\,\%$ des élèves ont effectué moins de $10$ tours ; $75\,\%$ des élèves ont effectué au moins $7$ tours.
+\end{itemize}
+
+\begin{exercice}{3) Exercice d'application}
+On reprend la série des tailles des $20$ élèves (partie II, exercice d'application).
+\begin{enumerate}
+    \item Dresse le tableau des effectifs cumulés croissants et décroissants.
+    \item Dresse le tableau des fréquences cumulées croissantes et décroissantes.
+    \item Combien d'élèves mesurent moins de $165$ cm ? Quel pourcentage des élèves mesurent au moins $160$ cm ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{1.} et \textbf{2.} Tableau des effectifs cumulés et des fréquences cumulées :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|c|}
+\hline\tete
+Classe & $[150\,;\,155[$ & $[155\,;\,160[$ & $[160\,;\,165[$ & $[165\,;\,170[$ & $[170\,;\,175[$ & \textbf{Total} \\ \hline
+Effectif & $3$ & $5$ & $8$ & $3$ & $1$ & $20$ \\ \hline
+ECC & $3$ & $8$ & $16$ & $19$ & $20$ & -- \\ \hline
+ECD & $20$ & $17$ & $12$ & $4$ & $1$ & -- \\ \hline
+FCC & $0{,}15$ & $0{,}40$ & $0{,}80$ & $0{,}95$ & $1$ & -- \\ \hline
+FCD & $1$ & $0{,}85$ & $0{,}60$ & $0{,}20$ & $0{,}05$ & -- \\ \hline
+\end{tabular}
+\end{center}
+\textbf{3.} L'ECC de $[160\,;\,165[$ est $16$ : $\mathbf{16}$ élèves mesurent moins de $165$ cm.
+
+La FCD de $[160\,;\,165[$ est $0{,}60$ : $\mathbf{60\,\%}$ des élèves mesurent au moins $160$ cm.
+\end{correction}
+
+%=========================================================
+%    IV. REPRÉSENTATION GRAPHIQUE
+%=========================================================
+\partie{IV}{Représentation graphique des données}
+
+\begin{retenir}[1) Histogramme]
+Un \textbf{histogramme} est une représentation graphique utilisée pour une série statistique regroupée en \textbf{classes}. Il est formé de rectangles contigus dont :
+\begin{itemize}
+    \item les bases correspondent aux amplitudes des classes ;
+    \item les aires (ou les hauteurs, lorsque les classes ont la même amplitude) sont proportionnelles aux effectifs.
+\end{itemize}
+\end{retenir}
+
+\noindent\textbf{Méthode de construction} (classes de même amplitude) :
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item on place les bornes des classes sur l'axe horizontal, à intervalles réguliers ;
+    \item on choisit une échelle pour les effectifs sur l'axe vertical ;
+    \item sur chaque classe, on trace un rectangle dont la hauteur est l'effectif. Les rectangles se touchent.
+\end{enumerate}
+\needspace{12\baselineskip}
+\noindent\textbf{Exemple :} Avec la série des tours de terrain (classes de même amplitude $3$) :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xlabel={Nombre de tours},ylabel={Effectif},xmin=3,xmax=17,ymin=0,ymax=11,xtick={4,7,10,13,16},ytick={0,3,6,9}]
+\addplot[ybar interval, fill=myblue!45, draw=myblue, thick] coordinates {(4,6) (7,9) (10,6) (13,3) (16,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{exercice}{Exercice d'application}
+Construis l'histogramme de la série des tailles des $20$ élèves (partie II). \textit{Échelle : $2$ cm pour une classe, $1$ cm pour $1$ élève.}
+\end{exercice}
+\begin{correction}{Correction}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xlabel={Taille (en cm)},ylabel={Effectif},xmin=148,xmax=177,ymin=0,ymax=9.5,xtick={150,155,...,175},ytick={0,1,3,5,8}]
+\addplot[ybar interval, fill=myblue!45, draw=myblue, thick] coordinates {(150,3) (155,5) (160,8) (165,3) (170,1) (175,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\rubrique{2) Diagramme en bâtons des effectifs}
+Dans un \textbf{diagramme en bâtons}, à chaque modalité d'un caractère discret est associé un segment vertical (bâton) dont la hauteur est proportionnelle à l'effectif.
+
+
+\noindent\textbf{Exemple :} Avec la série des $12$ notes :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={Note $x_i$},
+    ylabel={Effectif $n_i$},
+    xmin=9, xmax=17,
+    ymin=0, ymax=5,
+    xtick={10,12,13,14,16},
+    ytick={0,1,2,3,4},
+]
+\addplot[ycomb, color=myblue, line width=2.5pt, mark=*, mark size=2.5pt] coordinates {
+    (10,3)
+    (12,4)
+    (13,1)
+    (14,2)
+    (16,2)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\rubrique{3) Diagramme (ou polygone) des effectifs}
+Le \textbf{diagramme des effectifs} (ou polygone / ligne brisée des effectifs) s'obtient en reliant les points ayant pour abscisse le centre de chaque classe (ou la modalité) et pour ordonnée l'effectif correspondant.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={Centre de classe},
+    ylabel={Effectif},
+    xmin=4, xmax=16,
+    ymin=0, ymax=11,
+    xtick={5.5,8.5,11.5,14.5},
+    ytick={0,3,6,9},
+]
+\addplot[color=myred, mark=*, line width=1.5pt] coordinates {
+    (5.5,6)
+    (8.5,9)
+    (11.5,6)
+    (14.5,3)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\rubrique{4) Diagramme cumulatif : ECC et ECD}
+\sousrubrique{a) Cas d'un regroupement en classes}
+\begin{retenir}[Méthode : construire un diagramme cumulatif]
+\begin{itemize}
+    \item \textbf{Pour les ECC :} on place chaque effectif cumulé croissant au-dessus de la borne \textbf{supérieure} de sa classe. On part de $0$ à la borne inférieure de la première classe.
+    \item \textbf{Pour les ECD :} on place chaque effectif cumulé décroissant au-dessus de la borne \textbf{inférieure} de sa classe. On finit à $0$ à la borne supérieure de la dernière classe.
+    \item On relie les points par des segments : on obtient le \textbf{polygone} des effectifs cumulés.
+\end{itemize}
+\end{retenir}
+\needspace{12\baselineskip}
+\noindent\textbf{Exemple :} Avec la série des tours de terrain :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xlabel={Nombre de tours},ylabel={Effectif cumulé},xmin=3.5,xmax=16.7,xtick={4,7,10,13,16},ymin=0,ymax=26,ytick={0,3,6,9,15,18,21,24}]
+\addplot[color=myblue, mark=*, line width=1.4pt] coordinates {(4,0) (7,6) (10,15) (13,21) (16,24)};
+\addlegendentry{ECC}
+\addplot[color=myred, mark=square*, line width=1.4pt] coordinates {(4,24) (7,18) (10,9) (13,3) (16,0)};
+\addlegendentry{ECD}
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\sousrubrique{b) Cas d'un caractère discret (diagrammes en escalier)}
+Dans le cas d'un caractère discret, les effectifs cumulés sont constants entre deux modalités consécutives : on obtient alors des \textbf{diagrammes en escalier}.
+
+\begin{center}
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Diagramme en escalier des ECC}\\[0.2cm]
+\begin{tikzpicture}
+\begin{axis}[
+    width=\textwidth,height=6.4cm,
+    xlabel={Note $x_i$},
+    ylabel={ECC},
+    xmin=8.5, xmax=17.5,
+    ymin=0, ymax=14,
+    xtick={10,12,13,14,16},
+    ytick={0,3,7,8,10,12},
+]
+\addplot[const plot, color=myblue, line width=1.5pt] coordinates {
+    (8.5,0)
+    (10,3)
+    (12,7)
+    (13,8)
+    (14,10)
+    (16,12)
+    (17.5,12)
+};
+\addplot[only marks, color=myblue, mark=*, mark size=2pt] coordinates {
+    (10,3) (12,7) (13,8) (14,10) (16,12)
+};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{Diagramme en escalier des ECD}\\[0.2cm]
+\begin{tikzpicture}
+\begin{axis}[
+    width=\textwidth,height=6.4cm,
+    xlabel={Note $x_i$},
+    ylabel={ECD},
+    xmin=8.5, xmax=17.5,
+    ymin=0, ymax=14,
+    xtick={10,12,13,14,16},
+    ytick={0,2,4,5,9,12},
+]
+\addplot[const plot mark right, color=myred, line width=1.5pt] coordinates {
+    (8.5,12)
+    (10,12)
+    (12,9)
+    (13,5)
+    (14,4)
+    (16,2)
+    (17.5,0)
+};
+\addplot[only marks, color=myred, mark=square*, mark size=2pt] coordinates {
+    (10,12) (12,9) (13,5) (14,4) (16,2)
+};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\rubrique{5) Diagramme cumulatif : FCC et FCD}
+
+On procède de la même manière avec les fréquences cumulées, dont les valeurs sont comprises entre $0$ et $1$.
+
+\needspace{12\baselineskip}
+\noindent\textbf{Exemple :} Avec la série des tours de terrain (tableau de la partie III) :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xlabel={Nombre de tours},ylabel={Fréquence cumulée},xmin=3.5,xmax=16.7,xtick={4,7,10,13,16},ymin=0,ymax=1.1,ytick={0,0.25,0.5,0.75,1}]
+\addplot[color=myblue, mark=*, line width=1.4pt] coordinates {(4,0) (7,0.25) (10,0.625) (13,0.875) (16,1)};
+\addlegendentry{FCC}
+\addplot[color=myred, mark=square*, line width=1.4pt] coordinates {(4,1) (7,0.75) (10,0.375) (13,0.125) (16,0)};
+\addlegendentry{FCD}
+
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\rubrique{6) Diagramme circulaire des fréquences en \%}
+Dans un \textbf{diagramme circulaire} (ou semi-circulaire), l'angle au centre de chaque secteur est proportionnel à la fréquence (ou au pourcentage) :
+\[
+    \text{Angle (en degrés)} = \text{Fréquence} \times 360^\circ = \frac{\text{Pourcentage}}{100} \times 360^\circ
+\]
+
+\needspace{12\baselineskip}
+\noindent\textbf{Exemple :} Avec la série des $12$ notes :
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+% Notes sur 12 : 10 (3/12 = 25% -> 90°), 12 (4/12 ~ 33{,}3% -> 120°),
+% 13 (1/12 ~ 8,3% -> 30°), 14 (2/12 ~ 16,7% -> 60°), 16 (2/12 ~ 16,7% -> 60°)
+\def\R{2.2cm}
+\fill[myblue!70] (0,0) -- (0:\R) arc (0:90:\R) -- cycle;
+\fill[myred!70] (0,0) -- (90:\R) arc (90:210:\R) -- cycle;
+\fill[mygreen!70] (0,0) -- (210:\R) arc (210:240:\R) -- cycle;
+\fill[orange!70] (0,0) -- (240:\R) arc (240:300:\R) -- cycle;
+\fill[purple!60] (0,0) -- (300:\R) arc (300:360:\R) -- cycle;
+
+\draw[black, thick] (0,0) circle (\R);
+\draw[black] (0,0) -- (0:\R) (0,0) -- (90:\R) (0,0) -- (210:\R) (0,0) -- (240:\R) (0,0) -- (300:\R);
+
+\node at (45:1.35cm) {\small\bfseries $25\,\%$};
+\node at (150:1.35cm) {\small\bfseries $33{,}3\,\%$};
+\node at (225:1.6cm) {\scriptsize\bfseries $8{,}3\,\%$};
+\node at (270:1.45cm) {\small\bfseries $16{,}7\,\%$};
+\node at (330:1.45cm) {\small\bfseries $16{,}7\,\%$};
+
+\node[right] at (2.6,1.2) {\scriptsize\textcolor{myblue}{\textbf{Note 10}} ($90^\circ$)};
+\node[right] at (2.6,0.6) {\scriptsize\textcolor{myred}{\textbf{Note 12}} ($120^\circ$)};
+\node[right] at (2.6,0.0) {\scriptsize\textcolor{mygreen}{\textbf{Note 13}} ($30^\circ$)};
+\node[right] at (2.6,-0.6) {\scriptsize\textcolor{orange}{\textbf{Note 14}} ($60^\circ$)};
+\node[right] at (2.6,-1.2) {\scriptsize\textcolor{purple}{\textbf{Note 16}} ($60^\circ$)};
+\end{tikzpicture}
+\end{center}
+
+\begin{retenir}[7) Interpréter un graphique]
+\begin{itemize}
+    \item On lit d'abord le \textbf{titre} et les \textbf{axes} : quel caractère ? quelle unité ? effectifs ou fréquences ?
+    \item Sur un \textbf{histogramme} ou un \textbf{diagramme en bâtons}, la hauteur donne l'effectif ; la plus grande hauteur indique la classe modale ou le mode ; la somme des hauteurs donne $N$.
+    \item Sur un \textbf{diagramme cumulatif}, on lit directement combien d'individus sont en dessous (ECC) ou au-dessus (ECD) d'une valeur.
+    \item Sur un \textbf{diagramme circulaire}, plus le secteur est grand, plus la fréquence est élevée.
+\end{itemize}
+\end{retenir}
+
+\needspace{17\baselineskip}
+\begin{exercice}{Exercice d'application}
+\textbf{Partie A.} L'histogramme ci-dessous représente la durée du trajet (en minutes) entre la maison et l'école pour les élèves d'une classe de 3\textsuperscript{ème}.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xlabel={Durée du trajet (en min)},ylabel={Effectif},xmin=0,xmax=54,ymin=0,ymax=16,xtick={0,10,...,50},ytick={0,2,...,14}]
+\addplot[ybar interval, fill=myorange!45, draw=myorange, thick] coordinates {(0,4) (10,10) (20,14) (30,8) (40,4) (50,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+    \item Quel est l'effectif total de cette classe ?
+    \item Quelle est la classe modale ?
+    \item Combien d'élèves mettent moins de $20$ minutes ?
+    \item Quel pourcentage des élèves mettent au moins $30$ minutes ?
+\end{enumerate}
+\textbf{Partie B.} À l'aide du diagramme cumulatif des tours de terrain (paragraphe 4), réponds aux questions suivantes.
+\begin{enumerate}
+    \item Combien d'élèves ont effectué moins de $13$ tours ?
+    \item Combien d'élèves ont effectué au moins $10$ tours ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Partie A.}
+\begin{enumerate}
+    \item $N = 4 + 10 + 14 + 8 + 4 = \mathbf{40}$ élèves.
+    \item Le rectangle le plus haut est celui de la classe $[20\,;\,30[$ : c'est la \textbf{classe modale}.
+    \item $4 + 10 = \mathbf{14}$ élèves mettent moins de $20$ minutes.
+    \item $8 + 4 = 12$ élèves mettent au moins $30$ minutes, et $\frac{12}{40} \times 100 = 30$, soit $\mathbf{30\,\%}$ des élèves.
+\end{enumerate}
+\textbf{Partie B.}
+\begin{enumerate}
+    \item Sur la courbe des ECC, à l'abscisse $13$, on lit $21$ : $\mathbf{21}$ élèves ont effectué moins de $13$ tours.
+    \item Sur la courbe des ECD, à l'abscisse $10$, on lit $9$ : $\mathbf{9}$ élèves ont effectué au moins $10$ tours.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    V. PARAMÈTRES DE POSITION
+%=========================================================
+\partie{V}{Paramètres de position}
+
+\rubrique{1) Le mode, la classe modale}
+
+\begin{itemize}
+    \item \textbf{Dans le cas d'un caractère discret :} Le \textbf{mode} (ou valeur modale) d'une série statistique est la modalité qui possède \textbf{\textit{le plus grand effectif}} (ou la plus grande fréquence). \\
+    \emph{Remarque :} Une série statistique peut avoir un seul mode, plusieurs modes ou aucun mode (si toutes les modalités ont le même effectif). \\
+    \emph{Exemple :} Dans la série des $12$ notes ($10\,;\,12\,;\,13\,;\,14\,;\,16$), la note $12$ a l'effectif le plus élevé ($4$). Le mode de cette série est donc \textbf{$12$}.
+
+    \item \textbf{Dans le cas d'un regroupement en classes :} On parle de \textbf{classe modale}. Lorsque les classes ont la même amplitude, la classe modale est la classe qui a \textbf{\textit{le plus grand effectif}}. \\
+    \emph{Exemple :} Dans la série des tours de terrain (partie II), les classes ont toutes la même amplitude ($3$) et la classe $[7\,;\,10[$ a le plus grand effectif ($9$). La classe modale est donc \textbf{$[7\,;\,10[$}.
+\end{itemize}
+
+\rubrique{2) La médiane}
+\begin{retenir}[Définition]
+La \textbf{médiane} d'une série statistique ordonnée, notée $M_e$, est une valeur du caractère qui partage la population en \textbf{deux sous-groupes de même effectif} :
+\begin{itemize}
+    \item au moins $50\,\%$ des individus ont une valeur du caractère inférieure ou égale à $M_e$ ;
+    \item au moins $50\,\%$ des individus ont une valeur du caractère supérieure ou égale à $M_e$.
+\end{itemize}
+\end{retenir}
+
+\sousrubrique{a) Par le calcul : cas d'un caractère discret}
+On range d'abord les $N$ valeurs de la série dans l'\textbf{ordre croissant} :
+\begin{itemize}
+    \item \textbf{Si l'effectif total $N$ est impair :} La médiane $M_e$ est la valeur située exactement au milieu, c'est-à-dire la valeur de rang $\dfrac{N + 1}{2}$. \\
+    \emph{Exemple :} Pour la série ordonnée de $7$ notes : $8 \;;\; 9 \;;\; 11 \;;\; \mathbf{12} \;;\; 14 \;;\; 15 \;;\; 17$ ($N = 7$), le rang est $\dfrac{7 + 1}{2} = 4$. La $4^{\text{e}}$ valeur est $12$, donc $M_e = \mathbf{12}$.
+
+    \item \textbf{Si l'effectif total $N$ est pair :} La médiane $M_e$ est la demi-somme (moyenne) des deux valeurs centrales, c'est-à-dire les valeurs de rangs $\dfrac{N}{2}$ et $\dfrac{N}{2} + 1$. \\
+    \emph{Exemple :} Reprenons la série ordonnée des $12$ notes ($N = 12$) :
+    \[
+        10 \;;\; 10 \;;\; 10 \;;\; 12 \;;\; 12 \;;\; \mathbf{12} \;;\; \mathbf{12} \;;\; 13 \;;\; 14 \;;\; 14 \;;\; 16 \;;\; 16
+    \]
+    Les deux valeurs centrales sont la $6^{\text{e}}$ valeur ($12$) et la $7^{\text{e}}$ valeur ($12$). Donc :
+    \[
+        M_e = \frac{12 + 12}{2} = \mathbf{12}
+    \]
+\end{itemize}
+
+\sousrubrique{b) Par le calcul : cas d'un regroupement en classes (méthode de Thalès)}
+Lorsque les données sont regroupées en classes, on détermine d'abord la \textbf{classe médiane} $[a\,;\,b[$ : c'est la première classe dont l'effectif cumulé croissant vérifie $\text{ECC} \ge \dfrac{N}{2}$ (ou dont la $\text{FCC} \ge 0{,}5$).
+
+\medskip
+\noindent\textbf{Principe de la méthode de Thalès :} Sur le polygone des effectifs cumulés croissants (ECC), on suppose que les individus sont répartis uniformément dans la classe médiane $[a\,;\,b[$. Les points $A(a \,;\, \text{ECC}_a)$, $M\left(M_e \,;\, \dfrac{N}{2}\right)$ et $B(b \,;\, \text{ECC}_b)$ sont donc alignés.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={Nombre de tours},
+    ylabel={ECC},
+    xmin=3.5, xmax=16.5,
+    ymin=0, ymax=26,
+    xtick={4,7,10,13,16},
+    extra x ticks={9},
+    extra x tick labels={$M_e=9$},
+    extra x tick style={tick label style={yshift=-10pt}},
+    ytick={0,6,15,21,24},
+    extra y ticks={12},
+    extra y tick labels={$\frac{N}{2}=12$},
+]
+% Polygone des ECC
+\addplot[color=myblue, mark=*, line width=1.4pt] coordinates {
+    (4,0)
+    (7,6)
+    (10,15)
+    (13,21)
+    (16,24)
+};
+
+% Construction de Thalès sur la classe médiane [7 ; 10[
+\draw[dashed, thick] (axis cs:7,0) -- (axis cs:7,6) -- (axis cs:0,6);
+\draw[dashed, thick] (axis cs:10,0) -- (axis cs:10,15) -- (axis cs:0,15);
+\draw[dashed, thick] (axis cs:9,0) -- (axis cs:9,12) -- (axis cs:0,12);
+
+% Triangle rectangle pour Thalès
+\draw[dotted, thick] (axis cs:7,6) -- (axis cs:10,6) -- (axis cs:10,15);
+\draw[dotted, thick] (axis cs:9,6) -- (axis cs:9,12);
+
+% Points A, M, B
+\node[above left] at (axis cs:7,6) {$A$};
+\node[above left] at (axis cs:9,12) {$\mathbf{M}$};
+\node[above left] at (axis cs:10,15) {$B$};
+\fill[black] (axis cs:9,12) circle (2.5pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\noindent D'après le théorème de Thalès appliqué dans la classe médiane $[a\,;\,b[$, on a l'égalité des rapports :
+\[
+    \frac{M_e - a}{b - a} = \frac{\dfrac{N}{2} - \text{ECC}_a}{\text{ECC}_b - \text{ECC}_a}
+\]
+\begin{retenir}[Formule de la médiane]
+\[
+    M_e = a + (b - a) \times \frac{\dfrac{N}{2} - \text{ECC}_a}{\text{ECC}_b - \text{ECC}_a}
+\]
+où $\text{ECC}_a$ et $\text{ECC}_b$ sont les effectifs cumulés croissants lus aux bornes $a$ et $b$ de la classe médiane.
+\end{retenir}
+
+\needspace{9\baselineskip}
+\noindent\textbf{Exemple :} Reprenons la série du nombre de tours de terrain effectués par $N = 24$ élèves :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline\tete
+\textbf{Classe} & \textbf{[4 ; 7[} & \textbf{[7 ; 10[} & \textbf{[10 ; 13[} & \textbf{[13 ; 16[} \\
+\hline
+Effectif ($n_i$) & $6$ & $9$ & $6$ & $3$ \\
+\hline
+\textbf{ECC} & $6$ & $15$ & $21$ & $24$ \\
+\hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item On calcule la moitié de l'effectif total : $\dfrac{N}{2} = \dfrac{24}{2} = 12$.
+    \item D'après la ligne des ECC, $6 < 12 \le 15$ : la \textbf{classe médiane} est donc \textbf{$[7\,;\,10[$}.
+    \item On applique le théorème de Thalès avec $a = 7$, $b = 10$, $\text{ECC}_a = 6$ et $\text{ECC}_b = 15$ :
+    \[
+    \begin{aligned}
+    \frac{M_e - 7}{10 - 7} = \frac{12 - 6}{15 - 6} &\iff \frac{M_e - 7}{3} = \frac{6}{9} \\
+      &\iff M_e - 7 = 3 \times \frac{6}{9} \\
+      &\iff M_e - 7 = 2 \\
+      &\iff M_e = \mathbf{9}
+    \end{aligned}
+    \]
+    La médiane de cette série est donc $M_e = \mathbf{9\text{ tours}}$ : la moitié des élèves ont effectué moins de $9$ tours.
+\end{itemize}
+
+\sousrubrique{c) Graphiquement}
+\begin{retenir}[Méthode : lire la médiane sur un diagramme cumulatif]
+\begin{itemize}
+    \item \textbf{Avec une seule courbe (ECC ou ECD) :} on trace la droite horizontale passant par $\dfrac{N}{2}$. Au point où elle coupe la courbe, on descend verticalement : l'abscisse lue est la médiane. \textit{(Avec les FCC ou les FCD, on part de $0{,}5$.)}
+    \item \textbf{Avec les deux courbes (ECC et ECD) :} la médiane est l'abscisse de leur \textbf{point d'intersection}.
+\end{itemize}
+\end{retenir}
+\needspace{13\baselineskip}
+\noindent\textbf{Exemple :} Avec la série des tours de terrain ($\frac{N}{2} = 12$) :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xlabel={Nombre de tours},ylabel={Effectif cumulé},xmin=3.5,xmax=16.7,xtick={4,7,10,13,16},ymin=0,ymax=26,ytick={0,6,12,15,18,24},extra x ticks={9},extra x tick labels={$M_e=9$},extra x tick style={grid=none,tick label style={yshift=-11pt,color=mygreen,font=\small\bfseries}}]
+\addplot[color=myblue, mark=*, line width=1.4pt] coordinates {(4,0) (7,6) (10,15) (13,21) (16,24)};
+\addlegendentry{ECC}
+\addplot[color=myred, mark=square*, line width=1.4pt] coordinates {(4,24) (7,18) (10,9) (13,3) (16,0)};
+\addlegendentry{ECD}
+\draw[->,very thick,dashed,mygreen] (axis cs:3.5,12) -- (axis cs:9,12) -- (axis cs:9,0);
+\fill[mygreen] (axis cs:9,12) circle (3pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+Les deux courbes se coupent au point d'abscisse $9$ : on retrouve $M_e = \mathbf{9\text{ tours}}$.
+
+\rubrique{3) Moyenne d'une série statistique}
+\begin{retenir}[Définition]
+La \textbf{moyenne} d'une série statistique, notée $\overline{x}$, est un paramètre de position qui résume la série par une valeur centrale.
+\end{retenir}
+
+\sousrubrique{a) Cas d'un caractère discret}
+Si les modalités sont $x_1, x_2, \dots, x_p$ d'effectifs respectifs $n_1, n_2, \dots, n_p$ et d'effectif total $N = n_1 + n_2 + \dots + n_p$, la moyenne pondérée est :
+\[
+    \overline{x} = \frac{n_1 x_1 + n_2 x_2 + \dots + n_p x_p}{n_1 + n_2 + \dots + n_p} = \frac{\sum_{i=1}^{p} n_i x_i}{N} = \sum_{i=1}^{p} f_i x_i
+\]
+où $f_i = \dfrac{n_i}{N}$ est la fréquence associée à la modalité $x_i$.
+
+\needspace{9\baselineskip}
+\noindent\textbf{Exemple :} Reprenons la série des notes (sur $20$) obtenues par $12$ élèves :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline\tete
+\textbf{Note ($x_i$)} & $10$ & $12$ & $13$ & $14$ & $16$ & \textbf{Total} \\
+\hline
+\textbf{Effectif ($n_i$)} & $3$ & $4$ & $1$ & $2$ & $2$ & $12$ \\
+\hline
+\textbf{Produit $n_i x_i$} & $30$ & $48$ & $13$ & $28$ & $32$ & $151$ \\
+\hline
+\end{tabular}
+\end{center}
+\[
+    \overline{x} = \frac{3 \times 10 + 4 \times 12 + 1 \times 13 + 2 \times 14 + 2 \times 16}{12} = \frac{151}{12} \approx \mathbf{12{,}58}
+\]
+
+\sousrubrique{b) Cas d'un regroupement en classes}
+Lorsque les données sont regroupées en classes $[a_i\,;\,b_i[$ d'effectifs $n_i$, on calcule une valeur approchée de la moyenne en remplaçant chaque classe par son \textbf{centre de classe} $c_i = \dfrac{a_i + b_i}{2}$ :
+\[
+    \overline{x} \approx \frac{n_1 c_1 + n_2 c_2 + \dots + n_p c_p}{n_1 + n_2 + \dots + n_p} = \frac{\sum_{i=1}^{p} n_i c_i}{N}
+\]
+
+\needspace{9\baselineskip}
+\noindent\textbf{Exemple :} Reprenons la série du nombre de tours de terrain effectués par $24$ élèves :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline\tete
+\textbf{Classe} & $[4\,;\,7[$ & $[7\,;\,10[$ & $[10\,;\,13[$ & $[13\,;\,16[$ & \textbf{Total} \\
+\hline
+\textbf{Effectif ($n_i$)} & $6$ & $9$ & $6$ & $3$ & $24$ \\
+\hline
+\textbf{Centre ($c_i$)} & $5{,}5$ & $8{,}5$ & $11{,}5$ & $14{,}5$ & -- \\
+\hline
+\textbf{Produit $n_i c_i$} & $33$ & $76{,}5$ & $69$ & $43{,}5$ & $222$ \\
+\hline
+\end{tabular}
+\end{center}
+\[
+    \overline{x} \approx \frac{6 \times 5{,}5 + 9 \times 8{,}5 + 6 \times 11{,}5 + 3 \times 14{,}5}{24} = \frac{222}{24} = \mathbf{9{,}25\text{ tours}}
+\]
+
+\begin{exercice}{4) Exercice d'application}
+On reprend la série des tailles des $20$ élèves (parties II et III).
+\begin{enumerate}
+    \item Quelle est la classe modale ?
+    \item Calcule la taille moyenne en utilisant les centres des classes.
+    \item Construis, dans un même repère, les diagrammes des ECC et des ECD. Lis graphiquement la médiane.
+    \item Retrouve la médiane par le calcul et interprète le résultat.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item Les classes ont la même amplitude et le plus grand effectif est $8$ : la classe modale est $\mathbf{[160\,;\,165[}$.
+    \item Taille moyenne :
+    \[
+    \begin{aligned}
+    \overline{x} &\approx \frac{3 \times 152{,}5 + 5 \times 157{,}5 + 8 \times 162{,}5 + 3 \times 167{,}5 + 1 \times 172{,}5}{20} \\
+      &= \frac{457{,}5 + 787{,}5 + 1300 + 502{,}5 + 172{,}5}{20} \\
+      &= \frac{3220}{20} \\
+      &= \mathbf{161\text{ cm}}
+    \end{aligned}
+    \]
+    \needspace{13\baselineskip}
+    \item Diagramme cumulatif :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xlabel={Taille (en cm)},ylabel={Effectif cumulé},xmin=149,xmax=176,ymin=0,ymax=22,xtick={150,155,...,175},ytick={0,4,8,10,12,16,20},extra x ticks={161.25},extra x tick labels={$M_e$},extra x tick style={grid=none,tick label style={yshift=-11pt,color=mygreen}}]
+\addplot[color=myblue, mark=*, line width=1.4pt] coordinates {(150,0) (155,3) (160,8) (165,16) (170,19) (175,20)};
+\addlegendentry{ECC}
+\addplot[color=myred, mark=square*, line width=1.4pt] coordinates {(150,20) (155,17) (160,12) (165,4) (170,1) (175,0)};
+\addlegendentry{ECD}
+\draw[->,very thick,dashed,mygreen] (axis cs:149,10) -- (axis cs:161.25,10) -- (axis cs:161.25,0);
+\fill[mygreen] (axis cs:161.25,10) circle (3pt);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+    Les deux courbes se coupent au point d'ordonnée $\frac{N}{2} = 10$. On lit une abscisse un peu supérieure à $161$ : $M_e \approx 161$ cm.
+    \needspace{12\baselineskip}
+    \item $\frac{N}{2} = \frac{20}{2} = 10$ et $8 < 10 \le 16$, donc la classe médiane est $[160\,;\,165[$. Avec $a = 160$, $b = 165$, $\text{ECC}_a = 8$ et $\text{ECC}_b = 16$ :
+    \[
+    \begin{aligned}
+    \frac{M_e - 160}{165 - 160} = \frac{10 - 8}{16 - 8} &\iff \frac{M_e - 160}{5} = \frac{2}{8} \\
+      &\iff M_e - 160 = 5 \times \frac{2}{8} \\
+      &\iff M_e - 160 = 1{,}25 \\
+      &\iff M_e = \mathbf{161{,}25\text{ cm}}
+    \end{aligned}
+    \]
+    \textbf{Interprétation :} environ la moitié des élèves mesurent moins de $161{,}25$ cm et l'autre moitié mesurent $161{,}25$ cm ou plus.
+\end{enumerate}
+\end{correction}
+
+\end{document}
