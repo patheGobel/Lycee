@@ -1,0 +1,894 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\newcommand{\besoin}[1]{\par\vskip 0pt plus #1\penalty-200\vskip 0pt plus -#1\relax}
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Dérivabilité}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 10 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Calculer un nombre dérivé, un nombre dérivé à gauche, un nombre dérivé à droite.
+  \item Utiliser les règles de dérivation, et le théorème liant dérivabilité et continuité.
+  \item Déterminer une équation d'une tangente ; représenter une tangente ou une demi-tangente.
+  \item Déterminer le sens de variation d'une fonction, dresser son tableau de variation, déterminer ses extrema.
+  \item Résoudre des problèmes à l'aide de la dérivation.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{I. Nombre dérivé}
+
+\subsection*{1. Activité}
+
+Soit $f$ la fonction définie sur $\R$ par $f(x)=x^2$, $A$ le point de $\mathcal C_f$ d'abscisse $1$ et $M$ le point de $\mathcal C_f$ d'abscisse $1+h$, avec $h\neq 0$.
+\begin{enumerate}
+  \item Montrer que le coefficient directeur de la droite $(AM)$ est $\frac{f(1+h)-f(1)}{h}=2+h$.
+  \item Calculer ce coefficient pour $h=1$ ; $0{,}5$ ; $0{,}1$ ; $0{,}01$. Vers quel nombre tend-il quand $h$ tend vers $0$ ?
+  \item Que devient la droite $(AM)$ quand $M$ se rapproche de $A$ ?
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item On a $A(1,f(1))$ et $M(1+h,f(1+h))$, donc le coefficient directeur de $(AM)$ est :
+  \[
+  \begin{aligned}
+  \frac{f(1+h)-f(1)}{(1+h)-1}&=\frac{(1+h)^2-1}{h}\\
+  &=\frac{2h+h^2}{h}\\
+  &=2+h
+  \end{aligned}
+  \]
+  \item On obtient $3$ ; $2{,}5$ ; $2{,}1$ ; $2{,}01$. Quand $h$ tend vers $0$, ce coefficient tend vers $2$.
+  \item La droite $(AM)$ se rapproche d'une droite passant par $A$, de coefficient directeur $2$ : c'est la \textbf{tangente} à $\mathcal C_f$ en $A$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=latex]
+  \clip (-1.6,-1.4) rectangle (6.8,5.2);
+  \repere{-1}{4}{-1}{4}
+  \begin{scope}
+    \clip (-1,-1) rectangle (4,4.6);
+    \draw[blue,very thick,domain=-1:2.14,samples=60] plot (\x,{\x*\x});
+    \draw[gray,thick,domain=-1:4] plot (\x,{3*(\x-1)+1});
+    \draw[gray,thick,domain=-1:4] plot (\x,{2.5*(\x-1)+1});
+    \draw[red,very thick,domain=-1:4] plot (\x,{2*(\x-1)+1});
+  \end{scope}
+  \fill (1,1) circle (2.2pt) node[below right]{$A$};
+  \fill (2,4) circle (2.2pt) node[left]{$M$};
+  \fill (1.5,2.25) circle (2.2pt) node[left]{$M'$};
+  \node[red,right] at (2.7,4.35) {tangente en $A$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{2. Définition}
+
+Soit $f$ une fonction définie sur un intervalle ouvert contenant $a$. $f$ est \textbf{dérivable en $a$} si le taux de variation $\frac{f(x)-f(a)}{x-a}$ a une limite \textbf{finie} quand $x$ tend vers $a$. Cette limite est le \textbf{nombre dérivé} de $f$ en $a$, noté $f'(a)$ :
+\[
+f'(a)=\limi{a}\frac{f(x)-f(a)}{x-a}\qquad\text{ou encore, avec } x=a+h,\qquad f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}
+\]
+
+\exemple Calculons $f'(2)$ pour $f(x)=x^2-3x$, puis $g'(4)$ pour $g(x)=\sqrt x$.
+\[
+\begin{aligned}
+\limi{2}\frac{f(x)-f(2)}{x-2}&=\limi{2}\frac{x^2-3x+2}{x-2}\\
+&=\limi{2}\frac{(x-2)(x-1)}{x-2}\\
+&=\limi{2}(x-1)\\
+&=1
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\limi{4}\frac{g(x)-g(4)}{x-4}&=\limi{4}\frac{\sqrt x-2}{x-4}\\
+&=\limi{4}\frac{\sqrt x-2}{(\sqrt x-2)(\sqrt x+2)}\\
+&=\limi{4}\frac{1}{\sqrt x+2}\\
+&=\frac14
+\end{aligned}
+\]
+Donc $f$ est dérivable en $2$ et $f'(2)=1$ ; $g$ est dérivable en $4$ et $g'(4)=\frac14$.
+
+\subsection*{3. Nombre dérivé à gauche, nombre dérivé à droite}
+
+\paragraph{Définition :}
+\begin{itemize}
+  \item $f$ est dérivable \textbf{à gauche} en $a$ si $\limi{a^-}\frac{f(x)-f(a)}{x-a}$ existe et est finie. Cette limite est notée $f'_g(a)$.
+  \item $f$ est dérivable \textbf{à droite} en $a$ si $\limi{a^+}\frac{f(x)-f(a)}{x-a}$ existe et est finie. Cette limite est notée $f'_d(a)$.
+\end{itemize}
+
+\paragraph{Théorème :} $f$ est dérivable en $a$ si et seulement si $f$ est dérivable à gauche et à droite en $a$ et $f'_g(a)=f'_d(a)$. Dans ce cas, $f'(a)=f'_g(a)=f'_d(a)$.
+
+\exemple Soit $f(x)=|x|$. Étudions la dérivabilité de $f$ en $0$ :
+\[
+f'_g(0)=\limi{0^-}\frac{|x|-0}{x-0}=\limi{0^-}\frac{-x}{x}=-1
+\qquad\text{et}\qquad
+f'_d(0)=\limi{0^+}\frac{|x|-0}{x-0}=\limi{0^+}\frac{x}{x}=1
+\]
+Comme $f'_g(0)\neq f'_d(0)$, \textbf{$f$ n'est pas dérivable en $0$}.
+
+\exemple Soit $f(x)=\begin{cases}x^2&\text{si } x\leq 1\\2x-1&\text{si } x>1\end{cases}$. On a $f(1)=1$ et :
+\[
+\begin{aligned}
+f'_g(1)&=\limi{1^-}\frac{x^2-1}{x-1}\\
+&=\limi{1^-}(x+1)\\
+&=2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+f'_d(1)&=\limi{1^+}\frac{(2x-1)-1}{x-1}\\
+&=\limi{1^+}\frac{2(x-1)}{x-1}\\
+&=2
+\end{aligned}
+\]
+Comme $f'_g(1)=f'_d(1)=2$, \textbf{$f$ est dérivable en $1$} et $f'(1)=2$.
+
+\exemple Soit $f(x)=\sqrt x$. En $0$, on a $\limi{0^+}\frac{\sqrt x-0}{x-0}=\limi{0^+}\frac{1}{\sqrt x}=\pinf$. La limite n'est pas finie, donc $f$ n'est pas dérivable à droite en $0$.
+
+\subsection*{4. Dérivabilité et continuité}
+
+\paragraph{Théorème :} Si $f$ est dérivable en $a$, alors $f$ est continue en $a$.
+
+\medskip
+\textit{Démonstration.} Pour $x\neq a$, on écrit $f(x)=f(a)+(x-a)\times\frac{f(x)-f(a)}{x-a}$. Donc :
+\[
+\begin{aligned}
+\limi{a}f(x)&=f(a)+0\times f'(a)\\
+&=f(a)
+\end{aligned}
+\]
+
+\paragraph{Conséquence :} Si $f$ n'est \textbf{pas continue} en $a$, alors $f$ n'est \textbf{pas dérivable} en $a$.
+
+\paragraph{Attention, la réciproque est fausse :} une fonction continue en $a$ n'est pas toujours dérivable en $a$. Par exemple, $x\longmapsto|x|$ est continue en $0$, mais n'est pas dérivable en $0$.
+
+\exemple Soit $g(x)=\begin{cases}x+1&\text{si } x<0\\x^2-1&\text{si } x\geq 0\end{cases}$. On a $g(0)=-1$ et $\limi{0^-}g(x)=1\neq g(0)$. $g$ n'est pas continue en $0$, donc $g$ n'est pas dérivable en $0$.
+
+\besoin{4cm}
+\paragraph{Application 1 :}
+\begin{enumerate}
+  \item Montrer que $f(x)=2x^2-x+1$ est dérivable en $1$ et calculer $f'(1)$.
+  \item Soit $g(x)=x+|x-2|$. Calculer $g'_g(2)$ et $g'_d(2)$. La fonction $g$ est-elle dérivable en $2$ ?
+  \item Déterminer les réels $a$ et $b$ pour que $h$ soit dérivable en $1$ : $h(x)=\begin{cases}x^2+x&\text{si } x\leq 1\\ax+b&\text{si } x>1\end{cases}$
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item $f(1)=2$, donc :
+  \[
+  \begin{aligned}
+  \limi{1}\frac{f(x)-f(1)}{x-1}&=\limi{1}\frac{2x^2-x-1}{x-1}\\
+  &=\limi{1}\frac{(x-1)(2x+1)}{x-1}\\
+  &=\limi{1}(2x+1)\\
+  &=3
+  \end{aligned}
+  \]
+  Donc $f$ est dérivable en $1$ et $f'(1)=3$.
+  \item $g(2)=2$. Si $x\leq 2$, $g(x)=x-x+2=2$. Si $x\geq 2$, $g(x)=x+x-2=2x-2$. Donc :
+  \[
+  g'_g(2)=\limi{2^-}\frac{2-2}{x-2}=0\qquad\text{et}\qquad g'_d(2)=\limi{2^+}\frac{(2x-2)-2}{x-2}=\limi{2^+}\frac{2(x-2)}{x-2}=2
+  \]
+  $g'_g(2)\neq g'_d(2)$, donc $g$ n'est pas dérivable en $2$.
+  \item Si $h$ est dérivable en $1$, alors $h$ est \textbf{continue} en $1$. Or $h(1)=2=\limi{1^-}h(x)$ et $\limi{1^+}h(x)=a+b$. Il faut donc $a+b=2$. On a alors :
+  \[
+  \begin{aligned}
+  h'_g(1)&=\limi{1^-}\frac{x^2+x-2}{x-1}\\
+  &=\limi{1^-}\frac{(x-1)(x+2)}{x-1}\\
+  &=3
+  \end{aligned}
+  \qquad\qquad
+  \begin{aligned}
+  h'_d(1)&=\limi{1^+}\frac{ax+b-(a+b)}{x-1}\\
+  &=\limi{1^+}\frac{a(x-1)}{x-1}\\
+  &=a
+  \end{aligned}
+  \]
+  $h$ est dérivable en $1$ si et seulement si $a+b=2$ et $a=3$, c'est-à-dire $a=3$ et $b=-1$.
+\end{enumerate}
+
+\section*{II. Tangente à une courbe}
+
+\subsection*{1. Équation de la tangente}
+
+\paragraph{Propriété :} Si $f$ est dérivable en $a$, alors $\mathcal C_f$ admet au point $A(a,f(a))$ une tangente de \textbf{coefficient directeur $f'(a)$}. Une équation de cette tangente est :
+\[
+\boxed{\,y=f'(a)(x-a)+f(a)\,}
+\]
+Si $f'(a)=0$, la tangente est \textbf{horizontale}.
+
+\exemple Soit $f(x)=x^2-3x$. Déterminons une équation de la tangente $(T)$ à $\mathcal C_f$ au point d'abscisse $2$.
+
+On a $f(2)=-2$ et $f'(2)=1$ (exemple 1). Donc :
+
+\begin{minipage}[c]{0.5\linewidth}
+\[
+\begin{aligned}
+(T) : y&=f'(2)(x-2)+f(2)\\
+&=1\times(x-2)-2\\
+&=x-4
+\end{aligned}
+\]
+\textbf{Pour tracer $(T)$ :} on place $A(2,-2)$, puis, à partir de $A$, on avance de $1$ unité vers la droite et on monte de $f'(2)=1$ unité.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.7,>=latex]
+  \repere{-1}{5}{-4}{3}
+  \begin{scope}\clip (-1,-4) rectangle (5,3);
+  \draw[blue,very thick,domain=-0.8:3.8,samples=60] plot (\x,{\x*\x-3*\x});
+  \draw[red,very thick,domain=0:5] plot (\x,{\x-4});
+  \end{scope}
+  \draw[->,green!50!black,very thick] (2,-2)--(3,-2) node[midway,below]{$1$};
+  \draw[->,green!50!black,very thick] (3,-2)--(3,-1) node[midway,right]{$1$};
+  \plein{(2,-2)} \node[left] at (1.9,-2.3) {$A$};
+  \node[red] at (4.4,-0.4) {$(T)$};
+  \node[blue] at (4,2) {$\mathcal C_f$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{2. Demi-tangentes}
+
+\paragraph{Propriété :}
+\begin{itemize}
+  \item Si $f$ est dérivable à gauche en $a$, $\mathcal C_f$ admet au point $A(a,f(a))$ une \textbf{demi-tangente à gauche}, d'équation $y=f'_g(a)(x-a)+f(a)$ avec $x\leq a$.
+  \item Si $f$ est dérivable à droite en $a$, $\mathcal C_f$ admet au point $A$ une \textbf{demi-tangente à droite}, d'équation $y=f'_d(a)(x-a)+f(a)$ avec $x\geq a$.
+  \item Si $f'_g(a)\neq f'_d(a)$, on dit que $A$ est un \textbf{point anguleux}.
+  \item Si $f$ est continue à droite (ou à gauche) en $a$ et si le taux de variation tend vers $\pinf$ ou $\minf$ de ce côté, la courbe admet en $A$ une \textbf{demi-tangente verticale}, d'équation $x=a$.
+\end{itemize}
+
+\exemple
+\begin{center}
+\begin{tikzpicture}[scale=0.7,>=latex,baseline=(current bounding box.north)]
+  \repere{-1}{4}{-2}{3}
+  \draw[blue,very thick,domain=-0.7:2.7,samples=60] plot (\x,{-\x*\x+2*\x+1});
+  \draw[<->,red,very thick] (-0.4,2)--(2.4,2);
+  \plein{(1,2)} \node[above] at (1,2) {$A$};
+  \node[align=center] at (1.5,-3) {$f'(a)=0$ :\\ tangente horizontale};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.7,>=latex,baseline=(current bounding box.north)]
+  \repere{-1}{4}{-1}{4}
+  \draw[blue,very thick,domain=-1:1.5,samples=40] plot (\x,{0.25*(\x-1.5)*(\x-1.5)-0.5*(\x-1.5)+1});
+  \draw[blue,very thick,domain=1.5:3.3,samples=40] plot (\x,{0.4*(\x-1.5)*(\x-1.5)+(\x-1.5)+1});
+  \draw[->,red,very thick] (1.5,1)--(-0.5,2);
+  \draw[->,red,very thick] (1.5,1)--(3.4,2.9);
+  \plein{(1.5,1)} \node[below] at (1.5,0.95) {$A$};
+  \node[align=center] at (1.5,-2) {$f'_g(a)\neq f'_d(a)$ :\\ point anguleux};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.7,>=latex,baseline=(current bounding box.north)]
+  \repere{-1}{4}{-1}{4}
+  \draw[blue,very thick,domain=0:2,samples=50,variable=\t] plot ({\t*\t},\t);
+  \draw[->,red,very thick] (0,0)--(0,2);
+  \plein{(0,0)} \node[below right] at (0,0) {$O$};
+  \node[align=center] at (1.5,-2) {$f(x)=\sqrt x$ en $0$ :\\ demi-tangente verticale};
+\end{tikzpicture}
+\end{center}
+
+\besoin{4cm}
+\paragraph{Application 2 :}
+\begin{enumerate}
+  \item Par lecture graphique, déterminer $f(-1)$, $f'(-1)$, $f'(1)$ et $f'(3)$. Les droites rouges sont les tangentes à $\mathcal C_f$ aux points d'abscisses $-1$, $1$ et $3$.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.9,>=latex]
+    \repere{-3}{5}{-3}{4}
+    \begin{scope}\clip (-3,-3) rectangle (5,4);
+    \draw[blue,very thick,domain=-3:5,samples=80] plot (\x,{(\x*\x-2*\x-1)/2});
+    \draw[red,thick] (-2.5,4)--(1,-3) (-0.5,-1)--(2.5,-1) (1,-3)--(4.5,4);
+    \end{scope}
+    \plein{(-1,1)} \plein{(1,-1)} \plein{(3,1)}
+    \foreach \v in {-1,1,3} \node[below left,font=\small,inner sep=2pt] at (\v,0) {$\v$};
+    \node[above right,font=\small] at (0,1) {$1$};
+    \node[left,font=\small] at (0,-1.25) {$-1$};
+    \node[blue] at (4.5,2.3) {$\mathcal C_f$};
+  \end{tikzpicture}
+  \end{center}
+  \item Soit $h(x)=|x^2-1|$. Étudier la dérivabilité de $h$ en $1$, puis tracer $\mathcal C_h$ et ses demi-tangentes au point d'abscisse $1$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item On lit le coefficient directeur de chaque tangente : on avance de $1$ unité vers la droite et on compte de combien on monte ou on descend.
+  \begin{itemize}
+    \item Le point d'abscisse $-1$ a pour ordonnée $1$ : $f(-1)=1$. En ce point, la tangente descend de $2$ unités : $f'(-1)=-2$.
+    \item Au point d'abscisse $1$, la tangente est horizontale : $f'(1)=0$.
+    \item Au point d'abscisse $3$, la tangente monte de $2$ unités : $f'(3)=2$.
+  \end{itemize}
+  \item $h(1)=0$. Au voisinage de $1$ : si $x\leq 1$, $h(x)=1-x^2$ ; si $x\geq 1$, $h(x)=x^2-1$. Donc :
+  \[
+  \begin{aligned}
+  h'_g(1)&=\limi{1^-}\frac{1-x^2}{x-1}\\
+  &=\limi{1^-}-(x+1)\\
+  &=-2
+  \end{aligned}
+  \qquad\qquad
+  \begin{aligned}
+  h'_d(1)&=\limi{1^+}\frac{x^2-1}{x-1}\\
+  &=\limi{1^+}(x+1)\\
+  &=2
+  \end{aligned}
+  \]
+  $h'_g(1)\neq h'_d(1)$, donc $h$ n'est pas dérivable en $1$ : le point $A(1,0)$ est un point anguleux. Les demi-tangentes ont pour équations $y=-2x+2$ (avec $x\leq 1$) et $y=2x-2$ (avec $x\geq 1$).
+  \begin{center}
+  \begin{tikzpicture}[scale=0.8,>=latex]
+    \repere{-3}{3}{-1}{4}
+    \draw[blue,very thick,domain=-2.2:2.2,samples=177] plot (\x,{abs(\x*\x-1)});
+    \draw[->,red,very thick] (1,0)--(-0.5,3);
+    \draw[->,red,very thick] (1,0)--(2.5,3);
+    \plein{(1,0)} \node[below] at (1,0) {$A$};
+    \node[blue] at (-2.5,2.6) {$\mathcal C_h$};
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+
+\section*{III. Fonction dérivée et règles de dérivation}
+
+\subsection*{1. Fonction dérivée}
+
+\paragraph{Définition :} $f$ est dérivable sur un intervalle ouvert $I$ si elle est dérivable en tout point de $I$. La fonction qui, à chaque $x$ de $I$, associe $f'(x)$ est la \textbf{fonction dérivée} de $f$, notée $f'$.
+
+\exemple Pour $f(x)=x^2$ et $a\in\R$ : $\limi{a}\frac{x^2-a^2}{x-a}=\limi{a}(x+a)=2a$. Donc $f$ est dérivable sur $\R$ et $f'(x)=2x$.
+
+\subsection*{2. Dérivées des fonctions usuelles}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Fonction $f(x)$} & \textbf{Dérivée $f'(x)$} & \textbf{Dérivable sur}\\ \hline
+$k$ (constante) & $0$ & $\R$\\ \hline
+$ax+b$ & $a$ & $\R$\\ \hline
+$x^2$ & $2x$ & $\R$\\ \hline
+$x^n$ \ ($n\in\mathbb N$, $n\geq 2$) & $nx^{n-1}$ & $\R$\\ \hline
+\rule[-13pt]{0pt}{32pt}$\frac1x$ & $-\frac{1}{x^2}$ & $\ii{]}{\minf}{0}{[}$ et $\ii{]}{0}{\pinf}{[}$\\ \hline
+\rule[-13pt]{0pt}{32pt}$\frac{1}{x^n}$ \ ($n\in\mathbb N^*$) & $-\frac{n}{x^{n+1}}$ & $\ii{]}{\minf}{0}{[}$ et $\ii{]}{0}{\pinf}{[}$\\ \hline
+\rule[-13pt]{0pt}{32pt}$\sqrt x$ & $\frac{1}{2\sqrt x}$ & $\ii{]}{0}{\pinf}{[}$\\ \hline
+$\sin x$ & $\cos x$ & $\R$\\ \hline
+$\cos x$ & $-\sin x$ & $\R$\\ \hline
+\end{tabular}
+\end{center}
+
+\subsection*{3. Opérations sur les fonctions dérivables}
+
+Soit $u$ et $v$ deux fonctions dérivables sur un intervalle $I$, $k$ un réel et $n$ un entier, $n\geq 2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Fonction} & \textbf{Dérivée} & \textbf{Condition}\\ \hline
+$u+v$ & $u'+v'$ & \\ \hline
+$ku$ & $ku'$ & \\ \hline
+$uv$ & $u'v+uv'$ & \\ \hline
+\rule[-13pt]{0pt}{32pt}$\frac1v$ & $-\frac{v'}{v^2}$ & $v$ ne s'annule pas sur $I$\\ \hline
+\rule[-13pt]{0pt}{32pt}$\frac uv$ & $\frac{u'v-uv'}{v^2}$ & $v$ ne s'annule pas sur $I$\\ \hline
+$u^n$ & $n\,u'\,u^{n-1}$ & \\ \hline
+\rule[-13pt]{0pt}{32pt}$\sqrt u$ & $\frac{u'}{2\sqrt u}$ & $u>0$ sur $I$\\ \hline
+$x\longmapsto\sin(ax+b)$ & $x\longmapsto a\cos(ax+b)$ & \\ \hline
+$x\longmapsto\cos(ax+b)$ & $x\longmapsto -a\sin(ax+b)$ & \\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Conséquence :} Une fonction polynôme est dérivable sur $\R$. Une fonction rationnelle est dérivable sur chaque intervalle de son ensemble de définition.
+
+\exemple \textbf{Somme et produit.}
+\begin{itemize}
+  \item $f(x)=5x^3-4x^2+7x-1$ : $f'(x)=5\times 3x^2-4\times 2x+7=15x^2-8x+7$.
+  \item $g(x)=(x^2+1)(3x-2)$. On pose $u(x)=x^2+1$, $u'(x)=2x$, $v(x)=3x-2$ et $v'(x)=3$ :
+  \[
+  \begin{aligned}
+  g'(x)&=u'(x)v(x)+u(x)v'(x)\\
+  &=2x(3x-2)+3(x^2+1)\\
+  &=9x^2-4x+3
+  \end{aligned}
+  \]
+\end{itemize}
+
+\exemple \textbf{Quotient et inverse.}
+\begin{itemize}
+  \item $f(x)=\frac{2x-1}{x+3}$. On pose $u(x)=2x-1$, $u'(x)=2$, $v(x)=x+3$ et $v'(x)=1$. Pour $x\neq -3$ :
+  \[
+  \begin{aligned}
+  f'(x)&=\frac{2(x+3)-(2x-1)\times 1}{(x+3)^2}\\
+  &=\frac{7}{(x+3)^2}
+  \end{aligned}
+  \]
+  \item $g(x)=\frac{1}{x^2+1}$ : $g'(x)=-\frac{2x}{(x^2+1)^2}$.
+\end{itemize}
+
+\exemple \textbf{Puissance, racine et trigonométrie.}
+\begin{itemize}
+  \item $f(x)=(2x-5)^4$. On pose $u(x)=2x-5$ et $u'(x)=2$ : $f'(x)=4\times 2\times(2x-5)^3=8(2x-5)^3$.
+  \item $g(x)=\sqrt{x^2+3}$. On pose $u(x)=x^2+3>0$ et $u'(x)=2x$ : $g'(x)=\frac{2x}{2\sqrt{x^2+3}}=\frac{x}{\sqrt{x^2+3}}$.
+  \item $h(x)=\cos(3x+1)$ : $h'(x)=-3\sin(3x+1)$.
+\end{itemize}
+
+\besoin{5cm}
+\paragraph{Application 3 :} Calculer la dérivée de chacune des fonctions suivantes (on ne demande pas l'ensemble de dérivabilité).
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $f_1(x)=x^4-3x^2+6$
+  \item $f_2(x)=3x-\frac2x+4\sqrt x$
+  \item $f_3(x)=(x^2-3)(2x+1)$
+  \item $f_4(x)=\frac{x^2+1}{x-2}$
+  \item $f_5(x)=(1-3x)^5$
+  \item $f_6(x)=\sqrt{x^2+2x+5}$
+  \item $f_7(x)=\sin(2x)+\cos x$
+  \item $f_8(x)=x\sqrt x$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item $f_1'(x)=4x^3-6x$.
+  \item $f_2'(x)=3-2\times\left(-\frac{1}{x^2}\right)+4\times\frac{1}{2\sqrt x}=3+\frac{2}{x^2}+\frac{2}{\sqrt x}$.
+  \item $f_3'(x)=2x(2x+1)+2(x^2-3)=6x^2+2x-6$.
+  \item Quotient, avec $u(x)=x^2+1$ et $v(x)=x-2$ :
+  \[
+  \begin{aligned}
+  f_4'(x)&=\frac{2x(x-2)-(x^2+1)\times 1}{(x-2)^2}\\
+  &=\frac{x^2-4x-1}{(x-2)^2}
+  \end{aligned}
+  \]
+  \item $f_5'(x)=5\times(-3)\times(1-3x)^4=-15(1-3x)^4$.
+  \item $f_6'(x)=\frac{2x+2}{2\sqrt{x^2+2x+5}}=\frac{x+1}{\sqrt{x^2+2x+5}}$.
+  \item $f_7'(x)=2\cos(2x)-\sin x$.
+  \item Produit, avec $u(x)=x$ et $v(x)=\sqrt x$ :
+  \[
+  \begin{aligned}
+  f_8'(x)&=\sqrt x+x\times\frac{1}{2\sqrt x}\\
+  &=\sqrt x+\frac{\sqrt x}{2}\\
+  &=\frac{3\sqrt x}{2}
+  \end{aligned}
+  \]
+\end{enumerate}
+
+\section*{IV. Applications de la dérivée}
+
+\subsection*{1. Sens de variation}
+
+\paragraph{Théorème :} Soit $f$ une fonction dérivable sur un intervalle $I$.
+\begin{itemize}
+  \item Si $f'(x)>0$ sur $I$, sauf éventuellement en quelques points isolés où $f'$ s'annule, alors $f$ est \textbf{strictement croissante} sur $I$.
+  \item Si $f'(x)<0$ sur $I$, sauf éventuellement en quelques points isolés où $f'$ s'annule, alors $f$ est \textbf{strictement décroissante} sur $I$.
+  \item Si $f'(x)=0$ pour tout $x$ de $I$, alors $f$ est \textbf{constante} sur $I$.
+\end{itemize}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : dresser le tableau de variation de $f$}]
+\begin{enumerate}
+  \item On détermine $D_f$, puis les limites aux bornes de $D_f$.
+  \item On calcule $f'(x)$ et on la met sous une forme dont on sait étudier le signe (produit, quotient).
+  \item On résout $f'(x)=0$ et on étudie le signe de $f'(x)$.
+  \item On dresse le tableau : signe de $f'$, flèches de variation, images et limites.
+\end{enumerate}
+\end{tcolorbox}
+
+\exemple Étudions les variations de $f(x)=x^3-3x+1$.
+
+$D_f=\R$, $\limi{\minf}f(x)=\limi{\minf}x^3=\minf$ et $\limi{\pinf}f(x)=\limi{\pinf}x^3=\pinf$. Pour tout réel $x$ :
+\[
+\begin{aligned}
+f'(x)&=3x^2-3\\
+&=3(x-1)(x+1)
+\end{aligned}
+\]
+$f'(x)=0\iff x=-1$ ou $x=1$. De plus, $f(-1)=3$ et $f(1)=-1$.
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \tkzTabInit[lgt=1.6,espcl=2.1]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.7}{$\minf$,$-1$,$1$,$\pinf$}
+  \tkzTabLine{,+,z,-,z,+,}
+  \tkzTabVar{-/$\minf$,+/$3$,-/$-1$,+/$\pinf$}
+\end{tikzpicture}\hspace{1cm}
+\begin{tikzpicture}[scale=0.6,>=latex,baseline=(current bounding box.center)]
+  \repere{-3}{3}{-3}{5}
+  \draw[blue,very thick,domain=-2.1:2.12,samples=80] plot (\x,{\x*\x*\x-3*\x+1});
+  \draw[<->,red,thick] (-1.8,3)--(-0.2,3); \draw[<->,red,thick] (0.2,-1)--(1.8,-1);
+  \plein{(-1,3)} \plein{(1,-1)}
+\end{tikzpicture}
+\end{center}
+
+\exemple Étudions les variations de $f(x)=\frac{x^2+3}{x-1}$.
+
+$D_f=\R\setminus\{1\}$. $\limi{\minf}f(x)=\limi{\minf}x=\minf$, $\limi{\pinf}f(x)=\limi{\pinf}x=\pinf$, $\limi{1^-}f(x)=\minf$ et $\limi{1^+}f(x)=\pinf$. Pour $x\neq 1$ :
+\[
+\begin{aligned}
+f'(x)&=\frac{2x(x-1)-(x^2+3)}{(x-1)^2}\\
+&=\frac{x^2-2x-3}{(x-1)^2}\\
+&=\frac{(x+1)(x-3)}{(x-1)^2}
+\end{aligned}
+\]
+$(x-1)^2>0$, donc $f'(x)$ a le signe de $(x+1)(x-3)$. De plus, $f(-1)=-2$ et $f(3)=6$.
+\begin{center}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=1.6,espcl=2.4]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.8}{$\minf$,$-1$,$1$,$3$,$\pinf$}
+  \tkzTabLine{,+,z,-,d,-,z,+,}
+  \tkzTabVar{-/$\minf$,+/$-2$,-D+/$\minf$/$\pinf$,-/$6$,+/$\pinf$}
+\end{tikzpicture}
+\end{center}
+
+\subsection*{2. Extrema}
+
+\paragraph{Définition :} Soit $f$ une fonction définie sur un intervalle ouvert contenant $a$.
+\begin{itemize}
+  \item $f(a)$ est un \textbf{maximum relatif} (ou local) de $f$ si $f(x)\leq f(a)$ pour tout $x$ assez proche de $a$.
+  \item $f(a)$ est un \textbf{minimum relatif} (ou local) de $f$ si $f(x)\geq f(a)$ pour tout $x$ assez proche de $a$.
+\end{itemize}
+Si l'inégalité est vraie pour \textbf{tout} $x\in D_f$, l'extremum est dit \textbf{absolu} (ou global).
+
+\paragraph{Théorème :} Soit $f$ une fonction dérivable sur un intervalle ouvert contenant $a$. Si $f'$ s'annule en $a$ \textbf{en changeant de signe}, alors $f(a)$ est un extremum relatif de $f$ et la tangente à $\mathcal C_f$ au point d'abscisse $a$ est horizontale.
+
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \tkzTabInit[lgt=1.5,espcl=1.7]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.4}{,$a$,}
+  \tkzTabLine{,+,z,-,}
+  \tkzTabVar{-/,+/$f(a)$,-/}
+  \node[below] at (3.2,-3) {$f(a)$ est un \textbf{maximum}};
+\end{tikzpicture}\hspace{1.5cm}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \tkzTabInit[lgt=1.5,espcl=1.7]{$x$/0.7,$f'(x)$/0.7,$f(x)$/1.4}{,$a$,}
+  \tkzTabLine{,-,z,+,}
+  \tkzTabVar{+/,-/$f(a)$,+/}
+  \node[below] at (3.2,-3) {$f(a)$ est un \textbf{minimum}};
+\end{tikzpicture}
+\end{center}
+
+\exemple
+\begin{itemize}
+  \item Pour $f(x)=x^3-3x+1$ (exemple 12) : $3$ est un maximum relatif, atteint en $-1$, et $-1$ est un minimum relatif, atteint en $1$. Ils ne sont pas absolus, car $\limi{\pinf}f(x)=\pinf$ et $\limi{\minf}f(x)=\minf$.
+  \item Pour $f(x)=\frac{x^2+3}{x-1}$ (exemple 13) : $-2$ est un maximum relatif, atteint en $-1$, et $6$ est un minimum relatif, atteint en $3$.
+\end{itemize}
+
+\textbf{Attention :} $f'(a)=0$ ne suffit pas. Pour $f(x)=x^3$, $f'(x)=3x^2$ s'annule en $0$ \textbf{sans changer de signe} : $f$ est strictement croissante sur $\R$ et n'a pas d'extremum en $0$.
+
+\besoin{4cm}
+\paragraph{Application 4 :} Dresser le tableau de variation de chaque fonction et préciser ses extrema éventuels.
+\begin{enumerate}
+  \item $f(x)=-x^3+3x^2-1$ sur $\R$.
+  \item $g(x)=\frac{2x+1}{x-3}$ sur $\R\setminus\{3\}$.
+  \item $h(x)=x+\frac4x$ sur $\ii{]}{0}{\pinf}{[}$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 4}
+\begin{enumerate}
+  \item $\limi{\minf}f(x)=\limi{\minf}(-x^3)=\pinf$ et $\limi{\pinf}f(x)=\limi{\pinf}(-x^3)=\minf$.
+  \[
+  \begin{aligned}
+  f'(x)&=-3x^2+6x\\
+  &=-3x(x-2)
+  \end{aligned}
+  \]
+  $f'(x)=0\iff x=0$ ou $x=2$. De plus, $f(0)=-1$ et $f(2)=3$.
+  \begin{center}
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.6,espcl=2.3]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.7}{$\minf$,$0$,$2$,$\pinf$}
+    \tkzTabLine{,-,z,+,z,-,}
+    \tkzTabVar{+/$\pinf$,-/$-1$,+/$3$,-/$\minf$}
+  \end{tikzpicture}
+  \end{center}
+  $-1$ est un minimum relatif, atteint en $0$ ; $3$ est un maximum relatif, atteint en $2$.
+  \item $\limi{\minf}g(x)=\limi{\pinf}g(x)=2$. En $3$, le numérateur tend vers $7$ : $\limi{3^-}g(x)=\minf$ et $\limi{3^+}g(x)=\pinf$.
+  \[
+  \begin{aligned}
+  g'(x)&=\frac{2(x-3)-(2x+1)}{(x-3)^2}\\
+  &=\frac{-7}{(x-3)^2}<0
+  \end{aligned}
+  \]
+  \begin{center}
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.6,espcl=2.8]{$x$/0.8,$g'(x)$/0.8,$g(x)$/1.7}{$\minf$,$3$,$\pinf$}
+    \tkzTabLine{,-,d,-,}
+    \tkzTabVar{+/$2$,-D+/$\minf$/$\pinf$,-/$2$}
+  \end{tikzpicture}
+  \end{center}
+  $g$ est strictement décroissante sur $\ii{]}{\minf}{3}{[}$ et sur $\ii{]}{3}{\pinf}{[}$. Elle n'a pas d'extremum.
+  \item $\limi{0^+}h(x)=\pinf$ et $\limi{\pinf}h(x)=\pinf$.
+  \[
+  \begin{aligned}
+  h'(x)&=1-\frac{4}{x^2}\\
+  &=\frac{(x-2)(x+2)}{x^2}
+  \end{aligned}
+  \]
+  Sur $\ii{]}{0}{\pinf}{[}$, $x^2>0$ et $x+2>0$, donc $h'(x)$ a le signe de $x-2$. De plus, $h(2)=4$.
+  \begin{center}
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.6,espcl=2.8]{$x$/0.8,$h'(x)$/0.8,$h(x)$/1.7}{$0$,$2$,$\pinf$}
+    \tkzTabLine{d,-,z,+,}
+    \tkzTabVar{D+/$\pinf$,-/$4$,+/$\pinf$}
+  \end{tikzpicture}
+  \end{center}
+  $4$ est le minimum absolu de $h$ sur $\ii{]}{0}{\pinf}{[}$, atteint en $2$.
+\end{enumerate}
+
+\subsection*{3. Résolution de problèmes}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : résoudre un problème d'optimisation}]
+\begin{enumerate}
+  \item On choisit l'inconnue $x$ et on précise l'intervalle dans lequel elle varie.
+  \item On exprime en fonction de $x$ la quantité à rendre maximale ou minimale.
+  \item On étudie les variations de la fonction obtenue sur cet intervalle.
+  \item On lit l'extremum dans le tableau et on répond par une phrase, avec les unités.
+\end{enumerate}
+\end{tcolorbox}
+
+\exemple Un éleveur dispose de $40$ m de grillage pour clôturer un enclos rectangulaire le long d'un mur. Le côté du mur n'a pas besoin de grillage. Quelles dimensions donnent l'aire la plus grande ?
+
+\begin{minipage}[c]{0.6\linewidth}
+Soit $x$ la longueur, en mètres, des côtés perpendiculaires au mur. L'autre côté mesure $40-2x$, donc $0\leq x\leq 20$. L'aire est :
+\[
+\begin{aligned}
+A(x)&=x(40-2x)\\
+&=40x-2x^2
+\end{aligned}
+\]
+$A'(x)=40-4x$ et $A'(x)=0\iff x=10$. De plus, $A(10)=200$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \fill[pattern=north east lines] (-0.4,2) rectangle (4.9,2.3);
+  \draw[very thick] (-0.4,2)--(4.9,2) node[midway,above,yshift=7pt]{mur};
+  \draw[blue,very thick] (0.3,2)--(0.3,0)--(4.2,0)--(4.2,2);
+  \node[left] at (0.3,1) {$x$}; \node[right] at (4.2,1) {$x$};
+  \node[below] at (2.25,0) {$40-2x$};
+\end{tikzpicture}
+\end{minipage}
+\begin{center}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=1.6,espcl=2.8]{$x$/0.8,$A'(x)$/0.8,$A(x)$/1.5}{$0$,$10$,$20$}
+  \tkzTabLine{,+,z,-,}
+  \tkzTabVar{-/$0$,+/$200$,-/$0$}
+\end{tikzpicture}
+\end{center}
+L'aire est maximale pour $x=10$. L'enclos mesure alors $10$ m sur $20$ m et son aire est $200$ m$^2$.
+
+\besoin{5cm}
+\paragraph{Application 5 :}
+\begin{enumerate}
+  \item \textbf{La boîte.} Dans une feuille de carton carrée de $12$ cm de côté, on découpe aux quatre coins un carré de côté $x$ cm, puis on relève les bords pour former une boîte sans couvercle.
+  \begin{enumerate}
+    \item Dans quel intervalle varie $x$ ? Montrer que le volume de la boîte est $V(x)=x(12-2x)^2$.
+    \item Déterminer la valeur de $x$ pour laquelle ce volume est maximal. Quel est ce volume ?
+  \end{enumerate}
+  \item \textbf{Une inégalité.} À l'aide des variations de $f(x)=x^3-3x+2$, montrer que $x^3+2\geq 3x$ pour tout $x\geq 0$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 5}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item On découpe deux carrés sur chaque côté, donc $0\leq 2x\leq 12$, c'est-à-dire $0\leq x\leq 6$. Le fond de la boîte est un carré de côté $12-2x$ et la hauteur est $x$, donc $V(x)=x(12-2x)^2$.
+    \item On dérive $V$ comme un produit, avec $u(x)=x$ et $v(x)=(12-2x)^2$, donc $v'(x)=2\times(-2)(12-2x)=-4(12-2x)$ :
+    \[
+    \begin{aligned}
+    V'(x)&=(12-2x)^2-4x(12-2x)\\
+    &=(12-2x)(12-2x-4x)\\
+    &=(12-2x)(12-6x)
+    \end{aligned}
+    \]
+    Sur $\ii{[}{0}{6}{]}$, $12-2x\geq 0$, donc $V'(x)$ a le signe de $12-6x$, qui s'annule en $2$. De plus, $V(2)=2\times 8^2=128$.
+  \end{enumerate}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.3,baseline=(current bounding box.center)]
+    \draw[thick] (0,0) rectangle (12,12);
+    \foreach \a/\b in {0/0,10/0,0/10,10/10} \fill[red!30] (\a,\b) rectangle +(2,2);
+    \draw[dashed] (2,0)--(2,12) (10,0)--(10,12) (0,2)--(12,2) (0,10)--(12,10);
+    \draw[<->] (0,-0.8)--(2,-0.8) node[midway,below]{$x$};
+    \draw[<->] (2,-0.8)--(10,-0.8) node[midway,below]{$12-2x$};
+    \draw[<->] (12.8,0)--(12.8,12) node[midway,right]{$12$ cm};
+  \end{tikzpicture}\hspace{1.2cm}
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \tkzTabInit[lgt=1.6,espcl=2.6]{$x$/0.8,$V'(x)$/0.8,$V(x)$/1.5}{$0$,$2$,$6$}
+    \tkzTabLine{,+,z,-,z}
+    \tkzTabVar{-/$0$,+/$128$,-/$0$}
+  \end{tikzpicture}
+  \end{center}
+  Le volume est maximal pour $x=2$ cm. Il vaut alors $128$ cm$^3$.
+  \item $f'(x)=3x^2-3=3(x-1)(x+1)$. Sur $\ii{[}{0}{\pinf}{[}$, $x+1>0$, donc $f'(x)$ a le signe de $x-1$. La fonction $f$ est décroissante sur $\ii{[}{0}{1}{]}$ et croissante sur $\ii{[}{1}{\pinf}{[}$ : son minimum sur $\ii{[}{0}{\pinf}{[}$ est $f(1)=1-3+2=0$. Donc, pour tout $x\geq 0$ :
+  \[
+  \begin{aligned}
+  f(x)\geq 0&\iff x^3-3x+2\geq 0\\
+  &\iff x^3+2\geq 3x
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{document}
