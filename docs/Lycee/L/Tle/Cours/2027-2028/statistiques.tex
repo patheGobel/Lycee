@@ -1,0 +1,788 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{propriete}[1][Propriété]{colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=#1}
+\newtcolorbox{methode}{colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{correction}
+\newcommand{\correction}{\par\needspace{4\baselineskip}\medskip\refstepcounter{correction}%
+  \textbf{\textcolor{mygreen}{Correction de l'exercice d'application \thecorrection~:}}\par}
+\newcommand{\correctionactivite}{\par\needspace{4\baselineskip}\medskip
+  \textbf{\textcolor{mygreen}{Correction de l'activité~:}}\par}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+
+
+
+\newcommand{\mx}{\overline{x}}
+\newcommand{\my}{\overline{y}}
+\newcommand{\cov}{\mathrm{Cov}(X,Y)}
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Statistique : séries à deux variables}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin du chapitre, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item déterminer la droite de régression de \( Y \) en \( X \) ;
+  \item calculer et interpréter le coefficient de corrélation ;
+  \item faire une prévision à partir de l'équation de la droite de régression.
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Série à une variable : moyenne, variance, écart-type.
+  \item Placer des points dans un repère ; tracer une droite \( y=ax+b \).
+\end{itemize}
+
+\section*{Durée et matériel}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Durée : 6 heures.
+  \item Calculatrice, règle, papier quadrillé ou millimétré.
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Séance} & \textbf{Contenu} \\ \hline
+1 h & Activité ; nuage de points et point moyen \\ \hline
+1 h & Moyennes, variances et covariance \\ \hline
+1 h & Droite de régression de \( Y \) en \( X \) \\ \hline
+1 h & Coefficient de corrélation \\ \hline
+1 h & Prévisions ; exercice de synthèse \\ \hline
+1 h & Exercices de renforcement \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Activité d'introduction}
+On a demandé à 5 élèves leur temps de révision avant un devoir (en heures), et on a relevé leur note sur
+20.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Temps de révision} \( x_i \) & 1 & 2 & 3 & 4 & 5 \\ \hline
+\textbf{Note} \( y_i \) & 6 & 8 & 9 & 12 & 15 \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Placer dans un repère les points de coordonnées \( (x_i\,;y_i) \).
+  \item Comment évolue la note quand le temps de révision augmente ? Les points sont-ils presque alignés ?
+  \item Calculer la moyenne \( \mx \) des temps et la moyenne \( \my \) des notes. Placer le point
+        \( G(\mx\,;\my) \).
+\end{enumerate}
+
+\correctionactivite
+\begin{enumerate}
+  \item Voir le graphique.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[nuage,width=9.5cm,height=6.2cm,xmin=0,xmax=6,ymin=0,ymax=17,xtick distance=1,
+  ytick distance=2,xlabel={temps de révision (h)},ylabel={note}]
+  \addplot[points] coordinates {(1,6)(2,8)(3,9)(4,12)(5,15)};
+  \addplot[only marks,mark=square*,mark size=2.6pt,myred] coordinates {(3,10)};
+  \node[myred,above left] at (axis cs:3,10) {$G$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+  \item Quand le temps de révision augmente, la note augmente. Les points sont presque alignés.
+  \item \( \mx=\frac{1+2+3+4+5}{5}=3 \) et \( \my=\frac{6+8+9+12+15}{5}=10 \), donc \( G(3\,;10) \).
+\end{enumerate}
+
+%=========================================================
+\partie{I. Série double et nuage de points}
+%=========================================================
+\begin{propriete}[Définitions]
+On étudie \textbf{deux} caractères \( X \) et \( Y \) sur une même population de \( n \) individus.
+\begin{itemize}[label=$\bullet$,nosep]
+  \item L'ensemble des couples \( (x_i\,;y_i) \) est une \textbf{série statistique à deux variables}, ou
+        \textbf{série double}.
+  \item L'ensemble des points \( M_i(x_i\,;y_i) \) est le \textbf{nuage de points} de la série.
+  \item Le point \( G(\mx\,;\my) \) est le \textbf{point moyen} du nuage.
+\end{itemize}
+\end{propriete}
+
+Quand les points du nuage sont presque alignés, on peut tracer une droite qui passe \og au milieu \fg{} du
+nuage. C'est le but de ce chapitre : trouver la meilleure droite, mesurer sa qualité, puis s'en servir pour
+prévoir.
+
+%=========================================================
+\partie{II. Moyennes, variances et covariance}
+%=========================================================
+\begin{propriete}[Formules]
+\begin{center}
+\renewcommand{\arraystretch}{2.3}
+\begin{tabular}{l@{\qquad\qquad}l}
+\textbf{Moyennes :} \( \mx=\frac{\sum x_i}{n} \) & \( \my=\frac{\sum y_i}{n} \)\\
+\textbf{Variances :} \( V(X)=\frac{\sum x_i^2}{n}-\mx^2 \) & \( V(Y)=\frac{\sum y_i^2}{n}-\my^2 \)\\
+\textbf{Écarts-types :} \( \sigma_X=\sqrt{V(X)} \) & \( \sigma_Y=\sqrt{V(Y)} \)\\
+\multicolumn{2}{l}{\textbf{Covariance :} \( \cov=\frac{\sum x_iy_i}{n}-\mx\times\my \)}
+\end{tabular}
+\end{center}
+\end{propriete}
+Le symbole \( \sum \) signifie \og somme \fg{}. Par exemple, \( \sum x_i=x_1+x_2+\dots+x_n \).
+
+\begin{attention}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Une variance est toujours \textbf{positive}. Une covariance peut être positive ou négative.
+  \item \( \sum x_i^2 \) (somme des carrés) est différent de \( \left(\sum x_i\right)^2 \) (carré de la somme).
+\end{itemize}
+\end{attention}
+
+\begin{methode}
+On dispose les calculs dans un tableau : une colonne par quantité et une dernière ligne pour les sommes.
+\end{methode}
+
+\exemple Reprenons la série de l'activité, avec \( n=5 \).
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \( x_i \) & \( y_i \) & \( x_i^2 \) & \( y_i^2 \) & \( x_iy_i \) \\ \hline
+ & 1 & 6 & 1 & 36 & 6 \\ \hline
+ & 2 & 8 & 4 & 64 & 16 \\ \hline
+ & 3 & 9 & 9 & 81 & 27 \\ \hline
+ & 4 & 12 & 16 & 144 & 48 \\ \hline
+ & 5 & 15 & 25 & 225 & 75 \\ \hline
+\textbf{Somme} & \textbf{15} & \textbf{50} & \textbf{55} & \textbf{550} & \textbf{172} \\ \hline
+\end{tabular}
+\end{center}
+\( \mx=\frac{15}{5}=3 \) et \( \my=\frac{50}{5}=10 \). Ensuite :
+\[
+\begin{aligned}
+V(X) &= \frac{55}{5}-3^2\\
+     &= 11-9\\
+     &= 2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+V(Y) &= \frac{550}{5}-10^2\\
+     &= 110-100\\
+     &= 10
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\cov &= \frac{172}{5}-3\times10\\
+     &= 34{,}4-30\\
+     &= 4{,}4
+\end{aligned}
+\]
+
+\exerciceapp Une commerçante essaie plusieurs prix pour un même article. Elle note le prix \( x_i \), en
+centaines de francs, et le nombre \( y_i \) d'articles vendus dans la semaine.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Prix} \( x_i \) & 2 & 4 & 6 & 8 & 10 \\ \hline
+\textbf{Articles vendus} \( y_i \) & 30 & 26 & 20 & 14 & 10 \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Calculer les coordonnées du point moyen \( G \).
+  \item Calculer \( V(X) \), \( V(Y) \) et \( \cov \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item On fait le tableau des calculs :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & \( x_i \) & \( y_i \) & \( x_i^2 \) & \( y_i^2 \) & \( x_iy_i \) \\ \hline
+ & 2 & 30 & 4 & 900 & 60 \\ \hline
+ & 4 & 26 & 16 & 676 & 104 \\ \hline
+ & 6 & 20 & 36 & 400 & 120 \\ \hline
+ & 8 & 14 & 64 & 196 & 112 \\ \hline
+ & 10 & 10 & 100 & 100 & 100 \\ \hline
+\textbf{Somme} & \textbf{30} & \textbf{100} & \textbf{220} & \textbf{2\,272} & \textbf{496} \\ \hline
+\end{tabular}
+\end{center}
+        \( \mx=\frac{30}{5}=6 \) et \( \my=\frac{100}{5}=20 \), donc \( G(6\,;20) \).
+  \item On applique les formules :
+\[
+\begin{aligned}
+V(X) &= \frac{220}{5}-6^2\\
+     &= 44-36\\
+     &= 8
+\end{aligned}
+\qquad\quad
+\begin{aligned}
+V(Y) &= \frac{2\,272}{5}-20^2\\
+     &= 454{,}4-400\\
+     &= 54{,}4
+\end{aligned}
+\qquad\quad
+\begin{aligned}
+\cov &= \frac{496}{5}-6\times20\\
+     &= 99{,}2-120\\
+     &= -20{,}8
+\end{aligned}
+\]
+        La covariance est négative : quand le prix augmente, les ventes diminuent.
+\end{enumerate}
+
+%=========================================================
+\partie{III. Droite de régression de \( Y \) en \( X \)}
+%=========================================================
+\begin{propriete}
+La \textbf{droite de régression de \( Y \) en \( X \)} est la droite qui passe au plus près des points du
+nuage (méthode des moindres carrés). Son équation est \( y=ax+b \), avec :
+\[ a=\frac{\cov}{V(X)} \qquad\text{et}\qquad b=\my-a\,\mx. \]
+Cette droite passe toujours par le point moyen \( G(\mx\,;\my) \).
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On calcule \( \mx \), \( \my \), \( V(X) \) et \( \cov \).
+  \item On calcule \( a \), puis \( b \), et on écrit l'équation \( y=ax+b \).
+  \item Pour tracer la droite, on place \( G \) et un deuxième point, calculé avec l'équation.
+\end{enumerate}
+\end{methode}
+
+\exemple Pour la série de l'activité, \( \mx=3 \), \( \my=10 \), \( V(X)=2 \) et \( \cov=4{,}4 \).
+\[
+\begin{aligned}
+a &= \frac{4{,}4}{2}\\
+  &= 2{,}2
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+b &= 10-2{,}2\times3\\
+  &= 10-6{,}6\\
+  &= 3{,}4
+\end{aligned}
+\]
+La droite de régression de \( Y \) en \( X \) a pour équation \( y=2{,}2x+3{,}4 \).
+
+\needspace{7cm}
+\textbf{Tracé :} la droite passe par \( G(3\,;10) \). Pour \( x=0 \), \( y=3{,}4 \) : elle passe aussi par
+\( (0\,;3{,}4) \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[nuage,width=9.5cm,height=6.2cm,xmin=0,xmax=6,ymin=0,ymax=17,xtick distance=1,
+  ytick distance=2,xlabel={temps de révision (h)},ylabel={note}]
+  \addplot[droite,domain=0:6]{2.2*x+3.4};
+  \addplot[points] coordinates {(1,6)(2,8)(3,9)(4,12)(5,15)};
+  \addplot[only marks,mark=square*,mark size=2.6pt,myred] coordinates {(3,10)};
+  \node[myred,above left] at (axis cs:3,10) {$G$};
+  \node[myred,font=\small] at (axis cs:4.75,9.6) {$y=2{,}2x+3{,}4$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{attention}
+Pour la droite de \( Y \) en \( X \), on divise la covariance par \( V(X) \), et non par \( V(Y) \).
+\end{attention}
+
+\exerciceapp On reprend la série de l'exercice d'application 1 (prix et ventes).
+\begin{enumerate}
+  \item Déterminer une équation de la droite de régression de \( Y \) en \( X \).
+  \item Représenter le nuage de points et tracer cette droite.
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item On a \( \mx=6 \), \( \my=20 \), \( V(X)=8 \) et \( \cov=-20{,}8 \).
+\[
+\begin{aligned}
+a &= \frac{-20{,}8}{8}\\
+  &= -2{,}6
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+b &= 20-(-2{,}6)\times6\\
+  &= 20+15{,}6\\
+  &= 35{,}6
+\end{aligned}
+\]
+        L'équation est \( y=-2{,}6x+35{,}6 \).
+  \item La droite passe par \( G(6\,;20) \) et, pour \( x=1 \), par le point \( (1\,;33) \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[nuage,width=10cm,height=6.2cm,xmin=0,xmax=12,ymin=0,ymax=38,xtick distance=2,
+  ytick distance=5,xlabel={prix (centaines de F)},ylabel={articles vendus}]
+  \addplot[droite,domain=0.3:11.7]{-2.6*x+35.6};
+  \addplot[points] coordinates {(2,30)(4,26)(6,20)(8,14)(10,10)};
+  \addplot[only marks,mark=square*,mark size=2.6pt,myred] coordinates {(6,20)};
+  \node[myred,above right] at (axis cs:6,20) {$G$};
+  \node[myred,font=\small] at (axis cs:9.3,25) {$y=-2{,}6x+35{,}6$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+        Ici, \( G \) est confondu avec le point \( (6\,;20) \) du nuage.
+\end{enumerate}
+
+%=========================================================
+\partie{IV. Coefficient de corrélation}
+%=========================================================
+\begin{propriete}[Définition]
+Le \textbf{coefficient de corrélation linéaire} de \( X \) et \( Y \) est le nombre :
+\[ r=\frac{\cov}{\sigma_X\times\sigma_Y}=\frac{\cov}{\sqrt{V(X)\times V(Y)}} \]
+On a toujours \( -1\leq r\leq1 \), et \( r \) a le même signe que \( a \).
+\end{propriete}
+
+Le nombre \( r \) mesure si les points sont plus ou moins proches d'une droite :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=A,nuage,width=5.6cm,height=4.3cm,xmin=0,xmax=7,ymin=0,ymax=7,xtick=\empty,ytick=\empty,
+  title={\small $r$ proche de 1}]
+  \addplot[points,mark size=1.7pt] coordinates {(1,1.2)(1.6,1.4)(2.2,2.5)(3,2.8)(3.7,3.9)(4.4,4.1)(5.2,5.4)(6,5.8)};
+\end{axis}
+\begin{axis}[name=B,at={(A.east)},anchor=west,xshift=1.3cm,nuage,width=5.6cm,height=4.3cm,xmin=0,xmax=7,ymin=0,ymax=7,
+  xtick=\empty,ytick=\empty,title={\small $r$ proche de $-1$}]
+  \addplot[points,mark size=1.7pt] coordinates {(1,5.9)(1.6,5.3)(2.2,5.1)(3,3.8)(3.7,3.6)(4.4,2.5)(5.2,2)(6,0.9)};
+\end{axis}
+\begin{axis}[at={(B.east)},anchor=west,xshift=1.3cm,nuage,width=5.6cm,height=4.3cm,xmin=0,xmax=7,ymin=0,ymax=7,
+  xtick=\empty,ytick=\empty,title={\small $r$ proche de 0}]
+  \addplot[points,mark size=1.7pt] coordinates {(1,3)(1.5,5.4)(2.2,1.3)(3,4.2)(3.6,6)(4.3,1.8)(5.1,4.9)(5.9,2.8)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{methode}
+\textbf{Interpréter \( r \)} (on utilise souvent la limite \( 0{,}87\approx\frac{\sqrt3}{2} \)) :
+\begin{itemize}[label=$\bullet$,nosep]
+  \item si \( 0{,}87\leq|r|<1 \), la corrélation est \textbf{forte} : la droite de régression est fiable ;
+  \item si \( |r|<0{,}87 \), la corrélation est \textbf{faible} : la droite ne permet pas de bonnes
+        prévisions ;
+  \item si \( |r|=1 \), tous les points sont exactement alignés ;
+  \item si \( r>0 \), \( X \) et \( Y \) varient dans le même sens ; si \( r<0 \), ils varient en sens
+        contraire.
+\end{itemize}
+\end{methode}
+
+\exemple Pour la série de l'activité, \( V(X)=2 \), \( V(Y)=10 \) et \( \cov=4{,}4 \).
+\[
+\begin{aligned}
+r &= \frac{4{,}4}{\sqrt{2\times10}}\\
+  &= \frac{4{,}4}{\sqrt{20}}\\
+  &\approx 0{,}98
+\end{aligned}
+\]
+\( r\geq0{,}87 \) : il y a une forte corrélation entre le temps de révision et la note. De plus \( r>0 \) :
+ils varient dans le même sens.
+
+\begin{attention}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Si on trouve \( r>1 \) ou \( r<-1 \), il y a une erreur de calcul.
+  \item Une forte corrélation ne prouve pas que \( X \) est la \textbf{cause} de \( Y \). Par exemple, les
+        ventes de glaces et de ventilateurs augmentent ensemble, mais la cause commune est la chaleur.
+\end{itemize}
+\end{attention}
+
+\exerciceapp On reprend la série de l'exercice d'application 1. Calculer le coefficient de corrélation
+\( r \) à 0,001 près, puis l'interpréter.
+
+\correction
+On a \( V(X)=8 \), \( V(Y)=54{,}4 \) et \( \cov=-20{,}8 \).
+\[
+\begin{aligned}
+r &= \frac{-20{,}8}{\sqrt{8\times54{,}4}}\\
+  &= \frac{-20{,}8}{\sqrt{435{,}2}}\\
+  &\approx -0{,}997
+\end{aligned}
+\]
+\( |r|\geq0{,}87 \) : la corrélation est très forte. Comme
+\( r<0 \), les ventes diminuent quand le prix augmente.
+
+%=========================================================
+\partie{V. Faire une prévision}
+%=========================================================
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On vérifie que la corrélation est \textbf{forte}.
+  \item \textbf{Pour prévoir \( y \)}, on remplace \( x \) par sa valeur dans \( y=ax+b \).
+  \item \textbf{Pour prévoir \( x \)}, on remplace \( y \) par sa valeur et on résout l'équation.
+  \item On vérifie que le résultat est \textbf{réaliste}, puis on répond par une phrase.
+\end{enumerate}
+\end{methode}
+
+\exemple Pour la série de l'activité, \( r\approx0{,}98 \) et \( y=2{,}2x+3{,}4 \).
+\begin{itemize}[label=$\bullet$]
+  \item \textbf{Quelle note prévoir pour 6 heures de révision ?}
+        \( y=2{,}2\times6+3{,}4=16{,}6 \). On peut prévoir une note d'environ 16,6 sur 20.
+  \item \textbf{Combien de temps faut-il réviser pour espérer 13 ?}
+\[
+\begin{aligned}
+2{,}2x+3{,}4 &= 13\\
+2{,}2x &= 9{,}6\\
+x &= \frac{9{,}6}{2{,}2}\\
+x &\approx 4{,}4
+\end{aligned}
+\]
+        Il faut réviser environ 4,4 heures, soit à peu près 4 h 20 min.
+\end{itemize}
+
+\begin{attention}
+Une prévision trop loin des données n'est pas fiable. Pour 8 heures de révision, la formule donne
+\( 2{,}2\times8+3{,}4=21 \), ce qui est impossible pour une note sur 20.
+\end{attention}
+
+\exerciceapp On reprend la droite \( y=-2{,}6x+35{,}6 \) de l'exercice d'application 2.
+\begin{enumerate}
+  \item Combien d'articles la commerçante peut-elle espérer vendre au prix de 700 F ?
+  \item Quel prix doit-elle choisir pour vendre environ 25 articles ?
+\end{enumerate}
+
+\correction
+La corrélation est très forte, donc on peut faire des prévisions.
+\begin{enumerate}
+  \item 700 F correspond à \( x=7 \), car \( x \) est en centaines de francs :
+        \( y=-2{,}6\times7+35{,}6=17{,}4 \). Elle peut espérer vendre environ 17 articles.
+  \item On résout \( y=25 \) :
+\[
+\begin{aligned}
+-2{,}6x+35{,}6 &= 25\\
+-2{,}6x &= -10{,}6\\
+x &= \frac{10{,}6}{2{,}6}\\
+x &\approx 4{,}08
+\end{aligned}
+\]
+        Elle doit choisir un prix d'environ 400 F.
+\end{enumerate}
+
+\exerciceapp \textbf{(exercice de synthèse)} Le tableau donne le nombre d'élèves inscrits en Terminale dans
+un lycée. L'année 2019 a le rang 1.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Année} & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\ \hline
+\textbf{Rang} \( x_i \) & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+\textbf{Effectif} \( y_i \) & 40 & 46 & 50 & 58 & 62 & 68 \\ \hline
+\end{tabular}
+\end{center}
+On donne \( \sum x_i^2=91 \), \( \sum y_i^2=18\,048 \) et \( \sum x_iy_i=1\,232 \).
+\begin{enumerate}
+  \item Calculer \( \mx \), \( \my \), \( V(X) \), \( V(Y) \) et \( \cov \).
+  \item Calculer \( r \) et l'interpréter.
+  \item Déterminer une équation de la droite de régression de \( Y \) en \( X \).
+  \item Quel effectif peut-on prévoir en 2028 ?
+  \item À partir de quelle année l'effectif devrait-il dépasser 100 élèves ?
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( n=6 \) ; \( \mx=\frac{21}{6}=3{,}5 \) ; \( \my=\frac{324}{6}=54 \).
+\[
+\begin{aligned}
+V(X) &= \frac{91}{6}-3{,}5^2\\
+     &\approx 2{,}917
+\end{aligned}
+\qquad
+\begin{aligned}
+V(Y) &= \frac{18\,048}{6}-54^2\\
+     &= 92
+\end{aligned}
+\qquad
+\begin{aligned}
+\cov &= \frac{1\,232}{6}-3{,}5\times54\\
+     &\approx 16{,}333
+\end{aligned}
+\]
+  \item \( r=\frac{16{,}333}{\sqrt{2{,}917\times92}}\approx0{,}997 \). La corrélation est très forte et
+        positive : l'effectif augmente régulièrement avec les années.
+  \item On calcule \( a \), puis \( b \) :
+\[
+\begin{aligned}
+a &= \frac{16{,}333}{2{,}917}\\
+  &\approx 5{,}6
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+b &= 54-5{,}6\times3{,}5\\
+  &= 34{,}4
+\end{aligned}
+\]
+        L'équation est \( y=5{,}6x+34{,}4 \).
+  \item 2028 a le rang \( 2028-2018=10 \) : \( y=5{,}6\times10+34{,}4=90{,}4 \). On peut prévoir environ
+        90 élèves.
+  \item On résout \( y>100 \) :
+\[
+\begin{aligned}
+5{,}6x+34{,}4>100 &\Leftrightarrow 5{,}6x>65{,}6\\
+                  &\Leftrightarrow x>\frac{65{,}6}{5{,}6}\approx11{,}7
+\end{aligned}
+\]
+        Le premier rang qui convient est 12, soit l'année \( 2018+12=2030 \).
+\end{enumerate}
+
+\begin{bilan}
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Point moyen} & \( G(\mx\,;\my) \) \\ \hline
+\textbf{Covariance} & \( \cov=\dfrac{\sum x_iy_i}{n}-\mx\times\my \) \\[5pt] \hline
+\textbf{Droite de \( Y \) en \( X \)} & \( y=ax+b \), \ \( a=\dfrac{\cov}{V(X)} \), \ \( b=\my-a\,\mx \) \\[5pt] \hline
+\textbf{Corrélation} & \( r=\dfrac{\cov}{\sqrt{V(X)\times V(Y)}} \) ; \ forte si \( |r|\geq0{,}87 \) \\[5pt] \hline
+\textbf{Prévision} & on remplace \( x \) (ou \( y \)) dans l'équation, si la corrélation est forte \\ \hline
+\end{tabular}
+\end{center}
+\end{bilan}
+
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice Pour une série double, on a trouvé \( \mx=8 \), \( \my=15 \), \( V(X)=4 \), \( V(Y)=25 \) et
+\( \cov=9 \).
+\begin{enumerate}
+  \item Calculer le coefficient de corrélation et l'interpréter.
+  \item Déterminer une équation de la droite de régression de \( Y \) en \( X \).
+  \item Estimer \( y \) pour \( x=10 \).
+\end{enumerate}
+
+\exercice Quatre élèves ont calculé le coefficient de corrélation de quatre séries. Interpréter chaque
+résultat, ou dire s'il est impossible.
+\begin{enumerate}
+  \item \( r=0{,}95 \)
+  \item \( r=-0{,}92 \)
+  \item \( r=0{,}12 \)
+  \item \( r=1{,}3 \)
+\end{enumerate}
+
+\exercice Une boutique note ses dépenses de publicité \( x_i \) (en dizaines de milliers de francs) et le
+nombre \( y_i \) de clients, en dizaines.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Publicité} \( x_i \) & 1 & 2 & 3 & 4 & 5 \\ \hline
+\textbf{Clients} \( y_i \) & 12 & 15 & 21 & 22 & 30 \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Représenter le nuage de points et placer le point moyen \( G \).
+  \item Déterminer une équation de la droite de régression de \( Y \) en \( X \), puis la tracer.
+  \item Calculer \( r \) à 0,01 près et l'interpréter.
+  \item Combien de clients peut-on prévoir pour une dépense de 60\,000 F ?
+\end{enumerate}
+
+\exercice On a relevé le numéro \( x_i \) du rang où 5 élèves sont assis et leur note \( y_i \) au dernier
+devoir.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Rang} \( x_i \) & 1 & 2 & 3 & 4 & 5 \\ \hline
+\textbf{Note} \( y_i \) & 12 & 8 & 14 & 9 & 12 \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Calculer \( V(X) \), \( V(Y) \) et \( \cov \).
+  \item Calculer \( r \). Peut-on utiliser la droite de régression pour prévoir la note d'un élève assis au
+        rang 6 ?
+\end{enumerate}
+
+%=========================================================
+% CORRIGÉ DES EXERCICES DE RENFORCEMENT : supprimer d'ici jusqu'à
+% \end{document} (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé des exercices de renforcement}}}
+\end{center}
+
+\souspartie{Exercice 1}
+\begin{enumerate}
+  \item On applique la formule :
+\[
+\begin{aligned}
+r &= \frac{9}{\sqrt{4\times25}}\\
+  &= \frac{9}{10}\\
+  &= 0{,}9
+\end{aligned}
+\]
+        \( 0{,}9\geq0{,}87 \) : la corrélation est forte et positive.
+  \item \( a=\frac94=2{,}25 \) et \( b=15-2{,}25\times8=-3 \). L'équation est \( y=2{,}25x-3 \).
+  \item \( y=2{,}25\times10-3=19{,}5 \).
+\end{enumerate}
+
+\souspartie{Exercice 2}
+\begin{enumerate}
+  \item Corrélation forte ; \( X \) et \( Y \) varient dans le même sens.
+  \item \( |r|=0{,}92\geq0{,}87 \) : corrélation forte ; \( X \) et \( Y \) varient en sens contraire.
+  \item Corrélation faible : la droite de régression ne permet pas de bonnes prévisions.
+  \item Impossible, car on a toujours \( -1\leq r\leq1 \). L'élève a fait une erreur de calcul.
+\end{enumerate}
+
+\souspartie{Exercice 3}
+\begin{enumerate}
+  \item \( \mx=\frac{15}{5}=3 \) et \( \my=\frac{100}{5}=20 \), donc \( G(3\,;20) \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[nuage,width=9.5cm,height=6cm,xmin=0,xmax=7,ymin=0,ymax=38,xtick distance=1,
+  ytick distance=5,xlabel={publicité (dizaines de milliers de F)},ylabel={clients (dizaines)}]
+  \addplot[droite,domain=0:6.8]{4.3*x+7.1};
+  \addplot[points] coordinates {(1,12)(2,15)(3,21)(4,22)(5,30)};
+  \addplot[only marks,mark=square*,mark size=2.6pt,myred] coordinates {(3,20)};
+  \node[myred,below right] at (axis cs:3,20) {$G$};
+  \node[myred,font=\small] at (axis cs:5.6,22) {$y=4{,}3x+7{,}1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+  \item \( \sum x_i^2=55 \) et \( \sum x_iy_i=12+30+63+88+150=343 \).
+\[
+\begin{aligned}
+V(X) &= \frac{55}{5}-3^2\\
+     &= 2
+\end{aligned}
+\qquad
+\begin{aligned}
+\cov &= \frac{343}{5}-3\times20\\
+     &= 68{,}6-60\\
+     &= 8{,}6
+\end{aligned}
+\qquad
+\begin{aligned}
+a &= \frac{8{,}6}{2}\\
+  &= 4{,}3
+\end{aligned}
+\qquad
+\begin{aligned}
+b &= 20-4{,}3\times3\\
+  &= 7{,}1
+\end{aligned}
+\]
+        L'équation est \( y=4{,}3x+7{,}1 \). La droite passe par \( G(3\,;20) \) et par
+        \( (0\,;7{,}1) \).
+  \item \( \sum y_i^2=2\,194 \), donc \( V(Y)=\frac{2\,194}{5}-20^2=38{,}8 \).
+\[
+\begin{aligned}
+r &= \frac{8{,}6}{\sqrt{2\times38{,}8}}\\
+  &\approx 0{,}98
+\end{aligned}
+\]
+        La corrélation est forte et positive.
+  \item 60\,000 F correspond à \( x=6 \) : \( y=4{,}3\times6+7{,}1=32{,}9 \). Les clients sont comptés en
+        dizaines : on peut prévoir environ 329 clients.
+\end{enumerate}
+
+\souspartie{Exercice 4}
+\begin{enumerate}
+  \item \( \mx=3 \) et \( \my=\frac{55}{5}=11 \). \( \sum x_i^2=55 \) ; \( \sum y_i^2=629 \) ;
+        \( \sum x_iy_i=166 \).
+\[
+\begin{aligned}
+V(X) &= \frac{55}{5}-3^2\\
+     &= 2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+V(Y) &= \frac{629}{5}-11^2\\
+     &= 4{,}8
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\cov &= \frac{166}{5}-3\times11\\
+     &= 0{,}2
+\end{aligned}
+\]
+  \item On calcule \( r \) :
+\[
+\begin{aligned}
+r &= \frac{0{,}2}{\sqrt{2\times4{,}8}}\\
+  &\approx 0{,}06
+\end{aligned}
+\]
+        \( r \) est proche de 0 : la corrélation est très faible. On ne peut donc pas utiliser la droite de
+        régression pour prévoir une note.
+\end{enumerate}
+
+\end{document}
