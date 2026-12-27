@@ -1,0 +1,726 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns,babel}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+\newif\ifcorrige
+\corrigetrue      % remplacer par \corrigefalse pour la version élève
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C3 : Second degré}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\et}{\quad\text{et}\quad}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\newtcolorbox{cadre}[3][breakable]{enhanced,#1,colback=#2!5,colframe=#2,
+  fonttitle=\bfseries,title={#3},boxrule=0.7pt,arc=2pt,before skip=8pt,after skip=8pt}
+\newenvironment{definition}{\begin{cadre}{vert}{Définition}}{\end{cadre}}
+\newenvironment{propriete}{\begin{cadre}{vert}{Propriété}}{\end{cadre}}
+\newenvironment{methode}{\begin{cadre}{orangec}{Méthode}}{\end{cadre}}
+\newenvironment{attention}{\begin{cadre}{red!75!black}{Attention}}{\end{cadre}}
+\newcounter{exo}
+\newenvironment{exercice}{\refstepcounter{exo}\begin{cadre}[unbreakable]{orangec}{Exercice d'application \theexo}}{\end{cadre}}
+\newcommand{\exemple}{\par\medskip\textbf{\textcolor{vert}{Exemple.}}\ }
+\newcommand{\cor}[1]{\par\Needspace{5\baselineskip}\medskip\textbf{\textcolor{orangec}{Exercice #1.}}\ }
+
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\LARGE\bfseries Chapitre 3 : Équations et inéquations\\ du second degré}\\[3pt]
+Durée : 12 heures
+\end{tcolorbox}
+
+\begin{cadre}{vert}{Objectifs : à la fin du chapitre, l'élève doit être capable de}
+\begin{enumerate}[nosep]
+\item connaître le vocabulaire : polynôme, degré, coefficients, racine d'un polynôme, équation du second degré, racines d'une équation, forme canonique, discriminant ;
+\item reconnaître une équation du second degré ;
+\item établir la forme canonique d'un trinôme du second degré ;
+\item traduire des situations simples de la vie courante par des équations du second degré ;
+\item calculer le discriminant d'un trinôme du second degré ;
+\item utiliser le discriminant pour résoudre une équation du second degré ;
+\item vérifier qu'un réel est un zéro d'un polynôme du second degré ;
+\item utiliser les égalités remarquables pour résoudre une équation du second degré sans calculer le discriminant ;
+\item reconnaître une inéquation du second degré ;
+\item résoudre une inéquation du second degré ;
+\item traduire des situations simples de la vie courante par des inéquations du second degré et les résoudre.
+\end{enumerate}
+\end{cadre}
+
+%=====================================================
+\section{Vocabulaire}
+
+\begin{cadre}[unbreakable]{orangec}{Activité}
+Un jardin rectangulaire a une aire de 40 m$^2$. Sa longueur dépasse sa largeur de 3 m. On note $x$ sa largeur en mètres.
+\begin{enumerate}[nosep]
+\item Exprimer la longueur, puis l'aire du jardin en fonction de $x$.
+\item Montrer que $x$ vérifie l'égalité $x^2+3x-40=0$.
+\item La largeur peut-elle être égale à 4 m ? à 5 m ?
+\end{enumerate}
+\end{cadre}
+
+\textbf{Réponses.} 1. La longueur est $x+3$ et l'aire est $x(x+3)$.\\
+2. $x(x+3)=40\Leftrightarrow x^2+3x-40=0$.\\
+3. $4^2+3\times4-40=-12\neq0$ : non pour 4 m. \quad $5^2+3\times5-40=0$ : oui pour 5 m.
+
+\subsection{Polynôme du second degré}
+
+\begin{definition}
+Un \textbf{polynôme du second degré} (ou \textbf{trinôme du second degré}) est une expression qui peut s'écrire
+\[P(x)=ax^2+bx+c \quad\text{avec } a\neq0.\]
+Les réels $a$, $b$ et $c$ sont ses \textbf{coefficients}. Son \textbf{degré} est $2$, le plus grand exposant de $x$.
+\end{definition}
+
+\Needspace{11\baselineskip}
+\exemple
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|}\hline
+Expression & Second degré ? & $a$ & $b$ & $c$\\\hline
+$2x^2-3x-2$ & oui & $2$ & $-3$ & $-2$\\\hline
+$-x^2+5$ & oui & $-1$ & $0$ & $5$\\\hline
+$x^2+4x$ & oui & $1$ & $4$ & $0$\\\hline
+$3x+2$ & non (degré $1$) & & &\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{Équation du second degré et racines}
+
+\begin{definition}
+Une \textbf{équation du second degré} est une équation qui peut s'écrire $ax^2+bx+c=0$ avec $a\neq0$.\\
+Un réel $\alpha$ est une \textbf{racine} (ou un \textbf{zéro}) du polynôme $P$ si $P(\alpha)=0$. Les racines de $P$ sont les solutions, appelées aussi \textbf{racines}, de l'équation $P(x)=0$.
+\end{definition}
+
+\begin{methode}
+Pour vérifier qu'un réel $\alpha$ est un zéro de $P$, on remplace $x$ par $\alpha$ et on calcule $P(\alpha)$. Si on trouve $0$, alors $\alpha$ est un zéro de $P$ ; sinon, il ne l'est pas.
+\end{methode}
+
+\exemple Soit $P(x)=2x^2-3x-2$. Les réels $2$ et $1$ sont-ils des zéros de $P$ ?
+\[\begin{aligned}
+P(2)&=2\times2^2-3\times2-2\\
+&=8-6-2\\
+&=0
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+P(1)&=2\times1^2-3\times1-2\\
+&=2-3-2\\
+&=-3
+\end{aligned}\]
+$2$ est un zéro de $P$, mais $1$ n'en est pas un car $P(1)\neq0$.
+
+\begin{attention}
+Avant de conclure, on développe et on met tout dans le même membre. Par exemple $x^2+3x=x^2-6$ n'est pas du second degré : les $x^2$ se simplifient et il reste $3x+6=0$.
+\end{attention}
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Parmi ces équations, lesquelles sont du second degré ? Donner alors $a$, $b$ et $c$.\\[2pt]
+a) $3x^2-x+4=0$ \quad b) $5x-1=0$ \quad c) $x^2=9$ \quad d) $(x+1)^2=x^2+3$
+\item Soit $P(x)=x^2-2x-3$. Les réels $-1$, $2$ et $3$ sont-ils des zéros de $P$ ?
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\section{Résoudre sans le discriminant}
+
+\begin{methode}
+On écrit l'équation sous la forme « $\ldots=0$ », puis on \textbf{factorise} avec un facteur commun ou une égalité remarquable :
+\[a^2+2ab+b^2=(a+b)^2\qquad a^2-2ab+b^2=(a-b)^2\qquad a^2-b^2=(a-b)(a+b)\]
+On conclut avec la règle du produit nul : $A\times B=0\Leftrightarrow A=0$ ou $B=0$.
+\end{methode}
+
+\exemple Résoudre dans $\R$ les équations suivantes.
+\[\begin{aligned}
+x^2-6x+9=0&\Leftrightarrow (x-3)^2=0\\
+&\Leftrightarrow x-3=0\\
+&\Leftrightarrow x=3
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+2x^2-5x=0&\Leftrightarrow x(2x-5)=0\\
+&\Leftrightarrow x=0 \ou 2x-5=0\\
+&\Leftrightarrow x=0 \ou x=\tfrac52
+\end{aligned}\]
+Donc $S=\{3\}$ pour la première et $S=\left\{0\,;\,\tfrac52\right\}$ pour la seconde.
+\[\begin{aligned}
+(x+1)^2-16=0&\Leftrightarrow (x+1)^2-4^2=0\\
+&\Leftrightarrow (x+1-4)(x+1+4)=0\\
+&\Leftrightarrow (x-3)(x+5)=0\\
+&\Leftrightarrow x=3 \ou x=-5
+\end{aligned}\]
+Donc $S=\{-5\,;\,3\}$.
+
+\begin{attention}
+L'équation $x^2+4=0$ n'a pas de solution dans $\R$ : elle équivaut à $x^2=-4$, or un carré n'est jamais négatif. Donc $S=\varnothing$.
+\end{attention}
+
+\begin{exercice}
+Résoudre dans $\R$ sans utiliser le discriminant :
+\begin{multicols}{2}
+\begin{enumerate}[label=\alph*),nosep]
+\item $x^2-25=0$
+\item $4x^2+12x+9=0$
+\item $(2x-1)^2-9=0$
+\item $3x^2+7x=0$
+\end{enumerate}
+\end{multicols}
+\end{exercice}
+
+%=====================================================
+\section{Forme canonique}
+
+\begin{propriete}
+Tout trinôme $ax^2+bx+c$ avec $a\neq0$ peut s'écrire sous la forme suivante, appelée \textbf{forme canonique} :
+\[ax^2+bx+c=a\left[\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a^2}\right]\]
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On met $a$ en facteur.
+\item On écrit $x^2+px$ comme le début d'un carré : $x^2+px=\left(x+\dfrac p2\right)^2-\left(\dfrac p2\right)^2$.
+\item On réduit les nombres.
+\end{enumerate}
+\end{methode}
+
+\Needspace{11\baselineskip}
+\exemple Établir la forme canonique de $A(x)=x^2+6x+5$ et de $B(x)=2x^2-4x-6$, puis factoriser $B(x)$.
+\[\begin{aligned}
+A(x)&=x^2+6x+5\\
+&=(x+3)^2-3^2+5\\
+&=(x+3)^2-4
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+B(x)&=2\left[x^2-2x-3\right]\\
+&=2\left[(x-1)^2-1^2-3\right]\\
+&=2\left[(x-1)^2-4\right]
+\end{aligned}\]
+On factorise $B(x)$ avec $a^2-b^2=(a-b)(a+b)$ :
+\[\begin{aligned}
+B(x)&=2\left[(x-1)^2-2^2\right]\\
+&=2(x-1-2)(x-1+2)\\
+&=2(x-3)(x+1)
+\end{aligned}\]
+
+\begin{exercice}
+Établir la forme canonique, puis factoriser :\quad
+$C(x)=x^2-8x+7$ \quad et \quad $D(x)=2x^2+12x+10$.
+\end{exercice}
+
+%=====================================================
+\section{Résoudre avec le discriminant}
+
+\begin{definition}
+Le \textbf{discriminant} du trinôme $ax^2+bx+c$ (avec $a\neq0$) est le réel \ $\Delta=b^2-4ac$.
+\end{definition}
+
+La forme canonique s'écrit alors $a\left[\left(x+\dfrac{b}{2a}\right)^2-\dfrac{\Delta}{4a^2}\right]$. C'est donc le signe de $\Delta$ qui indique si on peut factoriser.
+
+\begin{propriete}
+\renewcommand{\arraystretch}{1.9}
+\begin{center}
+\begin{tabular}{|c|c|c|}\hline
+Signe de $\Delta$ & Solutions de $ax^2+bx+c=0$ & Factorisation de $ax^2+bx+c$\\\hline
+$\Delta>0$ & $x_1=\dfrac{-b-\sqrt\Delta}{2a}$ \ et \ $x_2=\dfrac{-b+\sqrt\Delta}{2a}$ & $a(x-x_1)(x-x_2)$\\[5pt]\hline
+$\Delta=0$ & une seule solution (double) : $x_0=-\dfrac{b}{2a}$ & $a(x-x_0)^2$\\[3pt]\hline
+$\Delta<0$ & aucune solution dans $\R$ & pas de factorisation\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\begin{methode}
+On repère $a$, $b$ et $c$ \textbf{avec leur signe}, on calcule $\Delta$, on regarde son signe, puis on applique les formules.
+\end{methode}
+
+\Needspace{20\baselineskip}
+\exemple Résoudre dans $\R$ :\quad a) $2x^2-3x-2=0$ \quad b) $4x^2-4x+1=0$ \quad c) $x^2+x+1=0$.
+
+\textbf{a)} $a=2$, $b=-3$ et $c=-2$.
+\[\begin{aligned}
+\Delta&=(-3)^2-4\times2\times(-2)\\
+&=9+16\\
+&=25
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_1&=\frac{3-\sqrt{25}}{2\times2}\\
+&=\frac{3-5}{4}\\
+&=-\frac12
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_2&=\frac{3+\sqrt{25}}{2\times2}\\
+&=\frac{3+5}{4}\\
+&=2
+\end{aligned}\]
+$\Delta>0$ : il y a deux solutions, $S=\left\{-\tfrac12\,;\,2\right\}$.
+
+\Needspace{12\baselineskip}
+\textbf{b)} $a=4$, $b=-4$, $c=1$. \hspace{0.2\linewidth} \textbf{c)} $a=1$, $b=1$, $c=1$.
+\[\begin{aligned}
+\Delta&=(-4)^2-4\times4\times1\\
+&=0\\
+x_0&=\frac{4}{2\times4}\\
+&=\frac12
+\end{aligned}
+\hspace{0.24\linewidth}
+\begin{aligned}
+\Delta&=1^2-4\times1\times1\\
+&=-3\\
+\Delta&<0
+\end{aligned}\]
+b) $\Delta=0$ : une seule solution, $S=\left\{\tfrac12\right\}$. \qquad c) $\Delta<0$ : aucune solution, $S=\varnothing$.
+
+\begin{attention}
+Si $b=-3$, alors $-b=3$ et $b^2=(-3)^2=9$ : le carré est toujours positif.
+\end{attention}
+
+\begin{exercice}
+Calculer le discriminant, puis résoudre dans $\R$ :
+\begin{multicols}{2}
+\begin{enumerate}[label=\alph*),nosep]
+\item $x^2-5x+6=0$
+\item $9x^2+6x+1=0$
+\item $2x^2-x+3=0$
+\item $-x^2+2x+8=0$
+\end{enumerate}
+\end{multicols}
+\end{exercice}
+
+%=====================================================
+\section{Problèmes conduisant à une équation du second degré}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item \textbf{Choix de l'inconnue} : on précise les valeurs possibles.
+\item \textbf{Mise en équation}, puis écriture sous la forme $ax^2+bx+c=0$.
+\item \textbf{Résolution}.
+\item \textbf{Conclusion} : on garde seulement les solutions qui ont un sens dans le problème.
+\end{enumerate}
+\end{methode}
+
+\Needspace{13\baselineskip}
+\exemple Reprenons le jardin de l'activité : calculer ses dimensions.
+
+\emph{Choix de l'inconnue :} soit $x$ la largeur en mètres, avec $x>0$.\\
+\emph{Mise en équation :} $x(x+3)=40\Leftrightarrow x^2+3x-40=0$.\\
+\emph{Résolution :}
+\[\begin{aligned}
+\Delta&=3^2-4\times1\times(-40)\\
+&=169
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_1&=\frac{-3-13}{2}\\
+&=-8
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_2&=\frac{-3+13}{2}\\
+&=5
+\end{aligned}\]
+\emph{Conclusion :} une largeur est positive, donc on rejette $-8$. La largeur est 5 m et la longueur $5+3=8$~m.\\
+\emph{Vérification :} $5\times8=40$.
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Trouver deux entiers naturels consécutifs dont le produit est 156.
+\item Un champ est carré. Si on augmente un côté de 4 m et l'autre de 2 m, on obtient un rectangle de 120 m$^2$. Calculer le côté du champ.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\section{Inéquations du second degré}
+
+\begin{definition}
+Une \textbf{inéquation du second degré} est une inéquation qui peut s'écrire sous l'une des formes suivantes, avec $a\neq0$ :
+\[ax^2+bx+c<0\qquad ax^2+bx+c\le0\qquad ax^2+bx+c>0\qquad ax^2+bx+c\ge0\]
+\end{definition}
+
+\begin{propriete}
+\textbf{Signe du trinôme} $ax^2+bx+c$
+\begin{itemize}[nosep]
+\item Si $\Delta>0$ (avec $x_1<x_2$) :
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|lcccccr|}\hline
+$x$ & $-\infty$ & & $x_1$ & & $x_2$ & & $+\infty$\\\hline
+$ax^2+bx+c$ & & signe de $a$ & $0$ & signe de $-a$ & $0$ & signe de $a$ &\\\hline
+\end{tabular}
+\end{center}
+\begin{itemize}[nosep]
+\item Si $\Delta=0$ : le trinôme est du signe de $a$, sauf en $x_0$ où il est nul.
+\item Si $\Delta<0$ : le trinôme est toujours du signe de $a$.
+\end{itemize}
+\textbf{À retenir :} le trinôme est du signe de $a$, \textbf{sauf entre les racines} quand elles existent.
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On écrit l'inéquation avec $0$ dans le second membre.
+\item On calcule $\Delta$ et les racines éventuelles du trinôme.
+\item On dresse le tableau de signes.
+\item On lit l'ensemble des solutions. Avec $\le$ ou $\ge$ on prend les racines, avec $<$ ou $>$ on ne les prend pas.
+\end{enumerate}
+\end{methode}
+
+\Needspace{11\baselineskip}
+\exemple Résoudre dans $\R$ : $x^2-x-6<0$.
+\[\begin{aligned}
+\Delta&=(-1)^2-4\times1\times(-6)\\
+&=25
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_1&=\frac{1-5}{2}\\
+&=-2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_2&=\frac{1+5}{2}\\
+&=3
+\end{aligned}\]
+Ici $a=1>0$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+$\begin{array}{|c|lcccccr|}\hline
+x & -\infty & & -2 & & 3 & & +\infty\\\hline
+x^2-x-6 & & + & 0 & - & 0 & + &\\\hline
+\end{array}$
+\end{center}
+On cherche où le trinôme est strictement négatif, donc $S=\,]{-}2\,;\,3[$.
+
+\Needspace{12\baselineskip}
+\exemple Résoudre dans $\R$ : $-2x^2+3x+2\ge0$.
+\[\begin{aligned}
+\Delta&=3^2-4\times(-2)\times2\\
+&=25
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_1&=\frac{-3+5}{2\times(-2)}\\
+&=-\frac12
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_2&=\frac{-3-5}{2\times(-2)}\\
+&=2
+\end{aligned}\]
+Ici $a=-2<0$ (on range les racines dans l'ordre croissant) :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+$\begin{array}{|c|lcccccr|}\hline
+x & -\infty & & -\frac12 & & 2 & & +\infty\\\hline
+-2x^2+3x+2 & & - & 0 & + & 0 & - &\\\hline
+\end{array}$
+\end{center}
+On cherche où le trinôme est positif ou nul, donc $S=\left[-\tfrac12\,;\,2\right]$.
+
+\Needspace{7\baselineskip}
+\exemple \textbf{Cas où $\Delta\le0$.}
+\begin{itemize}[nosep]
+\item $x^2+x+1$ : $\Delta=-3<0$ et $a=1>0$, donc le trinôme est toujours strictement positif.\\
+$x^2+x+1>0$ a pour solutions $S=\R$ ; \quad $x^2+x+1\le0$ a pour solutions $S=\varnothing$.
+\item $4x^2-4x+1$ : $\Delta=0$, $x_0=\tfrac12$ et $a=4>0$, donc le trinôme est positif et nul seulement en $\tfrac12$.\\
+$4x^2-4x+1>0$ a pour solutions $S=\R\setminus\left\{\tfrac12\right\}$ ; \quad $4x^2-4x+1\le0$ a pour solutions $S=\left\{\tfrac12\right\}$.
+\end{itemize}
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Parmi ces inéquations, lesquelles sont du second degré ?\\[2pt]
+a) $x^2-3x\le1$ \quad b) $2x+5>0$ \quad c) $x(x-4)<x^2+1$
+\item Résoudre dans $\R$ (on pourra utiliser les résultats de l'exercice 4) :\\[2pt]
+a) $x^2-5x+6\ge0$ \quad b) $-x^2+2x+8>0$ \quad c) $9x^2+6x+1\le0$ \quad d) $2x^2-x+3<0$
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{24\baselineskip}
+\section{Problèmes conduisant à une inéquation du second degré}
+
+\exemple Un éleveur dispose de 40 m de grillage pour clôturer un enclos rectangulaire. Il veut une aire d'au moins 75 m$^2$. Quelles longueurs peut-il choisir pour un côté ?
+
+\emph{Choix de l'inconnue :} soit $x$ la longueur d'un côté en mètres. Le demi-périmètre est 20 m, donc l'autre côté mesure $20-x$, avec $0<x<20$.\\
+\emph{Mise en inéquation :}
+\[\begin{aligned}
+x(20-x)\ge75&\Leftrightarrow 20x-x^2\ge75\\
+&\Leftrightarrow -x^2+20x-75\ge0
+\end{aligned}\]
+\emph{Résolution :}
+\[\begin{aligned}
+\Delta&=20^2-4\times(-1)\times(-75)\\
+&=100
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_1&=\frac{-20+10}{-2}\\
+&=5
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+x_2&=\frac{-20-10}{-2}\\
+&=15
+\end{aligned}\]
+$a=-1<0$, donc le trinôme est positif ou nul entre les racines : $5\le x\le15$, et ces valeurs vérifient $0<x<20$.\\
+\emph{Conclusion :} le côté doit mesurer entre 5 m et 15 m.\\
+\emph{Contrôle :} pour $x=10$, l'aire est $10\times10=100\ge75$ ; pour $x=4$, elle est $4\times16=64<75$.
+
+\begin{exercice}
+Une couturière fabrique $x$ sacs par mois, avec $0\le x\le60$. Son bénéfice, en centaines de francs, est $B(x)=-x^2+50x-400$.
+\begin{enumerate}[nosep]
+\item Combien de sacs doit-elle fabriquer pour que son bénéfice soit strictement positif ?
+\item Combien de sacs doit-elle fabriquer pour gagner au moins 20\,000 F ?
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\ifcorrige
+\newpage
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Correction des exercices d'application}
+\end{tcolorbox}
+
+\cor{1}
+\begin{enumerate}
+\item a) Oui : $a=3$, $b=-1$, $c=4$. \qquad b) Non : degré $1$.\\
+c) Oui : $x^2-9=0$, donc $a=1$, $b=0$, $c=-9$.\\
+d) Non : $x^2+2x+1=x^2+3\Leftrightarrow 2x-2=0$, équation du premier degré.
+\item
+$\begin{aligned}[t]
+P(-1)&=(-1)^2-2\times(-1)-3\\
+&=1+2-3\\
+&=0
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+P(2)&=2^2-2\times2-3\\
+&=4-4-3\\
+&=-3
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+P(3)&=3^2-2\times3-3\\
+&=9-6-3\\
+&=0
+\end{aligned}$\\[4pt]
+$-1$ et $3$ sont des zéros de $P$ ; $2$ n'en est pas un.
+\end{enumerate}
+
+\cor{2}
+\[\begin{aligned}
+\text{a) }x^2-25=0&\Leftrightarrow (x-5)(x+5)=0\\
+&\Leftrightarrow x=5 \ou x=-5
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\text{b) }4x^2+12x+9=0&\Leftrightarrow (2x+3)^2=0\\
+&\Leftrightarrow x=-\tfrac32
+\end{aligned}\]
+\[\begin{aligned}
+\text{c) }(2x-1)^2-9=0&\Leftrightarrow (2x-1-3)(2x-1+3)=0\\
+&\Leftrightarrow (2x-4)(2x+2)=0\\
+&\Leftrightarrow x=2 \ou x=-1
+\end{aligned}
+\qquad
+\begin{aligned}
+\text{d) }3x^2+7x=0&\Leftrightarrow x(3x+7)=0\\
+&\Leftrightarrow x=0 \ou x=-\tfrac73
+\end{aligned}\]
+a) $S=\{-5\,;\,5\}$ \quad b) $S=\left\{-\tfrac32\right\}$ \quad c) $S=\{-1\,;\,2\}$ \quad d) $S=\left\{-\tfrac73\,;\,0\right\}$
+
+\cor{3}
+\[\begin{aligned}
+C(x)&=x^2-8x+7\\
+&=(x-4)^2-16+7\\
+&=(x-4)^2-9\\
+&=(x-4-3)(x-4+3)\\
+&=(x-7)(x-1)
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+D(x)&=2\left[x^2+6x+5\right]\\
+&=2\left[(x+3)^2-9+5\right]\\
+&=2\left[(x+3)^2-4\right]\\
+&=2(x+3-2)(x+3+2)\\
+&=2(x+1)(x+5)
+\end{aligned}\]
+Formes canoniques : $C(x)=(x-4)^2-9$ et $D(x)=2\left[(x+3)^2-4\right]$.
+
+\cor{4}
+\begin{enumerate}[label=\alph*)]
+\item $\begin{aligned}[t]
+\Delta&=(-5)^2-4\times1\times6\\
+&=1
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_1&=\frac{5-1}{2}\\
+&=2
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_2&=\frac{5+1}{2}\\
+&=3
+\end{aligned}$ \qquad donc $S=\{2\,;\,3\}$.
+\item $\begin{aligned}[t]
+\Delta&=6^2-4\times9\times1\\
+&=0
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_0&=\frac{-6}{2\times9}\\
+&=-\frac13
+\end{aligned}$ \qquad donc $S=\left\{-\tfrac13\right\}$.
+\item $\begin{aligned}[t]
+\Delta&=(-1)^2-4\times2\times3\\
+&=-23
+\end{aligned}$ \qquad $\Delta<0$, donc $S=\varnothing$.
+\item $\begin{aligned}[t]
+\Delta&=2^2-4\times(-1)\times8\\
+&=36
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_1&=\frac{-2+6}{-2}\\
+&=-2
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_2&=\frac{-2-6}{-2}\\
+&=4
+\end{aligned}$ \qquad donc $S=\{-2\,;\,4\}$.
+\end{enumerate}
+
+\cor{5}
+\begin{enumerate}
+\item Soit $x$ le plus petit des deux entiers ($x\ge0$). Le suivant est $x+1$ et $x(x+1)=156\Leftrightarrow x^2+x-156=0$.\\[4pt]
+$\begin{aligned}[t]
+\Delta&=1^2-4\times1\times(-156)\\
+&=625
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_1&=\frac{-1-25}{2}\\
+&=-13
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_2&=\frac{-1+25}{2}\\
+&=12
+\end{aligned}$\\[4pt]
+On rejette $-13$ car $x\ge0$. Les deux entiers sont 12 et 13. Vérification : $12\times13=156$.
+\item Soit $x$ le côté du champ en mètres ($x>0$).\\[4pt]
+$\begin{aligned}[t]
+(x+4)(x+2)=120&\Leftrightarrow x^2+6x+8=120\\
+&\Leftrightarrow x^2+6x-112=0
+\end{aligned}$\\[4pt]
+$\begin{aligned}[t]
+\Delta&=6^2-4\times1\times(-112)\\
+&=484
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_1&=\frac{-6-22}{2}\\
+&=-14
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_2&=\frac{-6+22}{2}\\
+&=8
+\end{aligned}$\\[4pt]
+On rejette $-14$ car $x>0$. Le côté du champ mesure 8 m. Vérification : $12\times10=120$.
+\end{enumerate}
+
+\cor{6}
+\begin{enumerate}
+\item a) Oui : $x^2-3x-1\le0$. \qquad b) Non : premier degré.\\
+c) Non : $x^2-4x<x^2+1\Leftrightarrow -4x-1<0$, inéquation du premier degré.
+\item
+\begin{enumerate}[label=\alph*)]
+\item Racines $2$ et $3$ ; $a=1>0$.\qquad
+\renewcommand{\arraystretch}{1.3}
+$\begin{array}{|c|lcccccr|}\hline
+x & -\infty & & 2 & & 3 & & +\infty\\\hline
+x^2-5x+6 & & + & 0 & - & 0 & + &\\\hline
+\end{array}$\\[4pt]
+Donc $S=\,]{-}\infty\,;\,2]\cup[3\,;\,+\infty[$.
+\item Racines $-2$ et $4$ ; $a=-1<0$.\quad
+\renewcommand{\arraystretch}{1.3}
+$\begin{array}{|c|lcccccr|}\hline
+x & -\infty & & -2 & & 4 & & +\infty\\\hline
+-x^2+2x+8 & & - & 0 & + & 0 & - &\\\hline
+\end{array}$\\[4pt]
+Donc $S=\,]{-}2\,;\,4[$.
+\item $\Delta=0$, $x_0=-\tfrac13$ et $a=9>0$ : le trinôme est positif et nul seulement en $-\tfrac13$, donc $S=\left\{-\tfrac13\right\}$.
+\item $\Delta=-23<0$ et $a=2>0$ : le trinôme est toujours strictement positif, donc $S=\varnothing$.
+\end{enumerate}
+\end{enumerate}
+
+\Needspace{10\baselineskip}
+\cor{7}
+\begin{enumerate}
+\item On résout $-x^2+50x-400>0$.\\[4pt]
+$\begin{aligned}[t]
+\Delta&=50^2-4\times(-1)\times(-400)\\
+&=900
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_1&=\frac{-50+30}{-2}\\
+&=10
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_2&=\frac{-50-30}{-2}\\
+&=40
+\end{aligned}$\\[4pt]
+$a=-1<0$, donc le trinôme est strictement positif pour $10<x<40$. Comme $x$ est entier, elle doit fabriquer entre 11 et 39 sacs.
+\item 20\,000 F font 200 centaines de francs.\\[4pt]
+$\begin{aligned}[t]
+B(x)\ge200&\Leftrightarrow -x^2+50x-400\ge200\\
+&\Leftrightarrow -x^2+50x-600\ge0
+\end{aligned}$\\[4pt]
+$\begin{aligned}[t]
+\Delta&=50^2-4\times(-1)\times(-600)\\
+&=100
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_1&=\frac{-50+10}{-2}\\
+&=20
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+x_2&=\frac{-50-10}{-2}\\
+&=30
+\end{aligned}$\\[4pt]
+$a=-1<0$, donc $20\le x\le30$ : elle doit fabriquer entre 20 et 30 sacs.
+\end{enumerate}
+\fi
+
+\end{document}
