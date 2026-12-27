@@ -1,0 +1,430 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, DESSINS ==============
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{arrows.meta}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{definition}{breakable,colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=Définition}
+\newtcolorbox{methode}{breakable,colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{breakable,colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{breakable,colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Composition des applications}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin de la leçon, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item reconnaître \( (g \circ f)(x) \) ;
+  \item calculer \( (g \circ f)(x) \).
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Calcul dans \( \R \) : développer, réduire, identités remarquables.
+  \item Notion de fonction : image, antécédent, ensemble de définition.
+\end{itemize}
+
+\section*{Durée et supports didactiques}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Durée : 2 heures.
+  \item Collection Dimathème, Terminale \( A_2/A_3 \).
+\end{itemize}
+
+\section*{Activité d'introduction}
+Un commerçant accorde une remise de 10\,\% sur un article, puis ajoute
+500 F de frais de livraison. On note \( x \) le prix de départ, en francs.
+\begin{enumerate}
+  \item L'article coûte 2\,000 F. Calculer le prix après la remise, puis le prix à payer.
+  \item La remise est donnée par \( f(x) = 0{,}9x \) et la livraison par
+        \( g(x) = x + 500 \). Exprimer le prix à payer en fonction de \( x \).
+  \item Le commerçant ajoute maintenant la livraison \textbf{avant} de faire la
+        remise. Le client paie-t-il le même prix ?
+\end{enumerate}
+
+%=========================================================
+\partie{I. Reconnaître \( (g \circ f)(x) \)}
+%=========================================================
+
+\souspartie{1. Définition}
+\begin{definition}
+Soient \( f \) et \( g \) deux fonctions. La \textbf{composée de \( f \) par \( g \)},
+notée \( g \circ f \) (on lit \og \( g \) rond \( f \) \fg{}), est la fonction définie par :
+\[ (g \circ f)(x) = g\big(f(x)\big). \]
+\end{definition}
+
+On applique \textbf{d'abord} \( f \), \textbf{puis} \( g \) :
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=3mm]},
+  b/.style={draw=myblue,fill=blue!5,rounded corners,minimum height=1cm,minimum width=1.8cm}]
+  \node[b] (x) at (0,0) {\( x \)};
+  \node[b] (y) at (4.5,0) {\( f(x) \)};
+  \node[b] (z) at (9,0) {\( g\big(f(x)\big) \)};
+  \draw[->,thick] (x) -- node[above]{\( f \)} (y);
+  \draw[->,thick] (y) -- node[above]{\( g \)} (z);
+  \draw[->,thick,myred] (x.south) to[bend right=18] node[below]{\( g \circ f \)} (z.south);
+\end{tikzpicture}
+\end{center}
+
+\begin{attention}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Dans l'écriture \( g \circ f \), la fonction appliquée en premier est
+        celle de \textbf{droite}, la plus proche de \( x \).
+  \item \( (g \circ f)(x) \) existe si \( f(x) \) existe et si \( f(x) \)
+        appartient à l'ensemble de définition de \( g \).
+\end{itemize}
+\end{attention}
+
+\souspartie{2. Retrouver les deux fonctions}
+\begin{methode}
+Pour écrire \( h \) sous la forme \( g \circ f \), on se demande quels calculs on fait
+à partir de \( x \) :
+\begin{itemize}[label=$\bullet$,nosep]
+  \item le \textbf{premier} calcul donne \( f \) ;
+  \item le calcul fait \textbf{ensuite} sur le résultat donne \( g \).
+\end{itemize}
+\end{methode}
+
+\exemple Soit \( h(x) = (2x+1)^2 \).
+
+On calcule d'abord \( 2x+1 \), puis on élève le résultat au carré :
+\[ x \;\longmapsto\; 2x+1 \;\longmapsto\; (2x+1)^2 \]
+Donc \( h = g \circ f \) avec \( f(x) = 2x+1 \) et \( g(x) = x^2 \).
+
+\exemple Soit \( h(x) = \sqrt{x-3} \), définie pour \( x \geq 3 \).
+
+On calcule d'abord \( x-3 \), puis on prend la racine carrée :
+\[ x \;\longmapsto\; x-3 \;\longmapsto\; \sqrt{x-3} \]
+Donc \( h = g \circ f \) avec \( f(x) = x-3 \) et \( g(x) = \sqrt{x} \).
+
+\souspartie{3. Distinguer \( g \circ f \) et \( f \circ g \)}
+\exemple On garde \( f(x) = 2x+1 \) et \( g(x) = x^2 \).
+\begin{itemize}[label=$\bullet$]
+  \item \( (2x+1)^2 \) : on applique \( f \), puis \( g \). C'est \( (g \circ f)(x) \).
+  \item \( 2x^2+1 \) : on applique \( g \), puis \( f \). C'est \( (f \circ g)(x) \).
+\end{itemize}
+
+\exerciceapp
+\begin{enumerate}
+  \item Écrire chaque fonction sous la forme \( g \circ f \) en précisant \( f \) et \( g \) :
+  \begin{enumerate}
+    \item \( h(x) = (x-5)^2 \)
+    \item \( h(x) = \frac{1}{x+4} \), avec \( x \neq -4 \)
+  \end{enumerate}
+  \item On donne \( f(x) = x+3 \) et \( g(x) = x^2 \).
+        L'expression \( x^2+3 \) est-elle \( (g \circ f)(x) \) ou \( (f \circ g)(x) \) ?
+\end{enumerate}
+
+%=========================================================
+\partie{II. Calculer \( (g \circ f)(x) \)}
+%=========================================================
+
+\souspartie{1. Calculer l'image d'un nombre}
+\exemple Soit \( f(x) = 2x+1 \) et \( g(x) = 3x-4 \). Calculons \( (g \circ f)(2) \).
+
+On calcule d'abord \( f(2) = 2 \times 2 + 1 = 5 \). Ensuite :
+\[
+\begin{aligned}
+(g \circ f)(2) &= g\big(f(2)\big)\\
+               &= g(5)\\
+               &= 3 \times 5 - 4\\
+               &= 11
+\end{aligned}
+\]
+
+\souspartie{2. Calculer l'expression de \( (g \circ f)(x) \)}
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On écrit \( (g \circ f)(x) = g\big(f(x)\big) \).
+  \item Dans l'expression de \( g \), on remplace \( x \) par \( f(x) \),
+        \textbf{entre parenthèses}.
+  \item On développe et on réduit.
+\end{enumerate}
+\end{methode}
+
+\exemple Avec \( f(x) = 2x+1 \) et \( g(x) = 3x-4 \) :
+\[
+\begin{aligned}
+(g \circ f)(x) &= g\big(f(x)\big)\\
+               &= g(2x+1)\\
+               &= 3(2x+1)-4\\
+               &= 6x+3-4\\
+               &= 6x-1
+\end{aligned}
+\]
+\textbf{Vérification :} pour \( x = 2 \), on a \( 6 \times 2 - 1 = 11 \).
+On retrouve le résultat de l'exemple précédent.
+
+\exemple Avec \( f(x) = x-2 \) et \( g(x) = \frac{1}{x} \), où \( x \neq 0 \) pour \( g \) :
+\[
+\begin{aligned}
+(g \circ f)(x) &= g\big(f(x)\big)\\
+               &= g(x-2)\\[4pt]
+               &= \frac{1}{x-2}
+\end{aligned}
+\]
+Il faut \( x-2 \neq 0 \), c'est-à-dire \( x \neq 2 \).
+Donc \( g \circ f \) est définie sur \( \R \setminus \{2\} \).
+
+\exemple Avec \( f(x) = x^2 \), définie sur \( \R \), et \( g(x) = \sqrt{x} \),
+définie sur \( [0\,;+\infty[ \) :
+\[
+\begin{aligned}
+(g \circ f)(x) &= g\big(f(x)\big)\\
+               &= g(x^2)\\
+               &= \sqrt{x^2}\\
+               &= |x|
+\end{aligned}
+\]
+Comme \( x^2 \geq 0 \) pour tout réel \( x \), \( g \circ f \) est définie sur \( \R \).
+Le résultat est \( |x| \) et non \( x \) : par exemple,
+\( \sqrt{(-3)^2} = \sqrt{9} = 3 \).
+
+\souspartie{3. Comparer \( g \circ f \) et \( f \circ g \)}
+\exemple Reprenons \( f(x) = 2x+1 \) et \( g(x) = 3x-4 \) :
+\[
+\begin{aligned}
+(f \circ g)(x) &= f\big(g(x)\big)\\
+               &= f(3x-4)\\
+               &= 2(3x-4)+1\\
+               &= 6x-8+1\\
+               &= 6x-7
+\end{aligned}
+\]
+Or \( (g \circ f)(x) = 6x-1 \). Les deux résultats sont différents.
+
+\begin{attention}
+En général, \( g \circ f \neq f \circ g \) : la composition \textbf{n'est pas commutative}.
+\end{attention}
+
+\exerciceapp Soit \( f(x) = \frac{1}{x} \), avec \( x \neq 0 \), et \( g(x) = 2x+3 \).
+\begin{enumerate}
+  \item Calculer \( (g \circ f)(1) \) et \( (f \circ g)(1) \).
+  \item Calculer \( (g \circ f)(x) \) pour \( x \neq 0 \).
+  \item Calculer \( (f \circ g)(x) \) pour \( x \neq -\frac{3}{2} \).
+\end{enumerate}
+
+\begin{bilan}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \( (g \circ f)(x) = g\big(f(x)\big) \) : on applique \( f \), puis \( g \).
+  \item Pour \textbf{reconnaître} une composée, on cherche le premier calcul fait
+        sur \( x \) (c'est \( f \)), puis le suivant (c'est \( g \)).
+  \item Pour \textbf{calculer} \( (g \circ f)(x) \), on remplace \( x \) par
+        \( f(x) \) dans l'expression de \( g \).
+  \item En général, \( g \circ f \neq f \circ g \).
+\end{itemize}
+\end{bilan}
+
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice On donne \( f(x) = x^2 \) et \( g(x) = x+4 \).
+Dire si chaque expression est \( (g \circ f)(x) \) ou \( (f \circ g)(x) \) :
+\begin{enumerate}
+  \item \( (x+4)^2 \)
+  \item \( x^2+4 \)
+\end{enumerate}
+
+\exercice Soit \( f(x) = x-5 \) et \( g(x) = x^2+1 \).
+\begin{enumerate}
+  \item Calculer \( (g \circ f)(2) \) et \( (f \circ g)(2) \).
+  \item Calculer \( (g \circ f)(x) \) et \( (f \circ g)(x) \).
+\end{enumerate}
+
+\exercice Choisir la bonne réponse et justifier.
+
+Soit \( f(x) = 2x^2+1 \) et \( g(x) = \frac{x-2}{x+1} \), avec \( x \neq -1 \) pour \( g \). On a :
+\begin{enumerate}[label=\textbf{\alph*.}]
+  \item \( (g \circ f)(0) = 9 \)
+  \item \( (g \circ f)(x) = 2\left(\frac{x-2}{x+1}\right)^2+1 \)
+  \item \( (g \circ f)(x) = \frac{2x^2-1}{2(x^2+1)} \)
+\end{enumerate}
+
+\exercice \textit{(pour aller plus loin)}
+Soit \( f(x) = \frac{x+1}{x-1} \), avec \( x \neq 1 \), et \( g(x) = \frac{1}{x} \),
+avec \( x \neq 0 \).
+
+Calculer \( (g \circ f)(x) \) et \( (f \circ g)(x) \), en précisant les ensembles de définition.
+
+%=========================================================
+% CORRIGÉ : supprimer d'ici jusqu'à \end{document}
+% (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\setlength{\jot}{9pt} % espace entre les lignes de calcul
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé (version professeur)}}}
+\end{center}
+
+\souspartie{Activité d'introduction}
+\begin{enumerate}
+  \item Après la remise : \( 0{,}9 \times 2\,000 = 1\,800 \) F.
+        Prix à payer : \( 1\,800 + 500 = 2\,300 \) F.
+  \item Le prix à payer est \( g\big(f(x)\big) = 0{,}9x + 500 \).
+  \item On calcule maintenant \( f\big(g(x)\big) \) :
+\[
+\begin{aligned}
+f\big(g(x)\big) &= 0{,}9(x+500)\\
+                &= 0{,}9x+450
+\end{aligned}
+\]
+        Non : le client paie 50 F de moins (2\,250 F pour un article à 2\,000 F).
+        L'ordre des opérations compte.
+\end{enumerate}
+
+\souspartie{Exercice d'application 1}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item \( f(x) = x-5 \) et \( g(x) = x^2 \).
+    \item \( f(x) = x+4 \) et \( g(x) = \frac{1}{x} \).
+  \end{enumerate}
+  \item On élève d'abord au carré (\( g \)), puis on ajoute 3 (\( f \)) :
+        c'est \( (f \circ g)(x) \).
+\end{enumerate}
+
+\souspartie{Exercice d'application 2}
+\begin{enumerate}
+  \item \( (g \circ f)(1) = g(1) = 5 \) \quad et \quad
+        \( (f \circ g)(1) = f(5) = \frac{1}{5} \).
+  \item Pour \( x \neq 0 \) :
+\[
+\begin{aligned}
+(g \circ f)(x) &= g\left(\frac{1}{x}\right)\\
+               &= 2 \times \frac{1}{x}+3\\
+               &= \frac{2}{x}+3
+\end{aligned}
+\]
+  \item Pour \( x \neq -\frac{3}{2} \) :
+\[
+\begin{aligned}
+(f \circ g)(x) &= f(2x+3)\\
+               &= \frac{1}{2x+3}
+\end{aligned}
+\]
+\end{enumerate}
+
+\souspartie{Exercice 1}
+\begin{enumerate}
+  \item On ajoute 4 (\( g \)), puis on élève au carré (\( f \)) : c'est \( (f \circ g)(x) \).
+  \item On élève au carré (\( f \)), puis on ajoute 4 (\( g \)) : c'est \( (g \circ f)(x) \).
+\end{enumerate}
+
+\souspartie{Exercice 2}
+\begin{enumerate}
+  \item \( (g \circ f)(2) = g(-3) = (-3)^2+1 = 10 \) \quad et \quad
+        \( (f \circ g)(2) = f(5) = 5-5 = 0 \).
+  \item On a :
+\[
+\begin{aligned}
+(g \circ f)(x) &= g(x-5)\\
+               &= (x-5)^2+1\\
+               &= x^2-10x+25+1\\
+               &= x^2-10x+26
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+(f \circ g)(x) &= f(x^2+1)\\
+               &= (x^2+1)-5\\
+               &= x^2-4
+\end{aligned}
+\]
+\end{enumerate}
+
+\souspartie{Exercice 3}
+La bonne réponse est \textbf{c}. En effet :
+\[
+\begin{aligned}
+(g \circ f)(x) &= g(2x^2+1)\\
+               &= \frac{(2x^2+1)-2}{(2x^2+1)+1}\\
+               &= \frac{2x^2-1}{2x^2+2}\\
+               &= \frac{2x^2-1}{2(x^2+1)}
+\end{aligned}
+\]
+La réponse \textbf{a} est fausse : \( (g \circ f)(0) = g(1) = -\frac{1}{2} \).
+La réponse \textbf{b} donne \( (f \circ g)(x) \).
+
+\souspartie{Exercice 4}
+\textbf{Calcul de \( (g \circ f)(x) \).} Il faut \( x \neq 1 \) et \( f(x) \neq 0 \),
+c'est-à-dire \( x \neq -1 \). Sur \( \R \setminus \{-1\,;1\} \) :
+\[
+\begin{aligned}
+(g \circ f)(x) &= \frac{1}{\;\dfrac{x+1}{x-1}\;}\\
+               &= \frac{x-1}{x+1}
+\end{aligned}
+\]
+\textbf{Calcul de \( (f \circ g)(x) \).} Il faut \( x \neq 0 \) et \( g(x) \neq 1 \),
+c'est-à-dire \( x \neq 1 \). Sur \( \R \setminus \{0\,;1\} \) :
+\[
+\begin{aligned}
+(f \circ g)(x) &= \frac{\dfrac{1}{x}+1}{\dfrac{1}{x}-1}\\
+               &= \frac{\;\dfrac{1+x}{x}\;}{\dfrac{1-x}{x}}\\
+               &= \frac{1+x}{1-x}
+\end{aligned}
+\]
+
+\end{document}
