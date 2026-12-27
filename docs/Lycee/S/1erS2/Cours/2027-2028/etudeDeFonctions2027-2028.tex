@@ -1,0 +1,759 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\newcommand{\besoin}[1]{\par\begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\fi}
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Étude de fonctions}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 10 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Déterminer et représenter les asymptotes parallèles aux axes.
+  \item Justifier qu'une droite d'équation donnée est une asymptote oblique à une courbe.
+  \item Étudier et représenter les fonctions au programme.
+  \item Utiliser une représentation graphique pour résoudre des équations et des inéquations.
+\end{itemize}
+\end{tcolorbox}
+
+\setlength{\parskip}{3pt plus 1pt}
+
+\section*{I. Asymptotes à une courbe}
+
+\subsection*{1. Activité}
+
+Soit $f(x)=\frac{2x-1}{x-1}$ et $g(x)=x+\frac1x$.
+\begin{enumerate}
+  \item Calculer $\limi{1^-}f(x)$ et $\limi{1^+}f(x)$. Comment se comporte $\mathcal C_f$ près de la droite d'équation $x=1$ ?
+  \item Calculer $\limi{\pinf}f(x)$ et $\limi{\minf}f(x)$. De quelle droite $\mathcal C_f$ se rapproche-t-elle à l'infini ?
+  \item Calculer $\limi{\pinf}[g(x)-x]$. De quelle droite $\mathcal C_g$ se rapproche-t-elle en $\pinf$ ?
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item En $1$, le numérateur tend vers $1$ et le dénominateur vers $0$ (négatif à gauche, positif à droite). Donc $\limi{1^-}f(x)=\minf$ et $\limi{1^+}f(x)=\pinf$ : la courbe se rapproche de la droite $x=1$ en s'éloignant à l'infini.
+  \item $\limi{\pinf}f(x)=\limi{\minf}f(x)=\limi{\pm\infty}\frac{2x}{x}=2$ : la courbe se rapproche de la droite $y=2$.
+  \item $\limi{\pinf}[g(x)-x]=\limi{\pinf}\frac1x=0$ : l'écart entre la courbe et la droite $y=x$ tend vers $0$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.62,>=latex,baseline=(current bounding box.north)]
+  \repere{-4}{6}{-3}{6}
+  \draw[red,dashed,thick] (1,-3)--(1,6) (-4,2)--(6,2);
+  \draw[blue,very thick,domain=-4:0.8,samples=70] plot (\x,{2+1/(\x-1)});
+  \draw[blue,very thick,domain=1.25:6,samples=70] plot (\x,{2+1/(\x-1)});
+  \node[red,right] at (1,-2.5) {$x=1$}; \node[red,above] at (-3,2) {$y=2$};
+  \node[blue] at (2.3,4.4) {$\mathcal C_f$};
+\end{tikzpicture}\hspace{1.5cm}
+\begin{tikzpicture}[scale=0.62,>=latex,baseline=(current bounding box.north)]
+  \repere{-4}{5}{-4}{5}
+  \draw[red,dashed,thick] (-4,-4)--(5,5);
+  \draw[blue,very thick,domain=0.21:4.78,samples=90] plot (\x,{\x+1/\x});
+  \draw[blue,very thick,domain=-3.73:-0.27,samples=90] plot (\x,{\x+1/\x});
+  \node[red,right] at (3.2,2.6) {$y=x$};
+  \node[blue] at (1.5,3.4) {$\mathcal C_g$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{2. Asymptotes parallèles aux axes}
+
+\paragraph{Définitions :}
+\begin{itemize}
+  \item Si $f$ a une limite \textbf{infinie} en $a$, à gauche ou à droite, la droite d'équation $x=a$ est une \textbf{asymptote verticale} à $\mathcal C_f$.
+  \item Si $\limi{\pinf}f(x)=b$ (ou $\limi{\minf}f(x)=b$), avec $b\in\R$, la droite d'équation $y=b$ est une \textbf{asymptote horizontale} à $\mathcal C_f$ en $\pinf$ (ou en $\minf$).
+\end{itemize}
+
+\exemple Soit $f(x)=\frac{3x+2}{x-2}$, définie sur $\R\setminus\{2\}$.
+\begin{itemize}
+  \item Le numérateur tend vers $8$ en $2$, donc $\limi{2^-}f(x)=\minf$ et $\limi{2^+}f(x)=\pinf$ : la droite $x=2$ est asymptote verticale.
+  \item $\limi{\pm\infty}f(x)=\limi{\pm\infty}\frac{3x}{x}=3$ : la droite $y=3$ est asymptote horizontale en $\pinf$ et en $\minf$.
+\end{itemize}
+
+\textbf{Attention :} une valeur interdite ne donne pas toujours une asymptote verticale. Pour $f(x)=\frac{x^2-4}{x-2}$, la limite en $2$ est finie (elle vaut $4$) : la droite $x=2$ n'est pas une asymptote.
+
+\subsection*{3. Asymptote oblique}
+
+\paragraph{Définition :} Soit $a$ et $b$ deux réels, avec $a\neq 0$. La droite $(\Delta)$ d'équation $y=ax+b$ est une \textbf{asymptote oblique} à $\mathcal C_f$ en $\pinf$ si :
+\[
+\limi{\pinf}[f(x)-(ax+b)]=0
+\]
+On définit de même une asymptote oblique en $\minf$.
+
+\paragraph{Position de $\mathcal C_f$ par rapport à $(\Delta)$ :} on étudie le signe de $f(x)-(ax+b)$.
+\begin{itemize}
+  \item Si $f(x)-(ax+b)>0$, $\mathcal C_f$ est \textbf{au-dessus} de $(\Delta)$.
+  \item Si $f(x)-(ax+b)<0$, $\mathcal C_f$ est \textbf{au-dessous} de $(\Delta)$.
+\end{itemize}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : justifier que la droite $(\Delta) : y=ax+b$ est asymptote oblique à $\mathcal C_f$}]
+\begin{enumerate}
+  \item On calcule la différence $f(x)-(ax+b)$ et on la simplifie.
+  \item On montre que cette différence tend vers $0$ en $\pinf$ ou en $\minf$, puis on conclut.
+  \item Si on demande la position relative, on étudie le signe de cette différence.
+\end{enumerate}
+\end{tcolorbox}
+
+\exemple Soit $f(x)=\frac{x^2+3}{x-1}$. Montrons que $(\Delta) : y=x+1$ est asymptote oblique à $\mathcal C_f$. Pour $x\neq 1$ :
+\[
+\begin{aligned}
+f(x)-(x+1)&=\frac{x^2+3-(x+1)(x-1)}{x-1}\\
+&=\frac{x^2+3-x^2+1}{x-1}\\
+&=\frac{4}{x-1}
+\end{aligned}
+\]
+$\limi{\pinf}\frac{4}{x-1}=\limi{\minf}\frac{4}{x-1}=0$, donc $(\Delta)$ est asymptote oblique à $\mathcal C_f$ en $\pinf$ et en $\minf$. De plus, $\frac{4}{x-1}$ a le signe de $x-1$ : $\mathcal C_f$ est au-dessous de $(\Delta)$ sur $\ii{]}{\minf}{1}{[}$ et au-dessus sur $\ii{]}{1}{\pinf}{[}$.
+
+\exemple Soit $f(x)=\sqrt{x^2+1}$. Au chapitre sur les limites, on a montré que $\limi{\pinf}(\sqrt{x^2+1}-x)=0$. Donc la droite $y=x$ est asymptote oblique à $\mathcal C_f$ en $\pinf$. Comme $f$ est paire, la droite $y=-x$ est asymptote oblique en $\minf$.
+
+\besoin{4cm}
+\paragraph{Application 1 :}
+\begin{enumerate}
+  \item Déterminer les asymptotes parallèles aux axes de la courbe de $f(x)=\frac{2x}{x^2-4}$.
+  \item Soit $g(x)=\frac{x^2-3x+1}{x-2}$. Montrer que la droite $(\Delta)$ d'équation $y=x-1$ est asymptote oblique à $\mathcal C_g$ en $\pinf$ et en $\minf$. Étudier la position de $\mathcal C_g$ par rapport à $(\Delta)$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item $D_f=\R\setminus\{-2,2\}$.
+  \begin{itemize}
+    \item $\limi{\pm\infty}f(x)=\limi{\pm\infty}\frac{2x}{x^2}=\limi{\pm\infty}\frac2x=0$ : la droite $y=0$ (l'axe des abscisses) est asymptote horizontale.
+    \item En $2$ : $2x$ tend vers $4$ et $x^2-4$ tend vers $0$, donc $f$ a une limite infinie à gauche ($\minf$) et à droite ($\pinf$) : la droite $x=2$ est asymptote verticale.
+    \item En $-2$ : $2x$ tend vers $-4$ et $x^2-4$ tend vers $0$, donc $\limi{-2^-}f(x)=\minf$ et $\limi{-2^+}f(x)=\pinf$ : la droite $x=-2$ est asymptote verticale.
+  \end{itemize}
+  \item Pour $x\neq 2$ :
+  \[
+  \begin{aligned}
+  g(x)-(x-1)&=\frac{x^2-3x+1-(x-1)(x-2)}{x-2}\\
+  &=\frac{x^2-3x+1-(x^2-3x+2)}{x-2}\\
+  &=\frac{-1}{x-2}
+  \end{aligned}
+  \]
+  $\limi{\pm\infty}\frac{-1}{x-2}=0$, donc $(\Delta)$ est asymptote oblique à $\mathcal C_g$ en $\pinf$ et en $\minf$.
+
+  Si $x<2$, $\frac{-1}{x-2}>0$ : $\mathcal C_g$ est au-dessus de $(\Delta)$. Si $x>2$, $\frac{-1}{x-2}<0$ : $\mathcal C_g$ est au-dessous de $(\Delta)$.
+\end{enumerate}
+
+\section*{II. Plan d'étude d'une fonction}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : étudier et représenter une fonction $f$}]
+\begin{enumerate}
+  \item \textbf{Ensemble de définition} $D_f$. Si $f$ est paire ou impaire, on peut réduire l'étude à $D_f\cap\ii{[}{0}{\pinf}{[}$.
+  \item \textbf{Limites} aux bornes de $D_f$ et \textbf{asymptotes} éventuelles.
+  \item \textbf{Dérivée} : calcul de $f'(x)$ et étude de son signe.
+  \item \textbf{Tableau de variation}, avec les images et les limites.
+  \item \textbf{Points particuliers} : intersections avec les axes, extrema, tangentes, centre ou axe de symétrie.
+  \item \textbf{Tracé} : on place d'abord les asymptotes, puis les points particuliers et leurs tangentes, puis la courbe.
+\end{enumerate}
+\end{tcolorbox}
+
+\paragraph{Intersections avec les axes :}
+\begin{itemize}
+  \item $\mathcal C_f$ coupe l'axe des \textbf{ordonnées} au point d'ordonnée $f(0)$, si $0\in D_f$.
+  \item $\mathcal C_f$ coupe l'axe des \textbf{abscisses} aux points dont l'abscisse est solution de $f(x)=0$.
+\end{itemize}
+
+\section*{III. Exemples d'études complètes}
+
+\subsection*{1. Fonction polynôme de degré 3}
+
+\exemple Étudions $f(x)=x^3-3x^2+4$.
+
+\textbf{Définition et limites.} $D_f=\R$, $\limi{\minf}f(x)=\limi{\minf}x^3=\minf$ et $\limi{\pinf}f(x)=\limi{\pinf}x^3=\pinf$.
+
+\textbf{Dérivée.} Pour tout réel $x$, $f'(x)=3x^2-6x=3x(x-2)$. Donc $f'(x)=0\iff x=0$ ou $x=2$, avec $f(0)=4$ et $f(2)=0$.
+
+\begin{center}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=1.6,espcl=2.4]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.7}{$\minf$,$0$,$2$,$\pinf$}
+  \tkzTabLine{,+,z,-,z,+,}
+  \tkzTabVar{-/$\minf$,+/$4$,-/$0$,+/$\pinf$}
+\end{tikzpicture}
+\end{center}
+
+\begin{minipage}[c]{0.56\linewidth}
+\textbf{Points particuliers.}
+\begin{itemize}
+  \item Axe des ordonnées : $f(0)=4$.
+  \item Axe des abscisses : $f(-1)=-1-3+4=0$ et $f(x)=(x+1)(x-2)^2$, donc $\mathcal C_f$ coupe $(Ox)$ en $-1$ et le touche en $2$.
+  \item Le point $\Omega(1,2)$ est centre de symétrie, car :
+  \[
+  \begin{aligned}
+  f(2-x)&=(2-x)^3-3(2-x)^2+4\\
+  &=8-12x+6x^2-x^3-12+12x-3x^2+4\\
+  &=-x^3+3x^2\\
+  &=4-f(x)
+  \end{aligned}
+  \]
+  donc $f(2-x)+f(x)=4=2\times 2$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=latex]
+  \repere{-2}{4}{-3}{6}
+  \draw[blue,very thick,domain=-1.28:3.19,samples=90] plot (\x,{\x*\x*\x-3*\x*\x+4});
+  \draw[<->,red,thick] (-0.8,4)--(0.8,4); \draw[<->,red,thick] (1.2,0)--(2.8,0);
+  \plein{(0,4)} \plein{(2,0)} \plein{(-1,0)}
+  \fill[green!50!black] (1,2) circle (2.6pt) node[right]{$\Omega$};
+  \node[below right,font=\small] at (-1,0) {$-1$}; \node[below,font=\small] at (2,0) {$2$};
+  \node[left,font=\small] at (-0.8,4) {$4$};
+  \node[blue] at (3.6,4.6) {$\mathcal C_f$};
+\end{tikzpicture}
+\end{minipage}
+
+\besoin{9cm}
+\subsection*{2. Fonction polynôme de degré 4, paire}
+
+\exemple Étudions $f(x)=\frac14x^4-2x^2+1$.
+
+\textbf{Définition et parité.} $D_f=\R$ et $f(-x)=\frac14(-x)^4-2(-x)^2+1=f(x)$ : $f$ est paire. On l'étudie sur $\ii{[}{0}{\pinf}{[}$, puis on complète par la symétrie d'axe $(Oy)$.
+
+\textbf{Limite.} $\limi{\pinf}f(x)=\limi{\pinf}\frac14x^4=\pinf$.
+
+\textbf{Dérivée.} $f'(x)=x^3-4x=x(x-2)(x+2)$. Sur $\ii{[}{0}{\pinf}{[}$, $x\geq 0$ et $x+2>0$, donc $f'(x)$ a le signe de $x-2$ pour $x>0$. De plus, $f(0)=1$ et $f(2)=4-8+1=-3$.
+
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \tkzTabInit[lgt=1.6,espcl=2.5]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.7}{$0$,$2$,$\pinf$}
+  \tkzTabLine{z,-,z,+,}
+  \tkzTabVar{+/$1$,-/$-3$,+/$\pinf$}
+\end{tikzpicture}\hspace{1cm}
+\begin{tikzpicture}[scale=0.65,>=latex,baseline=(current bounding box.center)]
+  \repere{-4}{4}{-4}{4}
+  \draw[blue,very thick,domain=-3.03:3.03,samples=100] plot (\x,{0.25*\x*\x*\x*\x-2*\x*\x+1});
+  \draw[<->,red,thick] (1.2,-3)--(2.8,-3); \draw[<->,red,thick] (-2.8,-3)--(-1.2,-3);
+  \draw[<->,red,thick] (-0.8,1)--(0.8,1);
+  \plein{(2,-3)} \plein{(-2,-3)} \plein{(0,1)}
+  \node[above right,font=\small] at (0,1) {$1$};
+  \node[above,font=\small] at (2,0) {$2$}; \node[above,font=\small] at (-2.1,0) {$-2$};
+  \node[blue] at (3.6,2.5) {$\mathcal C_f$};
+\end{tikzpicture}
+\end{center}
+
+\besoin{8cm}
+\subsection*{3. Fonction homographique}
+
+\exemple Étudions $f(x)=\frac{2x-1}{x-1}$ (fonction de l'activité).
+
+\textbf{Définition, limites et asymptotes.} $D_f=\R\setminus\{1\}$. D'après l'activité, la droite $x=1$ est asymptote verticale et la droite $y=2$ est asymptote horizontale en $\pinf$ et en $\minf$.
+
+\textbf{Dérivée.} Pour $x\neq 1$ :
+\[
+\begin{aligned}
+f'(x)&=\frac{2(x-1)-(2x-1)}{(x-1)^2}\\
+&=\frac{-1}{(x-1)^2}<0
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=1.6,espcl=2.8]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.7}{$\minf$,$1$,$\pinf$}
+  \tkzTabLine{,-,d,-,}
+  \tkzTabVar{+/$2$,-D+/$\minf$/$\pinf$,-/$2$}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Points particuliers.} $f(0)=1$ et $f(x)=0\iff x=\frac12$. Le point d'intersection des asymptotes, $\Omega(1,2)$, est centre de symétrie de $\mathcal C_f$. La courbe est celle de l'activité : c'est une \textbf{hyperbole}.
+
+\besoin{8cm}
+\subsection*{4. Fonction rationnelle avec asymptote oblique}
+
+\exemple Étudions $f(x)=\frac{x^2-3x+6}{x-2}$.
+
+\textbf{Définition et limites.} $D_f=\R\setminus\{2\}$. $\limi{\minf}f(x)=\limi{\minf}x=\minf$ et $\limi{\pinf}f(x)=\limi{\pinf}x=\pinf$. En $2$, le numérateur tend vers $4$, donc $\limi{2^-}f(x)=\minf$ et $\limi{2^+}f(x)=\pinf$ : la droite $x=2$ est asymptote verticale.
+
+\textbf{Asymptote oblique.} Vérifions que $(\Delta) : y=x-1$ est asymptote oblique. Pour $x\neq 2$ :
+\[
+\begin{aligned}
+f(x)-(x-1)&=\frac{x^2-3x+6-(x-1)(x-2)}{x-2}\\
+&=\frac{x^2-3x+6-(x^2-3x+2)}{x-2}\\
+&=\frac{4}{x-2}
+\end{aligned}
+\]
+$\limi{\pm\infty}\frac{4}{x-2}=0$, donc $(\Delta)$ est asymptote en $\pinf$ et en $\minf$. $\mathcal C_f$ est au-dessous de $(\Delta)$ si $x<2$, au-dessus si $x>2$.
+
+\textbf{Dérivée.} On a $f(x)=x-1+\frac{4}{x-2}$, donc, pour $x\neq 2$ :
+\[
+\begin{aligned}
+f'(x)&=1-\frac{4}{(x-2)^2}\\
+&=\frac{(x-2)^2-4}{(x-2)^2}\\
+&=\frac{x(x-4)}{(x-2)^2}
+\end{aligned}
+\]
+$f'(x)$ a le signe de $x(x-4)$. De plus, $f(0)=-3$ et $f(4)=5$.
+\begin{center}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=1.6,espcl=2.4]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.8}{$\minf$,$0$,$2$,$4$,$\pinf$}
+  \tkzTabLine{,+,z,-,d,-,z,+,}
+  \tkzTabVar{-/$\minf$,+/$-3$,-D+/$\minf$/$\pinf$,-/$5$,+/$\pinf$}
+\end{tikzpicture}
+\end{center}
+
+\begin{minipage}[c]{0.45\linewidth}
+\textbf{Points particuliers.}
+\begin{itemize}
+  \item $f(0)=-3$ : la courbe coupe $(Oy)$ en $-3$.
+  \item $x^2-3x+6=0$ a pour discriminant $9-24=-15<0$ : la courbe ne coupe pas $(Ox)$.
+  \item Les asymptotes se coupent en $\Omega(2,1)$, centre de symétrie de $\mathcal C_f$.
+  \item Valeurs utiles :
+
+  \medskip
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+  \hline
+  $x$ & $-2$ & $0$ & $1$ & $3$ & $4$ & $6$\\ \hline
+  $f(x)$ & $-4$ & $-3$ & $-4$ & $6$ & $5$ & $6$\\ \hline
+  \end{tabular}
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.5,>=latex]
+  \repere{-6}{10}{-9}{10}
+  \draw[red,dashed,thick] (2,-9)--(2,10) (-6,-7)--(10,9);
+  \draw[blue,very thick,domain=-6:1.525,samples=90] plot (\x,{\x-1+4/(\x-2)});
+  \draw[blue,very thick,domain=2.474:10,samples=90] plot (\x,{\x-1+4/(\x-2)});
+  \draw[<->,green!50!black,thick] (-1.4,-3)--(1.4,-3); \draw[<->,green!50!black,thick] (2.6,5)--(5.4,5);
+  \plein{(0,-3)} \plein{(4,5)}
+  \fill (2,1) circle (3pt) node[right,xshift=2pt]{$\Omega$};
+  \node[red,right] at (2,-8.3) {$x=2$};
+  \node[red,right] at (7,5) {$(\Delta)$};
+  \node[below right,font=\small] at (2,0) {$2$}; \node[below,font=\small] at (4,0) {$4$};
+  \node[left,font=\small] at (0,5) {$5$}; \node[left,font=\small] at (-1.3,-2.7) {$-3$};
+  \node[blue] at (4.2,9) {$\mathcal C_f$};
+\end{tikzpicture}
+\end{minipage}
+
+\paragraph{Application 2 (fonction impaire) :} Étudier et représenter la fonction $f$ définie par $f(x)=\frac{4x}{x^2+1}$.
+
+\subsection*{Correction de l'application 2}
+\textbf{Définition et parité.} $x^2+1>0$ pour tout réel $x$, donc $D_f=\R$. De plus, $f(-x)=\frac{-4x}{x^2+1}=-f(x)$ : $f$ est impaire. On l'étudie sur $\ii{[}{0}{\pinf}{[}$, puis on complète par la symétrie de centre $O$.
+
+\textbf{Limite.} $\limi{\pinf}f(x)=\limi{\pinf}\frac{4x}{x^2}=\limi{\pinf}\frac4x=0$ : la droite $y=0$ est asymptote horizontale en $\pinf$ et, par symétrie, en $\minf$.
+
+\textbf{Dérivée.}
+\[
+\begin{aligned}
+f'(x)&=\frac{4(x^2+1)-4x\times 2x}{(x^2+1)^2}\\
+&=\frac{4-4x^2}{(x^2+1)^2}\\
+&=\frac{4(1-x)(1+x)}{(x^2+1)^2}
+\end{aligned}
+\]
+Sur $\ii{[}{0}{\pinf}{[}$, $f'(x)$ a le signe de $1-x$. De plus, $f(0)=0$, $f(1)=2$ et la tangente en $O$ a pour coefficient directeur $f'(0)=4$.
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+  \tkzTabInit[lgt=1.6,espcl=2.3]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.6}{$0$,$1$,$\pinf$}
+  \tkzTabLine{,+,z,-,}
+  \tkzTabVar{-/$0$,+/$2$,-/$0$}
+\end{tikzpicture}\hspace{0.7cm}
+\begin{tikzpicture}[scale=0.75,>=latex,baseline=(current bounding box.center)]
+  \repere{-6}{6}{-3}{3}
+  \draw[red,thick] (-0.7,-2.8)--(0.7,2.8);
+  \draw[blue,very thick,domain=-6:6,samples=140] plot (\x,{4*\x/(\x*\x+1)});
+  \draw[<->,red,thick] (0.2,2)--(1.8,2); \draw[<->,red,thick] (-1.8,-2)--(-0.2,-2);
+  \plein{(1,2)} \plein{(-1,-2)} \plein{(0,0)}
+  \node[below,font=\small] at (1,0) {$1$}; \node[above,font=\small] at (-1,0) {$-1$};
+  \node[blue] at (3.4,1.7) {$\mathcal C_f$};
+\end{tikzpicture}
+\end{center}
+
+\besoin{4cm}
+\paragraph{Application 3 (fonction avec racine carrée) :} Soit $f(x)=\sqrt{x^2-2x}$.
+\begin{enumerate}
+  \item Déterminer $D_f$, puis montrer que la droite $x=1$ est axe de symétrie de $\mathcal C_f$.
+  \item Montrer que la droite $(\Delta) : y=x-1$ est asymptote oblique à $\mathcal C_f$ en $\pinf$.
+  \item Étudier la dérivabilité de $f$ à droite en $2$, puis les variations de $f$ sur $\ii{[}{2}{\pinf}{[}$.
+  \item Tracer $\mathcal C_f$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item $f(x)$ existe si $x^2-2x\geq 0$, c'est-à-dire $x(x-2)\geq 0$. Donc $D_f=\ii{]}{\minf}{0}{]}\cup\ii{[}{2}{\pinf}{[}$.
+
+  Si $x\leq 0$, alors $2-x\geq 2$ ; si $x\geq 2$, alors $2-x\leq 0$. Donc $2-x\in D_f$ pour tout $x\in D_f$. De plus :
+  \[
+  \begin{aligned}
+  f(2-x)&=\sqrt{(2-x)^2-2(2-x)}\\
+  &=\sqrt{4-4x+x^2-4+2x}\\
+  &=\sqrt{x^2-2x}\\
+  &=f(x)
+  \end{aligned}
+  \]
+  Donc la droite $x=1$ est axe de symétrie de $\mathcal C_f$ : il suffit d'étudier $f$ sur $\ii{[}{2}{\pinf}{[}$.
+  \item On utilise l'expression conjuguée, pour $x\geq 2$ :
+  \[
+  \begin{aligned}
+  f(x)-(x-1)&=\frac{(x^2-2x)-(x-1)^2}{\sqrt{x^2-2x}+x-1}\\
+  &=\frac{-1}{\sqrt{x^2-2x}+x-1}
+  \end{aligned}
+  \]
+  Le dénominateur tend vers $\pinf$, donc $\limi{\pinf}[f(x)-(x-1)]=0$ : $(\Delta)$ est asymptote oblique à $\mathcal C_f$ en $\pinf$. La différence est négative, donc $\mathcal C_f$ est au-dessous de $(\Delta)$.
+  \item $f(2)=0$. Pour $x>2$, on a $x-2=\left(\sqrt{x-2}\right)^2$, donc :
+  \[
+  \begin{aligned}
+  \limi{2^+}\frac{f(x)-f(2)}{x-2}&=\limi{2^+}\frac{\sqrt x\,\sqrt{x-2}}{x-2}\\
+  &=\limi{2^+}\frac{\sqrt x}{\sqrt{x-2}}\\
+  &=\pinf
+  \end{aligned}
+  \]
+  $f$ n'est pas dérivable à droite en $2$ : la courbe a une demi-tangente verticale au point $(2,0)$.
+
+  Pour $x>2$, $f'(x)=\frac{2x-2}{2\sqrt{x^2-2x}}=\frac{x-1}{\sqrt{x^2-2x}}>0$ et $\limi{\pinf}f(x)=\pinf$.
+  \begin{center}
+  \begin{tikzpicture}
+    \tkzTabInit[lgt=1.6,espcl=3.5]{$x$/0.8,$f'(x)$/0.8,$f(x)$/1.4}{$2$,$\pinf$}
+    \tkzTabLine{d,+,}
+    \tkzTabVar{-/$0$,+/$\pinf$}
+  \end{tikzpicture}
+  \end{center}
+  \item On trace la courbe sur $\ii{[}{2}{\pinf}{[}$, puis on complète par la symétrie d'axe $x=1$.
+  \begin{center}
+  \begin{tikzpicture}[scale=0.72,>=latex]
+    \repere{-4}{6}{-1}{5}
+    \draw[red,dashed,thick] (0,-1)--(6,5) (2,-1)--(-4,5);
+    \draw[gray,thick,dash dot] (1,-1)--(1,5) node[above]{$x=1$};
+    \draw[blue,very thick,domain=0:3.9,samples=90,variable=\t] plot ({1+sqrt(\t*\t+1)},\t);
+    \draw[blue,very thick,domain=0:3.9,samples=90,variable=\t] plot ({1-sqrt(\t*\t+1)},\t);
+    \draw[->,green!50!black,very thick] (2,0)--(2,1.6); \draw[->,green!50!black,very thick] (0,0)--(0,1.6);
+    \plein{(2,0)} \plein{(0,0)}
+    \node[below right,font=\small] at (2,0) {$2$};
+    \node[red,right] at (5.4,3.9) {$(\Delta)$};
+    \node[blue] at (3.6,1.6) {$\mathcal C_f$};
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+
+\section*{IV. Résolution graphique d'équations et d'inéquations}
+
+\subsection*{1. Principe}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{À résoudre} & \textbf{Les solutions sont les abscisses des points\dots}\\ \hline
+$f(x)=m$ & d'intersection de $\mathcal C_f$ et de la droite horizontale $y=m$\\ \hline
+$f(x)>m$ & de $\mathcal C_f$ situés strictement au-dessus de la droite $y=m$\\ \hline
+$f(x)=g(x)$ & d'intersection de $\mathcal C_f$ et de $\mathcal C_g$\\ \hline
+$f(x)\leq g(x)$ & de $\mathcal C_f$ situés au-dessous de $\mathcal C_g$, ou sur $\mathcal C_g$\\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{Attention :} on lit les solutions sur l'axe des \textbf{abscisses}. Une lecture graphique donne souvent des valeurs \textbf{approchées}.
+
+\exemple Résolvons graphiquement $x^2=x+2$, puis $x^2\leq x+2$.
+
+\begin{minipage}[c]{0.55\linewidth}
+On trace la parabole $\mathcal P : y=x^2$ et la droite $(D) : y=x+2$.
+\begin{itemize}
+  \item Elles se coupent aux points d'abscisses $-1$ et $2$ : l'équation $x^2=x+2$ a pour ensemble de solutions $S=\{-1,2\}$.
+  \item $\mathcal P$ est au-dessous de $(D)$ entre ces deux points : l'inéquation $x^2\leq x+2$ a pour ensemble de solutions $S=\ii{[}{-1}{2}{]}$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.65,>=latex]
+  \repere{-3}{4}{-1}{5}
+  \draw[blue,very thick,domain=-2.2:2.2,samples=60] plot (\x,{\x*\x});
+  \draw[red,very thick] (-3,-1)--(3,5) node[right]{$(D)$};
+  \draw[dashed] (-1,0)--(-1,1) (2,0)--(2,4);
+  \draw[green!50!black,line width=2.5pt] (-1,0)--(2,0);
+  \plein{(-1,1)} \plein{(2,4)}
+  \node[below,font=\small] at (-1,0) {$-1$}; \node[below,font=\small] at (2,0) {$2$};
+  \node[blue,left] at (-2.1,4.4) {$\mathcal P$};
+\end{tikzpicture}
+\end{minipage}
+
+\besoin{11cm}
+\subsection*{2. Nombre de solutions de l'équation $f(x)=m$}
+
+\exemple On reprend $f(x)=x^3-3x^2+4$ (exemple 4). On fait « monter » la droite horizontale $y=m$ et on compte ses points d'intersection avec $\mathcal C_f$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.center)]
+  \repere{-2}{4}{-3}{6}
+  \draw[red,thick] (-2,5)--(4,5) node[right]{$m>4$};
+  \draw[red,thick] (-2,4)--(4,4) node[right]{$m=4$};
+  \draw[red,thick] (-2,3)--(4,3) node[right]{$m=3$};
+  \draw[red,thick] (-2,0)--(4,0);
+  \draw[red,thick] (-2,-2)--(4,-2) node[right]{$m<0$};
+  \draw[blue,very thick,domain=-1.28:3.19,samples=90] plot (\x,{\x*\x*\x-3*\x*\x+4});
+  \foreach \p in {(0,4),(3,4),(-1,0),(2,0),(-0.532,3),(0.653,3),(2.879,3)} \fill \p circle (2.4pt);
+  \node[below left,font=\small] at (-1,0) {$-1$}; \node[below,font=\small] at (2,0) {$2$}; \node[below,font=\small] at (3,0) {$3$};
+\end{tikzpicture}\hspace{1cm}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Valeur de $m$} & \textbf{Solutions de $f(x)=m$}\\ \hline
+$m<0$ & $1$ solution\\ \hline
+$m=0$ & $2$ solutions : $-1$ et $2$\\ \hline
+$0<m<4$ & $3$ solutions\\ \hline
+$m=4$ & $2$ solutions : $0$ et $3$\\ \hline
+$m>4$ & $1$ solution\\ \hline
+\end{tabular}
+\end{center}
+\textbf{Autres lectures sur cette courbe :}
+\begin{itemize}
+  \item $f(x)\geq 0$ : la courbe est au-dessus de $(Ox)$, ou le touche, à partir de $-1$. Donc $S=\ii{[}{-1}{\pinf}{[}$.
+  \item $f(x)>4$ : la courbe est strictement au-dessus de la droite $y=4$ après $3$. Donc $S=\ii{]}{3}{\pinf}{[}$.
+  \item $x^3-3x^2+1=0$ : on fait apparaître $f(x)$.
+  \[
+  \begin{aligned}
+  x^3-3x^2+1=0&\iff x^3-3x^2+4=3\\
+  &\iff f(x)=3
+  \end{aligned}
+  \]
+  La droite $y=3$ coupe $\mathcal C_f$ en trois points. On lit les valeurs approchées $-0{,}5$ ; $0{,}7$ et $2{,}9$.
+\end{itemize}
+
+\besoin{4cm}
+\paragraph{Application 4 :} On reprend $f(x)=\frac{x^2-3x+6}{x-2}$ (exemple 7) et sa courbe.
+\begin{enumerate}
+  \item Résoudre graphiquement $f(x)=6$, puis $f(x)>6$.
+  \item Discuter graphiquement, suivant les valeurs du réel $m$, le nombre de solutions de l'équation $f(x)=m$.
+  \item En déduire le nombre de solutions de l'équation $(E_m) : x^2-(3+m)x+6+2m=0$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 4}
+\begin{enumerate}
+  \item La droite $y=6$ coupe $\mathcal C_f$ aux points d'abscisses $3$ et $6$ : pour $f(x)=6$, $S=\{3,6\}$. La courbe est strictement au-dessus de cette droite entre l'asymptote $x=2$ et $3$, puis après $6$ : pour $f(x)>6$, $S=\ii{]}{2}{3}{[}\cup\ii{]}{6}{\pinf}{[}$.
+  \item Le maximum relatif est $-3$ (atteint en $0$) et le minimum relatif est $5$ (atteint en $4$). Donc :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|c|c|c|c|c|c|}
+  \hline
+  \textbf{Valeur de $m$} & $m<-3$ & $m=-3$ & $-3<m<5$ & $m=5$ & $m>5$\\ \hline
+  \textbf{Nombre de solutions} & $2$ & $1$ ($x=0$) & $0$ & $1$ ($x=4$) & $2$\\ \hline
+  \end{tabular}
+  \end{center}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.42,>=latex]
+    \repere{-6}{10}{-9}{10}
+    \draw[gray,dashed,thick] (2,-9)--(2,10) (-6,-7)--(10,9);
+    \fill[red!8] (-6,-3) rectangle (10,5);
+    \draw[blue,very thick,domain=-6:1.525,samples=90] plot (\x,{\x-1+4/(\x-2)});
+    \draw[blue,very thick,domain=2.474:10,samples=90] plot (\x,{\x-1+4/(\x-2)});
+    \draw[red,thick] (-6,5)--(10,5) node[right]{$m=5$} (-6,-3)--(10,-3) node[right]{$m=-3$};
+    \draw[green!50!black,thick] (-6,6)--(10,6) node[above right]{$y=6$};
+    \plein{(0,-3)} \plein{(4,5)} \fill[green!50!black] (3,6) circle (3.5pt) (6,6) circle (3.5pt);
+    \draw[->] (-6,0)--(10.4,0); \draw[->] (0,-9)--(0,10.4);
+    \node[right] at (10.6,1.6) {$0$ solution};
+  \end{tikzpicture}
+  \end{center}
+  \item Pour $x\neq 2$ :
+  \[
+  \begin{aligned}
+  f(x)=m&\iff x^2-3x+6=m(x-2)\\
+  &\iff x^2-3x+6-mx+2m=0\\
+  &\iff x^2-(3+m)x+6+2m=0
+  \end{aligned}
+  \]
+  De plus, $2$ n'est pas solution de $(E_m)$, car $4-2(3+m)+6+2m=4\neq 0$. Donc $(E_m)$ a les mêmes solutions que $f(x)=m$ : deux solutions si $m<-3$ ou $m>5$, une seule si $m=-3$ ou $m=5$, aucune si $-3<m<5$.
+\end{enumerate}
+\end{document}
