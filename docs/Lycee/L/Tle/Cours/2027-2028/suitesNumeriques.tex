@@ -1,0 +1,822 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{propriete}[1][Propriété]{colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=#1}
+\newtcolorbox{methode}{colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{correction}
+\newcommand{\correction}{\par\needspace{4\baselineskip}\medskip\refstepcounter{correction}%
+  \textbf{\textcolor{mygreen}{Correction de l'exercice d'application \thecorrection~:}}\par}
+\newcommand{\correctionactivite}{\par\needspace{4\baselineskip}\medskip
+  \textbf{\textcolor{mygreen}{Correction de l'activité~:}}\par}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+
+\newcommand{\limn}{\lim\limits_{n\to+\infty}}
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Suites numériques}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin du chapitre, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item déterminer une suite par son terme général, ou par un terme et une formule de récurrence ;
+  \item étudier le sens de variation d'une suite ;
+  \item définir et reconnaître une suite arithmétique ou une suite géométrique ;
+  \item calculer \( u_n \) en fonction du premier terme et de la raison ;
+  \item calculer la somme des \( n \) premiers termes d'une suite arithmétique ou géométrique ;
+  \item montrer qu'une suite géométrique est convergente ;
+  \item étudier la convergence d'une suite.
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Calcul avec les fractions et les puissances ; pourcentages.
+  \item Limites à l'infini ; fonctions \( \ln \) et exponentielle.
+\end{itemize}
+
+\section*{Durée}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Séance} & \textbf{Contenu (6 heures)} \\ \hline
+1 h & Activité ; définition ; terme général et récurrence \\ \hline
+1 h & Sens de variation ; suites arithmétiques \\ \hline
+1 h & Somme de termes ; début des suites géométriques \\ \hline
+1 h & Suites géométriques et somme de termes \\ \hline
+1 h & Convergence \\ \hline
+1 h & Exercices de renforcement \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Activité d'introduction}
+On considère la liste de nombres : \( -10 \) ; 5 ; 3 ; 4 ; \( -8 \).
+\begin{enumerate}
+  \item Ranger ces 5 nombres dans l'ordre décroissant.
+  \item On donne le rang 0 au plus grand nombre. Donner le rang de chacun des autres.
+  \item On note \( u_n \) le nombre de rang \( n \). Donner \( u_0 \), \( u_1 \), \( u_2 \), \( u_3 \) et
+        \( u_4 \).
+\end{enumerate}
+
+\correctionactivite
+\begin{enumerate}
+  \item 5 ; 4 ; 3 ; \( -8 \) ; \( -10 \).
+  \item 5 a le rang 0, 4 a le rang 1, 3 a le rang 2, \( -8 \) a le rang 3 et \( -10 \) a le rang 4.
+  \item \( u_0=5 \) ; \( u_1=4 \) ; \( u_2=3 \) ; \( u_3=-8 \) ; \( u_4=-10 \).
+\end{enumerate}
+Une liste de nombres numérotés s'appelle une \textbf{suite}. Chaque nombre est un \textbf{terme}, et son
+numéro est son \textbf{rang} (ou \textbf{indice}).
+
+%=========================================================
+\partie{I. Généralités}
+%=========================================================
+
+\souspartie{1. Définition}
+\begin{propriete}[Définition]
+Une \textbf{suite numérique} \( u \) est une fonction définie sur \( \mathbb{N} \) (ou sur une partie de
+\( \mathbb{N} \)) et à valeurs dans \( \R \).
+
+L'image de \( n \) se note \( u_n \) (on lit \og \( u \) indice \( n \) \fg{}). C'est le \textbf{terme
+général} de la suite. La suite se note \( (u_n) \).
+\end{propriete}
+
+\begin{attention}
+\( u_n \) est un nombre ; \( (u_n) \) est la suite tout entière. Ne pas confondre non plus \( u_{n+1} \)
+(terme suivant) et \( u_n+1 \) (on ajoute 1).
+\end{attention}
+
+\souspartie{2. Déterminer une suite}
+\begin{propriete}[Deux façons de définir une suite]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \textbf{Par son terme général} : \( u_n \) est donné en fonction de \( n \). On peut calculer
+        directement n'importe quel terme.
+  \item \textbf{Par récurrence} : on donne un terme, souvent \( u_0 \), et une formule qui permet de
+        calculer \( u_{n+1} \) à partir de \( u_n \). On calcule les termes l'un après l'autre.
+\end{itemize}
+\end{propriete}
+
+\exemple \textbf{Terme général :} \( u_n=n^2-5n+3 \).
+
+\( u_0=3 \) ; \quad \( u_1=1-5+3=-1 \) ; \quad \( u_2=4-10+3=-3 \) ; \quad
+\( u_{50}=2\,500-250+3=2\,253 \).
+
+\exemple \textbf{Récurrence :} \( u_0=-1 \) et \( u_{n+1}=2u_n+3 \).
+
+\( u_1=2u_0+3=2\times(-1)+3=1 \) ; \quad \( u_2=2u_1+3=2\times1+3=5 \) ; \quad
+\( u_3=2u_2+3=2\times5+3=13 \).
+
+\exerciceapp
+\begin{enumerate}
+  \item Calculer les 6 premiers termes de la suite définie par \( u_n=7n^2-5n+2 \).
+  \item Même question avec \( u_n=\frac{3n-5}{n+2} \).
+  \item On donne \( v_0=4 \) et \( v_{n+1}=\frac12v_n+1 \). Calculer \( v_1 \), \( v_2 \) et \( v_3 \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item Les 6 premiers termes vont de \( u_0 \) à \( u_5 \) : 2 ; 4 ; 20 ; 50 ; 94 ; 152.
+  \item \( -\frac52 \) ; \( -\frac23 \) ; \( \frac14 \) ; \( \frac45 \) ; \( \frac76 \) ; \( \frac{10}{7} \).
+  \item \( v_1=\frac12\times4+1=3 \) ; \quad \( v_2=\frac12\times3+1=\frac52 \) ; \quad
+        \( v_3=\frac12\times\frac52+1=\frac94 \).
+\end{enumerate}
+
+\souspartie{3. Sens de variation}
+\begin{propriete}[Définitions]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \( (u_n) \) est \textbf{croissante} si, pour tout \( n \), \( u_{n+1}\geq u_n \).
+  \item \( (u_n) \) est \textbf{décroissante} si, pour tout \( n \), \( u_{n+1}\leq u_n \).
+  \item \( (u_n) \) est \textbf{constante} si, pour tout \( n \), \( u_{n+1}=u_n \).
+\end{itemize}
+Une suite croissante ou décroissante est dite \textbf{monotone}.
+\end{propriete}
+
+\begin{methode}
+On calcule la différence \( u_{n+1}-u_n \) et on étudie son signe.
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Si elle est positive pour tout \( n \), la suite est croissante.
+  \item Si elle est négative pour tout \( n \), la suite est décroissante.
+\end{itemize}
+\end{methode}
+
+\exemple Étudions le sens de variation de \( u_n=\frac{n+2}{2n+1} \).
+
+On remplace \( n \) par \( n+1 \) : \( u_{n+1}=\frac{(n+1)+2}{2(n+1)+1}=\frac{n+3}{2n+3} \).
+\[
+\begin{aligned}
+u_{n+1}-u_n &= \frac{n+3}{2n+3}-\frac{n+2}{2n+1}\\
+            &= \frac{(n+3)(2n+1)-(n+2)(2n+3)}{(2n+3)(2n+1)}\\
+            &= \frac{(2n^2+7n+3)-(2n^2+7n+6)}{(2n+3)(2n+1)}\\
+            &= \frac{-3}{(2n+3)(2n+1)}
+\end{aligned}
+\]
+Le dénominateur est positif, donc \( u_{n+1}-u_n<0 \) : la suite est strictement décroissante.
+
+\exerciceapp Étudier le sens de variation des suites :
+\begin{enumerate}
+  \item \( u_n=n^2+3n \)
+  \item \( v_n=5-2n \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item On calcule la différence :
+\[
+\begin{aligned}
+u_{n+1}-u_n &= (n+1)^2+3(n+1)-(n^2+3n)\\
+            &= n^2+2n+1+3n+3-n^2-3n\\
+            &= 2n+4
+\end{aligned}
+\]
+        \( 2n+4>0 \), donc \( (u_n) \) est strictement croissante.
+  \item On calcule la différence :
+\[
+\begin{aligned}
+v_{n+1}-v_n &= 5-2(n+1)-(5-2n)\\
+            &= 5-2n-2-5+2n\\
+            &= -2
+\end{aligned}
+\]
+        \( -2<0 \), donc \( (v_n) \) est strictement décroissante.
+\end{enumerate}
+
+%=========================================================
+\partie{II. Suites arithmétiques}
+%=========================================================
+
+\souspartie{1. Définition et terme général}
+\begin{propriete}[Définition]
+Une suite est \textbf{arithmétique} si on passe d'un terme au suivant en \textbf{ajoutant} toujours le
+même nombre \( r \), appelé \textbf{raison} :
+\[ u_{n+1}=u_n+r. \]
+\end{propriete}
+
+\begin{propriete}[Terme général]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Si le premier terme est \( u_0 \) : \( u_n=u_0+nr \).
+  \item Si le premier terme est \( u_1 \) : \( u_n=u_1+(n-1)r \).
+  \item Pour tous rangs \( n \) et \( p \) : \( u_n=u_p+(n-p)r \).
+\end{itemize}
+\end{propriete}
+
+\begin{methode}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Pour montrer qu'une suite \textbf{est} arithmétique, on calcule \( u_{n+1}-u_n \) et on trouve un
+        nombre constant, qui ne dépend pas de \( n \) : c'est la raison \( r \).
+  \item Pour montrer qu'elle \textbf{n'est pas} arithmétique, on calcule les premiers termes et on vérifie
+        que \( u_1-u_0\neq u_2-u_1 \).
+\end{itemize}
+\end{methode}
+
+\exemple Soit \( u_n=5n+3 \).
+\[
+\begin{aligned}
+u_{n+1}-u_n &= 5(n+1)+3-(5n+3)\\
+            &= 5n+5+3-5n-3\\
+            &= 5
+\end{aligned}
+\]
+Le résultat est constant : \( (u_n) \) est arithmétique de raison \( r=5 \) et de premier terme
+\( u_0=3 \).
+
+\exemple Soit \( u_n=\frac{n}{n+1} \). On a \( u_0=0 \), \( u_1=\frac12 \) et \( u_2=\frac23 \).
+
+\( u_1-u_0=\frac12 \) et \( u_2-u_1=\frac23-\frac12=\frac16 \). Ces différences ne sont pas égales, donc
+\( (u_n) \) n'est pas arithmétique.
+
+\textbf{Sens de variation :} comme \( u_{n+1}-u_n=r \), la suite est croissante si \( r>0 \), décroissante
+si \( r<0 \) et constante si \( r=0 \).
+
+\exerciceapp Donner le terme général de chaque suite arithmétique :
+\begin{enumerate}
+  \item \( r=3 \) et \( u_0=7 \)
+  \item \( r=-\frac34 \) et \( u_1=-\frac74 \)
+  \item \( u_{50}=406 \) et \( u_{100}=806 \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( u_n=u_0+nr=7+3n \).
+  \item Le premier terme est \( u_1 \) :
+\[
+\begin{aligned}
+u_n &= u_1+(n-1)r\\
+    &= -\frac74-\frac34(n-1)\\
+    &= -\frac34n-1
+\end{aligned}
+\]
+  \item On utilise \( u_{100}=u_{50}+(100-50)r \), puis \( u_{50}=u_0+50r \) :
+\[
+\begin{aligned}
+806 &= 406+50r\\
+50r &= 400\\
+r &= 8
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+406 &= u_0+50\times8\\
+u_0 &= 406-400\\
+u_0 &= 6
+\end{aligned}
+\]
+        Donc \( u_n=6+8n \).
+\end{enumerate}
+
+\exerciceapp Dans une ville, le prix du transport augmente de 100 F chaque année. En 2019, il était de
+600 F. On note \( u_n \) le prix en \( 2019+n \), donc \( u_0=600 \).
+\begin{enumerate}
+  \item Calculer les prix en 2020, 2021 et 2022.
+  \item Exprimer \( u_{n+1} \) en fonction de \( u_n \). Quelle est la nature de la suite ?
+  \item Exprimer \( u_n \) en fonction de \( n \). Quel sera le prix en 2030 ?
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( u_1=700 \) F ; \( u_2=800 \) F ; \( u_3=900 \) F.
+  \item \( u_{n+1}=u_n+100 \) : la suite est arithmétique de raison 100 et de premier terme
+        \( u_0=600 \).
+  \item \( u_n=600+100n \). Pour 2030, \( n=2030-2019=11 \) : \( u_{11}=600+1\,100=1\,700 \) F.
+\end{enumerate}
+
+\souspartie{2. Somme de termes consécutifs}
+\begin{propriete}
+\[ S=\text{nombre de termes}\times\frac{\text{premier terme}+\text{dernier terme}}{2} \]
+En particulier, la somme des \( n \) premiers termes, à partir de \( u_0 \), est :
+\[ u_0+u_1+\dots+u_{n-1}=\frac{n(u_0+u_{n-1})}{2}. \]
+\end{propriete}
+
+\begin{attention}
+De \( u_p \) à \( u_n \), il y a \( n-p+1 \) termes. De \( u_0 \) à \( u_n \), il y a donc \( n+1 \)
+termes, et non \( n \).
+\end{attention}
+
+\exemple Calculons \( S=1+2+3+\dots+100 \). C'est la somme de 100 termes d'une suite arithmétique de
+raison 1 :
+\[
+\begin{aligned}
+S &= 100\times\frac{1+100}{2}\\
+  &= 5\,050
+\end{aligned}
+\]
+
+\exerciceapp Soit \( u_n=2n+7 \).
+\begin{enumerate}
+  \item Calculer \( u_1 \), \( u_2 \) et \( u_{2024} \).
+  \item Montrer que \( (u_n) \) est une suite arithmétique.
+  \item Calculer \( S_n=u_0+u_1+\dots+u_n \) en fonction de \( n \).
+  \item En déduire \( S=u_1+u_2+\dots+u_{2024} \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( u_1=9 \) ; \( u_2=11 \) ; \( u_{2024}=4\,048+7=4\,055 \).
+  \item \( u_{n+1}-u_n=2(n+1)+7-(2n+7)=2 \) : la suite est arithmétique de raison 2 et de premier terme
+        \( u_0=7 \).
+  \item Il y a \( n+1 \) termes :
+\[
+\begin{aligned}
+S_n &= (n+1)\times\frac{u_0+u_n}{2}\\
+    &= (n+1)\times\frac{7+2n+7}{2}\\
+    &= (n+1)(n+7)
+\end{aligned}
+\]
+  \item La somme \( S \) commence à \( u_1 \), donc on enlève \( u_0 \) à \( S_{2024} \) :
+\[
+\begin{aligned}
+S &= S_{2024}-u_0\\
+  &= 2\,025\times2\,031-7\\
+  &= 4\,112\,768
+\end{aligned}
+\]
+\end{enumerate}
+
+%=========================================================
+\partie{III. Suites géométriques}
+%=========================================================
+
+\souspartie{1. Définition et terme général}
+\begin{propriete}[Définition]
+Une suite est \textbf{géométrique} si on passe d'un terme au suivant en \textbf{multipliant} toujours par le
+même nombre non nul \( q \), appelé \textbf{raison} :
+\[ u_{n+1}=u_n\times q. \]
+\end{propriete}
+
+\begin{propriete}[Terme général]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Si le premier terme est \( u_0 \) : \( u_n=u_0\times q^n \).
+  \item Si le premier terme est \( u_1 \) : \( u_n=u_1\times q^{n-1} \).
+  \item Pour tous rangs \( n\geq p \) : \( u_n=u_p\times q^{n-p} \).
+\end{itemize}
+\end{propriete}
+
+\begin{methode}
+\begin{itemize}[label=$\bullet$]
+  \item Pour montrer qu'une suite \textbf{est} géométrique, on calcule \( \frac{u_{n+1}}{u_n} \) (avec
+        \( u_n\neq0 \)) et on trouve un nombre constant : c'est la raison \( q \). On peut aussi écrire
+        \( u_{n+1} \) sous la forme \( q\times u_n \).
+  \item Pour montrer qu'elle \textbf{n'est pas} géométrique, on vérifie que
+        \( \frac{u_1}{u_0}\neq\frac{u_2}{u_1} \).
+\end{itemize}
+\end{methode}
+
+\exemple Soit \( u_n=3\times2^n \).
+\[
+\begin{aligned}
+\frac{u_{n+1}}{u_n} &= \frac{3\times2^{n+1}}{3\times2^n}\\
+                    &= 2^{n+1-n}\\
+                    &= 2
+\end{aligned}
+\]
+Le résultat est constant : \( (u_n) \) est géométrique de raison \( q=2 \) et de premier terme
+\( u_0=3\times2^0=3 \).
+
+\exemple Soit \( u_n=n^2+1 \). On a \( u_0=1 \), \( u_1=2 \) et \( u_2=5 \).
+
+\( \frac{u_1}{u_0}=2 \) et \( \frac{u_2}{u_1}=\frac52 \). Ces quotients ne sont pas égaux, donc
+\( (u_n) \) n'est pas géométrique.
+
+\textbf{Sens de variation :} pour \( u_0>0 \) et \( q>0 \), la suite est croissante si \( q>1 \),
+décroissante si \( 0<q<1 \) et constante si \( q=1 \). Si \( q<0 \), les termes changent de signe à chaque
+rang : la suite n'est pas monotone.
+
+\exerciceapp Donner le terme général de chaque suite géométrique :
+\begin{enumerate}
+  \item \( q=3 \) et \( u_0=5 \)
+  \item \( q=\frac12 \) et \( u_1=8 \)
+  \item les termes sont positifs, \( u_2=12 \) et \( u_4=48 \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( u_n=u_0\times q^n=5\times3^n \).
+  \item \( u_n=u_1\times q^{n-1}=8\times\left(\frac12\right)^{n-1} \).
+  \item On utilise \( u_4=u_2\times q^{4-2} \), puis \( u_2=u_0\times q^2 \) :
+\[
+\begin{aligned}
+48 &= 12\times q^2\\
+q^2 &= 4\\
+q &= 2 \quad\text{(car les termes sont positifs)}
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+12 &= u_0\times4\\
+u_0 &= 3
+\end{aligned}
+\]
+        Donc \( u_n=3\times2^n \).
+\end{enumerate}
+
+\exerciceapp Un village comptait 1\,000 habitants en 2024. Sa population augmente de 10\,\% chaque année.
+On note \( u_n \) la population en \( 2024+n \), donc \( u_0=1\,000 \).
+\begin{enumerate}
+  \item Calculer la population en 2025, 2026 et 2027.
+  \item Exprimer \( u_{n+1} \) en fonction de \( u_n \). Quelle est la nature de la suite ?
+  \item Exprimer \( u_n \) en fonction de \( n \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item Augmenter de 10\,\%, c'est multiplier par \( 1+\frac{10}{100}=1{,}1 \).
+        \( u_1=1\,100 \) ; \( u_2=1\,210 \) ; \( u_3=1\,331 \) habitants.
+  \item \( u_{n+1}=1{,}1\times u_n \) : la suite est géométrique de raison \( 1{,}1 \) et de premier terme
+        \( u_0=1\,000 \).
+  \item \( u_n=1\,000\times(1{,}1)^n \).
+\end{enumerate}
+
+\souspartie{2. Somme de termes consécutifs}
+\begin{propriete}
+Si \( q\neq1 \) :
+\[ S=\text{premier terme}\times\frac{1-q^{\text{nombre de termes}}}{1-q} \]
+En particulier, la somme des \( n \) premiers termes, à partir de \( u_0 \), est :
+\[ u_0+u_1+\dots+u_{n-1}=u_0\times\frac{1-q^n}{1-q}. \]
+\end{propriete}
+
+\exemple Calculons \( S=1+2+2^2+\dots+2^9 \). C'est la somme de 10 termes d'une suite géométrique de
+premier terme 1 et de raison 2 :
+\[
+\begin{aligned}
+S &= 1\times\frac{1-2^{10}}{1-2}\\
+  &= \frac{1-1\,024}{-1}\\
+  &= 1\,023
+\end{aligned}
+\]
+
+\exerciceapp Soit \( (u_n) \) la suite géométrique de premier terme \( u_0=3 \) et de raison \( q=2 \).
+\begin{enumerate}
+  \item Exprimer \( u_n \) en fonction de \( n \), puis calculer \( u_1 \), \( u_2 \) et \( u_{10} \).
+  \item Calculer \( S_n=u_0+u_1+\dots+u_n \) en fonction de \( n \).
+  \item En déduire \( S=u_1+u_2+\dots+u_{10} \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( u_n=3\times2^n \) ; \( u_1=6 \) ; \( u_2=12 \) ; \( u_{10}=3\times1\,024=3\,072 \).
+  \item Il y a \( n+1 \) termes :
+\[
+\begin{aligned}
+S_n &= 3\times\frac{1-2^{n+1}}{1-2}\\
+    &= 3\left(2^{n+1}-1\right)
+\end{aligned}
+\]
+  \item On enlève \( u_0 \) à \( S_{10} \) :
+\[
+\begin{aligned}
+S &= S_{10}-u_0\\
+  &= 3(2^{11}-1)-3\\
+  &= 6\,141-3\\
+  &= 6\,138
+\end{aligned}
+\]
+\end{enumerate}
+
+%=========================================================
+\partie{IV. Convergence d'une suite}
+%=========================================================
+
+\souspartie{1. Définition}
+\begin{propriete}[Définition]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Une suite est \textbf{convergente} si elle a pour limite un nombre réel \( L \) :
+        \( \limn u_n=L \).
+  \item Sinon, elle est \textbf{divergente} : sa limite est infinie, ou elle n'a pas de limite.
+\end{itemize}
+\end{propriete}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis lines=middle,xlabel={$n$},ylabel={$u_n$},grid=major,major grid style={gray!35},
+  x=0.8cm,y=0.62cm,xmin=-0.6,xmax=9.6,ymin=-0.8,ymax=7.8,xtick distance=1,ytick distance=1,
+  ticklabel style={font=\tiny,inner sep=1pt}]
+  \addplot[only marks,mark=*,mark size=2pt,myblue] coordinates
+    {(0,6)(1,4)(2,3)(3,2.5)(4,2.25)(5,2.125)(6,2.0625)(7,2.03)(8,2.016)};
+  \addplot[only marks,mark=square*,mark size=2pt,myred] coordinates {(0,0)(1,1)(2,2)(3,3)(4,4)(5,5)(6,6)(7,7)};
+  \addplot[asym,domain=0:9.4]{2};
+  \node[myblue,font=\small] at (axis cs:7,1.35) {convergente, $L=2$};
+  \node[myred,font=\small] at (axis cs:8.1,5.5) {divergente};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\souspartie{2. Limites à connaître}
+\begin{propriete}[Limites de référence]
+\( \limn n=\pinf \) ; \quad \( \limn n^2=\pinf \) ; \quad \( \limn n^3=\pinf \) ; \quad
+\( \limn\sqrt n=\pinf \)
+
+\( \limn\frac1n=0 \) ; \quad \( \limn\frac{1}{n^2}=0 \) ; \quad \( \limn\frac{1}{\sqrt n}=0 \)
+\end{propriete}
+
+\begin{propriete}[Limite de \( q^n \)]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Si \( -1<q<1 \), alors \( \limn q^n=0 \).
+  \item Si \( q=1 \), alors \( q^n=1 \) et \( \limn q^n=1 \).
+  \item Si \( q>1 \), alors \( \limn q^n=\pinf \).
+  \item Si \( q\leq-1 \), alors \( q^n \) n'a pas de limite.
+\end{itemize}
+\end{propriete}
+
+\begin{propriete}[Conséquences]
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Une suite \textbf{géométrique} de raison \( q \), avec \( -1<q<1 \), est \textbf{convergente} et a
+        pour limite 0.
+  \item Une suite \textbf{arithmétique} de raison \( r\neq0 \) est \textbf{divergente}.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \textbf{Suite géométrique} : on trouve \( q \) et on regarde si \( -1<q<1 \).
+  \item \textbf{Fraction en \( n \)} : on garde les termes de plus haut degré.
+  \item On conclut : limite réelle, donc suite convergente ; sinon, suite divergente.
+\end{itemize}
+\end{methode}
+
+\exemple Montrons que la suite \( u_n=\frac{4}{3^n} \) est convergente.
+
+On écrit \( u_n=4\times\left(\frac13\right)^n \) : \( (u_n) \) est géométrique de raison \( q=\frac13 \).
+Comme \( -1<\frac13<1 \), \( \limn\left(\frac13\right)^n=0 \), donc \( \limn u_n=4\times0=0 \).
+La suite est convergente et a pour limite 0.
+
+\exemple Étudions la convergence de trois suites :
+\begin{itemize}[label=$\bullet$]
+  \item \( u_n=\frac{3n^3-5n^2+1}{2n^3+1} \) : \( \limn u_n=\limn\frac{3n^3}{2n^3}=\frac32 \). Elle est
+        convergente.
+  \item \( v_n=5-2n \) : \( \limn v_n=\minf \). Elle est divergente.
+  \item \( w_n=(-1)^n \) : ses termes sont 1 ; \( -1 \) ; 1 ; \( -1 \)\dots{} Elle n'a pas de limite, donc
+        elle est divergente.
+\end{itemize}
+
+\exerciceapp Étudier la convergence des suites :
+\begin{enumerate}
+  \item \( a_n=7\times(0{,}8)^n \)
+  \item \( b_n=\frac{2n^2+1}{n^2+3} \)
+  \item \( c_n=2\times3^n \)
+  \item \( d_n=3+\left(\frac12\right)^n \)
+  \item \( k_n=e^{-n} \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( (a_n) \) est géométrique de raison \( 0{,}8 \) et \( -1<0{,}8<1 \) : \( \limn a_n=0 \).
+        Elle est convergente.
+  \item \( \limn b_n=\limn\frac{2n^2}{n^2}=2 \). Elle est convergente.
+  \item \( 3>1 \), donc \( \limn3^n=\pinf \) et \( \limn c_n=\pinf \). Elle est divergente.
+  \item \( -1<\frac12<1 \), donc \( \limn\left(\frac12\right)^n=0 \) et \( \limn d_n=3 \). Elle est
+        convergente.
+  \item \( k_n=\left(\frac1e\right)^n \) : \( (k_n) \) est géométrique de raison \( \frac1e\approx0{,}37 \)
+        et \( -1<\frac1e<1 \). Donc \( \limn k_n=0 \). Elle est convergente.
+\end{enumerate}
+
+\begin{bilan}
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{|l|c|c|}
+\hline
+ & \textbf{Suite arithmétique} & \textbf{Suite géométrique} \\ \hline
+\textbf{Récurrence} & \( u_{n+1}=u_n+r \) & \( u_{n+1}=u_n\times q \) \\ \hline
+\textbf{Pour la reconnaître} & \( u_{n+1}-u_n \) constant & \( \dfrac{u_{n+1}}{u_n} \) constant \\[5pt] \hline
+\textbf{Terme général} & \( u_n=u_0+nr \) & \( u_n=u_0\times q^n \) \\ \hline
+\textbf{\( u_0+\dots+u_{n-1} \)} & \( \dfrac{n(u_0+u_{n-1})}{2} \) &
+  \( u_0\times\dfrac{1-q^n}{1-q} \) \ (\( q\neq1 \)) \\[5pt] \hline
+\textbf{Convergence} & divergente si \( r\neq0 \) & converge vers 0 si \( -1<q<1 \) \\ \hline
+\end{tabular}
+\end{center}
+\end{bilan}
+
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice Soit \( (u_n) \) une suite arithmétique telle que \( u_3=11 \) et \( u_8=26 \).
+\begin{enumerate}
+  \item Calculer la raison \( r \) et le premier terme \( u_0 \).
+  \item Exprimer \( u_n \) en fonction de \( n \).
+  \item Calculer la somme des 20 premiers termes.
+\end{enumerate}
+
+\exercice Soit \( u_n=2\times\left(\frac13\right)^n \).
+\begin{enumerate}
+  \item Montrer que \( (u_n) \) est une suite géométrique convergente.
+  \item Calculer \( S_n=u_0+u_1+\dots+u_n \) en fonction de \( n \).
+  \item Calculer la limite de \( S_n \).
+\end{enumerate}
+
+\exercice Étudier le sens de variation et la convergence des suites :
+\begin{enumerate}
+  \item \( u_n=\frac{2n+1}{n+1} \)
+  \item \( v_n=3-\left(\frac14\right)^n \)
+\end{enumerate}
+
+\exercice On donne \( u_0=4 \) et \( u_{n+1}=\frac12u_n+1 \). On pose \( v_n=u_n-2 \).
+\begin{enumerate}
+  \item Calculer \( v_0 \), puis montrer que \( (v_n) \) est géométrique de raison \( \frac12 \).
+  \item Exprimer \( v_n \), puis \( u_n \), en fonction de \( n \).
+  \item La suite \( (u_n) \) est-elle convergente ?
+\end{enumerate}
+
+\exercice Awa place 100\,000 F à la banque. Chaque année, son capital augmente de 5\,\%. On note
+\( C_n \) le capital au bout de \( n \) années, donc \( C_0=100\,000 \).
+\begin{enumerate}
+  \item Calculer \( C_1 \) et \( C_2 \).
+  \item Montrer que \( (C_n) \) est géométrique et exprimer \( C_n \) en fonction de \( n \).
+  \item Au bout de combien d'années le capital dépassera-t-il 150\,000 F ? On utilisera \( \ln \).
+\end{enumerate}
+
+%=========================================================
+% CORRIGÉ DES EXERCICES DE RENFORCEMENT : supprimer d'ici jusqu'à
+% \end{document} (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé des exercices de renforcement}}}
+\end{center}
+
+\souspartie{Exercice 1}
+\begin{enumerate}
+  \item On utilise \( u_8=u_3+(8-3)r \), puis \( u_3=u_0+3r \) :
+\[
+\begin{aligned}
+26 &= 11+5r\\
+5r &= 15\\
+r &= 3
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+11 &= u_0+3\times3\\
+u_0 &= 2
+\end{aligned}
+\]
+  \item \( u_n=2+3n \).
+  \item Les 20 premiers termes vont de \( u_0 \) à \( u_{19} \), et \( u_{19}=2+57=59 \) :
+\[
+\begin{aligned}
+S &= \frac{20\times(2+59)}{2}\\
+  &= 610
+\end{aligned}
+\]
+\end{enumerate}
+
+\souspartie{Exercice 2}
+\begin{enumerate}
+  \item \( u_{n+1}=2\times\left(\frac13\right)^{n+1}=\frac13u_n \) : \( (u_n) \) est géométrique de raison
+        \( \frac13 \). Comme \( -1<\frac13<1 \), elle est convergente et a pour limite 0.
+  \item Il y a \( n+1 \) termes et \( u_0=2 \) :
+\[
+\begin{aligned}
+S_n &= 2\times\frac{1-\left(\frac13\right)^{n+1}}{1-\frac13}\\
+    &= 2\times\frac32\left[1-\left(\frac13\right)^{n+1}\right]\\
+    &= 3\left[1-\left(\frac13\right)^{n+1}\right]
+\end{aligned}
+\]
+  \item \( \limn\left(\frac13\right)^{n+1}=0 \), donc \( \limn S_n=3 \).
+\end{enumerate}
+
+\souspartie{Exercice 3}
+\begin{enumerate}
+  \item \( u_{n+1}=\frac{2(n+1)+1}{(n+1)+1}=\frac{2n+3}{n+2} \) :
+\[
+\begin{aligned}
+u_{n+1}-u_n &= \frac{(2n+3)(n+1)-(2n+1)(n+2)}{(n+2)(n+1)}\\
+            &= \frac{(2n^2+5n+3)-(2n^2+5n+2)}{(n+2)(n+1)}\\
+            &= \frac{1}{(n+2)(n+1)}
+\end{aligned}
+\]
+        Ce résultat est positif : \( (u_n) \) est croissante. \( \limn u_n=\limn\frac{2n}{n}=2 \) :
+        elle est convergente.
+  \item On calcule la différence :
+\[
+\begin{aligned}
+v_{n+1}-v_n &= 3-\left(\frac14\right)^{n+1}-3+\left(\frac14\right)^n\\
+            &= \left(\frac14\right)^n\left(1-\frac14\right)\\
+            &= \frac34\left(\frac14\right)^n
+\end{aligned}
+\]
+        Ce résultat est positif : \( (v_n) \) est croissante. \( \limn\left(\frac14\right)^n=0 \), donc
+        \( \limn v_n=3 \) : elle est convergente.
+\end{enumerate}
+
+\souspartie{Exercice 4}
+\begin{enumerate}
+  \item \( v_0=u_0-2=2 \) et :
+\[
+\begin{aligned}
+v_{n+1} &= u_{n+1}-2\\
+        &= \frac12u_n+1-2\\
+        &= \frac12u_n-1\\
+        &= \frac12(u_n-2)\\
+        &= \frac12v_n
+\end{aligned}
+\]
+        Donc \( (v_n) \) est géométrique de raison \( \frac12 \).
+  \item \( v_n=2\times\left(\frac12\right)^n \). Comme \( u_n=v_n+2 \),
+        \( u_n=2\times\left(\frac12\right)^n+2 \).
+  \item \( -1<\frac12<1 \), donc \( \limn\left(\frac12\right)^n=0 \) et \( \limn u_n=2 \). La suite
+        \( (u_n) \) est convergente.
+\end{enumerate}
+
+\souspartie{Exercice 5}
+\begin{enumerate}
+  \item \( C_1=100\,000\times1{,}05=105\,000 \) F et \( C_2=105\,000\times1{,}05=110\,250 \) F.
+  \item \( C_{n+1}=1{,}05\times C_n \) : \( (C_n) \) est géométrique de raison \( 1{,}05 \), et
+        \( C_n=100\,000\times(1{,}05)^n \).
+  \item On résout \( C_n>150\,000 \) :
+\[
+\begin{aligned}
+100\,000\times(1{,}05)^n>150\,000 &\Leftrightarrow (1{,}05)^n>1{,}5\\
+  &\Leftrightarrow n\ln(1{,}05)>\ln(1{,}5)\\
+  &\Leftrightarrow n>\frac{\ln(1{,}5)}{\ln(1{,}05)}\approx8{,}3
+\end{aligned}
+\]
+        On peut diviser sans changer le sens, car \( \ln(1{,}05)>0 \). Le capital dépassera 150\,000 F au
+        bout de 9 ans.
+\end{enumerate}
+
+\end{document}
