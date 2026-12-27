@@ -1,0 +1,571 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Compléments de géométrie dans l'espace}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 6 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Restituer la définition d'une base orthogonale, d'une base orthonormale, d'un repère orthonormal.
+  \item Calculer la distance de deux points et la norme d'un vecteur de l'espace.
+  \item Justifier que deux vecteurs de l'espace sont orthogonaux.
+  \item Déterminer une équation cartésienne d'une sphère.
+\end{itemize}
+\end{tcolorbox}
+
+\setlength{\parskip}{3pt plus 1pt}
+
+\section*{I. Bilan des acquis}
+
+\subsection*{1. Activité : vrai ou faux ?}
+
+L'espace est muni d'un repère orthonormal $(O,\vec i,\vec j,\vec k)$. Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}
+  \item Si trois vecteurs non coplanaires sont orthogonaux deux à deux, ils forment une base orthonormale.
+  \item Le vecteur $\vec u(2,-3,6)$ a pour norme $7$.
+  \item Les vecteurs $\vec u(1,2,3)$ et $\vec v(3,0,-1)$ sont orthogonaux.
+  \item L'ensemble d'équation $(x-1)^2+y^2+(z+2)^2=9$ est la sphère de centre $\Omega(1,0,2)$ et de rayon $9$.
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item \textbf{Faux.} Ils forment une base orthogonale. Il faut en plus que chaque vecteur ait pour norme $1$.
+  \item \textbf{Vrai.} $\|\vec u\|=\sqrt{4+9+36}=\sqrt{49}=7$.
+  \item \textbf{Vrai.} $\vec u\cdot\vec v=1\times 3+2\times 0+3\times(-1)=0$.
+  \item \textbf{Faux.} C'est la sphère de centre $\Omega(1,0,-2)$ et de rayon $\sqrt9=3$.
+\end{enumerate}
+
+\subsection*{2. Fiche de rappels}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{À savoir par cœur (dans un repère orthonormal)}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{l|l}
+base orthogonale $(\vec i,\vec j,\vec k)$ & $\vec i\cdot\vec j=\vec j\cdot\vec k=\vec k\cdot\vec i=0$\\ \hline
+base orthonormale & base orthogonale \textbf{et} $\|\vec i\|=\|\vec j\|=\|\vec k\|=1$\\ \hline
+repère orthonormal $(O,\vec i,\vec j,\vec k)$ & la base $(\vec i,\vec j,\vec k)$ est orthonormale\\ \hline
+produit scalaire ; norme & $\vec u\cdot\vec v=xx'+yy'+zz'$ \ ; \ $\|\vec u\|=\sqrt{x^2+y^2+z^2}$\\ \hline
+distance & $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$\\ \hline
+vecteurs orthogonaux & $\vec u\cdot\vec v=0$\\ \hline
+sphère de centre $\Omega(a,b,c)$, de rayon $R$ & $(x-a)^2+(y-b)^2+(z-c)^2=R^2$\\
+\end{tabular}
+\end{tcolorbox}
+
+\newpage
+\section*{II. Bases, repères et distances}
+
+\subsection*{1. Reconnaître ou construire une base orthonormale}
+
+\exemple \textbf{Dans un pavé droit.}
+
+\begin{minipage}[c]{0.62\linewidth}
+$ABCDEFGH$ est un pavé droit tel que $AB=2$, $AD=3$ et $AE=1$. La base $(\vv{AB},\vv{AD},\vv{AE})$ est orthogonale, mais elle n'est pas orthonormale, car $\|\vv{AB}\|=2$.
+
+En divisant chaque vecteur par sa norme, on obtient une base orthonormale : $\left(\frac12\vv{AB},\,\frac13\vv{AD},\,\vv{AE}\right)$.
+
+Dans le repère $\left(A,\frac12\vv{AB},\frac13\vv{AD},\vv{AE}\right)$, on a $G(2,3,1)$, donc $AG=\sqrt{4+9+1}=\sqrt{14}$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95,>=latex]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.4,-0.5); \coordinate (D) at (2,1.1); \coordinate (C) at (4.4,0.6);
+  \coordinate (E) at (0,1.3); \coordinate (F) at (2.4,0.8); \coordinate (H) at (2,2.4); \coordinate (G) at (4.4,1.9);
+  \draw[thick] (A)--(B)--(C)--(G)--(F)--(E)--cycle (B)--(F) (E)--(H)--(G); \draw[dashed] (A)--(D)--(C) (D)--(H);
+  \draw[->,red,very thick] (A)--(1.2,-0.25); \draw[->,red,very thick] (A)--(0.667,0.367); \draw[->,red,very thick] (A)--(E);
+  \foreach \p/\pos in {A/left,B/below,C/right,D/above right,E/left,F/above left,G/right,H/above} \node[\pos] at (\p) {$\p$};
+\end{tikzpicture}
+\end{minipage}
+
+\exemple \textbf{Avec les coordonnées.} Soit $\vec u\left(\frac13,\frac23,\frac23\right)$, $\vec v\left(\frac23,\frac13,-\frac23\right)$ et $\vec w\left(\frac23,-\frac23,\frac13\right)$ dans une base orthonormale.
+\begin{itemize}
+  \item \textbf{Orthogonalité :} $\vec u\cdot\vec v=\frac{2+2-4}{9}=0$, \quad $\vec v\cdot\vec w=\frac{4-2-2}{9}=0$, \quad $\vec u\cdot\vec w=\frac{2-4+2}{9}=0$.
+  \item \textbf{Normes :} $\|\vec u\|=\|\vec v\|=\|\vec w\|=\sqrt{\frac{1+4+4}{9}}=1$.
+\end{itemize}
+Trois vecteurs non nuls orthogonaux deux à deux ne sont pas coplanaires, donc $(\vec u,\vec v,\vec w)$ est une base orthonormale.
+
+\textbf{Attention :} les formules de la norme et de la distance ne sont valables que dans un repère \textbf{orthonormal}. Par exemple, dans un cube d'arête $2$ et dans le repère $(A,\vv{AB},\vv{AD},\vv{AE})$, le point $G$ a pour coordonnées $(1,1,1)$. La formule donnerait $\sqrt3$, alors que $AG=2\sqrt3$.
+
+\subsection*{2. Points équidistants de deux points : plan médiateur}
+
+\paragraph{Définition :} $A$ et $B$ sont deux points distincts. L'ensemble des points $M$ de l'espace tels que $MA=MB$ est le \textbf{plan médiateur} de $[AB]$ : c'est le plan passant par le milieu de $[AB]$ et orthogonal à $(AB)$.
+
+\exemple $A(1,0,2)$ et $B(3,2,0)$. Pour tout point $M(x,y,z)$ :
+\[
+\begin{aligned}
+MA=MB&\iff MA^2=MB^2\\
+&\iff(x-1)^2+y^2+(z-2)^2=(x-3)^2+(y-2)^2+z^2\\
+&\iff -2x-4z+5=-6x-4y+13\\
+&\iff 4x+4y-4z-8=0\\
+&\iff x+y-z-2=0
+\end{aligned}
+\]
+\textbf{Vérification :} le milieu $I(2,1,1)$ de $[AB]$ vérifie cette équation, car $2+1-1-2=0$.
+
+\newpage
+\section*{III. Orthogonalité dans l'espace}
+
+\subsection*{1. Droite orthogonale à un plan}
+
+\begin{minipage}[c]{0.64\linewidth}
+\paragraph{Propriété :} Une droite est orthogonale à un plan si elle est orthogonale à \textbf{deux droites sécantes} de ce plan. Elle est alors orthogonale à \textbf{toutes} les droites du plan.
+
+\paragraph{Vecteur normal :} Un vecteur $\vec n$ non nul est \textbf{normal} à un plan $\mathcal P$ s'il est orthogonal à deux vecteurs non colinéaires de $\mathcal P$. Si $A\in\mathcal P$ :
+\[
+M\in\mathcal P\iff\vec n\cdot\vv{AM}=0
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8,>=latex]
+  \fill[blue!8] (0,0)--(4,0)--(5.2,1.8)--(1.2,1.8)--cycle; \draw[blue!60!black] (0,0)--(4,0)--(5.2,1.8)--(1.2,1.8)--cycle;
+  \node at (0.7,0.3) {$\mathcal P$};
+  \draw[red,thick] (2.6,0.9)--(2.6,3.4); \draw[red,thick,dashed] (2.6,0.9)--(2.6,0); \draw[red,thick] (2.6,0)--(2.6,-0.7);
+  \draw[->,very thick,red] (2.6,0.9)--(2.6,2.3) node[right]{$\vec n$};
+  \draw[thick] (1.3,0.6)--(4.1,1.25) (1.7,1.5)--(3.6,0.25);
+  \draw (2.6,1.2)--(2.85,1.26)--(2.85,0.96);
+  \fill (2.6,0.9) circle (1.8pt);
+\end{tikzpicture}
+\end{minipage}
+
+\exemple \textbf{Dans un cube.} $ABCDEFGH$ est un cube d'arête $1$. Montrons que $(AG)$ est orthogonale au plan $(BDE)$.
+
+\begin{minipage}[c]{0.62\linewidth}
+Le repère $(A,\vv{AB},\vv{AD},\vv{AE})$ est orthonormal. On a $B(1,0,0)$, $D(0,1,0)$, $E(0,0,1)$ et $G(1,1,1)$, donc $\vv{AG}(1,1,1)$, $\vv{BD}(-1,1,0)$ et $\vv{BE}(-1,0,1)$ :
+\[
+\vv{AG}\cdot\vv{BD}=-1+1+0=0
+\quad\text{et}\quad
+\vv{AG}\cdot\vv{BE}=-1+0+1=0
+\]
+$(AG)$ est orthogonale aux droites sécantes $(BD)$ et $(BE)$, donc au plan $(BDE)$.
+
+De plus, $\vv{AG}$ est normal à $(BDE)$, donc :
+\[
+\begin{aligned}
+M(x,y,z)\in(BDE)&\iff\vv{AG}\cdot\vv{BM}=0\\
+&\iff(x-1)+y+z=0
+\end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.85,>=latex]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.2,0); \coordinate (D) at (1.7,0.8); \coordinate (C) at (4.9,0.8);
+  \coordinate (E) at (0,3.2); \coordinate (F) at (3.2,3.2); \coordinate (H) at (1.7,4); \coordinate (G) at (4.9,4);
+  \fill[blue!15] (B)--(D)--(E)--cycle;
+  \draw[thick] (A)--(B)--(C)--(G)--(F)--(E)--cycle (B)--(F) (E)--(H)--(G); \draw[dashed] (A)--(D)--(C) (D)--(H);
+  \draw[blue,thick] (B)--(E); \draw[blue,thick,dashed] (B)--(D)--(E); \draw[red,very thick,dashed] (A)--(G);
+  \foreach \p/\pos in {A/below left,B/below right,C/right,D/right,E/left,F/below right,G/right,H/above} \node[\pos] at (\p) {$\p$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{2. Trouver un vecteur orthogonal à deux vecteurs donnés}
+
+\exemple Cherchons un vecteur $\vec n(a,b,c)$ non nul, orthogonal à $\vec u(1,1,0)$ et à $\vec v(0,1,2)$ :
+\[
+\begin{aligned}
+\begin{cases}\vec n\cdot\vec u=0\\\vec n\cdot\vec v=0\end{cases}
+&\iff\begin{cases}a+b=0\\b+2c=0\end{cases}\\
+&\iff\begin{cases}a=2c\\b=-2c\end{cases}
+\end{aligned}
+\]
+On choisit une valeur simple : pour $c=1$, on obtient $\vec n(2,-2,1)$.
+
+\subsection*{3. Sans coordonnées}
+
+\exemple $ABCD$ est un \textbf{tétraèdre régulier} d'arête $a$ : ses quatre faces sont des triangles équilatéraux. Montrons que les arêtes opposées $[AB]$ et $[CD]$ sont orthogonales.
+
+\begin{minipage}[c]{0.64\linewidth}
+On décompose $\vv{CD}$ à partir du point $A$ :
+\[
+\begin{aligned}
+\vv{AB}\cdot\vv{CD}&=\vv{AB}\cdot(\vv{AD}-\vv{AC})\\
+&=\vv{AB}\cdot\vv{AD}-\vv{AB}\cdot\vv{AC}\\
+&=a\times a\times\cos 60^\circ-a\times a\times\cos 60^\circ\\
+&=0
+\end{aligned}
+\]
+Donc $(AB)$ et $(CD)$ sont orthogonales, sans être sécantes.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.32\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (1.9,3.2); \coordinate (B) at (0,0.4); \coordinate (C) at (2.5,-0.6); \coordinate (D) at (4,0.8);
+  \draw[thick] (A)--(C) (B)--(C) (A)--(D); \draw[dashed] (B)--(D);
+  \draw[red,very thick] (A)--(B); \draw[blue,very thick] (C)--(D);
+  \foreach \p/\pos in {A/above,B/left,C/below,D/right} \fill (\p) circle (1.6pt) node[\pos]{$\p$};
+\end{tikzpicture}
+\end{minipage}
+
+\paragraph{Application 1 :} L'espace est muni d'un repère orthonormal d'origine $O$. On donne $A(1,0,0)$, $B(0,2,0)$ et $C(0,0,3)$.
+\begin{enumerate}
+  \item Calculer $AB$, $AC$ et $BC$. Le triangle $ABC$ est-il rectangle en $A$ ?
+  \item Déterminer un vecteur $\vec n$ normal au plan $(ABC)$, à coordonnées entières. Calculer sa norme.
+  \item En déduire une équation cartésienne du plan $(ABC)$.
+  \item Soit $H$ le projeté orthogonal de $O$ sur $(ABC)$. Déterminer les coordonnées de $H$ et la distance $OH$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item $\vv{AB}(-1,2,0)$, $\vv{AC}(-1,0,3)$ et $\vv{BC}(0,-2,3)$, donc $AB=\sqrt5$, $AC=\sqrt{10}$ et $BC=\sqrt{13}$. De plus, $\vv{AB}\cdot\vv{AC}=1+0+0=1\neq 0$ : le triangle n'est pas rectangle en $A$.
+  \item Soit $\vec n(a,b,c)$. On veut $\vec n\cdot\vv{AB}=0$ et $\vec n\cdot\vv{AC}=0$ :
+  \[
+  \begin{aligned}
+  \begin{cases}-a+2b=0\\-a+3c=0\end{cases}
+  &\iff\begin{cases}b=\frac a2\\[10pt]c=\frac a3\end{cases}
+  \end{aligned}
+  \]
+  Pour $a=6$ : $\vec n(6,3,2)$ et $\|\vec n\|=\sqrt{36+9+4}=7$.
+  \item $M(x,y,z)\in(ABC)\iff\vec n\cdot\vv{AM}=0\iff 6(x-1)+3y+2z=0\iff 6x+3y+2z-6=0$.
+  \item $\vv{OH}$ est colinéaire à $\vec n$, donc $H(6t,3t,2t)$. Comme $H\in(ABC)$ :
+  \[
+  \begin{aligned}
+  6\times 6t+3\times 3t+2\times 2t-6=0&\iff 49t=6\\
+  &\iff t=\frac{6}{49}
+  \end{aligned}
+  \]
+  Donc $H\left(\frac{36}{49},\frac{18}{49},\frac{12}{49}\right)$ et $OH=\frac{6}{49}\times\|\vec n\|=\frac{6}{49}\times 7=\frac67$.
+\end{enumerate}
+
+\section*{IV. Compléments sur la sphère}
+
+\subsection*{1. Sphère passant par quatre points}
+
+\exemple Déterminons la sphère $(S)$ passant par $O(0,0,0)$, $A(2,0,0)$, $B(0,4,0)$ et $C(0,0,4)$. On cherche une équation de la forme $x^2+y^2+z^2+\alpha x+\beta y+\gamma z+\delta=0$ :
+\[
+\begin{cases}\delta=0&(O\in S)\\4+2\alpha+\delta=0&(A\in S)\\16+4\beta+\delta=0&(B\in S)\\16+4\gamma+\delta=0&(C\in S)\end{cases}
+\iff\begin{cases}\delta=0\\\alpha=-2\\\beta=-4\\\gamma=-4\end{cases}
+\]
+Donc $(S) : x^2+y^2+z^2-2x-4y-4z=0$, c'est-à-dire $(x-1)^2+(y-2)^2+(z-2)^2=9$. Son centre est $\Omega(1,2,2)$ et son rayon est $3$.
+
+\newpage
+\subsection*{2. Position d'un point et d'un plan par rapport à une sphère}
+
+Soit $(S)$ la sphère de centre $\Omega$ et de rayon $R$.
+\begin{itemize}
+  \item \textbf{Point $M$ :} à l'intérieur si $\Omega M<R$, sur la sphère si $\Omega M=R$, à l'extérieur si $\Omega M>R$.
+  \item \textbf{Plan $\mathcal P$ :} soit $H$ le projeté orthogonal de $\Omega$ sur $\mathcal P$ et $d=\Omega H$ la distance de $\Omega$ à $\mathcal P$.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.south)]
+  \shade[ball color=blue!15,opacity=0.55] (0,0) circle (1.5); \draw (0,0) circle (1.5);
+  \fill[orange,opacity=0.25] (-2.3,0.45)--(1.6,0.45)--(2.4,1.15)--(-1.5,1.15)--cycle; \draw[orange!80!black] (-2.3,0.45)--(1.6,0.45)--(2.4,1.15)--(-1.5,1.15)--cycle;
+  \draw[red,very thick] (0,0.8) ellipse (1.27 and 0.25);
+  \draw[thick] (0,0)--(0,0.8) node[midway,left]{$d$}; \draw[thick] (0,0)--(1.27,0.8) node[midway,below right]{$R$}; \draw[red,thick] (0,0.8)--(1.27,0.8);
+  \fill (0,0) circle (1.6pt) node[below]{$\Omega$} (0,0.8) circle (1.6pt) node[above]{$H$};
+  \node[align=center] at (0,-2.4) {\textbf{$d<R$ :} cercle de centre $H$\\ et de rayon $\sqrt{R^2-d^2}$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.south)]
+  \shade[ball color=blue!15,opacity=0.55] (0,0) circle (1.5); \draw (0,0) circle (1.5);
+  \fill[orange,opacity=0.25] (-2.3,1.15)--(1.6,1.15)--(2.4,1.85)--(-1.5,1.85)--cycle; \draw[orange!80!black] (-2.3,1.15)--(1.6,1.15)--(2.4,1.85)--(-1.5,1.85)--cycle;
+  \draw[thick] (0,0)--(0,1.5) node[midway,left]{$d$}; \fill (0,0) circle (1.6pt) node[below]{$\Omega$}; \fill[red] (0,1.5) circle (2.2pt) node[right]{$H$};
+  \node[align=center] at (0,-2.4) {\textbf{$d=R$ :} plan \textbf{tangent},\\ un seul point commun $H$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.south)]
+  \shade[ball color=blue!15,opacity=0.55] (0,0) circle (1.5); \draw (0,0) circle (1.5);
+  \fill[orange,opacity=0.25] (-2.3,1.85)--(1.6,1.85)--(2.4,2.55)--(-1.5,2.55)--cycle; \draw[orange!80!black] (-2.3,1.85)--(1.6,1.85)--(2.4,2.55)--(-1.5,2.55)--cycle;
+  \draw[thick] (0,0)--(0,2.2) node[midway,left]{$d$}; \fill (0,0) circle (1.6pt) node[below]{$\Omega$} (0,2.2) circle (1.6pt) node[right]{$H$};
+  \node[align=center] at (0,-2.4) {\textbf{$d>R$ :} aucun\\ point commun};
+\end{tikzpicture}
+\end{center}
+Dans le premier cas, si $M$ est un point commun, le triangle $\Omega HM$ est rectangle en $H$, donc $HM^2=R^2-d^2$.
+
+\exemple Soit $(S) : (x-1)^2+(y-2)^2+(z-3)^2=25$, de centre $\Omega(1,2,3)$ et de rayon $5$.
+\begin{itemize}
+  \item \textbf{Plan $z=0$ :} on remplace $z$ par $0$ et on obtient $(x-1)^2+(y-2)^2=16$. L'intersection est le cercle du plan $z=0$ de centre $H(1,2,0)$ et de rayon $4$. On vérifie : $d=3$ et $\sqrt{25-9}=4$.
+  \item \textbf{Plan $z=8$ :} $(x-1)^2+(y-2)^2=0$. Le plan est tangent à $(S)$ au point $(1,2,8)$.
+  \item \textbf{Plan $z=9$ :} $(x-1)^2+(y-2)^2=-11$. Aucun point commun.
+  \item \textbf{Axe des abscisses ($y=z=0$) :} $(x-1)^2+4+9=25\iff(x-1)^2=12\iff x=1\pm 2\sqrt3$. Deux points communs.
+\end{itemize}
+
+\subsection*{3. Plan tangent en un point de la sphère}
+
+\paragraph{Propriété :} Le plan tangent à $(S)$ en un point $T$ de $(S)$ est le plan passant par $T$ et orthogonal à $(\Omega T)$ :
+\[
+M\in\mathcal P\iff\vv{\Omega T}\cdot\vv{TM}=0
+\]
+
+\exemple La sphère $(S) : (x-1)^2+(y-2)^2+(z-2)^2=9$ passe par $O$. On a $\vv{\Omega O}(-1,-2,-2)$. Le plan tangent à $(S)$ en $O$ a pour équation $-x-2y-2z=0$, soit $x+2y+2z=0$.
+
+\paragraph{Application 2 :} Soit $(S)$ l'ensemble des points $M(x,y,z)$ tels que $x^2+y^2+z^2-4x-2y+4z=0$.
+\begin{enumerate}
+  \item Montrer que $(S)$ est une sphère. Préciser son centre $\Omega$ et son rayon.
+  \item Déterminer la position des points $O(0,0,0)$, $A(2,1,1)$ et $B(3,1,0)$ par rapport à $(S)$.
+  \item Déterminer l'intersection de $(S)$ avec le plan d'équation $z=0$, puis avec l'axe $(O,\vec k)$.
+  \item Déterminer une équation du plan tangent à $(S)$ au point $A$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item On met l'équation sous forme canonique :
+  \[
+  \begin{aligned}
+  &x^2-4x+y^2-2y+z^2+4z=0\\
+  \iff\ &(x-2)^2-4+(y-1)^2-1+(z+2)^2-4=0\\
+  \iff\ &(x-2)^2+(y-1)^2+(z+2)^2=9
+  \end{aligned}
+  \]
+  $(S)$ est la sphère de centre $\Omega(2,1,-2)$ et de rayon $3$.
+  \item $\Omega O=\sqrt{4+1+4}=3$ : $O$ est sur $(S)$. $\Omega A=\sqrt{0+0+9}=3$ : $A$ est sur $(S)$. $\Omega B=\sqrt{1+0+4}=\sqrt5<3$ : $B$ est à l'intérieur.
+  \item \textbf{Plan $z=0$ :} $(x-2)^2+(y-1)^2=9-4=5$. C'est le cercle du plan $z=0$ de centre $H(2,1,0)$ et de rayon $\sqrt5$.
+
+  \textbf{Axe $(O,\vec k)$ :} $x=y=0$, donc $z^2+4z=0\iff z(z+4)=0$. Les points communs sont $O(0,0,0)$ et $(0,0,-4)$.
+  \item $\vv{\Omega A}(0,0,3)$ et $\vv{AM}(x-2,\,y-1,\,z-1)$. L'équation $\vv{\Omega A}\cdot\vv{AM}=0$ s'écrit $3(z-1)=0$ : le plan tangent en $A$ a pour équation $z=1$.
+\end{enumerate}
+
+\section*{V. Résolution d'un problème}
+
+\paragraph{Application 3 (l'éclairage d'une salle) :} Une salle a la forme d'un pavé droit de longueur $6$ m, de largeur $4$ m et de hauteur $3$ m. On choisit un repère orthonormal d'origine $O$, un coin du sol, d'unité $1$ m. Une lampe $L$ est fixée au centre du plafond. Elle éclaire bien tous les points de la salle situés à $3{,}5$ m ou moins de $L$.
+
+\begin{minipage}[c]{0.58\linewidth}
+\begin{enumerate}
+  \item Donner les coordonnées de $L$ et du coin $K$ du plafond opposé à $O$. Calculer la longueur de la diagonale $[OK]$.
+  \item Un élève pose son cahier au sol, au point $P(4,3,0)$. Ce point est-il bien éclairé ? Et le coin $O$ ?
+  \item Déterminer la partie du sol bien éclairée par la lampe.
+  \item On fixe un tableau d'affichage au point $T(3,0,1)$ d'un mur. Un fil électrique va de $L$ à $T$. Ce fil est-il orthogonal à la droite $(OP)$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72,x={(0.95cm,-0.12cm)},y={(0.5cm,0.5cm)},z={(0cm,1cm)},>=latex]
+  \fill[yellow!45] (3,2,0) circle [x radius=1.8,y radius=1.8];
+  \draw[orange!90!black,thick] (3,2,0) circle [x radius=1.8,y radius=1.8];
+  \draw[dashed] (0,0,0)--(0,4,0)--(6,4,0) (0,4,0)--(0,4,3);
+  \draw[thick] (0,0,0)--(6,0,0)--(6,4,0)--(6,4,3)--(0,4,3)--(0,0,3)--cycle (0,0,3)--(6,0,3)--(6,4,3) (6,0,0)--(6,0,3);
+  \draw[red,thick,dashed] (3,2,3)--(3,2,0); \draw[blue,thick] (3,2,3)--(3,0,1);
+  \fill[red] (3,2,3) circle (2.4pt) node[above]{$L$}; \fill (3,2,0) circle (2pt) node[below left]{$H$}; \fill (4,3,0) circle (2.2pt) node[right]{$P$};
+  \fill[blue] (3,0,1) circle (2.2pt) node[left]{$T$}; \node[below left] at (0,0,0) {$O$}; \node[above right] at (6,4,3) {$K$};
+  \node[below] at (3,0,0) {$6$ m}; \node[right] at (6.1,1.8,-0.1) {$4$ m}; \node[left] at (0,0,1.5) {$3$ m};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item $L(3,2,3)$ et $K(6,4,3)$. $OK=\sqrt{36+16+9}=\sqrt{61}\approx 7{,}81$ m.
+  \item $LP=\sqrt{1+1+9}=\sqrt{11}\approx 3{,}32\leq 3{,}5$ : le point $P$ est bien éclairé. $LO=\sqrt{9+4+9}=\sqrt{22}\approx 4{,}69>3{,}5$ : le coin $O$ n'est pas bien éclairé.
+  \item Les points bien éclairés sont sur la sphère de centre $L$ et de rayon $3{,}5$ ou à l'intérieur : $(x-3)^2+(y-2)^2+(z-3)^2\leq 12{,}25$. Au sol, $z=0$ :
+  \[
+  \begin{aligned}
+  (x-3)^2+(y-2)^2+9\leq 12{,}25&\iff(x-3)^2+(y-2)^2\leq 3{,}25
+  \end{aligned}
+  \]
+  C'est le disque de centre $H(3,2,0)$ et de rayon $\sqrt{3{,}25}\approx 1{,}80$ m. Il est entièrement dans la salle, car $1{,}80<2$.
+  \item $\vv{LT}(0,-2,-2)$ et $\vv{OP}(4,3,0)$, donc $\vv{LT}\cdot\vv{OP}=0-6+0=-6\neq 0$ : le fil n'est pas orthogonal à $(OP)$.
+\end{enumerate}
+\end{document}
