@@ -1,0 +1,638 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns,babel}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+\newif\ifcorrige
+\corrigetrue      % remplacer par \corrigefalse pour la version élève
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C4 : Droites du plan, fonction affine}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\et}{\quad\text{et}\quad}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\newtcolorbox{cadre}[3][breakable]{enhanced,#1,colback=#2!5,colframe=#2,
+  fonttitle=\bfseries,title={#3},boxrule=0.7pt,arc=2pt,before skip=8pt,after skip=8pt}
+\newenvironment{definition}{\begin{cadre}{vert}{Définition}}{\end{cadre}}
+\newenvironment{propriete}{\begin{cadre}{vert}{Propriété}}{\end{cadre}}
+\newenvironment{methode}{\begin{cadre}{orangec}{Méthode}}{\end{cadre}}
+\newenvironment{attention}{\begin{cadre}{red!75!black}{Attention}}{\end{cadre}}
+\newcounter{exo}
+\newenvironment{exercice}{\refstepcounter{exo}\begin{cadre}[unbreakable]{orangec}{Exercice d'application \theexo}}{\end{cadre}}
+\newcommand{\exemple}{\par\medskip\textbf{\textcolor{vert}{Exemple.}}\ }
+\newcommand{\cor}[1]{\par\Needspace{5\baselineskip}\medskip\textbf{\textcolor{orangec}{Exercice #1.}}\ }
+
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+% \repere{xmin}{ymin}{xmax}{ymax} : quadrillage et axes gradués
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#2) grid (#3,#4);
+  \draw[->,thick] (#1,0)--(#3+0.5,0) node[below]{$x$};
+  \draw[->,thick] (0,#2)--(0,#4+0.5) node[left]{$y$};
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};}
+\tikzset{da/.style={orangec,very thick},db/.style={vert,very thick},
+  ha/.style={pattern=north east lines,pattern color=orangec!75},
+  hb/.style={pattern=north west lines,pattern color=vert!75},
+  hc/.style={pattern=horizontal lines,pattern color=gray}}
+
+\tikzset{dc/.style={blue!70!black,very thick}}
+\newcommand{\point}[4][above right]{\fill (#2,#3) circle(2.5pt) node[#1]{$#4$};}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\LARGE\bfseries Chapitre 4 : Droites du plan\\ Fonction affine}\\[3pt]
+Durée : 9 heures
+\end{tcolorbox}
+
+\begin{cadre}{vert}{Objectifs : à la fin du chapitre, l'élève doit être capable de}
+\begin{enumerate}[nosep]
+\item placer un point dans un repère et lire les coordonnées d'un point donné ;
+\item trouver une équation d'une droite dont on donne deux points, ou un point et le coefficient directeur ;
+\item montrer que deux droites sont parallèles à partir de leurs coefficients directeurs ;
+\item montrer que deux droites sont perpendiculaires à partir de leurs coefficients directeurs ;
+\item reconnaître une fonction linéaire par son expression, par sa représentation graphique ;
+\item reconnaître une fonction affine par son expression, par sa représentation graphique ;
+\item calculer l'image ou l'antécédent d'un réel ;
+\item calculer un taux d'accroissement ;
+\item représenter graphiquement une fonction linéaire, une fonction affine ;
+\item reconnaître et représenter une fonction affine par morceaux ;
+\item déterminer une fonction affine connaissant deux nombres et leurs images ;
+\item déterminer une fonction affine connaissant le taux d'accroissement, un nombre et son image.
+\end{enumerate}
+\end{cadre}
+
+\textbf{Dans tout le chapitre, le plan est muni d'un repère orthonormé d'origine $O$ :} les axes sont perpendiculaires et ont la même unité.
+
+%=====================================================
+\section{Repérage d'un point}
+
+\begin{definition}
+Tout point $M$ du plan est repéré par un unique couple de réels $\cp{x}{y}$, ses \textbf{coordonnées} :\\
+$x$ est l'\textbf{abscisse} (lue sur l'axe horizontal) et $y$ l'\textbf{ordonnée} (lue sur l'axe vertical). On note $M\cp{x}{y}$.
+\end{definition}
+
+\Needspace{15\baselineskip}
+\exemple
+
+\begin{minipage}{0.52\linewidth}
+\textbf{Placer} $A\cp{2}{3}$ : à partir de $O$, on avance de $2$ vers la droite, puis de $3$ vers le haut.
+
+\textbf{Placer} $B\cp{-3}{1}$ : on va de $3$ vers la gauche, puis de $1$ vers le haut.
+
+\textbf{Lire} les coordonnées de $C$ et de $D$ : on trace les parallèles aux axes passant par le point. On lit $C\cp{-2}{-2}$ et $D\cp{3}{-1}$.
+
+\textbf{Points sur les axes} : $E\cp{0}{2}$ est sur l'axe des ordonnées, car son abscisse est nulle.
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.7]
+\repere{-4}{-3}{4}{4}
+\draw[dashed,gray!80!black] (2,0)--(2,3)--(0,3) (-3,0)--(-3,1)--(0,1) (-2,0)--(-2,-2)--(0,-2) (3,0)--(3,-1)--(0,-1);
+\point{2}{3}{A}\point[above left]{-3}{1}{B}\point[below left]{-2}{-2}{C}\point[below right]{3}{-1}{D}\point[right]{0}{2}{E}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{exercice}
+\begin{minipage}{0.56\linewidth}
+\begin{enumerate}[nosep]
+\item Lire les coordonnées des points $M$, $N$, $P$, $Q$ et $R$ de la figure ci-contre.
+\item Construire un repère et placer les points $A\cp{4}{1}$, $B\cp{-1}{3}$, $C\cp{0}{-2}$ et $D\cp{3}{0}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.58]
+\repere{-4}{-4}{4}{4}
+\point{1}{2}{M}\point{-2}{3}{N}\point[below left]{-3}{-1}{P}\point[below right]{2}{-2}{Q}\point[right]{0}{-3}{R}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+%=====================================================
+\section{Équation d'une droite}
+
+\begin{propriete}
+\begin{itemize}[nosep]
+\item Une droite non parallèle à l'axe des ordonnées a une équation de la forme $y=mx+p$.\\
+$m$ est son \textbf{coefficient directeur} et $p$ son \textbf{ordonnée à l'origine}.
+\item Une droite parallèle à l'axe des ordonnées a une équation de la forme $x=k$.
+\item Si $A\cp{x_A}{y_A}$ et $B\cp{x_B}{y_B}$ avec $x_A\neq x_B$, le coefficient directeur de $(AB)$ est \ $m=\dfrac{y_B-y_A}{x_B-x_A}$.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On trouve $m$ : il est donné, ou on le calcule avec les deux points.
+\item On remplace $x$ et $y$ par les coordonnées d'un point de la droite dans $y=mx+p$ pour trouver $p$.
+\item On écrit l'équation et on vérifie avec l'autre point, s'il y en a un.
+\end{enumerate}
+\end{methode}
+
+\Needspace{7\baselineskip}
+\exemple \textbf{Un point et le coefficient directeur.} Trouver une équation de la droite $(D)$ passant par $A\cp{2}{1}$ et de coefficient directeur $3$.
+
+$(D)$ a une équation de la forme $y=3x+p$. Comme $A\in(D)$ :
+\[\begin{aligned}
+1=3\times2+p&\Leftrightarrow 1=6+p\\
+&\Leftrightarrow p=-5
+\end{aligned}\]
+Donc $(D)$ : $y=3x-5$.
+
+\Needspace{12\baselineskip}
+\exemple \textbf{Deux points.} Trouver une équation de la droite $(AB)$ avec $A\cp{1}{2}$ et $B\cp{3}{8}$.
+\[\begin{aligned}
+m&=\frac{y_B-y_A}{x_B-x_A}\\
+&=\frac{8-2}{3-1}\\
+&=3
+\end{aligned}
+\qquad\qquad\text{puis, avec $A$ :}\qquad
+\begin{aligned}
+2=3\times1+p&\Leftrightarrow p=2-3\\
+&\Leftrightarrow p=-1
+\end{aligned}\]
+Donc $(AB)$ : $y=3x-1$. \quad \emph{Vérification avec $B$ :} $3\times3-1=8$.
+
+\begin{attention}
+Si $x_A=x_B$, on ne peut pas calculer $m$ (division par $0$). Par exemple, la droite passant par $\cp{2}{1}$ et $\cp{2}{5}$ est parallèle à l'axe des ordonnées et a pour équation $x=2$.
+\end{attention}
+
+\begin{exercice}
+Trouver une équation de la droite :
+\begin{enumerate}[label=\alph*),nosep]
+\item passant par $A\cp{-1}{4}$ et de coefficient directeur $-2$ ;
+\item passant par $A\cp{2}{1}$ et $B\cp{4}{5}$ ;
+\item passant par $C\cp{-3}{2}$ et $E\cp{-3}{7}$.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Droites parallèles, droites perpendiculaires}
+
+\begin{propriete}
+Soient $(D)$ : $y=mx+p$ et $(D')$ : $y=m'x+p'$.
+\begin{itemize}[nosep]
+\item $(D)$ et $(D')$ sont \textbf{parallèles} si et seulement si $m=m'$.
+\item $(D)$ et $(D')$ sont \textbf{perpendiculaires} si et seulement si $m\times m'=-1$ (dans un repère orthonormé).
+\end{itemize}
+\end{propriete}
+
+\Needspace{14\baselineskip}
+\exemple Soient $(D_1)$ : $y=2x+1$, $(D_2)$ : $y=2x-3$ et $(D_3)$ : $y=-\dfrac12x+2$.
+
+\begin{minipage}{0.52\linewidth}
+$(D_1)$ et $(D_2)$ ont le même coefficient directeur $2$, donc $(D_1)\parallel(D_2)$.
+
+Pour $(D_1)$ et $(D_3)$ :
+\[\begin{aligned}
+m_1\times m_3&=2\times\left(-\frac12\right)\\
+&=-1
+\end{aligned}\]
+donc $(D_1)\perp(D_3)$.
+
+De même $m_2\times m_3=-1$, donc $(D_2)\perp(D_3)$.
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.68]
+\repere{-3}{-3}{5}{5}
+\draw[da] (-2,-3)--(2,5) node[pos=0.95,left=3pt]{$(D_1)$};
+\draw[db] (0,-3)--(4,5) node[pos=0.92,right=3pt]{$(D_2)$};
+\draw[dc] (-3,3.5)--(5,-0.5) node[pos=0.1,above right]{$(D_3)$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Soient $(D_1)$ : $y=3x-2$, \ $(D_2)$ : $y=-\tfrac13x+4$ \ et \ $(D_3)$ : $6x-2y+5=0$.\\
+Montrer que $(D_1)\parallel(D_3)$ et que $(D_1)\perp(D_2)$.
+\item Soient $(\Delta)$ : $y=\tfrac12x+3$ et $A\cp{4}{1}$. Trouver une équation de la droite passant par $A$ et :\\
+a) parallèle à $(\Delta)$ ; \quad b) perpendiculaire à $(\Delta)$.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{18\baselineskip}
+\section{Fonctions linéaires et fonctions affines}
+
+\begin{cadre}[unbreakable]{orangec}{Activité}
+Pour une course, un taxi demande 500 F au départ, puis 200 F par kilomètre.
+\begin{enumerate}[nosep]
+\item Calculer le prix d'une course de 3 km, puis de 6 km.
+\item Le prix est-il doublé quand la distance est doublée ?
+\item Exprimer le prix $f(x)$ d'une course de $x$ kilomètres.
+\item Un client a payé 2\,100 F. Quelle distance a-t-il parcourue ?
+\end{enumerate}
+\end{cadre}
+
+\textbf{Réponses.} 1. $200\times3+500=1\,100$ F et $200\times6+500=1\,700$ F. \quad 2. Non, car $2\times1\,100=2\,200\neq1\,700$.\\
+3. $f(x)=200x+500$. \quad 4. $200x+500=2\,100\Leftrightarrow 200x=1\,600\Leftrightarrow x=8$. Il a parcouru 8 km.
+
+\subsection{Définitions}
+
+\begin{definition}
+Soient $a$ et $b$ deux réels.
+\begin{itemize}[nosep]
+\item La fonction $f$ définie sur $\R$ par $f(x)=ax+b$ est une \textbf{fonction affine}.
+\item La fonction $f$ définie sur $\R$ par $f(x)=ax$ est une \textbf{fonction linéaire}. C'est une fonction affine avec $b=0$.
+\end{itemize}
+\end{definition}
+
+\Needspace{9\baselineskip}
+\exemple \textbf{Reconnaître par l'expression.}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|}\hline
+$f(x)$ & Affine ? & Linéaire ? & $a$ & $b$\\\hline
+$2x-3$ & oui & non & $2$ & $-3$\\\hline
+$-4x$ & oui & oui & $-4$ & $0$\\\hline
+$5$ (fonction constante) & oui & non & $0$ & $5$\\\hline
+$x^2+1$ & non & non & &\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{Image et antécédent}
+
+\begin{methode}
+\begin{itemize}[nosep]
+\item Pour calculer l'\textbf{image} d'un réel $\alpha$ par $f$, on remplace $x$ par $\alpha$ dans $f(x)$.
+\item Pour calculer l'\textbf{antécédent} d'un réel $\beta$ par $f$, on résout l'équation $f(x)=\beta$.
+\end{itemize}
+\end{methode}
+
+\Needspace{8\baselineskip}
+\exemple Soit $f(x)=2x-3$. Calculer l'image de $4$ et l'antécédent de $7$.
+\[\begin{aligned}
+f(4)&=2\times4-3\\
+&=5
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+f(x)=7&\Leftrightarrow 2x-3=7\\
+&\Leftrightarrow 2x=10\\
+&\Leftrightarrow x=5
+\end{aligned}\]
+L'image de $4$ est $5$. L'antécédent de $7$ est $5$.
+
+\subsection{Taux d'accroissement}
+
+\begin{definition}
+Soient $x_1$ et $x_2$ deux réels distincts. Le \textbf{taux d'accroissement} de $f$ entre $x_1$ et $x_2$ est \ $\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$.
+\end{definition}
+
+\begin{propriete}
+Le taux d'accroissement d'une fonction affine $f(x)=ax+b$ est constant et égal à $a$.\\
+Si $a>0$, $f$ est croissante ; si $a<0$, $f$ est décroissante ; si $a=0$, $f$ est constante.
+\end{propriete}
+
+\Needspace{7\baselineskip}
+\exemple Soit $f(x)=2x-3$. On a $f(1)=-1$ et $f(4)=5$. Le taux d'accroissement entre $1$ et $4$ est :
+\[\begin{aligned}
+\frac{f(4)-f(1)}{4-1}&=\frac{5-(-1)}{3}\\
+&=2
+\end{aligned}\]
+On retrouve $a=2$ : la fonction $f$ est croissante.
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Dire si chaque fonction est linéaire, affine ou ni l'un ni l'autre :\\[2pt]
+$f(x)=-3x$ \quad $g(x)=5-2x$ \quad $h(x)=x^2-4$ \quad $k(x)=\dfrac x2+1$
+\item Soit $f(x)=-3x+4$. Calculer l'image de $-2$ et l'antécédent de $-5$.
+\item Calculer $f(1)$ et $f(5)$, puis le taux d'accroissement de $f$ entre $1$ et $5$.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{14\baselineskip}
+\section{Représentation graphique}
+
+\begin{propriete}
+\begin{itemize}[nosep]
+\item La représentation graphique de la fonction affine $f(x)=ax+b$ est la \textbf{droite} d'équation $y=ax+b$.
+\item La représentation graphique d'une fonction linéaire est une droite qui \textbf{passe par l'origine} $O$.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}
+On calcule les images de deux réels dans un tableau de valeurs, on place les deux points et on trace la droite. Pour une fonction linéaire, un seul point autre que $O$ suffit.
+\end{methode}
+
+\Needspace{15\baselineskip}
+\exemple Représenter $f(x)=2x$ et $g(x)=-x+3$.
+
+\begin{minipage}{0.52\linewidth}
+$f$ est linéaire : sa droite $(D_f)$ passe par $O$.
+\begin{center}\begin{tabular}{|c|c|c|}\hline $x$&$0$&$2$\\\hline $f(x)$&$0$&$4$\\\hline\end{tabular}\end{center}
+$g$ est affine :
+\begin{center}\begin{tabular}{|c|c|c|}\hline $x$&$0$&$3$\\\hline $g(x)$&$3$&$0$\\\hline\end{tabular}\end{center}
+$f$ est croissante car $a=2>0$ ; $g$ est décroissante car $a=-1<0$.
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.68]
+\repere{-2}{-2}{5}{5}
+\draw[da] (-1,-2)--(2.5,5) node[pos=0.93,right=3pt]{$(D_f)$};
+\draw[db] (-2,5)--(5,-2) node[pos=0.12,below left]{$(D_g)$};
+\fill (2,4) circle(2.5pt) (0,0) circle(2.5pt) (0,3) circle(2.5pt) (3,0) circle(2.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\Needspace{11\baselineskip}
+\exemple \textbf{Reconnaître par la représentation graphique.}
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tikzpicture}[scale=0.5]
+\repere{-2}{-2}{3}{3}\draw[da] (-2,-1)--(3,1.5);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.5]
+\repere{-2}{-2}{3}{3}\draw[db] (-2,3)--(3,-2);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.5]
+\repere{-2}{-2}{3}{3}\draw[dc,domain=-2:2,samples=40] plot (\x,{\x*\x-1});
+\end{tikzpicture}\\
+\textbf{Fonction linéaire}&\textbf{Fonction affine non linéaire}&\textbf{Fonction non affine}\\
+droite passant par $O$&droite ne passant pas par $O$&ce n'est pas une droite
+\end{tabular}
+\end{center}
+
+\begin{exercice}
+Représenter dans un même repère les fonctions $f(x)=-2x$ et $g(x)=\dfrac12x+1$. Laquelle est linéaire ?
+\end{exercice}
+
+%=====================================================
+\Needspace{14\baselineskip}
+\section{Déterminer une fonction affine}
+
+\begin{methode}
+On cherche $f(x)=ax+b$.
+\begin{enumerate}[nosep]
+\item On trouve $a$ : c'est le taux d'accroissement. Il est donné, ou on le calcule avec les deux nombres et leurs images.
+\item On trouve $b$ en utilisant un nombre et son image.
+\end{enumerate}
+\end{methode}
+
+\Needspace{11\baselineskip}
+\exemple \textbf{Deux nombres et leurs images.} Déterminer la fonction affine $f$ telle que $f(1)=5$ et $f(3)=9$.
+\[\begin{aligned}
+a&=\frac{f(3)-f(1)}{3-1}\\
+&=\frac{9-5}{2}\\
+&=2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+f(1)=5&\Leftrightarrow 2\times1+b=5\\
+&\Leftrightarrow b=3
+\end{aligned}\]
+Donc $f(x)=2x+3$. \quad \emph{Vérification :} $f(3)=2\times3+3=9$.
+
+\Needspace{8\baselineskip}
+\exemple \textbf{Taux d'accroissement, un nombre et son image.} Déterminer la fonction affine $g$ de taux d'accroissement $-3$ telle que $g(2)=1$.
+
+On a $a=-3$, donc $g(x)=-3x+b$.
+\[\begin{aligned}
+g(2)=1&\Leftrightarrow -3\times2+b=1\\
+&\Leftrightarrow b=7
+\end{aligned}\]
+Donc $g(x)=-3x+7$.
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Déterminer la fonction affine $f$ telle que $f(-1)=7$ et $f(2)=1$.
+\item Déterminer la fonction affine $g$ de taux d'accroissement $4$ telle que $g(3)=10$.
+\item Déterminer la fonction linéaire $h$ telle que $h(4)=6$.
+\item Un transporteur facture 1\,500 F pour 20 kg de bagages et 2\,100 F pour 50 kg. Le prix $p(x)$ est une fonction affine de la masse $x$ en kilogrammes. Déterminer $p(x)$, puis le prix pour 35 kg.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{12\baselineskip}
+\section{Fonction affine par morceaux}
+
+\begin{definition}
+Une \textbf{fonction affine par morceaux} est une fonction définie par une expression affine sur chacun des intervalles qui partagent son ensemble de définition.
+\end{definition}
+
+\begin{methode}
+\begin{itemize}[nosep]
+\item Pour calculer une image, on cherche d'abord \textbf{l'intervalle} qui contient le réel, puis on utilise l'expression correspondante.
+\item Pour la représenter, on trace sur chaque intervalle \textbf{seulement} le morceau de droite correspondant.
+\end{itemize}
+\end{methode}
+
+\Needspace{17\baselineskip}
+\exemple Soit $f$ définie sur $\R$ par \
+$f(x)=\begin{cases}x+3&\text{si } x\le-1\\ 2&\text{si } -1<x<2\\ -x+4&\text{si } x\ge2\end{cases}$
+
+\begin{minipage}{0.5\linewidth}
+\textbf{Images :}
+\begin{itemize}[nosep]
+\item $-3\le-1$, donc $f(-3)=-3+3=0$ ;
+\item $-1<0<2$, donc $f(0)=2$ ;
+\item $5\ge2$, donc $f(5)=-5+4=-1$.
+\end{itemize}
+\textbf{Tableau de valeurs :}
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline $x$&$-3$&$-1$&$2$&$5$\\\hline $f(x)$&$0$&$2$&$2$&$-1$\\\hline\end{tabular}\end{center}
+On trace une demi-droite jusqu'à $x=-1$, un segment entre $-1$ et $2$, puis une demi-droite à partir de $x=2$.
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[scale=0.66]
+\repere{-5}{-2}{6}{4}
+\draw[da] (-5,-2)--(-1,2);\draw[db] (-1,2)--(2,2);\draw[dc] (2,2)--(6,-2);
+\draw[dashed] (-1,0) node[below,font=\scriptsize]{$-1$}--(-1,2) (2,0) node[below,font=\scriptsize]{$2$}--(2,2);
+\fill (-1,2) circle(2.5pt) (2,2) circle(2.5pt) (-3,0) circle(2.5pt) (5,-1) circle(2.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\exemple La fonction valeur absolue est affine par morceaux : $\abs{x}=-x$ si $x<0$ et $\abs{x}=x$ si $x\ge0$.
+
+\begin{exercice}
+Soit $g$ définie sur $\R$ par \ $g(x)=\begin{cases}-x&\text{si } x<0\\ 2x&\text{si } 0\le x\le2\\ 4&\text{si } x>2\end{cases}$
+\begin{enumerate}[nosep]
+\item Calculer $g(-3)$, $g(1)$ et $g(5)$.
+\item Représenter graphiquement la fonction $g$.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\ifcorrige
+\newpage
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Correction des exercices d'application}
+\end{tcolorbox}
+
+\cor{1}
+
+\begin{minipage}{0.52\linewidth}
+\textbf{1.} $M\cp{1}{2}$, $N\cp{-2}{3}$, $P\cp{-3}{-1}$, $Q\cp{2}{-2}$ et $R\cp{0}{-3}$.
+
+\textbf{2.} Voir la figure ci-contre. $C$ est sur l'axe des ordonnées (abscisse nulle) et $D$ sur l'axe des abscisses (ordonnée nulle).
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.58]
+\repere{-2}{-3}{5}{4}
+\point{4}{1}{A}\point[above left]{-1}{3}{B}\point[right]{0}{-2}{C}\point[above]{3}{0}{D}
+\end{tikzpicture}
+\end{minipage}
+
+\cor{2}
+\begin{enumerate}[label=\alph*)]
+\item $y=-2x+p$ et $A\cp{-1}{4}$ est sur la droite :\\[4pt]
+$\begin{aligned}[t]
+4=-2\times(-1)+p&\Leftrightarrow 4=2+p\\
+&\Leftrightarrow p=2
+\end{aligned}$ \qquad donc la droite a pour équation $y=-2x+2$.
+\item $\begin{aligned}[t]
+m&=\frac{5-1}{4-2}\\
+&=2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+1=2\times2+p&\Leftrightarrow p=-3
+\end{aligned}$ \qquad donc $(AB)$ : $y=2x-3$.\\[4pt]
+Vérification avec $B$ : $2\times4-3=5$.
+\item $x_C=x_E=-3$ : la droite est parallèle à l'axe des ordonnées, donc $(CE)$ : $x=-3$.
+\end{enumerate}
+
+\cor{3}
+\begin{enumerate}
+\item On écrit $(D_3)$ sous la forme $y=mx+p$ :\\[4pt]
+$\begin{aligned}[t]
+6x-2y+5=0&\Leftrightarrow 2y=6x+5\\
+&\Leftrightarrow y=3x+\tfrac52
+\end{aligned}$\\[4pt]
+$(D_1)$ et $(D_3)$ ont le même coefficient directeur $3$, donc $(D_1)\parallel(D_3)$.\\
+$3\times\left(-\tfrac13\right)=-1$, donc $(D_1)\perp(D_2)$.
+\item a) Le coefficient directeur est $\tfrac12$ :\\[4pt]
+$\begin{aligned}[t]
+1=\tfrac12\times4+p&\Leftrightarrow p=-1
+\end{aligned}$ \qquad donc $y=\tfrac12x-1$.\\[4pt]
+b) Le coefficient directeur $m$ vérifie $\tfrac12\times m=-1$, donc $m=-2$ :\\[4pt]
+$\begin{aligned}[t]
+1=-2\times4+p&\Leftrightarrow p=9
+\end{aligned}$ \qquad donc $y=-2x+9$.
+\end{enumerate}
+
+\Needspace{10\baselineskip}
+\cor{4}
+\begin{enumerate}
+\item $f$ est linéaire (donc affine). $g$ est affine ($a=-2$, $b=5$). $h$ n'est ni l'un ni l'autre, à cause de $x^2$. $k$ est affine ($a=\tfrac12$, $b=1$).
+\item $\begin{aligned}[t]
+f(-2)&=-3\times(-2)+4\\
+&=10
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+f(x)=-5&\Leftrightarrow -3x+4=-5\\
+&\Leftrightarrow -3x=-9\\
+&\Leftrightarrow x=3
+\end{aligned}$\\[4pt]
+L'image de $-2$ est $10$ et l'antécédent de $-5$ est $3$.
+\item $f(1)=-3+4=1$ et $f(5)=-15+4=-11$.\\[4pt]
+$\begin{aligned}[t]
+\frac{f(5)-f(1)}{5-1}&=\frac{-11-1}{4}\\
+&=-3
+\end{aligned}$\\[4pt]
+On retrouve bien $a=-3$.
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+\cor{5}
+
+\begin{minipage}{0.52\linewidth}
+\begin{center}
+\begin{tabular}{|c|c|c|}\hline $x$&$0$&$1$\\\hline $f(x)$&$0$&$-2$\\\hline\end{tabular}
+\qquad
+\begin{tabular}{|c|c|c|}\hline $x$&$0$&$2$\\\hline $g(x)$&$1$&$2$\\\hline\end{tabular}
+\end{center}
+$f$ est linéaire : $f(x)=ax$ avec $a=-2$, et sa droite passe par $O$. $g$ est affine non linéaire.
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\repere{-3}{-3}{4}{4}
+\draw[da] (-2,4)--(1.5,-3) node[pos=0.9,right=3pt]{$(D_f)$};
+\draw[db] (-3,-0.5)--(4,3) node[pos=0.9,above left]{$(D_g)$};
+\fill (0,0) circle(2.5pt) (1,-2) circle(2.5pt) (0,1) circle(2.5pt) (2,2) circle(2.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\Needspace{10\baselineskip}
+\cor{6}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+a&=\frac{f(2)-f(-1)}{2-(-1)}\\
+&=\frac{1-7}{3}\\
+&=-2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+f(2)=1&\Leftrightarrow -2\times2+b=1\\
+&\Leftrightarrow b=5
+\end{aligned}$ \qquad donc $f(x)=-2x+5$.\\[4pt]
+Vérification : $f(-1)=2+5=7$.
+\item $g(x)=4x+b$ et :\\[4pt]
+$\begin{aligned}[t]
+g(3)=10&\Leftrightarrow 4\times3+b=10\\
+&\Leftrightarrow b=-2
+\end{aligned}$ \qquad donc $g(x)=4x-2$.
+\item $h(x)=ax$ et :\\[4pt]
+$\begin{aligned}[t]
+h(4)=6&\Leftrightarrow 4a=6\\
+&\Leftrightarrow a=\tfrac32
+\end{aligned}$ \qquad donc $h(x)=\tfrac32x$.
+\item $p(x)=ax+b$ avec $p(20)=1\,500$ et $p(50)=2\,100$.\\[4pt]
+$\begin{aligned}[t]
+a&=\frac{2\,100-1\,500}{50-20}\\
+&=20
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+p(20)=1\,500&\Leftrightarrow 20\times20+b=1\,500\\
+&\Leftrightarrow b=1\,100
+\end{aligned}$ \qquad donc $p(x)=20x+1\,100$.\\[4pt]
+Pour 35 kg : $p(35)=20\times35+1\,100=1\,800$. Le prix est 1\,800 F.
+\end{enumerate}
+
+\Needspace{15\baselineskip}
+\cor{7}
+
+\begin{minipage}{0.5\linewidth}
+\textbf{1.} $-3<0$, donc $g(-3)=-(-3)=3$.\\
+$0\le1\le2$, donc $g(1)=2\times1=2$.\\
+$5>2$, donc $g(5)=4$.
+
+\textbf{2.} Tableau de valeurs :
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline $x$&$-3$&$0$&$2$&$5$\\\hline $g(x)$&$3$&$0$&$4$&$4$\\\hline\end{tabular}\end{center}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\repere{-5}{-1}{6}{5}
+\draw[da] (-5,5)--(0,0);\draw[db] (0,0)--(2,4);\draw[dc] (2,4)--(6,4);
+\draw[dashed] (2,0) node[below,font=\scriptsize]{$2$}--(2,4)--(0,4) node[left,font=\scriptsize]{$4$};
+\fill (-3,3) circle(2.5pt) (0,0) circle(2.5pt) (2,4) circle(2.5pt) (5,4) circle(2.5pt);
+\end{tikzpicture}
+\end{minipage}
+\fi
+
+\end{document}
