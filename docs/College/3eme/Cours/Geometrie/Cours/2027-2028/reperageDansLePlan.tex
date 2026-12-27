@@ -1,0 +1,875 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Figures de géométrie : droites parallèles et points
+\tikzset{para/.style={thick,myred}}
+\newcommand{\points}[1]{\foreach \p in {#1} {\draw[thick,fill=white] (\p) circle (1.6pt);}}
+
+% Vecteurs : \V{AB} et style des flèches
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.8mm]},line width=1.2pt}}
+
+% Coordonnées d'un vecteur : \co{x}{y}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Repérage dans le plan}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Repérage dans le plan}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 14 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :},left=1mm,right=2mm]
+\footnotesize
+\begin{multicols}{2}
+\raggedright
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=1pt,topsep=0pt,leftmargin=7mm]
+    \item Calculer les coordonnées d'un vecteur. (I.A)
+    \item Reconnaître le vecteur nul, deux vecteurs égaux ou opposés. (I.A)
+    \item Calculer les coordonnées d'une somme. (I.B)
+    \item Calculer les coordonnées du produit d'un vecteur par un réel. (I.B)
+    \item Montrer que deux vecteurs sont colinéaires. (II.A)
+    \item Montrer que deux vecteurs sont orthogonaux. (II.C)
+    \item Calculer la distance de deux points. (II.B)
+    \item Donner une équation générale d'une droite passant par deux points. (III.A)
+    \item Reconnaître l'équation d'une droite parallèle à un axe. (III.B)
+    \item Déterminer l'équation réduite d'une droite. (III.B)
+    \item Passer de l'équation réduite à la générale et inversement. (III.B)
+    \item Déterminer une équation générale à partir d'un point et du coefficient directeur. (III.B)
+    \item Déterminer une équation générale à partir d'un point et d'un vecteur directeur. (III.A)
+    \item Reconnaître deux droites parallèles ou perpendiculaires avec leurs équations réduites. (V)
+    \item Même objectif avec les coefficients directeurs. (V)
+    \item Même objectif avec les vecteurs directeurs. (V)
+    \item Représenter une droite à partir de deux points. (IV)
+    \item Représenter une droite à partir d'un point et du coefficient directeur. (IV)
+    \item Représenter une droite à partir d'un point et d'un vecteur directeur. (IV)
+    \item Représenter une droite à partir d'une équation. (IV)
+\end{enumerate}
+\end{multicols}
+\end{tcolorbox}
+
+\noindent Dans toute la leçon, le plan est muni d'un \textbf{repère orthonormal} $(O\,;\,\vec{\imath}\,,\,\vec{\jmath})$ : les axes sont perpendiculaires et l'unité est la même sur les deux axes.
+
+%=========================================================
+%    I. COORDONNÉES D'UN VECTEUR
+%=========================================================
+\partie{I}{Coordonnées d'un vecteur}
+\souspartie{A}{Calculer et comparer des coordonnées}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Place les points $A(1\,;\,2)$, $B(4\,;\,4)$, $C(5\,;\,1)$ et $D(2\,;\,-1)$.
+    \item Pour aller de $A$ à $B$, de combien d'unités se déplace-t-on horizontalement, puis verticalement ?
+    \item Compare ces nombres avec $x_B - x_A$ et $y_B - y_A$.
+    \item Fais le même travail pour aller de $D$ à $C$, puis de $C$ à $D$. Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\needspace{16\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-1.5,xmax=6.5,ymin=-2,ymax=5,height=6.6cm]
+    \draw[vec,myblue] (axis cs:1,2) -- (axis cs:4,4); \draw[vec,myblue] (axis cs:2,-1) -- (axis cs:5,1);
+    \draw[dashed,thick,myred] (axis cs:1,2) -- (axis cs:4,2) node[midway,below,font=\small] {$+3$}; \draw[dashed,thick,mygreen] (axis cs:4,2) -- (axis cs:4,4) node[midway,right,font=\small] {$+2$};
+    \node[left] at (axis cs:1,2) {$A$}; \node[above] at (axis cs:4,4) {$B$}; \node[right] at (axis cs:5,1.1) {$C$}; \node[below] at (axis cs:2,-1) {$D$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item On se déplace de $3$ unités vers la droite et de $2$ unités vers le haut.
+    \item $x_B - x_A = 4 - 1 = 3$ et $y_B - y_A = 4 - 2 = 2$ : ce sont les mêmes nombres. On les appelle les \textbf{coordonnées} du vecteur $\V{AB}$.
+    \item De $D$ à $C$ : $5 - 2 = 3$ et $1 - (-1) = 2$. De $C$ à $D$ : $-3$ et $-2$. Les vecteurs $\V{AB}$ et $\V{DC}$ sont égaux et ont les mêmes coordonnées ; $\V{CD}$ est opposé à $\V{AB}$ et ses coordonnées sont opposées.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriétés]
+\begin{itemize}
+    \item Si $A(x_A\,;\,y_A)$ et $B(x_B\,;\,y_B)$, alors le vecteur $\V{AB}$ a pour coordonnées : \quad $\V{AB}\co{x_B - x_A}{y_B - y_A}$
+
+    \smallskip
+    \textbf{Attention à l'ordre :} on fait toujours \og extrémité \textbf{moins} origine \fg{}.
+    \item $\vec{u}\co{x}{y}$ est le \mot{vecteur nul} si, et seulement si, $x = 0$ et $y = 0$.
+    \item $\vec{u}\co{x}{y}$ et $\vec{v}\co{x'}{y'}$ sont \mot{égaux} si, et seulement si, $x = x'$ et $y = y'$.
+    \item $\vec{u}\co{x}{y}$ et $\vec{v}\co{x'}{y'}$ sont \mot{opposés} si, et seulement si, $x' = -x$ et $y' = -y$.
+    \item Le \textbf{milieu} de $[AB]$ a pour coordonnées $\left(\dfrac{x_A + x_B}{2}\,;\,\dfrac{y_A + y_B}{2}\right)$.
+\end{itemize}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+On donne $A(-1\,;\,2)$, $B(3\,;\,1)$, $C(4\,;\,-2)$ et $D(0\,;\,-1)$.
+\begin{enumerate}
+    \item Calcule les coordonnées de $\V{AB}$, $\V{DC}$ et $\V{CD}$.
+    \item Que peut-on dire de $\V{AB}$ et $\V{DC}$ ? de $\V{AB}$ et $\V{CD}$ ? Quelle est la nature de $ABCD$ ?
+    \item Calcule les coordonnées du centre de $ABCD$.
+    \item Calcule les coordonnées du point $E$ tel que $\V{BE} = \V{AC}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $\V{AB}\co{3 - (-1)}{1 - 2}$, soit $\V{AB}\co{4}{-1}$ \quad ; \quad $\V{DC}\co{4 - 0}{-2 - (-1)}$, soit $\V{DC}\co{4}{-1}$ \quad ; \quad $\V{CD}\co{-4}{1}$.
+    \item $\V{AB}$ et $\V{DC}$ ont les mêmes coordonnées : ils sont \textbf{égaux}. $\V{AB}$ et $\V{CD}$ ont des coordonnées opposées : ils sont \textbf{opposés}. Comme $\V{AB} = \V{DC}$, $ABCD$ est un \textbf{parallélogramme}.
+    \item Le centre est le milieu de la diagonale $[AC]$ : $\left(\dfrac{-1 + 4}{2}\,;\,\dfrac{2 + (-2)}{2}\right)$, soit $\left(\dfrac{3}{2}\,;\,0\right)$.
+    \needspace{7\baselineskip}
+    \item $\V{AC}\co{5}{-4}$ et $\V{BE}\co{x_E - 3}{y_E - 1}$ :
+    \[
+    \begin{aligned}
+    \V{BE} = \V{AC} &\iff \begin{cases} x_E - 3 = 5 \\ y_E - 1 = -4 \end{cases} \\
+      &\iff \begin{cases} x_E = 8 \\ y_E = -3 \end{cases}
+    \end{aligned}
+    \]
+    Donc $\mathbf{E(8\,;\,-3)}$.
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Coordonnées d'une somme et d'un produit par un réel}
+
+\needspace{14\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.55\linewidth}
+On donne $\vec{u}\co{3}{1}$ et $\vec{v}\co{-1}{2}$.
+\begin{enumerate}
+    \item Lis sur le graphique les coordonnées de $\vec{u} + \vec{v}$. Compare-les avec celles de $\vec{u}$ et de $\vec{v}$.
+    \item Quelles sont les coordonnées de $2\vec{u} = \vec{u} + \vec{u}$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \draw[gray!35] (0,0) grid (5,4);
+    \draw[vec,myblue] (1,0) -- (4,1) node[midway,below right] {$\vec{u}$}; \draw[vec,myred] (4,1) -- (3,3) node[midway,right] {$\vec{v}$}; \draw[vec,mygreen] (1,0) -- (3,3) node[midway,above left] {$\vec{u}+\vec{v}$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item On lit $(\vec{u} + \vec{v})\co{2}{3}$. Or $3 + (-1) = 2$ et $1 + 2 = 3$ : on \textbf{additionne} les coordonnées.
+    \item $2\vec{u}$ a pour coordonnées $\co{3 + 3}{1 + 1}$, soit $\co{6}{2}$ : on \textbf{multiplie} chaque coordonnée par $2$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriétés]
+Si $\vec{u}\co{x}{y}$ et $\vec{v}\co{x'}{y'}$, alors pour tout réel $k$ :
+\[
+(\vec{u} + \vec{v})\co{x + x'}{y + y'}
+\qquad\qquad ; \qquad\qquad
+(k\vec{u})\co{kx}{ky}
+\]
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item On donne $\vec{u}\co{2}{-3}$ et $\vec{v}\co{-4}{1}$. Calcule les coordonnées de $\vec{u} + \vec{v}$, $3\vec{u}$ et $2\vec{u} - \dfrac{1}{2}\vec{v}$.
+    \item On donne $A(1\,;\,1)$ et $B(3\,;\,0)$. Calcule les coordonnées du point $M$ tel que $\V{AM} = 3\V{AB}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $(\vec{u} + \vec{v})\co{2 + (-4)}{-3 + 1}$, soit $\co{-2}{-2}$ \quad ; \quad $(3\vec{u})\co{3 \times 2}{3 \times (-3)}$, soit $\co{6}{-9}$.
+
+    \smallskip
+    $\left(2\vec{u} - \dfrac{1}{2}\vec{v}\right)$ a pour coordonnées $\co{2 \times 2 - 0{,}5 \times (-4)}{2 \times (-3) - 0{,}5 \times 1}$, soit $\co{6}{-6{,}5}$.
+    \needspace{7\baselineskip}
+    \item $\V{AB}\co{2}{-1}$, donc $(3\V{AB})\co{6}{-3}$. De plus, $\V{AM}\co{x_M - 1}{y_M - 1}$ :
+    \[
+    \begin{aligned}
+    \V{AM} = 3\V{AB} &\iff \begin{cases} x_M - 1 = 6 \\ y_M - 1 = -3 \end{cases} \\
+      &\iff \begin{cases} x_M = 7 \\ y_M = -2 \end{cases}
+    \end{aligned}
+    \]
+    Donc $\mathbf{M(7\,;\,-2)}$.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    II. COLINÉARITÉ, DISTANCE, ORTHOGONALITÉ
+%=========================================================
+\partie{II}{Vecteurs colinéaires, distance, vecteurs orthogonaux}
+\souspartie{A}{Vecteurs colinéaires}
+
+\begin{activite}{1) Activité}
+On donne $\vec{u}\co{2}{3}$, $\vec{v}\co{4}{6}$ et $\vec{w}\co{4}{5}$.
+\begin{enumerate}
+    \item Montre que $\vec{v} = 2\vec{u}$. Existe-t-il un réel $k$ tel que $\vec{w} = k\vec{u}$ ?
+    \item Pour $\vec{u}$ et $\vec{v}$, calcule $2 \times 6 - 4 \times 3$. Pour $\vec{u}$ et $\vec{w}$, calcule $2 \times 5 - 4 \times 3$. Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $2 \times 2 = 4$ et $2 \times 3 = 6$, donc $\vec{v} = 2\vec{u}$ : ces vecteurs sont colinéaires. Pour $\vec{w}$, il faudrait $2k = 4$, donc $k = 2$, et $3k = 5$. Or $3 \times 2 = 6 \neq 5$ : c'est impossible.
+    \item $2 \times 6 - 4 \times 3 = 0$ et $2 \times 5 - 4 \times 3 = -2 \neq 0$. Le résultat est \textbf{nul} quand les vecteurs sont \textbf{colinéaires}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+Deux vecteurs $\vec{u}\co{x}{y}$ et $\vec{v}\co{x'}{y'}$ sont \mot{colinéaires} si, et seulement si : \qquad $xy' - x'y = 0$
+
+\smallskip
+On s'en sert pour démontrer que des \textbf{droites sont parallèles} ou que des \textbf{points sont alignés}.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Les vecteurs $\vec{u}\co{3}{-2}$ et $\vec{v}\co{-6}{4}$ sont-ils colinéaires ? Et $\vec{s}\co{2}{5}$ et $\vec{t}\co{3}{7}$ ?
+    \item On donne $A(-1\,;\,-1)$, $B(1\,;\,2)$ et $C(5\,;\,8)$. Les points $A$, $B$ et $C$ sont-ils alignés ?
+    \item On donne aussi $D(0\,;\,3)$ et $E(-4\,;\,-3)$. Montre que $(AB)$ et $(DE)$ sont parallèles.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $3 \times 4 - (-6) \times (-2) = 12 - 12 = 0$ : $\vec{u}$ et $\vec{v}$ \textbf{sont colinéaires}.\\
+    $2 \times 7 - 3 \times 5 = 14 - 15 = -1 \neq 0$ : $\vec{s}$ et $\vec{t}$ \textbf{ne sont pas colinéaires}.
+    \item $\V{AB}\co{2}{3}$ et $\V{AC}\co{6}{9}$ : $2 \times 9 - 6 \times 3 = 18 - 18 = 0$. Ces vecteurs sont colinéaires et ont le point $A$ en commun, donc $A$, $B$ et $C$ sont \textbf{alignés}.
+    \item $\V{AB}\co{2}{3}$ et $\V{DE}\co{-4}{-6}$ : $2 \times (-6) - (-4) \times 3 = -12 + 12 = 0$. Ces vecteurs sont colinéaires, donc $(AB)$ et $(DE)$ sont \textbf{parallèles}.
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Distance de deux points}
+
+\needspace{14\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.52\linewidth}
+On donne $A(1\,;\,1)$, $B(5\,;\,4)$ et $H(5\,;\,1)$.
+\begin{enumerate}
+    \item Quelle est la nature du triangle $AHB$ ?
+    \item Calcule $AH$ et $HB$.
+    \item Déduis-en la distance $AB$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[repere,width=7.4cm,height=6cm,xmin=-0.7,xmax=6.4,ymin=-0.7,ymax=5]
+    \draw[line width=1.2pt,myblue] (axis cs:1,1) -- (axis cs:5,4); \draw[dashed,thick,myred] (axis cs:1,1) -- (axis cs:5,1) -- (axis cs:5,4);
+    \draw (axis cs:4.7,1) -- (axis cs:4.7,1.3) -- (axis cs:5,1.3);
+    \node[below left] at (axis cs:1,1.1) {$A$}; \node[above] at (axis cs:5,4) {$B$}; \node[below right] at (axis cs:5,1.1) {$H$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $(AH)$ est parallèle à l'axe des abscisses et $(HB)$ à l'axe des ordonnées : $AHB$ est \textbf{rectangle en} $H$.
+    \item $AH = 5 - 1 = 4$ \quad et \quad $HB = 4 - 1 = 3$.
+    \item D'après le théorème de Pythagore, $AB^2 = AH^2 + HB^2 = 16 + 9 = 25$, donc $AB = \mathbf{5}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+Dans un repère \textbf{orthonormal}, si $A(x_A\,;\,y_A)$ et $B(x_B\,;\,y_B)$, alors :
+\[
+AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}
+\]
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+On donne $A(-1\,;\,2)$, $B(3\,;\,4)$ et $C(1\,;\,-2)$.
+\begin{enumerate}
+    \item Calcule les distances $AB$, $AC$ et $BC$.
+    \item Déduis-en la nature du triangle $ABC$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On utilise la formule :
+    \[
+    \begin{aligned}
+    AB &= \sqrt{(3+1)^2 + (4-2)^2} \\
+       &= \sqrt{16 + 4} \\
+       &= \sqrt{20} \\
+       &= 2\sqrt{5}
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    AC &= \sqrt{(1+1)^2 + (-2-2)^2} \\
+       &= \sqrt{4 + 16} \\
+       &= \sqrt{20} \\
+       &= 2\sqrt{5}
+    \end{aligned}
+    \]
+    \[
+    \begin{aligned}
+    BC &= \sqrt{(1-3)^2 + (-2-4)^2} \\
+       &= \sqrt{4 + 36} \\
+       &= \sqrt{40} \\
+       &= 2\sqrt{10}
+    \end{aligned}
+    \]
+    \item $AB = AC$, donc $ABC$ est isocèle en $A$. De plus, $AB^2 + AC^2 = 20 + 20 = 40 = BC^2$. D'après la réciproque du théorème de Pythagore, $ABC$ est aussi rectangle en $A$. Le triangle $ABC$ est \textbf{rectangle et isocèle en} $A$.
+\end{enumerate}
+\end{correction}
+
+\souspartie{C}{Vecteurs orthogonaux}
+
+\begin{activite}{1) Activité}
+Deux vecteurs non nuls sont \textbf{orthogonaux} si leurs directions sont perpendiculaires. On donne $A(3\,;\,1)$ et $B(-1\,;\,3)$.
+\begin{enumerate}
+    \item Calcule $OA^2$, $OB^2$ et $AB^2$. Montre que le triangle $OAB$ est rectangle en $O$.
+    \item Donne les coordonnées de $\V{OA}$ et de $\V{OB}$, puis calcule $3 \times (-1) + 1 \times 3$. Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $OA^2 = 3^2 + 1^2 = 10$ ; \quad $OB^2 = (-1)^2 + 3^2 = 10$ ; \quad $AB^2 = (-1-3)^2 + (3-1)^2 = 16 + 4 = 20$.\\
+    $OA^2 + OB^2 = 20 = AB^2$, donc $OAB$ est rectangle en $O$ : $\V{OA}$ et $\V{OB}$ sont orthogonaux.
+    \item $\V{OA}\co{3}{1}$ et $\V{OB}\co{-1}{3}$. On trouve $3 \times (-1) + 1 \times 3 = 0$ : le résultat est \textbf{nul}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+Dans un repère \textbf{orthonormal}, deux vecteurs $\vec{u}\co{x}{y}$ et $\vec{v}\co{x'}{y'}$ sont \mot{orthogonaux} si, et seulement si :
+\[
+xx' + yy' = 0
+\]
+\textbf{Ne pas confondre :} \quad colinéaires : $xy' - x'y = 0$ \quad ; \quad orthogonaux : $xx' + yy' = 0$.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item On donne $\vec{u}\co{4}{-6}$, $\vec{v}\co{3}{2}$ et $\vec{w}\co{2}{1}$. Les vecteurs $\vec{u}$ et $\vec{v}$ sont-ils orthogonaux ? Et $\vec{u}$ et $\vec{w}$ ?
+    \item Avec $A(-1\,;\,2)$, $B(3\,;\,4)$ et $C(1\,;\,-2)$, retrouve avec les vecteurs que $ABC$ est rectangle en $A$.
+    \item Détermine le réel $m$ pour que $\vec{r}\co{m}{3}$ et $\vec{s}\co{6}{-4}$ soient orthogonaux.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $4 \times 3 + (-6) \times 2 = 12 - 12 = 0$ : $\vec{u}$ et $\vec{v}$ \textbf{sont orthogonaux}.\\
+    $4 \times 2 + (-6) \times 1 = 8 - 6 = 2 \neq 0$ : $\vec{u}$ et $\vec{w}$ \textbf{ne sont pas orthogonaux}.
+    \item $\V{AB}\co{4}{2}$ et $\V{AC}\co{2}{-4}$ : $4 \times 2 + 2 \times (-4) = 8 - 8 = 0$. Ces vecteurs sont orthogonaux, donc $(AB) \perp (AC)$ et $ABC$ est \textbf{rectangle en} $A$.
+    \needspace{6\baselineskip}
+    \item On écrit la condition d'orthogonalité :
+    \[
+    \begin{aligned}
+    6m + 3 \times (-4) = 0 &\iff 6m = 12 \\
+      &\iff m = \mathbf{2}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. ÉQUATIONS DE DROITES
+%=========================================================
+\partie{III}{Équations d'une droite}
+\souspartie{A}{Équation générale et vecteur directeur}
+
+\begin{activite}{1) Activité}
+On donne $A(1\,;\,2)$ et $B(3\,;\,5)$. Soit $M(x\,;\,y)$ un point du plan.
+\begin{enumerate}
+    \item Calcule les coordonnées de $\V{AB}$ et de $\V{AM}$.
+    \item À quelle condition sur ces vecteurs le point $M$ est-il sur la droite $(AB)$ ?
+    \item Traduis cette condition avec les coordonnées. Quelle équation obtient-on ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $\V{AB}\co{2}{3}$ \quad et \quad $\V{AM}\co{x - 1}{y - 2}$.
+    \item $M$ est sur $(AB)$ si, et seulement si, $\V{AM}$ et $\V{AB}$ sont \textbf{colinéaires}.
+    \item On utilise $xy' - x'y = 0$ :
+    \[
+    \begin{aligned}
+    M \in (AB) &\iff (x - 1) \times 3 - 2 \times (y - 2) = 0 \\
+      &\iff 3x - 3 - 2y + 4 = 0 \\
+      &\iff 3x - 2y + 1 = 0
+    \end{aligned}
+    \]
+    \textit{Vérification avec} $B$ : $3 \times 3 - 2 \times 5 + 1 = 0$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définitions et propriété]
+\begin{itemize}
+    \item Un \mot{vecteur directeur} d'une droite est un vecteur non nul qui a la même direction que cette droite. Si $A$ et $B$ sont deux points de la droite, $\V{AB}$ est un vecteur directeur.
+    \item Toute droite a une équation de la forme $ax + by + c = 0$, avec $a$ et $b$ non tous les deux nuls. C'est une \mot{équation générale} de la droite.
+    \item La droite d'équation $ax + by + c = 0$ a pour vecteur directeur $\vec{u}\co{-b}{a}$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[Méthode : trouver une équation générale]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On choisit un point $A$ de la droite et un vecteur directeur $\vec{u}\co{\alpha}{\beta}$ (avec deux points, on prend $\V{AB}$).
+    \item On écrit que $\V{AM}\co{x - x_A}{y - y_A}$ et $\vec{u}$ sont colinéaires : \quad $\beta(x - x_A) - \alpha(y - y_A) = 0$.
+    \item On développe, on réduit, puis on vérifie avec les coordonnées d'un point.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Détermine une équation générale de la droite $(AB)$ avec $A(-1\,;\,3)$ et $B(2\,;\,1)$.
+    \item Détermine une équation générale de la droite passant par $C(2\,;\,-1)$ et de vecteur directeur $\vec{u}\co{1}{4}$.
+    \item Soit $(D)$ la droite d'équation $5x - 2y + 3 = 0$. Donne un vecteur directeur de $(D)$. Le point $E(1\,;\,4)$ est-il sur $(D)$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+Soit $M(x\,;\,y)$ un point de la droite cherchée.
+\begin{enumerate}
+    \item et \textbf{\textcolor{myblue}{2.}} \ $\V{AB}\co{3}{-2}$ et $\V{AM}\co{x+1}{y-3}$ (à gauche) ; \ $\vec{u}\co{1}{4}$ et $\V{CM}\co{x-2}{y+1}$ (à droite) :
+    \[
+    \begin{aligned}
+    &-2(x + 1) - 3(y - 3) = 0 \\
+    \iff\ & -2x - 2 - 3y + 9 = 0 \\
+    \iff\ & -2x - 3y + 7 = 0 \\
+    \iff\ & 2x + 3y - 7 = 0
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    &4(x - 2) - 1(y + 1) = 0 \\
+    \iff\ & 4x - 8 - y - 1 = 0 \\
+    \iff\ & 4x - y - 9 = 0
+    \end{aligned}
+    \]
+    \textit{Vérifications :} pour $B$, $2 \times 2 + 3 \times 1 - 7 = 0$ ; pour $C$, $4 \times 2 - (-1) - 9 = 0$.
+    \setcounter{enumi}{2}
+    \item $a = 5$ et $b = -2$, donc un vecteur directeur est $\co{-b}{a}$, soit $\co{2}{5}$.\\
+    $5 \times 1 - 2 \times 4 + 3 = 5 - 8 + 3 = 0$ : oui, $E$ est sur $(D)$.
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Équation réduite et coefficient directeur}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item La droite $(AB)$ de l'activité précédente a pour équation $3x - 2y + 1 = 0$. Exprime $y$ en fonction de $x$.
+    \item Avec $A(1\,;\,2)$ et $B(3\,;\,5)$, calcule $\dfrac{y_B - y_A}{x_B - x_A}$. Que remarques-tu ?
+    \item On donne $E(2\,;\,1)$ et $F(2\,;\,4)$. Que remarques-tu pour les abscisses de tous les points de $(EF)$ ? Donne une équation de $(EF)$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item On isole $y$ :
+    \[
+    \begin{aligned}
+    3x - 2y + 1 = 0 &\iff -2y = -3x - 1 \\
+      &\iff y = \dfrac{3}{2}x + \dfrac{1}{2}
+    \end{aligned}
+    \]
+    \item $\dfrac{5 - 2}{3 - 1} = \dfrac{3}{2}$ : c'est le nombre qui multiplie $x$ dans l'équation précédente.
+    \item Tous les points de $(EF)$ ont pour abscisse $2$. Une équation de $(EF)$ est $x = 2$. On ne peut pas l'écrire sous la forme $y = \ldots$
+\end{enumerate}
+\end{correction}
+
+\needspace{17\baselineskip}
+\begin{retenir}[2) Définitions et propriétés]
+\begin{itemize}
+    \item Si une droite n'est pas parallèle à l'axe des ordonnées, elle a une équation unique de la forme $y = mx + p$. C'est son \mot{équation réduite}.
+    \item $m$ est le \mot{coefficient directeur} et $p$ l'\mot{ordonnée à l'origine}. Pour deux points $A$ et $B$ de la droite :
+    \[
+    m = \dfrac{y_B - y_A}{x_B - x_A} \qquad (x_A \neq x_B)
+    \]
+    \item La droite d'équation $y = mx + p$ a pour vecteur directeur $\vec{u}\co{1}{m}$. Si un vecteur directeur est $\co{\alpha}{\beta}$ avec $\alpha \neq 0$, alors $m = \dfrac{\beta}{\alpha}$.
+\end{itemize}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline\tete
+\textbf{Droite} & \textbf{Équation} & \textbf{Équation générale} & \textbf{Équation réduite} \\ \hline
+parallèle à l'axe des abscisses & $y = p$ & $a = 0$ & oui, avec $m = 0$ \\ \hline
+parallèle à l'axe des ordonnées & $x = k$ & $b = 0$ & \textbf{non} \\ \hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Détermine l'équation réduite, puis une équation générale de $(AB)$ avec $A(1\,;\,-2)$ et $B(4\,;\,4)$.
+    \item Détermine une équation générale de la droite qui passe par $C(3\,;\,1)$ et qui a pour coefficient directeur $-2$.
+    \item Donne l'équation réduite, si elle existe, des droites suivantes. Lesquelles sont parallèles à un axe ?
+    \[
+    (D_1) : 4x + 2y - 6 = 0 \qquad ; \qquad (D_2) : 3y - 9 = 0 \qquad ; \qquad (D_3) : 2x + 8 = 0
+    \]
+    \item Donne une équation générale à coefficients entiers de la droite d'équation $y = \dfrac{2}{3}x - 1$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $m = \dfrac{4 - (-2)}{4 - 1} = \dfrac{6}{3} = 2$, donc $y = 2x + p$. On utilise $A(1\,;\,-2)$ :
+    \[
+    \begin{aligned}
+    -2 = 2 \times 1 + p &\iff p = -4
+    \end{aligned}
+    \]
+    Équation réduite : $\mathbf{y = 2x - 4}$. \quad Équation générale : $\mathbf{2x - y - 4 = 0}$.
+    \needspace{6\baselineskip}
+    \item $y = -2x + p$. On utilise $C(3\,;\,1)$ :
+    \[
+    \begin{aligned}
+    1 = -2 \times 3 + p &\iff p = 7
+    \end{aligned}
+    \]
+    Donc $y = -2x + 7$, soit $\mathbf{2x + y - 7 = 0}$.
+    \needspace{7\baselineskip}
+    \item On isole $y$ quand c'est possible :
+    \[
+    \begin{aligned}
+    (D_1) :\ & 4x + 2y - 6 = 0 \\
+    \iff\ & 2y = -4x + 6 \\
+    \iff\ & y = -2x + 3
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    (D_2) :\ & 3y - 9 = 0 \\
+    \iff\ & 3y = 9 \\
+    \iff\ & y = 3
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    (D_3) :\ & 2x + 8 = 0 \\
+    \iff\ & 2x = -8 \\
+    \iff\ & x = -4
+    \end{aligned}
+    \]
+    $(D_2)$ est parallèle à l'axe des \textbf{abscisses}. $(D_3)$ est parallèle à l'axe des \textbf{ordonnées} : elle n'a pas d'équation réduite.
+    \needspace{7\baselineskip}
+    \item On multiplie les deux membres par $3$ :
+    \[
+    \begin{aligned}
+    y = \dfrac{2}{3}x - 1 &\iff 3y = 2x - 3 \\
+      &\iff 2x - 3y - 3 = 0
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    IV. REPRÉSENTER UNE DROITE
+%=========================================================
+\partie{IV}{Représenter une droite}
+
+\begin{activite}{1) Activité}
+La droite $(D)$ passe par $A(-1\,;\,1)$ et a pour coefficient directeur $\dfrac{2}{3}$.
+\begin{enumerate}
+    \item Donne un vecteur directeur de $(D)$ à coordonnées entières.
+    \item En partant de $A$, utilise ce vecteur pour placer un deuxième point $B$ de $(D)$, puis trace $(D)$.
+\end{enumerate}
+\end{activite}
+
+\needspace{16\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $m = \dfrac{\beta}{\alpha} = \dfrac{2}{3}$ : le vecteur $\vec{u}\co{3}{2}$ est un vecteur directeur de $(D)$.
+    \item À partir de $A$, on avance de $3$ unités et on monte de $2$ unités. On arrive en $B(2\,;\,3)$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-4,xmax=5,ymin=-1.5,ymax=5,height=6.4cm]
+    \addplot[droite,myblue,domain=-3.8:4.7] {2*x/3+5/3};
+    \draw[dashed,thick,myred] (axis cs:-1,1) -- (axis cs:2,1) node[midway,below,font=\small] {$+3$}; \draw[dashed,thick,mygreen] (axis cs:2,1) -- (axis cs:2,3) node[midway,right,font=\small] {$+2$};
+    \addplot[only marks,mark=*,mark size=2.3pt] coordinates {(-1,1) (2,3)};
+    \node[above left] at (axis cs:-1,1) {$A$}; \node[above left] at (axis cs:2,3) {$B$}; \node[myblue,right] at (axis cs:4.6,4.7) {$(D)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\begin{retenir}[2) Méthode : il faut toujours obtenir deux points]
+\begin{itemize}
+    \item \textbf{Avec deux points :} on les place et on trace la droite.
+    \item \textbf{Avec un point} $A$ \textbf{et un vecteur directeur} $\vec{u}\co{\alpha}{\beta}$ \textbf{:} on place $A$, puis le point $B$ tel que $\V{AB} = \vec{u}$.
+    \item \textbf{Avec un point} $A$ \textbf{et le coefficient directeur} $m$ \textbf{:} on utilise le vecteur directeur $\co{1}{m}$. Si $m = \dfrac{\beta}{\alpha}$, on prend plutôt $\co{\alpha}{\beta}$.
+    \item \textbf{Avec une équation :} on choisit deux valeurs de $x$ (souvent $0$) et on calcule les valeurs de $y$.
+\end{itemize}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Représente les droites suivantes ($(D_1)$ et $(D_2)$ dans un repère, $(D_3)$ et $(D_4)$ dans un autre) :
+\begin{itemize}
+    \item $(D_1)$ passe par $A(-2\,;\,1)$ et $B(2\,;\,3)$ ;
+    \item $(D_2)$ passe par $C(1\,;\,-1)$ et a pour coefficient directeur $-2$ ;
+    \item $(D_3)$ passe par $E(-1\,;\,-2)$ et a pour vecteur directeur $\vec{u}\co{3}{1}$ ;
+    \item $(D_4)$ a pour équation $3x + 2y - 6 = 0$.
+\end{itemize}
+\end{exercice}
+
+\needspace{22\baselineskip}
+\begin{correction}{Correction}
+\begin{itemize}
+    \item $(D_2)$ : à partir de $C$, on avance de $1$ et on descend de $2$. On obtient le point $(2\,;\,-3)$.
+    \item $(D_3)$ : à partir de $E$, on avance de $3$ et on monte de $1$. On obtient le point $(2\,;\,-1)$.
+    \item $(D_4)$ : si $x = 0$, alors $2y = 6$ et $y = 3$ ; si $y = 0$, alors $3x = 6$ et $x = 2$. Points $(0\,;\,3)$ et $(2\,;\,0)$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=9.2cm,height=8.4cm,xmin=-3.6,xmax=4,ymin=-4.2,ymax=4.4]
+    \addplot[droite,myblue,domain=-3.4:3.8] {x/2+2}; \addplot[droite,myred,domain=-1.5:2.5] {-2*x+1};
+    \addplot[only marks,mark=*,mark size=2.2pt,myblue] coordinates {(-2,1) (2,3)}; \addplot[only marks,mark=*,mark size=2.2pt,myred] coordinates {(1,-1) (2,-3)};
+    \node[above left] at (axis cs:-2,1) {$A$}; \node[above] at (axis cs:2,3) {$B$}; \node[right] at (axis cs:1.05,-0.9) {$C$};
+    \node[myblue,below right] at (axis cs:3.1,3.6) {$(D_1)$}; \node[myred,right] at (axis cs:2.5,-3.8) {$(D_2)$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[repere,width=9.2cm,height=8.4cm,xmin=-3.2,xmax=4.4,ymin=-4.2,ymax=4.4]
+    \addplot[droite,mygreen,domain=-3:4.2] {x/3-5/3}; \addplot[droite,myorange,domain=-0.8:4.2] {-1.5*x+3};
+    \addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(-1,-2) (2,-1)}; \addplot[only marks,mark=*,mark size=2.2pt,myorange] coordinates {(0,3) (2,0)};
+    \draw[vec,mygreen] (axis cs:-1,-2) -- (axis cs:2,-1);
+    \node[below] at (axis cs:-1,-2.1) {$E$}; \node[mygreen] at (axis cs:-2.6,-2) {$(D_3)$}; \node[myorange,right] at (axis cs:4.1,-3.4) {$(D_4)$}; \node[mygreen,below] at (axis cs:0.9,-1.4) {$\vec{u}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+%=========================================================
+%    V. PARALLÈLES ET PERPENDICULAIRES
+%=========================================================
+\needspace{27\baselineskip}
+\partie{V}{Droites parallèles et droites perpendiculaires}
+
+\begin{activite}{1) Activité}
+On donne les droites $(D_1) : y = 2x + 1$, \quad $(D_2) : y = 2x - 3$ \quad et \quad $(D_3) : y = -\dfrac{1}{2}x + 2$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-3.5,xmax=5.5,ymin=-3.6,ymax=4.6,height=7cm]
+    \addplot[droite,myblue,domain=-2.2:1.7] {2*x+1}; \addplot[droite,myred,domain=-0.2:3.7] {2*x-3}; \addplot[droite,mygreen,domain=-3.3:5.3] {-x/2+2};
+    \node[myblue,left] at (axis cs:-2.2,-2.9) {$(D_1)$}; \node[myred,right] at (axis cs:3.7,4.2) {$(D_2)$}; \node[mygreen,above] at (axis cs:-2.8,3.4) {$(D_3)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Que peut-on dire de $(D_1)$ et $(D_2)$ ? Compare leurs coefficients directeurs.
+    \item Donne un vecteur directeur de $(D_1)$ et de $(D_3)$. Montre qu'ils sont orthogonaux.
+    \item Calcule le produit des coefficients directeurs de $(D_1)$ et de $(D_3)$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $(D_1)$ et $(D_2)$ sont \textbf{parallèles} et elles ont le \textbf{même} coefficient directeur, $2$.
+    \item $\vec{u}\co{1}{2}$ dirige $(D_1)$ et $\vec{v}\co{1}{-0{,}5}$ dirige $(D_3)$. Or $1 \times 1 + 2 \times (-0{,}5) = 1 - 1 = 0$ : ces vecteurs sont orthogonaux, donc $(D_1)$ et $(D_3)$ sont \textbf{perpendiculaires}.
+    \item $2 \times \left(-\dfrac{1}{2}\right) = \mathbf{-1}$.
+\end{enumerate}
+\end{correction}
+
+\needspace{13\baselineskip}
+\begin{retenir}[2) Propriétés]
+Soit $(D)$ et $(D')$ deux droites, $\vec{u}$ et $\vec{u'}$ leurs vecteurs directeurs, $m$ et $m'$ leurs coefficients directeurs quand ils existent.
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline\tete
+ & \textbf{Vecteurs directeurs} & \textbf{Coefficients directeurs} \\ \hline
+$(D) \parallel (D')$ & $\vec{u}$ et $\vec{u'}$ colinéaires : $xy' - x'y = 0$ & $m = m'$ \\ \hline
+$(D) \perp (D')$ & $\vec{u}$ et $\vec{u'}$ orthogonaux : $xx' + yy' = 0$ & $m \times m' = -1$ \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Remarque :} avec $m = m'$, les droites sont \textbf{confondues} si on a aussi $p = p'$. Une droite d'équation $x = k$ et une droite d'équation $y = p$ sont toujours perpendiculaires.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item On donne $(D_1) : y = 3x - 1$, \quad $(D_2) : 6x - 2y + 5 = 0$ \quad et \quad $(D_3) : x + 3y - 6 = 0$. Étudie la position de $(D_1)$ et $(D_2)$, puis celle de $(D_1)$ et $(D_3)$.
+    \item Trois droites $(\Delta_1)$, $(\Delta_2)$ et $(\Delta_3)$ ont pour vecteurs directeurs $\vec{u}\co{2}{-3}$, $\vec{v}\co{-4}{6}$ et $\vec{w}\co{3}{2}$. Lesquelles sont parallèles ? perpendiculaires ?
+    \item Soit $(D)$ la droite d'équation $y = -2x + 3$ et $A(1\,;\,4)$. Détermine l'équation réduite de la parallèle à $(D)$ passant par $A$, puis celle de la perpendiculaire à $(D)$ passant par $A$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On écrit les équations réduites :
+    \[
+    \begin{aligned}
+    (D_2) :\ & 6x - 2y + 5 = 0 \\
+    \iff\ & 2y = 6x + 5 \\
+    \iff\ & y = 3x + \dfrac{5}{2}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    (D_3) :\ & x + 3y - 6 = 0 \\
+    \iff\ & 3y = -x + 6 \\
+    \iff\ & y = -\dfrac{1}{3}x + 2
+    \end{aligned}
+    \]
+    $(D_1)$ et $(D_2)$ ont le même coefficient directeur $3$ et des ordonnées à l'origine différentes : elles sont \textbf{strictement parallèles}.\\
+    $3 \times \left(-\dfrac{1}{3}\right) = -1$, donc $(D_1)$ et $(D_3)$ sont \textbf{perpendiculaires}.
+    \item $2 \times 6 - (-4) \times (-3) = 12 - 12 = 0$ : $\vec{u}$ et $\vec{v}$ sont colinéaires, donc $(\Delta_1) \parallel (\Delta_2)$.\\
+    $2 \times 3 + (-3) \times 2 = 6 - 6 = 0$ : $\vec{u}$ et $\vec{w}$ sont orthogonaux, donc $(\Delta_1) \perp (\Delta_3)$. Comme $(\Delta_1) \parallel (\Delta_2)$, on a aussi $(\Delta_2) \perp (\Delta_3)$.
+    \needspace{9\baselineskip}
+    \item \textbf{Parallèle :} $m = -2$ (à gauche). \textbf{Perpendiculaire :} $-2 \times m' = -1$, donc $m' = \dfrac{1}{2}$ (à droite).
+    \[
+    \begin{aligned}
+    &y = -2x + p \text{ et } A(1\,;\,4) : \\
+    &4 = -2 \times 1 + p \\
+    &p = 6 \\
+    &\mathbf{y = -2x + 6}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    &y = \dfrac{1}{2}x + p' \text{ et } A(1\,;\,4) : \\
+    &4 = \dfrac{1}{2} \times 1 + p' \\
+    &p' = \dfrac{7}{2} \\
+    &y = \dfrac{1}{2}x + \dfrac{7}{2}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+\end{document}
