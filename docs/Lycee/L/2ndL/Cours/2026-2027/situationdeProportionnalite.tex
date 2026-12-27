@@ -1,0 +1,545 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns,babel}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+\newif\ifcorrige
+\corrigetrue      % remplacer par \corrigefalse pour la version élève
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C5 : Situation de proportionnalité}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\et}{\quad\text{et}\quad}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\newtcolorbox{cadre}[3][breakable]{enhanced,#1,colback=#2!5,colframe=#2,
+  fonttitle=\bfseries,title={#3},boxrule=0.7pt,arc=2pt,before skip=8pt,after skip=8pt}
+\newenvironment{definition}{\begin{cadre}{vert}{Définition}}{\end{cadre}}
+\newenvironment{propriete}{\begin{cadre}{vert}{Propriété}}{\end{cadre}}
+\newenvironment{methode}{\begin{cadre}{orangec}{Méthode}}{\end{cadre}}
+\newenvironment{attention}{\begin{cadre}{red!75!black}{Attention}}{\end{cadre}}
+\newcounter{exo}
+\newenvironment{exercice}{\refstepcounter{exo}\begin{cadre}[unbreakable]{orangec}{Exercice d'application \theexo}}{\end{cadre}}
+\newcommand{\exemple}{\par\medskip\textbf{\textcolor{vert}{Exemple.}}\ }
+\newcommand{\cor}[1]{\par\Needspace{5\baselineskip}\medskip\textbf{\textcolor{orangec}{Exercice #1.}}\ }
+
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+\tikzset{da/.style={orangec,very thick},db/.style={vert,very thick},
+  ha/.style={pattern=north east lines,pattern color=orangec!75},
+  hb/.style={pattern=north west lines,pattern color=vert!75},
+  hc/.style={pattern=horizontal lines,pattern color=gray}}
+
+\newcommand{\pc}{\,\%}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\LARGE\bfseries Chapitre 5 : Situation de proportionnalité}\\[3pt]
+Durée : 6 heures
+\end{tcolorbox}
+
+\begin{cadre}{vert}{Objectifs : à la fin du chapitre, l'élève doit être capable de}
+\begin{enumerate}[nosep]
+\item connaître les formules : distance de la reprographie $=$ échelle $\times$ distance réelle ; distance parcourue $=$ vitesse $\times$ durée de parcours ;
+\item utiliser ces deux formules ;
+\item reconnaître des grandeurs proportionnelles ;
+\item déterminer une quatrième proportionnelle connaissant deux grandeurs proportionnelles ;
+\item calculer le coefficient de proportionnalité $k$ de deux grandeurs proportionnelles ;
+\item représenter graphiquement une situation de proportionnalité ;
+\item interpréter graphiquement une situation de proportionnalité ;
+\item calculer une augmentation ou une réduction de $t\pc$.
+\end{enumerate}
+\end{cadre}
+
+%=====================================================
+\section{Grandeurs proportionnelles}
+
+\begin{cadre}[unbreakable]{orangec}{Activité}
+\begin{minipage}{0.48\linewidth}\centering
+\textbf{Tableau 1 : prix du riz au marché}\\[4pt]
+\begin{tabular}{|l|c|c|c|}\hline
+Masse (kg) & $2$ & $3$ & $5$\\\hline
+Prix (F) & $800$ & $1\,200$ & $2\,000$\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\textbf{Tableau 2 : prix d'une course en taxi}\\[4pt]
+\begin{tabular}{|l|c|c|}\hline
+Distance (km) & $3$ & $6$\\\hline
+Prix (F) & $1\,100$ & $1\,700$\\\hline
+\end{tabular}
+\end{minipage}
+\begin{enumerate}[nosep]
+\item Dans le tableau 1, calculer le quotient « prix $\div$ masse » pour chaque colonne. Que remarque-t-on ?
+\item Dans le tableau 2, quand la distance double, le prix double-t-il ?
+\end{enumerate}
+\end{cadre}
+
+\textbf{Réponses.} 1. $\dfrac{800}{2}=\dfrac{1\,200}{3}=\dfrac{2\,000}{5}=400$ : le quotient est toujours le même.\\
+2. Non : $2\times1\,100=2\,200\neq1\,700$.
+
+\begin{definition}
+Deux grandeurs $x$ et $y$ sont \textbf{proportionnelles} s'il existe un réel non nul $k$ tel que, pour toutes leurs valeurs correspondantes : \ $y=k\times x$.\\
+Le réel $k$ est le \textbf{coefficient de proportionnalité}. Pour $x\neq0$, on a \ $k=\dfrac yx$.
+\end{definition}
+
+\begin{methode}
+Pour savoir si un tableau est un tableau de proportionnalité, on calcule le quotient $\dfrac yx$ dans chaque colonne.
+\begin{itemize}[nosep]
+\item Si tous les quotients sont \textbf{égaux}, les grandeurs sont proportionnelles et leur valeur commune est $k$.
+\item Si deux quotients sont \textbf{différents}, les grandeurs ne sont pas proportionnelles.
+\end{itemize}
+\end{methode}
+
+\Needspace{6\baselineskip}
+\exemple Dans l'activité, le prix du riz est proportionnel à la masse, avec $k=400$ : le riz coûte 400 F le kilogramme et $y=400x$. Le prix de la course en taxi n'est pas proportionnel à la distance, car $\dfrac{1\,100}{3}\neq\dfrac{1\,700}{6}$.
+
+\begin{exercice}
+Ces tableaux sont-ils des tableaux de proportionnalité ? Si oui, donner le coefficient $k$ qui permet de passer de $x$ à $y$.
+\begin{center}
+a) \begin{tabular}{|c|c|c|c|}\hline $x$&$4$&$6$&$10$\\\hline $y$&$10$&$15$&$25$\\\hline\end{tabular}
+\qquad\qquad
+b) \begin{tabular}{|c|c|c|c|}\hline $x$&$2$&$5$&$8$\\\hline $y$&$6$&$15$&$25$\\\hline\end{tabular}
+\end{center}
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Quatrième proportionnelle}
+
+\begin{propriete}
+Soient $a$, $b$, $c$ et $d$ des réels non nuls. Dans un tableau de proportionnalité, les \textbf{produits en croix} sont égaux :
+
+\smallskip
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tabular}{|c|c|}\hline $a$&$c$\\\hline $b$&$d$\\\hline\end{tabular}
+\end{minipage}
+\begin{minipage}{0.6\linewidth}
+\[a\times d=b\times c\qquad\text{donc}\qquad d=\frac{b\times c}{a}\]
+\end{minipage}
+
+\medskip
+Le nombre $d$ est appelé la \textbf{quatrième proportionnelle}.
+\end{propriete}
+
+\Needspace{12\baselineskip}
+\exemple 5 kg d'oignons coûtent 1\,750 F. Le prix est proportionnel à la masse. Quel est le prix de 8 kg ? Quelle masse peut-on acheter avec 4\,200 F ?
+\begin{center}
+\begin{tabular}{|l|c|c|c|}\hline
+Masse (kg) & $5$ & $8$ & $m$\\\hline
+Prix (F) & $1\,750$ & $p$ & $4\,200$\\\hline
+\end{tabular}
+\end{center}
+\[\begin{aligned}
+p&=\frac{1\,750\times8}{5}\\
+&=2\,800
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+m&=\frac{5\times4\,200}{1\,750}\\
+&=12
+\end{aligned}\]
+8 kg coûtent 2\,800 F et on peut acheter 12 kg avec 4\,200 F.
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Pour 6 personnes, il faut 900 g de riz. Quelle quantité faut-il pour 10 personnes ? Pour combien de personnes suffisent 2,4 kg ?
+\item Une moto parcourt 120 km avec 3 L d'essence. La distance est proportionnelle au volume d'essence. Calculer le coefficient de proportionnalité, puis le volume nécessaire pour parcourir 200 km.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Pourcentages : augmentation et réduction}
+
+\begin{propriete}
+\begin{itemize}[nosep]
+\item Prendre $t\pc$ d'une quantité, c'est la multiplier par $\dfrac{t}{100}$.
+\item \textbf{Augmenter} une quantité de $t\pc$, c'est la multiplier par $1+\dfrac{t}{100}$.
+\item \textbf{Réduire} une quantité de $t\pc$, c'est la multiplier par $1-\dfrac{t}{100}$.
+\end{itemize}
+\end{propriete}
+
+\Needspace{12\baselineskip}
+\exemple Un pantalon coûte 12\,000 F. Le vendeur accorde une réduction de $15\pc$. Un salaire de 80\,000 F augmente de $5\pc$. Calculer le nouveau prix et le nouveau salaire.
+\[\begin{aligned}
+\text{Prix}&=12\,000\times\left(1-\frac{15}{100}\right)\\
+&=12\,000\times0{,}85\\
+&=10\,200
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\text{Salaire}&=80\,000\times\left(1+\frac{5}{100}\right)\\
+&=80\,000\times1{,}05\\
+&=84\,000
+\end{aligned}\]
+Le pantalon coûte maintenant 10\,200 F (la réduction est de 1\,800 F) et le salaire est de 84\,000 F.
+
+\Needspace{8\baselineskip}
+\exemple \textbf{Trouver le pourcentage.} Le prix d'un produit passe de 500 F à 600 F. De quel pourcentage a-t-il augmenté ?
+\[\begin{aligned}
+t&=\frac{\text{prix final}-\text{prix initial}}{\text{prix initial}}\times100\\
+&=\frac{600-500}{500}\times100\\
+&=20
+\end{aligned}\]
+Le prix a augmenté de $20\pc$.
+
+\begin{attention}
+Une hausse de $10\pc$ suivie d'une baisse de $10\pc$ ne redonne pas le prix de départ : $1\,000\times1{,}1=1\,100$, puis $1\,100\times0{,}9=990$.
+\end{attention}
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Un sac de riz coûte 25\,000 F. Son prix augmente de $8\pc$. Quel est le nouveau prix ?
+\item Un téléphone à 60\,000 F est vendu avec une réduction de $25\pc$. Combien paie-t-on ?
+\item L'effectif d'un lycée passe de 400 à 460 élèves. Calculer le pourcentage d'augmentation.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Échelle}
+
+\begin{propriete}
+Sur un plan ou une carte, les distances de la reprographie sont proportionnelles aux distances réelles. Le coefficient de proportionnalité est l'\textbf{échelle} :
+\[\textbf{distance de la reprographie}=\textbf{échelle}\times\textbf{distance réelle}\]
+On en déduit :
+\[\text{distance réelle}=\frac{\text{distance de la reprographie}}{\text{échelle}}\qquad\qquad
+\text{échelle}=\frac{\text{distance de la reprographie}}{\text{distance réelle}}\]
+\end{propriete}
+
+\begin{attention}
+Les deux distances doivent être dans \textbf{la même unité}. À retenir : $1$ m $=100$ cm et $1$ km $=100\,000$ cm.
+\end{attention}
+
+À l'échelle $\dfrac{1}{200\,000}$, 1 cm sur la carte représente 200\,000 cm, soit 2 km en réalité.
+
+\Needspace{14\baselineskip}
+\exemple Une carte est à l'échelle $\dfrac{1}{200\,000}$.
+\begin{enumerate}[nosep]
+\item Deux villages sont distants de 15 km. Quelle distance les sépare sur la carte ?
+\item Une piste mesure 4 cm sur la carte. Quelle est sa longueur réelle ?
+\end{enumerate}
+\[\begin{aligned}
+\text{1. }\quad 15\text{ km}&=1\,500\,000\text{ cm}\\
+d&=\frac{1}{200\,000}\times1\,500\,000\\
+&=7{,}5
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\text{2. }\quad D&=4\div\frac{1}{200\,000}\\
+&=4\times200\,000\\
+&=800\,000
+\end{aligned}\]
+Les villages sont à 7,5 cm sur la carte. La piste mesure 800\,000 cm, soit 8 km.
+
+\Needspace{6\baselineskip}
+\exemple \textbf{Trouver l'échelle.} Un terrain de 30 m de long mesure 6 cm sur un plan. On a $30$ m $=3\,000$ cm :
+\[\begin{aligned}
+\text{échelle}&=\frac{6}{3\,000}\\
+&=\frac{1}{500}
+\end{aligned}\]
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item On fait le plan d'une classe à l'échelle $1/50$. La classe mesure 9 m de long : quelle est sa longueur sur le plan ? La porte mesure 1,8 cm de large sur le plan : quelle est sa largeur réelle ?
+\item Sur une carte, 5 cm représentent 25 km. Quelle est l'échelle de la carte ?
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Vitesse, distance et durée}
+
+\begin{propriete}
+À vitesse constante, la distance parcourue est proportionnelle à la durée. Le coefficient de proportionnalité est la \textbf{vitesse} :
+\[\textbf{distance parcourue}=\textbf{vitesse}\times\textbf{durée de parcours}\qquad\qquad d=v\times t\]
+On en déduit : \quad $v=\dfrac dt$ \quad et \quad $t=\dfrac dv$.
+\end{propriete}
+
+\begin{attention}
+Si $v$ est en km/h, alors $d$ est en kilomètres et $t$ en \textbf{heures}. On convertit les minutes : 30 min $=(30\div60)$ h $=0{,}5$ h.\\
+Donc 2 h 30 min $=2{,}5$ h, et non $2{,}30$ h.
+\end{attention}
+
+\Needspace{14\baselineskip}
+\exemple
+\begin{enumerate}[nosep]
+\item Une voiture roule à 60 km/h pendant 2 h 30 min. Quelle distance parcourt-elle ?
+\item Un cycliste parcourt 36 km en 2 h. Quelle est sa vitesse moyenne ?
+\item Un marcheur avance à 5 km/h. En combien de temps parcourt-il 12 km ?
+\end{enumerate}
+\[\begin{aligned}
+\text{1. }\ d&=60\times2{,}5\\
+&=150
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+\text{2. }\ v&=\frac{36}{2}\\
+&=18
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+\text{3. }\ t&=\frac{12}{5}\\
+&=2{,}4
+\end{aligned}\]
+La voiture parcourt 150 km. Le cycliste roule à 18 km/h. Pour le marcheur, $0{,}4\times60=24$ : il met 2 h 24 min.
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Un bus roule à la vitesse moyenne de 70 km/h pendant 3 h. Quelle distance parcourt-il ?
+\item Une voiture parcourt 135 km en 1 h 30 min. Calculer sa vitesse moyenne.
+\item Une élève habite à 3 km du lycée et marche à 4 km/h. Combien de minutes met-elle pour venir ?
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Représentation graphique}
+
+\begin{propriete}
+\begin{itemize}[nosep]
+\item Si deux grandeurs sont proportionnelles, avec $y=kx$, les points $\cp{x}{y}$ sont \textbf{alignés avec l'origine} $O$ du repère.
+\item Réciproquement, si les points sont sur une droite passant par $O$ et non confondue avec un axe, les grandeurs sont proportionnelles. Le coefficient $k$ est le coefficient directeur de la droite.
+\end{itemize}
+C'est la représentation graphique de la fonction linéaire $x\mapsto kx$.
+\end{propriete}
+
+\Needspace{16\baselineskip}
+\exemple Un cycliste roule à la vitesse constante de 15 km/h. Représenter la distance en fonction de la durée, puis lire la distance parcourue en 3 h et la durée nécessaire pour parcourir 60 km.
+
+\begin{minipage}{0.5\linewidth}
+\textbf{Représenter.} $y=15x$ :
+\begin{center}
+\begin{tabular}{|l|c|c|c|}\hline
+Durée $x$ (h) & $0$ & $1$ & $2$\\\hline
+Distance $y$ (km) & $0$ & $15$ & $30$\\\hline
+\end{tabular}
+\end{center}
+On place les points et on trace la demi-droite d'origine $O$.
+
+\textbf{Lire.} On suit les pointillés :
+\begin{itemize}[nosep]
+\item pour $x=3$, on lit $y=45$ : il parcourt 45 km en 3 h ;
+\item pour $y=60$, on lit $x=4$ : il met 4 h pour 60 km.
+\end{itemize}
+\emph{Vérification :} $15\times3=45$ et $15\times4=60$.
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[xscale=1.1,yscale=0.95]
+\draw[gray!35,very thin] (0,0) grid (5,5);
+\draw[->,thick] (0,0)--(5.4,0) node[below,yshift=-7pt,xshift=-12pt]{\footnotesize durée (h)};
+\draw[->,thick] (0,0)--(0,5.4) node[above]{\footnotesize distance (km)};
+\foreach \x in {1,...,5} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+\foreach \y/\t in {1/15,2/30,3/45,4/60,5/75} \node[left,font=\scriptsize] at (0,\y) {$\t$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\draw[da] (0,0)--(5,5);
+\draw[dashed] (3,0)--(3,3)--(0,3) (0,4)--(4,4)--(4,0);
+\fill (1,1) circle(2pt) (2,2) circle(2pt) (3,3) circle(2pt) (4,4) circle(2pt);
+\end{tikzpicture}
+\end{minipage}
+
+\Needspace{11\baselineskip}
+\exemple \textbf{Reconnaître sur un graphique.}
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!35,very thin] (0,0) grid (4,3);\draw[->,thick] (0,0)--(4.4,0);\draw[->,thick] (0,0)--(0,3.4);
+\draw[da] (0,0)--(4,3);\node[below left,font=\scriptsize] at (0,0){$O$};
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!35,very thin] (0,0) grid (4,3);\draw[->,thick] (0,0)--(4.4,0);\draw[->,thick] (0,0)--(0,3.4);
+\draw[db] (0,1)--(4,3);\node[below left,font=\scriptsize] at (0,0){$O$};
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!35,very thin] (0,0) grid (4,3);\draw[->,thick] (0,0)--(4.4,0);\draw[->,thick] (0,0)--(0,3.4);
+\draw[blue!70!black,very thick,domain=0:4,samples=40] plot (\x,{3*\x*\x/16});\node[below left,font=\scriptsize] at (0,0){$O$};
+\end{tikzpicture}\\
+\textbf{Proportionnalité}&\textbf{Pas de proportionnalité}&\textbf{Pas de proportionnalité}\\
+droite passant par $O$&droite ne passant pas par $O$&ce n'est pas une droite
+\end{tabular}
+\end{center}
+
+\begin{exercice}
+\begin{minipage}{0.54\linewidth}
+\begin{enumerate}[nosep]
+\item Le graphique ci-contre donne le prix du mil en fonction de la masse.
+\begin{enumerate}[label=\alph*),nosep]
+\item Le prix est-il proportionnel à la masse ? Pourquoi ?
+\item Lire le prix de 2 kg de mil, puis la masse achetée avec 1\,500 F.
+\item Calculer $k$ et exprimer le prix $y$ en fonction de la masse $x$.
+\end{enumerate}
+\item L'huile coûte 1\,200 F le litre. Représenter graphiquement le prix en fonction du volume, de 0 à 5 litres.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}\centering
+\begin{tikzpicture}[xscale=0.72,yscale=0.6]
+\draw[gray!35,very thin] (0,0) grid (7,7);
+\draw[->,thick] (0,0)--(7.4,0) node[below,xshift=-6pt,yshift=-7pt]{\footnotesize masse (kg)};
+\draw[->,thick] (0,0)--(0,7.4) node[above]{\footnotesize prix (F)};
+\foreach \x in {1,...,7} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+\foreach \y/\t in {2/500,4/1\,000,6/1\,500} \node[left,font=\scriptsize] at (0,\y) {$\t$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\draw[db] (0,0)--(7,7);
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+%=====================================================
+\ifcorrige
+\newpage
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Correction des exercices d'application}
+\end{tcolorbox}
+
+\cor{1}
+\begin{enumerate}[label=\alph*)]
+\item $\tfrac{10}{4}=\tfrac{15}{6}=\tfrac{25}{10}=2{,}5$ : c'est un tableau de proportionnalité, avec $k=2{,}5$.
+\item $\tfrac62=\tfrac{15}{5}=3$, mais $\tfrac{25}{8}=3{,}125$ : ce n'est pas un tableau de proportionnalité.
+\end{enumerate}
+
+\cor{2}
+\begin{enumerate}
+\item On travaille en grammes : 2,4 kg $=2\,400$ g. Soit $q$ la quantité de riz et $n$ le nombre de personnes.\\[4pt]
+$\begin{aligned}[t]
+q&=\frac{900\times10}{6}\\
+&=1\,500
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+n&=\frac{6\times2\,400}{900}\\
+&=16
+\end{aligned}$\\[4pt]
+Il faut 1\,500 g (1,5 kg) de riz pour 10 personnes, et 2,4 kg suffisent pour 16 personnes.
+\item $\begin{aligned}[t]
+k&=\frac{120}{3}\\
+&=40
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+V&=\frac{200}{40}\\
+&=5
+\end{aligned}$\\[4pt]
+La moto parcourt 40 km par litre ; il faut 5 L pour 200 km.
+\end{enumerate}
+
+\cor{3}
+\[\begin{aligned}
+\text{1. }\ P&=25\,000\times\left(1+\frac{8}{100}\right)\\
+&=25\,000\times1{,}08\\
+&=27\,000
+\end{aligned}
+\qquad
+\begin{aligned}
+\text{2. }\ P&=60\,000\times\left(1-\frac{25}{100}\right)\\
+&=60\,000\times0{,}75\\
+&=45\,000
+\end{aligned}
+\qquad
+\begin{aligned}
+\text{3. }\ t&=\frac{460-400}{400}\times100\\
+&=\frac{60}{400}\times100\\
+&=15
+\end{aligned}\]
+Le sac coûte 27\,000 F, on paie le téléphone 45\,000 F et l'effectif a augmenté de $15\pc$.
+
+\Needspace{12\baselineskip}
+\cor{4}
+\begin{enumerate}
+\item 9 m $=900$ cm.\\[4pt]
+$\begin{aligned}[t]
+d&=\frac{1}{50}\times900\\
+&=18
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+D&=1{,}8\times50\\
+&=90
+\end{aligned}$\\[4pt]
+La classe mesure 18 cm de long sur le plan et la porte mesure en réalité 90 cm de large.
+\item 25 km $=2\,500\,000$ cm.\\[4pt]
+$\begin{aligned}[t]
+\text{échelle}&=\frac{5}{2\,500\,000}\\
+&=\frac{1}{500\,000}
+\end{aligned}$
+\end{enumerate}
+
+\Needspace{10\baselineskip}
+\cor{5} On convertit : 1 h 30 min $=1{,}5$ h.
+\[\begin{aligned}
+\text{1. }\ d&=70\times3\\
+&=210
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+\text{2. }\ v&=\frac{135}{1{,}5}\\
+&=90
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+\text{3. }\ t&=\frac34\\
+&=0{,}75
+\end{aligned}\]
+Le bus parcourt 210 km. La voiture roule à 90 km/h. $0{,}75\times60=45$ : l'élève met 45 minutes.
+
+\Needspace{20\baselineskip}
+\cor{6}
+
+\begin{minipage}{0.52\linewidth}
+\textbf{1.} a) Oui, car la représentation est une droite passant par l'origine $O$.
+
+b) On lit 500 F pour 2 kg, et 6 kg pour 1\,500 F.
+
+c) Avec le point $\cp{2}{500}$ :
+\[\begin{aligned}
+k&=\frac{500}{2}\\
+&=250
+\end{aligned}\]
+Le mil coûte 250 F le kilogramme et $y=250x$.
+
+\textbf{2.} $y=1\,200x$. On place par exemple $\cp{0}{0}$ et $\cp{5}{6\,000}$, puis on trace le segment qui les joint.
+\begin{center}
+\begin{tabular}{|l|c|c|c|}\hline
+Volume (L) & $0$ & $2$ & $5$\\\hline
+Prix (F) & $0$ & $2\,400$ & $6\,000$\\\hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[xscale=1,yscale=0.95]
+\draw[gray!35,very thin] (0,0) grid (5,5);
+\draw[->,thick] (0,0)--(5.4,0) node[below,yshift=-7pt,xshift=-6pt]{\footnotesize volume (L)};
+\draw[->,thick] (0,0)--(0,5.4) node[above]{\footnotesize prix (F)};
+\foreach \x in {1,...,5} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+\foreach \y/\t in {1/1\,200,2/2\,400,3/3\,600,4/4\,800,5/6\,000} \node[left,font=\scriptsize] at (0,\y) {$\t$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\draw[da] (0,0)--(5,5);
+\fill (0,0) circle(2pt) (2,2) circle(2pt) (5,5) circle(2pt);
+\end{tikzpicture}
+\end{minipage}
+\fi
+
+\end{document}
