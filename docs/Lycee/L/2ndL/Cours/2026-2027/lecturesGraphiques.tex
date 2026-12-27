@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+\newif\ifcorrige
+\corrigetrue      % remplacer par \corrigefalse pour la version élève
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C6 : Lectures graphiques}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\et}{\quad\text{et}\quad}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\newtcolorbox{cadre}[3][breakable]{enhanced,#1,colback=#2!5,colframe=#2,
+  fonttitle=\bfseries,title={#3},boxrule=0.7pt,arc=2pt,before skip=8pt,after skip=8pt}
+\newenvironment{definition}{\begin{cadre}{vert}{Définition}}{\end{cadre}}
+\newenvironment{propriete}{\begin{cadre}{vert}{Propriété}}{\end{cadre}}
+\newenvironment{methode}{\begin{cadre}{orangec}{Méthode}}{\end{cadre}}
+\newenvironment{attention}{\begin{cadre}{red!75!black}{Attention}}{\end{cadre}}
+\newcounter{exo}
+\newenvironment{exercice}{\refstepcounter{exo}\begin{cadre}[unbreakable]{orangec}{Exercice d'application \theexo}}{\end{cadre}}
+\newcommand{\exemple}{\par\medskip\textbf{\textcolor{vert}{Exemple.}}\ }
+\newcommand{\cor}[1]{\par\Needspace{5\baselineskip}\medskip\textbf{\textcolor{orangec}{Exercice #1.}}\ }
+
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+
+\newcommand{\pc}{\,\%}
+\newcommand{\degC}{\,$^\circ$C}
+\colorlet{bleu}{blue!70!black}
+\pgfplotsset{cours/.style={axis lines=left,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  xticklabel style={/pgf/number format/set thousands separator={}},
+  yticklabel style={/pgf/number format/use comma,/pgf/number format/set thousands separator={\,}},
+  enlargelimits=false,clip=false,width=\linewidth},
+  ligne/.style={orangec,very thick,mark=*,mark size=1.8pt},
+  ligneb/.style={vert,very thick,mark=*,mark size=1.8pt}}
+\tikzset{lecture/.style={bleu,thick,dashed}}
+\newcommand{\tempo}{(6,20) (9,26) (12,33) (15,36) (18,31) (21,25)}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\LARGE\bfseries Chapitre 6 : Lectures graphiques}\\[3pt]
+Durée : 9 heures
+\end{tcolorbox}
+
+\begin{cadre}{vert}{Objectifs : à la fin du chapitre, l'élève doit être capable de}
+\begin{enumerate}[nosep]
+\item représenter graphiquement un tableau de données ;
+\item représenter des données graphiques pour émettre des conjectures sur l'évolution d'un phénomène de la vie courante ;
+\item utiliser une représentation graphique ou un tableau de proportionnalité pour faire des interpolations linéaires.
+\end{enumerate}
+\end{cadre}
+
+\emph{Les données de ce chapitre sont fictives : elles servent seulement d'exemples.}
+
+%=====================================================
+\section{Représenter un tableau de données}
+
+\begin{cadre}[unbreakable]{orangec}{Activité}
+On a relevé la température dans la cour du lycée au cours d'une journée.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Heure & 6 h & 9 h & 12 h & 15 h & 18 h & 21 h\\\hline
+Température ($^\circ$C) & 20 & 26 & 33 & 36 & 31 & 25\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[nosep]
+\item Quelles sont les deux grandeurs étudiées ?
+\item À quelle heure la température relevée est-elle la plus élevée ?
+\item Le tableau donne-t-il la température à 10 h ? Entre quelles valeurs peut-on penser qu'elle se trouve ?
+\end{enumerate}
+\end{cadre}
+
+\textbf{Réponses.} 1. L'heure et la température. \quad 2. À 15 h (36\degC).\\
+3. Non. On peut penser qu'elle est comprise entre 26\degC{} (à 9 h) et 33\degC{} (à 12 h).
+
+\subsection{Représentation par une courbe}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On trace deux axes perpendiculaires. La grandeur qui dépend de l'autre se place sur l'axe \textbf{vertical}. Le temps se place toujours sur l'axe \textbf{horizontal}.
+\item On choisit une \textbf{échelle régulière} sur chaque axe, adaptée à la plus grande valeur.
+\item On écrit le \textbf{nom} et l'\textbf{unité} de chaque grandeur, et on donne un titre.
+\item On place un point pour chaque colonne du tableau, puis on joint les points.
+\end{enumerate}
+\end{methode}
+
+\Needspace{17\baselineskip}
+\exemple Représentons le tableau de l'activité. Sur le cahier, on peut prendre 1 cm pour 3 h en abscisse et 1 cm pour 10\degC{} en ordonnée.
+\begin{center}
+\begin{minipage}{0.72\linewidth}
+\begin{tikzpicture}
+\begin{axis}[cours,height=6.2cm,xmin=3,xmax=22.5,ymin=0,ymax=42,xtick={6,9,...,21},ytick={0,10,...,40},
+ xlabel={Heure (h)},ylabel={Température ($^\circ$C)},title={\small\bfseries Température au cours de la journée}]
+\addplot[ligne] coordinates {\tempo};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\begin{attention}
+Une graduation irrégulière donne une image fausse. Si l'axe vertical ne commence pas à $0$, il faut le voir et le signaler : les variations paraissent alors plus fortes qu'elles ne sont.
+\end{attention}
+
+\subsection{Représentation par un diagramme}
+
+\begin{propriete}
+On choisit la représentation selon ce qu'on veut montrer :
+\begin{itemize}[nosep]
+\item une \textbf{courbe} montre une \textbf{évolution} dans le temps ;
+\item un \textbf{diagramme en bâtons} permet de \textbf{comparer} des catégories : la hauteur de chaque bâton est proportionnelle à l'effectif ;
+\item un \textbf{diagramme circulaire} montre les \textbf{parts} d'un total : l'angle de chaque secteur est proportionnel à l'effectif, et le total correspond à $360^\circ$.
+\end{itemize}
+\end{propriete}
+
+\Needspace{22\baselineskip}
+\exemple On demande à 40 élèves comment ils viennent au lycée. Pour les angles, le coefficient est $\dfrac{360}{40}=9$.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Moyen & À pied & Vélo & Moto & Bus & Total\\\hline
+Effectif & 18 & 8 & 10 & 4 & 40\\\hline
+Angle & $162^\circ$ & $72^\circ$ & $90^\circ$ & $36^\circ$ & $360^\circ$\\\hline
+\end{tabular}
+\end{center}
+\begin{minipage}{0.52\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[cours,height=5.6cm,ybar,bar width=14pt,xmin=0.4,xmax=4.6,ymin=0,ymax=20,ytick={0,5,...,20},
+ xtick={1,2,3,4},xticklabels={À pied,Vélo,Moto,Bus},xmajorgrids=false,ylabel={Effectif}]
+\addplot[fill=vert!60,draw=vert] coordinates {(1,18) (2,8) (3,10) (4,4)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=1.75,font=\footnotesize]
+\filldraw[fill=vert!35] (0,0)--(0:1) arc(0:162:1)--cycle;
+\filldraw[fill=orangec!35] (0,0)--(162:1) arc(162:234:1)--cycle;
+\filldraw[fill=blue!18] (0,0)--(234:1) arc(234:324:1)--cycle;
+\filldraw[fill=gray!25] (0,0)--(324:1) arc(324:360:1)--cycle;
+\node at (81:0.55){À pied};\node at (198:0.62){Vélo};\node at (279:0.62){Moto};\node at (342:0.68){Bus};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Voici les pluies relevées dans un village. Les représenter par un diagramme en bâtons.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Mois & Juin & Juillet & Août & Sept. & Oct.\\\hline
+Pluie (mm) & 120 & 200 & 280 & 220 & 80\\\hline
+\end{tabular}
+\end{center}
+\item Une famille répartit son budget ainsi : nourriture $50\pc$, école $20\pc$, santé $10\pc$, autres dépenses $20\pc$. Calculer les angles, puis tracer le diagramme circulaire.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Lire une représentation graphique}
+
+\begin{methode}
+\begin{itemize}[nosep]
+\item \textbf{Lire $y$ quand on connaît $x$ :} on part de $x$ sur l'axe horizontal, on va verticalement jusqu'à la courbe, puis horizontalement jusqu'à l'axe vertical.
+\item \textbf{Lire $x$ quand on connaît $y$ :} on part de $y$ sur l'axe vertical, on va horizontalement jusqu'à la courbe, puis verticalement jusqu'à l'axe horizontal. Il peut y avoir plusieurs réponses, ou aucune.
+\item \textbf{Maximum, minimum :} on cherche le point le plus haut, le point le plus bas.
+\item \textbf{Variations :} la courbe monte (croissance), descend (décroissance) ou reste horizontale (stabilité).
+\end{itemize}
+\end{methode}
+
+\Needspace{20\baselineskip}
+\exemple Lisons la courbe des températures.
+
+\begin{center}
+\begin{minipage}{0.72\linewidth}
+\begin{tikzpicture}
+\begin{axis}[cours,height=6.2cm,xmin=3,xmax=22.5,ymin=0,ymax=42,xtick={6,9,...,21},ytick={0,10,...,40},
+ minor x tick num=2,xlabel={Heure (h)},ylabel={Température ($^\circ$C)}]
+\addplot[ligne] coordinates {\tempo};
+\draw[lecture,->] (axis cs:9,0)--(axis cs:9,26);\draw[lecture,->] (axis cs:9,26)--(axis cs:3,26);
+\draw[vert,thick,dashed] (axis cs:3,30)--(axis cs:18.5,30) (axis cs:10.71,30)--(axis cs:10.71,0) (axis cs:18.5,30)--(axis cs:18.5,0);
+\node[bleu,font=\scriptsize,left] at (axis cs:3,26){$26$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+\begin{itemize}[nosep]
+\item À 9 h, la température est de 26\degC{} (pointillés bleus).
+\item La température est de 30\degC{} à deux moments : un peu avant 11 h et vers 18 h 30 (pointillés verts).
+\item Entre ces deux moments, la température dépasse 30\degC.
+\item La température monte de 6 h à 15 h, puis descend de 15 h à 21 h. Le maximum est 36\degC, à 15 h.
+\end{itemize}
+
+\Needspace{17\baselineskip}
+\begin{exercice}
+\begin{minipage}{0.47\linewidth}
+Le graphique représente la distance parcourue par un cycliste en fonction du temps.
+\begin{enumerate}[nosep]
+\item Quelle distance a-t-il parcourue au bout de 1 h ? au total ?
+\item Que se passe-t-il entre 1 h et 2 h ?
+\item Au bout de combien de temps a-t-il parcouru 35 km ?
+\item Calculer sa vitesse pendant la première heure, puis entre 2 h et 4 h. Comment le voit-on sur le graphique ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}
+\begin{axis}[cours,height=6.3cm,xmin=0,xmax=4.4,ymin=0,ymax=62,xtick={0,1,2,3,4},ytick={0,5,...,60},
+ yticklabels={0,,10,,20,,30,,40,,50,,60},xlabel={Temps (h)},ylabel={Distance (km)}]
+\addplot[ligneb] coordinates {(0,0) (1,15) (2,15) (4,55)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+%=====================================================
+\Needspace{14\baselineskip}
+\section{Émettre des conjectures}
+
+\begin{definition}
+Une \textbf{conjecture} est une affirmation que l'on pense vraie d'après des observations, mais qui n'est \textbf{pas démontrée}. Une \textbf{tendance} est le sens général de l'évolution d'un phénomène : hausse, baisse ou stabilité.
+\end{definition}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On représente les données par une courbe.
+\item On décrit la tendance : la courbe monte, descend ou reste stable ? vite ou lentement ?
+\item On calcule les variations pour voir si elles sont régulières.
+\item On énonce la conjecture avec prudence : « il semble que\,\ldots{} », « si la tendance continue, alors\,\ldots{} ».
+\end{enumerate}
+\end{methode}
+
+\Needspace{24\baselineskip}
+\exemple Effectif d'un lycée :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Année & 2020 & 2021 & 2022 & 2023 & 2024\\\hline
+Nombre d'élèves & 240 & 270 & 295 & 330 & 355\\\hline
+Variation & & $+30$ & $+25$ & $+35$ & $+25$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}
+\begin{axis}[cours,height=6.2cm,xmin=2019.5,xmax=2025.5,ymin=0,ymax=430,xtick={2020,...,2025},ytick={0,100,...,400},
+ xlabel={Année},ylabel={Nombre d'élèves}]
+\addplot[ligne] coordinates {(2020,240) (2021,270) (2022,295) (2023,330) (2024,355)};
+\addplot[orangec,thick,dashed,mark=o] coordinates {(2024,355) (2025,384)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\textbf{Tendance :} l'effectif augmente chaque année, de façon presque régulière.
+
+\textbf{Augmentation moyenne par an :}
+\[\begin{aligned}
+\frac{355-240}{4}&=\frac{115}{4}\\
+&=28{,}75
+\end{aligned}\]
+\textbf{Conjecture :} si la tendance continue, le lycée aura environ $355+29=384$ élèves en 2025.
+\end{minipage}
+
+\begin{attention}
+Une conjecture peut se révéler fausse : l'ouverture d'un autre lycée, par exemple, changerait la tendance. Plus on s'éloigne des données connues, moins la prévision est fiable.
+\end{attention}
+
+\begin{exercice}
+On mesure le niveau d'eau d'un puits pendant la saison sèche.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Mois & Nov. & Déc. & Janv. & Févr. & Mars\\\hline
+Niveau (m) & $8$ & $7{,}1$ & $6{,}3$ & $5{,}4$ & $4{,}6$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[nosep]
+\item Représenter ces données par une courbe et décrire la tendance.
+\item Calculer la baisse moyenne par mois.
+\item La pompe ne fonctionne plus si le niveau est inférieur à 3 m. Émettre une conjecture : en quel mois cela risque-t-il d'arriver ?
+\item Peut-on prolonger cette tendance jusqu'au mois d'août ? Pourquoi ?
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{14\baselineskip}
+\section{Interpolation linéaire}
+
+\begin{definition}
+Faire une \textbf{interpolation linéaire}, c'est \textbf{estimer une valeur située entre deux valeurs connues}, en supposant que la courbe est un \textbf{segment de droite} entre les deux points correspondants.
+\end{definition}
+
+\begin{propriete}
+Sur un segment, les accroissements de $y$ sont \textbf{proportionnels} aux accroissements de $x$. Si on connaît $A\cp{x_1}{y_1}$ et $B\cp{x_2}{y_2}$, alors pour $x$ entre $x_1$ et $x_2$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}\hline
+Accroissement de $x$ & $x_2-x_1$ & $x-x_1$\\\hline
+Accroissement de $y$ & $y_2-y_1$ & $y-y_1$\\\hline
+\end{tabular}
+\qquad donc \qquad $y=y_1+\dfrac{y_2-y_1}{x_2-x_1}\times(x-x_1)$
+\end{center}
+\end{propriete}
+
+\Needspace{24\baselineskip}
+\exemple Un plant de mil mesure 30 cm le 20\ieme{} jour et 54 cm le 30\ieme{} jour. Estimer sa hauteur le 24\ieme{} jour, puis le jour où il atteint 48 cm.
+
+\begin{minipage}{0.47\linewidth}
+\textbf{Méthode graphique.} On place $A\cp{20}{30}$ et $B\cp{30}{54}$, on trace $[AB]$ et on lit.
+
+\begin{tikzpicture}
+\begin{axis}[cours,height=6.6cm,xmin=18,xmax=31.5,ymin=20,ymax=60,xtick={20,22,...,30},ytick={20,30,...,60},
+ xlabel={Jour},ylabel={Hauteur (cm)}]
+\addplot[ligneb] coordinates {(20,30) (30,54)};
+\draw[lecture] (axis cs:24,20)--(axis cs:24,39.6)--(axis cs:18,39.6);
+\draw[orangec,thick,dashed] (axis cs:18,48)--(axis cs:27.5,48)--(axis cs:27.5,20);
+\node[font=\footnotesize,above left] at (axis cs:20,30){$A$};\node[font=\footnotesize,above left] at (axis cs:30,54){$B$};
+\end{axis}
+\end{tikzpicture}
+
+\emph{L'axe vertical commence à 20 cm.}
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}
+\textbf{Avec un tableau de proportionnalité.}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}\hline
+Jours en plus & $10$ & $4$ & $t$\\\hline
+Hauteur en plus (cm) & $24$ & $h$ & $18$\\\hline
+\end{tabular}
+\end{center}
+car $30-20=10$ ; $54-30=24$ ; $24-20=4$ ; $48-30=18$.
+\[\begin{aligned}
+h&=\frac{24\times4}{10}\\
+&=9{,}6
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+t&=\frac{10\times18}{24}\\
+&=7{,}5
+\end{aligned}\]
+Hauteur le 24\ieme{} jour : $30+9{,}6=39{,}6$, soit environ 40 cm.
+
+48 cm : $20+7{,}5=27{,}5$, donc entre le 27\ieme{} et le 28\ieme{} jour.
+\end{minipage}
+
+\Needspace{9\baselineskip}
+\exemple \textbf{Avec la formule.} Estimons la température à 10 h : elle est de 26\degC{} à 9 h et de 33\degC{} à 12 h.
+\[\begin{aligned}
+y&=26+\frac{33-26}{12-9}\times(10-9)\\
+&=26+\frac73\\
+&\approx28{,}3
+\end{aligned}\]
+La température à 10 h est d'environ 28\degC.
+
+\begin{attention}
+Une interpolation donne une valeur \textbf{approchée}. Elle se fait \textbf{entre} deux valeurs connues. En dehors, on parle d'\emph{extrapolation} : le résultat est moins sûr.
+\end{attention}
+
+\begin{exercice}
+\begin{enumerate}[nosep]
+\item Un village comptait 1\,200 habitants en 2015 et 1\,450 en 2020. Par interpolation linéaire, estimer la population en 2018, puis l'année où elle a atteint 1\,400 habitants.
+\item Un réservoir contient 500 L d'eau à 8 h et 300 L à 12 h. Estimer graphiquement, puis par le calcul, le volume d'eau à 11 h et l'heure à laquelle il reste 400 L.
+\end{enumerate}
+\end{exercice}
+
+\Needspace{12\baselineskip}
+\begin{exercice}
+\textbf{Exercice de synthèse.} On suit la croissance d'un plant de mil.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Jour & 0 & 10 & 20 & 30 & 40\\\hline
+Hauteur (cm) & 0 & 12 & 30 & 54 & 70\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[nosep]
+\item Représenter graphiquement ces données.
+\item Pendant quelle période de 10 jours la croissance est-elle la plus forte ? Que peut-on conjecturer après le 40\ieme{} jour ?
+\item Estimer la hauteur le 15\ieme{} jour et le jour où le plant atteint 62 cm.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\ifcorrige
+\newpage
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Correction des exercices d'application}
+\end{tcolorbox}
+
+\cor{1}
+
+\begin{minipage}{0.52\linewidth}
+\textbf{1.}
+
+\begin{tikzpicture}
+\begin{axis}[cours,height=5.8cm,ybar,bar width=14pt,xmin=0.4,xmax=5.6,ymin=0,ymax=310,ytick={0,50,...,300},
+ xtick={1,...,5},xticklabels={Juin,Juil.,Août,Sept.,Oct.},xmajorgrids=false,ylabel={Pluie (mm)}]
+\addplot[fill=vert!60,draw=vert] coordinates {(1,120) (2,200) (3,280) (4,220) (5,80)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}
+\textbf{2.} On multiplie chaque pourcentage par $\tfrac{360}{100}=3{,}6$ :\\
+nourriture $180^\circ$ ; école $72^\circ$ ; santé $36^\circ$ ; autres $72^\circ$.\\
+Total : $180+72+36+72=360$.
+\begin{center}
+\begin{tikzpicture}[scale=1.6,font=\footnotesize]
+\filldraw[fill=vert!35] (0,0)--(0:1) arc(0:180:1)--cycle;
+\filldraw[fill=orangec!35] (0,0)--(180:1) arc(180:252:1)--cycle;
+\filldraw[fill=gray!25] (0,0)--(252:1) arc(252:288:1)--cycle;
+\filldraw[fill=blue!18] (0,0)--(288:1) arc(288:360:1)--cycle;
+\node at (90:0.5){Nourriture};\node at (216:0.62){École};\node at (270:0.8){Santé};\node at (324:0.62){Autres};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\cor{2}
+\begin{enumerate}
+\item 15 km au bout de 1 h et 55 km au total.
+\item La courbe est horizontale : la distance ne change pas, le cycliste est arrêté pendant 1 h.
+\item On lit 3 h.
+\item $\begin{aligned}[t]
+v_1&=\frac{15}{1}\\
+&=15
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+v_2&=\frac{55-15}{4-2}\\
+&=20
+\end{aligned}$\\[4pt]
+Il roule à 15 km/h, puis à 20 km/h. Sur le graphique, le segment est plus incliné quand la vitesse est plus grande.
+\end{enumerate}
+
+\Needspace{17\baselineskip}
+\cor{3}
+
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}
+\begin{axis}[cours,height=6.2cm,xmin=0.5,xmax=7.5,ymin=0,ymax=9,xtick={1,...,7},xticklabels={Nov.,Déc.,Janv.,Févr.,Mars,Avr.,Mai},
+ ytick={0,1,...,9},ylabel={Niveau (m)}]
+\addplot[ligneb] coordinates {(1,8) (2,7.1) (3,6.3) (4,5.4) (5,4.6)};
+\addplot[vert,thick,dashed,mark=o] coordinates {(5,4.6) (6,3.75) (7,2.9)};
+\draw[red!75!black,thick] (axis cs:0.5,3)--(axis cs:7.5,3) node[pos=0.2,above,font=\scriptsize]{3 m};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\textbf{1.} Le niveau baisse chaque mois, de façon presque régulière.
+
+\textbf{2.} Baisse moyenne par mois :
+\[\begin{aligned}
+\frac{8-4{,}6}{4}&=\frac{3{,}4}{4}\\
+&=0{,}85
+\end{aligned}\]
+Le niveau baisse d'environ 0,85 m par mois.
+\end{minipage}
+
+\textbf{3.} Si la tendance continue, le niveau sera d'environ $4{,}6-0{,}85=3{,}75$ m en avril et $3{,}75-0{,}85=2{,}9$ m en mai. On conjecture que la pompe risque de s'arrêter en mai.
+
+\textbf{4.} Non : la saison des pluies commence avant août et le niveau de l'eau devrait remonter. De plus, on s'éloigne trop des données connues.
+
+\Needspace{12\baselineskip}
+\cor{4}
+
+\textbf{1.} De 2015 à 2020 : 5 ans et $1\,450-1\,200=250$ habitants de plus. Pour 2018 : $2018-2015=3$ ans. Pour 1\,400 habitants : $1\,400-1\,200=200$ de plus.
+\begin{center}
+\begin{tabular}{|l|c|c|c|}\hline
+Années en plus & $5$ & $3$ & $t$\\\hline
+Habitants en plus & $250$ & $p$ & $200$\\\hline
+\end{tabular}
+\end{center}
+\[\begin{aligned}
+p&=\frac{250\times3}{5}\\
+&=150
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+t&=\frac{5\times200}{250}\\
+&=4
+\end{aligned}\]
+En 2018, il y avait environ $1\,200+150=1\,350$ habitants. La population a atteint 1\,400 habitants vers $2015+4=2019$.
+
+\Needspace{15\baselineskip}
+\begin{minipage}{0.48\linewidth}
+\textbf{2.} Graphiquement :
+
+\begin{tikzpicture}
+\begin{axis}[cours,height=5.8cm,xmin=7,xmax=12.6,ymin=0,ymax=560,xtick={8,...,12},ytick={0,100,...,500},
+ xlabel={Heure (h)},ylabel={Volume (L)}]
+\addplot[ligneb] coordinates {(8,500) (12,300)};
+\draw[lecture] (axis cs:11,0)--(axis cs:11,350)--(axis cs:7,350);
+\draw[orangec,thick,dashed] (axis cs:7,400)--(axis cs:10,400)--(axis cs:10,0);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}
+Par le calcul : en 4 h, le volume baisse de $500-300=200$ L.
+\begin{center}
+\begin{tabular}{|l|c|c|c|}\hline
+Heures en plus & $4$ & $3$ & $t$\\\hline
+Baisse (L) & $200$ & $b$ & $100$\\\hline
+\end{tabular}
+\end{center}
+\[\begin{aligned}
+b&=\frac{200\times3}{4}\\
+&=150
+\end{aligned}
+\qquad
+\begin{aligned}
+t&=\frac{4\times100}{200}\\
+&=2
+\end{aligned}\]
+À 11 h, il reste environ $500-150=350$ L. Il reste 400 L vers $8+2=10$ h.
+\end{minipage}
+
+\Needspace{19\baselineskip}
+\cor{5}
+
+\begin{minipage}{0.48\linewidth}
+\textbf{1.}
+
+\begin{tikzpicture}
+\begin{axis}[cours,height=6.4cm,xmin=0,xmax=43,ymin=0,ymax=80,xtick={0,10,...,40},ytick={0,10,...,80},
+ xlabel={Jour},ylabel={Hauteur (cm)}]
+\addplot[ligne] coordinates {(0,0) (10,12) (20,30) (30,54) (40,70)};
+\draw[lecture] (axis cs:15,0)--(axis cs:15,21)--(axis cs:0,21);
+\draw[vert,thick,dashed] (axis cs:0,62)--(axis cs:35,62)--(axis cs:35,0);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}
+\textbf{2.} Accroissements successifs : $12$ ; $18$ ; $24$ ; $16$ cm. La croissance est la plus forte entre le 20\ieme{} et le 30\ieme{} jour.\\
+Elle ralentit ensuite : on peut conjecturer que le plant continuera à grandir, mais de moins en moins vite.
+
+\textbf{3.} Entre le 10\ieme{} et le 20\ieme{} jour :
+\[\begin{aligned}
+y&=12+\frac{30-12}{20-10}\times(15-10)\\
+&=12+1{,}8\times5\\
+&=21
+\end{aligned}\]
+Le 15\ieme{} jour, il mesure environ 21 cm.
+\end{minipage}
+
+62 cm est entre 54 cm (30\ieme{} jour) et 70 cm (40\ieme{} jour). Pour 16 cm de plus, il faut 10 jours ; pour $62-54=8$ cm de plus :
+\[\begin{aligned}
+t&=\frac{10\times8}{16}\\
+&=5
+\end{aligned}\]
+Le plant atteint 62 cm vers le 35\ieme{} jour.
+\fi
+
+\end{document}
