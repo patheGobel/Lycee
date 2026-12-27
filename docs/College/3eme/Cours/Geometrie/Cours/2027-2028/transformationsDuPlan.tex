@@ -1,0 +1,612 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Figures de géométrie : droites parallèles et points
+\tikzset{para/.style={thick,myred}}
+\newcommand{\points}[1]{\foreach \p in {#1} {\draw[thick,fill=white] (\p) circle (1.6pt);}}
+
+% Vecteurs : \V{AB} et style des flèches
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.8mm]},line width=1.2pt}}
+
+% Coordonnées d'un vecteur : \co{x}{y}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+
+% Degrés, axes de symétrie, triangles (départ, étape, arrivée)
+\newcommand{\D}{^\circ}
+\tikzset{axe/.style={line width=1.1pt,myorange}}
+\newcommand{\trib}[3]{\draw[thick,myblue,fill=myblue!15] #1 -- #2 -- #3 -- cycle;}
+\newcommand{\trig}[3]{\draw[thick,gray,fill=gray!12,densely dashed] #1 -- #2 -- #3 -- cycle;}
+\newcommand{\trir}[3]{\draw[thick,myred,fill=myred!15] #1 -- #2 -- #3 -- cycle;}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Transformations du plan}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Transformations du plan}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 6 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Reconnaître la transformation résultant de deux symétries orthogonales successives. \hfill (II)
+    \item Reconnaître la transformation résultant de deux translations successives. \hfill (III)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. RAPPELS
+%=========================================================
+\partie{I}{Rappels sur les transformations du plan}
+
+\needspace{17\baselineskip}
+\begin{activite}{1) Activité}
+Pour chaque figure, le triangle rouge est l'image du triangle bleu. Donne le nom de la transformation.
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+\begin{scope}
+    \trib{(-2.6,0.3)}{(-0.9,0.6)}{(-2.2,2.3)} \trir{(2.6,0.3)}{(0.9,0.6)}{(2.2,2.3)} \draw[axe] (0,-0.6) -- (0,3) node[above] {$(D)$};
+    \node at (0,-1.4) {Figure 1};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+    \trib{(-2,1.7)}{(-0.4,2)}{(-1.6,3)} \trir{(0.6,0)}{(2.2,0.3)}{(1,1.3)} \draw[vec,mygreen] (-0.4,2) -- (2.2,0.3) node[midway,above right] {$\vec{u}$};
+    \node at (0,-1.4) {Figure 2};
+\end{scope}
+\begin{scope}[xshift=12.8cm]
+    \trib{(-2,0.2)}{(-0.5,0.3)}{(-1.8,1.5)} \trir{(2,2.4)}{(0.5,2.3)}{(1.8,1.1)} \coordinate (O) at (0,1.3); \fill (O) circle (2.4pt) node[above] {$O$};
+    \draw[dashed] (-2,0.2) -- (2,2.4);
+    \node at (0,-1.4) {Figure 3};
+\end{scope}
+\begin{scope}[xshift=18.6cm]
+    \coordinate (O) at (-1,0);
+    \trib{($(O)+(0:1.6)$)}{($(O)+(0:3)$)}{($(O)+(25:2.6)$)} \trir{($(O)+(70:1.6)$)}{($(O)+(70:3)$)}{($(O)+(95:2.6)$)}
+    \fill (O) circle (2.4pt) node[below left] {$O$}; \draw[dashed] (O) -- ($(O)+(0:1.6)$) (O) -- ($(O)+(70:1.6)$); \draw[->,mygreen,thick] ($(O)+(0:0.9)$) arc (0:70:0.9); \node[mygreen] at ($(O)+(35:1.35)$) {\small $70\D$};
+    \node at (0.2,-1.4) {Figure 4};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{itemize}
+    \item \textbf{Figure 1 :} symétrie orthogonale (ou axiale) d'axe $(D)$.
+    \item \textbf{Figure 2 :} translation de vecteur $\vec{u}$.
+    \item \textbf{Figure 3 :} symétrie centrale de centre $O$.
+    \item \textbf{Figure 4 :} rotation de centre $O$ et d'angle $70\D$.
+\end{itemize}
+\end{correction}
+
+\needspace{16\baselineskip}
+\begin{retenir}[2) À savoir]
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|>{\bfseries}l|c|}
+\hline\tete
+Transformation & \textbf{$M'$ est l'image de $M$ signifie que} \\ \hline
+Symétrie d'axe $(D)$ : $S_{(D)}$ & $(D)$ est la médiatrice de $[MM']$ (si $M \notin (D)$) \\ \hline
+Symétrie de centre $O$ : $S_O$ & $O$ est le milieu de $[MM']$ \\ \hline
+Translation de vecteur $\vec{u}$ : $t_{\vec{u}}$ & $\V{MM'} = \vec{u}$ \\ \hline
+Rotation de centre $O$, d'angle $\alpha$ & $OM = OM'$ et $\widehat{MOM'} = \alpha$, dans un sens donné \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item Un point situé \textbf{sur l'axe} d'une symétrie orthogonale est sa propre image.
+    \item Ces transformations conservent les longueurs, les angles, les aires, l'alignement et le parallélisme.
+    \item La symétrie centrale de centre $O$ est aussi la rotation de centre $O$ et d'angle $180\D$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[3) Transformations successives]
+Appliquer \textbf{successivement} deux transformations, c'est appliquer la première à une figure, puis appliquer la seconde à \textbf{l'image obtenue}. On cherche ensuite une \textbf{seule} transformation qui fait passer directement de la première figure à la dernière.
+\end{retenir}
+
+%=========================================================
+%    II. DEUX SYMÉTRIES ORTHOGONALES
+%=========================================================
+\partie{II}{Deux symétries orthogonales successives}
+\souspartie{A}{Axes parallèles}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Trace deux droites parallèles $(D_1)$ et $(D_2)$ distantes de $3$ cm, puis un triangle $ABC$.
+    \item Construis le triangle $A_1B_1C_1$, image de $ABC$ par $S_{(D_1)}$, puis le triangle $A'B'C'$, image de $A_1B_1C_1$ par $S_{(D_2)}$.
+    \item Compare les vecteurs $\V{AA'}$, $\V{BB'}$ et $\V{CC'}$. Quelle transformation permet de passer directement de $ABC$ à $A'B'C'$ ?
+    \item Compare la longueur $AA'$ et la distance des deux droites.
+\end{enumerate}
+\end{activite}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}
+    \coordinate (A) at (-2.6,0.3); \coordinate (B) at (-0.6,0.6); \coordinate (C) at (-1.9,2.1);
+    \coordinate (A1) at (2.6,0.3); \coordinate (B1) at (0.6,0.6); \coordinate (C1) at (1.9,2.1);
+    \coordinate (A') at (3.4,0.3); \coordinate (B') at (5.4,0.6); \coordinate (C') at (4.1,2.1);
+    \trib{(A)}{(B)}{(C)} \trig{(A1)}{(B1)}{(C1)} \trir{(A')}{(B')}{(C')}
+    \draw[axe] (0,-1.1) -- (0,3) node[above] {$(D_1)$}; \draw[axe] (3,-1.1) -- (3,3) node[above] {$(D_2)$};
+    \draw[<->] (0,-0.9) -- (3,-0.9) node[midway,below] {\small $3$ cm}; \draw[vec,myviolet] (C) -- (C');
+    \node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$}; \node[below] at (A1) {$A_1$}; \node[below] at (B1) {$B_1$}; \node[above] at (C1) {$C_1$}; \node[below] at (A') {$A'$}; \node[right] at (B') {$B'$}; \node[above] at (C') {$C'$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item On constate que $\V{AA'} = \V{BB'} = \V{CC'}$. C'est une \textbf{translation}.
+    \item On mesure $AA' = 6$ cm : c'est le \textbf{double} de la distance des deux droites.
+\end{enumerate}
+\end{correction}
+
+\needspace{14\baselineskip}
+\begin{retenir}[2) Propriété]
+\begin{minipage}{0.6\linewidth}
+Deux symétries orthogonales successives d'axes \textbf{parallèles} $(D_1)$, puis $(D_2)$, reviennent à une \textbf{translation}.
+
+\smallskip
+Si une perpendiculaire commune coupe $(D_1)$ en $I$ et $(D_2)$ en $J$, le vecteur de la translation est $\mathbf{2}\V{IJ}$ :
+\begin{itemize}
+    \item direction : perpendiculaire aux axes ;
+    \item sens : de $(D_1)$ vers $(D_2)$ ;
+    \item longueur : $2$ fois la distance des axes.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \draw[axe] (0,-1) -- (0,2.2) node[above] {$(D_1)$}; \draw[axe] (2,-1) -- (2,2.2) node[above] {$(D_2)$};
+    \draw[vec,mygreen] (0,1) -- (2,1) node[midway,above] {$\V{IJ}$}; \draw[vec,myviolet] (0,-0.3) -- (4,-0.3) node[pos=0.78,below] {$2\V{IJ}$};
+    \node[left] at (0,1) {$I$}; \node[right] at (2,1) {$J$};
+\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\needspace{13\baselineskip}
+\noindent \textbf{Démonstration :} soit $M$ un point, $M_1$ son image par $S_{(D_1)}$ et $M'$ l'image de $M_1$ par $S_{(D_2)}$. La droite $(MM_1)$ coupe $(D_1)$ en $I$ et $(D_2)$ en $J$. $I$ est le milieu de $[MM_1]$ et $J$ est le milieu de $[M_1M']$, donc $\V{MM_1} = 2\V{IM_1}$ et $\V{M_1M'} = 2\V{M_1J}$ :
+\[
+\begin{aligned}
+\V{MM'} &= \V{MM_1} + \V{M_1M'} \\
+  &= 2\V{IM_1} + 2\V{M_1J} \\
+  &= 2(\V{IM_1} + \V{M_1J}) \\
+  &= 2\V{IJ}
+\end{aligned}
+\]
+
+\begin{retenir}[Attention à l'ordre]
+Si on commence par $(D_2)$, puis $(D_1)$, on obtient la translation de vecteur $2\V{JI}$ : même direction et même longueur, mais \textbf{sens contraire}.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item $(D_1)$ et $(D_2)$ sont deux droites parallèles distantes de $4$ cm. Quelle transformation obtient-on en appliquant $S_{(D_1)}$, puis $S_{(D_2)}$ ? Précise ses éléments.
+    \item $A$ et $B$ sont deux points tels que $AB = 10$ cm. $(D_1)$ est la perpendiculaire à $(AB)$ passant par $A$. Où faut-il placer la droite $(D_2)$ pour que $S_{(D_1)}$, puis $S_{(D_2)}$, donnent la translation de vecteur $\V{AB}$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item Les axes sont parallèles : on obtient une \textbf{translation}. Son vecteur est perpendiculaire aux axes, dirigé de $(D_1)$ vers $(D_2)$, et sa longueur est $2 \times 4 = \mathbf{8}$ \textbf{cm}.
+    \needspace{8\baselineskip}
+    \item $(D_2)$ doit être parallèle à $(D_1)$. Elle coupe $(AB)$ en un point $J$ tel que :
+    \[
+    \begin{aligned}
+    2\V{AJ} = \V{AB} &\iff \V{AJ} = \dfrac{1}{2}\V{AB}
+    \end{aligned}
+    \]
+    $J$ est le milieu de $[AB]$. Donc $(D_2)$ est la \textbf{médiatrice} de $[AB]$, à $5$ cm de $(D_1)$.
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Axes perpendiculaires}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Trace deux droites $(D_1)$ et $(D_2)$ perpendiculaires en $O$, puis un triangle $ABC$.
+    \item Construis l'image $A_1B_1C_1$ de $ABC$ par $S_{(D_1)}$, puis l'image $A'B'C'$ de $A_1B_1C_1$ par $S_{(D_2)}$.
+    \item Que représente le point $O$ pour les segments $[AA']$, $[BB']$ et $[CC']$ ? Quelle transformation reconnais-tu ?
+\end{enumerate}
+\end{activite}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \coordinate (A) at (0.8,0.5); \coordinate (B) at (3,0.8); \coordinate (C) at (1.4,2.2);
+    \coordinate (A1) at (0.8,-0.5); \coordinate (B1) at (3,-0.8); \coordinate (C1) at (1.4,-2.2);
+    \coordinate (A') at (-0.8,-0.5); \coordinate (B') at (-3,-0.8); \coordinate (C') at (-1.4,-2.2);
+    \trib{(A)}{(B)}{(C)} \trig{(A1)}{(B1)}{(C1)} \trir{(A')}{(B')}{(C')}
+    \draw[dashed,myviolet] (B) -- (B') (C) -- (C');
+    \draw[axe] (-4,0) -- (4,0) node[right] {$(D_1)$}; \draw[axe] (0,-2.7) -- (0,2.7) node[above] {$(D_2)$}; \draw (0,0.22) -- (-0.22,0.22) -- (-0.22,0);
+    \fill (0,0) circle (2pt); \node[above left=3pt] at (0,0) {$O$};
+    \node[below right=-2pt] at (A) {\small $A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[above right=-2pt] at (A1) {\small $A_1$}; \node[right] at (B1) {$B_1$}; \node[below] at (C1) {$C_1$}; \node[above left=-2pt] at (A') {\small $A'$}; \node[left] at (B') {$B'$}; \node[below] at (C') {$C'$};
+\end{tikzpicture}
+\end{center}
+\textbf{3.} $O$ est le \textbf{milieu} de $[AA']$, de $[BB']$ et de $[CC']$. C'est la \textbf{symétrie centrale} de centre $O$.
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+Deux symétries orthogonales successives d'axes \textbf{perpendiculaires} en $O$ reviennent à la \textbf{symétrie centrale} de centre $O$. Dans ce cas, l'ordre des deux symétries \textbf{n'a pas d'importance}.
+\end{retenir}
+
+\noindent \textbf{Démonstration :} on prend $(D_1)$ comme axe des abscisses et $(D_2)$ comme axe des ordonnées. Le point $M(x\,;\,y)$ a pour image $M_1(x\,;\,-y)$ par $S_{(D_1)}$, puis $M_1$ a pour image $M'(-x\,;\,-y)$ par $S_{(D_2)}$. Les coordonnées de $\V{OM}$ et de $\V{OM'}$ sont opposées, donc $\V{OM'} = -\V{OM}$ : $O$ est le milieu de $[MM']$.
+
+\needspace{13\baselineskip}
+\begin{exercice}{3) Exercice d'application}
+\begin{minipage}{0.6\linewidth}
+$ABCD$ est un rectangle de centre $O$. $(D_1)$ est la médiatrice de $[AB]$ et $(D_2)$ est la médiatrice de $[BC]$.
+\begin{enumerate}
+    \item Quelle est l'image de $A$ par $S_{(D_1)}$, puis par $S_{(D_2)}$ ? Même question pour $B$.
+    \item Quelle transformation obtient-on en appliquant $S_{(D_1)}$, puis $S_{(D_2)}$ ? Justifie.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+    \draw[thick] (-2,-1.2) rectangle (2,1.2); \draw[axe] (0,-1.8) -- (0,1.8) node[above] {$(D_1)$}; \draw[axe] (-2.6,0) -- (2.6,0) node[right] {$(D_2)$};
+    \fill (0,0) circle (2pt) node[above right] {$O$};
+    \node[below left] at (-2,-1.2) {$A$}; \node[below right] at (2,-1.2) {$B$}; \node[above right] at (2,1.2) {$C$}; \node[above left] at (-2,1.2) {$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item L'image de $A$ par $S_{(D_1)}$ est $B$, puis l'image de $B$ par $S_{(D_2)}$ est $C$ : on passe de $A$ à $C$.\\
+    L'image de $B$ par $S_{(D_1)}$ est $A$, puis l'image de $A$ par $S_{(D_2)}$ est $D$ : on passe de $B$ à $D$.
+    \item $(D_1) \perp (AB)$, $(D_2) \perp (BC)$ et $(AB) \perp (BC)$, donc $(D_1)$ et $(D_2)$ sont \textbf{perpendiculaires}. Elles se coupent en $O$. On obtient la \textbf{symétrie centrale de centre} $O$.\\
+    \textit{Vérification :} $O$ est bien le milieu de $[AC]$ et de $[BD]$.
+\end{enumerate}
+\end{correction}
+
+\souspartie{C}{Axes sécants}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Trace deux droites $(D_1)$ et $(D_2)$ sécantes en $O$ qui forment un angle de $40\D$, puis un triangle $ABC$.
+    \item Construis l'image $A_1B_1C_1$ de $ABC$ par $S_{(D_1)}$, puis l'image $A'B'C'$ de $A_1B_1C_1$ par $S_{(D_2)}$.
+    \item Compare $OA$ et $OA'$. Mesure $\widehat{AOA'}$ et $\widehat{BOB'}$. Quelle transformation reconnais-tu ?
+\end{enumerate}
+\end{activite}
+
+\needspace{20\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (-35:2.2); \coordinate (B) at (-28:4.4); \coordinate (C) at (-8:3.6);
+    \coordinate (A1) at (35:2.2); \coordinate (B1) at (28:4.4); \coordinate (C1) at (8:3.6);
+    \coordinate (A') at (45:2.2); \coordinate (B') at (52:4.4); \coordinate (C') at (72:3.6);
+    \trib{(A)}{(B)}{(C)} \trig{(A1)}{(B1)}{(C1)} \trir{(A')}{(B')}{(C')}
+    \draw[axe] (180:1) -- (0:5.2) node[right] {$(D_1)$}; \draw[axe] (220:1) -- (40:5.2) node[right] {$(D_2)$};
+    \draw[dashed,myviolet] (O) -- (A) (O) -- (A'); \draw[->,thick,myviolet] (-35:1.3) arc (-35:45:1.3); \node[myviolet] at (-14:1.75) {\small $80\D$};
+    \draw[thick] (0:0.75) arc (0:40:0.75); \node at (17:1.02) {\scriptsize $40\D$};
+    \fill (O) circle (2pt) node[above left] {$O$};
+    \node[below] at (A) {$A$}; \node[right] at (B) {$B$}; \node[below right=-1pt] at (C) {$C$}; \node[right] at (B1) {$B_1$}; \node[above right=-1pt] at (C1) {$C_1$}; \node[below=2pt] at (A1) {\small $A_1$}; \node[above left=-1pt] at (A') {$A'$}; \node[above right] at (B') {$B'$}; \node[above] at (C') {$C'$};
+\end{tikzpicture}
+\end{center}
+\textbf{3.} $OA = OA'$ et on mesure $\widehat{AOA'} = \widehat{BOB'} = 80\D$, soit $2 \times 40\D$. C'est une \textbf{rotation} de centre $O$ et d'angle $80\D$.
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+Deux symétries orthogonales successives d'axes $(D_1)$, puis $(D_2)$, \textbf{sécants en} $O$, reviennent à une \textbf{rotation} :
+\begin{itemize}
+    \item son centre est $O$, le point d'intersection des axes ;
+    \item son angle est \textbf{le double} de l'angle (aigu ou droit) formé par les deux droites ;
+    \item on tourne \textbf{de} $(D_1)$ \textbf{vers} $(D_2)$ en balayant cet angle.
+\end{itemize}
+\textbf{Remarque :} si les axes sont perpendiculaires, l'angle est $2 \times 90\D = 180\D$. On retrouve la symétrie centrale.
+\end{retenir}
+
+\needspace{13\baselineskip}
+\begin{retenir}[Bilan : reconnaître la transformation]
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline\tete
+\textbf{Position des axes} & \textbf{Transformation obtenue} & \textbf{Éléments} \\ \hline
+parallèles & translation & vecteur $2\V{IJ}$ \\ \hline
+perpendiculaires en $O$ & symétrie centrale & centre $O$ \\ \hline
+sécants en $O$, angle $\alpha$ & rotation & centre $O$, angle $2\alpha$ \\ \hline
+confondus & aucune modification & chaque point est sa propre image \\ \hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+\needspace{20\baselineskip}
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Dans chaque cas, reconnais la transformation obtenue avec $S_{(D_1)}$, puis $S_{(D_2)}$ :
+\begin{enumerate}
+    \item $(D_1)$ et $(D_2)$ sont sécantes en $K$ et forment un angle de $30\D$ ;
+    \item $(D_1)$ et $(D_2)$ sont parallèles et distantes de $1{,}5$ cm ;
+    \item $(D_1)$ et $(D_2)$ sont perpendiculaires en $L$.
+\end{enumerate}
+\begin{minipage}{0.6\linewidth}
+\textbf{Exercice 2 :} $ABC$ est un triangle équilatéral de centre $O$. $(D_1)$ est la médiatrice de $[BC]$ et $(D_2)$ est la médiatrice de $[AC]$.
+\begin{enumerate}
+    \item Trouve les images de $A$, $B$ et $C$ par $S_{(D_1)}$, puis $S_{(D_2)}$.
+    \item On sait que $(D_1)$ et $(D_2)$ forment un angle de $60\D$. Quelle transformation obtient-on ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+    \coordinate (A) at (90:2); \coordinate (B) at (210:2); \coordinate (C) at (330:2);
+    \draw[thick] (A) -- (B) -- (C) -- cycle; \draw[axe] (90:2.7) node[right] {$(D_1)$} -- (270:1.6); \draw[axe] (210:2.6) -- (30:1.9) node[right] {$(D_2)$};
+    \fill (0,0) circle (2pt); \node[below right=1pt] at (0,0) {$O$}; \node[left] at (A) {$A$}; \node[below=2pt] at (B) {$B$}; \node[below right] at (C) {$C$};
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\begin{enumerate}
+    \item Axes sécants : \textbf{rotation} de centre $K$ et d'angle $2 \times 30\D = \mathbf{60\D}$, dans le sens de $(D_1)$ vers $(D_2)$.
+    \item Axes parallèles : \textbf{translation}. Le vecteur est perpendiculaire aux axes, dirigé de $(D_1)$ vers $(D_2)$, de longueur $2 \times 1{,}5 = \mathbf{3}$ \textbf{cm}.
+    \item Axes perpendiculaires : \textbf{symétrie centrale} de centre $L$.
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\textbf{Exercice 2 :}
+\begin{enumerate}
+    \item $(D_1)$ passe par $A$ et $(D_2)$ passe par $B$, car dans un triangle équilatéral chaque médiatrice passe par un sommet.
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|}
+    \hline\tete
+    Point de départ & $A$ & $B$ & $C$ \\ \hline
+    Image par $S_{(D_1)}$ & $A$ & $C$ & $B$ \\ \hline
+    Puis image par $S_{(D_2)}$ & $C$ & $A$ & $B$ \\ \hline
+    \end{tabular}
+    \end{center}
+    On passe de $A$ à $C$, de $B$ à $A$ et de $C$ à $B$.
+    \item Les axes sont sécants en $O$. On obtient la \textbf{rotation} de centre $O$ et d'angle $2 \times 60\D = \mathbf{120\D}$, dans le sens qui amène $A$ sur $C$.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. DEUX TRANSLATIONS
+%=========================================================
+\partie{III}{Deux translations successives}
+
+\needspace{18\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.5\linewidth}
+On donne le triangle $ABC$ et les vecteurs $\vec{u}$ et $\vec{v}$.
+\begin{enumerate}
+    \item Construis l'image $A_1B_1C_1$ de $ABC$ par la translation de vecteur $\vec{u}$, puis l'image $A'B'C'$ de $A_1B_1C_1$ par la translation de vecteur $\vec{v}$.
+    \item Compare $\V{AA'}$, $\V{BB'}$ et $\V{CC'}$.
+    \item Quelle transformation permet de passer directement de $ABC$ à $A'B'C'$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.6]
+    \draw[gray!35] (0,0) grid (12,8);
+    \trib{(1,1)}{(4,1)}{(2,3)} \node[below left=-1pt] at (1,1) {$A$}; \node[below right=-1pt] at (4,1) {$B$}; \node[above] at (2,3) {$C$};
+    \draw[vec,mygreen] (1,6) -- (6,7) node[midway,above] {$\vec{u}$}; \draw[vec,myorange] (9,7) -- (11,4) node[midway,right] {$\vec{v}$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\needspace{16\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+    \draw[gray!35] (0,-2) grid (13,5);
+    \coordinate (A) at (1,1); \coordinate (B) at (4,1); \coordinate (C) at (2,3); \coordinate (A1) at (6,2); \coordinate (B1) at (9,2); \coordinate (C1) at (7,4); \coordinate (A') at (8,-1); \coordinate (B') at (11,-1); \coordinate (C') at (9,1);
+    \trib{(A)}{(B)}{(C)} \trig{(A1)}{(B1)}{(C1)} \trir{(A')}{(B')}{(C')}
+    \draw[vec,mygreen] (A) -- (A1) node[pos=0.55,above] {$\vec{u}$}; \draw[vec,myorange] (A1) -- (A') node[midway,right] {$\vec{v}$}; \draw[vec,myviolet] (A) -- (A') node[midway,below,sloped] {$\vec{u}+\vec{v}$};
+    \node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$}; \node[above left=-1pt] at (A1) {$A_1$}; \node[right] at (B1) {$B_1$}; \node[above] at (C1) {$C_1$}; \node[below] at (A') {$A'$}; \node[below] at (B') {$B'$}; \node[right] at (C') {$C'$};
+\end{tikzpicture}
+\end{center}
+\textbf{2.} et \textbf{3.} On constate que $\V{AA'} = \V{BB'} = \V{CC'}$. C'est une \textbf{translation}. D'après la relation de Chasles, son vecteur est $\V{AA'} = \V{AA_1} + \V{A_1A'} = \vec{u} + \vec{v}$.
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+La translation de vecteur $\vec{u}$ suivie de la translation de vecteur $\vec{v}$ revient à la \textbf{translation de vecteur} $\vec{u} + \vec{v}$.
+\begin{itemize}
+    \item L'ordre \textbf{n'a pas d'importance}, car $\vec{u} + \vec{v} = \vec{v} + \vec{u}$.
+    \item Si $\vec{v} = -\vec{u}$, la somme est $\vec{0}$ : chaque point revient à sa place.
+\end{itemize}
+\end{retenir}
+
+\noindent \textbf{Démonstration :} soit $M_1$ l'image de $M$ par $t_{\vec{u}}$ et $M'$ l'image de $M_1$ par $t_{\vec{v}}$. On a $\V{MM_1} = \vec{u}$ et $\V{M_1M'} = \vec{v}$ :
+\[
+\begin{aligned}
+\V{MM'} &= \V{MM_1} + \V{M_1M'} \\
+  &= \vec{u} + \vec{v}
+\end{aligned}
+\]
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} $ABCD$ est un parallélogramme. Reconnais la transformation obtenue en appliquant successivement les translations de vecteurs :
+\begin{center}
+a) $\V{AB}$, puis $\V{BC}$ \qquad ; \qquad b) $\V{AB}$, puis $\V{AD}$ \qquad ; \qquad c) $\V{AB}$, puis $\V{CD}$.
+\end{center}
+\textbf{Exercice 2 :} Dans un repère orthonormal, on donne $\vec{u}\co{3}{-1}$, $\vec{v}\co{-1}{4}$ et $M(2\,;\,1)$.
+\begin{enumerate}
+    \item Calcule les coordonnées de $M_1$, image de $M$ par $t_{\vec{u}}$, puis celles de $M'$, image de $M_1$ par $t_{\vec{v}}$.
+    \item Calcule les coordonnées de $\vec{u} + \vec{v}$ et retrouve celles de $M'$.
+\end{enumerate}
+\textbf{Exercice 3 :} $(D_1)$, $(D_2)$ et $(D_3)$ sont trois droites parallèles, placées dans cet ordre. La distance de $(D_1)$ et $(D_2)$ est $2$ cm ; celle de $(D_2)$ et $(D_3)$ est $3$ cm. On applique $S_{(D_1)}$, $S_{(D_2)}$, $S_{(D_2)}$, puis $S_{(D_3)}$. Quelle transformation obtient-on ?
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :} On calcule la somme des deux vecteurs :
+\begin{itemize}
+    \item a) $\V{AB} + \V{BC} = \V{AC}$ : c'est la \textbf{translation de vecteur} $\V{AC}$.
+    \item b) $\V{AD} = \V{BC}$, donc $\V{AB} + \V{AD} = \V{AB} + \V{BC} = \V{AC}$ : c'est encore la \textbf{translation de vecteur} $\V{AC}$.
+    \item c) $\V{CD} = \V{BA}$, donc $\V{AB} + \V{CD} = \V{AB} + \V{BA} = \vec{0}$ : \textbf{chaque point est sa propre image}.
+\end{itemize}
+
+\needspace{10\baselineskip}
+\textbf{Exercice 2 :}
+\begin{enumerate}
+    \item $M_1(2 + 3\,;\,1 - 1)$, soit $M_1(5\,;\,0)$ \quad ; \quad $M'(5 - 1\,;\,0 + 4)$, soit $\mathbf{M'(4\,;\,4)}$.
+    \item $(\vec{u} + \vec{v})\co{3 - 1}{-1 + 4}$, soit $\co{2}{3}$. On retrouve $M'(2 + 2\,;\,1 + 3)$, soit $M'(4\,;\,4)$.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\textbf{Exercice 3 :} On regroupe les symétries deux par deux :
+\begin{itemize}
+    \item $S_{(D_1)}$, puis $S_{(D_2)}$ : translation de longueur $2 \times 2 = 4$ cm, dirigée de $(D_1)$ vers $(D_2)$ ;
+    \item $S_{(D_2)}$, puis $S_{(D_3)}$ : translation de longueur $2 \times 3 = 6$ cm, dirigée de $(D_2)$ vers $(D_3)$.
+\end{itemize}
+Les deux vecteurs ont la même direction et le même sens. On obtient une \textbf{translation} de longueur $4 + 6 = \mathbf{10}$ \textbf{cm}, perpendiculaire aux droites, dirigée de $(D_1)$ vers $(D_3)$.
+\end{correction}
+
+\end{document}
