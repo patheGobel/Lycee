@@ -1,0 +1,739 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{propriete}[1][Propriété]{colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=#1}
+\newtcolorbox{methode}{colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Factorisation des polynômes}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin du chapitre, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item diviser \( P(x) \) par \( x-a \) lorsque \( P(a)=0 \) ;
+  \item diviser \( P(x) \) par \( x-a \), puis le quotient \( Q(x) \) par \( x-b \),
+        lorsque \( P(a)=0 \) et \( P(b)=0 \) ;
+  \item factoriser un polynôme ;
+  \item étudier le signe d'un polynôme ;
+  \item étudier le signe d'une fonction rationnelle.
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Développer, réduire, identités remarquables.
+  \item Équations du second degré ; signe de \( ax+b \).
+\end{itemize}
+
+\section*{Durée et supports didactiques}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Durée : 7 heures.
+  \item Collection Hachette classiques, \( 1^{\text{ère}} \) \( A_1 \) et \( B \) ;
+        CIAM littéraire, \( 1^{\text{ère}} \).
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Séance} & \textbf{Contenu} \\ \hline
+1 h & Activité et rappels sur le second degré \\ \hline
+2 h & Division par \( x-a \) : trois méthodes \\ \hline
+1 h & Division par \( x-a \), puis par \( x-b \) ; factorisation \\ \hline
+1 h & Signe d'un polynôme et inéquations \\ \hline
+1 h & Signe d'une fonction rationnelle \\ \hline
+1 h & Exercices de renforcement \\ \hline
+\end{tabular}
+\end{center}
+
+\section*{Activité d'introduction}
+On donne \( P(x) = x^3-2x^2-5x+6 \).
+\begin{enumerate}
+  \item Calculer \( P(-2) \).
+  \item Développer et réduire \( (x+2)(x^2-4x+3) \). Que remarque-t-on ?
+  \item Laquelle des deux écritures de \( P(x) \) permet de résoudre facilement
+        l'équation \( P(x)=0 \) ?
+\end{enumerate}
+
+\newpage
+%=========================================================
+\partie{I. Rappels sur le second degré}
+%=========================================================
+
+\souspartie{1. Factoriser \( ax^2+bx+c \)}
+On calcule le discriminant \( \Delta = b^2-4ac \).
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Discriminant} & \textbf{Racines} & \textbf{Factorisation} \\ \hline
+\( \Delta<0 \) & aucune racine réelle & pas de factorisation dans \( \R \) \\ \hline
+\( \Delta=0 \) & \( x_0=-\dfrac{b}{2a} \) & \( a(x-x_0)^2 \) \\[4pt] \hline
+\( \Delta>0 \) & \( x_1=\dfrac{-b-\sqrt{\Delta}}{2a} \) \ et \
+  \( x_2=\dfrac{-b+\sqrt{\Delta}}{2a} \) & \( a(x-x_1)(x-x_2) \) \\[4pt] \hline
+\end{tabular}
+\end{center}
+
+\exemple Factorisons si possible chaque trinôme.
+\begin{itemize}[label=$\bullet$]
+  \item \( f(x)=x^2-2x+3 \) : \( \Delta=(-2)^2-4\times1\times3=-8<0 \).
+        On ne peut pas factoriser \( f(x) \).
+  \item \( g(x)=-9x^2+6x-1 \) : \( \Delta=6^2-4\times(-9)\times(-1)=0 \) et
+        \( x_0=-\frac{6}{-18}=\frac13 \).
+        Donc \( g(x)=-9\left(x-\frac13\right)^2 \).
+  \item \( h(x)=x^2-x-6 \) : \( \Delta=(-1)^2-4\times1\times(-6)=25 \),
+        \( x_1=\frac{1-5}{2}=-2 \) et \( x_2=\frac{1+5}{2}=3 \).
+        Donc \( h(x)=(x+2)(x-3) \).
+\end{itemize}
+
+\souspartie{2. Signe de \( ax^2+bx+c \)}
+\begin{propriete}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Si \( \Delta<0 \) : le trinôme est toujours du signe de \( a \).
+  \item Si \( \Delta=0 \) : il est du signe de \( a \) et s'annule en \( x_0 \).
+  \item Si \( \Delta>0 \) : il est du signe de \( a \) \textbf{à l'extérieur} des racines
+        et du signe contraire \textbf{entre} les racines.
+\end{itemize}
+\end{propriete}
+
+Pour \( \Delta>0 \), avec \( x_1<x_2 \) :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3,espcl=3.4]{$x$/.7,$ax^2+bx+c$/.8}{$-\infty$,$x_1$,$x_2$,$+\infty$}
+\tkzTabLine{,\signe{a},z,\signe{-a},z,\signe{a},}
+\end{tikzpicture}
+\end{center}
+
+\exemple
+\begin{itemize}[label=$\bullet$]
+  \item \( -x^2+x-2 \) : \( \Delta=1-8=-7<0 \) et \( a=-1<0 \).
+        Il est strictement négatif pour tout réel \( x \).
+  \item \( 9x^2-6x+1 \) : \( \Delta=36-36=0 \) et \( a=9>0 \).
+        Il est positif sur \( \R \) et s'annule en \( \frac13 \).
+  \item \( x^2-x-6 \) : \( \Delta=25>0 \), \( a=1>0 \), les racines sont \( -2 \) et \( 3 \).
+        Il est positif sur \( \mathopen]-\infty\,;-2] \cup [3\,;+\infty[ \) et négatif sur
+        \( [-2\,;3] \).
+\end{itemize}
+
+%=========================================================
+\partie{II. Diviser \( P(x) \) par \( x-a \) lorsque \( P(a)=0 \)}
+%=========================================================
+
+\souspartie{1. Racine d'un polynôme}
+\begin{propriete}[Définition et propriété]
+On dit que \( a \) est une \textbf{racine} de \( P(x) \) lorsque \( P(a)=0 \).
+
+Dans ce cas, \( P(x) \) est divisible par \( x-a \) : il existe un polynôme \( Q(x) \) tel que
+\[ P(x)=(x-a)\,Q(x). \]
+Le degré de \( Q(x) \) est égal au degré de \( P(x) \) moins 1.
+\end{propriete}
+
+\begin{attention}
+Si la racine est \( a=-2 \), on divise par \( x-(-2) \), c'est-à-dire par \( x+2 \).
+\end{attention}
+
+Pour trouver \( Q(x) \), on dispose de \textbf{trois méthodes}. Elles donnent le même résultat.
+
+\souspartie{2. Par la division euclidienne}
+\exemple Soit \( P(x)=x^3-2x^2-5x+6 \).
+
+\textbf{Vérifions que \( -2 \) est une racine :}
+\[
+\begin{aligned}
+P(-2) &= (-2)^3-2\times(-2)^2-5\times(-2)+6\\
+      &= -8-8+10+6\\
+      &= 0
+\end{aligned}
+\]
+\textbf{Divisons \( P(x) \) par \( x+2 \) :}
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{rrrr|l}
+x^3 & -2x^2 & -5x & +6 & x+2\\ \cline{5-5}
+-x^3 & -2x^2 & & & x^2-4x+3\\ \cline{1-2}
+0 & -4x^2 & -5x & +6 & \\
+ & +4x^2 & +8x & & \\ \cline{2-3}
+ & 0 & 3x & +6 & \\
+ & & -3x & -6 & \\ \cline{3-4}
+ & & 0 & 0 &
+\end{array}
+\]
+Le reste est nul, donc \( P(x)=(x+2)(x^2-4x+3) \).
+
+\souspartie{3. Par la méthode de Horner}
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On écrit les coefficients de \( P(x) \) dans l'ordre décroissant des puissances.
+  \item On descend le premier coefficient.
+  \item On multiplie par la racine \( a \), on écrit le résultat dans la colonne suivante,
+        puis on additionne. On recommence jusqu'au bout.
+  \item La dernière ligne donne les coefficients de \( Q(x) \).
+        Le dernier nombre est le reste : il doit être \textbf{0}.
+\end{enumerate}
+\end{methode}
+
+\exemple Reprenons \( P(x)=x^3-2x^2-5x+6 \) avec la racine \( -2 \).
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{r|rrrr}
+\text{Coefficients de } P(x) & 1 & -2 & -5 & 6\\
+\text{Racine : } -2 & \downarrow & -2 & 8 & -6\\ \hline
+\text{Coefficients de } Q(x) & 1 & -4 & 3 & \boxed{0}
+\end{array}
+\]
+Donc \( Q(x)=x^2-4x+3 \) et \( P(x)=(x+2)(x^2-4x+3) \).
+
+\begin{attention}
+S'il manque une puissance de \( x \), on écrit le coefficient \textbf{0}. Par exemple,
+pour \( x^3-7x+6 \), les coefficients sont \( 1\,;\;0\,;\;-7\,;\;6 \).
+\end{attention}
+
+\souspartie{4. Par identification}
+\exemple Soit \( P(x)=x^3-7x+6 \).
+
+\( P(1)=1-7+6=0 \), donc 1 est une racine de \( P(x) \).
+On cherche \( a \), \( b \) et \( c \) tels que \( P(x)=(x-1)(ax^2+bx+c) \). On développe :
+\[
+\begin{aligned}
+(x-1)(ax^2+bx+c) &= ax^3+bx^2+cx-ax^2-bx-c\\
+                 &= ax^3+(b-a)x^2+(c-b)x-c
+\end{aligned}
+\]
+On compare avec \( x^3+0x^2-7x+6 \) :
+\[
+\left\{
+\begin{aligned}
+a &= 1\\
+b-a &= 0\\
+c-b &= -7\\
+-c &= 6
+\end{aligned}
+\right.
+\qquad\text{donc}\qquad
+\left\{
+\begin{aligned}
+a &= 1\\
+b &= 1\\
+c &= -6
+\end{aligned}
+\right.
+\]
+Donc \( P(x)=(x-1)(x^2+x-6) \).
+
+\exerciceapp
+\begin{enumerate}
+  \item Retrouver le résultat de l'exemple 5 avec la méthode de Horner.
+  \item Soit \( P(x)=2x^3-3x^2-3x+2 \). Vérifier que 2 est une racine de \( P(x) \),
+        puis diviser \( P(x) \) par \( x-2 \) avec la méthode de son choix.
+\end{enumerate}
+
+%=========================================================
+\partie{III. Diviser par \( x-a \), puis par \( x-b \)}
+%=========================================================
+
+\begin{propriete}
+Si \( a \) et \( b \) sont deux racines \textbf{différentes} de \( P(x) \) et si
+\( P(x)=(x-a)\,Q(x) \), alors \( b \) est une racine de \( Q(x) \).
+
+On peut donc diviser \( Q(x) \) par \( x-b \), et on obtient :
+\[ P(x)=(x-a)(x-b)\,R(x). \]
+\end{propriete}
+
+\exemple Soit \( P(x)=x^4+x^3-7x^2-x+6 \).
+
+\textbf{Vérifions que 1 et 2 sont des racines :}
+\[
+\begin{aligned}
+P(1) &= 1+1-7-1+6 = 0\\
+P(2) &= 16+8-28-2+6 = 0
+\end{aligned}
+\]
+\textbf{Divisons \( P(x) \) par \( x-1 \), puis le quotient par \( x-2 \) :}
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{r|rrrrr}
+\text{Coefficients de } P(x) & 1 & 1 & -7 & -1 & 6\\
+\text{Racine : } 1 & \downarrow & 1 & 2 & -5 & -6\\ \hline
+\text{Coefficients de } Q(x) & 1 & 2 & -5 & -6 & \boxed{0}\\
+\text{Racine : } 2 & \downarrow & 2 & 8 & 6 & \\ \hline
+\text{Coefficients de } R(x) & 1 & 4 & 3 & \boxed{0} &
+\end{array}
+\]
+On obtient \( Q(x)=x^3+2x^2-5x-6 \) et \( R(x)=x^2+4x+3 \). Donc :
+\[ P(x)=(x-1)(x-2)(x^2+4x+3). \]
+
+\exerciceapp Soit \( P(x)=x^4-5x^3+5x^2+5x-6 \).
+\begin{enumerate}
+  \item Vérifier que \( P(1)=0 \) et \( P(-1)=0 \).
+  \item Diviser \( P(x) \) par \( x-1 \), puis le quotient obtenu par \( x+1 \).
+\end{enumerate}
+
+%=========================================================
+\partie{IV. Factoriser un polynôme}
+%=========================================================
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On regarde s'il y a un \textbf{facteur commun} ou une identité remarquable.
+  \item Sinon, on utilise une racine donnée, ou on cherche une \textbf{racine évidente}
+        en essayant \( 1\,;\,-1\,;\,2\,;\,-2 \).
+  \item On divise par \( x-a \) jusqu'à obtenir un quotient du second degré.
+  \item On factorise ce quotient avec le discriminant \( \Delta \).
+\end{enumerate}
+\end{methode}
+
+\exemple Terminons les factorisations commencées.
+\begin{itemize}[label=$\bullet$]
+  \item \( x^3-2x^2-5x+6=(x+2)(x^2-4x+3) \). Pour \( x^2-4x+3 \) : \( \Delta=4 \),
+        les racines sont 1 et 3. Donc
+        \[ x^3-2x^2-5x+6=(x+2)(x-1)(x-3). \]
+  \item \( x^3-7x+6=(x-1)(x^2+x-6) \). Pour \( x^2+x-6 \) : \( \Delta=25 \),
+        les racines sont \( -3 \) et 2. Donc
+        \[ x^3-7x+6=(x-1)(x-2)(x+3). \]
+  \item \( x^4+x^3-7x^2-x+6=(x-1)(x-2)(x^2+4x+3) \). Pour \( x^2+4x+3 \) : \( \Delta=4 \),
+        les racines sont \( -3 \) et \( -1 \). Donc
+        \[ x^4+x^3-7x^2-x+6=(x-1)(x-2)(x+1)(x+3). \]
+\end{itemize}
+
+\exemple Avec un facteur commun :
+\[
+\begin{aligned}
+x^3-4x &= x(x^2-4)\\
+       &= x(x-2)(x+2)
+\end{aligned}
+\]
+
+\exerciceapp Factoriser les polynômes suivants :
+\begin{enumerate}
+  \item \( A(x)=2x^3-3x^2-3x+2 \), en utilisant l'exercice d'application 1 ;
+  \item \( B(x)=x^3-3x^2-x+3 \), en cherchant une racine évidente.
+\end{enumerate}
+
+%=========================================================
+\partie{V. Signe d'un polynôme}
+%=========================================================
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On \textbf{factorise} le polynôme.
+  \item On place les racines dans l'ordre \textbf{croissant} dans un tableau de signes.
+  \item On écrit le signe de chaque facteur.
+  \item On applique la règle des signes, colonne par colonne.
+\end{enumerate}
+\end{methode}
+
+\exemple Soit \( P(x)=x^3-2x^2-5x+6 \). On sait que \( P(x)=(x+2)(x-1)(x-3) \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.6,espcl=2.6]
+ {$x$/.7,$x+2$/.7,$x-1$/.7,$x-3$/.7,$P(x)$/.8}{$-\infty$,$-2$,$1$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+\textbf{Résolution de \( P(x)<0 \) :} on lit les intervalles où \( P(x) \) est strictement négatif.
+\[ S=\;\mathopen]-\infty\,;-2[\;\cup\;]1\,;3[ \]
+
+\begin{attention}
+Avec \( < \) ou \( > \), on exclut les racines. Avec \( \leq \) ou \( \geq \), on les prend.
+\end{attention}
+
+\exerciceapp Soit \( P(x)=x^3-7x+6 \).
+\begin{enumerate}
+  \item Étudier le signe de \( P(x) \).
+  \item En déduire les solutions dans \( \R \) de l'inéquation \( P(x)\geq 0 \).
+\end{enumerate}
+
+%=========================================================
+\partie{VI. Signe d'une fonction rationnelle}
+%=========================================================
+
+\souspartie{1. Définition}
+\begin{propriete}[Définition]
+Une \textbf{fonction rationnelle} est le quotient de deux polynômes :
+\( f(x)=\frac{N(x)}{D(x)} \).
+
+Elle est définie lorsque \( D(x)\neq 0 \).
+\end{propriete}
+
+\souspartie{2. Étudier le signe}
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On factorise \( N(x) \) et \( D(x) \).
+  \item On cherche les \textbf{valeurs interdites} : les racines de \( D(x) \).
+  \item On fait un tableau avec le signe de \( N(x) \), de \( D(x) \), puis de \( f(x) \).
+        On met une \textbf{double barre} aux valeurs interdites.
+\end{enumerate}
+\end{methode}
+
+\exemple Soit \( f(x)=\frac{x^2-x-6}{x-1} \).
+
+La valeur interdite est 1. Les racines de \( x^2-x-6 \) sont \( -2 \) et 3.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.6,espcl=2.6]
+ {$x$/.7,$x^2-x-6$/.7,$x-1$/.7,$f(x)$/.8}{$-\infty$,$-2$,$1$,$3$,$+\infty$}
+\tkzTabLine{,+,z,-,t,-,z,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,z,+,d,-,z,+,}
+\end{tikzpicture}
+\end{center}
+\( f(x) \) est strictement positif sur \( \mathopen]-2\,;1[\;\cup\;]3\,;+\infty[ \) et strictement
+négatif sur \( \mathopen]-\infty\,;-2[\;\cup\;]1\,;3[ \).
+
+\exemple Soit \( f(x)=\frac{x^3-2x^2-5x+6}{x^3-7x+6} \).
+
+D'après la partie IV : \( f(x)=\frac{(x+2)(x-1)(x-3)}{(x-1)(x-2)(x+3)} \).
+Les valeurs interdites sont \( -3 \), 1 et 2.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3.4,espcl=2.1]
+ {$x$/.7,$x^3-2x^2-5x+6$/.7,$x^3-7x+6$/.7,$f(x)$/.8}
+ {$-\infty$,$-3$,$-2$,$1$,$2$,$3$,$+\infty$}
+\tkzTabLine{,-,t,-,z,+,z,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,t,+,z,-,z,+,t,+,}
+\tkzTabLine{,+,d,-,z,+,d,+,d,-,z,+,}
+\end{tikzpicture}
+\end{center}
+\begin{attention}
+On peut simplifier par \( x-1 \), mais 1 reste une \textbf{valeur interdite}, car le
+dénominateur de départ s'annule en 1.
+\end{attention}
+
+\exerciceapp Soit \( f(x)=\frac{x^2-4}{x^2-4x+3} \).
+\begin{enumerate}
+  \item Déterminer les valeurs interdites.
+  \item Étudier le signe de \( f(x) \).
+  \item Résoudre dans \( \R \) l'inéquation \( f(x)\leq 0 \).
+\end{enumerate}
+
+\begin{bilan}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Si \( P(a)=0 \), alors \( P(x)=(x-a)\,Q(x) \).
+  \item Pour trouver \( Q(x) \) : division euclidienne, Horner ou identification.
+  \item Pour étudier un signe, on \textbf{factorise d'abord}, puis on fait un tableau.
+  \item Pour une fonction rationnelle, on met une double barre aux valeurs interdites.
+\end{itemize}
+\end{bilan}
+
+\newpage
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice Soit \( P(x)=x^3-6x^2+11x-6 \).
+\begin{enumerate}
+  \item Vérifier que 1 est une racine de \( P(x) \).
+  \item Factoriser \( P(x) \).
+  \item Étudier le signe de \( P(x) \) et résoudre \( P(x)>0 \).
+\end{enumerate}
+
+\exercice Soit \( P(x)=x^4-2x^3-13x^2+14x+24 \).
+\begin{enumerate}
+  \item Calculer \( P(-1) \) et \( P(2) \).
+  \item Diviser \( P(x) \) par \( x+1 \), puis le quotient par \( x-2 \).
+  \item Factoriser \( P(x) \), puis résoudre \( P(x)\leq 0 \).
+\end{enumerate}
+
+\exercice Soit \( f(x)=\frac{x^3-6x^2+11x-6}{x^2-4} \).
+\begin{enumerate}
+  \item Déterminer les valeurs interdites.
+  \item En utilisant l'exercice 1, étudier le signe de \( f(x) \).
+  \item Résoudre \( f(x)\geq 0 \).
+\end{enumerate}
+
+\exercice Une coopérative fabrique \( x \) centaines de savons par mois, avec
+\( 0\leq x\leq 8 \). Son bénéfice, en dizaines de milliers de francs, est
+\( B(x)=-x^3+5x^2+4x-20 \).
+\begin{enumerate}
+  \item Calculer \( B(0) \). Interpréter le résultat.
+  \item Vérifier que \( B(2)=0 \), puis montrer que \( B(x)=(x-2)(-x^2+3x+10) \).
+  \item Étudier le signe de \( B(x) \) sur \( [0\,;8] \).
+  \item Combien de savons faut-il fabriquer pour que le bénéfice soit strictement positif ?
+\end{enumerate}
+
+%=========================================================
+% CORRIGÉ : supprimer d'ici jusqu'à \end{document}
+% (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\setlength{\jot}{3pt}
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé (version professeur)}}}
+\end{center}
+
+\souspartie{Activité d'introduction}
+\begin{enumerate}
+  \item \( P(-2)=-8-8+10+6=0 \).
+  \item On développe :
+\[
+\begin{aligned}
+(x+2)(x^2-4x+3) &= x^3-4x^2+3x+2x^2-8x+6\\
+                &= x^3-2x^2-5x+6
+\end{aligned}
+\]
+        On retrouve \( P(x) \).
+  \item L'écriture factorisée : un produit est nul lorsque l'un des facteurs est nul.
+\end{enumerate}
+
+\souspartie{Exercice d'application 1}
+\begin{enumerate}
+  \item Avec la racine 1 :
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{r|rrrr}
+ & 1 & 0 & -7 & 6\\
+1 & \downarrow & 1 & 1 & -6\\ \hline
+ & 1 & 1 & -6 & \boxed{0}
+\end{array}
+\]
+        On retrouve \( x^3-7x+6=(x-1)(x^2+x-6) \).
+  \item \( P(2)=16-12-6+2=0 \), donc 2 est une racine.
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{r|rrrr}
+ & 2 & -3 & -3 & 2\\
+2 & \downarrow & 4 & 2 & -2\\ \hline
+ & 2 & 1 & -1 & \boxed{0}
+\end{array}
+\]
+        Donc \( P(x)=(x-2)(2x^2+x-1) \).
+\end{enumerate}
+
+\souspartie{Exercice d'application 2}
+\begin{enumerate}
+  \item \( P(1)=1-5+5+5-6=0 \) \quad et \quad \( P(-1)=1+5+5-5-6=0 \).
+  \item On utilise la méthode de Horner deux fois :
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{r|rrrrr}
+ & 1 & -5 & 5 & 5 & -6\\
+1 & \downarrow & 1 & -4 & 1 & 6\\ \hline
+ & 1 & -4 & 1 & 6 & \boxed{0}\\
+-1 & \downarrow & -1 & 5 & -6 & \\ \hline
+ & 1 & -5 & 6 & \boxed{0} &
+\end{array}
+\]
+        Donc \( P(x)=(x-1)(x+1)(x^2-5x+6) \).
+\end{enumerate}
+
+\souspartie{Exercice d'application 3}
+\begin{enumerate}
+  \item \( A(x)=(x-2)(2x^2+x-1) \). Pour \( 2x^2+x-1 \) : \( \Delta=1+8=9 \),
+        les racines sont \( -1 \) et \( \frac12 \). Donc :
+\[
+\begin{aligned}
+A(x) &= 2(x-2)(x+1)\left(x-\frac12\right)\\
+     &= (x-2)(x+1)(2x-1)
+\end{aligned}
+\]
+  \item \( B(1)=1-3-1+3=0 \), donc 1 est une racine évidente. On trouve
+        \( B(x)=(x-1)(x^2-2x-3) \). Pour \( x^2-2x-3 \) : \( \Delta=16 \), les racines
+        sont \( -1 \) et 3. Donc \( B(x)=(x-1)(x+1)(x-3) \).
+\end{enumerate}
+
+\souspartie{Exercice d'application 4}
+\begin{enumerate}
+  \item On sait que \( P(x)=(x-1)(x-2)(x+3) \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.4,espcl=2.4]
+ {$x$/.7,$x+3$/.7,$x-1$/.7,$x-2$/.7,$P(x)$/.8}{$-\infty$,$-3$,$1$,$2$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+  \item \( S=[-3\,;1]\cup[2\,;+\infty[ \).
+\end{enumerate}
+
+\souspartie{Exercice d'application 5}
+\begin{enumerate}
+  \item Pour \( x^2-4x+3 \) : \( \Delta=4 \), les racines sont 1 et 3.
+        Les valeurs interdites sont 1 et 3.
+  \item \( x^2-4=(x-2)(x+2) \) a pour racines \( -2 \) et 2.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=2.2]
+ {$x$/.7,$x^2-4$/.7,$x^2-4x+3$/.7,$f(x)$/.8}{$-\infty$,$-2$,$1$,$2$,$3$,$+\infty$}
+\tkzTabLine{,+,z,-,t,-,z,+,t,+,}
+\tkzTabLine{,+,t,+,z,-,t,-,z,+,}
+\tkzTabLine{,+,z,-,d,+,z,-,d,+,}
+\end{tikzpicture}
+\end{center}
+  \item \( S=[-2\,;1[\;\cup\;[2\,;3[ \). On exclut 1 et 3, qui sont interdites.
+\end{enumerate}
+
+\souspartie{Exercice 1}
+\begin{enumerate}
+  \item \( P(1)=1-6+11-6=0 \).
+  \item On divise par \( x-1 \) :
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{r|rrrr}
+ & 1 & -6 & 11 & -6\\
+1 & \downarrow & 1 & -5 & 6\\ \hline
+ & 1 & -5 & 6 & \boxed{0}
+\end{array}
+\]
+        Pour \( x^2-5x+6 \) : \( \Delta=1 \), les racines sont 2 et 3.
+        Donc \( P(x)=(x-1)(x-2)(x-3) \).
+  \item Tableau de signes :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.4,espcl=2.4]
+ {$x$/.7,$x-1$/.7,$x-2$/.7,$x-3$/.7,$P(x)$/.8}{$-\infty$,$1$,$2$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+        \( P(x)>0 \) pour \( S=\;]1\,;2[\;\cup\;]3\,;+\infty[ \).
+\end{enumerate}
+
+\souspartie{Exercice 2}
+\begin{enumerate}
+  \item \( P(-1)=1+2-13-14+24=0 \) \quad et \quad \( P(2)=16-16-52+28+24=0 \).
+  \item Méthode de Horner :
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{r|rrrrr}
+ & 1 & -2 & -13 & 14 & 24\\
+-1 & \downarrow & -1 & 3 & 10 & -24\\ \hline
+ & 1 & -3 & -10 & 24 & \boxed{0}\\
+2 & \downarrow & 2 & -2 & -24 & \\ \hline
+ & 1 & -1 & -12 & \boxed{0} &
+\end{array}
+\]
+        Donc \( P(x)=(x+1)(x-2)(x^2-x-12) \).
+  \item Pour \( x^2-x-12 \) : \( \Delta=49 \), les racines sont \( -3 \) et 4.
+        Donc \( P(x)=(x+1)(x-2)(x+3)(x-4) \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=2.2]
+ {$x$/.7,$(x+1)(x-2)$/.7,$x^2-x-12$/.7,$P(x)$/.8}{$-\infty$,$-3$,$-1$,$2$,$4$,$+\infty$}
+\tkzTabLine{,+,t,+,z,-,z,+,t,+,}
+\tkzTabLine{,+,z,-,t,-,t,-,z,+,}
+\tkzTabLine{,+,z,-,z,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+        \( S=[-3\,;-1]\cup[2\,;4] \).
+\end{enumerate}
+
+\souspartie{Exercice 3}
+\begin{enumerate}
+  \item \( x^2-4=0 \) donne \( x=-2 \) ou \( x=2 \) : ce sont les valeurs interdites.
+  \item On utilise le signe de \( P(x)=(x-1)(x-2)(x-3) \) :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.6,espcl=2.2]
+ {$x$/.7,$P(x)$/.7,$x^2-4$/.7,$f(x)$/.8}{$-\infty$,$-2$,$1$,$2$,$3$,$+\infty$}
+\tkzTabLine{,-,t,-,z,+,z,-,z,+,}
+\tkzTabLine{,+,z,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,d,+,z,-,d,-,z,+,}
+\end{tikzpicture}
+\end{center}
+  \item \( S=\;\mathopen]-2\,;1]\cup[3\,;+\infty[ \).
+\end{enumerate}
+
+\souspartie{Exercice 4}
+\begin{enumerate}
+  \item \( B(0)=-20 \) : sans production, la coopérative perd \( 200\,000 \) F par mois.
+  \item \( B(2)=-8+20+8-20=0 \). On développe :
+\[
+\begin{aligned}
+(x-2)(-x^2+3x+10) &= -x^3+3x^2+10x+2x^2-6x-20\\
+                  &= -x^3+5x^2+4x-20\\
+                  &= B(x)
+\end{aligned}
+\]
+  \item Pour \( -x^2+3x+10 \) : \( \Delta=49 \), les racines sont \( -2 \) et 5.
+        Seule la racine 5 est dans \( [0\,;8] \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3,espcl=2.6]
+ {$x$/.7,$x-2$/.7,$-x^2+3x+10$/.7,$B(x)$/.8}{$0$,$2$,$5$,$8$}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,t,+,z,-,}
+\tkzTabLine{,-,z,+,z,-,}
+\end{tikzpicture}
+\end{center}
+  \item \( B(x)>0 \) pour \( 2<x<5 \) : il faut fabriquer plus de 200 savons et
+        moins de 500 savons par mois.
+\end{enumerate}
+
+\end{document}
