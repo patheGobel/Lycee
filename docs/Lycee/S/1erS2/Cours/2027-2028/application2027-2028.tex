@@ -1,0 +1,619 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\refstepcounter{exemple}
+\textbf{\textcolor{orange}{Exemple \theexemple : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Applications}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 5 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Déterminer graphiquement l'image directe et l'image réciproque d'une partie d'un ensemble.
+  \item Reconnaître graphiquement une application bijective.
+  \item Déterminer l'application réciproque.
+  \item Déterminer et reconnaître la restriction d'une application.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{I. Notion d'application}
+
+\subsection*{1. Activité}
+
+On donne $E=\{-2,-1,0,2\}$ et $F=\{0,1,2,4\}$. À chaque élément $x$ de $E$, on associe le nombre $f(x)=x^2$.
+\begin{enumerate}
+  \item Représenter $f$ par un diagramme fléché. Chaque élément de $E$ a-t-il une seule image dans $F$ ?
+  \item Déterminer les antécédents de $4$, puis ceux de $2$.
+  \item Déterminer l'ensemble des images des éléments de $A=\{-2,0,2\}$.
+  \item Déterminer l'ensemble des éléments de $E$ dont l'image appartient à $B=\{1,2,4\}$.
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item Diagramme fléché :
+  \begin{center}
+  \begin{tikzpicture}[scale=0.85,>=latex]
+    \draw[thick] (0,0) ellipse (1 and 2.1);
+    \draw[thick] (5,0) ellipse (1 and 2.1);
+    \node at (0,2.5) {$E$}; \node at (5,2.5) {$F$}; \node at (2.5,2.3) {$f$};
+    \foreach \v/\y in {-2/1.3,-1/0.45,0/-0.45,2/-1.3} \node[left] (e\v) at (0.2,\y) {$\v$};
+    \foreach \v/\y in {0/1.3,1/0.45,2/-0.45,4/-1.3} \node[right] (f\v) at (4.8,\y) {$\v$};
+    \draw[->,blue] (e-2)--(f4);
+    \draw[->,blue] (e-1)--(f1);
+    \draw[->,blue] (e0)--(f0);
+    \draw[->,blue] (e2)--(f4);
+  \end{tikzpicture}
+  \end{center}
+  De chaque élément de $E$ part exactement une flèche : chaque élément de $E$ a une seule image dans $F$.
+  \item Les antécédents de $4$ sont $-2$ et $2$. Le nombre $2$ n'a pas d'antécédent dans $E$.
+  \item $f(-2)=4$, $f(0)=0$ et $f(2)=4$ : l'ensemble cherché est $\{0,4\}$.
+  \item $f(-1)=1\in B$, $f(-2)=f(2)=4\in B$, mais $f(0)=0\notin B$ : l'ensemble cherché est $\{-2,-1,2\}$.
+\end{enumerate}
+
+\subsection*{2. Définition}
+
+Soit $E$ et $F$ deux ensembles non vides. Une \textbf{application} $f$ de $E$ vers $F$ est une correspondance qui, à \textbf{chaque} élément $x$ de $E$, associe \textbf{un et un seul} élément de $F$, noté $f(x)$. On écrit :
+\[
+\begin{aligned}
+f:\ &E\longrightarrow F\\
+&x\longmapsto f(x)
+\end{aligned}
+\]
+$E$ est l'ensemble de départ et $F$ l'ensemble d'arrivée. Si $y=f(x)$, alors $y$ est l'image de $x$ et $x$ est un antécédent de $y$.
+
+\paragraph{Remarque :} Pour une \emph{fonction} de $E$ vers $F$, chaque élément de $E$ a \emph{au plus} une image. Une application est donc une fonction dont l'ensemble de définition est $E$ tout entier.
+
+\paragraph{Exemples :}
+\begin{itemize}
+  \item $x\longmapsto\frac{1}{x}$ de $\R$ vers $\R$ n'est pas une application, car $0$ n'a pas d'image.
+  \item $x\longmapsto\frac{1}{x}$ de $\R^*$ vers $\R$ est une application.
+\end{itemize}
+
+\paragraph{Égalité :} Deux applications $f$ et $g$ sont égales si elles ont le même ensemble de départ $E$, le même ensemble d'arrivée et si $f(x)=g(x)$ pour tout $x\in E$.
+
+\paragraph{Reconnaissance graphique :} Soit $E$ et $F$ deux parties de $\R$. Une courbe représente une application de $E$ vers $F$ si, pour tout $a\in E$, la droite \textbf{verticale} d'équation $x=a$ coupe la courbe en \textbf{un seul point}, d'ordonnée appartenant à $F$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=latex]
+  \draw[->] (-2.4,0)--(2.6,0) node[right]{$x$};
+  \draw[->] (0,-1.4)--(0,2.3) node[above]{$y$};
+  \draw[blue,very thick,domain=-2:2,samples=60] plot (\x,{0.35*\x*\x*\x-0.8*\x+0.5});
+  \draw[red,dashed] (1.6,-1.4)--(1.6,2.2) node[above]{$x=a$};
+  \fill[red] (1.6,{0.35*4.096-1.28+0.5}) circle (2.2pt);
+  \node at (0,-1.9) {Application de $\ii{[}{-2}{2}{]}$ vers $\R$};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[scale=0.8,>=latex]
+  \draw[->] (-2.4,0)--(2.6,0) node[right]{$x$};
+  \draw[->] (0,-1.4)--(0,2.3) node[above]{$y$};
+  \draw[blue,very thick,domain=-1.2:2,samples=60,variable=\t] plot ({0.8*(\t-0.4)*(\t-0.4)-0.6},\t);
+  \draw[red,dashed] (0.8,-1.4)--(0.8,2.2) node[above]{$x=a$};
+  \fill[red] (0.8,{0.4+sqrt(1.75)}) circle (2.2pt) (0.8,{0.4-sqrt(1.75)}) circle (2.2pt);
+  \node at (0,-1.9) {Ce n'est pas une application};
+\end{tikzpicture}
+\end{center}
+
+\section*{II. Image directe et image réciproque d'une partie}
+
+\subsection*{1. Définitions}
+
+Soit $f$ une application de $E$ vers $F$, $A$ une partie de $E$ et $B$ une partie de $F$.
+\begin{itemize}
+  \item L'\textbf{image directe} de $A$ par $f$ est l'ensemble des images des éléments de $A$ :
+  \[ f(A)=\{f(x)\ ;\ x\in A\}\subset F \]
+  \item L'\textbf{image réciproque} de $B$ par $f$ est l'ensemble des antécédents des éléments de $B$ :
+  \[ f^{-1}(B)=\{x\in E\ ;\ f(x)\in B\}\subset E \]
+\end{itemize}
+
+\paragraph{Exemple :} Dans l'activité, $f(\{-2,0,2\})=\{0,4\}$, $f^{-1}(\{1,2,4\})=\{-2,-1,2\}$ et $f^{-1}(\{2\})=\varnothing$.
+
+\paragraph{Remarque :} L'ensemble $f^{-1}(B)$ existe pour \textbf{toute} application $f$. Cette notation ne signifie pas que $f$ admet une application réciproque (partie IV).
+
+\subsection*{2. Détermination graphique}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode}]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Image directe $f(A)$ :} on place $A$ sur l'axe des \textbf{abscisses}, on repère la partie de la courbe dont les abscisses sont dans $A$, puis on lit sur l'axe des \textbf{ordonnées} l'ensemble des ordonnées de ses points.
+  \item \textbf{Image réciproque $f^{-1}(B)$ :} on place $B$ sur l'axe des \textbf{ordonnées}, on repère la partie de la courbe dont les ordonnées sont dans $B$, puis on lit sur l'axe des \textbf{abscisses} l'ensemble des abscisses de ses points.
+\end{itemize}
+\end{tcolorbox}
+
+\paragraph{Application 1 :}
+On donne la courbe de l'application $f$ de $\ii{[}{-1}{3}{]}$ vers $\R$ définie par $f(x)=x^2-2x$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=latex]
+  \draw[gray!35,very thin] (-2,-2) grid (4,4);
+  \draw[->] (-2,0)--(4.3,0) node[right]{$x$};
+  \draw[->] (0,-2)--(0,4.3) node[above]{$y$};
+  \foreach \v in {-1,1,2,3} \node[below,font=\small] at (\v,0) {$\v$};
+  \foreach \v in {-1,1,2,3} \node[left,font=\small] at (0,\v) {$\v$};
+  \draw[blue,very thick,domain=-1:3,samples=60] plot (\x,{\x*\x-2*\x});
+  \fill[blue] (-1,3) circle (2pt) (3,3) circle (2pt);
+  \node[blue,right] at (3,2.5) {$\mathcal C_f$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Déterminer graphiquement $f(\{0,2\})$, $f(\ii{[}{-1}{0}{]})$ et $f(\ii{[}{0}{3}{]})$.
+  \item Déterminer graphiquement $f^{-1}(\{3\})$, $f^{-1}(\{-1\})$, $f^{-1}(\ii{[}{0}{3}{]})$ et $f^{-1}(\ii{[}{-3}{-2}{]})$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item
+  \begin{itemize}
+    \item $f(0)=f(2)=0$, donc $f(\{0,2\})=\{0\}$.
+    \item Quand $x$ décrit $\ii{[}{-1}{0}{]}$, l'ordonnée décroît de $3$ à $0$ : $f(\ii{[}{-1}{0}{]})=\ii{[}{0}{3}{]}$.
+    \item Quand $x$ décrit $\ii{[}{0}{3}{]}$, l'ordonnée descend de $0$ à $-1$, puis remonte jusqu'à $3$ : $f(\ii{[}{0}{3}{]})=\ii{[}{-1}{3}{]}$.
+
+    \textbf{Attention :} $f(0)=0$ et $f(3)=3$, mais $f(\ii{[}{0}{3}{]})\neq\ii{[}{0}{3}{]}$. Il ne suffit pas de calculer les images des bornes.
+  \end{itemize}
+  \item
+  \begin{itemize}
+    \item La droite $y=3$ coupe $\mathcal C_f$ aux points d'abscisses $-1$ et $3$ : $f^{-1}(\{3\})=\{-1,3\}$.
+    \item La droite $y=-1$ coupe $\mathcal C_f$ au seul point d'abscisse $1$ : $f^{-1}(\{-1\})=\{1\}$.
+    \item Les points de $\mathcal C_f$ dont l'ordonnée est dans $\ii{[}{0}{3}{]}$ forment deux morceaux : $f^{-1}(\ii{[}{0}{3}{]})=\ii{[}{-1}{0}{]}\cup\ii{[}{2}{3}{]}$.
+    \item Aucun point de $\mathcal C_f$ n'a une ordonnée dans $\ii{[}{-3}{-2}{]}$ : $f^{-1}(\ii{[}{-3}{-2}{]})=\varnothing$.
+  \end{itemize}
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=latex]
+  \fill[red!10] (0,-1) rectangle (3,3);
+  \draw[->] (-1.6,0)--(4,0) node[right]{$x$};
+  \draw[->] (0,-1.7)--(0,3.8) node[above]{$y$};
+  \draw[blue!40,thick,domain=-1:0,samples=30] plot (\x,{\x*\x-2*\x});
+  \draw[blue,very thick,domain=0:3,samples=60] plot (\x,{\x*\x-2*\x});
+  \draw[dashed] (3,0)--(3,3)--(0,3) (1,0)--(1,-1)--(0,-1);
+  \draw[green!50!black,line width=2.5pt] (0,0)--(3,0);
+  \draw[red,line width=2.5pt] (0,-1)--(0,3);
+  \node[below,font=\small] at (3,0) {$3$};
+  \node[left,font=\small] at (0,3) {$3$};
+  \node[left,font=\small] at (0,-1) {$-1$};
+  \node[below left,font=\small] at (0,0) {$0$};
+  \node at (1.2,-2.2) {$f(\ii{[}{0}{3}{]})=\ii{[}{-1}{3}{]}$};
+\end{tikzpicture}
+\hspace{1.5cm}
+\begin{tikzpicture}[scale=0.85,>=latex]
+  \fill[red!10] (-1,0) rectangle (3,3);
+  \draw[->] (-1.6,0)--(4,0) node[right]{$x$};
+  \draw[->] (0,-1.7)--(0,3.8) node[above]{$y$};
+  \draw[blue!40,thick,domain=0:2,samples=40] plot (\x,{\x*\x-2*\x});
+  \draw[blue,very thick,domain=-1:0,samples=30] plot (\x,{\x*\x-2*\x});
+  \draw[blue,very thick,domain=2:3,samples=30] plot (\x,{\x*\x-2*\x});
+  \draw[dashed] (-1,0)--(-1,3)--(3,3)--(3,0);
+  \draw[red,line width=2.5pt] (0,0)--(0,3);
+  \draw[green!50!black,line width=2.5pt] (-1,0)--(0,0) (2,0)--(3,0);
+  \node[below,font=\small] at (-1,0) {$-1$};
+  \node[below left,font=\small] at (0,0) {$0$};
+  \node[below,font=\small] at (2,0) {$2$};
+  \node[below,font=\small] at (3,0) {$3$};
+  \node[above right,font=\small] at (0,3) {$3$};
+  \node at (1.2,-2.2) {$f^{-1}(\ii{[}{0}{3}{]})=\ii{[}{-1}{0}{]}\cup\ii{[}{2}{3}{]}$};
+\end{tikzpicture}
+
+\small En vert : parties de l'ensemble de départ ; en rouge : parties de l'ensemble d'arrivée
+\end{center}
+
+\clearpage
+\section*{III. Application injective, surjective, bijective}
+
+\subsection*{1. Définitions}
+
+Soit $f$ une application de $E$ vers $F$.
+\begin{itemize}
+  \item $f$ est \textbf{injective} si tout élément de $F$ a \textbf{au plus un} antécédent dans $E$. Autrement dit, pour tous $x$ et $x'$ de $E$ : $f(x)=f(x')\Rightarrow x=x'$.
+  \item $f$ est \textbf{surjective} si tout élément de $F$ a \textbf{au moins un} antécédent dans $E$. Autrement dit : $f(E)=F$.
+  \item $f$ est \textbf{bijective} si tout élément de $F$ a \textbf{un et un seul} antécédent dans $E$. Autrement dit, $f$ est à la fois injective et surjective.
+\end{itemize}
+
+\paragraph{Conséquence :} $f$ est bijective si et seulement si, pour tout $y\in F$, l'équation $f(x)=y$ a une unique solution dans $E$.
+
+\subsection*{2. Reconnaissance graphique}
+
+On trace les droites \textbf{horizontales} d'équation $y=m$ pour \textbf{tous} les réels $m$ de l'ensemble d'arrivée $F$, et on compte leurs points d'intersection avec la courbe $\mathcal C_f$ :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Chaque droite $y=m$, avec $m\in F$, coupe $\mathcal C_f$ en\dots} & \textbf{L'application $f$ est\dots}\\
+\hline
+au plus un point & injective\\
+\hline
+au moins un point & surjective\\
+\hline
+exactement un point & bijective\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Application 2 :}
+Pour chacune des applications suivantes, dire graphiquement si elle est injective, surjective, bijective.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7,>=latex]
+  \draw[->] (-2.1,0)--(2.4,0) node[right]{$x$}; \draw[->] (0,-1.6)--(0,3.4) node[above]{$y$};
+  \draw[blue,very thick,domain=-1.75:1.75,samples=50] plot (\x,{\x*\x});
+  \node[align=center] at (0,-2.5) {$f_1:\R\to\R$\\ $x\mapsto x^2$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.7,>=latex]
+  \draw[->] (-2.1,0)--(2.4,0) node[right]{$x$}; \draw[->] (0,-1.6)--(0,3.4) node[above]{$y$};
+  \draw[blue,very thick,domain=-1.75:1.75,samples=50] plot (\x,{\x*\x});
+  \node[align=center] at (0,-2.5) {$f_2:\R\to\ii{[}{0}{+\infty}{[}$\\ $x\mapsto x^2$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.7,>=latex]
+  \draw[->] (-1.1,0)--(3.4,0) node[right]{$x$}; \draw[->] (0,-1.6)--(0,3.4) node[above]{$y$};
+  \draw[blue,very thick,domain=0:1.75,samples=50,variable=\t] plot ({\t*\t},\t);
+  \node[align=center] at (1,-2.5) {$f_3:\ii{[}{0}{+\infty}{[}\to\R$\\ $x\mapsto\sqrt{x}$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.7,>=latex]
+  \draw[->] (-1.4,0)--(2.4,0) node[right]{$x$}; \draw[->] (0,-1.6)--(0,3.4) node[above]{$y$};
+  \draw[blue,very thick,domain=0:1.75,samples=50] plot (\x,{\x*\x});
+  \node[align=center] at (0.5,-2.5) {$f_4:\ii{[}{0}{+\infty}{[}\to\ii{[}{0}{+\infty}{[}$\\ $x\mapsto x^2$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Correction de l'application 2}
+\begin{itemize}
+  \item $f_1$ : la droite $y=1$ coupe la courbe en deux points, donc $f_1$ n'est pas injective. La droite $y=-1$ ne la coupe pas, donc $f_1$ n'est pas surjective. \textbf{$f_1$ n'est pas bijective.}
+  \item $f_2$ : la droite $y=1$ coupe la courbe en deux points, donc $f_2$ n'est pas injective. Pour tout $m\geq 0$, la droite $y=m$ coupe la courbe, donc $f_2$ est surjective. \textbf{$f_2$ n'est pas bijective.}
+  \item $f_3$ : chaque droite horizontale coupe la courbe en au plus un point, donc $f_3$ est injective. La droite $y=-1$ ne la coupe pas, donc $f_3$ n'est pas surjective. \textbf{$f_3$ n'est pas bijective.}
+  \item $f_4$ : pour tout $m\geq 0$, la droite $y=m$ coupe la courbe en exactement un point. \textbf{$f_4$ est bijective.}
+\end{itemize}
+
+\textbf{À retenir :} $f_1$, $f_2$ et $f_4$ ont la même expression $x^2$. La nature d'une application dépend aussi de ses ensembles de départ et d'arrivée.
+
+\section*{IV. Application réciproque}
+
+\subsection*{1. Définition}
+
+Soit $f$ une application \textbf{bijective} de $E$ vers $F$. L'\textbf{application réciproque} de $f$, notée $f^{-1}$, est l'application de $F$ vers $E$ qui, à chaque élément $y$ de $F$, associe son unique antécédent par $f$ :
+\[
+\begin{cases}y=f(x)\\x\in E\end{cases}\iff\begin{cases}x=f^{-1}(y)\\y\in F\end{cases}
+\]
+
+\paragraph{Propriétés :}
+\begin{itemize}
+  \item $f^{-1}$ est bijective et sa réciproque est $f$.
+  \item Pour tout $x\in E$, $f^{-1}(f(x))=x$. Pour tout $y\in F$, $f(f^{-1}(y))=y$.
+\end{itemize}
+
+\textbf{Attention :} ne pas confondre $f^{-1}(x)$ avec $\frac{1}{f(x)}$.
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : montrer que $f$ est bijective et déterminer $f^{-1}$}]
+\begin{enumerate}
+  \item On prend $y$ quelconque dans $F$ et on résout dans $E$ l'équation $f(x)=y$, d'inconnue $x$.
+  \item On vérifie qu'elle a \textbf{une seule solution} et que cette solution \textbf{appartient à $E$} : $f$ est alors bijective.
+  \item La solution trouvée est $x=f^{-1}(y)$. On écrit enfin $f^{-1}$ avec la variable $x$.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection*{2. Représentation graphique}
+
+\paragraph{Propriété :} Dans un repère \textbf{orthonormé}, les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite d'équation $y=x$.
+
+\medskip
+\textit{Démonstration.} Soit $a\in E$ et $b\in F$. Les points $M(a,b)$ et $M'(b,a)$ sont symétriques par rapport à la droite d'équation $y=x$, et :
+\[
+\begin{aligned}
+M(a,b)\in\mathcal C_f&\iff b=f(a)\\
+&\iff a=f^{-1}(b)\\
+&\iff M'(b,a)\in\mathcal C_{f^{-1}}
+\end{aligned}
+\]
+
+\paragraph{Application 3 :}
+Montrer que chaque application est bijective et déterminer sa réciproque.
+\begin{enumerate}
+  \item $f:\R\to\R$ définie par $f(x)=2x-3$.
+  \item $g:\R\setminus\{1\}\to\R\setminus\{2\}$ définie par $g(x)=\frac{2x+1}{x-1}$.
+  \item $h:\ii{[}{1}{+\infty}{[}\to\ii{[}{-1}{+\infty}{[}$ définie par $h(x)=x^2-2x$. Tracer les courbes de $h$ et de $h^{-1}$ dans un même repère orthonormé.
+\end{enumerate}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item Soit $y\in\R$. On résout dans $\R$ :
+  \[
+  \begin{aligned}
+  f(x)=y&\iff 2x-3=y\\
+  &\iff x=\frac{y+3}{2}
+  \end{aligned}
+  \]
+  L'équation a une unique solution dans $\R$, donc $f$ est bijective et $f^{-1}:\R\to\R$ est définie par $f^{-1}(x)=\frac{x+3}{2}$.
+  \item Soit $y\in\R\setminus\{2\}$. On résout dans $\R\setminus\{1\}$ :
+  \[
+  \begin{aligned}
+  g(x)=y&\iff 2x+1=y(x-1)\\
+  &\iff 2x-xy=-y-1\\
+  &\iff x(y-2)=y+1\\
+  &\iff x=\frac{y+1}{y-2}\qquad\text{car } y\neq 2
+  \end{aligned}
+  \]
+  De plus $\frac{y+1}{y-2}\neq 1$, car $y+1\neq y-2$ : la solution appartient à $\R\setminus\{1\}$.
+
+  Donc $g$ est bijective et ${g^{-1}:\R\setminus\{2\}\to\R\setminus\{1\}}$ est définie par $g^{-1}(x)=\frac{x+1}{x-2}$.
+  \item Soit $y\in\ii{[}{-1}{+\infty}{[}$. On résout dans $\ii{[}{1}{+\infty}{[}$ :
+  \[
+  \begin{aligned}
+  h(x)=y&\iff (x-1)^2-1=y\\
+  &\iff (x-1)^2=y+1\\
+  &\iff x-1=\sqrt{y+1}\qquad\text{car } x-1\geq 0\text{ et } y+1\geq 0\\
+  &\iff x=1+\sqrt{y+1}
+  \end{aligned}
+  \]
+  Cette solution appartient à $\ii{[}{1}{+\infty}{[}$. Donc $h$ est bijective et $h^{-1}:\ii{[}{-1}{+\infty}{[}\to\ii{[}{1}{+\infty}{[}$ est définie par $h^{-1}(x)=1+\sqrt{x+1}$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=latex]
+  \draw[gray!35,very thin] (-2,-2) grid (5,5);
+  \draw[->] (-2,0)--(5.3,0) node[right]{$x$};
+  \draw[->] (0,-2)--(0,5.3) node[above]{$y$};
+  \draw[dashed] (-1.8,-1.8)--(4.9,4.9) node[right]{$y=x$};
+  \draw[blue,very thick,domain=1:3.4,samples=60] plot (\x,{\x*\x-2*\x}) node[above]{$\mathcal C_h$};
+  \draw[red,very thick,domain=1:3.4,samples=60,variable=\t] plot ({\t*\t-2*\t},\t) node[below right]{$\mathcal C_{h^{-1}}$};
+  \fill[blue] (1,-1) circle (2pt);
+  \fill[red] (-1,1) circle (2pt);
+  \draw[dotted,thick] (2,0)--(0,2);
+  \fill[blue] (2,0) circle (2pt) node[below right]{$M$};
+  \fill[red] (0,2) circle (2pt) node[above left]{$M'$};
+  \foreach \v in {1,3} {\node[below,font=\small] at (\v,0) {$\v$}; }
+  \node[left,font=\small] at (0,-1) {$-1$};
+  \node[below,font=\small] at (-1,0) {$-1$};
+\end{tikzpicture}
+\end{center}
+
+\section*{V. Restriction d'une application}
+
+\subsection*{1. Définition}
+
+Soit $f$ une application de $E$ vers $F$ et $A$ une partie non vide de $E$. La \textbf{restriction} de $f$ à $A$, notée $f_{|A}$, est l'application de $A$ vers $F$ qui, à tout $x$ de $A$, associe $f(x)$ :
+\[
+\begin{aligned}
+f_{|A}:\ &A\longrightarrow F\\
+&x\longmapsto f(x)
+\end{aligned}
+\]
+On dit aussi que $f$ est un \textbf{prolongement} de $f_{|A}$ à $E$.
+
+\paragraph{Reconnaître une restriction :} $g:A\to F$ est une restriction de $f:E\to F$ si et seulement si :
+\[
+A\subset E\qquad\text{et}\qquad g(x)=f(x)\ \text{ pour tout } x\in A
+\]
+\textbf{Graphiquement :} la courbe de $f_{|A}$ est la partie de la courbe de $f$ formée des points dont l'abscisse est dans $A$.
+
+\paragraph{Application 4 :}
+\begin{enumerate}
+  \item Soit $f:\R\to\R$ définie par $f(x)=x+|x-2|$. Déterminer, sans valeur absolue, les restrictions de $f$ à $I=\ii{]}{-\infty}{2}{]}$ et à $J=\ii{[}{2}{+\infty}{[}$, puis tracer $\mathcal C_f$.
+  \item Dans chaque cas, dire si $g$ est une restriction de $f$ :
+  \begin{enumerate}
+    \item $g:\R\setminus\{2\}\to\R$, $g(x)=\frac{x^2-4}{x-2}$ \quad et \quad $f:\R\to\R$, $f(x)=x+2$ ;
+    \item $g:\ii{[}{0}{+\infty}{[}\to\R$, $g(x)=\sqrt{x^2}$ \quad et \quad $f:\R\to\R$, $f(x)=x$ ;
+    \item $g:\ii{]}{-\infty}{0}{]}\to\R$, $g(x)=\sqrt{x^2}$ \quad et \quad $f:\R\to\R$, $f(x)=x$.
+  \end{enumerate}
+  \item Soit $k:\R\to\ii{[}{-1}{+\infty}{[}$ définie par $k(x)=x^2-2x$. Montrer que $k$ n'est pas bijective, puis donner une restriction de $k$ qui est bijective.
+\end{enumerate}
+
+\subsection*{Correction de l'application 4}
+\begin{enumerate}
+  \item
+  \begin{itemize}
+    \item Si $x\leq 2$, alors $|x-2|=-x+2$, donc $f_{|I}(x)=x-x+2=2$.
+    \item Si $x\geq 2$, alors $|x-2|=x-2$, donc $f_{|J}(x)=x+x-2=2x-2$.
+  \end{itemize}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.75,>=latex]
+    \draw[gray!35,very thin] (-2,-1) grid (4,5);
+    \draw[->] (-2,0)--(4.3,0) node[right]{$x$};
+    \draw[->] (0,-1)--(0,5.3) node[above]{$y$};
+    \draw[blue,very thick] (-2,2)--(2,2);
+    \draw[red,very thick] (2,2)--(3.4,4.8);
+    \fill (2,2) circle (2pt);
+    \draw[dashed] (2,0)--(2,2);
+    \node[below,font=\small] at (2,0) {$2$};
+    \node[above left,font=\small] at (0,2) {$2$};
+    \node[blue,left] at (-2,2) {$f_{|I}$};
+    \node[red,right] at (3.1,3.6) {$f_{|J}$};
+  \end{tikzpicture}
+  \end{center}
+  \item
+  \begin{enumerate}
+    \item $\R\setminus\{2\}\subset\R$ et, pour tout $x\neq 2$, $g(x)=\frac{(x-2)(x+2)}{x-2}=x+2=f(x)$ : $g$ \textbf{est} une restriction de $f$.
+    \item $\ii{[}{0}{+\infty}{[}\subset\R$ et, pour tout $x\geq 0$, $g(x)=|x|=x=f(x)$ : $g$ \textbf{est} une restriction de $f$.
+    \item $g(-1)=\sqrt{1}=1$, mais $f(-1)=-1$ : $g$ \textbf{n'est pas} une restriction de $f$.
+  \end{enumerate}
+  \item $k(0)=k(2)=0$ : le nombre $0$ a deux antécédents, donc $k$ n'est pas injective et \textbf{$k$ n'est pas bijective}.
+
+  La restriction de $k$ à $\ii{[}{1}{+\infty}{[}$ est l'application $h$ de l'application 3 : \textbf{elle est bijective} de $\ii{[}{1}{+\infty}{[}$ vers $\ii{[}{-1}{+\infty}{[}$.
+\end{enumerate}
+\end{document}
