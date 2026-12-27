@@ -1,0 +1,730 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\refstepcounter{exemple}
+\textbf{\textcolor{orange}{Exemple \theexemple : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Rappels et compléments sur les vecteurs du plan et de l'espace}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 7 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Réduire un vecteur du type $a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}+d\overrightarrow{MD}$, où $a$, $b$, $c$, $d$ sont des réels.
+  \item Décomposer un vecteur de l'espace.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{I. Rappels sur les vecteurs du plan}
+
+\subsection*{1. Activité}
+
+Soit $ABC$ un triangle. On définit les points $E$ et $F$ par $\overrightarrow{AE}=\frac{1}{3}\overrightarrow{AB}$ et $\overrightarrow{AF}=3\overrightarrow{AC}$.
+\begin{enumerate}
+  \item Faire une figure.
+  \item Exprimer $\overrightarrow{EC}$ et $\overrightarrow{BF}$ en fonction de $\overrightarrow{AB}$ et $\overrightarrow{AC}$.
+  \item En déduire que les droites $(EC)$ et $(BF)$ sont parallèles.
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item Figure :
+  \begin{center}
+  \begin{tikzpicture}[scale=1]
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4.5,0);
+    \coordinate (C) at (0.7,1.2);
+    \coordinate (E) at ($(A)!1/3!(B)$);
+    \coordinate (F) at ($(A)!3!(C)$);
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \draw[dashed] (C)--(F);
+    \draw[blue,thick] (E)--(C);
+    \draw[blue,thick] (B)--(F);
+    \foreach \p/\pos in {A/below left,B/below right,C/left,E/below,F/above}
+      \fill (\p) circle (1.5pt) node[\pos]{$\p$};
+  \end{tikzpicture}
+  \end{center}
+  \item D'après la relation de Chasles :
+  \[
+  \begin{aligned}
+  \overrightarrow{EC}&=\overrightarrow{EA}+\overrightarrow{AC}\\
+  &=-\frac{1}{3}\overrightarrow{AB}+\overrightarrow{AC}
+  \end{aligned}
+  \qquad\text{et}\qquad
+  \begin{aligned}
+  \overrightarrow{BF}&=\overrightarrow{BA}+\overrightarrow{AF}\\
+  &=-\overrightarrow{AB}+3\overrightarrow{AC}
+  \end{aligned}
+  \]
+  \item On a $3\overrightarrow{EC}=-\overrightarrow{AB}+3\overrightarrow{AC}=\overrightarrow{BF}$. Les vecteurs $\overrightarrow{EC}$ et $\overrightarrow{BF}$ sont colinéaires, donc $(EC)\parallel(BF)$.
+\end{enumerate}
+
+\subsection*{2. Opérations sur les vecteurs}
+
+\paragraph{Égalité :} $\overrightarrow{AB}=\overrightarrow{CD}$ si et seulement si $ABDC$ est un parallélogramme (éventuellement aplati).
+
+\paragraph{Relation de Chasles :} pour tous points $A$, $B$, $C$ : $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$. En particulier $\overrightarrow{BA}=-\overrightarrow{AB}$ et $\overrightarrow{AC}-\overrightarrow{AB}=\overrightarrow{BC}$.
+
+\paragraph{Règle du parallélogramme :} si $ABCD$ est un parallélogramme, alors $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$.
+
+\paragraph{Produit par un réel :} pour tous vecteurs $\vec u$, $\vec v$ et tous réels $k$, $k'$ :
+\[
+k(\vec u+\vec v)=k\vec u+k\vec v,\qquad (k+k')\vec u=k\vec u+k'\vec u,\qquad k(k'\vec u)=(kk')\vec u
+\]
+\[
+k\vec u=\vec 0\iff k=0\ \text{ou}\ \vec u=\vec 0
+\]
+
+\paragraph{Milieu :} $I$ est le milieu de $[AB]$ si et seulement si $\overrightarrow{IA}+\overrightarrow{IB}=\vec 0$.
+
+\subsection*{3. Vecteurs colinéaires}
+
+\paragraph{Définition :} Deux vecteurs $\vec u$ et $\vec v$ sont colinéaires si l'un est le produit de l'autre par un réel. Le vecteur nul est colinéaire à tout vecteur.
+
+\paragraph{Propriétés :}
+\begin{itemize}
+  \item $A$, $B$, $C$ sont alignés si et seulement si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires.
+  \item Si $A\neq B$ et $C\neq D$ : $(AB)\parallel(CD)$ si et seulement si $\overrightarrow{AB}$ et $\overrightarrow{CD}$ sont colinéaires.
+  \item Dans une base du plan, $\vec u(x,y)$ et $\vec v(x',y')$ sont colinéaires si et seulement si $xy'-x'y=0$.
+\end{itemize}
+
+\subsection*{4. Décomposition d'un vecteur du plan}
+
+\paragraph{Théorème :} Soit $\vec i$ et $\vec j$ deux vecteurs \textbf{non colinéaires} du plan. Pour tout vecteur $\vec u$ du plan, il existe un unique couple de réels $(x,y)$ tel que :
+\[
+\vec u=x\vec i+y\vec j
+\]
+On dit que $(\vec i,\vec j)$ est une \textbf{base} du plan et que $(x,y)$ est le couple de coordonnées de $\vec u$ dans cette base.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=latex]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.6,0);
+  \coordinate (Q) at (1,2);
+  \coordinate (M) at (4.6,2);
+  \draw[dashed] (P)--(M)--(Q);
+  \draw[->,thick,blue!50] (O)--(P);
+  \draw[->,thick,green!50!black!60] (O)--(Q);
+  \draw[->,very thick,blue] (O)--(1.2,0) node[midway,below]{$\vec i$};
+  \draw[->,very thick,green!50!black] (O)--(0.5,1) node[midway,left]{$\vec j$};
+  \draw[->,very thick,red] (O)--(M) node[midway,above]{$\vec u$};
+  \node[below] at (P) {$x\vec i$};
+  \node[above] at (Q) {$y\vec j$};
+  \fill (O) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Application 1 :}
+\begin{enumerate}
+  \item $ABC$ est un triangle. Les points $D$ et $N$ vérifient $\overrightarrow{BD}=\frac{2}{3}\overrightarrow{BC}$ et $\overrightarrow{AN}=\overrightarrow{AB}+2\overrightarrow{AC}$.
+  \begin{enumerate}
+    \item Décomposer $\overrightarrow{AD}$ dans la base $(\overrightarrow{AB},\overrightarrow{AC})$.
+    \item Montrer que les points $A$, $D$ et $N$ sont alignés.
+  \end{enumerate}
+  \item Dans une base du plan, on donne $\vec u(2,-1)$, $\vec v(1,3)$ et $\vec w(4,5)$. Montrer que $(\vec u,\vec v)$ est une base du plan, puis décomposer $\vec w$ dans cette base.
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item On utilise la relation de Chasles :
+    \[
+    \begin{aligned}
+    \overrightarrow{AD}&=\overrightarrow{AB}+\overrightarrow{BD}\\
+    &=\overrightarrow{AB}+\frac{2}{3}\overrightarrow{BC}\\
+    &=\overrightarrow{AB}+\frac{2}{3}(\overrightarrow{AC}-\overrightarrow{AB})\\
+    &=\frac{1}{3}\overrightarrow{AB}+\frac{2}{3}\overrightarrow{AC}
+    \end{aligned}
+    \]
+    \item $3\overrightarrow{AD}=\overrightarrow{AB}+2\overrightarrow{AC}=\overrightarrow{AN}$, donc $\overrightarrow{AD}$ et $\overrightarrow{AN}$ sont colinéaires : $A$, $D$ et $N$ sont alignés.
+  \end{enumerate}
+  \item $2\times 3-1\times(-1)=7\neq 0$ : $\vec u$ et $\vec v$ ne sont pas colinéaires, donc $(\vec u,\vec v)$ est une base. On cherche $a$ et $b$ tels que $\vec w=a\vec u+b\vec v$ :
+  \[
+  \begin{aligned}
+  \begin{cases}2a+b=4\\-a+3b=5\end{cases}
+  &\iff\begin{cases}a=3b-5\\2(3b-5)+b=4\end{cases}\\
+  &\iff\begin{cases}a=3b-5\\7b=14\end{cases}\\
+  &\iff\begin{cases}a=1\\b=2\end{cases}
+  \end{aligned}
+  \]
+  Donc $\vec w=\vec u+2\vec v$.
+\end{enumerate}
+
+\section*{II. Réduction du vecteur $a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}+d\overrightarrow{MD}$}
+
+Réduire un tel vecteur, c'est l'écrire à l'aide d'un seul vecteur, le plus simple possible. Les résultats de cette partie sont valables dans le plan et dans l'espace.
+
+\subsection*{1. Activité}
+
+Soit $A$ et $B$ deux points distincts, $I$ le milieu de $[AB]$ et $M$ un point quelconque.
+\begin{enumerate}
+  \item Exprimer $\overrightarrow{MA}+\overrightarrow{MB}$ en fonction de $\overrightarrow{MI}$.
+  \item Montrer que le vecteur $\overrightarrow{MA}-\overrightarrow{MB}$ ne dépend pas du point $M$.
+  \item Calculer la somme des coefficients dans chaque cas. Que remarque-t-on ?
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item On introduit le point $I$ :
+  \[
+  \begin{aligned}
+  \overrightarrow{MA}+\overrightarrow{MB}
+  &=(\overrightarrow{MI}+\overrightarrow{IA})+(\overrightarrow{MI}+\overrightarrow{IB})\\
+  &=2\overrightarrow{MI}+\underbrace{\overrightarrow{IA}+\overrightarrow{IB}}_{\vec 0}\\
+  &=2\overrightarrow{MI}
+  \end{aligned}
+  \]
+  \item $\overrightarrow{MA}-\overrightarrow{MB}=\overrightarrow{MA}+\overrightarrow{BM}=\overrightarrow{BA}$, qui ne dépend pas de $M$.
+  \item Dans le premier cas, la somme vaut $1+1=2\neq 0$ : il reste un seul vecteur d'origine $M$, avec le coefficient $2$.
+  Dans le second, elle vaut $1-1=0$ : le point $M$ disparaît.
+\end{enumerate}
+
+\subsection*{2. Propriété}
+
+Soit $A$, $B$, $C$, $D$ quatre points et $a$, $b$, $c$, $d$ quatre réels. On pose $s=a+b+c+d$ et, pour tout point $M$ :
+\[
+\vec f(M)=a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}+d\overrightarrow{MD}
+\]
+\begin{itemize}
+  \item \textbf{Si $s=0$}, le vecteur $\vec f(M)$ ne dépend pas du point $M$ : c'est un vecteur constant.
+  \item \textbf{Si $s\neq 0$}, il existe un unique point $G$ tel que $\vec f(G)=\vec 0$, et pour tout point $M$ :
+  \[
+  a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}+d\overrightarrow{MD}=(a+b+c+d)\overrightarrow{MG}
+  \]
+\end{itemize}
+
+\textit{Démonstration.} Soit $M$ et $P$ deux points quelconques. D'après la relation de Chasles :
+\[
+\begin{aligned}
+\vec f(M)&=a(\overrightarrow{MP}+\overrightarrow{PA})+b(\overrightarrow{MP}+\overrightarrow{PB})+c(\overrightarrow{MP}+\overrightarrow{PC})+d(\overrightarrow{MP}+\overrightarrow{PD})\\
+&=s\,\overrightarrow{MP}+\vec f(P)\qquad(\ast)
+\end{aligned}
+\]
+\begin{itemize}
+  \item Si $s=0$, alors $\vec f(M)=\vec f(P)$ pour tous points $M$ et $P$ : le vecteur est constant.
+  \item Si $s\neq 0$, on applique $(\ast)$ avec $M=G$ et $P=A$ :
+  \[
+  \begin{aligned}
+  \vec f(G)=\vec 0
+  &\iff s\,\overrightarrow{GA}+\vec f(A)=\vec 0\\
+  &\iff \overrightarrow{AG}=\frac{1}{s}\vec f(A)
+  \end{aligned}
+  \]
+  Le point $G$ existe donc et il est unique. En prenant $P=G$ dans $(\ast)$, on obtient $\vec f(M)=s\,\overrightarrow{MG}$.
+\end{itemize}
+
+\paragraph{Remarque :} Le point $G$ sera étudié au chapitre suivant : on l'appelle le \textbf{barycentre} des points pondérés $(A,a)$, $(B,b)$, $(C,c)$, $(D,d)$.
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : réduire $a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}+d\overrightarrow{MD}$}]
+\begin{enumerate}
+  \item On calcule la somme $s=a+b+c+d$.
+  \item \textbf{Si $s=0$ :} on remplace $M$ par un point bien choisi (par exemple $A$) et on simplifie.
+  \item \textbf{Si $s\neq 0$ :} on détermine $G$ par $\overrightarrow{AG}=\frac{1}{s}\left(b\overrightarrow{AB}+c\overrightarrow{AC}+d\overrightarrow{AD}\right)$. Le vecteur est égal à $s\,\overrightarrow{MG}$.
+\end{enumerate}
+\end{tcolorbox}
+
+\paragraph{Application 2 :}
+Soit $ABCD$ un parallélogramme de centre $O$. Réduire, pour tout point $M$ du plan, les vecteurs :
+\begin{enumerate}
+  \item $\vec u=\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}$
+  \item $\vec v=\overrightarrow{MA}-\overrightarrow{MB}+\overrightarrow{MC}-\overrightarrow{MD}$
+  \item $\vec w=3\overrightarrow{MA}-\overrightarrow{MB}-2\overrightarrow{MC}$ (on donnera le résultat en fonction de $\overrightarrow{AB}$ et $\overrightarrow{AD}$)
+  \item $\vec t=\overrightarrow{MA}+2\overrightarrow{MB}-\overrightarrow{MC}+2\overrightarrow{MD}$ (on placera le point $G$ obtenu)
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item $s=4\neq 0$. $O$ est le milieu de $[AC]$ et de $[BD]$, donc $\overrightarrow{OA}+\overrightarrow{OC}+\overrightarrow{OB}+\overrightarrow{OD}=\vec 0$ : le point $G$ est ici $O$ et $\vec u=4\overrightarrow{MO}$.
+  \item $s=1-1+1-1=0$. Le vecteur est constant :
+  \[
+  \begin{aligned}
+  \vec v&=(\overrightarrow{MA}-\overrightarrow{MB})+(\overrightarrow{MC}-\overrightarrow{MD})\\
+  &=\overrightarrow{BA}+\overrightarrow{DC}\\
+  &=\overrightarrow{BA}+\overrightarrow{AB}\\
+  &=\vec 0
+  \end{aligned}
+  \]
+  \item $s=3-1-2=0$. On prend $M=A$ :
+  \[
+  \begin{aligned}
+  \vec w&=-\overrightarrow{AB}-2\overrightarrow{AC}\\
+  &=-\overrightarrow{AB}-2(\overrightarrow{AB}+\overrightarrow{AD})\\
+  &=-3\overrightarrow{AB}-2\overrightarrow{AD}
+  \end{aligned}
+  \]
+  \item $s=1+2-1+2=4\neq 0$. Le point $G$ vérifie :
+  \[
+  \begin{aligned}
+  \overrightarrow{AG}&=\frac{1}{4}\left(2\overrightarrow{AB}-\overrightarrow{AC}+2\overrightarrow{AD}\right)\\
+  &=\frac{1}{4}\left(2(\overrightarrow{AB}+\overrightarrow{AD})-\overrightarrow{AC}\right)\\
+  &=\frac{1}{4}\left(2\overrightarrow{AC}-\overrightarrow{AC}\right)\\
+  &=\frac{1}{4}\overrightarrow{AC}
+  \end{aligned}
+  \]
+  Donc $\vec t=4\overrightarrow{MG}$, où $G$ est le milieu de $[AO]$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.5,0);
+  \coordinate (D) at (1.3,2.4);
+  \coordinate (C) at (5.8,2.4);
+  \coordinate (O) at ($(A)!0.5!(C)$);
+  \coordinate (G) at ($(A)!0.25!(C)$);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[blue] (A)--(C) (B)--(D);
+  \foreach \p/\pos in {A/below left,B/below right,C/above right,D/above left,O/above}
+    \fill (\p) circle (1.5pt) node[\pos,yshift=1pt]{$\p$};
+  \fill[red] (G) circle (2pt) node[below right]{$G$};
+\end{tikzpicture}
+\end{center}
+
+\section*{III. Vecteurs de l'espace}
+
+\subsection*{1. Extension à l'espace}
+
+La notion de vecteur, l'égalité de deux vecteurs, l'addition, la relation de Chasles, la multiplication par un réel et la colinéarité s'étendent à l'espace avec les mêmes règles de calcul que dans le plan.
+
+\paragraph{Droite de l'espace :} Si $A\neq B$, alors $M\in(AB)$ si et seulement s'il existe un réel $k$ tel que $\overrightarrow{AM}=k\overrightarrow{AB}$.
+
+\paragraph{Règle du parallélépipède :} Si $ABCDEFGH$ est un parallélépipède, alors $\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AE}=\overrightarrow{AG}$. En effet :
+\[
+\begin{aligned}
+\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AE}
+&=\overrightarrow{AC}+\overrightarrow{AE}\\
+&=\overrightarrow{AC}+\overrightarrow{CG}\\
+&=\overrightarrow{AG}
+\end{aligned}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,>=latex]
+  \coordinate (A) at (0,0); \coordinate (B) at (4.2,0);
+  \coordinate (D) at (2.2,0.7); \coordinate (C) at (6.4,0.7);
+  \coordinate (E) at (0,3); \coordinate (F) at (4.2,3);
+  \coordinate (H) at (2.2,3.7); \coordinate (G) at (6.4,3.7);
+  \draw[thick] (B)--(C)--(G)--(F)--cycle (E)--(F) (E)--(H)--(G);
+  \draw[dashed] (D)--(C) (D)--(H);
+  \draw[->,very thick,blue] (A)--(B);
+  \draw[->,very thick,blue,dashed] (A)--(D);
+  \draw[->,very thick,blue] (A)--(E);
+  \draw[->,very thick,red,dashed] (A)--(G);
+  \foreach \p/\pos in {A/below left,B/below right,C/right,D/below right,E/left,F/above left,G/above right,H/above left}
+    \node[\pos] at (\p) {$\p$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{2. Vecteurs coplanaires}
+
+\paragraph{Définition :} Trois vecteurs $\vec u=\overrightarrow{AB}$, $\vec v=\overrightarrow{AC}$ et $\vec w=\overrightarrow{AD}$ de l'espace sont coplanaires si les points $A$, $B$, $C$ et $D$ sont dans un même plan.
+
+\paragraph{Propriété :} Soit $\vec u$ et $\vec v$ deux vecteurs \textbf{non colinéaires}. Les vecteurs $\vec u$, $\vec v$ et $\vec w$ sont coplanaires si et seulement s'il existe deux réels $x$ et $y$ tels que $\vec w=x\vec u+y\vec v$.
+
+\paragraph{Conséquence :} Si $A$, $B$, $C$ ne sont pas alignés, alors $M\in(ABC)$ si et seulement s'il existe deux réels $x$ et $y$ tels que $\overrightarrow{AM}=x\overrightarrow{AB}+y\overrightarrow{AC}$.
+
+\paragraph{Exemples :} Dans le parallélépipède $ABCDEFGH$ précédent :
+\begin{itemize}
+  \item $\overrightarrow{AB}$, $\overrightarrow{AD}$ et $\overrightarrow{EG}$ sont coplanaires, car $\overrightarrow{EG}=\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{AD}$ ;
+  \item $\overrightarrow{AB}$, $\overrightarrow{AD}$ et $\overrightarrow{AE}$ ne sont pas coplanaires, car $E\notin(ABD)$.
+\end{itemize}
+
+\subsection*{3. Décomposition d'un vecteur de l'espace}
+
+\paragraph{Théorème :} Soit $\vec i$, $\vec j$ et $\vec k$ trois vecteurs \textbf{non coplanaires} de l'espace. Pour tout vecteur $\vec u$ de l'espace, il existe un unique triplet de réels $(x,y,z)$ tel que :
+\[
+\vec u=x\vec i+y\vec j+z\vec k
+\]
+On dit que $(\vec i,\vec j,\vec k)$ est une \textbf{base} de l'espace et que $(x,y,z)$ est le triplet de coordonnées de $\vec u$ dans cette base.
+
+\medskip
+\textit{Démonstration.} Soit $O$ un point et $M$ le point tel que $\overrightarrow{OM}=\vec u$. On note $\mathcal P$ le plan passant par $O$ et dirigé par $\vec i$ et $\vec j$.
+\begin{itemize}
+  \item \textbf{Existence.} Comme $\vec i$, $\vec j$, $\vec k$ ne sont pas coplanaires, la droite passant par $M$ et dirigée par $\vec k$ coupe $\mathcal P$ en un point $M'$.
+  On a $\overrightarrow{OM'}=x\vec i+y\vec j$ (décomposition dans le plan $\mathcal P$) et $\overrightarrow{M'M}=z\vec k$. Donc :
+  \[
+  \begin{aligned}
+  \vec u&=\overrightarrow{OM'}+\overrightarrow{M'M}\\
+  &=x\vec i+y\vec j+z\vec k
+  \end{aligned}
+  \]
+  \item \textbf{Unicité.} Supposons $x\vec i+y\vec j+z\vec k=x'\vec i+y'\vec j+z'\vec k$. Alors $(z-z')\vec k=(x'-x)\vec i+(y'-y)\vec j$.
+  Si $z\neq z'$, on pourrait exprimer $\vec k$ en fonction de $\vec i$ et $\vec j$ : les trois vecteurs seraient coplanaires, ce qui est faux. Donc $z=z'$, puis $x=x'$ et $y=y'$ car $\vec i$ et $\vec j$ ne sont pas colinéaires.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=latex]
+  \fill[gray!12] (-1.6,-1.7)--(4.6,-1.7)--(6,0.8)--(-0.2,0.8)--cycle;
+  \node at (-0.9,-1.35) {$\mathcal P$};
+  \coordinate (O) at (0.8,0);
+  \coordinate (X) at (0.1,-1.25);
+  \coordinate (Y) at (4.3,0);
+  \coordinate (N) at (3.6,-1.25);
+  \coordinate (M) at (3.6,1.95);
+  \draw[dashed] (X)--(N)--(Y);
+  \draw[blue!60,thick] (O)--(X) (O)--(Y);
+  \draw[->,very thick,blue] (O)--($(O)!0.5!(X)$) node[left]{$\vec i$};
+  \draw[->,very thick,blue] (O)--($(O)!0.3!(Y)$) node[above]{$\vec j$};
+  \draw[->,very thick,green!50!black] (O)--++(0,1.3) node[left]{$\vec k$};
+  \draw[->,thick] (O)--(N);
+  \draw[->,thick,green!50!black] (N)--(M) node[midway,right]{$z\vec k$};
+  \draw[->,very thick,red] (O)--(M) node[midway,above left]{$\vec u$};
+  \fill (O) circle (1.5pt) node[above left]{$O$};
+  \fill (N) circle (1.5pt) node[below right]{$M'$};
+  \fill (M) circle (1.5pt) node[right]{$M$};
+\end{tikzpicture}
+\end{center}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : décomposer un vecteur de l'espace}]
+\begin{enumerate}
+  \item On choisit trois vecteurs de base non coplanaires, de préférence de même origine (trois arêtes issues d'un même sommet).
+  \item Avec la relation de Chasles, on « suit les arêtes » de l'origine à l'extrémité du vecteur.
+  \item On remplace chaque vecteur par un vecteur de base, puis on regroupe.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection*{4. Coordonnées dans l'espace}
+
+Soit $O$ un point et $(\vec i,\vec j,\vec k)$ une base de l'espace. On dit que $(O,\vec i,\vec j,\vec k)$ est un \textbf{repère} de l'espace. Les coordonnées d'un point $M$ sont celles du vecteur $\overrightarrow{OM}$.
+\begin{itemize}
+  \item Si $\vec u(x,y,z)$ et $\vec v(x',y',z')$, alors $\vec u+\vec v$ a pour coordonnées $(x+x',\,y+y',\,z+z')$ et $k\vec u$ a pour coordonnées $(kx,ky,kz)$.
+  \item $\overrightarrow{AB}$ a pour coordonnées $(x_B-x_A,\,y_B-y_A,\,z_B-z_A)$.
+  \item Le milieu de $[AB]$ a pour coordonnées $\left(\frac{x_A+x_B}{2},\frac{y_A+y_B}{2},\frac{z_A+z_B}{2}\right)$.
+\end{itemize}
+
+\paragraph{Application 3 (dans un cube) :}
+$ABCDEFGH$ est un cube. $I$ est le milieu de $[GH]$ et $J$ est le centre de la face $BCGF$.
+\begin{enumerate}
+  \item Décomposer $\overrightarrow{EC}$, $\overrightarrow{AI}$ et $\overrightarrow{AJ}$ dans la base $(\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE})$.
+  \item En déduire la décomposition de $\overrightarrow{IJ}$.
+  \item Montrer que les droites $(IJ)$ et $(BH)$ sont parallèles.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.6,0);
+  \coordinate (D) at (1.5,1.1); \coordinate (C) at (5.1,1.1);
+  \coordinate (E) at (0,3.6); \coordinate (F) at (3.6,3.6);
+  \coordinate (H) at (1.5,4.7); \coordinate (G) at (5.1,4.7);
+  \coordinate (I) at ($(G)!0.5!(H)$);
+  \coordinate (J) at ($(B)!0.5!(G)$);
+  \draw[thick] (A)--(B)--(C)--(G)--(F)--(E)--cycle (B)--(F) (E)--(H)--(G);
+  \draw[dashed] (A)--(D)--(C) (D)--(H);
+  \draw[gray] (B)--(G) (C)--(F);
+  \draw[red,thick,dashed] (I)--(J);
+  \draw[blue,thick,dashed] (B)--(H);
+  \foreach \p/\pos in {A/below left,B/below right,C/right,D/above left,E/left,F/above left,G/above right,H/above left}
+    \node[\pos] at (\p) {$\p$};
+  \fill (I) circle (1.5pt) node[above]{$I$};
+  \fill (J) circle (1.5pt) node[right,xshift=2pt]{$J$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item On suit les arêtes du cube :
+  \[
+  \begin{aligned}
+  \overrightarrow{EC}&=\overrightarrow{EA}+\overrightarrow{AB}+\overrightarrow{BC}\\
+  &=\overrightarrow{AB}+\overrightarrow{AD}-\overrightarrow{AE}
+  \end{aligned}
+  \qquad\qquad
+  \begin{aligned}
+  \overrightarrow{AI}&=\overrightarrow{AD}+\overrightarrow{DH}+\overrightarrow{HI}\\
+  &=\frac{1}{2}\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AE}
+  \end{aligned}
+  \]
+  $J$ est le milieu de $[BG]$, donc :
+  \[
+  \begin{aligned}
+  \overrightarrow{AJ}&=\overrightarrow{AB}+\frac{1}{2}\overrightarrow{BG}\\
+  &=\overrightarrow{AB}+\frac{1}{2}(\overrightarrow{BC}+\overrightarrow{CG})\\
+  &=\overrightarrow{AB}+\frac{1}{2}\overrightarrow{AD}+\frac{1}{2}\overrightarrow{AE}
+  \end{aligned}
+  \]
+  \item On a :
+  \[
+  \begin{aligned}
+  \overrightarrow{IJ}&=\overrightarrow{AJ}-\overrightarrow{AI}\\
+  &=\left(1-\frac{1}{2}\right)\overrightarrow{AB}+\left(\frac{1}{2}-1\right)\overrightarrow{AD}+\left(\frac{1}{2}-1\right)\overrightarrow{AE}\\
+  &=\frac{1}{2}\overrightarrow{AB}-\frac{1}{2}\overrightarrow{AD}-\frac{1}{2}\overrightarrow{AE}
+  \end{aligned}
+  \]
+  \item De même :
+  \[
+  \begin{aligned}
+  \overrightarrow{BH}&=\overrightarrow{BA}+\overrightarrow{AD}+\overrightarrow{DH}\\
+  &=-\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AE}\\
+  &=-2\overrightarrow{IJ}
+  \end{aligned}
+  \]
+  Les vecteurs $\overrightarrow{BH}$ et $\overrightarrow{IJ}$ sont colinéaires, donc $(IJ)\parallel(BH)$.
+\end{enumerate}
+
+\paragraph{Application 4 (dans un tétraèdre) :}
+$ABCD$ est un tétraèdre, $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[CD]$.
+\begin{enumerate}
+  \item Décomposer $\overrightarrow{IJ}$ dans la base $(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})$.
+  \item Montrer que les vecteurs $\overrightarrow{IJ}$, $\overrightarrow{AC}$ et $\overrightarrow{BD}$ sont coplanaires.
+  \item Réduire, pour tout point $M$ de l'espace, le vecteur $\overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}$. On précisera la position du point $G$ obtenu.
+  \item Décomposer $\overrightarrow{AG}$ dans la base $(\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 4}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (2,3.6);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (3.9,-1.3);
+  \coordinate (D) at (5.2,0.6);
+  \coordinate (I) at ($(A)!0.5!(B)$);
+  \coordinate (J) at ($(C)!0.5!(D)$);
+  \coordinate (G) at ($(I)!0.5!(J)$);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);
+  \draw[dashed] (B)--(D);
+  \draw[blue,thick,dashed] (I)--(J);
+  \foreach \p/\pos in {A/above,B/left,C/below,D/right,I/left,J/below right}
+    \fill (\p) circle (1.5pt) node[\pos]{$\p$};
+  \fill[red] (G) circle (2pt) node[below left]{$G$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item $\overrightarrow{AI}=\frac{1}{2}\overrightarrow{AB}$ et $\overrightarrow{AJ}=\frac{1}{2}(\overrightarrow{AC}+\overrightarrow{AD})$, car $J$ est le milieu de $[CD]$. Donc :
+  \[
+  \begin{aligned}
+  \overrightarrow{IJ}&=\overrightarrow{AJ}-\overrightarrow{AI}\\
+  &=-\frac{1}{2}\overrightarrow{AB}+\frac{1}{2}\overrightarrow{AC}+\frac{1}{2}\overrightarrow{AD}
+  \end{aligned}
+  \]
+  \item On regroupe $\overrightarrow{AD}$ et $-\overrightarrow{AB}$ :
+  \[
+  \begin{aligned}
+  \overrightarrow{IJ}&=\frac{1}{2}\overrightarrow{AC}+\frac{1}{2}(\overrightarrow{AD}-\overrightarrow{AB})\\
+  &=\frac{1}{2}\overrightarrow{AC}+\frac{1}{2}\overrightarrow{BD}
+  \end{aligned}
+  \]
+  Comme $\overrightarrow{AC}$ et $\overrightarrow{BD}$ ne sont pas colinéaires, les vecteurs $\overrightarrow{IJ}$, $\overrightarrow{AC}$ et $\overrightarrow{BD}$ sont coplanaires.
+  \item $s=4\neq 0$. Soit $G$ le milieu de $[IJ]$ :
+  \[
+  \begin{aligned}
+  \overrightarrow{MA}+\overrightarrow{MB}+\overrightarrow{MC}+\overrightarrow{MD}
+  &=2\overrightarrow{MI}+2\overrightarrow{MJ}\\
+  &=2(\overrightarrow{MI}+\overrightarrow{MJ})\\
+  &=4\overrightarrow{MG}
+  \end{aligned}
+  \]
+  \item On prend $M=A$ dans l'égalité précédente : $\overrightarrow{AB}+\overrightarrow{AC}+\overrightarrow{AD}=4\overrightarrow{AG}$, donc
+  \[
+  \overrightarrow{AG}=\frac{1}{4}\overrightarrow{AB}+\frac{1}{4}\overrightarrow{AC}+\frac{1}{4}\overrightarrow{AD}
+  \]
+\end{enumerate}
+
+\paragraph{Application 5 (avec les coordonnées) :}
+Dans une base de l'espace, on donne $\vec u(1,0,1)$, $\vec v(0,1,1)$, $\vec w(1,1,0)$ et $\vec t(3,4,5)$.
+\begin{enumerate}
+  \item Montrer que $(\vec u,\vec v,\vec w)$ est une base de l'espace.
+  \item Décomposer $\vec t$ dans cette base.
+\end{enumerate}
+
+\subsection*{Correction de l'application 5}
+\begin{enumerate}
+  \item $\vec u$ et $\vec v$ ne sont pas colinéaires, car leurs coordonnées ne sont pas proportionnelles. Cherchons $x$ et $y$ tels que $\vec w=x\vec u+y\vec v$ :
+  \[
+  \begin{cases}x=1\\y=1\\x+y=0\end{cases}
+  \]
+  Ce système n'a pas de solution, car $1+1=2\neq 0$. Les trois vecteurs ne sont donc pas coplanaires : $(\vec u,\vec v,\vec w)$ est une base.
+  \item On cherche $a$, $b$ et $c$ tels que $\vec t=a\vec u+b\vec v+c\vec w$ :
+  \[
+  \begin{aligned}
+  \begin{cases}a+c=3\\b+c=4\\a+b=5\end{cases}
+  &\iff\begin{cases}a=3-c\\b=4-c\\7-2c=5\end{cases}\\
+  &\iff\begin{cases}a=2\\b=3\\c=1\end{cases}
+  \end{aligned}
+  \]
+  Donc $\vec t=2\vec u+3\vec v+\vec w$.
+\end{enumerate}
+\end{document}
