@@ -1,1 +1,806 @@
-s
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Limites et continuité}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 9 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Reconnaître une limite ; restituer les théorèmes sur les limites et les utiliser dans les calculs.
+  \item Démontrer qu'une fonction est continue en un point, à droite ou à gauche en un point, sur un intervalle.
+  \item Reconnaître graphiquement une fonction continue en un point ou sur un intervalle.
+  \item Identifier les fonctions usuelles continues.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{I. Notion de limite}
+
+\subsection*{1. Activité}
+
+On donne $f(x)=\frac{x^2-4}{x-2}$ et $g(x)=\frac{1}{x}$.
+\begin{enumerate}
+  \item Déterminer $D_f$, puis calculer $f(x)$ pour $x=1{,}9$ ; $1{,}99$ ; $1{,}999$ ; $2{,}001$ ; $2{,}01$ ; $2{,}1$. De quel nombre $f(x)$ se rapproche-t-il quand $x$ se rapproche de $2$ ?
+  \item Calculer $g(x)$ pour $x=10$ ; $100$ ; $1000$ ; $10^6$. Que devient $g(x)$ quand $x$ devient de plus en plus grand ?
+  \item Calculer $g(x)$ pour $x=0{,}1$ ; $0{,}01$ ; $0{,}001$ ; $10^{-6}$. Que devient $g(x)$ quand $x$ se rapproche de $0$ en restant positif ?
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item $D_f=\R\setminus\{2\}$. Pour $x\neq 2$, $f(x)=\frac{(x-2)(x+2)}{x-2}=x+2$. On obtient :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+  \hline
+  $x$ & $1{,}9$ & $1{,}99$ & $1{,}999$ & $2$ & $2{,}001$ & $2{,}01$ & $2{,}1$\\ \hline
+  $f(x)$ & $3{,}9$ & $3{,}99$ & $3{,}999$ & \textcolor{red}{non définie} & $4{,}001$ & $4{,}01$ & $4{,}1$\\ \hline
+  \end{tabular}
+  \end{center}
+  $f(2)$ n'existe pas, mais $f(x)$ se rapproche de $4$ quand $x$ se rapproche de $2$. On note $\limi{2}f(x)=4$.
+  \item $g(x)$ vaut $0{,}1$ ; $0{,}01$ ; $0{,}001$ ; $10^{-6}$ : $g(x)$ se rapproche de $0$. On note $\limi{\pinf}g(x)=0$.
+  \item $g(x)$ vaut $10$ ; $100$ ; $1000$ ; $10^6$ : $g(x)$ devient aussi grand que l'on veut. On note $\limi{0^+}g(x)=\pinf$.
+\end{enumerate}
+
+\subsection*{2. Limite en un réel $a$}
+
+Dans tout le cours, dire que « $x$ tend vers $a$ » signifie que $x$ se rapproche de $a$ en restant \textbf{différent de $a$}. Le nombre $a$ peut appartenir ou non à $D_f$.
+
+\paragraph{Limite finie :} $\limi{a}f(x)=\ell$ signifie que $f(x)$ est aussi proche que l'on veut de $\ell$ dès que $x$ est assez proche de $a$.
+
+\paragraph{Limite infinie :} $\limi{a}f(x)=\pinf$ signifie que $f(x)$ est aussi grand que l'on veut dès que $x$ est assez proche de $a$. On définit de même $\limi{a}f(x)=\minf$.
+
+\exemple
+\begin{center}
+\begin{tikzpicture}[scale=0.75,>=latex,baseline=(current bounding box.north)]
+  \repere{-1}{5}{-1}{5}
+  \draw[blue,very thick] (-1,1)--(2.8,4.8);
+  \draw[red,dashed,thick] (2,0)--(2,4)--(0,4);
+  \draw[->,red,thick] (0.9,-0.35)--(1.75,-0.35);
+  \draw[->,red,thick] (3.1,-0.35)--(2.25,-0.35);
+  \vide{(2,4)}
+  \node[below] at (2,-0.1) {$2$}; \node[left] at (0,4) {$4$};
+  \node at (2,-1.9) {$\limi{2}\frac{x^2-4}{x-2}=4$};
+\end{tikzpicture}\hspace{2cm}
+\begin{tikzpicture}[scale=0.75,>=latex,baseline=(current bounding box.north)]
+  \repere{-3}{3}{-1}{5}
+  \draw[blue,very thick,domain=0.45:3,samples=60] plot (\x,{1/(\x*\x)});
+  \draw[blue,very thick,domain=-3:-0.45,samples=60] plot (\x,{1/(\x*\x)});
+  \draw[->,red,thick] (0.7,2.6)--(0.5,4.4);
+  \draw[->,red,thick] (-0.7,2.6)--(-0.5,4.4);
+  \node at (0,-1.9) {$\limi{0}\frac{1}{x^2}=\pinf$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{3. Limite à gauche, limite à droite}
+
+\begin{itemize}
+  \item La limite de $f$ \textbf{à gauche} en $a$ est la limite de $f(x)$ quand $x$ tend vers $a$ avec $x<a$. On la note $\limi{a^-}f(x)$.
+  \item La limite de $f$ \textbf{à droite} en $a$ est la limite de $f(x)$ quand $x$ tend vers $a$ avec $x>a$. On la note $\limi{a^+}f(x)$.
+\end{itemize}
+
+\paragraph{Théorème :} Si $f$ est définie de part et d'autre de $a$, alors $f$ a une limite en $a$ si et seulement si ses limites à gauche et à droite en $a$ existent et sont \textbf{égales}.
+
+\exemple
+\begin{center}
+\begin{tikzpicture}[scale=0.7,>=latex,baseline=(current bounding box.north)]
+  \repere{-3}{3}{-3}{3}
+  \draw[blue,very thick,domain=0.333:3,samples=60] plot (\x,{1/\x});
+  \draw[blue,very thick,domain=-3:-0.333,samples=60] plot (\x,{1/\x});
+  \node[align=center] at (0,-4.5) {$\limi{0^-}\frac1x=\minf$ et $\limi{0^+}\frac1x=\pinf$ :\\ pas de limite en $0$};
+\end{tikzpicture}\hspace{2cm}
+\begin{tikzpicture}[scale=0.7,>=latex,baseline=(current bounding box.north)]
+  \repere{-2}{4}{-2}{4}
+  \draw[blue,very thick] (-2,-1)--(1,2);
+  \draw[blue,very thick] (1,3)--(4,0);
+  \plein{(1,2)} \vide{(1,3)}
+  \draw[dashed] (1,0)--(1,2)--(0,2) (0,3)--(0.9,3);
+  \node[below] at (1,0) {$1$}; \node[left] at (0,2) {$2$}; \node[left] at (0,3) {$3$};
+  \node[align=center] at (1,-3.4) {$\limi{1^-}f(x)=2$ et $\limi{1^+}f(x)=3$ :\\ pas de limite en $1$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{4. Limite en $\pinf$ et en $\minf$}
+
+\begin{itemize}
+  \item $\limi{\pinf}f(x)=\ell$ signifie que $f(x)$ est aussi proche que l'on veut de $\ell$ dès que $x$ est assez grand.
+  \item $\limi{\pinf}f(x)=\pinf$ signifie que $f(x)$ est aussi grand que l'on veut dès que $x$ est assez grand.
+\end{itemize}
+On définit de même les autres cas ($x$ tend vers $\minf$, limite égale à $\minf$).
+
+\newpage
+\exemple
+\begin{center}
+\begin{tikzpicture}[scale=0.6,>=latex,baseline=(current bounding box.north)]
+  \repere{0}{7}{-1}{5}
+  \draw[blue,very thick,domain=0.5:7,samples=60] plot (\x,{2+1.5/\x});
+  \draw[red,dashed,thick] (0,2)--(7,2);
+  \node[left] at (0,2) {$2$};
+  \node at (3.5,-1.8) {$\limi{\pinf}f(x)=2$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.6,>=latex,baseline=(current bounding box.north)]
+  \repere{-3}{3}{-1}{5}
+  \draw[blue,very thick,domain=-2.2:2.2,samples=60] plot (\x,{\x*\x});
+  \node[align=center] at (0,-2.5) {$\limi{\pinf}x^2=\pinf$\\[2pt] $\limi{\minf}x^2=\pinf$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.6,>=latex,baseline=(current bounding box.north)]
+  \repere{-3}{3}{-3}{3}
+  \draw[blue,very thick,domain=-1.44:1.44,samples=60] plot (\x,{\x*\x*\x});
+  \node[align=center] at (0,-4.5) {$\limi{\pinf}x^3=\pinf$\\[2pt] $\limi{\minf}x^3=\minf$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{5. Limites de référence}
+
+$n$ est un entier naturel non nul.
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{En $\pinf$} & \textbf{En $\minf$} & \textbf{En $0$}\\ \hline
+$\limi{\pinf}x^n=\pinf$ & $\limi{\minf}x^n=\pinf$ si $n$ est pair & $\limi{0}x^n=0$\\ \hline
+$\limi{\pinf}\sqrt x=\pinf$ & $\limi{\minf}x^n=\minf$ si $n$ est impair & $\limi{0^+}\sqrt x=0$\\ \hline
+$\limi{\pinf}\frac{1}{x^n}=0$ & $\limi{\minf}\frac{1}{x^n}=0$ & $\limi{0^+}\frac{1}{x^n}=\pinf$\\ \hline
+$\limi{\pinf}\frac{1}{\sqrt x}=0$ & $\limi{\minf}|x|=\pinf$ & $\limi{0^-}\frac{1}{x^n}=\pinf$ si $n$ est pair, $\minf$ si $n$ est impair\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Propriété (limite en un point de l'ensemble de définition) :} Si $f$ est une fonction polynôme, rationnelle, racine carrée, valeur absolue, sinus ou cosinus et si $a\in D_f$, alors $\limi{a}f(x)=f(a)$.
+
+\exemple $\limi{2}(x^2+3x-1)=4+6-1=9$ ; \quad $\limi{1}\frac{x+3}{x+1}=\frac42=2$ ; \quad $\limi{9}\sqrt x=3$ ; \quad $\limi{-5}|x|=5$.
+
+\paragraph{Application 1 (lecture graphique) :} La courbe ci-dessous représente une fonction $f$ définie sur $\R\setminus\{1\}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7,>=latex]
+  \repere{-6}{8}{-4}{5}
+  \draw[blue,very thick,domain=-6:0.834,samples=80] plot (\x,{2+1/(\x-1)});
+  \draw[blue,very thick,domain=1.167:8,samples=80] plot (\x,{-1+1/(\x-1)});
+  \draw[red,dashed,thick] (1,-4)--(1,5) (-6,2)--(1,2) (1,-1)--(8,-1);
+  \node[below right,font=\small] at (1,0) {$1$};
+  \node[above right,font=\small] at (0,2) {$2$};
+  \node[left,font=\small] at (0,-1) {$-1$};
+\end{tikzpicture}
+\end{center}
+Lire graphiquement $\limi{\minf}f(x)$, $\limi{\pinf}f(x)$, $\limi{1^-}f(x)$, $\limi{1^+}f(x)$ et $\limi{0}f(x)$. La fonction $f$ a-t-elle une limite en $1$ ?
+
+\subsection*{Correction de l'application 1}
+\begin{itemize}
+  \item À gauche, la courbe se rapproche de la droite $y=2$ : $\limi{\minf}f(x)=2$. À droite, elle se rapproche de la droite $y=-1$ : $\limi{\pinf}f(x)=-1$.
+  \item Quand $x$ se rapproche de $1$ par la gauche, la courbe descend sans fin : $\limi{1^-}f(x)=\minf$.
+  \item Quand $x$ se rapproche de $1$ par la droite, la courbe monte sans fin : $\limi{1^+}f(x)=\pinf$.
+  \item La courbe passe par le point $(0,1)$ sans coupure : $\limi{0}f(x)=1$.
+  \item Les limites à gauche et à droite en $1$ sont différentes, donc $f$ n'a pas de limite en $1$.
+\end{itemize}
+
+\section*{II. Théorèmes sur les limites}
+
+\subsection*{1. Opérations sur les limites}
+
+Dans ces tableaux, $\ell$ et $\ell'$ sont des réels et les limites sont prises au même endroit ($a$, $a^+$, $a^-$, $\pinf$ ou $\minf$). L'abréviation \textbf{F.I.} signifie \textbf{forme indéterminée} : le tableau ne permet pas de conclure et il faut transformer l'expression.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\textbf{Somme}\\[3pt]
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+$\lim f$ & $\ell$ & $\ell$ & $\ell$ & $\pinf$ & $\minf$ & $\pinf$\\ \hline
+$\lim g$ & $\ell'$ & $\pinf$ & $\minf$ & $\pinf$ & $\minf$ & $\minf$\\ \hline
+$\lim(f+g)$ & $\ell+\ell'$ & $\pinf$ & $\minf$ & $\pinf$ & $\minf$ & \textcolor{red}{\textbf{F.I.}}\\ \hline
+\end{tabular}
+
+\medskip
+\textbf{Produit}\\[3pt]
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+$\lim f$ & $\ell$ & $\ell\neq 0$ & $\infty$ & $0$\\ \hline
+$\lim g$ & $\ell'$ & $\infty$ & $\infty$ & $\infty$\\ \hline
+$\lim(f\times g)$ & $\ell\ell'$ & $\infty$ & $\infty$ & \textcolor{red}{\textbf{F.I.}}\\ \hline
+\end{tabular}
+
+\medskip
+\textbf{Quotient}\\[3pt]
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+$\lim f$ & $\ell$ & $\ell$ & $\infty$ & $\ell\neq 0$ & $\infty$ & $0$ & $\infty$\\ \hline
+$\lim g$ & $\ell'\neq 0$ & $\infty$ & $\ell'\neq 0$ & $0^+$ ou $0^-$ & $0^+$ ou $0^-$ & $0$ & $\infty$\\ \hline
+$\lim\frac fg$ & $\frac{\ell}{\ell'}$ & $0$ & $\infty$ & $\infty$ & $\infty$ & \textcolor{red}{\textbf{F.I.}} & \textcolor{red}{\textbf{F.I.}}\\ \hline
+\end{tabular}
+\end{center}
+Quand le résultat est $\infty$, on détermine son signe ($\pinf$ ou $\minf$) avec la \textbf{règle des signes}. La notation $0^+$ (resp. $0^-$) signifie que $g(x)$ tend vers $0$ en restant positif (resp. négatif).
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Les quatre formes indéterminées à retenir}]
+\[
+(\pinf)+(\minf)\qquad\qquad 0\times\infty\qquad\qquad \frac{0}{0}\qquad\qquad \frac{\infty}{\infty}
+\]
+\end{tcolorbox}
+
+\exemple
+\begin{itemize}
+  \item $\limi{\pinf}x^2=\pinf$ et $\limi{\pinf}\frac1x=0$, donc $\limi{\pinf}\left(x^2+\frac1x\right)=\pinf$.
+  \item $\limi{\minf}x^3=\minf$ et $\limi{\minf}(1-x)=\pinf$, donc $\limi{\minf}x^3(1-x)=\minf$.
+  \item $\limi{\pinf}(\sqrt x+3)=\pinf$, donc $\limi{\pinf}\frac{5}{\sqrt x+3}=0$.
+\end{itemize}
+
+\exemple Étudions $f(x)=\frac{x+1}{x-3}$ en $3$. Le numérateur tend vers $4$ et le dénominateur vers $0$. On étudie donc le signe de $x-3$ :
+\begin{center}
+\begin{tikzpicture}
+  \tkzTabInit[lgt=2,espcl=2.2]{$x$/0.7,$x-3$/0.8}{$\minf$,$3$,$\pinf$}
+  \tkzTabLine{,-,z,+,}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+  \item Si $x<3$, alors $x-3<0$ : $\limi{3^-}(x-3)=0^-$, donc $\limi{3^-}\frac{x+1}{x-3}=\minf$.
+  \item Si $x>3$, alors $x-3>0$ : $\limi{3^+}(x-3)=0^+$, donc $\limi{3^+}\frac{x+1}{x-3}=\pinf$.
+\end{itemize}
+
+\subsection*{2. Fonctions polynômes et fonctions rationnelles à l'infini}
+
+\paragraph{Théorème :}
+\begin{itemize}
+  \item En $\pinf$ et en $\minf$, une fonction polynôme a la même limite que son terme de plus haut degré.
+  \item En $\pinf$ et en $\minf$, une fonction rationnelle a la même limite que le quotient des termes de plus haut degré du numérateur et du dénominateur.
+\end{itemize}
+
+\textit{Pourquoi ?} Prenons $P(x)=2x^3-5x^2+1$ : c'est une F.I. en $\pinf$. On factorise par $x^3$ :
+\[
+P(x)=x^3\left(2-\frac5x+\frac{1}{x^3}\right)\qquad\text{avec}\qquad \limi{\pinf}\left(2-\frac5x+\frac{1}{x^3}\right)=2
+\]
+Donc $\limi{\pinf}P(x)=\limi{\pinf}2x^3=\pinf$.
+
+\exemple
+\[
+\begin{aligned}
+\limi{\minf}(-2x^3+5x^2-1)&=\limi{\minf}(-2x^3)\\
+&=\pinf
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\limi{\pinf}\frac{3x^2-x+1}{x^2+4}&=\limi{\pinf}\frac{3x^2}{x^2}\\
+&=3
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\limi{\pinf}\frac{2x+1}{x^2-3}&=\limi{\pinf}\frac{2x}{x^2}\\
+&=\limi{\pinf}\frac2x\\
+&=0
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\limi{\minf}\frac{x^3+1}{2x-5}&=\limi{\minf}\frac{x^3}{2x}\\
+&=\limi{\minf}\frac{x^2}{2}\\
+&=\pinf
+\end{aligned}
+\]
+
+\textbf{Attention :} ce théorème ne s'applique \textbf{qu'en $\pinf$ et en $\minf$}, jamais en un réel $a$.
+
+\subsection*{3. Lever une forme indéterminée $\frac00$ ou $\infty-\infty$}
+
+\exemple \textbf{Factoriser et simplifier.} $\limi{1}\frac{2x^2-x-1}{x^2-1}$ est une F.I. $\frac00$. Comme $1$ est racine du numérateur et du dénominateur, on factorise par $x-1$ :
+\[
+\begin{aligned}
+\limi{1}\frac{2x^2-x-1}{x^2-1}&=\limi{1}\frac{(x-1)(2x+1)}{(x-1)(x+1)}\\
+&=\limi{1}\frac{2x+1}{x+1}\\
+&=\frac32
+\end{aligned}
+\]
+
+\exemple \textbf{Utiliser l'expression conjuguée.}
+\[
+\begin{aligned}
+\limi{0}\frac{\sqrt{x+4}-2}{x}&=\limi{0}\frac{(\sqrt{x+4}-2)(\sqrt{x+4}+2)}{x(\sqrt{x+4}+2)}\\
+&=\limi{0}\frac{x+4-4}{x(\sqrt{x+4}+2)}\\
+&=\limi{0}\frac{1}{\sqrt{x+4}+2}\\
+&=\frac14
+\end{aligned}
+\qquad
+\begin{aligned}
+\limi{\pinf}(\sqrt{x^2+1}-x)&=\limi{\pinf}\frac{(\sqrt{x^2+1}-x)(\sqrt{x^2+1}+x)}{\sqrt{x^2+1}+x}\\
+&=\limi{\pinf}\frac{x^2+1-x^2}{\sqrt{x^2+1}+x}\\
+&=\limi{\pinf}\frac{1}{\sqrt{x^2+1}+x}\\
+&=0
+\end{aligned}
+\]
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : calculer une limite}]
+\begin{enumerate}
+  \item On remplace $x$ par $a$ (ou on cherche la limite de chaque terme) et on utilise les tableaux d'opérations.
+  \item Si on obtient $\frac{\ell}{0}$ avec $\ell\neq 0$ : on étudie le \textbf{signe du dénominateur} et on distingue la gauche et la droite.
+  \item Si on obtient une forme indéterminée :
+  \begin{itemize}
+    \item polynôme ou fraction rationnelle en $\pm\infty$ : termes de plus haut degré ;
+    \item $\frac00$ avec des polynômes : on factorise par $x-a$ et on simplifie ;
+    \item avec une racine carrée : on multiplie par l'expression conjuguée ou on factorise.
+  \end{itemize}
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection*{4. Théorèmes de comparaison}
+
+Soit $f$, $g$ et $h$ trois fonctions. Ces résultats, énoncés en $\pinf$, sont aussi valables en $\minf$ et en un réel $a$.
+\begin{itemize}
+  \item Si $f(x)\geq g(x)$ pour $x$ assez grand et $\limi{\pinf}g(x)=\pinf$, alors $\limi{\pinf}f(x)=\pinf$.
+  \item Si $f(x)\leq g(x)$ pour $x$ assez grand et $\limi{\pinf}g(x)=\minf$, alors $\limi{\pinf}f(x)=\minf$.
+  \item \textbf{Théorème des gendarmes :} si $g(x)\leq f(x)\leq h(x)$ pour $x$ assez grand et $\limi{\pinf}g(x)=\limi{\pinf}h(x)=\ell$, alors $\limi{\pinf}f(x)=\ell$.
+\end{itemize}
+
+\exemple
+\begin{itemize}
+  \item Pour tout réel $x$, $\cos x\geq -1$, donc $x+\cos x\geq x-1$. Or $\limi{\pinf}(x-1)=\pinf$, donc $\limi{\pinf}(x+\cos x)=\pinf$.
+  \item Pour tout $x>0$, $-1\leq\sin x\leq 1$, donc $-\frac1x\leq\frac{\sin x}{x}\leq\frac1x$. Or $\limi{\pinf}\left(-\frac1x\right)=\limi{\pinf}\frac1x=0$, donc $\limi{\pinf}\frac{\sin x}{x}=0$.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[xscale=0.6,yscale=1.9,>=latex]
+  \draw[->] (0,0)--(19,0) node[right]{$x$};
+  \draw[->] (0,-0.75)--(0,1.1) node[above]{$y$};
+  \draw[red,thick,domain=1:18.5,samples=80] plot (\x,{1/\x});
+  \draw[red,thick,domain=1.4:18.5,samples=80] plot (\x,{-1/\x});
+  \draw[blue,very thick,domain=0.1:18.5,samples=200] plot (\x,{sin(deg(\x))/\x});
+  \node[red,right] at (1.4,0.85) {$y=\frac1x$};
+  \node[red,right] at (1.9,-0.62) {$y=-\frac1x$};
+  \node[blue,right] at (6,0.5) {$y=\frac{\sin x}{x}$, « coincée » entre les deux gendarmes};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\paragraph{Application 2 :} Calculer les limites suivantes.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $\limi{-1}(x^3-2x+5)$
+  \item $\limi{\pinf}(-x^3+4x^2+7)$
+  \item $\limi{\minf}\frac{4x^2-3x}{2x^2+1}$
+  \item $\limi{\pinf}\frac{5x-1}{x^2+x+1}$
+  \item $\limi{3}\frac{x^2-9}{x^2-5x+6}$
+  \item $\limi{2^-}\frac{x+3}{2-x}$ et $\limi{2^+}\frac{x+3}{2-x}$
+  \item $\limi{5}\frac{\sqrt{x-1}-2}{x-5}$
+  \item $\limi{\pinf}(\sqrt{x^2+3x}-x)$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item $\limi{-1}(x^3-2x+5)=-1+2+5=6$.
+  \item $\limi{\pinf}(-x^3+4x^2+7)=\limi{\pinf}(-x^3)=\minf$.
+  \item $\limi{\minf}\frac{4x^2-3x}{2x^2+1}=\limi{\minf}\frac{4x^2}{2x^2}=2$.
+  \item $\limi{\pinf}\frac{5x-1}{x^2+x+1}=\limi{\pinf}\frac{5x}{x^2}=\limi{\pinf}\frac5x=0$.
+  \item F.I. $\frac00$. On factorise par $x-3$ :
+  \[
+  \begin{aligned}
+  \limi{3}\frac{x^2-9}{x^2-5x+6}&=\limi{3}\frac{(x-3)(x+3)}{(x-3)(x-2)}\\
+  &=\limi{3}\frac{x+3}{x-2}\\
+  &=6
+  \end{aligned}
+  \]
+  \item Le numérateur tend vers $5$ et le dénominateur vers $0$.
+  \begin{itemize}
+    \item Si $x<2$, alors $2-x>0$ : $\limi{2^-}\frac{x+3}{2-x}=\pinf$.
+    \item Si $x>2$, alors $2-x<0$ : $\limi{2^+}\frac{x+3}{2-x}=\minf$.
+  \end{itemize}
+  \item F.I. $\frac00$. On utilise l'expression conjuguée :
+  \[
+  \begin{aligned}
+  \limi{5}\frac{\sqrt{x-1}-2}{x-5}&=\limi{5}\frac{(\sqrt{x-1}-2)(\sqrt{x-1}+2)}{(x-5)(\sqrt{x-1}+2)}\\
+  &=\limi{5}\frac{x-5}{(x-5)(\sqrt{x-1}+2)}\\
+  &=\limi{5}\frac{1}{\sqrt{x-1}+2}\\
+  &=\frac14
+  \end{aligned}
+  \]
+  \item F.I. $\infty-\infty$. On utilise l'expression conjuguée, puis on factorise par $x$ (ici $x>0$, donc $\sqrt{x^2}=x$) :
+  \[
+  \begin{aligned}
+  \limi{\pinf}(\sqrt{x^2+3x}-x)&=\limi{\pinf}\frac{x^2+3x-x^2}{\sqrt{x^2+3x}+x}\\
+  &=\limi{\pinf}\frac{3x}{x\left(\sqrt{1+\frac3x}+1\right)}\\
+  &=\limi{\pinf}\frac{3}{\sqrt{1+\frac3x}+1}\\
+  &=\frac32
+  \end{aligned}
+  \]
+\end{enumerate}
+
+\section*{III. Continuité}
+
+\subsection*{1. Approche graphique}
+
+Une fonction est continue sur un intervalle si on peut tracer sa courbe sur cet intervalle \textbf{sans lever le crayon}.
+
+\exemple Sur les figures, le point plein appartient à la courbe et le point vide n'y appartient pas.
+\begin{center}
+\begin{tikzpicture}[scale=0.62,>=latex,baseline=(current bounding box.north)]
+  \repere{-1}{5}{-1}{4}
+  \draw[blue,very thick,domain=-0.8:4.6,samples=60] plot (\x,{0.12*(\x-2)*(\x-2)*(\x-2)+2});
+  \plein{(2,2)}
+  \draw[dashed] (2,0)--(2,2)--(0,2);
+  \node[below] at (2,0) {$a$}; \node[left] at (0,2) {$f(a)$};
+  \node[align=center] at (2,-2.6) {\textbf{Continue en $a$}\\ pas de coupure};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.62,>=latex,baseline=(current bounding box.north)]
+  \repere{-1}{5}{-1}{4}
+  \draw[blue,very thick] (-1,0)--(2,1.5);
+  \draw[blue,very thick] (2,3)--(5,2);
+  \plein{(2,3)} \vide{(2,1.5)}
+  \draw[dashed] (2,0)--(2,1.35) (1.85,3)--(0,3);
+  \node[below] at (2,0) {$a$}; \node[left] at (0,3) {$f(a)$};
+  \node[align=center] at (2,-2.6) {\textbf{Non continue en $a$}\\ la courbe fait un « saut »};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.62,>=latex,baseline=(current bounding box.north)]
+  \repere{-1}{5}{-1}{4}
+  \draw[blue,very thick,domain=-0.6:4.6,samples=60] plot (\x,{-0.25*(\x-2)*(\x-2)+3});
+  \vide{(2,3)} \plein{(2,1)}
+  \draw[dashed] (2,0)--(2,1)--(0,1);
+  \node[below] at (2,0) {$a$}; \node[left] at (0,1) {$f(a)$};
+  \node[align=center] at (2,-2.6) {\textbf{Non continue en $a$}\\ $f(a)$ n'est pas « à sa place »};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{2. Continuité en un point}
+
+\paragraph{Définition :} Soit $f$ une fonction définie sur un intervalle contenant $a$. $f$ est \textbf{continue en $a$} si :
+\[
+\limi{a}f(x)=f(a)
+\]
+
+\exemple Soit $f$ définie sur $\R$ par $f(x)=\frac{x^2-4}{x-2}$ si $x\neq 2$ et $f(2)=4$. D'après la partie I, $\limi{2}f(x)=4=f(2)$ : $f$ est continue en $2$. Si on avait posé $f(2)=1$, on aurait $\limi{2}f(x)=4\neq f(2)$ et $f$ ne serait pas continue en $2$.
+
+\subsection*{3. Continuité à gauche, continuité à droite}
+
+\paragraph{Définition :} Soit $f$ une fonction définie en $a$.
+\begin{itemize}
+  \item $f$ est continue \textbf{à gauche} en $a$ si $\limi{a^-}f(x)=f(a)$.
+  \item $f$ est continue \textbf{à droite} en $a$ si $\limi{a^+}f(x)=f(a)$.
+\end{itemize}
+
+\paragraph{Théorème :} $f$ est continue en $a$ si et seulement si $f$ est continue à gauche \textbf{et} à droite en $a$, c'est-à-dire :
+\[
+\limi{a^-}f(x)=\limi{a^+}f(x)=f(a)
+\]
+
+\exemple On donne $f(x)=\begin{cases}x^2+1&\text{si } x\leq 1\\3-x&\text{si } x>1\end{cases}$ \quad et \quad $g(x)=\begin{cases}x+1&\text{si } x<0\\x^2-1&\text{si } x\geq 0\end{cases}$
+
+\begin{itemize}
+  \item \textbf{Étude de $f$ en $1$ :} $f(1)=1^2+1=2$.
+  \[
+  \limi{1^-}f(x)=\limi{1^-}(x^2+1)=2=f(1)\qquad\text{et}\qquad\limi{1^+}f(x)=\limi{1^+}(3-x)=2=f(1)
+  \]
+  $f$ est continue à gauche et à droite en $1$, donc \textbf{$f$ est continue en $1$}.
+  \item \textbf{Étude de $g$ en $0$ :} $g(0)=0^2-1=-1$.
+  \[
+  \limi{0^-}g(x)=\limi{0^-}(x+1)=1\neq g(0)\qquad\text{et}\qquad\limi{0^+}g(x)=\limi{0^+}(x^2-1)=-1=g(0)
+  \]
+  $g$ est continue à droite en $0$, mais pas à gauche, donc \textbf{$g$ n'est pas continue en $0$}.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.65,>=latex,baseline=(current bounding box.north)]
+  \repere{-2}{4}{-2}{4}
+  \draw[blue,very thick,domain=-1.7:1,samples=50] plot (\x,{\x*\x+1});
+  \draw[blue,very thick] (1,2)--(4,-1);
+  \plein{(1,2)}
+  \draw[dashed] (1,0)--(1,2)--(0,2);
+  \node[below] at (1,0) {$1$}; \node[left] at (0,2) {$2$};
+  \node at (1,-2.7) {$\mathcal C_f$ : pas de coupure en $1$};
+\end{tikzpicture}\hspace{2cm}
+\begin{tikzpicture}[scale=0.65,>=latex,baseline=(current bounding box.north)]
+  \repere{-3}{3}{-2}{4}
+  \draw[blue,very thick] (-3,-2)--(0,1);
+  \draw[blue,very thick,domain=0:2.2,samples=50] plot (\x,{\x*\x-1});
+  \vide{(0,1)} \plein{(0,-1)}
+  \node[right] at (0.05,1.1) {$1$}; \node[left] at (0,-1) {$-1$};
+  \node at (0,-2.7) {$\mathcal C_g$ : saut en $0$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{4. Continuité sur un intervalle}
+
+\paragraph{Définition :}
+\begin{itemize}
+  \item $f$ est continue sur un intervalle \textbf{ouvert} $I$ si $f$ est continue en tout point de $I$.
+  \item $f$ est continue sur $\ii{[}{a}{b}{]}$ si $f$ est continue sur $\ii{]}{a}{b}{[}$, continue \textbf{à droite} en $a$ et continue \textbf{à gauche} en $b$.
+\end{itemize}
+
+\subsection*{5. Fonctions usuelles continues}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Fonction} & \textbf{Continue sur}\\ \hline
+fonction polynôme (constante, affine, carré, cube\dots) & $\R$\\ \hline
+$x\longmapsto|x|$, \quad $x\longmapsto\sin x$, \quad $x\longmapsto\cos x$ & $\R$\\ \hline
+$x\longmapsto\sqrt x$ & $\ii{[}{0}{\pinf}{[}$\\ \hline
+$x\longmapsto\frac1x$ & $\ii{]}{\minf}{0}{[}$ et $\ii{]}{0}{\pinf}{[}$\\ \hline
+fonction rationnelle & chaque intervalle de son ensemble de définition\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Théorème (opérations) :} Si $u$ et $v$ sont continues sur un intervalle $I$, alors :
+\begin{itemize}
+  \item $u+v$, $u\times v$, $ku$ (où $k\in\R$) et $|u|$ sont continues sur $I$ ;
+  \item $\frac uv$ est continue sur $I$ si $v$ ne s'annule pas sur $I$ ;
+  \item $\sqrt u$ est continue sur $I$ si $u$ est positive ou nulle sur $I$.
+\end{itemize}
+
+\exemple
+\begin{itemize}
+  \item $x\longmapsto x^3-5x+2$ est une fonction polynôme : elle est continue sur $\R$.
+  \item $x\longmapsto\frac{x+1}{x-3}$ est une fonction rationnelle : elle est continue sur $\ii{]}{\minf}{3}{[}$ et sur $\ii{]}{3}{\pinf}{[}$.
+  \item $x\longmapsto x+\cos x$ est continue sur $\R$, comme somme de fonctions continues sur $\R$.
+  \item $x\longmapsto\sqrt{x^2+1}$ est continue sur $\R$, car $x\longmapsto x^2+1$ est continue et positive sur $\R$.
+\end{itemize}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : étudier la continuité d'une fonction définie par morceaux}]
+\begin{enumerate}
+  \item \textbf{Sur chaque intervalle ouvert}, on reconnaît une fonction usuelle continue.
+  \item \textbf{Au point de raccordement $a$}, on calcule $f(a)$, $\limi{a^-}f(x)$ et $\limi{a^+}f(x)$, puis on compare.
+  \item On conclut sur la continuité en $a$, puis sur l'intervalle demandé.
+\end{enumerate}
+\end{tcolorbox}
+
+\paragraph{Application 3 (lecture graphique) :} La fonction $f$ est définie sur $\ii{[}{-3}{4}{]}$ par la courbe ci-dessous.
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>=latex]
+  \repere{-4}{5}{-1}{4}
+  \draw[blue,very thick] (-3,1)--(-1,3)--(1,0);
+  \draw[blue,very thick] (1,2)--(3,3)--(4,1);
+  \plein{(-3,1)} \plein{(-1,3)} \plein{(1,0)} \plein{(3,1)} \plein{(4,1)}
+  \vide{(1,2)} \vide{(3,3)}
+  \foreach \v in {-3,-1,1,3,4} \node[below,font=\small] at (\v,-0.05) {$\v$};
+  \foreach \v in {1,2,3} \node[left,font=\small] at (0,\v) {$\v$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+  \item La fonction $f$ est-elle continue en $-1$ ? en $1$ ? en $3$ ? Préciser, si besoin, la continuité à gauche et à droite.
+  \item Donner les plus grands intervalles sur lesquels $f$ est continue.
+\end{enumerate}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item
+  \begin{itemize}
+    \item \textbf{En $-1$ :} la courbe n'a pas de coupure et $\limi{-1}f(x)=3=f(-1)$, donc $f$ est continue en $-1$. (Un changement de direction n'empêche pas la continuité.)
+    \item \textbf{En $1$ :} $f(1)=0$, $\limi{1^-}f(x)=0$ et $\limi{1^+}f(x)=2$. $f$ est continue à gauche en $1$, mais pas à droite. Donc $f$ n'est pas continue en $1$.
+    \item \textbf{En $3$ :} $f(3)=1$ et $\limi{3^-}f(x)=\limi{3^+}f(x)=3$. $f$ n'est continue ni à gauche ni à droite en $3$.
+  \end{itemize}
+  \item $f$ est continue sur $\ii{[}{-3}{1}{]}$, sur $\ii{]}{1}{3}{[}$ et sur $\ii{]}{3}{4}{]}$.
+\end{enumerate}
+
+\paragraph{Application 4 :}
+\begin{enumerate}
+  \item Soit $f(x)=\frac{x^2+x-6}{x-2}$ si $x\neq 2$ et $f(2)=5$. Montrer que $f$ est continue sur $\R$.
+  \item Soit $h(x)=\frac{|x|}{x}$ si $x\neq 0$ et $h(0)=1$. Étudier la continuité de $h$ à gauche et à droite en $0$. Conclure.
+  \item Déterminer le réel $m$ pour que la fonction $k$ soit continue en $2$ : $k(x)=\begin{cases}x^2+m&\text{si } x\leq 2\\3x-1&\text{si } x>2\end{cases}$
+  \item Déterminer l'ensemble de définition de $p(x)=\frac{\sqrt{x-1}}{x-3}$, puis les intervalles sur lesquels $p$ est continue.
+\end{enumerate}
+
+\subsection*{Correction de l'application 4}
+\begin{enumerate}
+  \item Sur $\ii{]}{\minf}{2}{[}$ et sur $\ii{]}{2}{\pinf}{[}$, $f$ est une fonction rationnelle dont le dénominateur ne s'annule pas : elle y est continue.
+
+  En $2$, on a une F.I. $\frac00$ :
+  \[
+  \begin{aligned}
+  \limi{2}f(x)&=\limi{2}\frac{(x-2)(x+3)}{x-2}\\
+  &=\limi{2}(x+3)\\
+  &=5=f(2)
+  \end{aligned}
+  \]
+  Donc $f$ est continue en $2$. Ainsi, $f$ est continue sur $\R$.
+  \item On a $h(0)=1$.
+  \begin{itemize}
+    \item Si $x<0$, alors $|x|=-x$ et $h(x)=-1$ : $\limi{0^-}h(x)=-1\neq h(0)$, donc $h$ n'est pas continue à gauche en $0$.
+    \item Si $x>0$, alors $|x|=x$ et $h(x)=1$ : $\limi{0^+}h(x)=1=h(0)$, donc $h$ est continue à droite en $0$.
+  \end{itemize}
+  Donc $h$ n'est pas continue en $0$.
+  \item $k(2)=4+m$, $\limi{2^-}k(x)=4+m$ et $\limi{2^+}k(x)=3\times 2-1=5$. Donc :
+  \[
+  \begin{aligned}
+  k\text{ est continue en }2&\iff 4+m=5\\
+  &\iff m=1
+  \end{aligned}
+  \]
+  \item $p(x)$ existe si $x-1\geq 0$ et $x-3\neq 0$, donc $D_p=\ii{[}{1}{3}{[}\cup\ii{]}{3}{\pinf}{[}$.
+
+  $x\longmapsto\sqrt{x-1}$ est continue sur $\ii{[}{1}{\pinf}{[}$ et $x\longmapsto x-3$ est continue et ne s'annule qu'en $3$. Donc $p$ est continue sur $\ii{[}{1}{3}{[}$ et sur $\ii{]}{3}{\pinf}{[}$.
+\end{enumerate}
+\end{document}
