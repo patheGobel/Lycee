@@ -1,0 +1,647 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\limn}{\lim_{n\to+\infty}}
+\newcommand{\st}[1]{\rule[-13pt]{0pt}{32pt}#1} % ligne de tableau plus haute
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Suites numériques}}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 6 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Utiliser la notation indicielle ; calculer des termes d'une suite, représenter graphiquement une suite.
+  \item Démontrer qu'une suite est monotone, périodique, majorée ou minorée.
+  \item Définir et reconnaître une suite arithmétique, une suite géométrique.
+  \item Utiliser la notation $\Sigma$ et calculer la somme de $p$ termes consécutifs.
+  \item Déterminer la limite d'une suite convergente ; résoudre des problèmes.
+\end{itemize}
+\end{tcolorbox}
+
+\setlength{\parskip}{3pt plus 1pt}
+
+\section*{I. Généralités sur les suites}
+
+\subsection*{1. Activité}
+
+Fatou met $1\,000$ F dans une caisse la première semaine, puis ajoute $500$ F chaque semaine. Dans un laboratoire, une culture contient $100$ bactéries et leur nombre double chaque heure. On note $u_n$ la somme, en francs, dans la caisse après $n$ ajouts et $v_n$ le nombre de bactéries après $n$ heures.
+\begin{enumerate}
+  \item Donner $u_0$, $u_1$, $u_2$, $u_3$, puis $v_0$, $v_1$, $v_2$, $v_3$.
+  \item Comment passe-t-on de $u_n$ à $u_{n+1}$ ? de $v_n$ à $v_{n+1}$ ?
+  \item Exprimer $u_n$ et $v_n$ en fonction de $n$.
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{enumerate}
+  \item $u_0=1\,000$, $u_1=1\,500$, $u_2=2\,000$, $u_3=2\,500$ \ et \ $v_0=100$, $v_1=200$, $v_2=400$, $v_3=800$.
+  \item On \textbf{ajoute} toujours $500$ : $u_{n+1}=u_n+500$. On \textbf{multiplie} toujours par $2$ : $v_{n+1}=2v_n$.
+  \item Après $n$ ajouts : $u_n=1\,000+500n$. Après $n$ doublements : $v_n=100\times 2^n$.
+\end{enumerate}
+
+\subsection*{2. Définition et notation indicielle}
+
+\paragraph{Définition :} Une \textbf{suite numérique} est une fonction de $\N$ (ou d'une partie de $\N$) vers $\R$. L'image de l'entier $n$ est notée $u_n$ : c'est le \textbf{terme d'indice $n$}, ou terme général. La suite est notée $(u_n)$.
+
+\exemple Soit $u_n=n^2-3n$. On remplace $n$ par l'indice demandé :
+\[
+\begin{aligned}
+u_{n+1}&=(n+1)^2-3(n+1)\\
+&=n^2-n-2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+u_{2n}&=(2n)^2-3(2n)\\
+&=4n^2-6n
+\end{aligned}
+\qquad\qquad
+u_n+1=n^2-3n+1
+\]
+\textbf{Attention :} $u_{n+1}$ (terme suivant) est différent de $u_n+1$ (terme auquel on ajoute $1$).
+
+\subsection*{3. Deux façons de définir une suite}
+
+\begin{itemize}
+  \item \textbf{Formule explicite} : $u_n=f(n)$. On calcule directement n'importe quel terme.
+  \item \textbf{Relation de récurrence} : on donne le premier terme et une relation $u_{n+1}=f(u_n)$. On calcule les termes l'un après l'autre.
+\end{itemize}
+
+\exemple
+\begin{itemize}
+  \item $u_n=\frac{2n+1}{n+1}$ : $u_0=1$, $u_1=\frac32$, $u_{10}=\frac{21}{11}$.
+  \item $v_0=2$ et $v_{n+1}=3v_n-1$ : $v_1=3\times 2-1=5$, $v_2=3\times 5-1=14$, $v_3=3\times 14-1=41$.
+  \item $w_0=1$, $w_1=1$ et $w_{n+2}=w_{n+1}+w_n$ : $w_2=2$, $w_3=3$, $w_4=5$, $w_5=8$.
+\end{itemize}
+
+\besoin{9cm}
+\subsection*{4. Représentation graphique}
+
+\begin{itemize}
+  \item \textbf{Suite explicite $u_n=f(n)$ :} on place les points de coordonnées $(n,u_n)$. On ne les relie pas.
+  \item \textbf{Suite récurrente $u_{n+1}=f(u_n)$ :} on trace $\mathcal C_f$ et la droite $(\Delta) : y=x$. On part de $u_0$ sur l'axe des abscisses, on rejoint $\mathcal C_f$ verticalement, puis $(\Delta)$ horizontalement, et on recommence. On lit les termes sur l'axe des abscisses.
+\end{itemize}
+
+\exemple À gauche, $u_n=\frac{2n+1}{n+1}$. À droite, $v_0=0$ et $v_{n+1}=\frac12v_n+2$ : on trouve $v_1=2$, $v_2=3$, $v_3=3{,}5$ et les termes semblent se rapprocher de $4$.
+\begin{center}
+\begin{tikzpicture}[xscale=0.85,yscale=1.7,>=latex,baseline=(current bounding box.south)]
+  \draw[gray!35,very thin] (0,0) grid (7,2);
+  \draw[->] (0,0)--(7.4,0) node[right]{$n$}; \draw[->] (0,0)--(0,2.4) node[above]{$u_n$};
+  \draw[red,dashed] (0,2)--(7,2);
+  \foreach \n in {0,1,...,7} \fill[blue] (\n,{(2*\n+1)/(\n+1)}) ellipse (2.6pt and 1.3pt);
+  \foreach \n in {1,2,...,7} \node[below,font=\small] at (\n,0) {$\n$};
+  \node[left,font=\small] at (0,1) {$1$}; \node[left,font=\small] at (0,2) {$2$}; \node[below left,font=\small] at (0,0) {$0$};
+\end{tikzpicture}\hspace{1.8cm}
+\begin{tikzpicture}[scale=0.95,>=latex,baseline=(current bounding box.south)]
+  \repere{0}{5}{0}{5}
+  \draw[thick] (0,0)--(5,5) node[above left]{$(\Delta)$};
+  \draw[blue,very thick] (0,2)--(5,4.5) node[right]{$\mathcal C_f$};
+  \draw[red,thick] (0,0)--(0,2)--(2,2)--(2,3)--(3,3)--(3,3.5)--(3.5,3.5)--(3.5,3.75)--(3.75,3.75);
+  \draw[red,dashed] (2,2)--(2,0) (3,3)--(3,0) (3.5,3.5)--(3.5,0);
+  \node[below,font=\small] at (0,0) {$v_0$}; \node[below,font=\small] at (2,0) {$v_1$}; \node[below,font=\small] at (2.95,0) {$v_2$}; \node[below,font=\small] at (3.6,0) {$v_3$};
+  \fill (4,4) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{5. Suites monotones}
+
+\paragraph{Définition :} $(u_n)$ est \textbf{croissante} si $u_{n+1}\geq u_n$ pour tout $n$, \textbf{décroissante} si $u_{n+1}\leq u_n$ pour tout $n$, \textbf{constante} si $u_{n+1}=u_n$ pour tout $n$. Une suite croissante ou décroissante est dite \textbf{monotone}.
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : étudier le sens de variation d'une suite}]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Différence :} on étudie le signe de $u_{n+1}-u_n$. C'est la méthode la plus générale.
+  \item \textbf{Quotient :} si tous les termes sont \textbf{strictement positifs}, on compare $\frac{u_{n+1}}{u_n}$ à $1$.
+  \item \textbf{Fonction :} si $u_n=f(n)$, on étudie les variations de $f$ sur $\ii{[}{0}{\pinf}{[}$.
+\end{itemize}
+\end{tcolorbox}
+
+\exemple
+\begin{itemize}
+  \item $u_n=n^2+3n$ : $u_{n+1}-u_n=(n+1)^2+3(n+1)-n^2-3n=2n+4>0$, donc $(u_n)$ est croissante.
+  \item $v_n=\frac{n}{2^n}$ pour $n\geq 1$ : $v_n>0$ et $\frac{v_{n+1}}{v_n}=\frac{n+1}{2^{n+1}}\times\frac{2^n}{n}=\frac{n+1}{2n}\leq 1$, car $n+1\leq 2n$ pour $n\geq 1$. Donc $(v_n)$ est décroissante.
+  \item $w_n=\frac{2n+1}{n+1}=f(n)$, avec $f(x)=\frac{2x+1}{x+1}$ et $f'(x)=\frac{1}{(x+1)^2}>0$ sur $\ii{[}{0}{\pinf}{[}$ : $(w_n)$ est croissante.
+\end{itemize}
+
+\subsection*{6. Suites périodiques}
+
+\paragraph{Définition :} $(u_n)$ est \textbf{périodique} de période $p$ ($p\in\N^*$) si $u_{n+p}=u_n$ pour tout $n$.
+
+\exemple
+\begin{itemize}
+  \item $u_n=(-1)^n$ : $u_{n+2}=(-1)^{n+2}=(-1)^n=u_n$. La suite est périodique de période $2$. Elle n'est pas monotone.
+  \item $v_n=\cos\left(\frac{2n\pi}{3}\right)$ : $v_{n+3}=\cos\left(\frac{2n\pi}{3}+2\pi\right)=v_n$. La suite est périodique de période $3$.
+\end{itemize}
+
+\subsection*{7. Suites majorées, minorées, bornées}
+
+\paragraph{Définition :}
+\begin{itemize}
+  \item $(u_n)$ est \textbf{majorée} s'il existe un réel $M$ tel que $u_n\leq M$ pour tout $n$.
+  \item $(u_n)$ est \textbf{minorée} s'il existe un réel $m$ tel que $u_n\geq m$ pour tout $n$.
+  \item $(u_n)$ est \textbf{bornée} si elle est à la fois majorée et minorée.
+\end{itemize}
+
+\exemple Soit $u_n=\frac{2n+1}{n+1}$. On écrit $u_n=\frac{2(n+1)-1}{n+1}=2-\frac{1}{n+1}$. Comme $0<\frac{1}{n+1}\leq 1$, on obtient $1\leq u_n<2$ : la suite est minorée par $1$ et majorée par $2$, donc bornée.
+
+\besoin{5cm}
+\paragraph{Application 1 :}
+\begin{enumerate}
+  \item Soit $u_n=\frac{3n-1}{n+2}$, pour $n\in\N$.
+  \begin{enumerate}
+    \item Calculer $u_0$, $u_1$ et $u_2$, puis vérifier que $u_n=3-\frac{7}{n+2}$.
+    \item Étudier le sens de variation de $(u_n)$ et montrer que $-\frac12\leq u_n<3$.
+  \end{enumerate}
+  \item Soit $v_0=1$ et $v_{n+1}=3-v_n$. Calculer $v_1$, $v_2$, $v_3$, puis montrer que $(v_n)$ est périodique.
+  \item Soit $w_0=6$ et $w_{n+1}=\frac12w_n+1$. Représenter graphiquement les premiers termes de $(w_n)$. Que peut-on conjecturer ?
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item $u_0=-\frac12$, $u_1=\frac23$, $u_2=\frac54$. De plus, $3-\frac{7}{n+2}=\frac{3n+6-7}{n+2}=\frac{3n-1}{n+2}=u_n$.
+    \item On étudie la différence :
+    \[
+    \begin{aligned}
+    u_{n+1}-u_n&=\left(3-\frac{7}{n+3}\right)-\left(3-\frac{7}{n+2}\right)\\
+    &=\frac{7}{n+2}-\frac{7}{n+3}\\
+    &=\frac{7}{(n+2)(n+3)}>0
+    \end{aligned}
+    \]
+    $(u_n)$ est croissante, donc $u_n\geq u_0=-\frac12$. Comme $\frac{7}{n+2}>0$, on a aussi $u_n<3$.
+  \end{enumerate}
+  \item $v_1=2$, $v_2=1$, $v_3=2$. Pour tout $n$ : $v_{n+2}=3-v_{n+1}=3-(3-v_n)=v_n$. Donc $(v_n)$ est périodique de période $2$.
+  \item \begin{minipage}[t]{0.5\linewidth}
+  On trace la droite d'équation $y=\frac12x+1$ et la droite $y=x$. On obtient $w_1=4$, $w_2=3$, $w_3=2{,}5$.
+
+  \medskip
+  On conjecture que $(w_n)$ est décroissante, minorée par $2$ et que ses termes se rapprochent de $2$, abscisse du point d'intersection des deux droites.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}
+  \vspace{0pt}\centering
+  \begin{tikzpicture}[scale=0.72,>=latex]
+    \repere{0}{7}{0}{5}
+    \draw[thick] (0,0)--(5,5) node[right]{$y=x$};
+    \draw[blue,very thick] (0,1)--(7,4.5);
+    \draw[red,thick] (6,0)--(6,4)--(4,4)--(4,3)--(3,3)--(3,2.5)--(2.5,2.5)--(2.5,2.25);
+    \draw[red,dashed] (4,3)--(4,0) (3,2.5)--(3,0) (2.5,2.25)--(2.5,0);
+    \node[below,font=\small] at (6,0) {$w_0$}; \node[below,font=\small] at (4,0) {$w_1$}; \node[below,font=\small] at (3.15,0) {$w_2$}; \node[below,font=\small] at (2.35,0) {$w_3$};
+    \fill (2,2) circle (2.4pt);
+  \end{tikzpicture}
+  \end{minipage}
+\end{enumerate}
+
+\section*{II. Suites arithmétiques}
+
+\subsection*{1. Définition et terme général}
+
+\paragraph{Définition :} $(u_n)$ est \textbf{arithmétique} s'il existe un réel $r$ tel que, pour tout $n$ : $u_{n+1}=u_n+r$. Le réel $r$ est la \textbf{raison}.
+
+\paragraph{Propriété :} Pour tous entiers $n$ et $p$ : $\boxed{\,u_n=u_p+(n-p)r\,}$. En particulier, $u_n=u_0+nr$.
+
+\paragraph{Sens de variation :} $u_{n+1}-u_n=r$, donc $(u_n)$ est croissante si $r>0$, décroissante si $r<0$, constante si $r=0$.
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : montrer qu'une suite est arithmétique}]
+On calcule $u_{n+1}-u_n$ et on montre que le résultat est une \textbf{constante}, indépendante de $n$. Pour montrer qu'elle ne l'est pas, on calcule trois termes : il suffit que $u_1-u_0\neq u_2-u_1$.
+\end{tcolorbox}
+
+\exemple
+\begin{itemize}
+  \item $u_n=5-2n$ : $u_{n+1}-u_n=5-2(n+1)-5+2n=-2$. La suite est arithmétique de raison $-2$ et de premier terme $u_0=5$.
+  \item $v_n=n^2$ : $v_1-v_0=1$ et $v_2-v_1=3$. La suite n'est pas arithmétique.
+\end{itemize}
+
+\newpage
+\subsection*{2. Notation $\Sigma$}
+
+La somme $u_p+u_{p+1}+\cdots+u_n$ se note $\sum_{k=p}^{n}u_k$ et se lit « somme, pour $k$ allant de $p$ à $n$, des $u_k$ ». Elle contient $n-p+1$ termes.
+
+\exemple
+\begin{itemize}
+  \item $\sum_{k=1}^{4}k^2=1^2+2^2+3^2+4^2=30$ \quad et \quad $\sum_{k=2}^{5}(3k-1)=5+8+11+14=38$.
+  \item $2+4+6+\cdots+50=\sum_{k=1}^{25}2k$ \quad et \quad $\sum_{k=0}^{n}5=5(n+1)$, car il y a $n+1$ termes égaux à $5$.
+\end{itemize}
+
+\paragraph{Règles de calcul :} $\sum_{k=p}^{n}(u_k+v_k)=\sum_{k=p}^{n}u_k+\sum_{k=p}^{n}v_k$ \quad et \quad $\sum_{k=p}^{n}\lambda u_k=\lambda\sum_{k=p}^{n}u_k$ \ ($\lambda\in\R$).
+
+\subsection*{3. Somme de termes consécutifs}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Suite arithmétique}]
+\[
+\sum_{k=p}^{n}u_k=u_p+\cdots+u_n=(\text{nombre de termes})\times\frac{\text{premier terme}+\text{dernier terme}}{2}=(n-p+1)\times\frac{u_p+u_n}{2}
+\]
+En particulier : $1+2+3+\cdots+n=\frac{n(n+1)}{2}$.
+\end{tcolorbox}
+
+\textit{Démonstration du cas particulier.} On écrit la somme $S$ dans les deux sens et on additionne :
+\[
+\begin{aligned}
+S&=1+2+\cdots+(n-1)+n\\
+S&=n+(n-1)+\cdots+2+1\\
+2S&=\underbrace{(n+1)+(n+1)+\cdots+(n+1)}_{n\text{ termes}}=n(n+1)
+\end{aligned}
+\]
+
+\exemple
+\begin{itemize}
+  \item $1+2+\cdots+100=\frac{100\times 101}{2}=5\,050$.
+  \item $(u_n)$ est arithmétique, avec $u_0=3$ et $r=4$. Alors $u_{10}=3+10\times 4=43$. La somme $u_0+u_1+\cdots+u_{10}$ contient $11$ termes et vaut $11\times\frac{3+43}{2}=253$.
+\end{itemize}
+
+\paragraph{Application 2 :} $(u_n)$ est une suite arithmétique telle que $u_3=11$ et $u_8=31$.
+\begin{enumerate}
+  \item Déterminer la raison $r$ et le premier terme $u_0$, puis exprimer $u_n$ en fonction de $n$.
+  \item Calculer $S=\sum_{k=5}^{20}u_k$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item $u_8=u_3+(8-3)r$, donc $31=11+5r$ et $r=4$. De plus, $u_0=u_3-3r=11-12=-1$. Donc $u_n=4n-1$.
+  \item Le nombre de termes est $20-5+1=16$. On a $u_5=19$ et $u_{20}=79$, donc :
+  \[
+  \begin{aligned}
+  S&=16\times\frac{19+79}{2}\\
+  &=16\times 49\\
+  &=784
+  \end{aligned}
+  \]
+\end{enumerate}
+
+\section*{III. Suites géométriques}
+
+\subsection*{1. Définition et terme général}
+
+\paragraph{Définition :} $(u_n)$ est \textbf{géométrique} s'il existe un réel $q$ tel que, pour tout $n$ : $u_{n+1}=q\times u_n$. Le réel $q$ est la \textbf{raison}.
+
+\paragraph{Propriété :} Si $q\neq 0$, pour tous entiers $n$ et $p$ : $\boxed{\,u_n=u_p\times q^{n-p}\,}$. En particulier, $u_n=u_0\times q^n$.
+
+\paragraph{Sens de variation (si $u_0>0$) :} $(u_n)$ est croissante si $q>1$, décroissante si $0<q<1$, constante si $q=1$. Si $q<0$, elle n'est pas monotone. Si $u_0<0$, les sens de variation sont inversés.
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : montrer qu'une suite est géométrique}]
+On exprime $u_{n+1}$ en fonction de $u_n$ et on obtient $u_{n+1}=q\times u_n$, où $q$ est une \textbf{constante}, indépendante de $n$. Si les termes ne sont pas nuls, on peut aussi montrer que $\frac{u_{n+1}}{u_n}$ est constant.
+\end{tcolorbox}
+
+\exemple
+\begin{itemize}
+  \item $u_n=3\times 2^n$ : $u_{n+1}=3\times 2^{n+1}=2\times(3\times 2^n)=2u_n$. La suite est géométrique de raison $2$, avec $u_0=3$.
+  \item $v_n=\frac{5}{3^{n+1}}$ : $\frac{v_{n+1}}{v_n}=\frac{5}{3^{n+2}}\times\frac{3^{n+1}}{5}=\frac13$. La suite est géométrique de raison $\frac13$, avec $v_0=\frac53$.
+\end{itemize}
+
+\subsection*{2. Somme de termes consécutifs}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Suite géométrique de raison $q\neq 1$}]
+\[
+\sum_{k=p}^{n}u_k=u_p+\cdots+u_n=(\text{premier terme})\times\frac{1-q^{\text{nombre de termes}}}{1-q}=u_p\times\frac{1-q^{n-p+1}}{1-q}
+\]
+En particulier : $1+q+q^2+\cdots+q^n=\frac{1-q^{n+1}}{1-q}$. Si $q=1$, la somme vaut $(n-p+1)\,u_p$.
+\end{tcolorbox}
+
+\textit{Démonstration du cas particulier.} Soit $S=1+q+\cdots+q^n$. Alors $qS=q+q^2+\cdots+q^{n+1}$, donc $S-qS=1-q^{n+1}$, c'est-à-dire $(1-q)S=1-q^{n+1}$. On divise par $1-q\neq 0$.
+
+\exemple $(u_n)$ est géométrique, avec $u_0=2$ et $q=3$. Alors $u_5=2\times 3^5=486$. La somme $u_0+\cdots+u_5$ contient $6$ termes :
+\[
+\sum_{k=0}^{5}u_k=2\times\frac{1-3^6}{1-3}=2\times\frac{-728}{-2}=728
+\]
+
+\paragraph{Application 3 :} Soit $u_0=2$ et $u_{n+1}=\frac12u_n+3$. On pose $v_n=u_n-6$ pour tout $n\in\N$.
+\begin{enumerate}
+  \item Calculer $u_1$, $u_2$ et $u_3$. La suite $(u_n)$ est-elle arithmétique ? géométrique ?
+  \item Montrer que $(v_n)$ est géométrique. Exprimer $v_n$, puis $u_n$, en fonction de $n$.
+  \item Calculer $S_n=\sum_{k=0}^{n}u_k$ en fonction de $n$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item $u_1=4$, $u_2=5$, $u_3=\frac{11}{2}$. On a $u_1-u_0=2$ et $u_2-u_1=1$ : $(u_n)$ n'est pas arithmétique. On a $\frac{u_1}{u_0}=2$ et $\frac{u_2}{u_1}=\frac54$ : $(u_n)$ n'est pas géométrique.
+  \item On exprime $v_{n+1}$ en fonction de $v_n$ :
+  \[
+  \begin{aligned}
+  v_{n+1}&=u_{n+1}-6\\
+  &=\frac12u_n+3-6\\
+  &=\frac12(u_n-6)\\
+  &=\frac12v_n
+  \end{aligned}
+  \]
+  $(v_n)$ est géométrique de raison $\frac12$ et de premier terme $v_0=2-6=-4$. Donc $v_n=-4\left(\frac12\right)^n$ et $u_n=6-4\left(\frac12\right)^n$.
+  \item Comme $u_k=6+v_k$ :
+  \[
+  \begin{aligned}
+  S_n&=\sum_{k=0}^{n}6+\sum_{k=0}^{n}v_k\\
+  &=6(n+1)-4\times\frac{1-\left(\frac12\right)^{n+1}}{1-\frac12}\\
+  &=6(n+1)-8\left(1-\left(\frac12\right)^{n+1}\right)
+  \end{aligned}
+  \]
+\end{enumerate}
+
+\section*{IV. Limite d'une suite}
+
+\paragraph{Définition :} $(u_n)$ est \textbf{convergente} si ses termes se rapprochent autant que l'on veut d'un réel $\ell$ quand $n$ devient très grand. On note $\limn u_n=\ell$. Une suite qui n'est pas convergente est \textbf{divergente}.
+
+\paragraph{Calcul :} Les règles sur les limites de fonctions en $\pinf$ (opérations, termes de plus haut degré, comparaison) s'appliquent aux suites. Si $u_n=f(n)$ et $\limi{\pinf}f(x)=\ell$, alors $\limn u_n=\ell$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Limites de référence} & \textbf{Limite de $q^n$}\\ \hline
+$\limn n=\pinf$, \ $\limn n^2=\pinf$, \ $\limn\sqrt n=\pinf$ & si $-1<q<1$ : $\limn q^n=0$\\ \hline
+\st{$\limn\frac1n=0$, \ $\limn\frac{1}{n^2}=0$, \ $\limn\frac{1}{\sqrt n}=0$} & si $q>1$ : $\limn q^n=\pinf$\\ \hline
+suite arithmétique : divergente si $r\neq 0$ & si $q\leq -1$ : $(q^n)$ n'a pas de limite\\ \hline
+\end{tabular}
+\end{center}
+
+\exemple
+\begin{itemize}
+  \item $\limn\frac{3n^2+1}{2n^2-n}=\limn\frac{3n^2}{2n^2}=\frac32$ : la suite converge vers $\frac32$.
+  \item $\limn\left(5-2\left(\frac13\right)^n\right)=5$, car $-1<\frac13<1$.
+  \item $u_n=\frac{(-1)^n}{n}$ : $-\frac1n\leq u_n\leq\frac1n$, donc $\limn u_n=0$ d'après le théorème des gendarmes.
+  \item $u_n=(-1)^n$ prend alternativement les valeurs $1$ et $-1$ : la suite est divergente, bien que bornée.
+  \item Dans l'application 3, $u_n=6-4\left(\frac12\right)^n$, donc $\limn u_n=6$.
+\end{itemize}
+
+\paragraph{Remarque :} Si une suite définie par $u_{n+1}=f(u_n)$ converge vers $\ell$ et si $f$ est continue en $\ell$, alors $f(\ell)=\ell$. Dans l'application 3 : $\ell=\frac12\ell+3\iff\ell=6$.
+
+\paragraph{Application 4 :} Déterminer la limite de chacune des suites suivantes.
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $a_n=\frac{4n-1}{n+3}$
+  \item $b_n=\frac{2^n+1}{3^n}$
+  \item $c_n=\frac{3^n-2^n}{3^n+2^n}$
+  \item $d_n=\sqrt{n+1}-\sqrt n$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Correction de l'application 4}
+\begin{enumerate}
+  \item $\limn a_n=\limn\frac{4n}{n}=4$.
+  \item $b_n=\left(\frac23\right)^n+\left(\frac13\right)^n$, avec $-1<\frac23<1$ et $-1<\frac13<1$. Donc $\limn b_n=0$.
+  \item On divise le numérateur et le dénominateur par $3^n$ : $c_n=\frac{1-\left(\frac23\right)^n}{1+\left(\frac23\right)^n}$. Donc $\limn c_n=1$.
+  \item On utilise l'expression conjuguée : $d_n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}$. Donc $\limn d_n=0$.
+\end{enumerate}
+
+\besoin{9cm}
+\section*{V. Résolution de problèmes}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : modéliser une situation par une suite}]
+\begin{itemize}[leftmargin=*]
+  \item On \textbf{ajoute} ou on retire toujours le même nombre : suite \textbf{arithmétique}.
+  \item On \textbf{multiplie} toujours par le même nombre : suite \textbf{géométrique}. Augmenter de $t\,\%$ revient à multiplier par $1+\frac{t}{100}$ ; diminuer de $t\,\%$ revient à multiplier par $1-\frac{t}{100}$.
+\end{itemize}
+\end{tcolorbox}
+
+\paragraph{Application 5 :}
+\begin{enumerate}
+  \item \textbf{L'épargne.} Awa épargne $5\,000$ F le premier mois. Chaque mois, elle épargne $1\,000$ F de plus que le mois précédent. On note $e_n$ la somme épargnée le $n$-ième mois ($n\geq 1$).
+  \begin{enumerate}
+    \item Quelle est la nature de la suite $(e_n)$ ? Combien épargne-t-elle le douzième mois ?
+    \item Quelle somme totale a-t-elle épargnée au bout d'un an ?
+    \item Au bout de combien de mois son épargne totale atteint-elle $200\,000$ F ?
+  \end{enumerate}
+  \item \textbf{La population.} Un village compte $2\,000$ habitants en 2026. On suppose que sa population augmente de $3\,\%$ par an. On note $p_n$ la population en $2026+n$.
+  \begin{enumerate}
+    \item Quelle est la nature de la suite $(p_n)$ ? Exprimer $p_n$ en fonction de $n$.
+    \item Estimer la population en 2036. À l'aide de la calculatrice, déterminer en quelle année elle aura doublé.
+  \end{enumerate}
+\end{enumerate}
+
+\subsection*{Correction de l'application 5}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item $e_{n+1}=e_n+1\,000$ : $(e_n)$ est arithmétique de raison $1\,000$ et de premier terme $e_1=5\,000$. Donc $e_n=5\,000+1\,000(n-1)=1\,000n+4\,000$ et $e_{12}=16\,000$ : elle épargne $16\,000$ F le douzième mois.
+    \item $e_1+\cdots+e_{12}=12\times\frac{5\,000+16\,000}{2}=126\,000$ : elle a épargné $126\,000$ F en un an.
+    \item L'épargne totale après $n$ mois est $T_n=n\times\frac{5\,000+1\,000n+4\,000}{2}=500n(n+9)$. Donc :
+    \[
+    \begin{aligned}
+    T_n\geq 200\,000&\iff n(n+9)\geq 400\\
+    &\iff n^2+9n-400\geq 0\\
+    &\iff(n-16)(n+25)\geq 0\\
+    &\iff n\geq 16\qquad\text{car } n+25>0
+    \end{aligned}
+    \]
+    Elle atteint $200\,000$ F au bout de $16$ mois.
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item Augmenter de $3\,\%$ revient à multiplier par $1{,}03$ : $p_{n+1}=1{,}03\,p_n$. $(p_n)$ est géométrique de raison $1{,}03$ et de premier terme $p_0=2\,000$, donc $p_n=2\,000\times 1{,}03^n$.
+    \item En 2036, $n=10$ : $p_{10}=2\,000\times 1{,}03^{10}\approx 2\,688$ habitants.
+
+    La population a doublé quand $1{,}03^n\geq 2$. À la calculatrice, $1{,}03^{23}\approx 1{,}97$ et $1{,}03^{24}\approx 2{,}03$. Comme la suite est croissante, il faut $24$ ans : la population aura doublé en 2050.
+  \end{enumerate}
+\end{enumerate}
+\end{document}
