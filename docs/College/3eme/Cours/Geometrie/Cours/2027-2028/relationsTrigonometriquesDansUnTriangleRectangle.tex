@@ -1,0 +1,803 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,angles}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Figures de géométrie : droites parallèles et points
+\tikzset{para/.style={thick,myred}}
+\newcommand{\points}[1]{\foreach \p in {#1} {\draw[thick,fill=white] (\p) circle (1.6pt);}}
+
+% Degrés : 30\D
+\newcommand{\D}{^\circ}
+% Triangle rectangle : \tri{sommet droit}{2e}{3e}{base}{hauteur}{étiquette base}{étiquette hauteur}{étiquette hypoténuse}
+\newcommand{\tri}[8]{%
+  \coordinate (#1) at (0,0); \coordinate (#2) at (#4,0); \coordinate (#3) at (0,#5);
+  \draw[thick] (#1) -- (#2) -- (#3) -- cycle; \draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+  \node[below left] at (#1) {$#1$}; \node[below right] at (#2) {$#2$}; \node[above] at (#3) {$#3$};
+  \node[below] at ($(#1)!0.5!(#2)$) {\small #6}; \node[left] at ($(#1)!0.5!(#3)$) {\small #7};
+  \node[above right] at ($(#2)!0.5!(#3)$) {\small #8};}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Relations trigonométriques}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Relations trigonométriques dans un triangle rectangle}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 9 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Restituer la définition du cosinus dans un triangle rectangle. \hfill (I)
+    \item Calculer le cosinus d'un angle aigu dans un triangle rectangle. \hfill (I)
+    \item Calculer la longueur d'un côté connaissant un cosinus et une autre longueur. \hfill (I)
+    \item Restituer la définition du sinus dans un triangle rectangle. \hfill (II)
+    \item Calculer le sinus d'un angle aigu dans un triangle rectangle. \hfill (II)
+    \item Calculer la longueur d'un côté connaissant un sinus et une autre longueur. \hfill (II)
+    \item Restituer la définition de la tangente d'un angle aigu dans un triangle rectangle. \hfill (III)
+    \item Calculer la tangente d'un angle aigu dans un triangle rectangle. \hfill (III)
+    \item Calculer la longueur d'un côté connaissant une tangente et une autre longueur. \hfill (III)
+    \item Utiliser la relation entre le cosinus et le sinus d'angles complémentaires. \hfill (IV)
+    \item Restituer les cosinus, sinus et tangente d'un angle de $30\D$, $45\D$ ou $60\D$. \hfill (V)
+    \item Utiliser les cosinus, sinus et tangente d'un angle de $30\D$, $45\D$ ou $60\D$. \hfill (V)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. COSINUS
+%=========================================================
+\partie{I}{Cosinus d'un angle aigu}
+
+\needspace{16\baselineskip}
+\begin{retenir}[1) Rappel : vocabulaire du triangle rectangle]
+\begin{minipage}{0.55\linewidth}
+Soit $ABC$ un triangle \textbf{rectangle en} $A$. Pour l'angle aigu $\widehat{ABC}$ :
+\begin{itemize}
+    \item $[BC]$ est l'\mot{hypoténuse} : c'est le côté opposé à l'angle droit, et le plus long ;
+    \item $[AB]$ est le \mot{côté adjacent} à l'angle $\widehat{ABC}$ ;
+    \item $[AC]$ est le \mot{côté opposé} à l'angle $\widehat{ABC}$.
+\end{itemize}
+Pour l'angle $\widehat{ACB}$, les côtés adjacent et opposé sont échangés.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \tri{A}{B}{C}{4.4}{3}{\textcolor{mygreen}{adjacent}}{}{}
+    \node[myorange,rotate=90] at (-0.35,1.5) {\small opposé};
+    \node[myblue,rotate=-34.3] at (2.45,1.75) {\small hypoténuse};
+    \pic[draw=myred,thick,fill=myred!20,angle radius=7mm] {angle=C--B--A};
+\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\needspace{22\baselineskip}
+\begin{activite}{2) Activité}
+$\widehat{xOy}$ est un angle aigu. $A$ et $A'$ sont deux points de $[Ox)$ tels que $OA = 4$ cm et $OA' = 6$ cm. Les perpendiculaires à $(Ox)$ passant par $A$ et $A'$ coupent $[Oy)$ en $B$ et $B'$. On donne $OB = 5$ cm et $AB = 3$ cm.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \coordinate (O) at (0,0); \coordinate (A) at (4,0); \coordinate (B) at (4,3); \coordinate (A') at (6,0); \coordinate (B') at (6,4.5);
+    \draw[thick] (O) -- (7.3,0) node[right] {$x$}; \draw[thick] (O) -- (7,5.25) node[right] {$y$};
+    \draw[para] (A) -- (B) (A') -- (B');
+    \draw (3.75,0) -- (3.75,0.25) -- (4,0.25) (5.75,0) -- (5.75,0.25) -- (6,0.25);
+    \pic[draw=myblue,thick,fill=myblue!15,angle radius=8mm] {angle=A--O--B};
+    \node[left] at (O) {$O$}; \node[below] at (A) {$A$}; \node[below] at (A') {$A'$}; \node[above left] at (B) {$B$}; \node[above left] at (B') {$B'$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Pourquoi les droites $(AB)$ et $(A'B')$ sont-elles parallèles ?
+    \item Calcule $OB'$ et $A'B'$.
+    \item Calcule et compare $\dfrac{OA}{OB}$ et $\dfrac{OA'}{OB'}$. Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Elles sont perpendiculaires à la même droite $(Ox)$, donc elles sont parallèles.
+    \item D'après la conséquence du théorème de Thalès, $\dfrac{OA}{OA'} = \dfrac{OB}{OB'} = \dfrac{AB}{A'B'}$, soit $\dfrac{4}{6} = \dfrac{5}{OB'} = \dfrac{3}{A'B'}$ :
+    \[
+    \begin{aligned}
+    OB' &= \dfrac{6 \times 5}{4} \\
+        &= 7{,}5 \text{ cm}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    A'B' &= \dfrac{6 \times 3}{4} \\
+        &= 4{,}5 \text{ cm}
+    \end{aligned}
+    \]
+    \item $\dfrac{OA}{OB} = \dfrac{4}{5} = 0{,}8$ \quad et \quad $\dfrac{OA'}{OB'} = \dfrac{6}{7{,}5} = 0{,}8$. Les deux quotients sont égaux.
+
+    \smallskip
+    Ce quotient ne dépend pas de la taille du triangle, mais seulement de l'\textbf{angle}. On l'appelle le \textbf{cosinus} de l'angle $\widehat{xOy}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[3) Définition]
+Dans un triangle rectangle, le \mot{cosinus} d'un angle aigu est le quotient de la longueur du côté \textbf{adjacent} à cet angle par la longueur de l'\textbf{hypoténuse}. Si $ABC$ est rectangle en $A$ :
+\[
+\cos \widehat{ABC} = \dfrac{\text{côté adjacent}}{\text{hypoténuse}} = \dfrac{AB}{BC}
+\qquad\qquad
+\cos \widehat{ACB} = \dfrac{AC}{BC}
+\]
+L'hypoténuse est le plus grand côté, donc le cosinus d'un angle aigu est \textbf{compris entre} $\mathbf{0}$ \textbf{et} $\mathbf{1}$.
+\end{retenir}
+
+\begin{retenir}[4) Méthode : calculer une longueur]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On précise dans quel triangle rectangle on travaille et on repère l'hypoténuse.
+    \item On écrit la définition (cosinus, sinus ou tangente) avec les côtés du triangle.
+    \item On remplace par les valeurs connues et on calcule avec un produit en croix.
+\end{enumerate}
+\end{retenir}
+
+\needspace{17\baselineskip}
+\begin{exercice}{5) Exercice d'application}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \tri{A}{B}{C}{3}{4}{$6$}{$8$}{$10$}
+    \begin{scope}[xshift=6.8cm] \tri{E}{F}{G}{4.5}{3.97}{?}{}{$12$} \pic[draw=myred,thick,angle radius=6mm] {angle=G--F--E}; \end{scope}
+    \begin{scope}[xshift=15cm] \tri{K}{L}{M}{1.9}{4.35}{$5$}{}{?} \pic[draw=myred,thick,angle radius=5mm] {angle=M--L--K}; \end{scope}
+\end{tikzpicture}
+\end{center}
+Les longueurs sont en centimètres.
+\begin{enumerate}
+    \item $ABC$ est rectangle en $A$, $AB = 6$, $AC = 8$ et $BC = 10$. Calcule $\cos \widehat{ABC}$ et $\cos \widehat{ACB}$.
+    \item $EFG$ est rectangle en $E$, $FG = 12$ et $\cos \widehat{EFG} = 0{,}75$. Calcule $EF$.
+    \item $KLM$ est rectangle en $K$, $KL = 5$ et $\cos \widehat{KLM} = 0{,}4$. Calcule $LM$.
+    \item $RST$ est rectangle en $R$, $RS = 5$ et $RT = 12$. Calcule $ST$, puis $\cos \widehat{RST}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $\cos \widehat{ABC} = \dfrac{AB}{BC} = \dfrac{6}{10} = \mathbf{0{,}6}$ \quad et \quad $\cos \widehat{ACB} = \dfrac{AC}{BC} = \dfrac{8}{10} = \mathbf{0{,}8}$.
+    \needspace{8\baselineskip}
+    \item et \textbf{\textcolor{myblue}{3.}} \ On écrit le cosinus dans chaque triangle rectangle :
+    \[
+    \begin{aligned}
+    \cos \widehat{EFG} &= \dfrac{EF}{FG} \\
+    0{,}75 &= \dfrac{EF}{12} \\
+    EF &= 12 \times 0{,}75 \\
+    EF &= \mathbf{9} \textbf{ cm}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \cos \widehat{KLM} &= \dfrac{KL}{LM} \\
+    0{,}4 &= \dfrac{5}{LM} \\
+    LM &= \dfrac{5}{0{,}4} \\
+    LM &= \mathbf{12{,}5} \textbf{ cm}
+    \end{aligned}
+    \]
+    \setcounter{enumi}{3}
+    \needspace{8\baselineskip}
+    \item D'après le théorème de Pythagore dans le triangle $RST$ rectangle en $R$ :
+    \[
+    \begin{aligned}
+    ST^2 &= RS^2 + RT^2 \\
+         &= 25 + 144 \\
+         &= 169
+    \end{aligned}
+    \]
+    Donc $ST = \sqrt{169} = \mathbf{13}$ \textbf{cm} \quad et \quad $\cos \widehat{RST} = \dfrac{RS}{ST} = \mathbf{\dfrac{5}{13}}$.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    II. SINUS
+%=========================================================
+\partie{II}{Sinus d'un angle aigu}
+
+\begin{activite}{1) Activité}
+On reprend la figure de l'activité de la partie I, avec $OB = 5$, $AB = 3$, $OB' = 7{,}5$ et $A'B' = 4{,}5$.
+\begin{enumerate}
+    \item Pour l'angle $\widehat{xOy}$, quel est le côté opposé dans le triangle $OAB$ ? dans le triangle $OA'B'$ ?
+    \item Calcule et compare $\dfrac{AB}{OB}$ et $\dfrac{A'B'}{OB'}$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Le côté opposé est $[AB]$ dans le triangle $OAB$, et $[A'B']$ dans le triangle $OA'B'$.
+    \item $\dfrac{AB}{OB} = \dfrac{3}{5} = 0{,}6$ \quad et \quad $\dfrac{A'B'}{OB'} = \dfrac{4{,}5}{7{,}5} = 0{,}6$. Les quotients sont égaux : ils ne dépendent que de l'angle. C'est le \textbf{sinus} de l'angle $\widehat{xOy}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définition]
+Dans un triangle rectangle, le \mot{sinus} d'un angle aigu est le quotient de la longueur du côté \textbf{opposé} à cet angle par la longueur de l'\textbf{hypoténuse}. Si $ABC$ est rectangle en $A$ :
+\[
+\sin \widehat{ABC} = \dfrac{\text{côté opposé}}{\text{hypoténuse}} = \dfrac{AC}{BC}
+\qquad\qquad
+\sin \widehat{ACB} = \dfrac{AB}{BC}
+\]
+Le sinus d'un angle aigu est \textbf{compris entre} $\mathbf{0}$ \textbf{et} $\mathbf{1}$.
+\end{retenir}
+
+\needspace{16\baselineskip}
+\begin{exercice}{3) Exercice d'application}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \tri{A}{B}{C}{3}{4}{$6$}{$8$}{$10$}
+    \begin{scope}[xshift=6.8cm] \tri{E}{F}{G}{4.8}{3.6}{}{?}{$15$} \pic[draw=myred,thick,angle radius=6mm] {angle=G--F--E}; \end{scope}
+    \begin{scope}[xshift=14cm] \tri{K}{L}{M}{5.35}{2}{}{$7$}{?} \pic[draw=myred,thick,angle radius=9mm] {angle=M--L--K}; \end{scope}
+\end{tikzpicture}
+\end{center}
+Les longueurs sont en centimètres.
+\begin{enumerate}
+    \item $ABC$ est rectangle en $A$, $AB = 6$, $AC = 8$ et $BC = 10$. Calcule $\sin \widehat{ABC}$ et $\sin \widehat{ACB}$.
+    \item $EFG$ est rectangle en $E$, $FG = 15$ et $\sin \widehat{EFG} = 0{,}6$. Calcule $EG$.
+    \item $KLM$ est rectangle en $K$, $KM = 7$ et $\sin \widehat{KLM} = 0{,}35$. Calcule $LM$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $\sin \widehat{ABC} = \dfrac{AC}{BC} = \dfrac{8}{10} = \mathbf{0{,}8}$ \quad et \quad $\sin \widehat{ACB} = \dfrac{AB}{BC} = \dfrac{6}{10} = \mathbf{0{,}6}$.
+    \needspace{8\baselineskip}
+    \item et \textbf{\textcolor{myblue}{3.}} \ On écrit le sinus dans chaque triangle rectangle :
+    \[
+    \begin{aligned}
+    \sin \widehat{EFG} &= \dfrac{EG}{FG} \\
+    0{,}6 &= \dfrac{EG}{15} \\
+    EG &= 15 \times 0{,}6 \\
+    EG &= \mathbf{9} \textbf{ cm}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \sin \widehat{KLM} &= \dfrac{KM}{LM} \\
+    0{,}35 &= \dfrac{7}{LM} \\
+    LM &= \dfrac{7}{0{,}35} \\
+    LM &= \mathbf{20} \textbf{ cm}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. TANGENTE
+%=========================================================
+\partie{III}{Tangente d'un angle aigu}
+
+\begin{activite}{1) Activité}
+Toujours avec la figure de la partie I ($OA = 4$, $AB = 3$, $OA' = 6$ et $A'B' = 4{,}5$), calcule et compare $\dfrac{AB}{OA}$ et $\dfrac{A'B'}{OA'}$. Quels côtés du triangle rectangle utilise-t-on ?
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+$\dfrac{AB}{OA} = \dfrac{3}{4} = 0{,}75$ \quad et \quad $\dfrac{A'B'}{OA'} = \dfrac{4{,}5}{6} = 0{,}75$. Les quotients sont égaux.
+
+\smallskip
+On utilise le côté opposé et le côté adjacent, sans l'hypoténuse. Ce quotient est la \textbf{tangente} de l'angle $\widehat{xOy}$.
+\end{correction}
+
+\begin{retenir}[2) Définition]
+Dans un triangle rectangle, la \mot{tangente} d'un angle aigu est le quotient de la longueur du côté \textbf{opposé} à cet angle par la longueur du côté \textbf{adjacent}. Si $ABC$ est rectangle en $A$ :
+\[
+\tan \widehat{ABC} = \dfrac{\text{côté opposé}}{\text{côté adjacent}} = \dfrac{AC}{AB}
+\qquad\qquad
+\tan \widehat{ACB} = \dfrac{AB}{AC}
+\]
+\textbf{Attention :} la tangente est un nombre positif qui \textbf{peut être plus grand que} $\mathbf{1}$.
+
+\smallskip
+\textbf{Pour retenir les trois définitions : \og SOH -- CAH -- TOA \fg{}}
+\[
+\text{\textbf{S}in} = \dfrac{\text{\textbf{O}pposé}}{\text{\textbf{H}ypoténuse}}
+\qquad
+\text{\textbf{C}os} = \dfrac{\text{\textbf{A}djacent}}{\text{\textbf{H}ypoténuse}}
+\qquad
+\text{\textbf{T}an} = \dfrac{\text{\textbf{O}pposé}}{\text{\textbf{A}djacent}}
+\]
+\end{retenir}
+
+\needspace{16\baselineskip}
+\begin{exercice}{3) Exercice d'application}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \tri{A}{B}{C}{3}{4}{$6$}{$8$}{$10$}
+    \begin{scope}[xshift=7.4cm] \tri{E}{F}{G}{3.2}{4}{$8$}{?}{} \pic[draw=myred,thick,angle radius=6mm] {angle=G--F--E}; \end{scope}
+    \begin{scope}[xshift=14cm] \tri{K}{L}{M}{4.8}{3.6}{?}{$6$}{} \pic[draw=myred,thick,angle radius=7mm] {angle=M--L--K}; \end{scope}
+\end{tikzpicture}
+\end{center}
+Les longueurs sont en centimètres.
+\begin{enumerate}
+    \item $ABC$ est rectangle en $A$, $AB = 6$ et $AC = 8$. Calcule $\tan \widehat{ABC}$ et $\tan \widehat{ACB}$.
+    \item $EFG$ est rectangle en $E$, $EF = 8$ et $\tan \widehat{EFG} = 1{,}25$. Calcule $EG$.
+    \item $KLM$ est rectangle en $K$, $KM = 6$ et $\tan \widehat{KLM} = 0{,}75$. Calcule $KL$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $\tan \widehat{ABC} = \dfrac{AC}{AB} = \dfrac{8}{6} = \mathbf{\dfrac{4}{3}}$ \quad et \quad $\tan \widehat{ACB} = \dfrac{AB}{AC} = \dfrac{6}{8} = \mathbf{\dfrac{3}{4}}$.
+    \needspace{8\baselineskip}
+    \item et \textbf{\textcolor{myblue}{3.}} \ On écrit la tangente dans chaque triangle rectangle :
+    \[
+    \begin{aligned}
+    \tan \widehat{EFG} &= \dfrac{EG}{EF} \\
+    1{,}25 &= \dfrac{EG}{8} \\
+    EG &= 8 \times 1{,}25 \\
+    EG &= \mathbf{10} \textbf{ cm}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \tan \widehat{KLM} &= \dfrac{KM}{KL} \\
+    0{,}75 &= \dfrac{6}{KL} \\
+    KL &= \dfrac{6}{0{,}75} \\
+    KL &= \mathbf{8} \textbf{ cm}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    IV. RELATIONS
+%=========================================================
+\partie{IV}{Relations trigonométriques}
+
+\begin{activite}{1) Activité}
+$ABC$ est un triangle rectangle en $A$ avec $AB = 6$, $AC = 8$ et $BC = 10$.
+\begin{enumerate}
+    \item Que vaut la somme $\widehat{ABC} + \widehat{ACB}$ ? Comment appelle-t-on ces deux angles ?
+    \item Compare $\cos \widehat{ABC}$ et $\sin \widehat{ACB}$, puis $\sin \widehat{ABC}$ et $\cos \widehat{ACB}$.
+    \item Calcule $\left(\cos \widehat{ABC}\right)^2 + \left(\sin \widehat{ABC}\right)^2$.
+    \item Compare $\dfrac{\sin \widehat{ABC}}{\cos \widehat{ABC}}$ et $\tan \widehat{ABC}$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item La somme des angles d'un triangle est $180\D$ et $\widehat{BAC} = 90\D$, donc $\widehat{ABC} + \widehat{ACB} = 90\D$. Ces angles sont \textbf{complémentaires}.
+    \item $\cos \widehat{ABC} = \dfrac{AB}{BC} = 0{,}6$ et $\sin \widehat{ACB} = \dfrac{AB}{BC} = 0{,}6$ : ils sont égaux.\\[1mm]
+    $\sin \widehat{ABC} = \dfrac{AC}{BC} = 0{,}8$ et $\cos \widehat{ACB} = \dfrac{AC}{BC} = 0{,}8$ : ils sont égaux.
+    \item $0{,}6^2 + 0{,}8^2 = 0{,}36 + 0{,}64 = 1$.
+    \item $\dfrac{\sin \widehat{ABC}}{\cos \widehat{ABC}} = \dfrac{0{,}8}{0{,}6} = \dfrac{4}{3}$ et $\tan \widehat{ABC} = \dfrac{8}{6} = \dfrac{4}{3}$ : ils sont égaux.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriétés]
+Pour tout angle aigu de mesure $x$ :
+\begin{itemize}
+    \item \textbf{Relation fondamentale :} $\cos^2 x + \sin^2 x = 1$, où $\cos^2 x$ signifie $(\cos x)^2$ ;
+    \item \textbf{Tangente :} $\tan x = \dfrac{\sin x}{\cos x}$ ;
+    \item \textbf{Angles complémentaires :} $\cos(90\D - x) = \sin x$ \quad et \quad $\sin(90\D - x) = \cos x$.
+\end{itemize}
+Autrement dit, si deux angles sont complémentaires, le \textbf{cosinus de l'un} est égal au \textbf{sinus de l'autre}.
+\end{retenir}
+
+\noindent \textbf{Démonstration de la première relation :} dans $ABC$ rectangle en $A$, on pose $x = \widehat{ABC}$. D'après le théorème de Pythagore, $AB^2 + AC^2 = BC^2$, donc :
+\[
+\begin{aligned}
+\cos^2 x + \sin^2 x &= \dfrac{AB^2}{BC^2} + \dfrac{AC^2}{BC^2} \\
+  &= \dfrac{AB^2 + AC^2}{BC^2} \\
+  &= \dfrac{BC^2}{BC^2} \\
+  &= 1
+\end{aligned}
+\]
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item On donne $\cos 25\D \approx 0{,}906$ et $\sin 40\D \approx 0{,}643$. Déduis-en $\sin 65\D$ et $\cos 50\D$.
+    \item Calcule sans calculatrice :
+    \[
+    A = \cos 20\D - \sin 70\D \qquad ; \qquad B = \cos^2 35\D + \cos^2 55\D \qquad ; \qquad C = \dfrac{\sin 15\D}{\cos 75\D}
+    \]
+    \item $x$ est un angle aigu tel que $\cos x = \dfrac{3}{5}$. Calcule $\sin x$ et $\tan x$.
+    \item $y$ est un angle aigu tel que $\sin y = \dfrac{1}{3}$. Calcule $\cos y$ et $\tan y$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item $65\D + 25\D = 90\D$, donc $\sin 65\D = \cos 25\D \approx \mathbf{0{,}906}$.\\
+    $50\D + 40\D = 90\D$, donc $\cos 50\D = \sin 40\D \approx \mathbf{0{,}643}$.
+    \needspace{8\baselineskip}
+    \item On utilise les angles complémentaires : $\sin 70\D = \cos 20\D$, $\cos 55\D = \sin 35\D$ et $\cos 75\D = \sin 15\D$.
+    \[
+    \begin{aligned}
+    A &= \cos 20\D - \cos 20\D \\
+      &= \mathbf{0}
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    B &= \cos^2 35\D + \sin^2 35\D \\
+      &= \mathbf{1}
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    C &= \dfrac{\sin 15\D}{\sin 15\D} \\
+      &= \mathbf{1}
+    \end{aligned}
+    \]
+    \needspace{12\baselineskip}
+    \item et \textbf{\textcolor{myblue}{4.}} \ On utilise $\cos^2 x + \sin^2 x = 1$. Le sinus et le cosinus d'un angle aigu sont \textbf{positifs}.
+    \[
+    \begin{aligned}
+    \sin^2 x &= 1 - \left(\dfrac{3}{5}\right)^2 \\
+      &= 1 - \dfrac{9}{25} \\
+      &= \dfrac{16}{25} \\
+    \sin x &= \mathbf{\dfrac{4}{5}}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \cos^2 y &= 1 - \left(\dfrac{1}{3}\right)^2 \\
+      &= 1 - \dfrac{1}{9} \\
+      &= \dfrac{8}{9} \\
+    \cos y &= \dfrac{2\sqrt{2}}{3}
+    \end{aligned}
+    \]
+    \needspace{8\baselineskip}
+    \[
+    \begin{aligned}
+    \tan x &= \dfrac{\sin x}{\cos x} \\
+      &= \dfrac{4}{5} \times \dfrac{5}{3} \\
+      &= \mathbf{\dfrac{4}{3}}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \tan y &= \dfrac{\sin y}{\cos y} \\
+      &= \dfrac{1}{3} \times \dfrac{3}{2\sqrt{2}} \\
+      &= \dfrac{1}{2\sqrt{2}} = \dfrac{\sqrt{2}}{4}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    V. ANGLES REMARQUABLES
+%=========================================================
+\partie{V}{Angles remarquables : 30°, 45° et 60°}
+
+\needspace{20\baselineskip}
+\begin{activite}{1) Activité}
+\begin{center}
+\begin{tikzpicture}
+    \tri{A}{B}{C}{2.8}{2.8}{$1$}{$1$}{}
+    \pic[draw=myred,thick,angle radius=6mm,pic text={\small $45\D$},angle eccentricity=1.65] {angle=C--B--A};
+    \begin{scope}[xshift=7cm]
+        \coordinate (F) at (0,0); \coordinate (G) at (4,0); \coordinate (E) at (2,3.464); \coordinate (H) at (2,0);
+        \draw[thick] (E) -- (F) -- (G) -- cycle; \draw[para] (E) -- (H); \draw (2,0.25) -- (2.25,0.25) -- (2.25,0);
+        \pic[draw=myblue,thick,angle radius=6mm,pic text={\small $60\D$},angle eccentricity=1.6] {angle=G--F--E};
+        \pic[draw=myblue,thick,angle radius=9mm,pic text={\small $30\D$},angle eccentricity=1.45] {angle=F--E--H};
+        \node[above] at (E) {$E$}; \node[left] at (F) {$F$}; \node[right] at (G) {$G$}; \node[below] at (H) {$H$};
+        \node[above left] at (1,1.732) {$2$}; \node[below] at (1,0) {$1$}; \node[below] at (3,0) {$1$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item $ABC$ est rectangle et isocèle en $A$ avec $AB = AC = 1$. Calcule $BC$, puis $\cos 45\D$, $\sin 45\D$ et $\tan 45\D$.
+    \item $EFG$ est un triangle équilatéral de côté $2$ et $[EH]$ est sa hauteur issue de $E$. Calcule $EH$, puis le cosinus, le sinus et la tangente de $60\D$ et de $30\D$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item D'après le théorème de Pythagore, $BC^2 = 1^2 + 1^2 = 2$, donc $BC = \sqrt{2}$. Dans $ABC$ rectangle en $A$ :
+    \[
+    \cos 45\D = \dfrac{AB}{BC} = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}
+    \quad ; \quad
+    \sin 45\D = \dfrac{AC}{BC} = \dfrac{\sqrt{2}}{2}
+    \quad ; \quad
+    \tan 45\D = \dfrac{AC}{AB} = 1
+    \]
+    \item $H$ est le milieu de $[FG]$, donc $FH = 1$. Dans $EFH$ rectangle en $H$, $EH^2 = 2^2 - 1^2 = 3$, donc $EH = \sqrt{3}$.
+
+    Dans ce triangle, $\widehat{EFH} = 60\D$ et $\widehat{FEH} = 30\D$ :
+    \[
+    \cos 60\D = \dfrac{FH}{EF} = \dfrac{1}{2}
+    \quad ; \quad
+    \sin 60\D = \dfrac{EH}{EF} = \dfrac{\sqrt{3}}{2}
+    \quad ; \quad
+    \tan 60\D = \dfrac{EH}{FH} = \sqrt{3}
+    \]
+    \[
+    \cos 30\D = \dfrac{EH}{EF} = \dfrac{\sqrt{3}}{2}
+    \quad ; \quad
+    \sin 30\D = \dfrac{FH}{EF} = \dfrac{1}{2}
+    \quad ; \quad
+    \tan 30\D = \dfrac{FH}{EH} = \dfrac{1}{\sqrt{3}} = \dfrac{\sqrt{3}}{3}
+    \]
+\end{enumerate}
+\end{correction}
+
+\needspace{17\baselineskip}
+\begin{retenir}[2) Tableau à connaître par cœur]
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline\tete
+\textbf{Angle} $x$ & \hspace{7mm}$\mathbf{30\D}$\hspace{7mm} & \hspace{7mm}$\mathbf{45\D}$\hspace{7mm} & \hspace{7mm}$\mathbf{60\D}$\hspace{7mm} \\ \hline
+\haut$\cos x$ & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{1}{2}$ \\ \hline
+\haut$\sin x$ & $\dfrac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$ \\ \hline
+\haut$\tan x$ & $\dfrac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Pour retenir :} la ligne du sinus est celle du cosinus lue à l'envers, car $30\D$ et $60\D$ sont complémentaires.
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Calcule la valeur exacte de :
+\[
+A = 2\cos 60\D + 4\sin^2 45\D - \tan 45\D \qquad\qquad B = \sin 60\D \times \tan 30\D + \cos 30\D \times \tan 60\D
+\]
+
+\textbf{Exercice 2 :} Donne la valeur exacte des longueurs demandées (en cm).
+\begin{enumerate}
+    \item $ABC$ est rectangle en $A$, $BC = 8$ et $\widehat{ABC} = 60\D$. Calcule $AB$ et $AC$.
+    \item $EFG$ est rectangle en $E$, $EF = 5\sqrt{3}$ et $\widehat{EFG} = 30\D$. Calcule $EG$.
+    \item $KLM$ est rectangle en $K$, $KL = 6$ et $\widehat{KLM} = 45\D$. Calcule $LM$.
+\end{enumerate}
+
+\textbf{Exercice 3 :} $x$ est un angle aigu. Trouve sa mesure dans chaque cas :
+\[
+\text{a) } \cos x = \dfrac{\sqrt{3}}{2} \qquad ; \qquad \text{b) } \tan x = 1 \qquad ; \qquad \text{c) } \sin x = \dfrac{\sqrt{3}}{2}
+\]
+
+\textbf{Exercice 4 :}
+\begin{enumerate}
+    \item Une échelle de $4$ m est appuyée contre un mur vertical. Elle fait un angle de $60\D$ avec le sol. À quelle hauteur touche-t-elle le mur ? À quelle distance du mur est son pied ?
+    \item L'ombre d'un baobab mesure $20$ m quand les rayons du soleil font un angle de $35\D$ avec le sol. Calcule la hauteur du baobab. On donne $\tan 35\D \approx 0{,}70$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\[
+\begin{aligned}
+A &= 2 \times \dfrac{1}{2} + 4 \times \left(\dfrac{\sqrt{2}}{2}\right)^2 - 1 \\
+  &= 1 + 4 \times \dfrac{2}{4} - 1 \\
+  &= \mathbf{2}
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+B &= \dfrac{\sqrt{3}}{2} \times \dfrac{\sqrt{3}}{3} + \dfrac{\sqrt{3}}{2} \times \sqrt{3} \\
+  &= \dfrac{3}{6} + \dfrac{3}{2} \\
+  &= \mathbf{2}
+\end{aligned}
+\]
+
+\needspace{16\baselineskip}
+\textbf{Exercice 2 :}
+\begin{enumerate}
+    \item Dans $ABC$ rectangle en $A$ :
+    \[
+    \begin{aligned}
+    \cos 60\D &= \dfrac{AB}{BC} \\
+    \dfrac{1}{2} &= \dfrac{AB}{8} \\
+    AB &= 8 \times \dfrac{1}{2} \\
+    AB &= \mathbf{4} \textbf{ cm}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \sin 60\D &= \dfrac{AC}{BC} \\
+    \dfrac{\sqrt{3}}{2} &= \dfrac{AC}{8} \\
+    AC &= 8 \times \dfrac{\sqrt{3}}{2} \\
+    AC &= 4\sqrt{3} \text{ cm}
+    \end{aligned}
+    \]
+    \needspace{9\baselineskip}
+    \item et \textbf{\textcolor{myblue}{3.}} \ Dans $EFG$ rectangle en $E$ (à gauche) et dans $KLM$ rectangle en $K$ (à droite) :
+    \[
+    \begin{aligned}
+    \tan 30\D &= \dfrac{EG}{EF} \\
+    \dfrac{\sqrt{3}}{3} &= \dfrac{EG}{5\sqrt{3}} \\
+    EG &= 5\sqrt{3} \times \dfrac{\sqrt{3}}{3} \\
+    EG &= \mathbf{5} \textbf{ cm}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \cos 45\D &= \dfrac{KL}{LM} \\
+    \dfrac{\sqrt{2}}{2} &= \dfrac{6}{LM} \\
+    LM &= \dfrac{12}{\sqrt{2}} \\
+    LM &= 6\sqrt{2} \text{ cm}
+    \end{aligned}
+    \]
+\end{enumerate}
+
+\textbf{Exercice 3 :} D'après le tableau : \quad a) $x = \mathbf{30\D}$ \quad ; \quad b) $x = \mathbf{45\D}$ \quad ; \quad c) $x = \mathbf{60\D}$.
+
+\needspace{26\baselineskip}
+\medskip
+\textbf{Exercice 4 :}
+\begin{center}
+\begin{tikzpicture}
+    \begin{scope}[xscale=-1]
+    \coordinate (A) at (0,0); \coordinate (S) at (2,0); \coordinate (M) at (0,3.464);
+    \draw[line width=2pt,gray] (0,-0.05) -- (0,4.1); \draw[thick] (-0.3,0) -- (3,0); \draw[para,line width=1.6pt] (S) -- (M);
+    \draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+    \end{scope}
+    \pic[draw=myblue,thick,angle radius=6mm,pic text={\small $60\D$},angle eccentricity=1.6] {angle=A--S--M};
+    \node[below] at (A) {$A$}; \node[below] at (S) {$S$}; \node[right] at (M) {$M$}; \node[myred,above left] at (-1,1.7) {$4$ m};
+    \begin{scope}[xshift=4cm]
+    \coordinate (O) at (0,0); \coordinate (P) at (5.6,0); \coordinate (H) at (5.6,3.92);
+    \draw[thick] (-0.3,0) -- (6.2,0); \draw[thick,dashed] (O) -- (H); \draw[para,line width=1.6pt] (P) -- (H);
+    \draw (5.35,0) -- (5.35,0.25) -- (5.6,0.25);
+    \pic[draw=myblue,thick,angle radius=9mm,pic text={\small $35\D$},angle eccentricity=1.45] {angle=P--O--H};
+    \node[below] at (O) {$O$}; \node[below] at (P) {$P$}; \node[above] at (H) {$H$}; \node[below] at (2.8,0) {\small ombre : $20$ m};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Le mur est vertical, donc le triangle $AMS$ est rectangle en $A$, avec $SM = 4$ m.
+    \[
+    \begin{aligned}
+    \sin 60\D &= \dfrac{AM}{SM} \\
+    AM &= 4 \times \dfrac{\sqrt{3}}{2} \\
+    AM &= 2\sqrt{3} \\
+    AM &\approx \mathbf{3{,}46} \textbf{ m}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \cos 60\D &= \dfrac{AS}{SM} \\
+    AS &= 4 \times \dfrac{1}{2} \\
+    AS &= \mathbf{2} \textbf{ m}
+    \end{aligned}
+    \]
+    L'échelle touche le mur à environ $3{,}46$ m de hauteur et son pied est à $2$ m du mur.
+    \needspace{7\baselineskip}
+    \item Le baobab est vertical, donc le triangle $OPH$ est rectangle en $P$.
+    \[
+    \begin{aligned}
+    \tan 35\D &= \dfrac{PH}{OP} \\
+    PH &\approx 20 \times 0{,}70 \\
+    PH &\approx \mathbf{14} \textbf{ m}
+    \end{aligned}
+    \]
+    Le baobab mesure environ $14$ m.
+\end{enumerate}
+\end{correction}
+
+\end{document}
