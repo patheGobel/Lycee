@@ -1,0 +1,674 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{propriete}[1][Propriété]{colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=#1}
+\newtcolorbox{methode}{colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{correction}
+\newcommand{\correction}{\par\needspace{4\baselineskip}\medskip\refstepcounter{correction}%
+  \textbf{\textcolor{mygreen}{Correction de l'exercice d'application \thecorrection~:}}\par}
+\newcommand{\correctionactivite}{\par\needspace{4\baselineskip}\medskip
+  \textbf{\textcolor{mygreen}{Correction de l'activité~:}}\par}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+
+
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Calcul intégral}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin du chapitre, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item calculer les primitives des fonctions usuelles ;
+  \item calculer l'intégrale d'une fonction sur un segment ;
+  \item calculer une aire.
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Dérivées des fonctions usuelles, y compris \( \ln \) et l'exponentielle.
+  \item Signe d'une fonction ; tracé d'une courbe.
+\end{itemize}
+
+\section*{Durée}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Séance} & \textbf{Contenu (3 heures)} \\ \hline
+1 h & Activité ; primitives \\ \hline
+1 h & Intégrale sur un segment \\ \hline
+1 h & Calcul d'aires \\ \hline
+\end{tabular}
+\end{center}
+Les exercices de renforcement sont à faire à la maison.
+
+\section*{Activité d'introduction}
+\begin{enumerate}
+  \item Calculer la dérivée de \( F(x)=x^2+3x \).
+  \item Calculer les dérivées de \( G(x)=x^2+3x+5 \) et de \( H(x)=x^2+3x-1 \). Que remarque-t-on ?
+  \item Trouver une fonction dont la dérivée est \( 3x^2 \), puis une fonction dont la dérivée est
+        \( 4x \).
+\end{enumerate}
+
+\correctionactivite
+\begin{enumerate}
+  \item \( F'(x)=2x+3 \).
+  \item \( G'(x)=2x+3 \) et \( H'(x)=2x+3 \). Les trois fonctions ont la même dérivée : elles diffèrent
+        seulement d'une constante.
+  \item \( x^3 \) a pour dérivée \( 3x^2 \), et \( 2x^2 \) a pour dérivée \( 4x \). On a fait le chemin
+        \textbf{inverse} de la dérivation.
+\end{enumerate}
+
+%=========================================================
+\newpage
+\partie{I. Primitives d'une fonction}
+%=========================================================
+
+\souspartie{1. Définition}
+\begin{propriete}[Définition]
+Une \textbf{primitive} de \( f \) sur un intervalle \( I \) est une fonction \( F \) dérivable sur \( I \)
+telle que :
+\[ F'(x)=f(x) \quad\text{pour tout } x\in I. \]
+\end{propriete}
+
+\begin{propriete}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Toute fonction continue sur un intervalle \( I \) a des primitives sur \( I \).
+  \item Si \( F \) est une primitive de \( f \), toutes les primitives de \( f \) s'écrivent
+        \( F(x)+c \), où \( c \) est une constante réelle.
+  \item Il existe une seule primitive qui prend une valeur donnée en un point donné.
+\end{itemize}
+\end{propriete}
+
+\souspartie{2. Primitives usuelles}
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}[t]{|c|c|c|}
+\hline
+\( f(x) \) & \textbf{une primitive} \( F(x) \) & \textbf{sur} \\ \hline
+\( k \) (constante) & \( kx \) & \( \R \) \\ \hline
+\( x^n \) \ (\( n\geq1 \)) & \( \dfrac{x^{n+1}}{n+1} \) & \( \R \) \\[5pt] \hline
+\( \dfrac{1}{x^2} \) & \( -\dfrac1x \) & \( \oo{0}{\pinf} \) \\[5pt] \hline
+\( \dfrac{1}{\sqrt x} \) & \( 2\sqrt x \) & \( \oo{0}{\pinf} \) \\[5pt] \hline
+\( \dfrac1x \) & \( \ln x \) & \( \oo{0}{\pinf} \) \\[5pt] \hline
+\( e^x \) & \( e^x \) & \( \R \) \\ \hline
+\( e^{ax+b} \) \ (\( a\neq0 \)) & \( \dfrac1a\,e^{ax+b} \) & \( \R \) \\[5pt] \hline
+\end{tabular}
+\qquad
+\begin{tabular}[t]{|c|c|}
+\hline
+\textbf{Forme de} \( f \) & \textbf{une primitive} \\ \hline
+\( u'+v' \) & \( u+v \) \\ \hline
+\( k\,u' \) & \( k\,u \) \\ \hline
+\( u'\,u^n \) \ (\( n\geq1 \)) & \( \dfrac{u^{n+1}}{n+1} \) \\[5pt] \hline
+\( \dfrac{u'}{u} \) & \( \ln|u| \) \\[5pt] \hline
+\( u'\,e^u \) & \( e^u \) \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On cherche une primitive de chaque terme dans le tableau.
+  \item On \textbf{vérifie} en dérivant \( F \) : on doit retrouver \( f \).
+\end{enumerate}
+\end{methode}
+
+\exemple Trouvons une primitive de chaque fonction :
+\begin{itemize}[label=$\bullet$]
+  \item \( f(x)=6x^2-4x+5 \) :
+        \( F(x)=6\times\frac{x^3}{3}-4\times\frac{x^2}{2}+5x=2x^3-2x^2+5x \).
+  \item \( f(x)=\frac3x+e^x \) sur \( \oo{0}{\pinf} \) : \( F(x)=3\ln x+e^x \).
+  \item \( f(x)=\frac{2x}{x^2+1} \) : c'est la forme \( \frac{u'}{u} \) avec \( u(x)=x^2+1>0 \), donc
+        \( F(x)=\ln(x^2+1) \).
+\end{itemize}
+
+\exemple Trouvons la primitive \( F \) de \( f(x)=2x+3 \) telle que \( F(1)=0 \).
+
+Les primitives de \( f \) sont \( F(x)=x^2+3x+c \). On calcule \( c \) avec la condition :
+\[
+\begin{aligned}
+F(1)=0 &\Leftrightarrow 1+3+c=0\\
+       &\Leftrightarrow c=-4
+\end{aligned}
+\]
+Donc \( F(x)=x^2+3x-4 \).
+
+\exerciceapp
+\begin{enumerate}
+  \item Trouver une primitive de chaque fonction :
+  \begin{enumerate}
+    \item \( f(x)=x^3-3x^2+2 \)
+    \item \( g(x)=\frac{1}{x^2}+\frac{1}{\sqrt x} \) sur \( \oo{0}{\pinf} \)
+    \item \( h(x)=e^{2x} \)
+    \item \( k(x)=(2x+1)(x^2+x)^3 \)
+  \end{enumerate}
+  \item Trouver la primitive \( F \) de \( f(x)=4x-1 \) telle que \( F(2)=3 \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item On utilise le tableau :
+  \begin{enumerate}
+    \item \( F(x)=\frac{x^4}{4}-x^3+2x \)
+    \item \( G(x)=-\frac1x+2\sqrt x \)
+    \item \( H(x)=\frac12e^{2x} \)
+    \item C'est la forme \( u'u^3 \) avec \( u(x)=x^2+x \) et \( u'(x)=2x+1 \) :
+          \( K(x)=\frac{(x^2+x)^4}{4} \).
+  \end{enumerate}
+  \item \( F(x)=2x^2-x+c \).
+\[
+\begin{aligned}
+F(2)=3 &\Leftrightarrow 8-2+c=3\\
+       &\Leftrightarrow c=-3
+\end{aligned}
+\]
+        Donc \( F(x)=2x^2-x-3 \).
+\end{enumerate}
+
+%=========================================================
+\partie{II. Intégrale d'une fonction sur un segment}
+%=========================================================
+\begin{propriete}[Définition]
+Soit \( f \) une fonction continue sur \( [a\,;b] \) et \( F \) une primitive de \( f \). L'\textbf{intégrale}
+de \( f \) de \( a \) à \( b \) est le nombre :
+\[ \integ ab f(x)\dx=\Big[F(x)\Big]_a^b=F(b)-F(a) \]
+On lit \og somme de \( a \) à \( b \) de \( f(x) \) d\( x \) \fg{}. Le résultat ne dépend pas de la primitive
+choisie.
+\end{propriete}
+
+\begin{propriete}[Propriétés]
+\begin{itemize}[label=$\bullet$]
+  \item \( \integ aa f(x)\dx=0 \) \quad et \quad \( \integ ba f(x)\dx=-\integ ab f(x)\dx \)
+  \item \( \integ ab \big[f(x)+g(x)\big]\dx=\integ ab f(x)\dx+\integ ab g(x)\dx \)
+  \item \( \integ ab k\,f(x)\dx=k\integ ab f(x)\dx \) \quad (\( k \) réel)
+  \item \textbf{Relation de Chasles :}
+        \( \integ ab f(x)\dx+\integ bc f(x)\dx=\integ ac f(x)\dx \)
+\end{itemize}
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On trouve une primitive \( F \) (sans constante) et on l'écrit entre crochets.
+  \item On remplace \( x \) par la borne du \textbf{haut}, puis par celle du \textbf{bas}.
+  \item On soustrait : \( F(b)-F(a) \).
+\end{enumerate}
+\end{methode}
+
+\exemple
+\[
+\begin{aligned}
+\integ12(6x^2-4x+5)\dx &= \Big[2x^3-2x^2+5x\Big]_1^2\\
+  &= (16-8+10)-(2-2+5)\\
+  &= 18-5\\
+  &= 13
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\integ1e\frac1x\dx &= \Big[\ln x\Big]_1^e\\
+  &= \ln e-\ln1\\
+  &= 1
+\end{aligned}
+\]
+
+\begin{attention}
+On met \( F(a) \) entre parenthèses pour ne pas se tromper de signe. Une intégrale peut être positive,
+négative ou nulle.
+\end{attention}
+
+\exerciceapp Calculer :
+\begin{enumerate}
+  \item \( I=\integ03(2x+1)\dx \)
+  \item \( J=\integ{-1}{1}(3x^2-1)\dx \)
+  \item \( K=\integ14\frac{1}{\sqrt x}\dx \)
+  \item \( L=\integ01\frac{2x}{x^2+1}\dx \)
+\end{enumerate}
+
+\correction
+\[
+\begin{aligned}
+I &= \Big[x^2+x\Big]_0^3\\
+  &= (9+3)-0\\
+  &= 12
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+J &= \Big[x^3-x\Big]_{-1}^{1}\\
+  &= (1-1)-(-1+1)\\
+  &= 0
+\end{aligned}
+\]
+\[
+\begin{aligned}
+K &= \Big[2\sqrt x\Big]_1^4\\
+  &= 2\times2-2\times1\\
+  &= 2
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+L &= \Big[\ln(x^2+1)\Big]_0^1\\
+  &= \ln2-\ln1\\
+  &= \ln2
+\end{aligned}
+\]
+
+%=========================================================
+\partie{III. Calcul d'une aire}
+%=========================================================
+Dans un repère orthogonal \( (O\,;I\,;J) \), l'\textbf{unité d'aire} (u.a.) est l'aire du rectangle de côtés
+\( OI \) et \( OJ \). Par exemple, si \( OI=2 \) cm et \( OJ=3 \) cm, alors 1 u.a. \( =2\times3=6 \) cm².
+
+\souspartie{1. Aire entre une courbe et l'axe des abscisses}
+\begin{propriete}
+Soit \( \mathcal A \) l'aire du domaine limité par la courbe de \( f \), l'axe \( (Ox) \) et les droites
+\( x=a \) et \( x=b \), avec \( a<b \).
+\begin{itemize}[label=$\bullet$]
+  \item Si \( f(x)\geq0 \) sur \( [a\,;b] \) : \( \mathcal A=\integ ab f(x)\dx \) u.a.
+  \item Si \( f(x)\leq0 \) sur \( [a\,;b] \) : \( \mathcal A=-\integ ab f(x)\dx \) u.a.
+  \item Si \( f \) change de signe, on \textbf{découpe} \( [a\,;b] \) et on additionne les aires.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On étudie le \textbf{signe} de \( f \) sur \( [a\,;b] \).
+  \item On calcule l'intégrale, ou les intégrales, avec le bon signe.
+  \item On multiplie par l'unité d'aire pour avoir un résultat en cm².
+\end{enumerate}
+\end{methode}
+
+\needspace{8cm}
+\exemple Calculons l'aire \( \mathcal A \) du domaine limité par la courbe de \( f(x)=x^2+1 \), l'axe
+\( (Ox) \) et les droites \( x=0 \) et \( x=2 \). L'unité est 2 cm sur chaque axe.
+
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[repere,axis on top,x=1cm,y=0.75cm,xmin=-1.3,xmax=2.9,ymin=-0.7,ymax=6]
+  \addplot[airep,domain=0:2]{x^2+1}\closedcycle;
+  \addplot[courbe,domain=-1.2:2.2]{x^2+1};
+  \draw[dashed,thick] (axis cs:2,0)--(axis cs:2,5);
+  \node at (axis cs:1.3,1.1) {$\mathcal A$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+Pour tout \( x \), \( x^2+1>0 \), donc :
+\[
+\begin{aligned}
+\mathcal A &= \integ02(x^2+1)\dx\\
+           &= \left[\frac{x^3}{3}+x\right]_0^2\\
+           &= \frac83+2\\
+           &= \frac{14}{3}\ \text{u.a.}
+\end{aligned}
+\]
+1 u.a. \( =2\times2=4 \) cm², donc \( \mathcal A=\frac{14}{3}\times4=\frac{56}{3}\approx18{,}67 \) cm².
+\end{minipage}
+
+\needspace{9cm}
+\exemple Calculons l'aire \( \mathcal A \) du domaine limité par la courbe de \( f(x)=x^2-4x+3 \), l'axe
+\( (Ox) \) et les droites \( x=0 \) et \( x=3 \).
+
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[repere,axis on top,x=1.1cm,y=1cm,xmin=-0.7,xmax=4.3,ymin=-1.6,ymax=3.7]
+  \addplot[airep,domain=0:1]{x^2-4*x+3}\closedcycle;
+  \addplot[airen,domain=1:3]{x^2-4*x+3}\closedcycle;
+  \addplot[courbe,domain=-0.15:4.1]{x^2-4*x+3};
+  \node at (axis cs:0.28,0.6) {\small$\mathcal A_1$};
+  \node at (axis cs:2,-0.55) {$\mathcal A_2$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+Les racines de \( x^2-4x+3 \) sont 1 et 3. Donc \( f\geq0 \) sur \( [0\,;1] \) et \( f\leq0 \) sur
+\( [1\,;3] \). On découpe, avec \( F(x)=\frac{x^3}{3}-2x^2+3x \).
+
+\( F(0)=0 \) ; \( F(1)=\frac13-2+3=\frac43 \) ; \( F(3)=9-18+9=0 \).
+\[
+\begin{aligned}
+\mathcal A &= \integ01 f(x)\dx-\integ13 f(x)\dx\\
+           &= \big(F(1)-F(0)\big)-\big(F(3)-F(1)\big)\\
+           &= \frac43-\left(-\frac43\right)\\
+           &= \frac83\ \text{u.a.}
+\end{aligned}
+\]
+\end{minipage}
+
+\begin{attention}
+Sans découper, on trouverait \( \integ03 f(x)\dx=F(3)-F(0)=0 \), alors que l'aire n'est pas nulle.
+Une aire est toujours \textbf{positive}.
+\end{attention}
+
+\souspartie{2. Aire entre deux courbes}
+\begin{propriete}
+Si \( f(x)\geq g(x) \) sur \( [a\,;b] \), l'aire du domaine compris entre les deux courbes et les droites
+\( x=a \) et \( x=b \) est :
+\[ \mathcal A=\integ ab\big[f(x)-g(x)\big]\dx\ \text{ u.a.}\qquad\text{(courbe du haut moins courbe du bas)} \]
+\end{propriete}
+
+\needspace{6cm}
+\exemple Calculons l'aire comprise entre la droite \( y=x \) et la courbe \( y=x^2 \) sur \( [0\,;1] \).
+
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[repere,axis on top,x=3cm,y=3cm,xmin=-0.2,xmax=1.35,ymin=-0.2,ymax=1.35]
+  \addplot[name path=H,draw=none,domain=0:1]{x};
+  \addplot[name path=B,draw=none,domain=0:1]{x^2};
+  \addplot[fill=myblue!25] fill between[of=H and B];
+  \addplot[courbe,domain=-0.15:1.14]{x^2};
+  \addplot[tgte] coordinates {(-0.15,-0.15)(1.25,1.25)};
+  \node[mygreen,font=\small] at (axis cs:0.45,0.72) {$y=x$};
+  \node[myblue,font=\small] at (axis cs:0.95,0.45) {$y=x^2$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+Sur \( [0\,;1] \), \( x-x^2=x(1-x)\geq0 \), donc \( x\geq x^2 \) : la droite est au-dessus.
+\[
+\begin{aligned}
+\mathcal A &= \integ01(x-x^2)\dx\\
+           &= \left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1\\
+           &= \frac12-\frac13\\
+           &= \frac16\ \text{u.a.}
+\end{aligned}
+\]
+\end{minipage}
+
+\exerciceapp
+\begin{enumerate}
+  \item Calculer l'aire du domaine limité par la courbe de \( f(x)=4-x^2 \) et l'axe \( (Ox) \), entre
+        \( x=-2 \) et \( x=2 \). L'unité est 1 cm sur chaque axe.
+  \item Calculer l'aire du domaine limité par la courbe de \( g(x)=x^2-1 \), l'axe \( (Ox) \) et les
+        droites \( x=0 \) et \( x=2 \). L'unité est 2 cm sur chaque axe.
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( 4-x^2 \) est positif entre ses racines \( -2 \) et 2, donc :
+\[
+\begin{aligned}
+\mathcal A &= \integ{-2}{2}(4-x^2)\dx\\
+           &= \left[4x-\frac{x^3}{3}\right]_{-2}^{2}\\
+           &= \left(8-\frac83\right)-\left(-8+\frac83\right)\\
+           &= \frac{16}{3}+\frac{16}{3}\\
+           &= \frac{32}{3}\ \text{u.a.}
+\end{aligned}
+\]
+        1 u.a. \( =1 \) cm², donc \( \mathcal A=\frac{32}{3}\approx10{,}67 \) cm².
+  \item \( x^2-1 \) s'annule en 1 sur \( [0\,;2] \) : \( g\leq0 \) sur \( [0\,;1] \) et \( g\geq0 \) sur
+        \( [1\,;2] \). On découpe, avec \( G(x)=\frac{x^3}{3}-x \) :
+        \( G(0)=0 \) ; \( G(1)=-\frac23 \) ; \( G(2)=\frac83-2=\frac23 \).
+\[
+\begin{aligned}
+\mathcal A &= -\integ01 g(x)\dx+\integ12 g(x)\dx\\
+           &= -\big(G(1)-G(0)\big)+\big(G(2)-G(1)\big)\\
+           &= \frac23+\frac43\\
+           &= 2\ \text{u.a.}
+\end{aligned}
+\]
+        1 u.a. \( =2\times2=4 \) cm², donc \( \mathcal A=2\times4=8 \) cm².
+\end{enumerate}
+
+\begin{bilan}
+\begin{itemize}[label=$\bullet$]
+  \item \textbf{Primitive} : \( F \) est une primitive de \( f \) si \( F'=f \). On vérifie toujours en
+        dérivant.
+  \item \textbf{Intégrale} : \( \integ ab f(x)\dx=F(b)-F(a) \). C'est un nombre, positif ou négatif.
+  \item \textbf{Aire} : on étudie d'abord le signe de \( f \), on découpe si nécessaire, puis on multiplie
+        par l'unité d'aire.
+\end{itemize}
+\end{bilan}
+
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice Trouver une primitive de chaque fonction :
+\begin{enumerate}
+  \item \( f(x)=5x^4-2x+1 \)
+  \item \( f(x)=\frac2x-3 \) sur \( \oo{0}{\pinf} \)
+  \item \( f(x)=\frac{3}{3x+1} \) sur \( \fo{0}{\pinf} \)
+  \item \( f(x)=e^{-x} \)
+\end{enumerate}
+
+\exercice Calculer :
+\begin{enumerate}
+  \item \( I=\integ02(x^2-2x+3)\dx \)
+  \item \( J=\integ12\frac{1}{x^2}\dx \)
+  \item \( K=\integ0{\ln3}e^x\dx \)
+  \item \( L=\integ01(2x+1)(x^2+x)^3\dx \)
+\end{enumerate}
+
+\exercice Soit \( F(x)=x\ln x-x \), définie sur \( \oo{0}{\pinf} \).
+\begin{enumerate}
+  \item Calculer \( F'(x) \). De quelle fonction \( F \) est-elle une primitive ?
+  \item Calculer \( \integ1e\ln x\dx \).
+  \item Interpréter ce résultat comme une aire.
+\end{enumerate}
+
+\exercice On considère la droite \( y=x+2 \) et la courbe \( y=x^2 \).
+\begin{enumerate}
+  \item Montrer qu'elles se coupent aux points d'abscisses \( -1 \) et 2.
+  \item Montrer que la droite est au-dessus de la courbe sur \( [-1\,;2] \).
+  \item Calculer l'aire du domaine compris entre la droite et la courbe.
+\end{enumerate}
+
+%=========================================================
+% CORRIGÉ DES EXERCICES DE RENFORCEMENT : supprimer d'ici jusqu'à
+% \end{document} (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé des exercices de renforcement}}}
+\end{center}
+
+\souspartie{Exercice 1}
+\begin{enumerate}
+  \item \( F(x)=x^5-x^2+x \)
+  \item \( F(x)=2\ln x-3x \)
+  \item C'est la forme \( \frac{u'}{u} \) avec \( u(x)=3x+1 \), positif sur \( \fo{0}{\pinf} \) :
+        \( F(x)=\ln(3x+1) \).
+  \item \( F(x)=-e^{-x} \)
+\end{enumerate}
+
+\souspartie{Exercice 2}
+\[
+\begin{aligned}
+I &= \left[\frac{x^3}{3}-x^2+3x\right]_0^2\\
+  &= \frac83-4+6\\
+  &= \frac{14}{3}
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+J &= \left[-\frac1x\right]_1^2\\
+  &= -\frac12-(-1)\\
+  &= \frac12
+\end{aligned}
+\]
+\[
+\begin{aligned}
+K &= \Big[e^x\Big]_0^{\ln3}\\
+  &= e^{\ln3}-e^0\\
+  &= 3-1\\
+  &= 2
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+L &= \left[\frac{(x^2+x)^4}{4}\right]_0^1\\
+  &= \frac{2^4}{4}-0\\
+  &= 4
+\end{aligned}
+\]
+
+\needspace{8cm}
+\souspartie{Exercice 3}
+\begin{enumerate}
+  \item On dérive un produit :
+\[
+\begin{aligned}
+F'(x) &= \ln x+x\times\frac1x-1\\
+      &= \ln x
+\end{aligned}
+\]
+        \( F \) est une primitive de la fonction \( \ln \) sur \( \oo{0}{\pinf} \).
+  \item On utilise \( F \) :
+\[
+\begin{aligned}
+\integ1e\ln x\dx &= \Big[x\ln x-x\Big]_1^e\\
+                 &= (e-e)-(0-1)\\
+                 &= 1
+\end{aligned}
+\]
+  \item Sur \( [1\,;e] \), \( \ln x\geq0 \). L'aire du domaine limité par la courbe de \( \ln \), l'axe
+        \( (Ox) \) et les droites \( x=1 \) et \( x=e \) est donc égale à 1 u.a.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,axis on top,x=1.4cm,y=1.4cm,xmin=-0.4,xmax=4.4,ymin=-1.3,ymax=1.8]
+  \addplot[airep,domain=1:2.718]{ln(x)}\closedcycle;
+  \addplot[courbe,domain=0.28:4.2]{ln(x)};
+  \draw[dashed,thick] (axis cs:2.718,0)--(axis cs:2.718,1);
+  \node[font=\small] at (axis cs:2.718,-0.3) {$e$};
+  \node[font=\small] at (axis cs:2.2,0.32) {1 u.a.};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\needspace{8cm}
+\souspartie{Exercice 4}
+\begin{enumerate}
+  \item \( x^2=x+2\Leftrightarrow x^2-x-2=0 \). \( \Delta=9 \), les racines sont \( -1 \) et 2.
+  \item \( x+2-x^2=-(x^2-x-2) \). Le trinôme \( x^2-x-2 \) est négatif entre ses racines, donc
+        \( x+2-x^2\geq0 \) sur \( [-1\,;2] \) : la droite est au-dessus.
+  \item On calcule l'intégrale de la différence :
+
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[repere,axis on top,x=1cm,y=0.85cm,xmin=-2.1,xmax=2.9,ymin=-0.6,ymax=5]
+  \addplot[name path=H,draw=none,domain=-1:2]{x+2};
+  \addplot[name path=B,draw=none,domain=-1:2]{x^2};
+  \addplot[fill=myblue!25] fill between[of=H and B];
+  \addplot[courbe,domain=-2:2.2]{x^2};
+  \addplot[tgte] coordinates {(-2.1,-0.1)(2.8,4.8)};
+  \pt{-1,1}{left}{}\pt{2,4}{right}{}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\textwidth}
+\[
+\begin{aligned}
+\mathcal A &= \integ{-1}{2}(x+2-x^2)\dx\\
+           &= \left[\frac{x^2}{2}+2x-\frac{x^3}{3}\right]_{-1}^{2}\\
+           &= \left(2+4-\frac83\right)-\left(\frac12-2+\frac13\right)\\
+           &= \frac{10}{3}+\frac76\\
+           &= \frac92\ \text{u.a.}
+\end{aligned}
+\]
+\end{minipage}
+\end{enumerate}
+
+\end{document}
