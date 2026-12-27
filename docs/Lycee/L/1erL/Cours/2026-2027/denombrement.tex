@@ -1,0 +1,481 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% EXEMPLES
+\newcounter{exemple}
+\newcommand{\exemple}{%
+  \refstepcounter{exemple}%
+  \textbf{\textcolor{green!60!black}{Exemple \theexemple :}} \ignorespaces
+}
+
+% EXERCICES D'APPLICATION
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{%
+  \refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}} \ignorespaces
+}
+
+% CORRECTIONS
+\newcounter{correction}
+\newcommand{\correction}{%
+  \refstepcounter{correction}%
+  \textbf{\textcolor{myorange}{Correction \thecorrection :}} \ignorespaces
+}
+
+% Forme indéterminée
+\newcommand{\FI}{\textbf{\textcolor{red}{F.I.}}}
+
+% Arrangements et combinaisons
+\newcommand{\Arr}[2]{A_{#1}^{#2}}
+\newcommand{\Comb}[2]{C_{#1}^{#2}}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Dénombrement}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{Introduction}
+Combien de codes à $4$ chiffres peut-on former ? Combien de podiums sont possibles dans une course ? De combien de façons peut-on choisir $3$ élèves dans une classe ? \textbf{Dénombrer}, c'est compter le nombre de possibilités \textbf{sans les écrire toutes}.
+
+\medskip
+\textbf{À la fin de ce chapitre, l'élève doit être capable de :}
+\begin{itemize}[label=\ding{228}]
+    \item reconnaître une suite à $p$ éléments non distincts et calculer le nombre de ces suites ;
+    \item reconnaître une suite à $p$ éléments distincts et calculer le nombre de ces suites ;
+    \item reconnaître une partie à $p$ éléments et calculer le nombre de ces parties.
+\end{itemize}
+
+\medskip
+\underline{\textbf{\textcolor{red}{Vocabulaire}}} \\
+Dans tout le chapitre, $E$ est un ensemble qui contient $n$ éléments. Par exemple, $E = \{a\,;b\,;c\}$ contient $n = 3$ éléments. On choisit $p$ éléments dans $E$. Devant chaque situation, on se pose \textbf{deux questions} :
+\begin{enumerate}
+    \item L'\textbf{ordre} des éléments choisis compte-t-il ?
+    \item Peut-on choisir \textbf{plusieurs fois le même} élément (\textbf{répétition}) ?
+\end{enumerate}
+
+% =====================================================
+\needspace{16\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{I. Suites à $p$ éléments non distincts}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Reconnaître une suite à $p$ éléments non distincts}}}}
+\underline{\textbf{\textcolor{red}{Activité 1}}} \\
+Un cadenas s'ouvre avec un code de $2$ chiffres, choisis parmi $1$, $2$ et $3$. Un même chiffre peut être utilisé deux fois.
+\begin{enumerate}
+    \item Les codes $12$ et $21$ sont-ils les mêmes ? Le code $22$ est-il possible ?
+    \item Écrire tous les codes à l'aide d'un arbre. Combien y en a-t-il ?
+\end{enumerate}
+
+\needspace{14\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+
+\begin{minipage}[c]{0.55\textwidth}
+\begin{enumerate}
+    \item $12$ et $21$ sont deux codes différents : l'\textbf{ordre compte}. Le code $22$ est possible : la \textbf{répétition est permise}.
+    \item On lit les codes sur l'arbre : $11$, $12$, $13$, $21$, $22$, $23$, $31$, $32$ et $33$. \\
+    Il y a $3$ choix pour le premier chiffre et, à chaque fois, $3$ choix pour le second : $3 \times 3 = 3^2 = 9$ codes.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=0.5cm]
+\coordinate (r) at (0,0);
+\foreach \k/\y in {1/3,2/0,3/-3}{
+  \node (n\k) at (2,\y) {$\k$};
+  \draw[blue,thick] (r) -- (n\k.west);
+  \foreach \l/\d in {1/1,2/0,3/-1}{
+    \node (m\k\l) at (4,\y+\d) {$\l$};
+    \draw[blue,thick] (n\k.east) -- (m\k\l.west);
+    \node[red] at (5,\y+\d) {$\k\l$};}}
+\node at (2,4.9) {\small 1\up{er} chiffre};
+\node at (4,4.9) {\small 2\up{e} chiffre};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Une \textbf{suite à $p$ éléments non distincts} (ou \textbf{$p$-liste}) de $E$ est une liste \textbf{ordonnée} de $p$ éléments de $E$ dans laquelle un même élément \textbf{peut être répété}. \og Non distincts \fg{} signifie ici \og pas forcément distincts \fg.
+
+\medskip
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Comment la reconnaître ?}}} \\
+L'\textbf{ordre compte} et la \textbf{répétition est permise}. Situations courantes : code, numéro de téléphone, dé ou pièce lancés plusieurs fois, tirages successifs \textbf{avec remise}.
+
+\needspace{10\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Calculer le nombre de suites à $p$ éléments non distincts}}}}
+On a $n$ choix pour le premier élément, $n$ choix pour le deuxième, et ainsi de suite jusqu'au $p$-ième.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Propriété}}} \\
+Le nombre de suites à $p$ éléments non distincts d'un ensemble à $n$ éléments est :
+$$\underbrace{n \times n \times \dots \times n}_{p \text{ facteurs}} = \boldsymbol{n^p}$$
+
+\needspace{8\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Code à $4$ chiffres :} on choisit $p = 4$ chiffres parmi les $n = 10$ chiffres de $0$ à $9$. L'ordre compte et la répétition est permise. Il y a $10^4 = 10\,000$ codes.
+    \item \textbf{Dé lancé $3$ fois :} à chaque lancer, il y a $n = 6$ résultats, et on lance $p = 3$ fois. Il y a $6^3 = 216$ résultats possibles.
+\end{itemize}
+
+\needspace{4\baselineskip}
+\underline{\textbf{\textcolor{red}{Attention}}} \\
+Ne pas confondre $n^p$ et $p^n$ : $n$ est le nombre d'éléments \textbf{disponibles}, $p$ est le nombre de \textbf{choix à faire}.
+
+\medskip
+\needspace{7\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item Combien de \og mots \fg{} de $3$ lettres (avec ou sans signification) peut-on écrire avec les lettres $a$, $b$, $c$, $d$ et $e$ ?
+    \item Un questionnaire comporte $5$ questions, avec $4$ réponses proposées pour chacune. Un élève choisit une réponse par question. De combien de façons peut-il répondre ?
+    \item On lance une pièce $4$ fois de suite et on note à chaque fois pile ou face. Combien y a-t-il de résultats possibles ?
+\end{enumerate}
+
+\needspace{8\baselineskip}
+\correction \\
+Dans les trois cas, l'ordre compte et la répétition est permise : le nombre de possibilités est $n^p$.
+\begin{enumerate}
+    \item $n = 5$ lettres et $p = 3$ : il y a $5^3 = 125$ mots.
+    \item $n = 4$ réponses et $p = 5$ questions : il y a $4^5 = 1\,024$ façons de répondre.
+    \item $n = 2$ (pile ou face) et $p = 4$ lancers : il y a $2^4 = 16$ résultats.
+\end{enumerate}
+
+% =====================================================
+\needspace{17\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{II. Suites à $p$ éléments distincts}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Reconnaître une suite à $p$ éléments distincts}}}}
+\underline{\textbf{\textcolor{red}{Activité 2}}} \\
+Awa ($A$), Binta ($B$) et Coumba ($C$) font une course. On s'intéresse à la première et à la deuxième. Il n'y a pas d'ex æquo.
+\begin{enumerate}
+    \item Les résultats $AB$ et $BA$ sont-ils les mêmes ? Le résultat $AA$ est-il possible ?
+    \item Écrire tous les résultats à l'aide d'un arbre. Combien y en a-t-il ?
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+
+\begin{minipage}[c]{0.55\textwidth}
+\begin{enumerate}
+    \item $AB$ (Awa première, Binta deuxième) et $BA$ sont différents : l'\textbf{ordre compte}. $AA$ est impossible, car Awa ne peut pas être première et deuxième : \textbf{pas de répétition}.
+    \item On lit : $AB$, $AC$, $BA$, $BC$, $CA$ et $CB$. \\
+    Il y a $3$ choix pour la première, puis il ne reste que $2$ choix pour la deuxième : $3 \times 2 = 6$ résultats.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=0.5cm]
+\coordinate (r) at (0,0);
+\foreach \k/\y/\a/\b in {A/2.4/B/C,B/0/A/C,C/-2.4/A/B}{
+  \node (n) at (2,\y) {$\k$};
+  \draw[blue,thick] (r) -- (n.west);
+  \node (u) at (4,\y+0.6) {$\a$};
+  \node (v) at (4,\y-0.6) {$\b$};
+  \draw[blue,thick] (n.east) -- (u.west);
+  \draw[blue,thick] (n.east) -- (v.west);
+  \node[red] at (5,\y+0.6) {$\k\a$};
+  \node[red] at (5,\y-0.6) {$\k\b$};}
+\node at (2,4) {\small 1\up{re}};
+\node at (4,4) {\small 2\up{e}};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Une \textbf{suite à $p$ éléments distincts} (ou \textbf{arrangement} de $p$ éléments) de $E$ est une liste \textbf{ordonnée} de $p$ éléments de $E$ \textbf{tous différents}. Il faut donc $p \leq n$.
+
+\medskip
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Comment la reconnaître ?}}} \\
+L'\textbf{ordre compte} et la \textbf{répétition est interdite}. Situations courantes : podium, bureau d'une association (président, secrétaire, trésorier), tirages successifs \textbf{sans remise}.
+
+\needspace{12\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Calculer le nombre de suites à $p$ éléments distincts}}}}
+On a $n$ choix pour le premier élément, $n - 1$ pour le deuxième, $n - 2$ pour le troisième, etc. : à chaque étape, il y a un choix de moins.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Propriété}}} \\
+Le nombre de suites à $p$ éléments distincts d'un ensemble à $n$ éléments, noté $\Arr{n}{p}$, est :
+$$\boldsymbol{A_n^p} = \underbrace{n \times (n - 1) \times (n - 2) \times \dots \times (n - p + 1)}_{p \text{ facteurs}}$$
+
+\underline{\textbf{\textcolor{red}{En pratique}}} \\
+On part de $n$, on descend de $1$ en $1$ et on s'arrête quand on a écrit $p$ facteurs. Par exemple, $\Arr{7}{3} = 7 \times 6 \times 5 = 210$.
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Podium :} $8$ athlètes courent. On cherche le nombre de podiums (or, argent, bronze). L'ordre compte et il n'y a pas de répétition, avec $n = 8$ et $p = 3$ : \quad $\Arr{8}{3} = 8 \times 7 \times 6 = 336$ podiums.
+    \item \textbf{Responsables de classe :} dans une classe de $30$ élèves, on choisit un responsable et un adjoint. Les deux rôles sont différents, donc l'ordre compte : \quad $\Arr{30}{2} = 30 \times 29 = 870$ choix.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\underline{\textbf{\textcolor{red}{Cas particulier : on range tous les éléments ($p = n$)}}} \\
+On obtient une \textbf{permutation} de $E$. Le nombre de permutations d'un ensemble à $n$ éléments est :
+$$\boldsymbol{n!} = n \times (n - 1) \times \dots \times 2 \times 1 \qquad \text{(on lit \og factorielle $n$ \fg)}$$
+Par convention, $0! = 1$. \quad Avec cette notation, $\Arr{n}{p} = \frac{n!}{(n - p)!}$.
+
+\medskip
+\needspace{4\baselineskip}
+\underline{\exemple} \\
+De combien de façons peut-on ranger $5$ livres différents sur une étagère ? \quad $5! = 5 \times 4 \times 3 \times 2 \times 1 = 120$ façons.
+
+\medskip
+\needspace{7\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item Calculer $\Arr{7}{2}$, $\Arr{6}{4}$ et $4!$.
+    \item Une association de $12$ membres élit un président, un secrétaire et un trésorier. Personne ne peut avoir deux rôles. Combien de bureaux sont possibles ?
+    \item Combien de codes de $4$ chiffres \textbf{tous différents} peut-on former ?
+    \item De combien de façons $6$ élèves peuvent-ils s'asseoir sur $6$ chaises placées en ligne ?
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\correction
+\begin{enumerate}
+    \item $\Arr{7}{2} = 7 \times 6 = 42$ ; \quad $\Arr{6}{4} = 6 \times 5 \times 4 \times 3 = 360$ ; \quad $4! = 4 \times 3 \times 2 \times 1 = 24$.
+    \item L'ordre compte (les rôles sont différents), sans répétition : $\Arr{12}{3} = 12 \times 11 \times 10 = 1\,320$ bureaux.
+    \item L'ordre compte, sans répétition : $\Arr{10}{4} = 10 \times 9 \times 8 \times 7 = 5\,040$ codes.
+    \item On range les $6$ élèves : c'est une permutation. $6! = 6 \times 5 \times 4 \times 3 \times 2 \times 1 = 720$ façons.
+\end{enumerate}
+
+% =====================================================
+\needspace{17\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{III. Parties à $p$ éléments}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Reconnaître une partie à $p$ éléments}}}}
+\underline{\textbf{\textcolor{red}{Activité 3}}} \\
+Parmi $4$ élèves, Awa ($A$), Binta ($B$), Coumba ($C$) et Demba ($D$), on choisit $2$ élèves pour nettoyer le tableau \textbf{ensemble}.
+\begin{enumerate}
+    \item Choisir \og Awa et Binta \fg{} ou \og Binta et Awa \fg, est-ce différent ?
+    \item Écrire tous les choix possibles. Combien y en a-t-il ?
+    \item Combien y aurait-il de choix si l'ordre comptait ? Comparer.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item Non, c'est le même groupe : l'\textbf{ordre ne compte pas}. On note ce groupe $\{A\,;B\}$, avec des accolades.
+    \item Les choix sont : $\{A\,;B\}$, $\{A\,;C\}$, $\{A\,;D\}$, $\{B\,;C\}$, $\{B\,;D\}$ et $\{C\,;D\}$. Il y en a $6$.
+    \item Si l'ordre comptait, il y aurait $\Arr{4}{2} = 4 \times 3 = 12$ choix. Chaque groupe serait compté $2! = 2$ fois ($AB$ et $BA$). On retrouve $\frac{12}{2} = 6$ groupes.
+\end{enumerate}
+
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Une \textbf{partie à $p$ éléments} (ou \textbf{combinaison} de $p$ éléments) de $E$ est un ensemble de $p$ éléments de $E$, tous différents, choisis \textbf{sans tenir compte de l'ordre}. Il faut $p \leq n$.
+
+\medskip
+\needspace{5\baselineskip}
+\underline{\textbf{\textcolor{red}{Comment la reconnaître ?}}} \\
+L'\textbf{ordre ne compte pas} et il n'y a \textbf{pas de répétition}. Situations courantes : former un groupe, une équipe ou un comité sans rôles particuliers, serrer des mains, tirage \textbf{simultané} (en même temps).
+
+\needspace{14\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Calculer le nombre de parties à $p$ éléments}}}}
+Avec $p$ éléments distincts, on peut former $p!$ listes ordonnées. On divise donc le nombre d'arrangements par $p!$.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Propriété}}} \\
+Le nombre de parties à $p$ éléments d'un ensemble à $n$ éléments, noté $\Comb{n}{p}$, est :
+$$\boldsymbol{C_n^p} = \frac{\Arr{n}{p}}{p!} = \frac{n!}{p!\,(n - p)!}$$
+
+\underline{\textbf{\textcolor{red}{En pratique}}} \\
+On écrit $p$ facteurs en haut (en descendant à partir de $n$) et $p$ facteurs en bas (en descendant à partir de $p$) :
+$$\Comb{7}{3} = \frac{7 \times 6 \times 5}{3 \times 2 \times 1} = \frac{210}{6} = 35$$
+
+\needspace{4\baselineskip}
+\underline{\textbf{\textcolor{red}{À connaître}}} \quad $\Comb{n}{0} = 1$, \qquad $\Comb{n}{1} = n$, \qquad $\Comb{n}{n} = 1$ \qquad et \qquad $\Comb{n}{p} = \Comb{n}{n-p}$.
+
+\medskip
+\needspace{14\baselineskip}
+\underline{\exemple}
+\begin{itemize}[label=\ding{228}]
+    \item \textbf{Former un groupe :} on choisit $3$ élèves parmi $10$ pour préparer un exposé. L'ordre ne compte pas : \\[0.1cm]
+    $\begin{aligned}[t]
+    \Comb{10}{3} &= \frac{10 \times 9 \times 8}{3 \times 2 \times 1} \\
+    &= \frac{720}{6} \\
+    &= 120
+    \end{aligned}$ \\[0.1cm]
+    Il y a $120$ groupes possibles.
+    \item \textbf{Gagner du temps :} $\Comb{10}{8} = \Comb{10}{2} = \frac{10 \times 9}{2 \times 1} = 45$. Choisir les $8$ élèves qui partent revient à choisir les $2$ qui restent.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\underline{\exemple} \textbf{(choix en plusieurs étapes)} \\
+Un club compte $5$ filles et $4$ garçons. On veut former une équipe de $2$ filles \textbf{et} $2$ garçons.
+\begin{itemize}[label=\ding{228}]
+    \item On choisit $2$ filles parmi $5$ : $\Comb{5}{2} = \frac{5 \times 4}{2 \times 1} = 10$ choix.
+    \item On choisit $2$ garçons parmi $4$ : $\Comb{4}{2} = \frac{4 \times 3}{2 \times 1} = 6$ choix.
+\end{itemize}
+Pour chaque choix de filles, il y a $6$ choix de garçons : on \textbf{multiplie}. Il y a $10 \times 6 = 60$ équipes possibles.
+
+\medskip
+\needspace{7\baselineskip}
+\exerciceapp
+\begin{enumerate}
+    \item Calculer $\Comb{8}{2}$, $\Comb{6}{3}$ et $\Comb{10}{9}$.
+    \item $12$ personnes se retrouvent à une réunion. Chacune serre une fois la main de toutes les autres. Combien de poignées de main y a-t-il ?
+    \item On choisit un comité de $4$ personnes parmi $6$ femmes et $3$ hommes.
+    \begin{enumerate}
+        \item Combien de comités peut-on former ?
+        \item Combien de comités comptent exactement $3$ femmes et $1$ homme ?
+    \end{enumerate}
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\correction
+\begin{enumerate}
+    \item $\Comb{8}{2} = \frac{8 \times 7}{2 \times 1} = 28$ ; \quad $\Comb{6}{3} = \frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$ ; \quad $\Comb{10}{9} = \Comb{10}{1} = 10$.
+    \item Une poignée de main, c'est un groupe de $2$ personnes, sans ordre : $\Comb{12}{2} = \frac{12 \times 11}{2 \times 1} = 66$ poignées de main.
+    \item \begin{enumerate}
+        \item On choisit $4$ personnes parmi $9$, sans ordre : $\Comb{9}{4} = \frac{9 \times 8 \times 7 \times 6}{4 \times 3 \times 2 \times 1} = \frac{3\,024}{24} = 126$ comités.
+        \item $\Comb{6}{3} \times \Comb{3}{1} = 20 \times 3 = 60$ comités.
+    \end{enumerate}
+\end{enumerate}
+
+% =====================================================
+\needspace{26\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{IV. Bien choisir sa méthode}}}}
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,
+  q/.style={draw=red,thick,rounded corners,fill=white,align=center,inner sep=5pt},
+  r/.style={draw=blue,thick,fill=white,align=center,inner sep=5pt}]
+\node[q] (a) at (0,0) {\textbf{L'ordre compte-t-il ?}};
+\node[q] (b) at (-3.6,-2) {\textbf{Peut-on répéter ?}};
+\node[r] (c) at (5.2,-4.2) {Partie à $p$ éléments \\[0.1cm] $\Comb{n}{p}$};
+\node[r] (d) at (-6.2,-4.2) {Suite à $p$ éléments \\ non distincts \\[0.1cm] $n^p$};
+\node[r] (e) at (-0.8,-4.2) {Suite à $p$ éléments \\ distincts \\[0.1cm] $\Arr{n}{p}$};
+\draw[->,thick] (a) -- node[above left] {oui} (b);
+\draw[->,thick] (a) -- node[above right] {non} (c);
+\draw[->,thick] (b) -- node[above left] {oui} (d);
+\draw[->,thick] (b) -- node[above right] {non} (e);
+\end{tikzpicture}
+\end{center}
+
+\needspace{13\baselineskip}
+\underline{\exemple} \textbf{(les trois types de tirages)} \\
+Une urne contient $5$ boules numérotées de $1$ à $5$. On tire $3$ boules. Combien y a-t-il de tirages possibles ?
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Type de tirage} & \textbf{Ordre ?} & \textbf{Répétition ?} & \textbf{Nombre de tirages} \\
+\hline
+Successif, \textbf{avec remise} & oui & oui & $5^3 = 125$ \\
+\hline
+Successif, \textbf{sans remise} & oui & non & $\Arr{5}{3} = 5 \times 4 \times 3 = 60$ \\
+\hline
+\haut \textbf{Simultané} (en même temps) & non & non & $\Comb{5}{3} = \frac{5 \times 4 \times 3}{3 \times 2 \times 1} = 10$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\needspace{8\baselineskip}
+\exerciceapp \\
+Une classe compte $20$ élèves. Pour chaque situation, dire de quel type de choix il s'agit, puis calculer le nombre de possibilités.
+\begin{enumerate}
+    \item On choisit un responsable et un adjoint.
+    \item On choisit $2$ élèves pour représenter la classe à une fête, sans rôle particulier.
+    \item Le professeur interroge un élève le lundi et un élève le mardi. Le même élève peut être interrogé les deux jours.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\correction
+\begin{enumerate}
+    \item L'ordre compte (deux rôles différents), sans répétition : suite à $2$ éléments distincts. $\Arr{20}{2} = 20 \times 19 = 380$.
+    \item L'ordre ne compte pas : partie à $2$ éléments. $\Comb{20}{2} = \frac{20 \times 19}{2 \times 1} = 190$.
+    \item L'ordre compte (lundi, mardi) et la répétition est permise : suite à $2$ éléments non distincts. $20^2 = 400$.
+\end{enumerate}
+
+\needspace{8\baselineskip}
+\exerciceapp \textbf{(exercice de synthèse)} \\
+Le code d'un téléphone est formé de $4$ chiffres choisis parmi les chiffres de $0$ à $9$.
+\begin{enumerate}
+    \item Combien y a-t-il de codes possibles ?
+    \item Combien de codes ont $4$ chiffres tous différents ?
+    \item En déduire le nombre de codes où au moins un chiffre est répété.
+    \item Combien de codes se terminent par un chiffre pair ?
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\correction
+\begin{enumerate}
+    \item L'ordre compte et la répétition est permise : $10^4 = 10\,000$ codes.
+    \item L'ordre compte, sans répétition : $\Arr{10}{4} = 10 \times 9 \times 8 \times 7 = 5\,040$ codes.
+    \item On retire du total les codes dont les chiffres sont tous différents : $10\,000 - 5\,040 = 4\,960$ codes.
+    \item Il y a $10$ choix pour chacun des trois premiers chiffres et $5$ choix pour le dernier ($0$, $2$, $4$, $6$ ou $8$) : \\
+    $10^3 \times 5 = 5\,000$ codes.
+\end{enumerate}
+
+\end{document}
