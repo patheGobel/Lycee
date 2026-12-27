@@ -1,0 +1,892 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Figures de géométrie : droites parallèles et points
+\tikzset{para/.style={thick,myred}}
+\newcommand{\points}[1]{\foreach \p in {#1} {\draw[thick,fill=white] (\p) circle (1.6pt);}}
+
+% Vecteurs : \V{AB} et style des flèches
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.8mm]},line width=1.2pt}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Vecteurs}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Vecteurs}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 12 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Construire le vecteur somme de deux vecteurs. \hfill (II.A)
+    \item Restituer la relation de Chasles. \hfill (II.B)
+    \item Utiliser la relation de Chasles pour démontrer une égalité. \hfill (II.B)
+    \item Construire le vecteur produit d'un vecteur par un réel donné. \hfill (III.A)
+    \item Restituer les propriétés de la multiplication d'un vecteur par un réel. \hfill (III.B)
+    \item Utiliser ces propriétés pour démontrer la colinéarité de deux vecteurs. \hfill (IV.A)
+    \item Utiliser ces propriétés pour démontrer le parallélisme de droites. \hfill (IV.B)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. RAPPELS
+%=========================================================
+\partie{I}{Rappels sur les vecteurs}
+
+\needspace{13\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.58\linewidth}
+$ABCD$ est un parallélogramme de centre $O$. En utilisant seulement les points de la figure :
+\begin{enumerate}
+    \item cite un vecteur égal à $\V{AB}$ et un vecteur égal à $\V{AD}$ ;
+    \item cite deux vecteurs opposés à $\V{AB}$ ;
+    \item compare $\V{AO}$ et $\V{OC}$. Que représente $O$ pour $[AC]$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.39\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \coordinate (A) at (0,0); \coordinate (B) at (3.8,0); \coordinate (C) at (5,2); \coordinate (D) at (1.2,2); \coordinate (O) at (2.5,1);
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle; \draw (A) -- (C) (B) -- (D);
+    \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[right] at (C) {$C$}; \node[left] at (D) {$D$}; \node[above=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $\V{AB} = \V{DC}$ \quad et \quad $\V{AD} = \V{BC}$.
+    \item $\V{BA}$ et $\V{CD}$ sont opposés à $\V{AB}$.
+    \item $\V{AO} = \V{OC}$ : $O$ est le \textbf{milieu} de $[AC]$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) À savoir]
+\begin{itemize}
+    \item Un \mot{vecteur} non nul $\V{AB}$ est caractérisé par sa \textbf{direction} (celle de la droite $(AB)$), son \textbf{sens} (de $A$ vers $B$) et sa \textbf{longueur} $AB$. $A$ est l'\textbf{origine} et $B$ l'\textbf{extrémité}.
+    \item Deux vecteurs sont \mot{égaux} s'ils ont la même direction, le même sens et la même longueur.
+    \item $\V{AB} = \V{DC}$ équivaut à : $ABCD$ est un \textbf{parallélogramme} (éventuellement aplati).
+    \item L'\mot{opposé} de $\V{AB}$ est $\V{BA}$ : \quad $\V{BA} = -\V{AB}$. \qquad Le \mot{vecteur nul} est $\vec{0} = \V{AA}$.
+    \item $I$ est le \textbf{milieu} de $[AB]$ équivaut à \quad $\V{AI} = \V{IB}$.
+\end{itemize}
+\end{retenir}
+
+%=========================================================
+%    II. SOMME
+%=========================================================
+\partie{II}{Somme de deux vecteurs}
+\souspartie{A}{Construire le vecteur somme}
+
+\needspace{16\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.55\linewidth}
+On donne les vecteurs $\vec{u}$, $\vec{v}$ et le point $A$ sur un quadrillage.
+\begin{enumerate}
+    \item Construis le point $B$ tel que $\V{AB} = \vec{u}$, puis le point $C$ tel que $\V{BC} = \vec{v}$.
+    \item Quel vecteur permet d'aller directement de $A$ à $C$ ?
+    \item Recommence en partant de $A$, mais avec $\vec{v}$ d'abord, puis $\vec{u}$. Que remarques-tu ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+    \draw[gray!35] (0,0) grid (10,6);
+    \draw[vec,myblue] (1,4) -- (5,5) node[midway,above] {$\vec{u}$}; \draw[vec,myred] (7,5) -- (9,2) node[midway,right] {$\vec{v}$};
+    \fill (1,1.98) circle (2.5pt) node[below left] {$A$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\needspace{14\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+    \item On reporte $\vec{u}$ à partir de $A$, puis $\vec{v}$ à partir de $B$.
+    \item C'est le vecteur $\V{AC}$. On dit qu'il est la \textbf{somme} de $\vec{u}$ et de $\vec{v}$ : $\V{AC} = \vec{u} + \vec{v}$.
+    \item On passe par le point $D$ et on arrive au même point $C$ : $\vec{v} + \vec{u} = \vec{u} + \vec{v}$.\\
+    $ABCD$ est un parallélogramme.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+    \draw[gray!35] (0,0) grid (8,6);
+    \coordinate (A) at (1,4); \coordinate (B) at (5,5); \coordinate (C) at (7,2); \coordinate (D) at (3,1);
+    \draw[vec,myblue] (A) -- (B) node[midway,above] {$\vec{u}$}; \draw[vec,myred] (B) -- (C) node[midway,right] {$\vec{v}$};
+    \draw[vec,myred,dashed] (A) -- (D) node[midway,left] {$\vec{v}$}; \draw[vec,myblue,dashed] (D) -- (C) node[midway,below] {$\vec{u}$};
+    \draw[vec,mygreen] (A) -- (C) node[pos=0.55,above,sloped,font=\small] {$\vec{u}+\vec{v}$};
+    \node[left] at (A) {$A$}; \node[above] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below] at (D) {$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\needspace{17\baselineskip}
+\begin{retenir}[2) Méthodes : construire $\vec{u}+\vec{v}$]
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Méthode 1 : bout à bout.}\\
+On place $\vec{v}$ à l'extrémité de $\vec{u}$. La somme va de l'origine de $\vec{u}$ à l'extrémité de $\vec{v}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[vec,myblue] (0,0) -- (3,1) node[midway,above] {$\vec{u}$}; \draw[vec,myred] (3,1) -- (4.6,-0.9) node[midway,right] {$\vec{v}$};
+    \draw[vec,mygreen] (0,0) -- (4.6,-0.9) node[midway,below] {$\vec{u}+\vec{v}$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Méthode 2 : parallélogramme.}\\
+On place $\vec{u}$ et $\vec{v}$ avec la \textbf{même origine}. La somme est la diagonale du parallélogramme qui part de cette origine.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+    \draw[dashed] (3,1) -- (4.6,-0.9) -- (1.6,-1.9);
+    \draw[vec,myblue] (0,0) -- (3,1) node[midway,above] {$\vec{u}$}; \draw[vec,myred] (0,0) -- (1.6,-1.9) node[midway,left] {$\vec{v}$};
+    \draw[vec,mygreen] (0,0) -- (4.6,-0.9) node[pos=0.6,above,sloped,font=\small] {$\vec{u}+\vec{v}$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\textbf{Différence :} soustraire un vecteur, c'est ajouter son opposé : \quad $\vec{u} - \vec{v} = \vec{u} + (-\vec{v})$.
+\end{retenir}
+
+\begin{retenir}[3) Propriétés de l'addition]
+Pour tous vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ :
+\[
+\vec{u} + \vec{v} = \vec{v} + \vec{u}
+\qquad ; \qquad
+(\vec{u} + \vec{v}) + \vec{w} = \vec{u} + (\vec{v} + \vec{w})
+\qquad ; \qquad
+\vec{u} + \vec{0} = \vec{u}
+\qquad ; \qquad
+\vec{u} + (-\vec{u}) = \vec{0}
+\]
+\end{retenir}
+
+\needspace{13\baselineskip}
+\begin{exercice}{4) Exercice d'application}
+\begin{minipage}{0.55\linewidth}
+Reproduis la figure sur ton cahier, puis construis :
+\begin{enumerate}
+    \item le point $M$ tel que $\V{AM} = \vec{u} + \vec{v}$ ;
+    \item le point $N$ tel que $\V{AN} = \vec{u} - \vec{v}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.6]
+    \draw[gray!35] (0,0) grid (10,5);
+    \draw[vec,myblue] (1,3) -- (4,4) node[midway,above] {$\vec{u}$}; \draw[vec,myred] (6,2) -- (5,4) node[midway,right] {$\vec{v}$};
+    \fill (8,1) circle (2.8pt) node[below left] {$A$};
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\needspace{13\baselineskip}
+\begin{correction}{Correction}
+\begin{minipage}{0.5\linewidth}
+\begin{enumerate}
+    \item On reporte $\vec{u}$ à partir de $A$, puis $\vec{v}$ à partir de l'extrémité obtenue. On arrive en $M$.
+    \item On reporte $\vec{u}$ à partir de $A$, puis $-\vec{v}$ (même direction et même longueur que $\vec{v}$, mais sens contraire). On arrive en $N$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \draw[gray!35] (0,-2) grid (6,4);
+    \coordinate (A) at (1,0); \coordinate (P) at (4,1); \coordinate (M) at (3,3); \coordinate (N) at (5,-1);
+    \draw[vec,myblue] (A) -- (P) node[pos=0.6,above] {$\vec{u}$}; \draw[vec,myred] (P) -- (M) node[midway,right] {$\vec{v}$}; \draw[vec,myred,dashed] (P) -- (N) node[midway,right] {$-\vec{v}$};
+    \draw[vec,mygreen] (A) -- (M); \draw[vec,myviolet] (A) -- (N);
+    \node[left] at (A) {$A$}; \node[above] at (M) {$M$}; \node[below] at (N) {$N$};
+    \node[mygreen,left,font=\small] at (2,1.9) {$\vec{u}+\vec{v}$}; \node[myviolet,below,font=\small] at (2.7,-0.6) {$\vec{u}-\vec{v}$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\souspartie{B}{Relation de Chasles}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Place trois points $A$, $B$ et $C$ non alignés. Construis $\V{AB} + \V{BC}$. À quel vecteur cette somme est-elle égale ?
+    \item Le résultat change-t-il si on déplace le point $B$ ?
+    \item Complète : \quad $\V{MN} + \V{NP} = \V{M\ldots}$ \quad ; \quad $\V{RS} + \V{\ldots T} = \V{RT}$ \quad ; \quad $\V{EF} = \V{EK} + \V{\ldots\ldots}$
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Les vecteurs sont déjà bout à bout : la somme va de $A$ à $C$, donc $\V{AB} + \V{BC} = \V{AC}$.
+    \item Non : on part toujours de $A$ et on arrive toujours en $C$.
+    \item $\V{MN} + \V{NP} = \V{M\mathbf{P}}$ \quad ; \quad $\V{RS} + \V{\mathbf{S}T} = \V{RT}$ \quad ; \quad $\V{EF} = \V{EK} + \V{\mathbf{KF}}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Relation de Chasles]
+Pour tous points $A$, $B$ et $C$ du plan :
+\[
+\V{AB} + \V{BC} = \V{AC}
+\]
+L'\textbf{extrémité} du premier vecteur doit être l'\textbf{origine} du second. On peut lire la relation dans les deux sens :
+\begin{itemize}
+    \item de gauche à droite, pour \textbf{réduire} une somme ;
+    \item de droite à gauche, pour \textbf{introduire} un point : \quad $\V{AC} = \V{A\mathbf{B}} + \V{\mathbf{B}C}$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[Conséquences]
+\begin{itemize}
+    \item \textbf{Règle du parallélogramme :} $\V{AB} + \V{AC} = \V{AD}$ équivaut à : $ABDC$ est un parallélogramme.
+    \item \textbf{Milieu :} $I$ est le milieu de $[AB]$ équivaut à \quad $\V{IA} + \V{IB} = \vec{0}$.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[Méthode : démontrer une égalité de vecteurs]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On part d'un seul membre de l'égalité.
+    \item On supprime les signes $-$ avec $-\V{AB} = \V{BA}$.
+    \item On introduit un point bien choisi avec la relation de Chasles, ou on regroupe des vecteurs bout à bout.
+    \item On réduit jusqu'à obtenir l'autre membre.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Réduis les sommes suivantes :
+\[
+\vec{a} = \V{AB} + \V{BD} + \V{DC}
+\quad ; \quad
+\vec{b} = \V{AB} - \V{AC}
+\quad ; \quad
+\vec{c} = \V{AB} + \V{CA} + \V{BC}
+\quad ; \quad
+\vec{d} = \V{MN} - \V{PN} + \V{PQ}
+\]
+\textbf{Exercice 2 :} Démontre que, pour tous points $A$, $B$, $C$ et $D$ : \quad $\V{AB} + \V{CD} = \V{AD} + \V{CB}$.
+
+\smallskip
+\textbf{Exercice 3 :} $ABCD$ est un parallélogramme de centre $O$.
+\begin{enumerate}
+    \item Démontre que $\V{OA} + \V{OB} + \V{OC} + \V{OD} = \vec{0}$.
+    \item Démontre que $\V{AB} + \V{AD} = \V{AC}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\[
+\begin{aligned}
+\vec{a} &= \V{AB} + \V{BD} + \V{DC} \\
+  &= \V{AD} + \V{DC} \\
+  &= \V{AC}
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+\vec{b} &= \V{AB} - \V{AC} \\
+  &= \V{AB} + \V{CA} \\
+  &= \V{CA} + \V{AB} \\
+  &= \V{CB}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\vec{c} &= \V{AB} + \V{CA} + \V{BC} \\
+  &= \V{AB} + \V{BC} + \V{CA} \\
+  &= \V{AC} + \V{CA} \\
+  &= \vec{0}
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+\vec{d} &= \V{MN} - \V{PN} + \V{PQ} \\
+  &= \V{MN} + \V{NP} + \V{PQ} \\
+  &= \V{MP} + \V{PQ} \\
+  &= \V{MQ}
+\end{aligned}
+\]
+
+\needspace{9\baselineskip}
+\textbf{Exercice 2 :} On part du premier membre. On introduit $D$ dans $\V{AB}$ et $B$ dans $\V{CD}$ :
+\[
+\begin{aligned}
+\V{AB} + \V{CD} &= (\V{AD} + \V{DB}) + (\V{CB} + \V{BD}) \\
+  &= \V{AD} + \V{CB} + (\V{DB} + \V{BD}) \\
+  &= \V{AD} + \V{CB} + \vec{0} \\
+  &= \V{AD} + \V{CB}
+\end{aligned}
+\]
+
+\needspace{10\baselineskip}
+\textbf{Exercice 3 :}
+\begin{enumerate}
+    \item $O$ est le milieu des diagonales $[AC]$ et $[BD]$, donc $\V{OA} + \V{OC} = \vec{0}$ et $\V{OB} + \V{OD} = \vec{0}$ :
+    \[
+    \begin{aligned}
+    \V{OA} + \V{OB} + \V{OC} + \V{OD} &= (\V{OA} + \V{OC}) + (\V{OB} + \V{OD}) \\
+      &= \vec{0} + \vec{0} \\
+      &= \vec{0}
+    \end{aligned}
+    \]
+    \needspace{6\baselineskip}
+    \item $ABCD$ est un parallélogramme, donc $\V{AD} = \V{BC}$ :
+    \[
+    \begin{aligned}
+    \V{AB} + \V{AD} &= \V{AB} + \V{BC} \\
+      &= \V{AC}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. PRODUIT PAR UN RÉEL
+%=========================================================
+\partie{III}{Multiplication d'un vecteur par un réel}
+\souspartie{A}{Construire le vecteur $k\vec{u}$}
+
+\begin{activite}{1) Activité}
+Sur un quadrillage, trace un vecteur $\vec{u}$ et place un point $A$.
+\begin{enumerate}
+    \item Construis le point $B$ tel que $\V{AB} = \vec{u} + \vec{u} + \vec{u}$. On note $\V{AB} = 3\vec{u}$.
+    \item Construis le point $C$ tel que $\V{AC} = (-\vec{u}) + (-\vec{u})$. On note $\V{AC} = -2\vec{u}$.
+    \item Compare la direction, le sens et la longueur de $3\vec{u}$ et de $-2\vec{u}$ avec ceux de $\vec{u}$.
+\end{enumerate}
+\end{activite}
+
+\needspace{14\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+    \draw[gray!35] (0,0) grid (13,6);
+    \draw[vec,myblue] (1,4) -- (3,5) node[midway,above left] {$\vec{u}$};
+    \coordinate (A) at (6,2); \coordinate (B) at (12,5); \coordinate (C) at (2,0);
+    \draw[vec,mygreen] (A) -- (B) node[pos=0.5,above left] {$3\vec{u}$}; \draw[vec,myred] (A) -- (C) node[pos=0.5,below right] {$-2\vec{u}$};
+    \foreach \p in {(8,3),(10,4),(4,1)} \fill \p circle (2.2pt);
+    \fill (A) circle (2.8pt); \node[below right] at (A) {$A$}; \node[right] at (B) {$B$}; \node[left] at (C) {$C$};
+\end{tikzpicture}
+\end{center}
+\textbf{3.} Les trois vecteurs ont la \textbf{même direction}.
+\begin{itemize}
+    \item $3\vec{u}$ a le même sens que $\vec{u}$ et une longueur $3$ fois plus grande.
+    \item $-2\vec{u}$ a le sens contraire de $\vec{u}$ et une longueur $2$ fois plus grande.
+\end{itemize}
+\end{correction}
+
+\begin{retenir}[2) Définition]
+Soit $\vec{u}$ un vecteur non nul et $k$ un réel non nul. Le vecteur $k\vec{u}$ est le vecteur qui a :
+\begin{itemize}
+    \item la \textbf{même direction} que $\vec{u}$ ;
+    \item le \textbf{même sens} que $\vec{u}$ si $k > 0$, le \textbf{sens contraire} si $k < 0$ ;
+    \item une longueur égale à $|k|$ \textbf{fois} celle de $\vec{u}$.
+\end{itemize}
+Si $k = 0$ ou si $\vec{u} = \vec{0}$, alors $k\vec{u} = \vec{0}$.
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Trace un segment $[AB]$ de longueur $6$ cm sur une droite. Place les points $C$, $D$ et $E$ tels que :
+\[
+\V{AC} = \dfrac{2}{3}\V{AB} \qquad ; \qquad \V{AD} = -\dfrac{1}{2}\V{AB} \qquad ; \qquad \V{BE} = \dfrac{1}{3}\V{AB}
+\]
+Détermine le réel $k$ tel que $\V{AE} = k\V{AB}$.
+
+\needspace{11\baselineskip}
+\smallskip
+\begin{minipage}{0.55\linewidth}
+\textbf{Exercice 2 :} Reproduis la figure, puis construis le point $M$ tel que $\V{AM} = 2\vec{u} - \dfrac{3}{2}\vec{v}$.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+    \draw[gray!35] (0,0) grid (9,4);
+    \draw[vec,myblue] (1,1) -- (3,2) node[midway,above] {$\vec{u}$}; \draw[vec,myred] (4,3) -- (6,1) node[midway,right] {$\vec{v}$};
+    \fill (8,2) circle (2.8pt) node[below] {$A$};
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :} $AC = \dfrac{2}{3} \times 6 = 4$ cm, dans le sens de $A$ vers $B$ ; \quad $AD = \dfrac{1}{2} \times 6 = 3$ cm, dans le sens contraire ; \quad $BE = \dfrac{1}{3} \times 6 = 2$ cm, à partir de $B$ dans le sens de $A$ vers $B$.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    \draw[thick] (-4,0) -- (9.2,0);
+    \foreach \x/\n in {-3/D,0/A,4/C,6/B,8/E} {\draw[thick] (\x,0.12) -- (\x,-0.12); \node[below=2pt] at (\x,0) {$\n$};}
+    \draw[<->,myred] (0,0.45) -- (6,0.45) node[midway,above] {\small $6$ cm};
+\end{tikzpicture}
+\end{center}
+D'après la relation de Chasles :
+\[
+\begin{aligned}
+\V{AE} &= \V{AB} + \V{BE} \\
+  &= \V{AB} + \dfrac{1}{3}\V{AB} \\
+  &= \dfrac{4}{3}\V{AB}
+\end{aligned}
+\]
+Donc $k = \mathbf{\dfrac{4}{3}}$.
+
+\needspace{16\baselineskip}
+\medskip
+\begin{minipage}{0.5\linewidth}
+\textbf{Exercice 2 :}
+\begin{itemize}
+    \item À partir de $A$, on reporte $2\vec{u}$ : même sens que $\vec{u}$, longueur double.
+    \item À partir du point obtenu, on reporte $-\dfrac{3}{2}\vec{v}$ : sens contraire de $\vec{v}$, longueur multipliée par $1{,}5$. On arrive en $M$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.78]
+    \draw[gray!35] (0,0) grid (6,7);
+    \coordinate (A) at (1,1); \coordinate (P) at (5,3); \coordinate (M) at (2,6);
+    \draw[vec,myblue] (A) -- (P) node[midway,below right] {$2\vec{u}$}; \draw[vec,myred] (P) -- (M) node[midway,above right] {$-\frac{3}{2}\vec{v}$}; \draw[vec,mygreen] (A) -- (M);
+    \fill (3,2) circle (2pt); \node[left] at (A) {$A$}; \node[above] at (M) {$M$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\souspartie{B}{Propriétés de la multiplication par un réel}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Écris plus simplement : \quad $3\vec{u} + 2\vec{u}$ \quad et \quad $2 \times (3\vec{u})$.
+    \item $ABC$ est un triangle. $B'$ et $C'$ sont les points tels que $\V{AB'} = 2\V{AB}$ et $\V{B'C'} = 2\V{BC}$. Construis la figure.
+    \item Compare sur la figure $\V{AC'}$ et $\V{AC}$. Que peut-on conjecturer pour $2\V{AB} + 2\V{BC}$ et $2(\V{AB} + \V{BC})$ ?
+\end{enumerate}
+\end{activite}
+
+\needspace{13\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{minipage}{0.56\linewidth}
+\begin{enumerate}
+    \item $3\vec{u} + 2\vec{u} = 5\vec{u}$ \quad et \quad $2 \times (3\vec{u}) = 6\vec{u}$.
+    \item Voir la figure.
+    \item On constate que $\V{AC'} = 2\V{AC}$. Or $\V{AC'} = \V{AB'} + \V{B'C'} = 2\V{AB} + 2\V{BC}$ et $\V{AC} = \V{AB} + \V{BC}$. On conjecture que :
+    \[
+    2\V{AB} + 2\V{BC} = 2(\V{AB} + \V{BC})
+    \]
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.41\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+    \coordinate (A) at (0,0); \coordinate (B) at (2.4,-0.5); \coordinate (C) at (1.7,1.4); \coordinate (B') at (4.8,-1); \coordinate (C') at (3.4,2.8);
+    \draw[vec,myblue] (A) -- (B'); \draw[vec,mygreen] (A) -- (C'); \draw[vec,myred] (B) -- (C); \draw[vec,myred] (B') -- (C');
+    \fill (B) circle (2.2pt) (C) circle (2.2pt);
+    \node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above left] at (C) {$C$}; \node[right] at (B') {$B'$}; \node[above] at (C') {$C'$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{retenir}[2) Propriétés]
+Pour tous vecteurs $\vec{u}$ et $\vec{v}$ et pour tous réels $k$ et $k'$ :
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+$k(\vec{u} + \vec{v}) = k\vec{u} + k\vec{v}$ & $(k + k')\vec{u} = k\vec{u} + k'\vec{u}$ \\ \hline
+$k(k'\vec{u}) = (k \times k')\vec{u}$ & $1\vec{u} = \vec{u}$ \quad et \quad $(-1)\vec{u} = -\vec{u}$ \\ \hline
+\end{tabular}
+\end{center}
+De plus, $k\vec{u} = \vec{0}$ équivaut à : \quad $k = 0$ \ ou \ $\vec{u} = \vec{0}$.
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Réduis : \quad $\vec{a} = 3(\vec{u} + 2\vec{v}) - 2(\vec{u} - \vec{v})$ \qquad et \qquad $\vec{b} = \dfrac{1}{2}(4\vec{u} - 6\vec{v}) + 3\vec{v}$.
+
+\smallskip
+\textbf{Exercice 2 :} $ABC$ est un triangle et $I$ est le milieu de $[BC]$. Démontre que $\V{AB} + \V{AC} = 2\V{AI}$.
+
+\smallskip
+\textbf{Exercice 3 :} $A$ et $B$ sont deux points distincts. $M$ est le point tel que $\V{MA} + 3\V{MB} = \vec{0}$. Exprime $\V{AM}$ en fonction de $\V{AB}$.
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\[
+\begin{aligned}
+\vec{a} &= 3(\vec{u} + 2\vec{v}) - 2(\vec{u} - \vec{v}) \\
+  &= 3\vec{u} + 6\vec{v} - 2\vec{u} + 2\vec{v} \\
+  &= (3 - 2)\vec{u} + (6 + 2)\vec{v} \\
+  &= \vec{u} + 8\vec{v}
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\vec{b} &= \dfrac{1}{2}(4\vec{u} - 6\vec{v}) + 3\vec{v} \\
+  &= 2\vec{u} - 3\vec{v} + 3\vec{v} \\
+  &= 2\vec{u}
+\end{aligned}
+\]
+
+\needspace{8\baselineskip}
+\textbf{Exercice 2 :} On introduit le point $I$. Comme $I$ est le milieu de $[BC]$, $\V{IB} + \V{IC} = \vec{0}$ :
+\[
+\begin{aligned}
+\V{AB} + \V{AC} &= (\V{AI} + \V{IB}) + (\V{AI} + \V{IC}) \\
+  &= 2\V{AI} + (\V{IB} + \V{IC}) \\
+  &= 2\V{AI} + \vec{0} \\
+  &= 2\V{AI}
+\end{aligned}
+\]
+
+\needspace{9\baselineskip}
+\textbf{Exercice 3 :} On introduit le point $A$ dans $\V{MB}$ :
+\[
+\begin{aligned}
+\V{MA} + 3\V{MB} = \vec{0} &\iff \V{MA} + 3(\V{MA} + \V{AB}) = \vec{0} \\
+  &\iff 4\V{MA} + 3\V{AB} = \vec{0} \\
+  &\iff 4\V{AM} = 3\V{AB} \\
+  &\iff \V{AM} = \dfrac{3}{4}\V{AB}
+\end{aligned}
+\]
+\end{correction}
+
+%=========================================================
+%    IV. COLINÉARITÉ ET PARALLÉLISME
+%=========================================================
+\partie{IV}{Vecteurs colinéaires et droites parallèles}
+\souspartie{A}{Vecteurs colinéaires}
+
+\needspace{13\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.5\linewidth}
+On considère les vecteurs du quadrillage.
+\begin{enumerate}
+    \item Lesquels ont la même direction que $\vec{u}$ ?
+    \item Écris chacun d'eux sous la forme $k\vec{u}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+    \draw[gray!35] (0,0) grid (12,6);
+    \draw[vec,myblue] (1,4) -- (3,5) node[midway,above left] {$\vec{u}$};
+    \draw[vec,myred] (4,3) -- (8,5) node[midway,above left] {$\vec{v}$};
+    \draw[vec,mygreen] (11,5) -- (8,3.5) node[midway,below right] {$\vec{w}$};
+    \draw[vec,myorange] (2,1) -- (5,1) node[midway,above] {$\vec{t}$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $\vec{v}$ et $\vec{w}$ ont la même direction que $\vec{u}$. Le vecteur $\vec{t}$ n'a pas la même direction.
+    \item $\vec{v}$ avance de $4$ carreaux et monte de $2$ ; $\vec{u}$ avance de $2$ et monte de $1$. Donc $\vec{v} = 2\vec{u}$.\\
+    $\vec{w}$ recule de $3$ carreaux et descend de $1{,}5$. Donc $\vec{w} = -\dfrac{3}{2}\vec{u}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définition]
+Deux vecteurs $\vec{u}$ et $\vec{v}$ sont \mot{colinéaires} si l'un est le produit de l'autre par un réel, c'est-à-dire s'il existe un réel $k$ tel que :
+\[
+\vec{v} = k\vec{u} \qquad \text{ou} \qquad \vec{u} = k\vec{v}
+\]
+Deux vecteurs non nuls sont colinéaires s'ils ont la \textbf{même direction}. Le vecteur nul est colinéaire à tous les vecteurs.
+\end{retenir}
+
+\begin{retenir}[Méthode : démontrer que deux vecteurs sont colinéaires]
+On exprime les deux vecteurs en fonction des \textbf{mêmes} vecteurs (avec la relation de Chasles si nécessaire), puis on cherche le réel $k$ en mettant un nombre en facteur.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item On donne $\vec{u} = 4\vec{a} - 6\vec{b}$ et $\vec{v} = -6\vec{a} + 9\vec{b}$. Démontre que $\vec{u}$ et $\vec{v}$ sont colinéaires.
+    \item $ABC$ est un triangle. $M$ et $N$ sont tels que $\V{AM} = \dfrac{1}{2}\V{AB} + \dfrac{1}{3}\V{AC}$ et $\V{AN} = 3\V{AB} + 2\V{AC}$. Démontre que $\V{AM}$ et $\V{AN}$ sont colinéaires.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On met un nombre en facteur dans chaque vecteur : $\vec{u} = 2(2\vec{a} - 3\vec{b})$, donc $2\vec{a} - 3\vec{b} = \dfrac{1}{2}\vec{u}$.
+    \[
+    \begin{aligned}
+    \vec{v} &= -3(2\vec{a} - 3\vec{b}) \\
+      &= -3 \times \dfrac{1}{2}\vec{u} \\
+      &= -\dfrac{3}{2}\vec{u}
+    \end{aligned}
+    \]
+    Donc $\vec{u}$ et $\vec{v}$ sont \textbf{colinéaires}.
+    \needspace{8\baselineskip}
+    \item On met $6$ en facteur dans $\V{AN}$ :
+    \[
+    \begin{aligned}
+    \V{AN} &= 3\V{AB} + 2\V{AC} \\
+      &= 6\left(\dfrac{1}{2}\V{AB} + \dfrac{1}{3}\V{AC}\right) \\
+      &= 6\V{AM}
+    \end{aligned}
+    \]
+    Donc $\V{AM}$ et $\V{AN}$ sont \textbf{colinéaires}.
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Droites parallèles et points alignés}
+
+\needspace{14\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.58\linewidth}
+$ABC$ est un triangle. $M$ et $N$ sont les points tels que $\V{AM} = \dfrac{1}{3}\V{AB}$ et $\V{AN} = \dfrac{1}{3}\V{AC}$.
+\begin{enumerate}
+    \item Exprime $\V{MN}$ en fonction de $\V{AB}$ et $\V{AC}$, puis en fonction de $\V{BC}$.
+    \item Que peut-on dire des vecteurs $\V{MN}$ et $\V{BC}$ ? des droites $(MN)$ et $(BC)$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.39\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \coordinate (A) at (1.4,3.9); \coordinate (B) at (0,0); \coordinate (C) at (5,0.6);
+    \coordinate (M) at ($(A)!0.3333!(B)$); \coordinate (N) at ($(A)!0.3333!(C)$);
+    \draw[thick] (A) -- (B) -- (C) -- cycle; \draw[vec,myred] (B) -- (C); \draw[vec,myred] (M) -- (N);
+    \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[left] at (M) {$M$}; \node[right=2pt] at (N) {$N$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\needspace{12\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item On introduit le point $A$ :
+    \[
+    \begin{aligned}
+    \V{MN} &= \V{MA} + \V{AN} \\
+      &= -\dfrac{1}{3}\V{AB} + \dfrac{1}{3}\V{AC} \\
+      &= \dfrac{1}{3}(\V{BA} + \V{AC}) \\
+      &= \dfrac{1}{3}\V{BC}
+    \end{aligned}
+    \]
+    \item $\V{MN}$ et $\V{BC}$ sont \textbf{colinéaires}, donc ils ont la même direction : les droites $(MN)$ et $(BC)$ sont \textbf{parallèles}. On retrouve la réciproque du théorème de Thalès.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriétés]
+\begin{itemize}
+    \item \textbf{Parallélisme :} les droites $(AB)$ et $(CD)$ sont \textbf{parallèles} si, et seulement si, les vecteurs $\V{AB}$ et $\V{CD}$ sont \textbf{colinéaires}.
+    \item \textbf{Alignement :} trois points $A$, $B$ et $C$ sont \textbf{alignés} si, et seulement si, les vecteurs $\V{AB}$ et $\V{AC}$ sont \textbf{colinéaires}.
+\end{itemize}
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} $ABC$ est un triangle. $D$ et $E$ sont les points tels que $\V{AD} = -2\V{AB}$ et $\V{AE} = -2\V{AC}$. Fais une figure, puis démontre que les droites $(DE)$ et $(BC)$ sont parallèles.
+
+\smallskip
+\textbf{Exercice 2 :} $ABCD$ est un parallélogramme. $E$ et $F$ sont les points tels que $\V{AE} = \dfrac{3}{2}\V{AB}$ et $\V{AF} = 3\V{AD}$.
+\begin{enumerate}
+    \item Fais une figure.
+    \item Exprime $\V{EC}$ et $\V{EF}$ en fonction de $\V{AB}$ et $\V{AD}$.
+    \item Démontre que les points $E$, $C$ et $F$ sont alignés.
+\end{enumerate}
+\end{exercice}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction}
+\begin{minipage}{0.55\linewidth}
+\textbf{Exercice 1 :} On introduit le point $A$ :
+\[
+\begin{aligned}
+\V{DE} &= \V{DA} + \V{AE} \\
+  &= 2\V{AB} - 2\V{AC} \\
+  &= -2(-\V{AB} + \V{AC}) \\
+  &= -2(\V{BA} + \V{AC}) \\
+  &= -2\V{BC}
+\end{aligned}
+\]
+$\V{DE}$ et $\V{BC}$ sont colinéaires, donc les droites $(DE)$ et $(BC)$ sont \textbf{parallèles}.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \coordinate (A) at (0,0); \coordinate (B) at (-1.1,-1.3); \coordinate (C) at (1.3,-1.3); \coordinate (D) at (2.2,2.6); \coordinate (E) at (-2.6,2.6);
+    \draw[thick] (D) -- (B) (E) -- (C); \draw[para] (D) -- (E) (B) -- (C); \points{A,B,C,D,E}
+    \node[right=3pt] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below] at (C) {$C$}; \node[above] at (D) {$D$}; \node[above] at (E) {$E$};
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{17\baselineskip}
+\medskip
+\textbf{Exercice 2 :}
+\begin{enumerate}
+    \item Figure :
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85]
+        \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (D) at (1,1.5); \coordinate (C) at (5,1.5); \coordinate (E) at (6,0); \coordinate (F) at (3,4.5);
+        \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle; \draw[dashed] (B) -- (E) (D) -- (F); \draw[para] (E) -- (F); \points{A,B,C,D,E,F}
+        \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right=2pt] at (C) {$C$}; \node[left] at (D) {$D$}; \node[below] at (E) {$E$}; \node[above] at (F) {$F$};
+    \end{tikzpicture}
+    \end{center}
+    \needspace{9\baselineskip}
+    \item On introduit des points bien choisis, avec $\V{BC} = \V{AD}$ :
+    \[
+    \begin{aligned}
+    \V{EC} &= \V{EA} + \V{AB} + \V{BC} \\
+      &= -\dfrac{3}{2}\V{AB} + \V{AB} + \V{AD} \\
+      &= -\dfrac{1}{2}\V{AB} + \V{AD}
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    \V{EF} &= \V{EA} + \V{AF} \\
+      &= -\dfrac{3}{2}\V{AB} + 3\V{AD}
+    \end{aligned}
+    \]
+    \needspace{8\baselineskip}
+    \item On met $3$ en facteur dans $\V{EF}$ :
+    \[
+    \begin{aligned}
+    \V{EF} &= 3\left(-\dfrac{1}{2}\V{AB} + \V{AD}\right) \\
+      &= 3\V{EC}
+    \end{aligned}
+    \]
+    $\V{EF}$ et $\V{EC}$ sont colinéaires et ont le point $E$ en commun, donc $E$, $C$ et $F$ sont \textbf{alignés}.
+\end{enumerate}
+\end{correction}
+
+\end{document}
