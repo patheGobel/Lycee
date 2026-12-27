@@ -1,0 +1,876 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,angles}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Figures de géométrie : droites parallèles et points
+\tikzset{para/.style={thick,myred}}
+\newcommand{\points}[1]{\foreach \p in {#1} {\draw[thick,fill=white] (\p) circle (1.6pt);}}
+
+% Degrés : 30\D
+\newcommand{\D}{^\circ}
+% Triangle rectangle : \tri{sommet droit}{2e}{3e}{base}{hauteur}{étiquette base}{étiquette hauteur}{étiquette hypoténuse}
+\newcommand{\tri}[8]{%
+  \coordinate (#1) at (0,0); \coordinate (#2) at (#4,0); \coordinate (#3) at (0,#5);
+  \draw[thick] (#1) -- (#2) -- (#3) -- cycle; \draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+  \node[below left] at (#1) {$#1$}; \node[below right] at (#2) {$#2$}; \node[above] at (#3) {$#3$};
+  \node[below] at ($(#1)!0.5!(#2)$) {\small #6}; \node[left] at ($(#1)!0.5!(#3)$) {\small #7};
+  \node[above right] at ($(#2)!0.5!(#3)$) {\small #8};}
+
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Géométrie dans l'espace}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Géométrie dans l'espace}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 12 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Décrire une pyramide ou un cône de révolution. \hfill (I.A, II.A)
+    \item Réaliser le patron d'une pyramide ou d'un cône de révolution. \hfill (I.B, II.B)
+    \item Faire une représentation plane d'une pyramide ou d'un cône de révolution. \hfill (I.A, II.A)
+    \item Calculer l'aire latérale d'une pyramide ou d'un cône de révolution. \hfill (I.C, II.C)
+    \item Calculer l'aire totale d'une pyramide ou d'un cône de révolution. \hfill (I.C, II.C)
+    \item Calculer l'aire d'un solide obtenu par agrandissement ou par réduction. \hfill (III)
+    \item Calculer le volume d'une pyramide ou d'un cône de révolution. \hfill (I.C, II.C)
+    \item Calculer le volume d'un solide obtenu par agrandissement ou par réduction. \hfill (III)
+    \item Identifier la section d'une pyramide ou d'un cône par un plan parallèle à sa base. \hfill (III)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. PYRAMIDE
+%=========================================================
+\partie{I}{La pyramide}
+\souspartie{A}{Description et représentation plane}
+
+\needspace{17\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.56\linewidth}
+Le solide ci-contre est une pyramide de sommet $S$ et de base $ABCD$.
+\begin{enumerate}
+    \item Quelle est la nature des faces $SAB$, $SBC$, $SCD$ et $SDA$ ?
+    \item Compte le nombre de faces, d'arêtes et de sommets.
+    \item Pourquoi certaines arêtes sont-elles en pointillés ?
+    \item Que représente le segment $[SO]$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+    \pyramide
+    \node[left=1pt] at ($(S)!0.5!(O)$) {\small $h$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Ce sont des \textbf{triangles} qui ont tous le sommet $S$ en commun.
+    \item Il y a $5$ faces (la base et $4$ faces latérales), $8$ arêtes ($4$ sur la base et $4$ qui partent de $S$) et $5$ sommets.
+    \item Ce sont les arêtes \textbf{cachées} : on ne les verrait pas si le solide était plein.
+    \item $[SO]$ est perpendiculaire à la base : c'est la \textbf{hauteur} de la pyramide.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définitions]
+\begin{itemize}
+    \item Une \mot{pyramide} est un solide formé d'un polygone, appelé \mot{base}, et de triangles qui ont un sommet commun, appelé \mot{sommet} de la pyramide. Ces triangles sont les \mot{faces latérales}.
+    \item La \mot{hauteur} est le segment qui part du sommet et qui est perpendiculaire à la base. On appelle aussi hauteur la longueur de ce segment.
+    \item Une pyramide est \mot{régulière} si sa base est un polygone régulier (triangle équilatéral, carré, \dots) et si sa hauteur passe par le \textbf{centre} de la base. Ses faces latérales sont alors des triangles isocèles superposables.
+    \item L'\mot{apothème} d'une pyramide régulière est la hauteur d'une face latérale, issue du sommet de la pyramide.
+\end{itemize}
+Une pyramide à base triangulaire est un \textbf{tétraèdre}.
+\end{retenir}
+
+\begin{retenir}[Méthode : représenter une pyramide en perspective cavalière]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On dessine la base : un carré ou un rectangle est représenté par un \textbf{parallélogramme}.
+    \item On place le centre $O$ de la base, au point d'intersection des diagonales.
+    \item On trace la hauteur $[SO]$ \textbf{verticalement}, puis on joint $S$ aux sommets de la base.
+    \item On met en \textbf{pointillés} les arêtes cachées et la hauteur.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Recopie et complète le tableau :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|}
+    \hline\tete
+    Base de la pyramide & \textbf{Triangle} & \textbf{Pentagone} & \textbf{Hexagone} \\ \hline
+    Nombre de faces & $\dots$ & $\dots$ & $\dots$ \\ \hline
+    Nombre d'arêtes & $\dots$ & $\dots$ & $\dots$ \\ \hline
+    Nombre de sommets & $\dots$ & $\dots$ & $\dots$ \\ \hline
+    \end{tabular}
+    \end{center}
+    \item Représente en perspective cavalière un tétraèdre $SABC$ de hauteur $[SA]$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item Si la base a $n$ côtés, il y a $n + 1$ faces, $2n$ arêtes et $n + 1$ sommets.
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|}
+    \hline\tete
+    Base de la pyramide & \textbf{Triangle} & \textbf{Pentagone} & \textbf{Hexagone} \\ \hline
+    Nombre de faces & $4$ & $6$ & $7$ \\ \hline
+    Nombre d'arêtes & $6$ & $10$ & $12$ \\ \hline
+    Nombre de sommets & $4$ & $6$ & $7$ \\ \hline
+    \end{tabular}
+    \end{center}
+    \needspace{11\baselineskip}
+    \item L'arête $[AC]$ est cachée. $[SA]$ est perpendiculaire à la base $ABC$ : elle est tracée verticalement.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.85]
+        \coordinate (A) at (0,0); \coordinate (B) at (1.8,-1.2); \coordinate (C) at (4.4,0); \coordinate (S) at (0,3.6);
+        \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+        \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B); \draw[thick,dashed] (A) -- (C);
+        \draw (0,0.28) -- (0.28,0.28) -- (0.28,0);
+        \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$};
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Patron d'une pyramide}
+
+\begin{activite}{1) Activité}
+Un \mot{patron} d'un solide est une figure plane qui permet de fabriquer ce solide par pliage, sans que les faces se recouvrent.
+
+$SABCD$ est une pyramide régulière à base carrée, avec $AB = 4$ cm et $SA = 5$ cm.
+\begin{enumerate}
+    \item De quelles figures est formé le patron ? Donne leurs dimensions.
+    \item Construis ce patron sur une feuille, découpe-le et plie-le.
+\end{enumerate}
+\end{activite}
+
+\needspace{23\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Le patron est formé d'un carré de côté $4$ cm et de quatre triangles isocèles superposables, de base $4$ cm et de côtés égaux $5$ cm.
+    \item On trace le carré $ABCD$. Sur chaque côté, on construit un triangle au compas avec une ouverture de $5$ cm.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+    \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,4); \coordinate (D) at (0,4);
+    \coordinate (S1) at (2,-4.583); \coordinate (S2) at (8.583,2); \coordinate (S3) at (2,8.583); \coordinate (S4) at (-4.583,2);
+    \fill[myblue!8] (A) -- (S1) -- (B) -- (S2) -- (C) -- (S3) -- (D) -- (S4) -- cycle;
+    \draw[thick] (A) -- (S1) -- (B) -- (S2) -- (C) -- (S3) -- (D) -- (S4) -- cycle;
+    \draw[thick,dashed] (A) -- (B) -- (C) -- (D) -- cycle;
+    \node[below] at (S1) {$S$}; \node[right] at (S2) {$S$}; \node[above] at (S3) {$S$}; \node[left] at (S4) {$S$};
+    \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+    \node[above] at (2,0) {\small $4$ cm}; \node[myred,right] at (3.1,-2.3) {\small $5$ cm}; \node[myred,above right] at (6.2,2.9) {\small $5$ cm};
+\end{tikzpicture}
+\end{center}
+Les pointillés sont les lignes de pliage. Les quatre points $S$ se rejoignent au sommet de la pyramide.
+\end{correction}
+
+\begin{exercice}{2) Exercice d'application}
+Construis un patron d'un tétraèdre régulier d'arête $4$ cm (ses quatre faces sont des triangles équilatéraux).
+\end{exercice}
+
+\needspace{15\baselineskip}
+\begin{correction}{Correction}
+On trace un triangle équilatéral $ABC$ de côté $4$ cm, puis, au compas, un triangle équilatéral de côté $4$ cm sur chacun de ses côtés. On obtient un grand triangle équilatéral de côté $8$ cm.
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+    \coordinate (A) at (2,3.464); \coordinate (B) at (6,3.464); \coordinate (C) at (4,0);
+    \fill[myblue!8] (0,0) -- (8,0) -- (4,6.928) -- cycle;
+    \draw[thick] (0,0) -- (8,0) -- (4,6.928) -- cycle; \draw[thick,dashed] (A) -- (B) -- (C) -- cycle;
+    \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[below] at (C) {$C$};
+    \node[left] at (0,0) {$S$}; \node[right] at (8,0) {$S$}; \node[above] at (4,6.928) {$S$};
+    \node[myred,below] at (2,0) {\small $4$ cm}; \node[myred,above left] at (3.1,5.2) {\small $4$ cm};
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\souspartie{C}{Aires et volume d'une pyramide}
+
+\needspace{20\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.6\linewidth}
+$SABCD$ est une pyramide régulière à base carrée de centre $O$, avec $AB = 6$ cm et $SO = 4$ cm. $I$ est le milieu de $[BC]$.
+\begin{enumerate}
+    \item Calcule $OI$, puis l'apothème $SI$.
+    \item Calcule l'aire du triangle $SBC$, puis l'aire des quatre faces latérales.
+    \item Calcule l'aire totale de la pyramide.
+    \item On remplit la pyramide de sable et on la vide dans une boîte de même base et de même hauteur. Il faut recommencer $3$ fois pour remplir la boîte. Déduis-en le volume de la pyramide.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \pyramide
+    \coordinate (I) at ($(B)!0.5!(C)$);
+    \draw[dashed] (O) -- (I); \draw[thick,myred] (S) -- (I);
+    \node[right] at (I) {$I$}; \node[left=1pt] at ($(S)!0.5!(O)$) {\small $4$}; \node[below] at ($(A)!0.5!(B)$) {\small $6$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $OI$ est la moitié du côté du carré : $OI = 3$ cm. Le triangle $SOI$ est rectangle en $O$. D'après le théorème de Pythagore :
+    \[
+    \begin{aligned}
+    SI^2 &= SO^2 + OI^2 \\
+         &= 4^2 + 3^2 \\
+         &= 25
+    \end{aligned}
+    \]
+    Donc $SI = \mathbf{5}$ \textbf{cm}.
+    \item L'aire de $SBC$ est $\dfrac{BC \times SI}{2} = \dfrac{6 \times 5}{2} = 15\ \text{cm}^2$. L'aire des quatre faces latérales est $4 \times 15 = \mathbf{60}\ \text{cm}^2$.
+    \item L'aire de la base est $6 \times 6 = 36\ \text{cm}^2$. L'aire totale est $60 + 36 = \mathbf{96}\ \text{cm}^2$.
+    \item Le volume de la boîte est $36 \times 4 = 144\ \text{cm}^3$. Celui de la pyramide est $\dfrac{144}{3} = \mathbf{48}\ \text{cm}^3$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Formules]
+\begin{itemize}
+    \item \textbf{Aire latérale :} c'est la somme des aires des faces latérales. Pour une pyramide \textbf{régulière} de périmètre de base $p$ et d'apothème $a$ :
+    \[
+    \mathcal{A}_{\text{latérale}} = \dfrac{p \times a}{2}
+    \]
+    \item \textbf{Aire totale :} \quad $\mathcal{A}_{\text{totale}} = \mathcal{A}_{\text{latérale}} + \mathcal{A}_{\text{base}}$
+    \item \textbf{Volume} d'une pyramide d'aire de base $\mathcal{B}$ et de hauteur $h$ : \quad $\mathcal{V} = \dfrac{\mathcal{B} \times h}{3}$
+\end{itemize}
+\textbf{Attention :} ne confonds pas la hauteur $h$ (pour le volume) et l'apothème $a$ (pour l'aire latérale).
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Une pyramide régulière a pour base un carré de côté $10$ cm et pour hauteur $12$ cm. Calcule son apothème, son aire latérale, son aire totale et son volume.
+    \item Un tétraèdre a pour base un triangle rectangle dont les côtés de l'angle droit mesurent $3$ cm et $4$ cm. Sa hauteur est $7$ cm. Calcule son volume.
+    \item Une pyramide à base carrée de côté $6$ cm a un volume de $84\ \text{cm}^3$. Calcule sa hauteur.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item \textbf{Apothème :} on utilise le triangle rectangle de côtés $h = 12$ cm et $\dfrac{10}{2} = 5$ cm.
+    \[
+    \begin{aligned}
+    a^2 &= 12^2 + 5^2 \\
+        &= 144 + 25 \\
+        &= 169 \\
+    a &= \mathbf{13} \textbf{ cm}
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    \mathcal{A}_{\text{latérale}} &= \dfrac{p \times a}{2} \\
+        &= \dfrac{(4 \times 10) \times 13}{2} \\
+        &= \mathbf{260}\ \text{cm}^2
+    \end{aligned}
+    \]
+    \[
+    \begin{aligned}
+    \mathcal{A}_{\text{totale}} &= 260 + 10 \times 10 \\
+        &= \mathbf{360}\ \text{cm}^2
+    \end{aligned}
+    \qquad\qquad
+    \begin{aligned}
+    \mathcal{V} &= \dfrac{100 \times 12}{3} \\
+        &= \mathbf{400}\ \text{cm}^3
+    \end{aligned}
+    \]
+    \item L'aire de la base est $\dfrac{3 \times 4}{2} = 6\ \text{cm}^2$, donc $\mathcal{V} = \dfrac{6 \times 7}{3} = \mathbf{14}\ \text{cm}^3$.
+    \needspace{7\baselineskip}
+    \item L'aire de la base est $6 \times 6 = 36\ \text{cm}^2$ :
+    \[
+    \begin{aligned}
+    \dfrac{36 \times h}{3} = 84 &\iff 12h = 84 \\
+      &\iff h = \mathbf{7} \textbf{ cm}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    II. CÔNE
+%=========================================================
+\partie{II}{Le cône de révolution}
+\souspartie{A}{Description et représentation plane}
+
+\needspace{17\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.6\linewidth}
+Le triangle $SOM$ est rectangle en $O$. On le fait tourner autour de la droite $(SO)$ et on obtient le solide ci-contre.
+\begin{enumerate}
+    \item Quelle figure décrit le segment $[OM]$ ?
+    \item Quelle surface engendre le segment $[SM]$ ?
+    \item On donne $SO = 4$ cm et $OM = 3$ cm. Calcule $SM$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+    \cone{1.9}{3.6}
+    \node[left=1pt] at (0,1.7) {\small $h$}; \node[above] at (0.95,-0.08) {\small $r$}; \node[myred,right=2pt] at (1,1.9) {\small $g$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $[OM]$ décrit un \textbf{disque} de centre $O$ et de rayon $OM$ : c'est la base du solide.
+    \item $[SM]$ engendre une surface courbe : c'est la \textbf{surface latérale} du cône.
+    \item D'après le théorème de Pythagore, $SM^2 = SO^2 + OM^2 = 16 + 9 = 25$, donc $SM = \mathbf{5}$ \textbf{cm}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définitions]
+\begin{itemize}
+    \item Un \mot{cône de révolution} est le solide obtenu en faisant tourner un triangle rectangle autour d'un côté de l'angle droit.
+    \item Sa \mot{base} est un disque de centre $O$ et de rayon $r$. Son \mot{sommet} est $S$.
+    \item Sa \mot{hauteur} est $[SO]$, perpendiculaire à la base. On note $h = SO$.
+    \item Une \mot{génératrice} est un segment qui joint $S$ à un point du cercle de base. Toutes les génératrices ont la même longueur $g$.
+\end{itemize}
+\textbf{Relation à connaître} (théorème de Pythagore) : \quad $g^2 = h^2 + r^2$.
+\end{retenir}
+
+\begin{retenir}[Méthode : représenter un cône en perspective]
+On dessine la base comme un \textbf{ovale}, avec l'arc arrière en pointillés. On trace la hauteur $[SO]$ verticale en pointillés, puis les deux génératrices qui forment les bords du dessin.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Un cône de révolution a pour rayon $5$ cm et pour hauteur $12$ cm. Calcule la longueur d'une génératrice.
+    \item Un cône a une génératrice de $10$ cm et un rayon de $6$ cm. Calcule sa hauteur et représente-le en perspective.
+\end{enumerate}
+\end{exercice}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction}
+\begin{minipage}{0.62\linewidth}
+On utilise la relation $g^2 = h^2 + r^2$ :
+\[
+\begin{aligned}
+\textbf{1. } g^2 &= 12^2 + 5^2 \\
+    &= 144 + 25 \\
+    &= 169 \\
+g &= \mathbf{13} \textbf{ cm}
+\end{aligned}
+\qquad\quad
+\begin{aligned}
+\textbf{2. } h^2 &= g^2 - r^2 \\
+    &= 100 - 36 \\
+    &= 64 \\
+h &= \mathbf{8} \textbf{ cm}
+\end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \cone{2.4}{3.2}
+    \node[left=1pt] at (0,1.5) {\small $8$}; \node[above] at (1.2,-0.08) {\small $6$}; \node[myred,right=2pt] at (1.25,1.75) {\small $10$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\souspartie{B}{Patron d'un cône de révolution}
+
+\begin{activite}{1) Activité}
+On reprend le cône de rayon $r = 3$ cm et de génératrice $g = 5$ cm. On découpe sa surface latérale le long d'une génératrice et on la déplie à plat : on obtient une partie d'un disque, appelée \textbf{secteur circulaire}.
+\begin{enumerate}
+    \item Quel est le rayon de ce secteur ?
+    \item La longueur de l'arc du secteur est égale au périmètre de la base. Calcule-la.
+    \item L'angle du secteur est proportionnel à la longueur de l'arc. Calcule cet angle, puis construis le patron.
+\end{enumerate}
+\end{activite}
+
+\needspace{24\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Son rayon est la génératrice : $5$ cm.
+    \item Le périmètre de la base est $2 \times \pi \times 3 = 6\pi$ cm.
+    \item Un disque entier de rayon $5$ cm a un périmètre de $2 \times \pi \times 5 = 10\pi$ cm, qui correspond à $360\D$. On note $\alpha$ l'angle du secteur :
+    \[
+    \begin{aligned}
+    \dfrac{\alpha}{360} &= \dfrac{6\pi}{10\pi} \\
+    \alpha &= 360 \times \dfrac{3}{5} \\
+    \alpha &= \mathbf{216\D}
+    \end{aligned}
+    \]
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.48]
+    \patroncone{5}{3}{108}
+    \node[myblue] at (0,-1.4) {\small $216\D$}; \node[myred,above right] at (1.2,1.0) {\small $5$ cm}; \node[myred,above] at (1.5,-8) {\small $3$ cm};
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\begin{retenir}[2) Propriété et méthode]
+Le patron d'un cône de rayon $r$ et de génératrice $g$ est formé d'un \textbf{disque} de rayon $r$ et d'un \textbf{secteur circulaire} de rayon $g$ et d'angle $\alpha$, avec :
+\[
+\alpha = 360\D \times \dfrac{r}{g}
+\]
+On calcule $\alpha$, on trace le secteur avec le compas et le rapporteur, puis on trace le disque qui touche l'arc en un point.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Calcule l'angle du secteur, puis construis un patron d'un cône de rayon $2$ cm et de génératrice $6$ cm.
+\end{exercice}
+
+\needspace{17\baselineskip}
+\begin{correction}{Correction}
+\begin{minipage}{0.5\linewidth}
+\[
+\begin{aligned}
+\alpha &= 360 \times \dfrac{r}{g} \\
+  &= 360 \times \dfrac{2}{6} \\
+  &= \mathbf{120\D}
+\end{aligned}
+\]
+On trace un secteur de rayon $6$ cm et d'angle $120\D$, puis un disque de rayon $2$ cm qui touche l'arc.
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.45]
+    \patroncone{6}{2}{60}
+    \node[myblue] at (0,-1.6) {\small $120\D$}; \node[myred,above right] at (2.4,-1.5) {\small $6$ cm}; \node[myred,right] at (2,-8) {\small $2$ cm};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\souspartie{C}{Aires et volume d'un cône de révolution}
+
+\begin{activite}{1) Activité}
+On reprend le cône de rayon $3$ cm, de hauteur $4$ cm et de génératrice $5$ cm. Son patron contient un secteur de rayon $5$ cm et d'angle $216\D$.
+\begin{enumerate}
+    \item L'aire d'un secteur est proportionnelle à son angle. Calcule l'aire du secteur et compare-la à $\pi \times 3 \times 5$.
+    \item Calcule l'aire totale du cône.
+    \item Comme pour la pyramide, le volume du cône est le tiers du volume du cylindre de même base et de même hauteur. Calcule ce volume.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item L'aire du disque de rayon $5$ cm est $\pi \times 5^2 = 25\pi\ \text{cm}^2$. L'aire du secteur est :
+    \[
+    \begin{aligned}
+    \mathcal{A} &= 25\pi \times \dfrac{216}{360} \\
+      &= 25\pi \times \dfrac{3}{5} \\
+      &= \mathbf{15\pi}\ \text{cm}^2
+    \end{aligned}
+    \]
+    On a aussi $\pi \times 3 \times 5 = 15\pi$ : l'aire latérale est égale à $\pi \times r \times g$.
+    \item L'aire de la base est $\pi \times 3^2 = 9\pi\ \text{cm}^2$. L'aire totale est $15\pi + 9\pi = \mathbf{24\pi} \approx 75{,}4\ \text{cm}^2$.
+    \item Le volume du cylindre est $9\pi \times 4 = 36\pi\ \text{cm}^3$. Celui du cône est $\dfrac{36\pi}{3} = \mathbf{12\pi} \approx 37{,}7\ \text{cm}^3$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Formules]
+Pour un cône de révolution de rayon $r$, de hauteur $h$ et de génératrice $g$ :
+\[
+\mathcal{A}_{\text{latérale}} = \pi r g
+\qquad ; \qquad
+\mathcal{A}_{\text{totale}} = \pi r g + \pi r^2
+\qquad ; \qquad
+\mathcal{V} = \dfrac{\pi r^2 h}{3}
+\]
+\textbf{Conseil :} on garde $\pi$ dans les calculs (valeur exacte) et on arrondit seulement à la fin.
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Un cône de révolution a pour rayon $5$ cm et pour hauteur $12$ cm. Calcule les valeurs exactes de son aire latérale, de son aire totale et de son volume, puis arrondis au dixième.
+
+\smallskip
+\textbf{Exercice 2 :} Un tas de mil a la forme d'un cône de $4$ m de diamètre et de $1{,}5$ m de hauteur.
+\begin{enumerate}
+    \item Calcule le volume de mil.
+    \item On veut couvrir le tas avec une bâche. Quelle aire de bâche faut-il au minimum ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :} La génératrice est $g = \sqrt{12^2 + 5^2} = \sqrt{169} = 13$ cm.
+\[
+\begin{aligned}
+\mathcal{A}_{\text{latérale}} &= \pi \times 5 \times 13 \\
+  &= \mathbf{65\pi} \\
+  &\approx 204{,}2\ \text{cm}^2
+\end{aligned}
+\qquad
+\begin{aligned}
+\mathcal{A}_{\text{totale}} &= 65\pi + \pi \times 5^2 \\
+  &= \mathbf{90\pi} \\
+  &\approx 282{,}7\ \text{cm}^2
+\end{aligned}
+\qquad
+\begin{aligned}
+\mathcal{V} &= \dfrac{\pi \times 5^2 \times 12}{3} \\
+  &= \mathbf{100\pi} \\
+  &\approx 314{,}2\ \text{cm}^3
+\end{aligned}
+\]
+
+\needspace{10\baselineskip}
+\textbf{Exercice 2 :} Le rayon est $r = 4 \div 2 = 2$ m.
+\begin{enumerate}
+    \item $\mathcal{V} = \dfrac{\pi \times 2^2 \times 1{,}5}{3} = \mathbf{2\pi} \approx 6{,}3\ \text{m}^3$.
+    \item La bâche couvre la surface latérale. On calcule d'abord la génératrice :
+    \[
+    \begin{aligned}
+    g^2 &= 1{,}5^2 + 2^2 \\
+        &= 2{,}25 + 4 \\
+        &= 6{,}25 \\
+    g &= 2{,}5 \text{ m}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \mathcal{A}_{\text{latérale}} &= \pi \times 2 \times 2{,}5 \\
+      &= \mathbf{5\pi} \\
+      &\approx 15{,}7\ \text{m}^2
+    \end{aligned}
+    \]
+    Il faut au moins $15{,}8\ \text{m}^2$ de bâche (on arrondit \textbf{par excès} pour en avoir assez).
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. SECTION, AGRANDISSEMENT, RÉDUCTION
+%=========================================================
+\needspace{27\baselineskip}
+\partie{III}{Section par un plan, agrandissement et réduction}
+
+\begin{activite}{1) Activité}
+\begin{minipage}{0.6\linewidth}
+On reprend la pyramide régulière $SABCD$ avec $AB = 6$ cm et $SO = 4$ cm. On la coupe par un plan parallèle à la base, passant par le milieu $O'$ de $[SO]$. Ce plan coupe les arêtes en $A'$, $B'$, $C'$ et $D'$.
+\begin{enumerate}
+    \item Quelle semble être la nature de la section $A'B'C'D'$ ?
+    \item Calcule $\dfrac{SO'}{SO}$. Déduis-en $A'B'$.
+    \item Calcule l'aire de $A'B'C'D'$ et compare-la à celle de $ABCD$.
+    \item Calcule le volume de $SA'B'C'D'$ et compare-le à celui de $SABCD$, qui est $48\ \text{cm}^3$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+    \pyramide
+    \foreach \p in {A,B,C,D,O} \coordinate (\p') at ($(S)!0.5!(\p)$);
+    \fill[myred!18] (A') -- (B') -- (C') -- (D') -- cycle;
+    \draw[thick,myred] (A') -- (B') -- (C'); \draw[thick,dashed,myred] (C') -- (D') -- (A');
+    \draw[dashed] (S) -- (O) (S) -- (D);
+    \node[left] at (A') {$A'$}; \node[below right] at (B') {$B'$}; \node[right] at (C') {$C'$}; \node[above left=-1pt] at (D') {\small $D'$}; \node[right=-1pt] at (O') {\small $O'$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item La section est un \textbf{carré}, comme la base.
+    \item $O'$ est le milieu de $[SO]$, donc $\dfrac{SO'}{SO} = \dfrac{1}{2}$. Dans les triangles $SOA$ et $SAB$, d'après la conséquence du théorème de Thalès :
+    \[
+    \begin{aligned}
+    \dfrac{A'B'}{AB} &= \dfrac{SA'}{SA} = \dfrac{SO'}{SO} = \dfrac{1}{2} \\
+    A'B' &= \dfrac{1}{2} \times 6 = \mathbf{3} \textbf{ cm}
+    \end{aligned}
+    \]
+    \item L'aire de $A'B'C'D'$ est $3 \times 3 = 9\ \text{cm}^2$ et celle de $ABCD$ est $36\ \text{cm}^2$ : $\dfrac{9}{36} = \dfrac{1}{4} = \left(\dfrac{1}{2}\right)^2$.
+    \item Le volume de $SA'B'C'D'$ est $\dfrac{9 \times 2}{3} = 6\ \text{cm}^3$ : $\dfrac{6}{48} = \dfrac{1}{8} = \left(\dfrac{1}{2}\right)^3$.
+\end{enumerate}
+\end{correction}
+
+\needspace{17\baselineskip}
+\begin{retenir}[2) Section par un plan parallèle à la base]
+\begin{minipage}{0.66\linewidth}
+\begin{itemize}
+    \item La section d'une \textbf{pyramide} par un plan parallèle à sa base est un \textbf{polygone de même nature} que la base, dont les côtés sont parallèles à ceux de la base.
+    \item La section d'un \textbf{cône de révolution} par un plan parallèle à sa base est un \textbf{disque} dont le centre est sur la hauteur.
+    \item Le petit solide de sommet $S$ est une \mot{réduction} du grand. La partie située entre les deux plans est un \mot{tronc} de pyramide ou de cône.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+    \cone{1.9}{3.8}
+    \coordinate (O') at (0,1.9);
+    \fill[myred!18] (O') ellipse (0.95 and 0.27);
+    \draw[thick,myred] (-0.95,1.9) arc (180:360:0.95 and 0.27); \draw[thick,dashed,myred] (0.95,1.9) arc (0:180:0.95 and 0.27);
+    \draw[dashed] (S) -- (O); \node[left=-1pt] at (O') {\small $O'$};
+\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\begin{retenir}[3) Effet d'un agrandissement ou d'une réduction]
+Quand on multiplie toutes les longueurs d'un solide par un nombre $k > 0$, appelé \mot{rapport} :
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline\tete
+\textbf{Les longueurs} & \textbf{Les aires} & \textbf{Les volumes} \\ \hline
+sont multipliées par $k$ & sont multipliées par $k^2$ & sont multipliés par $k^3$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item Si $k > 1$, c'est un \textbf{agrandissement} ; si $0 < k < 1$, c'est une \textbf{réduction}.
+    \item Pour une section parallèle à la base : \quad $k = \dfrac{SO'}{SO} = \dfrac{\text{hauteur du petit solide}}{\text{hauteur du grand solide}}$.
+\end{itemize}
+\textbf{Attention :} $SO'$ se mesure à partir du \textbf{sommet} $S$, et non à partir de la base.
+\end{retenir}
+
+\begin{exemple}{Exemple}
+Un cône de révolution a pour rayon $6$ cm et pour hauteur $SO = 9$ cm. On le coupe par un plan parallèle à la base à $3$ cm du sommet. Le rapport de réduction est $k = \dfrac{3}{9} = \dfrac{1}{3}$.
+\begin{itemize}
+    \item La section est un disque de rayon $r' = \dfrac{1}{3} \times 6 = 2$ cm.
+    \item Le volume du grand cône est $\mathcal{V} = \dfrac{\pi \times 6^2 \times 9}{3} = 108\pi\ \text{cm}^3$.
+    \item Le volume du petit cône est $\mathcal{V}' = \left(\dfrac{1}{3}\right)^3 \times 108\pi = \dfrac{108\pi}{27} = 4\pi\ \text{cm}^3$.
+    \item Le volume du tronc de cône est $108\pi - 4\pi = 104\pi \approx 326{,}7\ \text{cm}^3$.
+\end{itemize}
+\end{exemple}
+
+\begin{exercice}{4) Exercices d'application}
+\textbf{Exercice 1 :} Une pyramide régulière $SABCD$ a pour base un carré de côté $10$ cm et pour hauteur $12$ cm. Son aire latérale est $260\ \text{cm}^2$ et son volume $400\ \text{cm}^3$. On la coupe par un plan parallèle à la base à $9$ cm du sommet.
+\begin{enumerate}
+    \item Quelle est la nature de la section ? Calcule le rapport de réduction, puis le côté et l'aire de la section.
+    \item Calcule l'aire latérale et le volume de la petite pyramide, puis le volume du tronc de pyramide.
+\end{enumerate}
+\textbf{Exercice 2 :} Un cône a une aire totale de $90\pi\ \text{cm}^2$ et un volume de $100\pi\ \text{cm}^3$. On l'agrandit dans le rapport $2$. Calcule l'aire totale et le volume du cône obtenu.
+
+\smallskip
+\textbf{Exercice 3 :} Une pyramide a un volume de $54\ \text{cm}^3$ et une aire totale de $90\ \text{cm}^2$. Une réduction de cette pyramide a un volume de $2\ \text{cm}^3$. Calcule le rapport de réduction, puis l'aire totale de la petite pyramide.
+
+\smallskip
+\textbf{Exercice 4 :} Un verre a la forme d'un cône, pointe en bas. On le remplit de bissap jusqu'à la moitié de sa hauteur. Quelle fraction du verre est remplie ?
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\begin{enumerate}
+    \item La section est un \textbf{carré}. Le rapport est $k = \dfrac{9}{12} = \mathbf{\dfrac{3}{4}}$.
+
+    Le côté de la section est $\dfrac{3}{4} \times 10 = \mathbf{7{,}5}$ \textbf{cm} et son aire est $7{,}5^2 = \mathbf{56{,}25}\ \text{cm}^2$.
+    \item Les aires sont multipliées par $k^2$ et les volumes par $k^3$ :
+    \[
+    \begin{aligned}
+    \mathcal{A}' &= \left(\dfrac{3}{4}\right)^2 \times 260 \\
+      &= \dfrac{9}{16} \times 260 \\
+      &= \mathbf{146{,}25}\ \text{cm}^2
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \mathcal{V}' &= \left(\dfrac{3}{4}\right)^3 \times 400 \\
+      &= \dfrac{27}{64} \times 400 \\
+      &= \mathbf{168{,}75}\ \text{cm}^3
+    \end{aligned}
+    \]
+    Le volume du tronc de pyramide est $400 - 168{,}75 = \mathbf{231{,}25}\ \text{cm}^3$.
+\end{enumerate}
+
+\needspace{7\baselineskip}
+\textbf{Exercice 2 :} Le rapport est $k = 2$.
+\[
+\begin{aligned}
+\mathcal{A}' &= 2^2 \times 90\pi \\
+  &= \mathbf{360\pi}\ \text{cm}^2
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+\mathcal{V}' &= 2^3 \times 100\pi \\
+  &= \mathbf{800\pi}\ \text{cm}^3
+\end{aligned}
+\]
+
+\needspace{10\baselineskip}
+\textbf{Exercice 3 :} Les volumes sont multipliés par $k^3$ :
+\[
+\begin{aligned}
+k^3 \times 54 = 2 &\iff k^3 = \dfrac{2}{54} \\
+  &\iff k^3 = \dfrac{1}{27} \\
+  &\iff k = \mathbf{\dfrac{1}{3}} \qquad \text{car } \left(\dfrac{1}{3}\right)^3 = \dfrac{1}{27}
+\end{aligned}
+\]
+L'aire totale de la petite pyramide est $\left(\dfrac{1}{3}\right)^2 \times 90 = \dfrac{90}{9} = \mathbf{10}\ \text{cm}^2$.
+
+\needspace{6\baselineskip}
+\medskip
+\textbf{Exercice 4 :} Le bissap forme un cône qui est une réduction du verre dans le rapport $k = \dfrac{1}{2}$. Son volume est multiplié par $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$. Seulement $\mathbf{\dfrac{1}{8}}$ du verre est rempli.
+\end{correction}
+
+\end{document}
