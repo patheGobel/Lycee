@@ -1,0 +1,594 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+\newif\ifcorrige
+\corrigetrue      % remplacer par \corrigefalse pour la version élève
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C8 : Statistique}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\et}{\quad\text{et}\quad}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+
+\newtcolorbox{cadre}[3][breakable]{enhanced,#1,colback=#2!5,colframe=#2,
+  fonttitle=\bfseries,title={#3},boxrule=0.7pt,arc=2pt,before skip=8pt,after skip=8pt}
+\newenvironment{definition}{\begin{cadre}{vert}{Définition}}{\end{cadre}}
+\newenvironment{propriete}{\begin{cadre}{vert}{Propriété}}{\end{cadre}}
+\newenvironment{methode}{\begin{cadre}{orangec}{Méthode}}{\end{cadre}}
+\newenvironment{attention}{\begin{cadre}{red!75!black}{Attention}}{\end{cadre}}
+\newcounter{exo}
+\newenvironment{exercice}{\refstepcounter{exo}\begin{cadre}[unbreakable]{orangec}{Exercice d'application \theexo}}{\end{cadre}}
+\newcommand{\exemple}{\par\medskip\textbf{\textcolor{vert}{Exemple.}}\ }
+\newcommand{\cor}[1]{\par\Needspace{5\baselineskip}\medskip\textbf{\textcolor{orangec}{Exercice #1.}}\ }
+
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+
+\newcommand{\pc}{\,\%}
+\colorlet{bleu}{blue!70!black}
+\pgfplotsset{cours/.style={axis lines=left,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  xticklabel style={/pgf/number format/set thousands separator={}},
+  yticklabel style={/pgf/number format/use comma,/pgf/number format/set thousands separator={\,}},
+  enlargelimits=false,clip=false,width=\linewidth},
+  ligne/.style={orangec,very thick,mark=*,mark size=1.8pt},
+  ligneb/.style={vert,very thick,mark=*,mark size=1.8pt}}
+\tikzset{lecture/.style={bleu,thick,dashed}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\ecc}{E.C.C.}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\LARGE\bfseries Chapitre 8 : Statistique}\\[3pt]
+Durée : 9 heures
+\end{tcolorbox}
+
+\begin{cadre}{vert}{Objectifs : à la fin du chapitre, l'élève doit être capable de}
+\begin{enumerate}[nosep]
+\item interpréter une représentation graphique pour déterminer un mode ou une classe modale, une médiane, un quartile ;
+\item calculer et interpréter chaque caractéristique de position et de dispersion.
+\end{enumerate}
+\end{cadre}
+
+\emph{Les données de ce chapitre sont fictives : elles servent seulement d'exemples.}
+
+%=====================================================
+\section{Vocabulaire et tableaux}
+
+\begin{cadre}[unbreakable]{orangec}{Activité}
+Voici les notes de 20 élèves à un devoir :
+\begin{center}
+10 ; 8 ; 12 ; 10 ; 14 ; 8 ; 6 ; 10 ; 12 ; 8 ; 10 ; 12 ; 8 ; 14 ; 10 ; 12 ; 6 ; 8 ; 10 ; 12
+\end{center}
+\begin{enumerate}[nosep]
+\item Compter le nombre d'élèves pour chaque note et présenter les résultats dans un tableau.
+\item Quelle est la note la plus fréquente ?
+\item Combien d'élèves ont une note inférieure ou égale à 8 ?
+\end{enumerate}
+\end{cadre}
+
+\textbf{Réponses.} 1. Voir la série 1 ci-dessous. \quad 2. La note 10 (6 élèves). \quad 3. $2+5=7$ élèves.
+
+\begin{definition}
+\begin{itemize}[nosep]
+\item La \textbf{population} est l'ensemble étudié ; chaque élément est un \textbf{individu}. Le \textbf{caractère} est la propriété étudiée (note, taille, métier\ldots).
+\item L'\textbf{effectif} $n_i$ d'une valeur $x_i$ est le nombre d'individus qui ont cette valeur. L'\textbf{effectif total} est $N$.
+\item La \textbf{fréquence} d'une valeur est $f_i=\tfrac{n_i}{N}$.
+\item L'\textbf{effectif cumulé croissant} (\ecc) d'une valeur est la somme de son effectif et des effectifs des valeurs plus petites.
+\end{itemize}
+\end{definition}
+
+\Needspace{9\baselineskip}
+\exemple \textbf{Série 1 : notes de 20 élèves} (caractère discret, valeurs isolées).
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Note $x_i$ & 6 & 8 & 10 & 12 & 14 & Total\\\hline
+Effectif $n_i$ & 2 & 5 & 6 & 5 & 2 & $N=20$\\\hline
+Fréquence & $10\pc$ & $25\pc$ & $30\pc$ & $25\pc$ & $10\pc$ & $100\pc$\\\hline
+\ecc & 2 & 7 & 13 & 18 & 20 &\\\hline
+\end{tabular}
+\end{center}
+
+\Needspace{10\baselineskip}
+\exemple \textbf{Série 2 : durée du trajet de 40 élèves, en minutes} (valeurs regroupées en classes).\\
+La classe $[10\,;\,20[$ contient les durées $x$ telles que $10\le x<20$. Son \textbf{centre} est $\dfrac{10+20}{2}=15$ et son amplitude est $20-10=10$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Durée (min) & $[0\,;\,10[$ & $[10\,;\,20[$ & $[20\,;\,30[$ & $[30\,;\,40[$ & $[40\,;\,50[$ & Total\\\hline
+Centre $x_i$ & 5 & 15 & 25 & 35 & 45 &\\\hline
+Effectif $n_i$ & 8 & 14 & 10 & 6 & 2 & $N=40$\\\hline
+\ecc & 8 & 22 & 32 & 38 & 40 &\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Caractéristiques de position}
+\subsection{Mode et classe modale}
+
+\begin{definition}
+Le \textbf{mode} est la valeur qui a le plus grand effectif. Pour une série regroupée en classes de même amplitude, la \textbf{classe modale} est la classe qui a le plus grand effectif.
+\end{definition}
+
+\begin{methode}
+\textbf{Sur un graphique :} le mode correspond au bâton \textbf{le plus haut} ; pour des classes de même amplitude, la classe modale correspond au rectangle \textbf{le plus haut} de l'histogramme.
+\end{methode}
+
+\Needspace{16\baselineskip}
+\exemple
+
+\begin{minipage}{0.48\linewidth}\centering
+\textbf{Série 1 : diagramme en bâtons}
+
+\begin{tikzpicture}
+\begin{axis}[cours,height=5.4cm,ybar,bar width=7pt,xmin=4.5,xmax=15.5,ymin=0,ymax=7,xtick={6,8,...,14},ytick={0,...,7},
+ xmajorgrids=false,xlabel={Note},ylabel={Effectif}]
+\addplot[fill=vert!60,draw=vert] coordinates {(6,2) (8,5) (12,5) (14,2)};
+\addplot[fill=orangec!80,draw=orangec,bar shift=0pt] coordinates {(10,6)};
+\end{axis}
+\end{tikzpicture}
+
+Le mode est \textbf{10}.
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\textbf{Série 2 : histogramme}
+
+\begin{tikzpicture}
+\begin{axis}[cours,height=5.4cm,xmin=0,xmax=52,ymin=0,ymax=16,xtick={0,10,...,50},ytick={0,2,...,16},
+ xmajorgrids=false,xlabel={Durée (min)},ylabel={Effectif}]
+\filldraw[fill=vert!55,draw=vert] (axis cs:0,0) rectangle (axis cs:10,8);
+\filldraw[fill=orangec!70,draw=orangec] (axis cs:10,0) rectangle (axis cs:20,14);
+\filldraw[fill=vert!55,draw=vert] (axis cs:20,0) rectangle (axis cs:30,10);
+\filldraw[fill=vert!55,draw=vert] (axis cs:30,0) rectangle (axis cs:40,6);
+\filldraw[fill=vert!55,draw=vert] (axis cs:40,0) rectangle (axis cs:50,2);
+\end{axis}
+\end{tikzpicture}
+
+La classe modale est $\mathbf{[10\,;\,20[}$.
+\end{minipage}
+
+\medskip
+\emph{Interprétation :} la note la plus fréquente est 10 ; les durées de trajet les plus fréquentes sont comprises entre 10 et 20 minutes.
+
+\begin{attention}
+Le mode est une \textbf{valeur du caractère} (ici la note 10), et non un effectif (6).
+\end{attention}
+
+\subsection{Moyenne}
+
+\begin{definition}
+La \textbf{moyenne} d'une série de valeurs $x_1$, $x_2$, \ldots, $x_p$ d'effectifs $n_1$, $n_2$, \ldots, $n_p$ est :
+\[\xb=\frac{n_1x_1+n_2x_2+\cdots+n_px_p}{N}\]
+Pour une série regroupée en classes, on prend pour $x_i$ les \textbf{centres} des classes : on obtient une valeur approchée.
+\end{definition}
+
+\Needspace{9\baselineskip}
+\exemple
+\[\begin{aligned}
+\xb_1&=\frac{2\times6+5\times8+6\times10+5\times12+2\times14}{20}\\
+&=\frac{200}{20}\\
+&=10
+\end{aligned}
+\qquad
+\begin{aligned}
+\xb_2&=\frac{8\times5+14\times15+10\times25+6\times35+2\times45}{40}\\
+&=\frac{800}{40}\\
+&=20
+\end{aligned}\]
+\emph{Interprétation :} la moyenne des notes est 10. La durée moyenne du trajet est d'environ 20 minutes : si tous les élèves mettaient le même temps, avec le même total, chacun mettrait 20 minutes.
+
+\subsection{Médiane et quartiles d'une série discrète}
+
+\begin{definition}
+Les valeurs de la série sont rangées dans l'\textbf{ordre croissant}.
+\begin{itemize}[nosep]
+\item La \textbf{médiane} $Me$ partage la série en deux groupes de même effectif. Si $N$ est impair, c'est la valeur du milieu ; si $N$ est pair, c'est la moyenne des deux valeurs du milieu.
+\item Le \textbf{premier quartile} $Q_1$ est la plus petite valeur telle qu'au moins $25\pc$ des valeurs lui sont inférieures ou égales.
+\item Le \textbf{troisième quartile} $Q_3$ est la plus petite valeur telle qu'au moins $75\pc$ des valeurs lui sont inférieures ou égales.
+\end{itemize}
+\end{definition}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On calcule les effectifs cumulés croissants.
+\item \textbf{Médiane :} si $N$ est impair, on cherche la valeur de rang $\tfrac{N+1}{2}$ ; si $N$ est pair, la moyenne des valeurs de rangs $\tfrac N2$ et $\tfrac N2+1$.
+\item \textbf{Quartiles :} on calcule $\tfrac N4$ et $\tfrac{3N}4$. Si le résultat n'est pas entier, on prend l'entier juste au-dessus. C'est le rang de $Q_1$ ou de $Q_3$.
+\end{enumerate}
+\end{methode}
+
+\Needspace{11\baselineskip}
+\exemple \textbf{Série 1.} $N=20$ et les \ecc{} sont $2$ ; $7$ ; $13$ ; $18$ ; $20$.
+\begin{itemize}[nosep]
+\item \textbf{Médiane :} rangs $10$ et $11$. Du rang $8$ au rang $13$, la note est $10$, donc $Me=\dfrac{10+10}{2}=10$.
+\item \textbf{$Q_1$ :} $\tfrac{20}{4}=5$. La 5\ieme{} valeur est $8$, donc $Q_1=8$.
+\item \textbf{$Q_3$ :} $\tfrac{3\times20}{4}=15$. La 15\ieme{} valeur est $12$, donc $Q_3=12$.
+\end{itemize}
+\emph{Interprétation :} au moins la moitié des élèves ont 10 ou moins, et au moins la moitié ont 10 ou plus. Au moins un quart des élèves ont 8 ou moins, et au moins trois quarts ont 12 ou moins.
+
+\exemple Pour la série $5$ ; $7$ ; $8$ ; $11$ ; $15$ : $N=5$ est impair, la valeur de rang $3$ est $Me=8$.
+
+\begin{exercice}
+On demande à 25 élèves combien de livres ils ont lus pendant les vacances.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Nombre de livres & 0 & 1 & 2 & 3 & 4\\\hline
+Effectif & 4 & 5 & 7 & 5 & 4\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[nosep]
+\item Déterminer le mode et calculer la moyenne.
+\item Calculer les \ecc, puis déterminer la médiane et les quartiles. Interpréter la médiane.
+\end{enumerate}
+\end{exercice}
+
+\Needspace{15\baselineskip}
+\begin{exercice}
+\begin{minipage}{0.48\linewidth}
+Le diagramme donne les pointures des élèves d'une classe.
+\begin{enumerate}[nosep]
+\item Combien y a-t-il d'élèves dans cette classe ?
+\item Lire le mode.
+\item Déterminer la médiane et les quartiles.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\begin{tikzpicture}
+\begin{axis}[cours,height=5cm,ybar,bar width=9pt,xmin=35.4,xmax=41.6,ymin=0,ymax=10,xtick={36,...,41},ytick={0,...,10},
+ xmajorgrids=false,xlabel={Pointure},ylabel={Effectif}]
+\addplot[fill=vert!60,draw=vert] coordinates {(36,3) (37,5) (38,9) (39,6) (40,4) (41,3)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\Needspace{16\baselineskip}
+\subsection{Médiane et quartiles d'une série regroupée en classes}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+\item On trace le \textbf{polygone des effectifs cumulés croissants} : on part du point $\cp{\text{borne inférieure de la première classe}}{0}$, puis, pour chaque classe, on place le point $\cp{\text{borne supérieure}}{\text{\ecc}}$. On joint les points par des segments.
+\item La \textbf{médiane} est l'abscisse du point d'ordonnée $\tfrac N2$.
+\item $Q_1$ et $Q_3$ sont les abscisses des points d'ordonnées $\tfrac N4$ et $\tfrac{3N}{4}$.
+\end{enumerate}
+On peut préciser la lecture par une \textbf{interpolation linéaire} (chapitre 6).
+\end{methode}
+
+\Needspace{24\baselineskip}
+\exemple \textbf{Série 2.} $N=40$, donc $\dfrac N4=10$, $\dfrac N2=20$ et $\dfrac{3N}4=30$.
+
+\begin{center}
+\begin{minipage}{0.78\linewidth}
+\begin{tikzpicture}
+\begin{axis}[cours,height=7.4cm,xmin=0,xmax=53,ymin=0,ymax=43,xtick={0,10,...,50},ytick={0,10,20,30,40},
+ xlabel={Durée (min)},ylabel={Effectif cumulé croissant}]
+\addplot[ligne] coordinates {(0,0) (10,8) (20,22) (30,32) (40,38) (50,40)};
+\draw[lecture] (axis cs:0,20)--(axis cs:18.57,20)--(axis cs:18.57,0);
+\draw[vert,thick,dashed] (axis cs:0,10)--(axis cs:11.43,10)--(axis cs:11.43,0) (axis cs:0,30)--(axis cs:28,30)--(axis cs:28,0);
+\node[bleu,font=\footnotesize,above right,fill=white,inner sep=1pt] at (axis cs:18.9,1){$Me$};
+\node[vert,font=\footnotesize,above right,fill=white,inner sep=1pt] at (axis cs:11.8,1){$Q_1$};
+\node[vert,font=\footnotesize,above right,fill=white,inner sep=1pt] at (axis cs:28.4,1){$Q_3$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+On lit $Q_1\approx11$, $Me\approx19$ et $Q_3\approx28$. Par interpolation linéaire :
+\[\begin{aligned}
+Me&=10+\frac{20-10}{22-8}\times(20-8)\\
+&\approx18{,}6
+\end{aligned}
+\qquad
+\begin{aligned}
+Q_1&=10+\frac{20-10}{22-8}\times(10-8)\\
+&\approx11{,}4
+\end{aligned}
+\qquad
+\begin{aligned}
+Q_3&=20+\frac{30-20}{32-22}\times(30-22)\\
+&=28
+\end{aligned}\]
+\emph{Interprétation :} environ la moitié des élèves mettent moins de 18,6 minutes. Environ un quart mettent moins de 11,4 minutes et environ un quart mettent plus de 28 minutes.
+
+\begin{exercice}
+On a pesé 50 moutons sur un marché.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Masse (kg) & $[40\,;\,50[$ & $[50\,;\,60[$ & $[60\,;\,70[$ & $[70\,;\,80[$ & $[80\,;\,90[$\\\hline
+Effectif & 5 & 10 & 20 & 10 & 5\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}[nosep]
+\item Tracer l'histogramme et donner la classe modale.
+\item Tracer le polygone des effectifs cumulés croissants. Lire la médiane et les quartiles, puis les préciser par le calcul.
+\item Calculer la moyenne.
+\end{enumerate}
+\end{exercice}
+
+%=====================================================
+\Needspace{16\baselineskip}
+\section{Caractéristiques de dispersion}
+
+Deux séries peuvent avoir la même moyenne et être très différentes. Les caractéristiques de dispersion indiquent si les valeurs sont \textbf{resserrées} ou \textbf{étalées}.
+
+\subsection{Étendue et écart interquartile}
+
+\begin{definition}
+\begin{itemize}[nosep]
+\item L'\textbf{étendue} est la différence entre la plus grande et la plus petite valeur de la série.
+\item L'\textbf{écart interquartile} est $Q_3-Q_1$. L'intervalle $[Q_1\,;\,Q_3]$ contient environ la moitié centrale des valeurs.
+\end{itemize}
+\end{definition}
+
+\Needspace{5\baselineskip}
+\exemple \textbf{Série 1.} L'étendue est $14-6=8$ et l'écart interquartile est $12-8=4$.\\
+\emph{Interprétation :} il y a 8 points d'écart entre la meilleure et la moins bonne note ; au moins la moitié des élèves ont une note comprise entre 8 et 12.
+
+\subsection{Variance et écart type}
+
+\begin{definition}
+La \textbf{variance} $V$ est la moyenne des carrés des écarts à la moyenne. L'\textbf{écart type} $\sigma$ (« sigma ») est sa racine carrée :
+\[V=\frac{n_1(x_1-\xb)^2+n_2(x_2-\xb)^2+\cdots+n_p(x_p-\xb)^2}{N}\qquad\qquad\sigma=\sqrt V\]
+\end{definition}
+
+\begin{propriete}
+L'écart type s'exprime dans la même unité que les valeurs. Plus $\sigma$ est \textbf{petit}, plus les valeurs sont \textbf{proches de la moyenne} (série homogène). Plus $\sigma$ est \textbf{grand}, plus elles sont \textbf{dispersées}.
+\end{propriete}
+
+\Needspace{15\baselineskip}
+\exemple \textbf{Série 1.} On sait que $\xb=10$. On présente les calculs dans un tableau.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+$x_i$ & 6 & 8 & 10 & 12 & 14 & Total\\\hline
+$n_i$ & 2 & 5 & 6 & 5 & 2 & 20\\\hline
+$x_i-\xb$ & $-4$ & $-2$ & $0$ & $2$ & $4$ &\\\hline
+$(x_i-\xb)^2$ & 16 & 4 & 0 & 4 & 16 &\\\hline
+$n_i(x_i-\xb)^2$ & 32 & 20 & 0 & 20 & 32 & 104\\\hline
+\end{tabular}
+\end{center}
+\[\begin{aligned}
+V&=\frac{104}{20}\\
+&=5{,}2
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+\sigma&=\sqrt{5{,}2}\\
+&\approx2{,}3
+\end{aligned}\]
+
+\Needspace{12\baselineskip}
+\exemple \textbf{Série 2.} $\xb=20$ et on utilise les centres des classes.
+\[\begin{aligned}
+V&=\frac{8(5-20)^2+14(15-20)^2+10(25-20)^2+6(35-20)^2+2(45-20)^2}{40}\\
+&=\frac{1\,800+350+250+1\,350+1\,250}{40}\\
+&=\frac{5\,000}{40}\\
+&=125
+\end{aligned}
+\qquad
+\begin{aligned}
+\sigma&=\sqrt{125}\\
+&\approx11{,}2
+\end{aligned}\]
+L'écart type est d'environ 11 minutes pour une moyenne de 20 minutes : les durées de trajet sont assez dispersées.
+
+\Needspace{12\baselineskip}
+\exemple \textbf{Comparer deux séries.} Notes de deux élèves à quatre devoirs :
+\begin{center}
+\begin{tabular}{|l|c|c|c|c||c|c|}\hline
+& \multicolumn{4}{c||}{Notes} & Moyenne & Écart type\\\hline
+Awa & 9 & 10 & 10 & 11 & $10$ & $\sqrt{0{,}5}\approx0{,}7$\\\hline
+Modou & 4 & 8 & 12 & 16 & $10$ & $\sqrt{20}\approx4{,}5$\\\hline
+\end{tabular}
+\end{center}
+\emph{Interprétation :} les deux élèves ont la même moyenne, mais les notes d'Awa sont régulières ($\sigma$ petit) alors que celles de Modou sont très irrégulières ($\sigma$ grand).
+
+\begin{exercice}
+On reprend la série de l'exercice 1 (nombre de livres lus). Calculer l'étendue, l'écart interquartile, la variance et l'écart type.
+\end{exercice}
+
+\begin{exercice}
+Deux vendeurs notent le nombre de sacs de riz vendus pendant 5 jours.
+\begin{center}
+Vendeur A : 10 ; 12 ; 13 ; 14 ; 16 \qquad\qquad Vendeur B : 5 ; 9 ; 13 ; 17 ; 21
+\end{center}
+Calculer la moyenne et l'écart type de chaque série, puis comparer les deux vendeurs.
+\end{exercice}
+
+\begin{exercice}
+On reprend les moutons de l'exercice 3. Calculer l'écart interquartile, la variance et l'écart type. Interpréter l'écart interquartile.
+\end{exercice}
+
+%=====================================================
+\Needspace{15\baselineskip}
+\section{Bilan}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|l|l|}\hline
+& \textbf{Caractéristique} & \textbf{Ce qu'elle indique}\\\hline
+\textbf{Position} & Mode, classe modale & la valeur ou la classe la plus fréquente\\\cline{2-3}
+& Moyenne $\xb$ & la valeur obtenue par un partage égal\\\cline{2-3}
+& Médiane $Me$ & la valeur qui partage la série en deux moitiés\\\cline{2-3}
+& Quartiles $Q_1$, $Q_3$ & les limites du premier et du dernier quart\\\hline
+\textbf{Dispersion} & Étendue & l'écart entre les valeurs extrêmes\\\cline{2-3}
+& Écart interquartile & l'étalement de la moitié centrale\\\cline{2-3}
+& Variance, écart type $\sigma$ & l'étalement autour de la moyenne\\\hline
+\end{tabular}
+\end{center}
+
+La moyenne dépend beaucoup des valeurs extrêmes, la médiane très peu : pour $5$ ; $7$ ; $8$ ; $11$ ; $15$, si on remplace $15$ par $50$, la moyenne passe de $9{,}2$ à $16{,}2$ mais la médiane reste $8$.
+
+%=====================================================
+\ifcorrige
+\newpage
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Correction des exercices d'application}
+\end{tcolorbox}
+
+\cor{1}
+\begin{enumerate}
+\item Le plus grand effectif est 7, donc le mode est 2 livres.\\[4pt]
+$\begin{aligned}[t]
+\xb&=\frac{4\times0+5\times1+7\times2+5\times3+4\times4}{25}\\
+&=\frac{50}{25}\\
+&=2
+\end{aligned}$ \qquad La moyenne est de 2 livres par élève.
+\item Les \ecc{} sont $4$ ; $9$ ; $16$ ; $21$ ; $25$.
+\begin{itemize}[nosep]
+\item $N=25$ est impair : le rang de la médiane est $\tfrac{25+1}{2}=13$, donc $Me=2$.
+\item $\tfrac{25}{4}=6{,}25$ : on prend le rang $7$, donc $Q_1=1$.
+\item $\tfrac{3\times25}{4}=18{,}75$ : on prend le rang $19$, donc $Q_3=3$.
+\end{itemize}
+Au moins la moitié des élèves ont lu 2 livres ou moins, et au moins la moitié en ont lu 2 ou plus.
+\end{enumerate}
+
+\Needspace{9\baselineskip}
+\cor{2}
+\begin{enumerate}
+\item $3+5+9+6+4+3=30$ élèves.
+\item Le bâton le plus haut correspond à la pointure 38 : le mode est 38.
+\item Les \ecc{} sont $3$ ; $8$ ; $17$ ; $23$ ; $27$ ; $30$.
+\begin{itemize}[nosep]
+\item $N=30$ est pair : les valeurs de rangs $15$ et $16$ sont $38$ et $38$, donc $Me=38$.
+\item $\tfrac{30}{4}=7{,}5$ : rang $8$, donc $Q_1=37$. \quad $\tfrac{3\times30}{4}=22{,}5$ : rang $23$, donc $Q_3=39$.
+\end{itemize}
+\end{enumerate}
+
+\Needspace{22\baselineskip}
+\cor{3}
+
+\begin{minipage}[t]{0.48\linewidth}\centering
+\textbf{1.} Histogramme
+
+\begin{tikzpicture}
+\begin{axis}[cours,height=5.6cm,xmin=35,xmax=93,ymin=0,ymax=22,xtick={40,50,...,90},ytick={0,5,...,20},
+ xmajorgrids=false,xlabel={Masse (kg)},ylabel={Effectif}]
+\filldraw[fill=vert!55,draw=vert] (axis cs:40,0) rectangle (axis cs:50,5);
+\filldraw[fill=vert!55,draw=vert] (axis cs:50,0) rectangle (axis cs:60,10);
+\filldraw[fill=orangec!70,draw=orangec] (axis cs:60,0) rectangle (axis cs:70,20);
+\filldraw[fill=vert!55,draw=vert] (axis cs:70,0) rectangle (axis cs:80,10);
+\filldraw[fill=vert!55,draw=vert] (axis cs:80,0) rectangle (axis cs:90,5);
+\end{axis}
+\end{tikzpicture}
+
+La classe modale est $[60\,;\,70[$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\centering
+\textbf{2.} Polygone des \ecc{} : $5$ ; $15$ ; $35$ ; $45$ ; $50$
+
+\begin{tikzpicture}
+\begin{axis}[cours,height=5.6cm,xmin=35,xmax=93,ymin=0,ymax=54,xtick={40,50,...,90},ytick={0,10,...,50},
+ xlabel={Masse (kg)},ylabel={\ecc}]
+\addplot[ligne] coordinates {(40,0) (50,5) (60,15) (70,35) (80,45) (90,50)};
+\draw[lecture] (axis cs:35,25)--(axis cs:65,25)--(axis cs:65,0);
+\draw[vert,thick,dashed] (axis cs:35,12.5)--(axis cs:57.5,12.5)--(axis cs:57.5,0) (axis cs:35,37.5)--(axis cs:72.5,37.5)--(axis cs:72.5,0);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+$N=50$ : on lit les abscisses des points d'ordonnées $12{,}5$ ; $25$ et $37{,}5$. Par le calcul :
+\[\begin{aligned}
+Q_1&=50+\frac{10}{15-5}\times(12{,}5-5)\\
+&=57{,}5
+\end{aligned}
+\quad
+\begin{aligned}
+Me&=60+\frac{10}{35-15}\times(25-15)\\
+&=65
+\end{aligned}
+\quad
+\begin{aligned}
+Q_3&=70+\frac{10}{45-35}\times(37{,}5-35)\\
+&=72{,}5
+\end{aligned}\]
+\textbf{3.} Les centres des classes sont $45$ ; $55$ ; $65$ ; $75$ ; $85$.
+\[\begin{aligned}
+\xb&=\frac{5\times45+10\times55+20\times65+10\times75+5\times85}{50}\\
+&=\frac{3\,250}{50}\\
+&=65
+\end{aligned}\]
+La masse moyenne est d'environ 65 kg.
+
+\Needspace{10\baselineskip}
+\cor{4} L'étendue est $4-0=4$ et l'écart interquartile est $Q_3-Q_1=3-1=2$. Avec $\xb=2$ :
+\[\begin{aligned}
+V&=\frac{4(0-2)^2+5(1-2)^2+7(2-2)^2+5(3-2)^2+4(4-2)^2}{25}\\
+&=\frac{16+5+0+5+16}{25}\\
+&=\frac{42}{25}\\
+&=1{,}68
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\sigma&=\sqrt{1{,}68}\\
+&\approx1{,}3
+\end{aligned}\]
+
+\Needspace{16\baselineskip}
+\cor{5}
+\[\begin{aligned}
+\xb_A&=\frac{10+12+13+14+16}{5}\\
+&=13
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+\xb_B&=\frac{5+9+13+17+21}{5}\\
+&=13
+\end{aligned}\]
+\[\begin{aligned}
+V_A&=\frac{(-3)^2+(-1)^2+0^2+1^2+3^2}{5}\\
+&=\frac{20}{5}\\
+&=4
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+V_B&=\frac{(-8)^2+(-4)^2+0^2+4^2+8^2}{5}\\
+&=\frac{160}{5}\\
+&=32
+\end{aligned}\]
+Donc $\sigma_A=\sqrt4=2$ et $\sigma_B=\sqrt{32}\approx5{,}7$.\\
+Les deux vendeurs vendent en moyenne 13 sacs par jour, mais les ventes de A sont plus régulières : $\sigma_A<\sigma_B$.
+
+\Needspace{11\baselineskip}
+\cor{6} L'écart interquartile est $72{,}5-57{,}5=15$ kg. Avec $\xb=65$ :
+\[\begin{aligned}
+V&=\frac{5(45-65)^2+10(55-65)^2+20(65-65)^2+10(75-65)^2+5(85-65)^2}{50}\\
+&=\frac{2\,000+1\,000+0+1\,000+2\,000}{50}\\
+&=120
+\end{aligned}
+\qquad
+\begin{aligned}
+\sigma&=\sqrt{120}\\
+&\approx11
+\end{aligned}\]
+Environ la moitié des moutons ont une masse comprise entre 57,5 kg et 72,5 kg, soit un intervalle de 15 kg.
+\fi
+
+\end{document}
