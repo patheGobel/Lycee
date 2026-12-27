@@ -122,8 +122,8 @@ minimum size=1.2em,inner sep=0] (char) {#1};}}
 \newcounter{exemple}
 
 \newcommand{\exemple}{%
-\refstepcounter{exemple}
-\textbf{\textcolor{orange}{Exemple \theexemple : }}
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
 \ignorespaces}
 
 %---------- Solution ----------
@@ -186,6 +186,22 @@ minimum size=1.2em,inner sep=0] (char) {#1};}}
 % Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
 \newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
 \newcommand{\R}{\mathbb{R}}
+
+% Diagramme de Venn fléché :
+% \sagittal[code TikZ en plus]{nom départ}{élément/hauteur,...}{nom arrivée}{élément/hauteur,...}{départ/arrivée,...}{légende}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
 
 \begin{document}
 % En-tête personnalisée
@@ -251,13 +267,27 @@ $E$ est l'ensemble de départ et $F$ l'ensemble d'arrivée. Si $y=f(x)$, alors $
 
 \paragraph{Remarque :} Pour une \emph{fonction} de $E$ vers $F$, chaque élément de $E$ a \emph{au plus} une image. Une application est donc une fonction dont l'ensemble de définition est $E$ tout entier.
 
-\paragraph{Exemples :}
+\exemple Parmi les diagrammes suivants, seul le premier représente une application de $E$ vers $F$.
+\begin{center}
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/a,2/a,3/c}{\textbf{Application :} une seule flèche part de chaque élément de $E$}\hfill
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/a,3/b}{\textbf{Pas une application :} $2$ n'a pas d'image}\hfill
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/a,2/b,2/c,3/c}{\textbf{Pas une application :} $2$ a deux images}
+\end{center}
+
+\exemple
 \begin{itemize}
   \item $x\longmapsto\frac{1}{x}$ de $\R$ vers $\R$ n'est pas une application, car $0$ n'a pas d'image.
   \item $x\longmapsto\frac{1}{x}$ de $\R^*$ vers $\R$ est une application.
+  \item $x\longmapsto\sqrt{x-3}$ est une application de $\ii{[}{3}{+\infty}{[}$ vers $\R$, mais pas de $\R$ vers $\R$, car $0$ n'a pas d'image.
 \end{itemize}
 
 \paragraph{Égalité :} Deux applications $f$ et $g$ sont égales si elles ont le même ensemble de départ $E$, le même ensemble d'arrivée et si $f(x)=g(x)$ pour tout $x\in E$.
+
+\exemple
+\begin{itemize}
+  \item $f:\R\to\R$, $f(x)=\sqrt{x^2}$ et $g:\R\to\R$, $g(x)=|x|$ sont égales.
+  \item $f:\R\to\R$, $f(x)=x^2$ et $g:\ii{[}{0}{+\infty}{[}\to\R$, $g(x)=x^2$ ne sont pas égales : elles n'ont pas le même ensemble de départ.
+\end{itemize}
 
 \paragraph{Reconnaissance graphique :} Soit $E$ et $F$ deux parties de $\R$. Une courbe représente une application de $E$ vers $F$ si, pour tout $a\in E$, la droite \textbf{verticale} d'équation $x=a$ coupe la courbe en \textbf{un seul point}, d'ordonnée appartenant à $F$.
 
@@ -293,7 +323,27 @@ Soit $f$ une application de $E$ vers $F$, $A$ une partie de $E$ et $B$ une parti
   \[ f^{-1}(B)=\{x\in E\ ;\ f(x)\in B\}\subset E \]
 \end{itemize}
 
-\paragraph{Exemple :} Dans l'activité, $f(\{-2,0,2\})=\{0,4\}$, $f^{-1}(\{1,2,4\})=\{-2,-1,2\}$ et $f^{-1}(\{2\})=\varnothing$.
+\exemple Dans l'activité, $f(\{-2,0,2\})=\{0,4\}$, $f^{-1}(\{1,2,4\})=\{-2,-1,2\}$ et $f^{-1}(\{2\})=\varnothing$.
+
+\exemple On lit sur un même diagramme l'image directe de $A$ (en suivant les flèches) et l'image réciproque de $B$ (en remontant les flèches).
+\begin{center}
+\sagittal[{\node[draw=green!50!black,very thick,rounded corners=5pt,fit=(E1)(E3)(D1)(D3),inner sep=2.5pt]{};\node[draw=red,very thick,rounded corners=5pt,fit=(Fa)(Fb)(Aa)(Ab),inner sep=2.5pt]{};}]{E}{1/1.1,2/0.37,3/-0.37,4/-1.1}{F}{a/1.1,b/0.37,c/-0.37,d/-1.1}{1/a,2/b,3/b,4/d}{$A=\{1,2,3\}$\\ $f(A)=\{a,b\}$}\hspace{2cm}
+\sagittal[{\node[draw=green!50!black,very thick,rounded corners=5pt,fit=(E2)(E3)(D2)(D3),inner sep=2.5pt]{};\node[draw=red,very thick,rounded corners=5pt,fit=(Fb)(Fc)(Ab)(Ac),inner sep=2.5pt]{};}]{E}{1/1.1,2/0.37,3/-0.37,4/-1.1}{F}{a/1.1,b/0.37,c/-0.37,d/-1.1}{1/a,2/b,3/b,4/d}{$B=\{b,c\}$\\ $f^{-1}(B)=\{2,3\}$}
+\end{center}
+
+\exemple Soit $f:\R\to\R$ définie par $f(x)=2x+1$. Déterminons par le calcul $f(\ii{[}{0}{3}{]})$ et $f^{-1}(\ii{[}{-1}{5}{]})$.
+\[
+\begin{aligned}
+0\leq x\leq 3&\iff 0\leq 2x\leq 6\\
+&\iff 1\leq f(x)\leq 7
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+-1\leq f(x)\leq 5&\iff -2\leq 2x\leq 4\\
+&\iff -1\leq x\leq 2
+\end{aligned}
+\]
+Donc $f(\ii{[}{0}{3}{]})=\ii{[}{1}{7}{]}$ et $f^{-1}(\ii{[}{-1}{5}{]})=\ii{[}{-1}{2}{]}$.
 
 \paragraph{Remarque :} L'ensemble $f^{-1}(B)$ existe pour \textbf{toute} application $f$. Cette notation ne signifie pas que $f$ admet une application réciproque (partie IV).
 
@@ -384,40 +434,156 @@ On donne la courbe de l'application $f$ de $\ii{[}{-1}{3}{]}$ vers $\R$ définie
 \small En vert : parties de l'ensemble de départ ; en rouge : parties de l'ensemble d'arrivée
 \end{center}
 
-\clearpage
 \section*{III. Application injective, surjective, bijective}
 
-\subsection*{1. Définitions}
+Dans toute cette partie, $f$ est une application de $E$ vers $F$. On regarde les flèches \textbf{reçues} par les éléments de $F$.
 
-Soit $f$ une application de $E$ vers $F$.
+\subsection*{1. Application injective}
+
+\paragraph{Définition :} $f$ est \textbf{injective} si tout élément de $F$ a \textbf{au plus un} antécédent dans $E$. Autrement dit, pour tous $x$ et $x'$ de $E$ :
+\[ f(x)=f(x')\Rightarrow x=x' \]
+
+\newpage
+\exemple
+\begin{center}
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1.1,b/0.37,c/-0.37,d/-1.1}{1/b,2/a,3/d}{\textbf{Injective :} aucun élément de $F$ ne reçoit plus d'une flèche}\hspace{2cm}
+\sagittal[{\node[draw=red,very thick,rounded corners=5pt,fit=(Fa)(Aa),inner sep=2.5pt]{};}]{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/a,2/a,3/c}{\textbf{Non injective :} $a$ reçoit deux flèches, $f(1)=f(2)$}
+\end{center}
+
+\exemple
 \begin{itemize}
-  \item $f$ est \textbf{injective} si tout élément de $F$ a \textbf{au plus un} antécédent dans $E$. Autrement dit, pour tous $x$ et $x'$ de $E$ : $f(x)=f(x')\Rightarrow x=x'$.
-  \item $f$ est \textbf{surjective} si tout élément de $F$ a \textbf{au moins un} antécédent dans $E$. Autrement dit : $f(E)=F$.
-  \item $f$ est \textbf{bijective} si tout élément de $F$ a \textbf{un et un seul} antécédent dans $E$. Autrement dit, $f$ est à la fois injective et surjective.
+  \item À chaque élève du lycée, on associe son numéro de matricule : cette application est injective, car deux élèves différents ont des numéros différents.
+  \item À chaque élève d'une classe de $40$ élèves, on associe son mois de naissance : cette application n'est pas injective, car il n'y a que $12$ mois.
 \end{itemize}
+
+\exemple
+\begin{itemize}
+  \item $f:\R\to\R$, $f(x)=3x-5$ est injective. En effet, pour tous réels $x$ et $x'$ :
+  \[
+  \begin{aligned}
+  f(x)=f(x')&\Rightarrow 3x-5=3x'-5\\
+  &\Rightarrow 3x=3x'\\
+  &\Rightarrow x=x'
+  \end{aligned}
+  \]
+  \item $g:\R\to\R$, $g(x)=x^2$ n'est pas injective, car $g(-1)=g(1)=1$ et $-1\neq 1$.
+\end{itemize}
+
+\subsection*{2. Application surjective}
+
+\paragraph{Définition :} $f$ est \textbf{surjective} si tout élément de $F$ a \textbf{au moins un} antécédent dans $E$. Autrement dit : $f(E)=F$.
+
+\exemple
+\begin{center}
+\sagittal{E}{1/1.1,2/0.37,3/-0.37,4/-1.1}{F}{a/1,b/0,c/-1}{1/a,2/a,3/c,4/b}{\textbf{Surjective :} chaque élément de $F$ reçoit au moins une flèche}\hspace{2cm}
+\sagittal[{\node[draw=red,very thick,rounded corners=5pt,fit=(Fb)(Ab),inner sep=2.5pt]{};}]{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/a,2/c,3/c}{\textbf{Non surjective :} $b$ ne reçoit aucune flèche}
+\end{center}
+
+\exemple
+\begin{itemize}
+  \item $f:\R\to\ii{[}{0}{+\infty}{[}$, $f(x)=x^2$ est surjective : tout $y\geq 0$ a au moins un antécédent, par exemple $\sqrt{y}$, car $f(\sqrt{y})=y$.
+  \item $g:\R\to\R$, $g(x)=x^2$ n'est pas surjective : $-1$ n'a pas d'antécédent, car $x^2=-1$ n'a pas de solution dans $\R$.
+\end{itemize}
+
+\subsection*{3. Application bijective}
+
+\paragraph{Définition :} $f$ est \textbf{bijective} si tout élément de $F$ a \textbf{un et un seul} antécédent dans $E$. Autrement dit, $f$ est à la fois injective et surjective.
 
 \paragraph{Conséquence :} $f$ est bijective si et seulement si, pour tout $y\in F$, l'équation $f(x)=y$ a une unique solution dans $E$.
 
-\subsection*{2. Reconnaissance graphique}
+\exemple
+\begin{center}
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/b,2/c,3/a}{\textbf{Bijective :} chaque élément de $F$ reçoit exactement une flèche}\hfill
+\sagittal[{\node[draw=red,very thick,rounded corners=5pt,fit=(Fb)(Ab),inner sep=2.5pt]{};}]{E}{1/1.1,2/0.37,3/-0.37,4/-1.1}{F}{a/1,b/0,c/-1}{1/a,2/b,3/b,4/c}{\textbf{Non bijective :} $b$ reçoit deux flèches (non injective)}\hfill
+\sagittal[{\node[draw=red,very thick,rounded corners=5pt,fit=(Fc)(Ac),inner sep=2.5pt]{};}]{E}{1/1,2/0,3/-1}{F}{a/1.1,b/0.37,c/-0.37,d/-1.1}{1/a,2/b,3/d}{\textbf{Non bijective :} $c$ ne reçoit aucune flèche (non surjective)}
+\end{center}
 
-On trace les droites \textbf{horizontales} d'équation $y=m$ pour \textbf{tous} les réels $m$ de l'ensemble d'arrivée $F$, et on compte leurs points d'intersection avec la courbe $\mathcal C_f$ :
+\exemple $f:\R\to\R$, $f(x)=-2x+5$ est bijective. En effet, pour tout $y\in\R$ :
+\[
+\begin{aligned}
+f(x)=y&\iff -2x+5=y\\
+&\iff x=\frac{5-y}{2}
+\end{aligned}
+\]
+L'équation $f(x)=y$ a donc une unique solution dans $\R$.
+
+\paragraph{Application 2 (sur des diagrammes) :}
+\begin{enumerate}
+  \item Pour chacune des applications suivantes, dire si elle est injective, surjective, bijective.
+\end{enumerate}
+\begin{center}
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/c,2/a,3/b}{$g_1$}\hfill
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1.1,b/0.37,c/-0.37,d/-1.1}{1/a,2/c,3/d}{$g_2$}\hfill
+\sagittal{E}{1/1.1,2/0.37,3/-0.37,4/-1.1}{F}{a/0.6,b/-0.6}{1/a,2/b,3/b,4/a}{$g_3$}\hfill
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/b,2/b,3/b}{$g_4$}
+\end{center}
+\begin{enumerate}[resume]
+  \item Quel élément faut-il enlever de l'ensemble d'arrivée de $g_2$ pour obtenir une bijection ?
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item On compte les flèches reçues par chaque élément de $F$ :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|c|c|c|l|}
+  \hline
+  & \textbf{Injective} & \textbf{Surjective} & \textbf{Bijective} & \textbf{Justification}\\
+  \hline
+  $g_1$ & oui & oui & \textbf{oui} & chaque élément de $F$ reçoit exactement une flèche\\
+  \hline
+  $g_2$ & oui & non & non & $b$ ne reçoit aucune flèche, les autres en reçoivent une\\
+  \hline
+  $g_3$ & non & oui & non & $a$ et $b$ reçoivent chacun deux flèches\\
+  \hline
+  $g_4$ & non & non & non & $b$ reçoit trois flèches, $a$ et $c$ n'en reçoivent aucune\\
+  \hline
+  \end{tabular}
+  \end{center}
+  \item Il faut enlever $b$ : l'application de $\{1,2,3\}$ vers $\{a,c,d\}$ ainsi obtenue est bijective.
+\end{enumerate}
+
+\textbf{Bilan :} on peut classer ces applications dans un diagramme de Venn. Les bijections forment l'\textbf{intersection} de l'ensemble des injections et de l'ensemble des surjections.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick,rounded corners] (-5.4,-2.1) rectangle (5.4,2.6);
+  \node[above right] at (-5.4,-2.1) {Applications};
+  \fill[blue!12] (-1.1,0) circle (1.75);
+  \fill[orange!18] (1.1,0) circle (1.75);
+  \begin{scope}\clip (-1.1,0) circle (1.75); \fill[green!25] (1.1,0) circle (1.75);\end{scope}
+  \draw[thick,blue!60!black] (-1.1,0) circle (1.75);
+  \draw[thick,orange!80!black] (1.1,0) circle (1.75);
+  \node[blue!60!black] at (-2.1,2) {Injections};
+  \node[orange!70!black] at (2.1,2) {Surjections};
+  \node[font=\small\bfseries,align=center] at (0,0.45) {Bijec-\\tions};
+  \node at (0,-0.5) {$g_1$};
+  \node at (-1.8,-0.1) {$g_2$};
+  \node at (1.8,-0.1) {$g_3$};
+  \node at (4.3,-1.2) {$g_4$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{4. Reconnaissance graphique}
+
+Pour une application numérique, on trace les droites \textbf{horizontales} d'équation $y=m$ pour \textbf{tous} les réels $m$ de l'ensemble d'arrivée $F$, et on compte leurs points d'intersection avec la courbe $\mathcal C_f$ :
 
 \begin{center}
 \renewcommand{\arraystretch}{1.3}
-\begin{tabular}{|c|c|}
+\begin{tabular}{|c|c|c|}
 \hline
-\textbf{Chaque droite $y=m$, avec $m\in F$, coupe $\mathcal C_f$ en\dots} & \textbf{L'application $f$ est\dots}\\
+\textbf{Nature de $f$} & \textbf{Chaque élément de $F$ reçoit\dots} & \textbf{Chaque droite $y=m$ coupe $\mathcal C_f$ en\dots}\\
 \hline
-au plus un point & injective\\
+injective & au plus une flèche & au plus un point\\
 \hline
-au moins un point & surjective\\
+surjective & au moins une flèche & au moins un point\\
 \hline
-exactement un point & bijective\\
+bijective & exactement une flèche & exactement un point\\
 \hline
 \end{tabular}
 \end{center}
 
-\paragraph{Application 2 :}
+\paragraph{Application 3 (sur des courbes) :}
 Pour chacune des applications suivantes, dire graphiquement si elle est injective, surjective, bijective.
 
 \begin{center}
@@ -443,7 +609,7 @@ Pour chacune des applications suivantes, dire graphiquement si elle est injectiv
 \end{tikzpicture}
 \end{center}
 
-\subsection*{Correction de l'application 2}
+\subsection*{Correction de l'application 3}
 \begin{itemize}
   \item $f_1$ : la droite $y=1$ coupe la courbe en deux points, donc $f_1$ n'est pas injective. La droite $y=-1$ ne la coupe pas, donc $f_1$ n'est pas surjective. \textbf{$f_1$ n'est pas bijective.}
   \item $f_2$ : la droite $y=1$ coupe la courbe en deux points, donc $f_2$ n'est pas injective. Pour tout $m\geq 0$, la droite $y=m$ coupe la courbe, donc $f_2$ est surjective. \textbf{$f_2$ n'est pas bijective.}
@@ -468,7 +634,20 @@ Soit $f$ une application \textbf{bijective} de $E$ vers $F$. L'\textbf{applicati
   \item Pour tout $x\in E$, $f^{-1}(f(x))=x$. Pour tout $y\in F$, $f(f^{-1}(y))=y$.
 \end{itemize}
 
-\textbf{Attention :} ne pas confondre $f^{-1}(x)$ avec $\frac{1}{f(x)}$.
+\exemple Pour obtenir le diagramme de $f^{-1}$, on inverse le sens des flèches.
+\begin{center}
+\sagittal{E}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/b,2/c,3/a}{\textbf{$f$ bijective}\\ $f(1)=b$, $f(2)=c$, $f(3)=a$}\hfill
+\sagittal{F}{a/1,b/0,c/-1}{E}{1/1,2/0,3/-1}{a/3,b/1,c/2}{\textbf{$f^{-1}$}\\ $f^{-1}(a)=3$, $f^{-1}(b)=1$, $f^{-1}(c)=2$}\hfill
+\sagittal[{\node[draw=red,very thick,rounded corners=5pt,fit=(Ea)(Da),inner sep=2.5pt]{};\node[draw=red,very thick,rounded corners=5pt,fit=(Eb)(Db),inner sep=2.5pt]{};}]{F}{a/1,b/0,c/-1}{E}{1/1,2/0,3/-1}{a/1,a/2,c/3}{Si $f$ n'est pas bijective, on n'obtient \textbf{pas une application}}
+\end{center}
+
+\exemple
+\begin{itemize}
+  \item $f:\ii{[}{0}{+\infty}{[}\to\ii{[}{0}{+\infty}{[}$, $f(x)=x^2$ est bijective et $f^{-1}(x)=\sqrt{x}$. Ainsi $f(3)=9$ et $f^{-1}(9)=3$.
+  \item $f:\R^*\to\R^*$, $f(x)=\frac{1}{x}$ est bijective, car $\frac{1}{x}=y\iff x=\frac{1}{y}$. Elle est sa propre réciproque : $f^{-1}=f$.
+\end{itemize}
+
+\textbf{Attention :} en général, ne pas confondre $f^{-1}(x)$ avec $\frac{1}{f(x)}$. Pour $f(x)=x^2$ sur $\ii{[}{0}{+\infty}{[}$, $f^{-1}(9)=3$ alors que $\frac{1}{f(9)}=\frac{1}{81}$.
 
 \begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : montrer que $f$ est bijective et déterminer $f^{-1}$}]
 \begin{enumerate}
@@ -492,7 +671,7 @@ M(a,b)\in\mathcal C_f&\iff b=f(a)\\
 \end{aligned}
 \]
 
-\paragraph{Application 3 :}
+\paragraph{Application 4 :}
 Montrer que chaque application est bijective et déterminer sa réciproque.
 \begin{enumerate}
   \item $f:\R\to\R$ définie par $f(x)=2x-3$.
@@ -500,7 +679,7 @@ Montrer que chaque application est bijective et déterminer sa réciproque.
   \item $h:\ii{[}{1}{+\infty}{[}\to\ii{[}{-1}{+\infty}{[}$ définie par $h(x)=x^2-2x$. Tracer les courbes de $h$ et de $h^{-1}$ dans un même repère orthonormé.
 \end{enumerate}
 
-\subsection*{Correction de l'application 3}
+\subsection*{Correction de l'application 4}
 \begin{enumerate}
   \item Soit $y\in\R$. On résout dans $\R$ :
   \[
@@ -566,13 +745,22 @@ f_{|A}:\ &A\longrightarrow F\\
 \]
 On dit aussi que $f$ est un \textbf{prolongement} de $f_{|A}$ à $E$.
 
+
+\exemple On garde seulement les flèches qui partent des éléments de $A$. L'ensemble d'arrivée ne change pas.
+\begin{center}
+\sagittal[{\node[draw=green!50!black,very thick,rounded corners=5pt,fit=(E1)(E3)(D1)(D3),inner sep=2.5pt]{};}]{E}{1/1.1,2/0.37,3/-0.37,4/-1.1}{F}{a/1,b/0,c/-1}{1/a,2/b,3/c,4/b}{$f$ n'est pas bijective : $b$ reçoit deux flèches}\hspace{2cm}
+\sagittal{A}{1/1,2/0,3/-1}{F}{a/1,b/0,c/-1}{1/a,2/b,3/c}{$f_{|A}$, avec $A=\{1,2,3\}$, est bijective}
+\end{center}
+
+\exemple Soit $f:\R\to\R$ définie par $f(x)=x^2$ et $g$ sa restriction à $\ii{[}{-1}{2}{]}$. Alors $g(2)=f(2)=4$ et $g(-1)=f(-1)=1$, mais $g(3)$ n'existe pas, alors que $f(3)=9$.
+
 \paragraph{Reconnaître une restriction :} $g:A\to F$ est une restriction de $f:E\to F$ si et seulement si :
 \[
 A\subset E\qquad\text{et}\qquad g(x)=f(x)\ \text{ pour tout } x\in A
 \]
 \textbf{Graphiquement :} la courbe de $f_{|A}$ est la partie de la courbe de $f$ formée des points dont l'abscisse est dans $A$.
 
-\paragraph{Application 4 :}
+\paragraph{Application 5 :}
 \begin{enumerate}
   \item Soit $f:\R\to\R$ définie par $f(x)=x+|x-2|$. Déterminer, sans valeur absolue, les restrictions de $f$ à $I=\ii{]}{-\infty}{2}{]}$ et à $J=\ii{[}{2}{+\infty}{[}$, puis tracer $\mathcal C_f$.
   \item Dans chaque cas, dire si $g$ est une restriction de $f$ :
@@ -584,7 +772,7 @@ A\subset E\qquad\text{et}\qquad g(x)=f(x)\ \text{ pour tout } x\in A
   \item Soit $k:\R\to\ii{[}{-1}{+\infty}{[}$ définie par $k(x)=x^2-2x$. Montrer que $k$ n'est pas bijective, puis donner une restriction de $k$ qui est bijective.
 \end{enumerate}
 
-\subsection*{Correction de l'application 4}
+\subsection*{Correction de l'application 5}
 \begin{enumerate}
   \item
   \begin{itemize}
@@ -614,6 +802,6 @@ A\subset E\qquad\text{et}\qquad g(x)=f(x)\ \text{ pour tout } x\in A
   \end{enumerate}
   \item $k(0)=k(2)=0$ : le nombre $0$ a deux antécédents, donc $k$ n'est pas injective et \textbf{$k$ n'est pas bijective}.
 
-  La restriction de $k$ à $\ii{[}{1}{+\infty}{[}$ est l'application $h$ de l'application 3 : \textbf{elle est bijective} de $\ii{[}{1}{+\infty}{[}$ vers $\ii{[}{-1}{+\infty}{[}$.
+  La restriction de $k$ à $\ii{[}{1}{+\infty}{[}$ est l'application $h$ de l'application 4 : \textbf{elle est bijective} de $\ii{[}{1}{+\infty}{[}$ vers $\ii{[}{-1}{+\infty}{[}$.
 \end{enumerate}
 \end{document}
