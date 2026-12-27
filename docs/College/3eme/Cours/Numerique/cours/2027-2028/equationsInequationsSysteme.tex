@@ -1,0 +1,890 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Systèmes d'équations}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Équations et systèmes d'équations à deux inconnues}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 12 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Vérifier qu'un couple est solution ou non d'une équation du premier degré à deux inconnues. \hfill (I.A)
+    \item Résoudre graphiquement dans $\R^2$ une équation du premier degré à deux inconnues. \hfill (I.B)
+    \item Résoudre dans $\R^2$ un système de deux équations par substitution. \hfill (II.B)
+    \item Résoudre dans $\R^2$ un système de deux équations par addition. \hfill (II.C)
+    \item Résoudre dans $\R^2$ un système de deux équations par comparaison. \hfill (II.D)
+    \item Résoudre graphiquement dans $\R^2$ un système de deux équations. \hfill (III.A)
+    \item Reconnaître la position relative des droites dont les équations interviennent dans le système. \hfill (III.B)
+    \item Résoudre des problèmes en utilisant un système de deux équations. \hfill (IV)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. ÉQUATION À DEUX INCONNUES
+%=========================================================
+\partie{I}{Équation du premier degré à deux inconnues}
+\souspartie{A}{Vérifier qu'un couple est solution}
+
+\begin{activite}{1) Activité}
+Au marché, Awa achète $x$ mangues à $100$ F l'une et $y$ oranges à $50$ F l'une. Elle dépense $500$ F.
+\begin{enumerate}
+    \item Écris une égalité qui traduit cette situation, puis montre qu'elle s'écrit $2x + y = 10$.
+    \item Awa a-t-elle pu acheter $4$ mangues et $2$ oranges ? $2$ mangues et $4$ oranges ?
+    \item Trouve une autre possibilité.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item La dépense est $100x + 50y = 500$. En divisant les deux membres par $50$, on obtient $2x + y = 10$.
+    \item Pour $x = 4$ et $y = 2$ : $2 \times 4 + 2 = 10$, donc c'est possible.\\
+    Pour $x = 2$ et $y = 4$ : $2 \times 2 + 4 = 8 \neq 10$, donc ce n'est pas possible.
+    \item Par exemple, $3$ mangues et $4$ oranges, car $2 \times 3 + 4 = 10$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définitions]
+\begin{itemize}
+    \item Une \mot{équation du premier degré à deux inconnues} $x$ et $y$ est une équation qui peut s'écrire $ax + by = c$, où $a$, $b$ et $c$ sont des réels donnés, $a$ et $b$ n'étant pas tous les deux nuls.
+    \item Un couple $(x_0\,;\,y_0)$ est \mot{solution} de cette équation si l'égalité $ax_0 + by_0 = c$ est vraie.
+    \item $\R^2$ est l'ensemble de tous les couples de réels.
+\end{itemize}
+\textbf{Attention à l'ordre :} dans un couple, le premier nombre est toujours la valeur de $x$ et le second celle de $y$. Ainsi $(4\,;\,2) \neq (2\,;\,4)$.
+\end{retenir}
+
+\begin{retenir}[Méthode : vérifier un couple]
+On remplace $x$ par le premier nombre et $y$ par le second dans l'équation. Si l'égalité est vraie, le couple est solution ; sinon, il ne l'est pas.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Parmi les couples $(2\,;\,1)$, $(1\,;\,2)$, $(0\,;\,-2)$ et $\left(\frac{4}{3}\,;\,0\right)$, lesquels sont solutions de $3x - 2y = 4$ ?
+    \item Détermine le réel $y$ pour que le couple $(3\,;\,y)$ soit solution de $2x + 5y = 1$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On calcule $3x - 2y$ pour chaque couple :
+    \begin{itemize}
+        \item $(2\,;\,1)$ : $3 \times 2 - 2 \times 1 = 4$. Ce couple est \textbf{solution}.
+        \item $(1\,;\,2)$ : $3 \times 1 - 2 \times 2 = -1 \neq 4$. Ce couple \textbf{n'est pas solution}.
+        \item $(0\,;\,-2)$ : $3 \times 0 - 2 \times (-2) = 4$. Ce couple est \textbf{solution}.
+        \item $\left(\frac{4}{3}\,;\,0\right)$ : $3 \times \frac{4}{3} - 2 \times 0 = 4$. Ce couple est \textbf{solution}.
+    \end{itemize}
+    \item On remplace $x$ par $3$ :
+    \[
+    \begin{aligned}
+    2 \times 3 + 5y = 1 &\iff 5y = 1 - 6 \\
+      &\iff 5y = -5 \\
+      &\iff y = \mathbf{-1}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+\souspartie{B}{Résolution graphique}
+
+\begin{activite}{1) Activité}
+On considère l'équation $(E)$ : $2x - y = 1$.
+\begin{enumerate}
+    \item Exprime $y$ en fonction de $x$.
+    \item Recopie et complète le tableau, puis place les points de coordonnées $(x\,;\,y)$ dans un repère orthonormé.
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}c|c|c|c|c|}
+    \hline
+    $x$ & $-1$ & $0$ & $1$ & $2$ \\ \hline
+    $y$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\ \hline
+    \end{tabular}
+    \end{center}
+    \item Que remarques-tu pour ces points ? Combien l'équation $(E)$ a-t-elle de solutions ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $2x - y = 1 \iff -y = 1 - 2x \iff y = 2x - 1$.
+    \needspace{19\baselineskip}
+    \item Tableau et graphique :
+    \begin{center}
+    \begin{tabular}{|>{\bfseries}c|c|c|c|c|}
+    \hline
+    $x$ & $-1$ & $0$ & $1$ & $2$ \\ \hline
+    $y$ & $-3$ & $-1$ & $1$ & $3$ \\ \hline
+    \end{tabular}
+
+    \medskip
+    \begin{tikzpicture}
+    \begin{axis}[repere,xmin=-3.5,xmax=4.5,ymin=-3.7,ymax=4]
+    \addplot[droite,myblue,domain=-1.3:2.4] {2*x-1};
+    \addplot[only marks,mark=*,mark size=2.3pt,myred] coordinates {(-1,-3) (0,-1) (1,1) (2,3)};
+    \node[myblue,right] at (axis cs:2.3,3.4) {$(D)$ : $y=2x-1$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    \item Les points sont \textbf{alignés}. Chaque point de la droite donne une solution : l'équation $(E)$ a une \textbf{infinité de solutions}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+L'équation $ax + by = c$ a une \textbf{infinité de solutions}. Dans un repère du plan, ses solutions sont les coordonnées des points d'une \textbf{droite}, appelée droite d'équation $ax + by = c$.
+\begin{itemize}
+    \item Si $a = 0$, la droite est \textbf{parallèle à l'axe des abscisses} (exemple : $y = 2$).
+    \item Si $b = 0$, la droite est \textbf{parallèle à l'axe des ordonnées} (exemple : $x = 3$).
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[Méthode : résoudre graphiquement $ax+by=c$]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On cherche \textbf{deux couples} solutions : on choisit une valeur de $x$ (souvent $0$) et on calcule $y$, puis on recommence.
+    \item On place les deux points dans le repère et on trace la droite. Un troisième point permet de vérifier.
+    \item On conclut : les solutions sont les coordonnées de tous les points de cette droite.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Résous graphiquement, dans un même repère, chacune des équations suivantes :
+    \[
+    (D_1) : x + 2y = 4 \quad ; \quad (D_2) : x - y = -1 \quad ; \quad (D_3) : 2x = 6
+    \]
+    \item Lis sur le graphique si le couple $(2\,;\,1)$ est solution de la première équation. Vérifie par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item Deux points pour chaque droite :
+    \begin{itemize}
+        \item $(D_1)$ : si $x = 0$, alors $2y = 4$ et $y = 2$ ; si $x = 4$, alors $2y = 0$ et $y = 0$. Points $(0\,;\,2)$ et $(4\,;\,0)$.
+        \item $(D_2)$ : si $x = 0$, alors $y = 1$ ; si $x = 2$, alors $y = 3$. Points $(0\,;\,1)$ et $(2\,;\,3)$.
+        \item $(D_3)$ : $2x = 6 \iff x = 3$. C'est la droite parallèle à l'axe des ordonnées qui passe par $(3\,;\,0)$.
+    \end{itemize}
+    \needspace{15\baselineskip}
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[repere,xmin=-3.5,xmax=6.5,ymin=-2.7,ymax=5]
+    \addplot[droite,myblue,domain=-3:6.2] {2-x/2};
+    \addplot[droite,myred,domain=-3:3.6] {x+1};
+    \addplot[droite,mygreen] coordinates {(3,-2.5) (3,4.7)};
+    \addplot[only marks,mark=*,mark size=2.2pt,myblue] coordinates {(0,2) (4,0)};
+    \addplot[only marks,mark=*,mark size=2.2pt,myred] coordinates {(0,1) (2,3)};
+    \addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(3,0)};
+    \node[myblue,right] at (axis cs:6.2,-1.1) {$(D_1)$};
+    \node[myred,right] at (axis cs:-2.8,-2.2) {$(D_2)$};
+    \node[mygreen,right] at (axis cs:3,-2.2) {$(D_3)$};
+    \addplot[only marks,mark=*,mark size=2.2pt,black] coordinates {(2,1)};
+    \node[below left] at (axis cs:2,1) {$A$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    Les solutions de chaque équation sont les coordonnées des points de la droite correspondante.
+    \item Le point $A(2\,;\,1)$ est sur $(D_1)$ : le couple $(2\,;\,1)$ est solution. \textit{Vérification :} $2 + 2 \times 1 = 4$.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    II. SYSTÈMES
+%=========================================================
+\partie{II}{Systèmes de deux équations à deux inconnues}
+\souspartie{A}{Définition}
+
+\begin{activite}{1) Activité}
+On cherche deux nombres $x$ et $y$ dont la somme est $5$ et la différence $x - y$ est $1$.
+\begin{enumerate}
+    \item Écris les deux équations que doivent vérifier $x$ et $y$.
+    \item Le couple $(4\,;\,1)$ convient-il ? Et le couple $(3\,;\,2)$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $x + y = 5$ \quad et \quad $x - y = 1$.
+    \item $(4\,;\,1)$ : $4 + 1 = 5$, mais $4 - 1 = 3 \neq 1$. Il ne convient pas.\\
+    $(3\,;\,2)$ : $3 + 2 = 5$ et $3 - 2 = 1$. Il convient, car il vérifie les \textbf{deux} équations.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Définitions]
+\begin{itemize}
+    \item Un \mot{système} de deux équations du premier degré à deux inconnues s'écrit :
+    \[
+    \begin{cases} ax + by = c \\ a'x + b'y = c' \end{cases}
+    \]
+    \item Un couple est \mot{solution du système} s'il est solution des \textbf{deux équations à la fois}.
+    \item \mot{Résoudre} le système dans $\R^2$, c'est trouver tous les couples solutions.
+\end{itemize}
+\end{retenir}
+
+\souspartie{B}{Résolution par substitution}
+
+\begin{activite}{1) Activité}
+On veut résoudre le système $\begin{cases} 2x + y = 7 & (1) \\ 3x + 2y = 12 & (2) \end{cases}$
+\begin{enumerate}
+    \item Dans l'équation $(1)$, exprime $y$ en fonction de $x$.
+    \item Remplace $y$ par cette expression dans l'équation $(2)$ et trouve $x$.
+    \item Calcule $y$, vérifie, puis donne la solution du système.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $2x + y = 7 \iff y = 7 - 2x$.
+    \item On remplace $y$ par $7 - 2x$ dans $(2)$ :
+    \[
+    \begin{aligned}
+    3x + 2(7 - 2x) = 12 &\iff 3x + 14 - 4x = 12 \\
+      &\iff -x = -2 \\
+      &\iff x = 2
+    \end{aligned}
+    \]
+    \item $y = 7 - 2 \times 2 = 3$.\\
+    \textit{Vérification :} $2 \times 2 + 3 = 7$ et $3 \times 2 + 2 \times 3 = 12$. Donc $S = \mathbf{\{(2\,;\,3)\}}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode par substitution]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item Dans une des équations, on exprime une inconnue en fonction de l'autre.
+    \item On \textbf{remplace} cette inconnue par son expression dans \textbf{l'autre} équation, et on la résout.
+    \item On calcule la seconde inconnue, on vérifie, puis on écrit $S$.
+\end{enumerate}
+\textit{Conseil :} on choisit l'inconnue dont le coefficient est $1$ ou $-1$, pour éviter les fractions.
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Résous dans $\R^2$ par substitution :
+\[
+\text{a) } \begin{cases} x - 3y = 1 \\ 2x + y = 9 \end{cases}
+\qquad\qquad
+\text{b) } \begin{cases} 4x + y = 2 \\ 3x + 2y = -1 \end{cases}
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+a) La première équation donne $x = 1 + 3y$. On remplace dans la seconde :
+\[
+\begin{aligned}
+2(1 + 3y) + y = 9 &\iff 2 + 6y + y = 9 \\
+  &\iff 7y = 7 \\
+  &\iff y = 1
+\end{aligned}
+\]
+Alors $x = 1 + 3 \times 1 = 4$. \textit{Vérification :} $4 - 3 = 1$ et $8 + 1 = 9$. Donc $S = \mathbf{\{(4\,;\,1)\}}$.
+
+\medskip
+b) La première équation donne $y = 2 - 4x$. On remplace dans la seconde :
+\[
+\begin{aligned}
+3x + 2(2 - 4x) = -1 &\iff 3x + 4 - 8x = -1 \\
+  &\iff -5x = -5 \\
+  &\iff x = 1
+\end{aligned}
+\]
+Alors $y = 2 - 4 \times 1 = -2$. \textit{Vérification :} $4 - 2 = 2$ et $3 - 4 = -1$. Donc $S = \mathbf{\{(1\,;\,-2)\}}$.
+\end{correction}
+
+\souspartie{C}{Résolution par addition (ou combinaison)}
+
+\begin{activite}{1) Activité}
+On considère le système $\begin{cases} 3x + 2y = 13 & (1) \\ 5x - 2y = 11 & (2) \end{cases}$
+\begin{enumerate}
+    \item Que remarques-tu pour les coefficients de $y$ ?
+    \item Additionne membre à membre les deux équations. Quelle inconnue disparaît ? Trouve $x$.
+    \item Calcule $y$ et donne la solution du système.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Les coefficients de $y$ sont $2$ et $-2$ : ils sont \textbf{opposés}.
+    \item L'inconnue $y$ disparaît :
+    \[
+    \begin{aligned}
+    (3x + 2y) + (5x - 2y) = 13 + 11 &\iff 8x = 24 \\
+      &\iff x = 3
+    \end{aligned}
+    \]
+    \item On remplace $x$ par $3$ dans $(1)$ :
+    \[
+    \begin{aligned}
+    3 \times 3 + 2y = 13 &\iff 2y = 4 \\
+      &\iff y = 2
+    \end{aligned}
+    \]
+    \textit{Vérification :} $9 + 4 = 13$ et $15 - 4 = 11$. Donc $S = \mathbf{\{(3\,;\,2)\}}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode par addition]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On multiplie les équations par des nombres bien choisis pour que les coefficients d'une inconnue deviennent \textbf{opposés}.
+    \item On \textbf{additionne} les deux équations membre à membre : cette inconnue disparaît.
+    \item On résout l'équation obtenue, puis on calcule l'autre inconnue. On vérifie et on écrit $S$.
+\end{enumerate}
+\end{retenir}
+
+\begin{exemple}{Exemple}
+Résolvons $\begin{cases} 2x + 3y = 12 \\ 5x + 2y = 19 \end{cases}$ en éliminant $x$. On multiplie la première équation par $5$ et la seconde par $-2$ :
+\[
+\begin{cases} 2x + 3y = 12 & (\times 5) \\ 5x + 2y = 19 & (\times (-2)) \end{cases}
+\iff
+\begin{cases} 10x + 15y = 60 \\ -10x - 4y = -38 \end{cases}
+\]
+En additionnant : $11y = 22$, donc $y = 2$. On remplace dans la première équation :
+\[
+\begin{aligned}
+2x + 3 \times 2 = 12 &\iff 2x = 6 \\
+  &\iff x = 3
+\end{aligned}
+\]
+\textit{Vérification :} $6 + 6 = 12$ et $15 + 4 = 19$. Donc $S = \mathbf{\{(3\,;\,2)\}}$.
+\end{exemple}
+
+\begin{exercice}{3) Exercice d'application}
+Résous dans $\R^2$ par addition :
+\[
+\text{a) } \begin{cases} 4x + 3y = 5 \\ 2x - 3y = 7 \end{cases}
+\qquad\qquad
+\text{b) } \begin{cases} 3x + 4y = 10 \\ 2x + 5y = 9 \end{cases}
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+a) Les coefficients de $y$ sont déjà opposés. En additionnant : $6x = 12$, donc $x = 2$. On remplace dans la première équation :
+\[
+\begin{aligned}
+4 \times 2 + 3y = 5 &\iff 3y = -3 \\
+  &\iff y = -1
+\end{aligned}
+\]
+\textit{Vérification :} $8 - 3 = 5$ et $4 + 3 = 7$. Donc $S = \mathbf{\{(2\,;\,-1)\}}$.
+
+\needspace{12\baselineskip}
+\medskip
+b) On élimine $x$ :
+\[
+\begin{cases} 3x + 4y = 10 & (\times 2) \\ 2x + 5y = 9 & (\times (-3)) \end{cases}
+\iff
+\begin{cases} 6x + 8y = 20 \\ -6x - 15y = -27 \end{cases}
+\]
+En additionnant : $-7y = -7$, donc $y = 1$. On remplace dans la première équation :
+\[
+\begin{aligned}
+3x + 4 \times 1 = 10 &\iff 3x = 6 \\
+  &\iff x = 2
+\end{aligned}
+\]
+\textit{Vérification :} $6 + 4 = 10$ et $4 + 5 = 9$. Donc $S = \mathbf{\{(2\,;\,1)\}}$.
+\end{correction}
+
+\souspartie{D}{Résolution par comparaison}
+
+\begin{activite}{1) Activité}
+On considère le système $\begin{cases} y = 2x - 3 \\ y = -x + 6 \end{cases}$
+\begin{enumerate}
+    \item Les deux expressions sont égales au même nombre $y$. Quelle équation peut-on écrire avec la seule inconnue $x$ ?
+    \item Résous cette équation, puis calcule $y$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $2x - 3 = -x + 6$.
+    \item \textit{Résolution :}
+    \[
+    \begin{aligned}
+    2x - 3 = -x + 6 &\iff 3x = 9 \\
+      &\iff x = 3
+    \end{aligned}
+    \]
+    Alors $y = 2 \times 3 - 3 = 3$. \textit{Vérification :} $-3 + 6 = 3$. Donc $S = \mathbf{\{(3\,;\,3)\}}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode par comparaison]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On exprime \textbf{la même inconnue} en fonction de l'autre dans les \textbf{deux} équations.
+    \item On écrit que les deux expressions obtenues sont \textbf{égales}, et on résout.
+    \item On calcule la seconde inconnue, on vérifie, puis on écrit $S$.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+Résous dans $\R^2$ par comparaison :
+\[
+\text{a) } \begin{cases} 3x + y = 10 \\ x - y = -2 \end{cases}
+\qquad\qquad
+\text{b) } \begin{cases} x + 2y = 8 \\ x - 3y = -7 \end{cases}
+\]
+\end{exercice}
+
+\begin{correction}{Correction}
+a) On exprime $y$ dans les deux équations : $\begin{cases} y = 10 - 3x \\ y = x + 2 \end{cases}$ \quad On compare :
+\[
+\begin{aligned}
+10 - 3x = x + 2 &\iff -4x = -8 \\
+  &\iff x = 2
+\end{aligned}
+\]
+Alors $y = 2 + 2 = 4$. \textit{Vérification :} $6 + 4 = 10$ et $2 - 4 = -2$. Donc $S = \mathbf{\{(2\,;\,4)\}}$.
+
+\medskip
+b) On exprime $x$ dans les deux équations : $\begin{cases} x = 8 - 2y \\ x = 3y - 7 \end{cases}$ \quad On compare :
+\[
+\begin{aligned}
+8 - 2y = 3y - 7 &\iff -5y = -15 \\
+  &\iff y = 3
+\end{aligned}
+\]
+Alors $x = 8 - 2 \times 3 = 2$. \textit{Vérification :} $2 + 6 = 8$ et $2 - 9 = -7$. Donc $S = \mathbf{\{(2\,;\,3)\}}$.
+\end{correction}
+
+\begin{retenir}[Quelle méthode choisir ?]
+\begin{itemize}
+    \item \textbf{Substitution :} une inconnue a pour coefficient $1$ ou $-1$.
+    \item \textbf{Addition :} les coefficients d'une inconnue sont opposés, ou aucun coefficient n'est égal à $1$ ou $-1$.
+    \item \textbf{Comparaison :} la même inconnue est facile à isoler dans les deux équations.
+\end{itemize}
+Les trois méthodes donnent toujours le même résultat.
+\end{retenir}
+
+%=========================================================
+%    III. RÉSOLUTION GRAPHIQUE ET POSITION RELATIVE
+%=========================================================
+\needspace{24\baselineskip}
+\partie{III}{Résolution graphique et position relative de deux droites}
+\souspartie{A}{Résolution graphique d'un système}
+
+\begin{activite}{1) Activité}
+On considère le système $\begin{cases} x + y = 4 \\ 2x - y = -1 \end{cases}$
+\begin{enumerate}
+    \item Dans un même repère orthonormé, trace la droite $(D_1)$ d'équation $x + y = 4$ et la droite $(D_2)$ d'équation $2x - y = -1$.
+    \item Lis les coordonnées de leur point d'intersection $I$.
+    \item Vérifie que ce couple est solution du système.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $(D_1)$ passe par $(0\,;\,4)$ et $(4\,;\,0)$. \quad $(D_2)$ passe par $(0\,;\,1)$ et $(-1\,;\,-1)$.
+    \needspace{15\baselineskip}
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[repere,xmin=-3.5,xmax=6,ymin=-2.5,ymax=5.6]
+    \addplot[droite,myblue,domain=-1:5.7] {4-x};
+    \addplot[droite,myred,domain=-1.6:2.1] {2*x+1};
+    \addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,4) (4,0)};
+    \addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(0,1) (-1,-1)};
+    \draw[dashed,mygreen,thick] (axis cs:1,0) -- (axis cs:1,3) -- (axis cs:0,3);
+    \addplot[only marks,mark=*,mark size=2.8pt,mygreen] coordinates {(1,3)};
+    \node[mygreen,right] at (axis cs:1.15,3.1) {$I(1\,;\,3)$};
+    \node[myblue,right] at (axis cs:5.6,-1.6) {$(D_1)$};
+    \node[myred,left] at (axis cs:-1.6,-2.1) {$(D_2)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    \item Les deux droites se coupent au point $I(1\,;\,3)$.
+    \item $1 + 3 = 4$ et $2 \times 1 - 3 = -1$ : le couple $(1\,;\,3)$ est solution. Donc $S = \mathbf{\{(1\,;\,3)\}}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On trace, dans un même repère, les droites qui correspondent aux deux équations.
+    \item Les solutions du système sont les coordonnées des \textbf{points communs} aux deux droites.
+    \item On vérifie par le calcul, car une lecture sur un graphique peut être approximative.
+\end{enumerate}
+\end{retenir}
+
+\souspartie{B}{Position relative des droites et nombre de solutions}
+
+\begin{activite}{1) Activité}
+Écris chaque équation sous la forme $y = mx + p$, puis compare les coefficients directeurs $m$ et les ordonnées à l'origine $p$ :
+\[
+(S_1) \begin{cases} x + y = 4 \\ 2x - y = -1 \end{cases}
+\qquad
+(S_2) \begin{cases} 2x - y = 1 \\ 4x - 2y = -6 \end{cases}
+\qquad
+(S_3) \begin{cases} x + y = 3 \\ 2x + 2y = 6 \end{cases}
+\]
+Que peut-on dire des deux droites dans chaque cas ? Combien le système a-t-il de solutions ?
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{itemize}
+    \item $(S_1)$ : $y = -x + 4$ et $y = 2x + 1$. Les coefficients directeurs sont différents : les droites sont \textbf{sécantes}. Il y a une seule solution.
+    \item $(S_2)$ : $y = 2x - 1$ et $y = 2x + 3$. Même coefficient directeur, ordonnées à l'origine différentes : les droites sont \textbf{strictement parallèles}. Il n'y a pas de solution.
+    \item $(S_3)$ : $y = -x + 3$ et $y = -x + 3$. C'est la même équation : les droites sont \textbf{confondues}. Il y a une infinité de solutions.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,petit,title={$(S_1)$ : sécantes}]
+\addplot[droite,myblue,domain=-1:5] {4-x};
+\addplot[droite,myred,domain=-1.4:1.9] {2*x+1};
+\addplot[only marks,mark=*,mark size=2.2pt,mygreen] coordinates {(1,3)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[repere,petit,title={$(S_2)$ : parallèles}]
+\addplot[droite,myblue,domain=-0.4:2.8] {2*x-1};
+\addplot[droite,myred,domain=-1.8:0.9] {2*x+3};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[repere,petit,title={$(S_3)$ : confondues}]
+\addplot[myblue,line width=3.2pt,domain=-1.7:4.6,samples=2] {3-x};
+\addplot[myred!60!white,line width=1.2pt,dashed,domain=-1.7:4.6,samples=2] {3-x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\needspace{14\baselineskip}
+\begin{retenir}[2) Propriété]
+Soient deux droites d'équations $y = mx + p$ et $y = m'x + p'$ :
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline\tete
+\textbf{Comparaison} & \textbf{Position} & \textbf{Points communs} & \textbf{Solutions} \\ \hline
+$m \neq m'$ & sécantes & un seul & un seul couple \\ \hline
+$m = m'$ et $p \neq p'$ & strictement parallèles & aucun & $S = \varnothing$ \\ \hline
+$m = m'$ et $p = p'$ & confondues & tous & une infinité \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Sans isoler $y$ :} pour $\begin{cases} ax + by = c \\ a'x + b'y = c' \end{cases}$, on compare les produits $a \times b'$ et $a' \times b$.
+\begin{itemize}
+    \item Si $ab' \neq a'b$, les droites sont \textbf{sécantes}.
+    \item Si $ab' = a'b$, elles sont \textbf{parallèles} : on regarde alors si elles sont confondues, en testant si un point de l'une est aussi sur l'autre.
+\end{itemize}
+\end{retenir}
+
+\begin{exercice}{3) Exercice d'application}
+\begin{enumerate}
+    \item Sans résoudre les systèmes, donne la position relative des deux droites et le nombre de solutions :
+    \[
+    \text{a) } \begin{cases} 3x - y = 2 \\ 6x - 2y = 5 \end{cases}
+    \qquad
+    \text{b) } \begin{cases} x + 3y = 1 \\ 2x - y = 4 \end{cases}
+    \qquad
+    \text{c) } \begin{cases} 2x - 4y = 6 \\ x - 2y = 3 \end{cases}
+    \]
+    \item Résous graphiquement le système $\begin{cases} x + 2y = 4 \\ x - y = 1 \end{cases}$, puis retrouve le résultat par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item On compare $ab'$ et $a'b$ :
+    \begin{itemize}
+        \item a) $3 \times (-2) = -6$ et $6 \times (-1) = -6$ : les droites sont parallèles. Le point $(0\,;\,-2)$ est sur la première ; or $6 \times 0 - 2 \times (-2) = 4 \neq 5$, donc il n'est pas sur la seconde. Les droites sont \textbf{strictement parallèles} : $S = \varnothing$.
+        \item b) $1 \times (-1) = -1$ et $2 \times 3 = 6$ : les produits sont différents. Les droites sont \textbf{sécantes} : le système a un seul couple solution.
+        \item c) $2 \times (-2) = -4$ et $1 \times (-4) = -4$ : les droites sont parallèles. Le point $(3\,;\,0)$ est sur les deux droites, car $2 \times 3 - 0 = 6$ et $3 - 0 = 3$. Elles sont \textbf{confondues} : le système a une infinité de solutions.
+    \end{itemize}
+    \needspace{16\baselineskip}
+    \item $x + 2y = 4$ : droite $(D_1)$ passant par $(0\,;\,2)$ et $(4\,;\,0)$.\\
+    $x - y = 1$ : droite $(D_2)$ passant par $(0\,;\,-1)$ et $(3\,;\,2)$.
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[repere,xmin=-2.5,xmax=6,ymin=-2.6,ymax=4]
+    \addplot[droite,myblue,domain=-2:5.8] {2-x/2};
+    \addplot[droite,myred,domain=-1.3:4.6] {x-1};
+    \addplot[only marks,mark=*,mark size=2pt,myblue] coordinates {(0,2) (4,0)};
+    \addplot[only marks,mark=*,mark size=2pt,myred] coordinates {(0,-1) (3,2)};
+    \draw[dashed,mygreen,thick] (axis cs:2,0) -- (axis cs:2,1) -- (axis cs:0,1);
+    \addplot[only marks,mark=*,mark size=2.8pt,mygreen] coordinates {(2,1)};
+    \node[mygreen,above] at (axis cs:2,1.2) {$I(2\,;\,1)$};
+    \node[myblue] at (axis cs:-1.6,3.4) {$(D_1)$};
+    \node[myred,right] at (axis cs:4.4,3.1) {$(D_2)$};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+    On lit $I(2\,;\,1)$, donc $S = \mathbf{\{(2\,;\,1)\}}$.
+
+    \textit{Par le calcul (substitution) :} la seconde équation donne $x = 1 + y$.
+    \[
+    \begin{aligned}
+    (1 + y) + 2y = 4 &\iff 3y = 3 \\
+      &\iff y = 1
+    \end{aligned}
+    \]
+    Alors $x = 1 + 1 = 2$. On retrouve le couple $(2\,;\,1)$.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    IV. PROBLÈMES
+%=========================================================
+\partie{IV}{Problèmes et systèmes d'équations}
+
+\begin{activite}{1) Activité}
+À la boutique, Moussa achète $2$ cahiers et $3$ stylos pour $1\,150$ F. Fatou achète $4$ cahiers et $1$ stylo identiques pour $1\,550$ F. Quel est le prix d'un cahier et celui d'un stylo ?
+\begin{enumerate}
+    \item Que faut-il chercher ? Choisis les inconnues.
+    \item Écris un système qui traduit les deux achats, puis résous-le.
+    \item Réponds à la question.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Soit $x$ le prix d'un cahier et $y$ le prix d'un stylo, en francs.
+    \item Le système est $\begin{cases} 2x + 3y = 1\,150 \\ 4x + y = 1\,550 \end{cases}$ \quad La seconde équation donne $y = 1\,550 - 4x$, d'où :
+    \[
+    \begin{aligned}
+    2x + 3(1\,550 - 4x) = 1\,150 &\iff 2x + 4\,650 - 12x = 1\,150 \\
+      &\iff -10x = -3\,500 \\
+      &\iff x = 350
+    \end{aligned}
+    \]
+    Alors $y = 1\,550 - 4 \times 350 = 150$.
+    \item \textit{Vérification :} $2 \times 350 + 3 \times 150 = 1\,150$ et $4 \times 350 + 150 = 1\,550$.\\
+    Un cahier coûte $\mathbf{350}$ \textbf{F} et un stylo coûte $\mathbf{150}$ \textbf{F}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Méthode : résoudre un problème]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item \textbf{Choix des inconnues :} on précise ce que représentent $x$ et $y$, avec leur unité.
+    \item \textbf{Mise en système :} on traduit chaque information par une équation.
+    \item \textbf{Résolution} avec la méthode la plus simple.
+    \item \textbf{Vérification et conclusion :} on contrôle avec l'énoncé et on répond par une phrase.
+\end{enumerate}
+\end{retenir}
+
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Dans un enclos, il y a des poules et des moutons. On compte $30$ têtes et $84$ pattes. Combien y a-t-il de poules et de moutons ?
+
+\smallskip
+\textbf{Exercice 2 :} Pour un match, on a vendu $200$ billets : $1\,000$ F pour un adulte et $500$ F pour un élève. La recette est $130\,000$ F. Combien d'adultes et combien d'élèves ont acheté un billet ?
+
+\smallskip
+\textbf{Exercice 3 :} Un jardin rectangulaire a un périmètre de $56$ m. Sa longueur mesure $8$ m de plus que sa largeur. Calcule ses dimensions, puis son aire.
+
+\smallskip
+\textbf{Exercice 4 :} La somme des âges d'un père et de sa fille est $50$ ans. Dans $5$ ans, l'âge du père sera le triple de l'âge de sa fille. Quel est l'âge actuel de chacun ?
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :} Soit $x$ le nombre de poules ($2$ pattes) et $y$ le nombre de moutons ($4$ pattes).
+\[
+\begin{cases} x + y = 30 \\ 2x + 4y = 84 \end{cases}
+\iff
+\begin{cases} -2x - 2y = -60 \\ 2x + 4y = 84 \end{cases}
+\]
+En additionnant : $2y = 24$, donc $y = 12$, et $x = 30 - 12 = 18$.
+
+\textit{Vérification :} $18 + 12 = 30$ et $2 \times 18 + 4 \times 12 = 84$. Il y a $\mathbf{18}$ \textbf{poules} et $\mathbf{12}$ \textbf{moutons}.
+
+\medskip
+\textbf{Exercice 2 :} Soit $x$ le nombre d'adultes et $y$ le nombre d'élèves.
+\[
+\begin{cases} x + y = 200 \\ 1\,000x + 500y = 130\,000 \end{cases}
+\iff
+\begin{cases} y = 200 - x \\ 2x + y = 260 \end{cases}
+\]
+On remplace $y$ dans la seconde équation :
+\[
+\begin{aligned}
+2x + 200 - x = 260 &\iff x = 60
+\end{aligned}
+\]
+Alors $y = 200 - 60 = 140$. \textit{Vérification :} $60\,000 + 70\,000 = 130\,000$.
+
+$\mathbf{60}$ \textbf{adultes} et $\mathbf{140}$ \textbf{élèves} ont acheté un billet.
+
+\needspace{8\baselineskip}
+\medskip
+\textbf{Exercice 3 :} Soit $x$ la longueur et $y$ la largeur, en mètres.
+\[
+\begin{cases} 2(x + y) = 56 \\ x = y + 8 \end{cases}
+\iff
+\begin{cases} x + y = 28 \\ x - y = 8 \end{cases}
+\]
+En additionnant : $2x = 36$, donc $x = 18$, et $y = 28 - 18 = 10$.
+
+La longueur est $\mathbf{18}$ \textbf{m}, la largeur $\mathbf{10}$ \textbf{m} et l'aire $18 \times 10 = \mathbf{180}\ \text{m}^2$.
+
+\needspace{12\baselineskip}
+\medskip
+\textbf{Exercice 4 :} Soit $x$ l'âge du père et $y$ l'âge de la fille aujourd'hui. Dans $5$ ans, ils auront $x + 5$ et $y + 5$ ans.
+\[
+\begin{cases} x + y = 50 \\ x + 5 = 3(y + 5) \end{cases}
+\iff
+\begin{cases} x = 50 - y \\ x = 3y + 10 \end{cases}
+\]
+On compare les deux expressions de $x$ :
+\[
+\begin{aligned}
+50 - y = 3y + 10 &\iff -4y = -40 \\
+  &\iff y = 10
+\end{aligned}
+\]
+Alors $x = 50 - 10 = 40$. \textit{Vérification :} dans $5$ ans, $45 = 3 \times 15$.
+
+Le père a $\mathbf{40}$ \textbf{ans} et sa fille a $\mathbf{10}$ \textbf{ans}.
+\end{correction}
+
+\end{document}
