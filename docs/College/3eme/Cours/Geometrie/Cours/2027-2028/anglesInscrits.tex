@@ -1,0 +1,624 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,angles}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Figures de géométrie : droites parallèles et points
+\tikzset{para/.style={thick,myred}}
+\newcommand{\points}[1]{\foreach \p in {#1} {\draw[thick,fill=white] (\p) circle (1.6pt);}}
+
+% Degrés, arc de cercle, cercle de centre O et de rayon 2
+\newcommand{\D}{^\circ}
+\newcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\cercle}{\coordinate (O) at (0,0); \draw[thick] (O) circle (2);}
+\tikzset{arc/.style={line width=2.6pt,myred}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Angles inscrits}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\begin{document}
+
+% En-tête
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\LARGE\bfseries Angles inscrits}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill
+\textbf{Durée :} 7 heures \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+%=========================================================
+%    [AJOUT] Objectifs du programme
+%=========================================================
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Objectifs : à la fin de la leçon, l'élève doit être capable de :}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+    \item Identifier un angle au centre, un angle inscrit, un arc intercepté. \hfill (I)
+    \item Reconnaître un angle au centre et un angle inscrit qui interceptent le même arc. \hfill (I)
+    \item Restituer la relation entre l'angle au centre et l'angle inscrit interceptant le même arc. \hfill (II, III)
+\end{enumerate}
+\end{tcolorbox}
+
+%=========================================================
+%    I. VOCABULAIRE
+%=========================================================
+\partie{I}{Angle au centre, angle inscrit, arc intercepté}
+
+\needspace{16\baselineskip}
+\begin{activite}{1) Activité}
+\begin{minipage}{0.58\linewidth}
+$(\mathcal{C})$ est un cercle de centre $O$. $A$, $B$ et $M$ sont trois points de ce cercle.
+\begin{enumerate}
+    \item Où se trouve le sommet de l'angle $\widehat{AOB}$ ? Et celui de l'angle $\widehat{AMB}$ ?
+    \item Les points $A$ et $B$ partagent le cercle en deux arcs. Lequel est à l'intérieur de l'angle $\widehat{AMB}$ ? Et de l'angle $\widehat{AOB}$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+    \cercle \coordinate (A) at (210:2); \coordinate (B) at (320:2); \coordinate (M) at (80:2);
+    \draw[thick,myblue] (A) -- (O) -- (B); \draw[thick,mygreen] (A) -- (M) -- (B);
+    \pic[draw=myblue,thick,fill=myblue!15,angle radius=5mm] {angle=A--O--B}; \pic[draw=mygreen,thick,fill=mygreen!15,angle radius=7mm] {angle=A--M--B};
+    \points{A,B,M,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (M) {$M$}; \node[above left] at (O) {$O$}; \node at (140:2.35) {$(\mathcal{C})$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item Le sommet de $\widehat{AOB}$ est le \textbf{centre} du cercle. Le sommet de $\widehat{AMB}$ est un point \textbf{du cercle}.
+    \item C'est l'arc $\wideparen{AB}$ qui \textbf{ne contient pas} $M$. C'est le même arc pour les deux angles. On dit que ces angles \textbf{interceptent} l'arc $\wideparen{AB}$.
+\end{enumerate}
+\end{correction}
+
+\needspace{20\baselineskip}
+\begin{retenir}[2) Définitions]
+\begin{itemize}
+    \item Un \mot{angle au centre} est un angle dont le sommet est le \textbf{centre} du cercle.
+    \item Un \mot{angle inscrit} est un angle dont le sommet est \textbf{sur} le cercle et dont les côtés recoupent le cercle.
+    \item L'\mot{arc intercepté} par un angle est l'arc de cercle situé \textbf{à l'intérieur} de cet angle.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}
+    \cercle \coordinate (A) at (215:2); \coordinate (B) at (325:2);
+    \draw[arc] (215:2) arc (215:325:2); \draw[thick,myblue] (A) -- (O) -- (B);
+    \pic[draw=myblue,thick,fill=myblue!15,angle radius=5mm] {angle=A--O--B};
+    \points{A,B,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (O) {$O$}; \node[font=\small] at (0,-2.75) {Angle au centre $\widehat{AOB}$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+    \cercle \coordinate (A) at (215:2); \coordinate (B) at (325:2); \coordinate (M) at (110:2);
+    \draw[arc] (215:2) arc (215:325:2); \draw[thick,mygreen] (A) -- (M) -- (B);
+    \pic[draw=mygreen,thick,fill=mygreen!15,angle radius=6mm] {angle=A--M--B};
+    \points{A,B,M,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (M) {$M$}; \node[right] at (O) {$O$}; \node[font=\small] at (0,-2.75) {Angle inscrit $\widehat{AMB}$};
+\end{scope}
+\begin{scope}[xshift=13.2cm]
+    \cercle \coordinate (A) at (215:2); \coordinate (B) at (325:2); \coordinate (M) at (75:2);
+    \draw[arc] (215:2) arc (215:325:2); \draw[thick,myblue] (A) -- (O) -- (B); \draw[thick,mygreen] (A) -- (M) -- (B);
+    \points{A,B,M,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (M) {$M$}; \node[above left=-1pt] at (O) {$O$}; \node[font=\small] at (0,-2.75) {Même arc intercepté $\wideparen{AB}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+En rouge : l'arc intercepté $\wideparen{AB}$.
+\end{retenir}
+
+\begin{retenir}[Méthode : trouver l'arc intercepté]
+On part du sommet de l'angle et on suit ses deux côtés jusqu'au cercle : on obtient les extrémités de l'arc. Pour un angle inscrit, on prend l'arc qui \textbf{ne contient pas le sommet} de l'angle.
+\end{retenir}
+
+\needspace{24\baselineskip}
+\begin{exercice}{3) Exercices d'application}
+\textbf{Exercice 1 :} Pour chaque angle marqué, dis s'il s'agit d'un angle au centre, d'un angle inscrit ou d'aucun des deux. Nomme l'arc intercepté quand il s'agit d'un angle au centre ou d'un angle inscrit.
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+\begin{scope}
+    \cercle \coordinate (E) at (190:2); \coordinate (F) at (280:2); \coordinate (P) at (50:2);
+    \draw[thick] (E) -- (P) -- (F); \pic[draw=myred,thick,fill=myred!15,angle radius=5mm] {angle=E--P--F};
+    \points{E,F,P,O} \node[left] at (E) {$E$}; \node[below] at (F) {$F$}; \node[above right] at (P) {$P$}; \node[above left=-1pt] at (O) {$O$}; \node at (0,-3.2) {Figure 1};
+\end{scope}
+\begin{scope}[xshift=6.3cm]
+    \cercle \coordinate (E) at (20:2); \coordinate (F) at (120:2);
+    \draw[thick] (E) -- (O) -- (F); \pic[draw=myred,thick,fill=myred!15,angle radius=4mm] {angle=E--O--F};
+    \points{E,F,O} \node[right] at (E) {$G$}; \node[above] at (F) {$H$}; \node[below] at (O) {$O$}; \node at (0,-3.2) {Figure 2};
+\end{scope}
+\begin{scope}[xshift=12.6cm]
+    \cercle \coordinate (E) at (200:2); \coordinate (F) at (300:2); \coordinate (P) at (0.7,0.9);
+    \draw[thick] (E) -- (P) -- (F); \pic[draw=myred,thick,fill=myred!15,angle radius=4mm] {angle=E--P--F};
+    \points{E,F,P,O} \node[left] at (E) {$R$}; \node[below right] at (F) {$S$}; \node[above] at (P) {$T$}; \node[left] at (O) {$O$}; \node at (0,-3.2) {Figure 3};
+\end{scope}
+\begin{scope}[xshift=18.9cm]
+    \cercle \coordinate (E) at (235:2); \coordinate (F) at (305:2); \coordinate (P) at (0,3.1);
+    \draw[thick] (E) -- (P) -- (F); \pic[draw=myred,thick,fill=myred!15,angle radius=6mm] {angle=E--P--F};
+    \points{E,F,P,O} \node[below left] at (E) {$K$}; \node[below right] at (F) {$L$}; \node[right] at (P) {$N$}; \node[below] at (O) {$O$}; \node at (0,-3.2) {Figure 4};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\smallskip
+\begin{minipage}{0.6\linewidth}
+\textbf{Exercice 2 :} $A$, $B$, $C$ et $D$ sont quatre points du cercle de centre $O$.
+\begin{enumerate}
+    \item Quel est l'angle au centre qui intercepte le petit arc $\wideparen{AB}$ ?
+    \item Cite deux angles inscrits qui interceptent cet arc.
+    \item Quel arc l'angle $\widehat{BAC}$ intercepte-t-il ? Cite un autre angle inscrit qui intercepte le même arc.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \cercle \coordinate (A) at (200:2); \coordinate (B) at (270:2); \coordinate (C) at (10:2); \coordinate (D) at (100:2);
+    \draw[thick] (A) -- (C) -- (B) -- (D) -- (A) -- (B) (D) -- (C); \draw[thick,myblue] (A) -- (O) -- (B);
+    \points{A,B,C,D,O} \node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above] at (D) {$D$}; \node[above right=-1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\begin{itemize}
+    \item \textbf{Figure 1 :} le sommet $P$ est sur le cercle. $\widehat{EPF}$ est un \textbf{angle inscrit} qui intercepte l'arc $\wideparen{EF}$ ne contenant pas $P$.
+    \item \textbf{Figure 2 :} le sommet est le centre $O$. $\widehat{GOH}$ est un \textbf{angle au centre} qui intercepte le petit arc $\wideparen{GH}$.
+    \item \textbf{Figure 3 :} le sommet $T$ est à l'intérieur du cercle, mais ce n'est pas le centre. Ce n'est \textbf{aucun des deux}.
+    \item \textbf{Figure 4 :} le sommet $N$ est à l'extérieur du cercle. Ce n'est \textbf{aucun des deux}.
+\end{itemize}
+\textbf{Exercice 2 :}
+\begin{enumerate}
+    \item C'est l'angle $\widehat{AOB}$.
+    \item Ce sont les angles $\widehat{ACB}$ et $\widehat{ADB}$ : leurs sommets $C$ et $D$ sont sur le cercle et leurs côtés passent par $A$ et $B$.
+    \item $\widehat{BAC}$ intercepte l'arc $\wideparen{BC}$ qui ne contient pas $A$. L'angle $\widehat{BDC}$ intercepte le même arc.
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    II. RELATION
+%=========================================================
+\partie{II}{Relation entre l'angle au centre et l'angle inscrit}
+
+\begin{activite}{1) Activité}
+\begin{enumerate}
+    \item Trace un cercle de centre $O$ et de rayon $4$ cm. Place deux points $A$ et $B$ sur ce cercle tels que $\widehat{AOB} = 100\D$, puis un point $M$ sur le grand arc $\wideparen{AB}$.
+    \item Mesure l'angle $\widehat{AMB}$ avec le rapporteur.
+    \item Recommence avec $\widehat{AOB} = 60\D$, puis $\widehat{AOB} = 140\D$. Note les résultats dans un tableau. Que peux-tu conjecturer ?
+\end{enumerate}
+\end{activite}
+
+\needspace{13\baselineskip}
+\begin{correction}{Correction de l'activité}
+\begin{minipage}{0.58\linewidth}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|}
+\hline
+Angle au centre $\widehat{AOB}$ & $100\D$ & $60\D$ & $140\D$ \\ \hline
+Angle inscrit $\widehat{AMB}$ & $50\D$ & $30\D$ & $70\D$ \\ \hline
+\end{tabular}
+\end{center}
+\textbf{Conjecture :} la mesure de l'angle inscrit est la \textbf{moitié} de celle de l'angle au centre qui intercepte le même arc.
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+    \cercle \coordinate (A) at (220:2); \coordinate (B) at (320:2); \coordinate (M) at (75:2);
+    \draw[arc] (220:2) arc (220:320:2); \draw[thick,myblue] (A) -- (O) -- (B); \draw[thick,mygreen] (A) -- (M) -- (B);
+    \pic[draw=myblue,thick,fill=myblue!15,angle radius=4mm,pic text={\small $100\D$},angle eccentricity=1.9] {angle=A--O--B}; \pic[draw=mygreen,thick,fill=mygreen!15,angle radius=5mm,pic text={\small $50\D$},angle eccentricity=1.75] {angle=A--M--B};
+    \points{A,B,M,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (M) {$M$}; \node[above left=-1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{retenir}[2) Propriété]
+Dans un cercle de centre $O$, si un angle inscrit $\widehat{AMB}$ et un angle au centre $\widehat{AOB}$ interceptent le \textbf{même arc}, alors l'angle au centre mesure le \textbf{double} de l'angle inscrit :
+\[
+\widehat{AOB} = 2 \times \widehat{AMB}
+\qquad \text{ou} \qquad
+\widehat{AMB} = \dfrac{\widehat{AOB}}{2}
+\]
+\end{retenir}
+
+\needspace{17\baselineskip}
+\noindent \begin{minipage}{0.6\linewidth}
+\textbf{Démonstration} dans le cas où $O$ est sur le côté $[MB]$ :
+
+\smallskip
+$OA = OM$, donc le triangle $OAM$ est isocèle en $O$ : \quad $\widehat{OAM} = \widehat{OMA}$.
+
+\smallskip
+La somme des angles du triangle $OAM$ est $180\D$ :
+\[
+\begin{aligned}
+\widehat{AOM} &= 180\D - 2 \times \widehat{OMA}
+\end{aligned}
+\]
+Les points $M$, $O$ et $B$ sont alignés, donc :
+\[
+\begin{aligned}
+\widehat{AOB} &= 180\D - \widehat{AOM} \\
+  &= 180\D - (180\D - 2 \times \widehat{OMA}) \\
+  &= 2 \times \widehat{OMA} \\
+  &= 2 \times \widehat{AMB}
+\end{aligned}
+\]
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.15]
+    \cercle \coordinate (A) at (205:2); \coordinate (B) at (290:2); \coordinate (M) at (110:2);
+    \draw[thick] (M) -- (B); \draw[thick,mygreen] (M) -- (A); \draw[thick,myblue] (O) -- (A);
+    \pic[draw=mygreen,thick,fill=mygreen!15,angle radius=6mm] {angle=A--M--B}; \pic[draw=mygreen,thick,fill=mygreen!15,angle radius=6mm] {angle=O--A--M}; \pic[draw=myblue,thick,fill=myblue!15,angle radius=5mm] {angle=A--O--B};
+    \points{A,B,M,O} \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (M) {$M$}; \node[right] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\noindent Dans les autres cas, on trace le diamètre qui passe par $M$ et on applique ce résultat deux fois.
+
+\begin{retenir}[Remarque : angle inscrit obtus]
+Si l'angle inscrit est \textbf{obtus}, il intercepte le \textbf{grand arc} $\wideparen{AB}$. L'angle au centre correspondant est alors l'angle \textbf{rentrant} (plus grand que $180\D$), qui mesure $360\D - \widehat{AOB}$.
+\end{retenir}
+
+\needspace{18\baselineskip}
+\begin{exercice}{3) Exercice d'application}
+\begin{minipage}{0.6\linewidth}
+$A$, $B$, $M$ et $N$ sont des points d'un cercle de centre $O$. $M$ est sur le grand arc $\wideparen{AB}$ et $N$ est sur le petit arc $\wideparen{AB}$. Les questions sont indépendantes.
+\begin{enumerate}
+    \item On donne $\widehat{AOB} = 84\D$. Calcule $\widehat{AMB}$.
+    \item On donne $\widehat{AMB} = 37\D$. Calcule $\widehat{AOB}$.
+    \item On donne $\widehat{OAB} = 25\D$. Calcule $\widehat{AOB}$, puis $\widehat{AMB}$ et $\widehat{ANB}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.05]
+    \cercle \coordinate (A) at (205:2); \coordinate (B) at (335:2); \coordinate (M) at (100:2); \coordinate (N) at (285:2);
+    \draw[thick,myblue] (A) -- (O) -- (B); \draw[thick,mygreen] (A) -- (M) -- (B); \draw[thick,myorange] (A) -- (N) -- (B); \draw[dashed] (A) -- (B);
+    \points{A,B,M,N,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (M) {$M$}; \node[below] at (N) {$N$}; \node[above] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}{Correction}
+\begin{enumerate}
+    \item L'angle inscrit $\widehat{AMB}$ et l'angle au centre $\widehat{AOB}$ interceptent le même arc $\wideparen{AB}$ :
+    \[
+    \begin{aligned}
+    \widehat{AMB} &= \dfrac{\widehat{AOB}}{2} \\
+      &= \dfrac{84\D}{2} \\
+      &= \mathbf{42\D}
+    \end{aligned}
+    \]
+    \needspace{7\baselineskip}
+    \item Pour la même raison :
+    \[
+    \begin{aligned}
+    \widehat{AOB} &= 2 \times \widehat{AMB} \\
+      &= 2 \times 37\D \\
+      &= \mathbf{74\D}
+    \end{aligned}
+    \]
+    \needspace{12\baselineskip}
+    \item $OA = OB$, donc le triangle $OAB$ est isocèle en $O$ et $\widehat{OBA} = \widehat{OAB} = 25\D$ :
+    \[
+    \begin{aligned}
+    \widehat{AOB} &= 180\D - 2 \times 25\D \\
+      &= \mathbf{130\D}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \widehat{AMB} &= \dfrac{130\D}{2} \\
+      &= \mathbf{65\D}
+    \end{aligned}
+    \]
+    L'angle $\widehat{ANB}$ intercepte le \textbf{grand arc} $\wideparen{AB}$. L'angle au centre correspondant est l'angle rentrant :
+    \[
+    \begin{aligned}
+    \widehat{ANB} &= \dfrac{360\D - 130\D}{2} \\
+      &= \dfrac{230\D}{2} \\
+      &= \mathbf{115\D}
+    \end{aligned}
+    \]
+\end{enumerate}
+\end{correction}
+
+%=========================================================
+%    III. CONSÉQUENCES
+%=========================================================
+\partie{III}{Conséquences}
+
+\needspace{17\baselineskip}
+\begin{activite}{1) Activité}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+    \cercle \coordinate (A) at (215:2); \coordinate (B) at (325:2); \coordinate (M) at (120:2); \coordinate (N) at (50:2);
+    \draw[arc] (215:2) arc (215:325:2); \draw[thick,myblue] (A) -- (O) -- (B); \draw[thick,mygreen] (A) -- (M) -- (B); \draw[thick,myorange] (A) -- (N) -- (B);
+    \points{A,B,M,N,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above left] at (M) {$M$}; \node[above right] at (N) {$N$}; \node[below] at (O) {$O$}; \node at (0,-2.75) {Figure 1 : $\widehat{AOB} = 110\D$};
+\end{scope}
+\begin{scope}[xshift=7.5cm]
+    \cercle \coordinate (A) at (180:2); \coordinate (B) at (0:2); \coordinate (M) at (65:2);
+    \draw[thick,myblue] (A) -- (B); \draw[thick,mygreen] (A) -- (M) -- (B);
+    \points{A,B,M,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above right] at (M) {$M$}; \node[below] at (O) {$O$}; \node at (0,-2.75) {Figure 2 : $[AB]$ est un diamètre};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+    \item Sur la figure 1, calcule $\widehat{AMB}$ et $\widehat{ANB}$. Que remarques-tu ?
+    \item Sur la figure 2, combien mesure l'angle $\widehat{AOB}$ ? Déduis-en $\widehat{AMB}$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}{Correction de l'activité}
+\begin{enumerate}
+    \item $\widehat{AMB}$ et $\widehat{ANB}$ interceptent le même arc que l'angle au centre $\widehat{AOB}$. Donc $\widehat{AMB} = \dfrac{110\D}{2} = 55\D$ et $\widehat{ANB} = \dfrac{110\D}{2} = 55\D$. Ces angles sont \textbf{égaux}.
+    \item $[AB]$ est un diamètre, donc $\widehat{AOB}$ est un angle plat : $\widehat{AOB} = 180\D$. Donc $\widehat{AMB} = \dfrac{180\D}{2} = 90\D$ : c'est un \textbf{angle droit}.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[2) Propriétés]
+\begin{itemize}
+    \item Dans un cercle, deux \textbf{angles inscrits} qui interceptent le \textbf{même arc} ont la \textbf{même mesure}.
+    \item Si $[AB]$ est un \textbf{diamètre} d'un cercle et si $M$ est un point de ce cercle, distinct de $A$ et de $B$, alors l'angle $\widehat{AMB}$ est \textbf{droit}.
+\end{itemize}
+\end{retenir}
+
+\begin{retenir}[Méthode : calculer un angle dans un cercle]
+\begin{enumerate}[label=\textbf{\arabic*.}]
+    \item On repère le sommet de l'angle (sur le cercle ou au centre) et l'arc intercepté.
+    \item On cherche un angle connu qui intercepte \textbf{le même arc}.
+    \item On cite la propriété utilisée, puis on calcule. On peut aussi utiliser la somme des angles d'un triangle ou un triangle isocèle formé par deux rayons.
+\end{enumerate}
+\end{retenir}
+
+\needspace{26\baselineskip}
+\begin{exercice}{3) Exercices d'application}
+\begin{minipage}{0.6\linewidth}
+\textbf{Exercice 1 :} $A$, $B$, $C$ et $D$ sont quatre points d'un cercle de centre $O$, placés dans cet ordre. On donne $\widehat{ACB} = 35\D$ et $\widehat{BAC} = 50\D$.
+\begin{enumerate}
+    \item Calcule $\widehat{ADB}$ et $\widehat{AOB}$.
+    \item Calcule $\widehat{BDC}$ et $\widehat{BOC}$.
+    \item Calcule $\widehat{ABC}$ et $\widehat{ADC}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \cercle \coordinate (A) at (200:2); \coordinate (B) at (270:2); \coordinate (C) at (10:2); \coordinate (D) at (100:2);
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle (A) -- (C) (B) -- (D);
+    \pic[draw=myred,thick,angle radius=8mm,pic text={\scriptsize $35\D$},angle eccentricity=1.4] {angle=A--C--B}; \pic[draw=mygreen,thick,angle radius=6mm,pic text={\scriptsize $50\D$},angle eccentricity=1.5] {angle=B--A--C};
+    \points{A,B,C,D,O} \node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above] at (D) {$D$}; \node[above right=-1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\begin{minipage}{0.6\linewidth}
+\textbf{Exercice 2 :} $[AB]$ est un diamètre d'un cercle de centre $O$. $M$ est un point du cercle tel que $\widehat{MAB} = 32\D$.
+\begin{enumerate}
+    \item Quelle est la nature du triangle $AMB$ ? Calcule $\widehat{ABM}$.
+    \item Calcule $\widehat{MOB}$ et $\widehat{AOM}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \cercle \coordinate (A) at (180:2); \coordinate (B) at (0:2); \coordinate (M) at (64:2);
+    \draw[thick] (A) -- (B) -- (M) -- cycle; \draw[thick,myblue] (O) -- (M);
+    \pic[draw=myred,thick,angle radius=8mm,pic text={\scriptsize $32\D$},angle eccentricity=1.35] {angle=B--A--M};
+    \points{A,B,M,O} \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above right] at (M) {$M$}; \node[below] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\textbf{Exercice 3 :} $ABC$ est un triangle équilatéral dont les sommets sont sur un cercle de centre $O$. Calcule $\widehat{AOB}$, puis les angles du triangle $OAB$.
+\end{exercice}
+
+\begin{correction}{Correction}
+\textbf{Exercice 1 :}
+\begin{enumerate}
+    \item $\widehat{ADB}$ et $\widehat{ACB}$ sont des angles inscrits qui interceptent le même arc $\wideparen{AB}$, donc $\widehat{ADB} = \widehat{ACB} = \mathbf{35\D}$.
+
+    L'angle au centre $\widehat{AOB}$ intercepte aussi cet arc, donc $\widehat{AOB} = 2 \times 35\D = \mathbf{70\D}$.
+    \item $\widehat{BDC}$ et $\widehat{BAC}$ sont des angles inscrits qui interceptent le même arc $\wideparen{BC}$, donc $\widehat{BDC} = \widehat{BAC} = \mathbf{50\D}$.
+
+    L'angle au centre $\widehat{BOC}$ intercepte aussi cet arc, donc $\widehat{BOC} = 2 \times 50\D = \mathbf{100\D}$.
+    \needspace{8\baselineskip}
+    \item On utilise la somme des angles du triangle $ABC$ (à gauche). Pour $\widehat{ADC}$, on ajoute les deux angles adjacents déjà calculés (à droite) :
+    \[
+    \begin{aligned}
+    \widehat{ABC} &= 180\D - (\widehat{ACB} + \widehat{BAC}) \\
+      &= 180\D - (35\D + 50\D) \\
+      &= \mathbf{95\D}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \widehat{ADC} &= \widehat{ADB} + \widehat{BDC} \\
+      &= 35\D + 50\D \\
+      &= \mathbf{85\D}
+    \end{aligned}
+    \]
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\textbf{Exercice 2 :}
+\begin{enumerate}
+    \item $[AB]$ est un diamètre et $M$ est sur le cercle, donc le triangle $AMB$ est \textbf{rectangle en} $M$ :
+    \[
+    \begin{aligned}
+    \widehat{ABM} &= 180\D - (90\D + 32\D) \\
+      &= \mathbf{58\D}
+    \end{aligned}
+    \]
+    \item L'angle inscrit $\widehat{MAB}$ et l'angle au centre $\widehat{MOB}$ interceptent le même arc $\wideparen{MB}$, et $\widehat{AOB}$ est un angle plat :
+    \[
+    \begin{aligned}
+    \widehat{MOB} &= 2 \times \widehat{MAB} \\
+      &= 2 \times 32\D \\
+      &= \mathbf{64\D}
+    \end{aligned}
+    \qquad\qquad\qquad
+    \begin{aligned}
+    \widehat{AOM} &= 180\D - \widehat{MOB} \\
+      &= 180\D - 64\D \\
+      &= \mathbf{116\D}
+    \end{aligned}
+    \]
+    \textit{Vérification :} $\widehat{AOM} = 2 \times \widehat{ABM} = 2 \times 58\D = 116\D$.
+\end{enumerate}
+
+\needspace{11\baselineskip}
+\textbf{Exercice 3 :} Le triangle $ABC$ est équilatéral, donc $\widehat{ACB} = 60\D$. L'angle inscrit $\widehat{ACB}$ et l'angle au centre $\widehat{AOB}$ interceptent le même arc $\wideparen{AB}$, donc $\widehat{AOB} = 2 \times 60\D = \mathbf{120\D}$.
+
+$OA = OB$, donc le triangle $OAB$ est isocèle en $O$ :
+\[
+\begin{aligned}
+\widehat{OAB} = \widehat{OBA} &= \dfrac{180\D - 120\D}{2} \\
+  &= \mathbf{30\D}
+\end{aligned}
+\]
+\end{correction}
+
+\end{document}
