@@ -1,0 +1,932 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{propriete}[1][Propriété]{colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=#1}
+\newtcolorbox{methode}{colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{correction}
+\newcommand{\correction}{\par\needspace{4\baselineskip}\medskip\refstepcounter{correction}%
+  \textbf{\textcolor{mygreen}{Correction de l'exercice d'application \thecorrection~:}}\par}
+\newcommand{\correctionactivite}{\par\needspace{4\baselineskip}\medskip
+  \textbf{\textcolor{mygreen}{Correction de l'activité~:}}\par}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Étude de fonctions}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin du chapitre, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item montrer qu'un point est centre de symétrie d'une courbe ;
+  \item montrer qu'une droite est axe de symétrie d'une courbe ;
+  \item trouver l'équation d'une asymptote oblique lorsqu'elle existe ;
+  \item étudier et représenter une fonction.
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Ensemble de définition, limites, dérivée, tableau de variations.
+  \item Division d'un polynôme par \( x-a \) ; tracé d'une droite.
+\end{itemize}
+
+\section*{Durée}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Séance} & \textbf{Contenu (9 heures)} \\ \hline
+1 h & Activité ; fonctions paires et impaires \\ \hline
+1 h & Axe et centre de symétrie \\ \hline
+2 h & Asymptotes ; recherche d'une asymptote oblique \\ \hline
+1 h & Étude d'un polynôme \\ \hline
+2 h & Étude d'une fraction rationnelle \\ \hline
+1 h & Étude de \( \sqrt{ax+b} \) \\ \hline
+1 h & Exercices de renforcement \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Activité d'introduction}
+Soit \( f(x)=x^2-4x+5 \).
+\begin{enumerate}
+  \item Calculer \( f(0) \), \( f(1) \), \( f(2) \), \( f(3) \) et \( f(4) \).
+        Placer les points obtenus et tracer la courbe.
+  \item Quelle droite semble être un axe de symétrie de la courbe ?
+  \item Développer et réduire \( f(2+h) \) et \( f(2-h) \). Que remarque-t-on ?
+\end{enumerate}
+
+\correctionactivite
+\begin{enumerate}
+  \item \( f(0)=5 \) ; \( f(1)=2 \) ; \( f(2)=1 \) ; \( f(3)=2 \) ; \( f(4)=5 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-0.9,xmax=5,ymin=-0.7,ymax=6]
+  \addplot[courbe,domain=-0.2:4.2]{x^2-4*x+5};
+  \addplot[asym] coordinates {(2,-0.7)(2,6)};
+  \pt{0,5}{right}{}\pt{1,2}{left}{}\pt{2,1}{right}{}\pt{3,2}{right}{}\pt{4,5}{right}{}
+  \node[myred,right,font=\small] at (axis cs:2,5.5) {$x=2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+  \item La droite d'équation \( x=2 \) semble être un axe de symétrie.
+  \item On développe :
+\[
+\begin{aligned}
+f(2+h) &= (2+h)^2-4(2+h)+5\\
+       &= 4+4h+h^2-8-4h+5\\
+       &= h^2+1
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+f(2-h) &= (2-h)^2-4(2-h)+5\\
+       &= 4-4h+h^2-8+4h+5\\
+       &= h^2+1
+\end{aligned}
+\]
+        \( f(2+h)=f(2-h) \) : deux points situés à la même distance de la droite \( x=2 \), de part et
+        d'autre, ont la même ordonnée.
+\end{enumerate}
+
+%=========================================================
+\partie{I. Symétries d'une courbe}
+%=========================================================
+On note \( (C_f) \) la courbe de \( f \) dans un repère orthogonal.
+
+\souspartie{1. Fonction paire, fonction impaire}
+\begin{propriete}[Définitions]
+On suppose que, pour tout \( x\in D_f \), on a aussi \( -x\in D_f \).
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \( f \) est \textbf{paire} si \( f(-x)=f(x) \). L'axe des ordonnées est alors un axe de
+        symétrie de \( (C_f) \).
+  \item \( f \) est \textbf{impaire} si \( f(-x)=-f(x) \). L'origine \( O \) est alors un centre de
+        symétrie de \( (C_f) \).
+\end{itemize}
+\end{propriete}
+
+\exemple Les deux fonctions suivantes sont définies sur \( \R \).
+\begin{itemize}[label=$\bullet$]
+  \item \( f(x)=x^4-2x^2+1 \) : \( f(-x)=(-x)^4-2(-x)^2+1=x^4-2x^2+1=f(x) \). \( f \) est paire.
+  \item \( g(x)=\frac{2x}{x^2+1} \) : \( g(-x)=\frac{2(-x)}{(-x)^2+1}=-\frac{2x}{x^2+1}=-g(x) \).
+        \( g \) est impaire.
+\end{itemize}
+
+\souspartie{2. Axe de symétrie}
+\begin{propriete}
+La droite d'équation \( x=a \) est un \textbf{axe de symétrie} de \( (C_f) \) si, pour tout
+\( x\in D_f \) :
+\[ 2a-x\in D_f \qquad\text{et}\qquad f(2a-x)=f(x). \]
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On calcule \( 2a-x \) et on vérifie qu'il est dans \( D_f \).
+  \item On remplace \( x \) par \( 2a-x \) dans \( f(x) \), on développe et on réduit.
+  \item On retrouve \( f(x) \), puis on conclut.
+\end{enumerate}
+\end{methode}
+
+\exemple Soit \( f(x)=x^2-4x+5 \). Montrons que la droite \( x=2 \) est un axe de symétrie de
+\( (C_f) \).
+
+Ici \( a=2 \), donc \( 2a-x=4-x \). \( D_f=\R \), donc \( 4-x\in D_f \).
+\[
+\begin{aligned}
+f(4-x) &= (4-x)^2-4(4-x)+5\\
+       &= 16-8x+x^2-16+4x+5\\
+       &= x^2-4x+5\\
+       &= f(x)
+\end{aligned}
+\]
+Donc la droite \( x=2 \) est un axe de symétrie de \( (C_f) \).
+
+\souspartie{3. Centre de symétrie}
+\begin{propriete}
+Le point \( I(a\,;b) \) est un \textbf{centre de symétrie} de \( (C_f) \) si, pour tout
+\( x\in D_f \) :
+\[ 2a-x\in D_f \qquad\text{et}\qquad f(2a-x)+f(x)=2b. \]
+\end{propriete}
+
+\exemple Soit \( f(x)=\frac{2x+1}{x-1} \), avec \( D_f=\R\setminus\{1\} \). Montrons que
+\( I(1\,;2) \) est un centre de symétrie de \( (C_f) \).
+
+Ici \( a=1 \) et \( b=2 \), donc \( 2a-x=2-x \) et \( 2b=4 \). Si \( x\neq1 \), alors \( 2-x\neq1 \),
+donc \( 2-x\in D_f \).
+\[
+\begin{aligned}
+f(2-x) &= \frac{2(2-x)+1}{(2-x)-1}\\
+       &= \frac{5-2x}{1-x}\\
+       &= \frac{2x-5}{x-1}
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+f(2-x)+f(x) &= \frac{2x-5}{x-1}+\frac{2x+1}{x-1}\\
+            &= \frac{4x-4}{x-1}\\
+            &= \frac{4(x-1)}{x-1}\\
+            &= 4
+\end{aligned}
+\]
+Donc \( I(1\,;2) \) est un centre de symétrie de \( (C_f) \).
+
+\begin{attention}
+Pour un \textbf{axe}, on cherche \( f(x) \). Pour un \textbf{centre}, on fait la \textbf{somme}
+\( f(2a-x)+f(x) \) et on cherche \( 2b \).
+\end{attention}
+
+\exerciceapp
+\begin{enumerate}
+  \item Soit \( f(x)=-x^2+6x-5 \). Montrer que la droite \( x=3 \) est un axe de symétrie de
+        \( (C_f) \).
+  \item Soit \( g(x)=x^3-3x^2+2 \). Montrer que \( I(1\,;0) \) est un centre de symétrie de
+        \( (C_g) \). On donne \( (2-x)^3=8-12x+6x^2-x^3 \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( a=3 \), donc \( 2a-x=6-x \), qui appartient à \( D_f=\R \).
+\[
+\begin{aligned}
+f(6-x) &= -(6-x)^2+6(6-x)-5\\
+       &= -36+12x-x^2+36-6x-5\\
+       &= -x^2+6x-5\\
+       &= f(x)
+\end{aligned}
+\]
+        Donc la droite \( x=3 \) est un axe de symétrie de \( (C_f) \).
+  \item \( a=1 \) et \( b=0 \), donc \( 2a-x=2-x \), qui appartient à \( D_g=\R \), et \( 2b=0 \).
+\[
+\begin{aligned}
+g(2-x) &= (2-x)^3-3(2-x)^2+2\\
+       &= 8-12x+6x^2-x^3-12+12x-3x^2+2\\
+       &= -x^3+3x^2-2
+\end{aligned}
+\]
+        Donc \( g(2-x)+g(x)=-x^3+3x^2-2+x^3-3x^2+2=0 \). Le point \( I(1\,;0) \) est un centre de
+        symétrie de \( (C_g) \).
+\end{enumerate}
+
+%=========================================================
+\partie{II. Asymptotes}
+%=========================================================
+
+\souspartie{1. Asymptote verticale, asymptote horizontale}
+\begin{propriete}[Définitions]
+\begin{itemize}[label=$\bullet$]
+  \item Si la limite de \( f \) en un réel \( a \), à gauche ou à droite, est infinie, la droite
+        \( x=a \) est une \textbf{asymptote verticale}.
+  \item Si \( \limi{x\to\pinf}f(x)=L \) ou \( \limi{x\to\minf}f(x)=L \), avec \( L \) réel, la droite
+        \( y=L \) est une \textbf{asymptote horizontale}.
+\end{itemize}
+\end{propriete}
+
+\exemple Soit \( f(x)=\frac{3x+1}{x-2} \), avec \( x\neq2 \). En 2, le numérateur tend vers 7, qui
+est positif. Donc \( \limi{x\to2^-}f(x)=\minf \) et \( \limi{x\to2^+}f(x)=\pinf \) :
+la droite \( x=2 \) est une asymptote verticale.
+
+\exemple Soit \( f(x)=\frac{2x^2-1}{x^2+3} \).
+\( \limi{x\to\pinf}f(x)=\limi{x\to\pinf}\frac{2x^2}{x^2}=2 \) et, de même,
+\( \limi{x\to\minf}f(x)=2 \) : la droite \( y=2 \) est une asymptote horizontale en \( \pinf \) et en
+\( \minf \).
+
+\souspartie{2. Asymptote oblique}
+\begin{propriete}[Définition]
+La droite \( y=ax+b \), avec \( a\neq0 \), est une \textbf{asymptote oblique} à \( (C_f) \) en
+\( \pinf \) si
+\[ \limi{x\to\pinf}\big[f(x)-(ax+b)\big]=0. \]
+La définition est la même en \( \minf \).
+\end{propriete}
+
+\begin{methode}
+Une fraction rationnelle a une asymptote oblique lorsque le degré du numérateur est égal au degré du
+dénominateur \textbf{plus 1}. Pour la trouver :
+\begin{enumerate}[nosep]
+  \item on divise le numérateur par le dénominateur pour écrire
+        \( f(x)=ax+b+\frac{r}{D(x)} \), où \( r \) est le reste ;
+  \item on vérifie que \( \frac{r}{D(x)} \) tend vers 0 à l'infini ;
+  \item l'asymptote oblique est la droite \( y=ax+b \).
+\end{enumerate}
+\end{methode}
+
+\exemple Trouvons l'asymptote oblique de la courbe de \( f(x)=\frac{2x^2-3x+5}{x-1} \).
+
+\textbf{Par la division :}
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{rrr|l}
+2x^2 & -3x & +5 & x-1\\ \cline{4-4}
+-2x^2 & +2x & & 2x-1\\ \cline{1-2}
+0 & -x & +5 & \\
+ & x & -1 & \\ \cline{2-3}
+ & 0 & 4 &
+\end{array}
+\]
+Le quotient est \( 2x-1 \) et le reste est 4. Donc \( f(x)=2x-1+\frac{4}{x-1} \).
+
+On a \( f(x)-(2x-1)=\frac{4}{x-1} \), et cette expression tend vers 0 en \( \pinf \) et en \( \minf \).
+La droite \( y=2x-1 \) est donc une asymptote oblique en \( \pinf \) et en \( \minf \).
+
+\exemple Trouvons \( a \), \( b \) et \( c \) tels que
+\( f(x)=\frac{x^2-x+1}{x-1}=ax+b+\frac{c}{x-1} \), \textbf{par identification}.
+\[
+\begin{aligned}
+ax+b+\frac{c}{x-1} &= \frac{(ax+b)(x-1)+c}{x-1}\\
+                   &= \frac{ax^2+(b-a)x+(c-b)}{x-1}
+\end{aligned}
+\qquad\text{donc}\qquad
+\left\{
+\begin{aligned}
+a &= 1\\
+b-a &= -1\\
+c-b &= 1
+\end{aligned}
+\right.
+\qquad
+\left\{
+\begin{aligned}
+a &= 1\\
+b &= 0\\
+c &= 1
+\end{aligned}
+\right.
+\]
+Donc \( f(x)=x+\frac{1}{x-1} \). Comme \( \frac{1}{x-1} \) tend vers 0 à l'infini, la droite
+\( y=x \) est une asymptote oblique.
+
+\textbf{Remarque :} le signe de \( f(x)-(ax+b) \) donne la position de la courbe. S'il est positif, la
+courbe est au-dessus de l'asymptote ; s'il est négatif, elle est au-dessous.
+
+\exerciceapp Déterminer toutes les asymptotes de la courbe de chaque fonction :
+\begin{enumerate}
+  \item \( f(x)=\frac{4x-1}{2x+6} \)
+  \item \( g(x)=\frac{x^2+3x-1}{x+2} \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( 2x+6=0 \) donne \( x=-3 \), et le numérateur tend vers \( -13\neq0 \) : la limite en
+        \( -3 \) est infinie. La droite \( x=-3 \) est une asymptote verticale.
+
+        À l'infini, \( f(x) \) a la même limite que \( \frac{4x}{2x}=2 \) : la droite \( y=2 \) est une
+        asymptote horizontale.
+  \item \( x+2=0 \) donne \( x=-2 \), et le numérateur tend vers \( 4-6-1=-3\neq0 \).
+        La droite \( x=-2 \) est une asymptote verticale.
+
+        On divise \( x^2+3x-1 \) par \( x+2 \) :
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{rrr|l}
+x^2 & +3x & -1 & x+2\\ \cline{4-4}
+-x^2 & -2x & & x+1\\ \cline{1-2}
+0 & x & -1 & \\
+ & -x & -2 & \\ \cline{2-3}
+ & 0 & -3 &
+\end{array}
+\]
+        Donc \( g(x)=x+1-\frac{3}{x+2} \). Or \( \frac{3}{x+2} \) tend vers 0 à l'infini : la droite
+        \( y=x+1 \) est une asymptote oblique en \( \pinf \) et en \( \minf \).
+\end{enumerate}
+
+%=========================================================
+\partie{III. Étudier et représenter une fonction}
+%=========================================================
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item Déterminer \( D_f \).
+  \item Calculer les limites aux bornes de \( D_f \) et donner les asymptotes.
+  \item Calculer \( f'(x) \) et étudier son signe.
+  \item Dresser le tableau de variations.
+  \item Chercher les points utiles : intersections avec les axes, tableau de valeurs, symétrie.
+  \item Tracer les asymptotes, placer les points et les tangentes horizontales, puis tracer la courbe.
+\end{enumerate}
+\end{methode}
+
+\souspartie{1. Polynôme}
+\exemple Étudions \( f(x)=x^3-3x+2 \).
+
+\textbf{Ensemble de définition :} \( f \) est un polynôme, donc \( D_f=\R \).
+
+\textbf{Limites :} \( \limi{x\to\minf}f(x)=\limi{x\to\minf}x^3=\minf \) et
+\( \limi{x\to\pinf}f(x)=\limi{x\to\pinf}x^3=\pinf \).
+
+\textbf{Dérivée :} \( f'(x)=3x^2-3=3(x-1)(x+1) \), qui s'annule en \( -1 \) et en 1.
+\( f(-1)=4 \) et \( f(1)=0 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$-1$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$4$,-/$0$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points utiles :} \( f(0)=2 \) ; \( f(-2)=0 \) ; \( f(2)=4 \).
+
+\textbf{Symétrie :} pour le point \( I(0\,;2) \), on a
+\( f(-x)+f(x)=(-x^3+3x+2)+(x^3-3x+2)=4=2\times2 \). Donc \( I(0\,;2) \) est un centre de symétrie.
+
+\needspace{8cm}
+\textbf{Courbe :}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-3.2,xmax=3.4,ymin=-1.7,ymax=5.6]
+  \addplot[courbe,domain=-2.4:2.3]{x^3-3*x+2};
+  \addplot[tgte] coordinates {(-1.8,4)(-0.2,4)};
+  \addplot[tgte] coordinates {(0.3,0)(1.7,0)};
+  \pt{-1,4}{above}{}\pt{1,0}{below}{}\pt{0,2}{above right}{$I$}\pt{-2,0}{below}{}\pt{2,4}{right}{}
+  \node[myblue,font=\small] at (axis cs:2.75,5) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\exerciceapp Soit \( f(x)=x^3-3x^2+2 \).
+\begin{enumerate}
+  \item Étudier les limites de \( f \), puis ses variations.
+  \item Calculer \( f(-1) \), \( f(1) \) et \( f(3) \).
+  \item Tracer la courbe de \( f \). Quel est son centre de symétrie ?
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( D_f=\R \). \( \limi{x\to\minf}f(x)=\minf \) et \( \limi{x\to\pinf}f(x)=\pinf \).
+
+        \( f'(x)=3x^2-6x=3x(x-2) \), qui s'annule en 0 et en 2. \( f(0)=2 \) et \( f(2)=-2 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$0$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$2$,-/$-2$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+  \item \( f(-1)=-2 \) ; \( f(1)=0 \) ; \( f(3)=2 \).
+  \item D'après l'exercice d'application 1, le centre de symétrie est \( I(1\,;0) \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-2.2,xmax=4.4,ymin=-3.5,ymax=3.7]
+  \addplot[courbe,domain=-1.25:3.25]{x^3-3*x^2+2};
+  \addplot[tgte] coordinates {(-0.7,2)(0.7,2)};
+  \addplot[tgte] coordinates {(1.3,-2)(2.7,-2)};
+  \pt{0,2}{above right}{}\pt{2,-2}{below}{}\pt{1,0}{above right}{$I$}\pt{-1,-2}{left}{}\pt{3,2}{right}{}
+  \node[myblue,font=\small] at (axis cs:3.75,3) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\souspartie{2. Fraction rationnelle}
+\exemple Étudions \( f(x)=\frac{2x+1}{x-1} \).
+
+\textbf{Ensemble de définition :} \( D_f=\R\setminus\{1\} \).
+
+\textbf{Limites et asymptotes :} à l'infini, \( f(x) \) a la même limite que \( \frac{2x}{x}=2 \).
+En 1, le numérateur tend vers 3, donc \( \limi{x\to1^-}f(x)=\minf \) et
+\( \limi{x\to1^+}f(x)=\pinf \).
+Les droites \( x=1 \) et \( y=2 \) sont asymptotes à \( (C_f) \).
+
+\textbf{Dérivée :}
+\[
+\begin{aligned}
+f'(x) &= \frac{2(x-1)-(2x+1)}{(x-1)^2}\\
+      &= \frac{-3}{(x-1)^2}
+\end{aligned}
+\]
+Donc \( f'(x)<0 \) sur \( D_f \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3.4]{$x$/.7,$f'(x)$/.7,$f(x)$/1.8}{$-\infty$,$1$,$+\infty$}
+\tkzTabLine{,-,d,-,}
+\tkzTabVar{+/$2$,-D+/$-\infty$/$+\infty$,-/$2$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points utiles :} \( f(0)=-1 \) ; \( f\left(-\frac12\right)=0 \) ; \( f(-2)=1 \) ;
+\( f(2)=5 \) ; \( f(4)=3 \).
+
+\textbf{Symétrie :} \( I(1\,;2) \) est un centre de symétrie (exemple 3).
+
+\needspace{9.5cm}
+\textbf{Courbe :}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=0.72cm,y=0.72cm,xmin=-5.5,xmax=7.5,ymin=-4.5,ymax=8]
+  \addplot[courbe,domain=-5.4:0.54]{(2*x+1)/(x-1)};
+  \addplot[courbe,domain=1.5:7.3]{(2*x+1)/(x-1)};
+  \addplot[asym] coordinates {(1,-4.5)(1,8)};
+  \addplot[asym] coordinates {(-5.5,2)(7.5,2)};
+  \pt{1,2}{below right}{$I$}\pt{0,-1}{left}{}\pt{-2,1}{above}{}\pt{2,5}{right}{}\pt{4,3}{above}{}
+  \node[myred,font=\small] at (axis cs:1.75,-3.5) {$x=1$};
+  \node[myred,font=\small] at (axis cs:-4.7,2.5) {$y=2$};
+  \node[myblue,font=\small] at (axis cs:3,6) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\exemple Étudions \( g(x)=\frac{x^2-x+1}{x-1} \).
+
+\textbf{Ensemble de définition :} \( D_g=\R\setminus\{1\} \).
+
+\textbf{Limites et asymptotes :} d'après l'exemple 7, \( g(x)=x+\frac{1}{x-1} \).
+\begin{itemize}[label=$\bullet$]
+  \item \( \limi{x\to\minf}g(x)=\minf \) et \( \limi{x\to\pinf}g(x)=\pinf \) ; la droite \( y=x \) est
+        une asymptote oblique.
+  \item En 1, le numérateur tend vers 1 : \( \limi{x\to1^-}g(x)=\minf \) et
+        \( \limi{x\to1^+}g(x)=\pinf \). La droite \( x=1 \) est une asymptote verticale.
+\end{itemize}
+
+\textbf{Dérivée :}
+\[
+\begin{aligned}
+g'(x) &= 1-\frac{1}{(x-1)^2}\\
+      &= \frac{(x-1)^2-1}{(x-1)^2}\\
+      &= \frac{x(x-2)}{(x-1)^2}
+\end{aligned}
+\]
+\( g'(x) \) a le signe de \( x(x-2) \) et s'annule en 0 et en 2. \( g(0)=-1 \) et \( g(2)=3 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.8]{$x$/.7,$g'(x)$/.7,$g(x)$/1.8}{$-\infty$,$0$,$1$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,d,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$-1$,-D+/$-\infty$/$+\infty$,-/$3$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\textbf{Position :} \( g(x)-x=\frac{1}{x-1} \). La courbe est au-dessous de la droite \( y=x \) si
+\( x<1 \) et au-dessus si \( x>1 \).
+
+\needspace{9.5cm}
+\textbf{Courbe :}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=0.75cm,y=0.75cm,xmin=-4.5,xmax=6.5,ymin=-5.5,ymax=6.8]
+  \addplot[courbe,domain=-4.4:0.8]{x+1/(x-1)};
+  \addplot[courbe,domain=1.18:6.4]{x+1/(x-1)};
+  \addplot[asym] coordinates {(1,-5.5)(1,6.8)};
+  \addplot[asym] coordinates {(-4.5,-4.5)(6.5,6.5)};
+  \addplot[tgte] coordinates {(-0.7,-1)(0.7,-1)};
+  \addplot[tgte] coordinates {(1.3,3)(2.7,3)};
+  \pt{0,-1}{above left}{}\pt{2,3}{below}{}\pt{1,1}{below right}{$I$}
+  \node[myred,font=\small] at (axis cs:1.75,-4.5) {$x=1$};
+  \node[myred,font=\small] at (axis cs:5.4,3.6) {$y=x$};
+  \node[myblue,font=\small] at (axis cs:3.2,5.2) {$(C_g)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+Le centre de symétrie est \( I(1\,;1) \), le point d'intersection des deux asymptotes.
+
+\exerciceapp Soit \( f(x)=\frac{x^2+3x-1}{x+2} \). On rappelle que
+\( f(x)=x+1-\frac{3}{x+2} \) (exercice d'application 2).
+\begin{enumerate}
+  \item Déterminer \( D_f \), les limites de \( f \) et les asymptotes de sa courbe.
+  \item Calculer \( f'(x) \) et dresser le tableau de variations.
+  \item Calculer \( f(-5) \), \( f(-3) \), \( f(-1) \) et \( f(1) \), puis tracer la courbe.
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( D_f=\R\setminus\{-2\} \). \( \limi{x\to\minf}f(x)=\minf \) et
+        \( \limi{x\to\pinf}f(x)=\pinf \).
+
+        En \( -2 \), le numérateur tend vers \( -3<0 \) : \( \limi{x\to-2^-}f(x)=\pinf \) et
+        \( \limi{x\to-2^+}f(x)=\minf \).
+
+        Les asymptotes sont les droites \( x=-2 \) et \( y=x+1 \).
+  \item \( f'(x)=1+\frac{3}{(x+2)^2} \). C'est une somme de deux nombres positifs, donc
+        \( f'(x)>0 \) sur \( D_f \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3.4]{$x$/.7,$f'(x)$/.7,$f(x)$/1.8}{$-\infty$,$-2$,$+\infty$}
+\tkzTabLine{,+,d,+,}
+\tkzTabVar{-/$-\infty$,+D-/$+\infty$/$-\infty$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+  \item \( f(-5)=-3 \) ; \( f(-3)=1 \) ; \( f(-1)=-3 \) ; \( f(1)=1 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=0.72cm,y=0.72cm,xmin=-7.5,xmax=4.5,ymin=-6.5,ymax=5.5]
+  \addplot[courbe,domain=-7.4:-2.42]{x+1-3/(x+2)};
+  \addplot[courbe,domain=-1.5:4.4]{x+1-3/(x+2)};
+  \addplot[asym] coordinates {(-2,-6.5)(-2,5.5)};
+  \addplot[asym] coordinates {(-7.5,-6.5)(4.5,5.5)};
+  \pt{-5,-3}{left}{}\pt{-3,1}{left}{}\pt{-1,-3}{right}{}\pt{1,1}{below right}{}\pt{-2,-1}{below right}{$I$}
+  \node[myred,font=\small] at (axis cs:-2.95,-5.6) {$x=-2$};
+  \node[myred,font=\small] at (axis cs:1.25,4.5) {$y=x+1$};
+  \node[myblue,font=\small] at (axis cs:-3.8,3) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\souspartie{3. Fonction \( x\mapsto\sqrt{ax+b} \)}
+\exemple Étudions \( f(x)=\sqrt{2x-6} \).
+
+\textbf{Ensemble de définition :} \( 2x-6\geq0\Leftrightarrow x\geq3 \), donc
+\( D_f=\fo{3}{\pinf} \).
+
+\textbf{Limite :} \( \limi{x\to\pinf}(2x-6)=\pinf \), donc \( \limi{x\to\pinf}f(x)=\pinf \).
+De plus \( f(3)=0 \).
+
+\textbf{Dérivée :} \( f \) est dérivable sur \( \oo{3}{\pinf} \) et
+\( f'(x)=\frac{2}{2\sqrt{2x-6}}=\frac{1}{\sqrt{2x-6}} \). Donc \( f'(x)>0 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=4]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$3$,$+\infty$}
+\tkzTabLine{d,+,}
+\tkzTabVar{-/$0$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points utiles :} \( f(3{,}5)=1 \) ; \( f(5)=2 \) ; \( f(7{,}5)=3 \).
+
+\needspace{6cm}
+\textbf{Courbe :} au point \( (3\,;0) \), la courbe a une demi-tangente \textbf{verticale}.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-0.8,xmax=10.5,ymin=-0.8,ymax=4.4]
+  \addplot[courbe,domain=0:3.8,variable=\t]({(\t^2+6)/2},{\t});
+  \addplot[tgte] coordinates {(3,0)(3,1.4)};
+  \pt{3,0}{below}{}\pt{3.5,1}{right}{}\pt{5,2}{above}{}\pt{7.5,3}{above}{}
+  \node[myblue,font=\small] at (axis cs:9.3,2.9) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\exerciceapp Soit \( f(x)=\sqrt{6-3x} \).
+\begin{enumerate}
+  \item Déterminer \( D_f \).
+  \item Calculer la limite de \( f \) en \( \minf \).
+  \item Étudier les variations de \( f \).
+  \item Calculer \( f(-1) \), \( f\left(\frac23\right) \) et \( f\left(\frac53\right) \), puis tracer la
+        courbe.
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( 6-3x\geq0\Leftrightarrow -3x\geq-6\Leftrightarrow x\leq2 \), donc
+        \( D_f=\of{\minf}{2} \).
+  \item \( \limi{x\to\minf}(6-3x)=\pinf \), donc \( \limi{x\to\minf}f(x)=\pinf \). De plus
+        \( f(2)=0 \).
+  \item \( f \) est dérivable sur \( \oo{\minf}{2} \) et \( f'(x)=\frac{-3}{2\sqrt{6-3x}} \), donc
+        \( f'(x)<0 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=4]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$2$}
+\tkzTabLine{,-,d}
+\tkzTabVar{+/$+\infty$,-/$0$}
+\end{tikzpicture}
+\end{center}
+  \item \( f(-1)=3 \) ; \( f\left(\frac23\right)=2 \) ; \( f\left(\frac53\right)=1 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-5.5,xmax=3.6,ymin=-0.8,ymax=5.4]
+  \addplot[courbe,domain=0:4.65,variable=\t]({(6-\t^2)/3},{\t});
+  \addplot[tgte] coordinates {(2,0)(2,1.4)};
+  \pt{2,0}{below}{}\pt{-1,3}{above right}{}\pt{0.6667,2}{above right}{}\pt{1.6667,1}{left}{}
+  \node[myblue,font=\small] at (axis cs:-3.7,3.5) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+%=========================================================
+\partie{IV. Pour aller plus loin : branches paraboliques}
+%=========================================================
+\begin{propriete}[Définition]
+On suppose que \( f(x) \) a une limite infinie en \( \pinf \) ou en \( \minf \). On calcule la limite de
+\( \frac{f(x)}{x} \) :
+\begin{itemize}[label=$\bullet$,nosep]
+  \item si elle est \textbf{infinie}, la courbe a une branche parabolique de direction \( (Oy) \) ;
+  \item si elle est \textbf{nulle}, la courbe a une branche parabolique de direction \( (Ox) \).
+\end{itemize}
+\end{propriete}
+
+\exemple En \( \pinf \) :
+\begin{itemize}[label=$\bullet$]
+  \item \( f(x)=x^2-3x \) : \( \limi{x\to\pinf}\frac{f(x)}{x}=\limi{x\to\pinf}(x-3)=\pinf \).
+        La branche parabolique a pour direction \( (Oy) \).
+  \item \( g(x)=\sqrt x \) :
+        \( \limi{x\to\pinf}\frac{g(x)}{x}=\limi{x\to\pinf}\frac{1}{\sqrt x}=0 \).
+        La branche parabolique a pour direction \( (Ox) \).
+\end{itemize}
+
+\begin{bilan}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \textbf{Axe \( x=a \)} : on montre que \( f(2a-x)=f(x) \).
+  \item \textbf{Centre \( I(a\,;b) \)} : on montre que \( f(2a-x)+f(x)=2b \).
+  \item \textbf{Asymptote oblique} : on divise pour écrire \( f(x)=ax+b+\frac{r}{D(x)} \) ;
+        l'asymptote est \( y=ax+b \).
+  \item \textbf{Étude} : \( D_f \), limites et asymptotes, dérivée, tableau, points utiles, courbe.
+\end{itemize}
+\end{bilan}
+
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice
+\begin{enumerate}
+  \item Soit \( f(x)=x^2+2x-3 \). Montrer que la droite \( x=-1 \) est un axe de symétrie de
+        \( (C_f) \).
+  \item Soit \( g(x)=\frac{x-3}{x+1} \). Montrer que \( I(-1\,;1) \) est un centre de symétrie de
+        \( (C_g) \).
+\end{enumerate}
+
+\exercice Étudier et représenter la fonction \( f(x)=-x^3+3x+1 \). On calculera \( f(-2) \) et
+\( f(2) \).
+
+\exercice Soit \( f(x)=\frac{x^2-3x+6}{x-1} \).
+\begin{enumerate}
+  \item Déterminer \( D_f \) et les limites de \( f \) en 1, à gauche et à droite.
+  \item Trouver \( a \), \( b \) et \( c \) tels que \( f(x)=ax+b+\frac{c}{x-1} \). En déduire une
+        équation de l'asymptote oblique.
+  \item Montrer que \( f'(x)=\frac{(x+1)(x-3)}{(x-1)^2} \) et dresser le tableau de variations.
+  \item Montrer que \( I(1\,;-1) \) est un centre de symétrie de la courbe.
+  \item Tracer les asymptotes et la courbe.
+\end{enumerate}
+
+\exercice Étudier et représenter la fonction \( f(x)=\sqrt{x+4} \).
+
+%=========================================================
+% CORRIGÉ DES EXERCICES DE RENFORCEMENT : supprimer d'ici jusqu'à
+% \end{document} (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé des exercices de renforcement}}}
+\end{center}
+
+\souspartie{Exercice 1}
+\begin{enumerate}
+  \item \( a=-1 \), donc \( 2a-x=-2-x \), qui appartient à \( D_f=\R \).
+\[
+\begin{aligned}
+f(-2-x) &= (-2-x)^2+2(-2-x)-3\\
+        &= 4+4x+x^2-4-2x-3\\
+        &= x^2+2x-3\\
+        &= f(x)
+\end{aligned}
+\]
+        Donc la droite \( x=-1 \) est un axe de symétrie de \( (C_f) \).
+  \item \( a=-1 \) et \( b=1 \). Si \( x\neq-1 \), alors \( -2-x\neq-1 \).
+\[
+\begin{aligned}
+g(-2-x) &= \frac{(-2-x)-3}{(-2-x)+1}\\
+        &= \frac{-x-5}{-x-1}\\
+        &= \frac{x+5}{x+1}
+\end{aligned}
+\qquad\qquad
+\begin{aligned}
+g(-2-x)+g(x) &= \frac{x+5}{x+1}+\frac{x-3}{x+1}\\
+             &= \frac{2x+2}{x+1}\\
+             &= 2
+\end{aligned}
+\]
+        On a bien \( 2b=2 \) : \( I(-1\,;1) \) est un centre de symétrie de \( (C_g) \).
+\end{enumerate}
+
+\souspartie{Exercice 2}
+\( D_f=\R \). \( \limi{x\to\minf}f(x)=\limi{x\to\minf}(-x^3)=\pinf \) et
+\( \limi{x\to\pinf}f(x)=\limi{x\to\pinf}(-x^3)=\minf \).
+
+\( f'(x)=-3x^2+3=-3(x-1)(x+1) \), qui s'annule en \( -1 \) et en 1. \( f(-1)=-1 \) et \( f(1)=3 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$-1$,$1$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,}
+\tkzTabVar{+/$+\infty$,-/$-1$,+/$3$,-/$-\infty$}
+\end{tikzpicture}
+\end{center}
+Points utiles : \( f(-2)=3 \) ; \( f(0)=1 \) ; \( f(2)=-1 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-3.3,xmax=3.4,ymin=-2.7,ymax=4.7]
+  \addplot[courbe,domain=-2.25:2.25]{-x^3+3*x+1};
+  \addplot[tgte] coordinates {(-1.7,-1)(-0.3,-1)};
+  \addplot[tgte] coordinates {(0.3,3)(1.7,3)};
+  \pt{-1,-1}{below}{}\pt{1,3}{above}{}\pt{0,1}{right}{}\pt{-2,3}{left}{}\pt{2,-1}{right}{}
+  \node[myblue,font=\small] at (axis cs:-2.8,4) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\souspartie{Exercice 3}
+\begin{enumerate}
+  \item \( D_f=\R\setminus\{1\} \). En 1, le numérateur tend vers 4 :
+        \( \limi{x\to1^-}f(x)=\minf \) et \( \limi{x\to1^+}f(x)=\pinf \).
+  \item On identifie :
+\[
+\begin{aligned}
+ax+b+\frac{c}{x-1} &= \frac{(ax+b)(x-1)+c}{x-1}\\
+                   &= \frac{ax^2+(b-a)x+(c-b)}{x-1}
+\end{aligned}
+\qquad\text{donc}\qquad
+\left\{
+\begin{aligned}
+a &= 1\\
+b-a &= -3\\
+c-b &= 6
+\end{aligned}
+\right.
+\qquad
+\left\{
+\begin{aligned}
+a &= 1\\
+b &= -2\\
+c &= 4
+\end{aligned}
+\right.
+\]
+        Donc \( f(x)=x-2+\frac{4}{x-1} \). Comme \( \frac{4}{x-1} \) tend vers 0 à l'infini, la droite
+        \( y=x-2 \) est une asymptote oblique.
+  \item On dérive la nouvelle écriture de \( f(x) \) :
+\[
+\begin{aligned}
+f'(x) &= 1-\frac{4}{(x-1)^2}\\
+      &= \frac{(x-1)^2-2^2}{(x-1)^2}\\
+      &= \frac{(x-1+2)(x-1-2)}{(x-1)^2}\\
+      &= \frac{(x+1)(x-3)}{(x-1)^2}
+\end{aligned}
+\]
+        \( f(-1)=-5 \) et \( f(3)=3 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.8]{$x$/.7,$f'(x)$/.7,$f(x)$/1.8}{$-\infty$,$-1$,$1$,$3$,$+\infty$}
+\tkzTabLine{,+,z,-,d,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$-5$,-D+/$-\infty$/$+\infty$,-/$3$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+  \item Si \( x\neq1 \), alors \( 2-x\neq1 \), et :
+\[
+\begin{aligned}
+f(2-x)+f(x) &= (2-x)-2+\frac{4}{(2-x)-1}+x-2+\frac{4}{x-1}\\
+            &= -2+\frac{4}{1-x}+\frac{4}{x-1}\\
+            &= -2
+\end{aligned}
+\]
+        On a bien \( 2b=2\times(-1)=-2 \) : \( I(1\,;-1) \) est un centre de symétrie.
+  \needspace{10cm}\item Courbe :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,x=0.55cm,y=0.55cm,xmin=-6.5,xmax=8.8,ymin=-10.5,ymax=8.8,
+  xtick distance=2,ytick distance=2]
+  \addplot[courbe,domain=-6.4:0.55]{x-2+4/(x-1)};
+  \addplot[courbe,domain=1.44:8.7]{x-2+4/(x-1)};
+  \addplot[asym] coordinates {(1,-10.5)(1,8.8)};
+  \addplot[asym] coordinates {(-6.5,-8.5)(8.8,6.8)};
+  \addplot[tgte] coordinates {(-2.2,-5)(0.2,-5)};
+  \addplot[tgte] coordinates {(1.8,3)(4.2,3)};
+  \pt{-1,-5}{above}{}\pt{3,3}{below}{}\pt{1,-1}{right}{$I$}
+  \node[myred,font=\small] at (axis cs:2.3,-9) {$x=1$};
+  \node[myred,font=\small] at (axis cs:7.3,2.8) {$y=x-2$};
+  \node[myblue,font=\small] at (axis cs:3.6,6) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\souspartie{Exercice 4}
+\( x+4\geq0\Leftrightarrow x\geq-4 \), donc \( D_f=\fo{-4}{\pinf} \).
+\( f(-4)=0 \) et \( \limi{x\to\pinf}f(x)=\pinf \).
+
+\( f \) est dérivable sur \( \oo{-4}{\pinf} \) et \( f'(x)=\frac{1}{2\sqrt{x+4}} \), donc
+\( f'(x)>0 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=4]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-4$,$+\infty$}
+\tkzTabLine{d,+,}
+\tkzTabVar{-/$0$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+Points utiles : \( f(-3)=1 \) ; \( f(0)=2 \) ; \( f(5)=3 \).
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,xmin=-5,xmax=7,ymin=-0.8,ymax=4.3]
+  \addplot[courbe,domain=0:3.28,variable=\t]({\t^2-4},{\t});
+  \addplot[tgte] coordinates {(-4,0)(-4,1.4)};
+  \pt{-4,0}{below}{}\pt{-3,1}{right}{}\pt{0,2}{above left}{}\pt{5,3}{above}{}
+  \node[myblue,font=\small] at (axis cs:6.1,2.6) {$(C_f)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\end{document}
