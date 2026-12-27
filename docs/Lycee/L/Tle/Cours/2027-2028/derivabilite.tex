@@ -1,0 +1,702 @@
+\documentclass[12pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.3cm,bottom=1.7cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%================ TITRES =================================
+\newcommand{\partie}[1]{\section*{\color{myred}#1}}
+\newcommand{\souspartie}[1]{\subsection*{\color{myred}#1}}
+
+%================ ENCADRÉS ===============================
+\newtcolorbox{propriete}[1][Propriété]{colback=blue!4,colframe=myblue,
+  fonttitle=\bfseries,title=#1}
+\newtcolorbox{methode}{colback=green!4,colframe=mygreen,
+  fonttitle=\bfseries,title=Méthode}
+\newtcolorbox{attention}{colback=red!4,colframe=myred,
+  fonttitle=\bfseries,title=Attention}
+\newtcolorbox{bilan}{colback=gray!6,colframe=black!75,
+  fonttitle=\bfseries,title=Bilan}
+
+%================ COMPTEURS ==============================
+\newcounter{exemple}
+\newcommand{\exemple}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exemple}%
+  \textbf{\textcolor{myorange}{Exemple \theexemple~: }}\ignorespaces}
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myblue}{Exercice d'application \theexerciceapp~: }}\ignorespaces}
+\newcounter{correction}
+\newcommand{\correction}{\par\needspace{4\baselineskip}\medskip\refstepcounter{correction}%
+  \textbf{\textcolor{mygreen}{Correction de l'exercice d'application \thecorrection~:}}\par}
+\newcommand{\correctionactivite}{\par\needspace{4\baselineskip}\medskip
+  \textbf{\textcolor{mygreen}{Correction de l'activité~:}}\par}
+\newcounter{exercice}
+\newcommand{\exercice}{\par\needspace{4\baselineskip}\medskip\refstepcounter{exercice}%
+  \textbf{\textcolor{myblue}{Exercice \theexercice~: }}\ignorespaces}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+\begin{document}
+
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Dérivabilité}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\section*{Objectifs spécifiques}
+À la fin du chapitre, l'élève doit être capable de :
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item trouver l'ensemble de dérivabilité de \( f \), lorsque \( f(x) \) est de la forme
+        \( \frac{ax^2+bx+c}{dx^2+ex+f} \), \( \sqrt{ax+b} \) ou \( ax^3+bx^2+cx+d \) ;
+  \item trouver une équation de la tangente à une courbe en un point \( M_0 \) ;
+  \item montrer, à l'aide d'un tableau de variations, que \( f \) est une bijection.
+\end{itemize}
+
+\section*{Prérequis}
+\begin{itemize}[label=$\checkmark$,nosep]
+  \item Ensemble de définition, limites et continuité.
+  \item Signe d'un polynôme ; équation d'une droite \( y=mx+p \).
+\end{itemize}
+
+\section*{Durée}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|l|}
+\hline
+\textbf{Séance} & \textbf{Contenu (6 heures)} \\ \hline
+1 h & Activité ; nombre dérivé \\ \hline
+1 h & Calcul de dérivées ; ensemble de dérivabilité \\ \hline
+1 h & Équation de la tangente \\ \hline
+1 h & Sens de variation et extrémums \\ \hline
+1 h & Bijection \\ \hline
+1 h & Exercices de renforcement \\ \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{Activité d'introduction}
+Soit \( f(x)=x^2 \) et \( A(1\,;1) \) un point de sa courbe. Pour \( x\neq1 \), on note \( M \) le
+point de la courbe d'abscisse \( x \). Le coefficient directeur de la droite \( (AM) \) est
+\( \frac{f(x)-f(1)}{x-1} \).
+\begin{enumerate}
+  \item Calculer ce coefficient pour \( x=2 \), \( x=1{,}1 \) et \( x=1{,}01 \).
+  \item Montrer que, pour \( x\neq1 \), il est égal à \( x+1 \).
+  \item De quel nombre se rapproche-t-il quand \( M \) se rapproche de \( A \) ?
+\end{enumerate}
+
+\correctionactivite
+\begin{enumerate}
+  \item Pour \( x=2 \) : \( \frac{4-1}{2-1}=3 \). \quad
+        Pour \( x=1{,}1 \) : \( \frac{1{,}21-1}{0{,}1}=2{,}1 \). \quad
+        Pour \( x=1{,}01 \) : \( \frac{1{,}0201-1}{0{,}01}=2{,}01 \).
+  \item On factorise :
+\[
+\begin{aligned}
+\frac{x^2-1}{x-1} &= \frac{(x-1)(x+1)}{x-1}\\
+                  &= x+1
+\end{aligned}
+\]
+  \item \( \limi{x\to1}(x+1)=2 \) : il se rapproche de 2. Ce nombre est le
+        \textbf{nombre dérivé} de \( f \) en 1.
+\end{enumerate}
+
+%=========================================================
+\partie{I. Nombre dérivé}
+%=========================================================
+\begin{propriete}[Définition]
+Soit \( f \) une fonction définie sur un intervalle contenant \( x_0 \).
+On dit que \( f \) est \textbf{dérivable en \( x_0 \)} si la limite
+\[ \limi{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}
+   \qquad\text{ou}\qquad \limi{h\to0}\frac{f(x_0+h)-f(x_0)}{h} \]
+est un \textbf{nombre réel}. Ce réel est le \textbf{nombre dérivé} de \( f \) en \( x_0 \) ;
+on le note \( f'(x_0) \).
+\end{propriete}
+
+\textbf{Interprétation graphique :} quand \( M \) se rapproche de \( A \), la droite \( (AM) \)
+se rapproche de la \textbf{tangente} en \( A \). Le nombre \( f'(x_0) \) est le coefficient
+directeur de cette tangente.
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.95]
+  \draw[->] (-0.5,0) -- (5.2,0) node[below]{$x$}; \draw[->] (0,-0.5) -- (0,4.4) node[left]{$y$};
+  \draw[very thick,myblue] plot[domain=0:4.2,samples=60] (\x,{0.2*\x*\x+0.5}) node[above]{$\mathcal{C}_f$};
+  \draw[thick,myred] (0.2,0.02) -- (4.9,3.31) node[right]{tangente en $A$};
+  \draw[dashed,mygreen,thick] (0.4,-0.24) -- (4.4,4.16);
+  \node[mygreen] at (1.9,2.9) {droite $(AM)$};
+  \fill (1.75,1.1125) circle (2pt) node[below right]{$A$};
+  \fill (3.75,3.3125) circle (2pt) node[above left]{$M$};
+\end{tikzpicture}
+\end{center}
+
+\exemple Soit \( f(x)=x^2+3x-1 \). Étudions la dérivabilité de \( f \) en 1.
+
+On a \( f(1)=3 \). Pour \( h\neq0 \) :
+\[
+\begin{aligned}
+\frac{f(1+h)-f(1)}{h} &= \frac{(1+h)^2+3(1+h)-1-3}{h}\\
+  &= \frac{1+2h+h^2+3+3h-4}{h}\\
+  &= \frac{h^2+5h}{h}\\
+  &= h+5
+\end{aligned}
+\]
+\( \limi{h\to0}(h+5)=5 \), donc \( f \) est dérivable en 1 et \( f'(1)=5 \).
+
+\exerciceapp Soit \( f(x)=2x^2-x \).
+\begin{enumerate}
+  \item Calculer \( f(2) \), puis développer et réduire \( f(2+h) \).
+  \item Montrer que \( f \) est dérivable en 2 et donner \( f'(2) \).
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( f(2)=8-2=6 \) et :
+\[
+\begin{aligned}
+f(2+h) &= 2(2+h)^2-(2+h)\\
+       &= 2(4+4h+h^2)-2-h\\
+       &= 2h^2+7h+6
+\end{aligned}
+\]
+  \item Pour \( h\neq0 \) :
+\[
+\begin{aligned}
+\frac{f(2+h)-f(2)}{h} &= \frac{2h^2+7h}{h}\\
+                      &= 2h+7
+\end{aligned}
+\]
+        \( \limi{h\to0}(2h+7)=7 \), donc \( f \) est dérivable en 2 et \( f'(2)=7 \).
+\end{enumerate}
+
+%=========================================================
+\partie{II. Fonction dérivée et ensemble de dérivabilité}
+%=========================================================
+
+\souspartie{1. Calculer une dérivée}
+\begin{propriete}[Définition]
+Si \( f \) est dérivable en tout réel d'un intervalle \( I \), on dit que \( f \) est
+\textbf{dérivable sur \( I \)}. La fonction \( x\mapsto f'(x) \) est la \textbf{fonction dérivée}
+de \( f \).
+\end{propriete}
+
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}[t]{|c|c|}
+\hline
+\textbf{Fonction} \( f(x) \) & \textbf{Dérivée} \( f'(x) \) \\ \hline
+\( c \) (constante) & \( 0 \) \\ \hline
+\( ax+b \) & \( a \) \\ \hline
+\( x^n \) \ (\( n\geq1 \)) & \( nx^{n-1} \) \\ \hline
+\( \dfrac1x \) & \( -\dfrac{1}{x^2} \) \\[5pt] \hline
+\( \sqrt{x} \) & \( \dfrac{1}{2\sqrt{x}} \) \\[5pt] \hline
+\( \sqrt{ax+b} \) & \( \dfrac{a}{2\sqrt{ax+b}} \) \\[5pt] \hline
+\end{tabular}
+\qquad
+\begin{tabular}[t]{|c|c|}
+\hline
+\textbf{Opération} & \textbf{Dérivée} \\ \hline
+\( u+v \) & \( u'+v' \) \\ \hline
+\( k\,u \) \ (\( k \) réel) & \( k\,u' \) \\ \hline
+\( u\times v \) & \( u'v+uv' \) \\ \hline
+\( u^n \) \ (\( n\geq1 \)) & \( n\,u'\,u^{n-1} \) \\ \hline
+\( \dfrac1v \) & \( -\dfrac{v'}{v^2} \) \\[5pt] \hline
+\( \dfrac uv \) & \( \dfrac{u'v-uv'}{v^2} \) \\[5pt] \hline
+\end{tabular}
+\end{center}
+
+\exemple \( f(x)=2x^3-5x^2+x-4 \). On dérive chaque terme :
+\[
+\begin{aligned}
+f'(x) &= 2\times3x^2-5\times2x+1\\
+      &= 6x^2-10x+1
+\end{aligned}
+\]
+
+\exemple \( f(x)=\frac{x^2-3x+6}{x-1} \), avec \( x\neq1 \).
+On pose \( u(x)=x^2-3x+6 \) et \( v(x)=x-1 \). Alors \( u'(x)=2x-3 \) et \( v'(x)=1 \).
+\[
+\begin{aligned}
+f'(x) &= \frac{(2x-3)(x-1)-(x^2-3x+6)\times1}{(x-1)^2}\\
+      &= \frac{2x^2-5x+3-x^2+3x-6}{(x-1)^2}\\
+      &= \frac{x^2-2x-3}{(x-1)^2}
+\end{aligned}
+\]
+
+\souspartie{2. Ensemble de dérivabilité}
+\begin{methode}
+\begin{itemize}[label=$\bullet$]
+  \item \textbf{Polynôme} : dérivable sur \( \R \).
+  \item \textbf{Fraction rationnelle} : dérivable sur chaque intervalle de \( D_f \). On enlève les
+        valeurs interdites.
+  \item \textbf{Racine carrée} \( \sqrt{ax+b} \) : dérivable lorsque \( ax+b>0 \).
+        L'inégalité est \textbf{stricte}.
+\end{itemize}
+\end{methode}
+
+\begin{attention}
+\( \sqrt{ax+b} \) est \textbf{définie} et \textbf{continue} quand \( ax+b\geq0 \), mais elle n'est
+\textbf{dérivable} que si \( ax+b>0 \). Par exemple, pour \( f(x)=\sqrt x \) en 0 :
+\[ \limi{x\to0^+}\frac{\sqrt x-0}{x-0}=\limi{x\to0^+}\frac{1}{\sqrt x}=\pinf \]
+La limite n'est pas un réel, donc \( f \) n'est pas dérivable en 0.
+\end{attention}
+
+\exemple Ensembles de dérivabilité :
+\begin{itemize}[label=$\bullet$]
+  \item \( f(x)=2x^3-5x^2+x-4 \) est un polynôme : \( f \) est dérivable sur \( \R \).
+  \item \( g(x)=\frac{x^2-3x+6}{x-1} \) est une fraction rationnelle et 1 est la valeur interdite :
+        \( g \) est dérivable sur \( \oo{\minf}{1} \) et sur \( \oo{1}{\pinf} \).
+  \item \( h(x)=\sqrt{2x-6} \) : \( 2x-6>0\Leftrightarrow x>3 \). Donc \( h \) est dérivable sur
+        \( \oo{3}{\pinf} \), et
+        \( h'(x)=\frac{2}{2\sqrt{2x-6}}=\frac{1}{\sqrt{2x-6}} \).
+\end{itemize}
+
+\exerciceapp Déterminer l'ensemble de dérivabilité de chaque fonction, puis calculer sa dérivée :
+\begin{enumerate}
+  \item \( f(x)=x^3-3x^2+2 \)
+  \item \( g(x)=\frac{2x+1}{x^2-4} \)
+  \item \( h(x)=\sqrt{4x+8} \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( f \) est un polynôme : elle est dérivable sur \( \R \) et \( f'(x)=3x^2-6x \).
+  \item \( x^2-4=0 \) donne \( x=-2 \) ou \( x=2 \). La fraction rationnelle \( g \) est dérivable sur
+        \( \oo{\minf}{-2} \), sur \( \oo{-2}{2} \) et sur \( \oo{2}{\pinf} \).
+\[
+\begin{aligned}
+g'(x) &= \frac{2(x^2-4)-(2x+1)\times2x}{(x^2-4)^2}\\
+      &= \frac{2x^2-8-4x^2-2x}{(x^2-4)^2}\\
+      &= \frac{-2x^2-2x-8}{(x^2-4)^2}
+\end{aligned}
+\]
+  \item \( 4x+8>0\Leftrightarrow x>-2 \). Donc \( h \) est dérivable sur \( \oo{-2}{\pinf} \) et :
+\[
+\begin{aligned}
+h'(x) &= \frac{4}{2\sqrt{4x+8}}\\
+      &= \frac{2}{\sqrt{4x+8}}
+\end{aligned}
+\]
+\end{enumerate}
+
+%=========================================================
+\partie{III. Équation de la tangente}
+%=========================================================
+\begin{propriete}
+Si \( f \) est dérivable en \( x_0 \), la courbe de \( f \) admet au point
+\( M_0\big(x_0\,;f(x_0)\big) \) une tangente \( (T) \) d'équation :
+\[ y=f'(x_0)(x-x_0)+f(x_0). \]
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On calcule \( f(x_0) \).
+  \item On calcule \( f'(x) \), puis \( f'(x_0) \).
+  \item On remplace dans la formule et on réduit.
+\end{enumerate}
+\end{methode}
+
+\exemple Soit \( f(x)=x^2+3x-1 \) et \( M_0 \) le point d'abscisse \( x_0=1 \).
+
+\( f(1)=3 \) ; \( f'(x)=2x+3 \), donc \( f'(1)=5 \).
+\[
+\begin{aligned}
+y &= f'(1)(x-1)+f(1)\\
+  &= 5(x-1)+3\\
+  &= 5x-2
+\end{aligned}
+\]
+
+\exemple Soit \( f(x)=\sqrt{2x-6} \) et \( x_0=5 \).
+
+\( f(5)=\sqrt4=2 \) ; \( f'(x)=\frac{1}{\sqrt{2x-6}} \), donc \( f'(5)=\frac12 \).
+\[
+\begin{aligned}
+y &= \frac12(x-5)+2\\
+  &= \frac12x-\frac12
+\end{aligned}
+\]
+
+\textbf{Remarque :} si \( f'(x_0)=0 \), la tangente est \textbf{horizontale}, d'équation
+\( y=f(x_0) \).
+
+\exerciceapp Déterminer une équation de la tangente à la courbe au point d'abscisse \( x_0 \) :
+\begin{enumerate}
+  \item \( f(x)=x^3-3x^2+2 \) et \( x_0=-1 \)
+  \item \( g(x)=\frac{x^2-3x+6}{x-1} \) et \( x_0=2 \)
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( f(-1)=-1-3+2=-2 \) ; \( f'(x)=3x^2-6x \), donc \( f'(-1)=3+6=9 \).
+\[
+\begin{aligned}
+y &= 9\big(x-(-1)\big)+(-2)\\
+  &= 9x+9-2\\
+  &= 9x+7
+\end{aligned}
+\]
+  \item \( g(2)=\frac{4-6+6}{1}=4 \) ; d'après l'exemple 3, \( g'(x)=\frac{x^2-2x-3}{(x-1)^2} \),
+        donc \( g'(2)=\frac{4-4-3}{1}=-3 \).
+\[
+\begin{aligned}
+y &= -3(x-2)+4\\
+  &= -3x+10
+\end{aligned}
+\]
+\end{enumerate}
+
+%=========================================================
+\partie{IV. Sens de variation et extrémums}
+%=========================================================
+\begin{propriete}
+Soit \( f \) une fonction dérivable sur un intervalle \( I \).
+\begin{itemize}[label=$\bullet$,nosep]
+  \item Si \( f'(x)>0 \) sur \( I \), alors \( f \) est \textbf{strictement croissante} sur \( I \).
+  \item Si \( f'(x)<0 \) sur \( I \), alors \( f \) est \textbf{strictement décroissante} sur \( I \).
+  \item Si \( f'(x)=0 \) sur \( I \), alors \( f \) est \textbf{constante} sur \( I \).
+\end{itemize}
+Les deux premiers résultats restent vrais si \( f' \) s'annule en quelques réels isolés.
+
+Si \( f' \) s'annule en \( a \) \textbf{en changeant de signe}, \( f \) admet un
+\textbf{extrémum local} \( f(a) \) : un maximum si le signe passe de \( + \) à \( - \), un minimum
+s'il passe de \( - \) à \( + \).
+\end{propriete}
+
+\exemple Soit \( f(x)=-x^2+4x-1 \), dérivable sur \( \R \).
+
+\( f'(x)=-2x+4 \) ; \( f'(x)=0 \) pour \( x=2 \), et \( f'(x)>0 \) pour \( x<2 \).
+De plus \( f(2)=-4+8-1=3 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3.2]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,}
+\tkzTabVar{-/$-\infty$,+/$3$,-/$-\infty$}
+\end{tikzpicture}
+\end{center}
+\( f \) admet un maximum égal à 3, atteint en 2.
+
+\exemple Soit \( f(x)=\frac{x^2-3x+6}{x-1} \), dérivable sur \( \oo{\minf}{1} \) et sur
+\( \oo{1}{\pinf} \).
+
+\textbf{Signe de la dérivée :} \( f'(x)=\frac{x^2-2x-3}{(x-1)^2} \) et \( (x-1)^2>0 \), donc
+\( f'(x) \) a le signe de \( x^2-2x-3 \). \( \Delta=16 \), les racines sont \( -1 \) et 3.
+
+\textbf{Images :} \( f(-1)=\frac{10}{-2}=-5 \) et \( f(3)=\frac62=3 \).
+
+\textbf{Limites :} à l'infini, \( f(x) \) a la même limite que \( \frac{x^2}{x}=x \). En 1, le
+numérateur tend vers 4, donc \( \limi{x\to1^-}f(x)=\minf \) et \( \limi{x\to1^+}f(x)=\pinf \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.8]{$x$/.7,$f'(x)$/.7,$f(x)$/1.8}{$-\infty$,$-1$,$1$,$3$,$+\infty$}
+\tkzTabLine{,+,z,-,d,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$-5$,-D+/$-\infty$/$+\infty$,-/$3$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\( f \) admet un maximum local \( -5 \) en \( -1 \) et un minimum local 3 en 3.
+
+%=========================================================
+\partie{V. Montrer que \( f \) est une bijection}
+%=========================================================
+\begin{propriete}[Définition]
+\( f \) est une \textbf{bijection} de \( I \) vers \( J \) si tout élément de \( J \) a
+\textbf{un et un seul} antécédent dans \( I \).
+\end{propriete}
+
+\begin{propriete}[Théorème]
+Si \( f \) est \textbf{continue} et \textbf{strictement monotone} (strictement croissante ou
+strictement décroissante) sur un intervalle \( I \), alors \( f \) est une bijection de \( I \)
+vers l'intervalle \( J=f(I) \).
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}[nosep]
+  \item On dresse le tableau de variations de \( f \) sur \( I \).
+  \item On vérifie que \( f \) est continue sur \( I \).
+  \item On vérifie dans le tableau qu'il y a \textbf{une seule flèche} sur \( I \).
+  \item On lit \( J \) aux deux bouts de la flèche. Un crochet est fermé si la valeur est atteinte,
+        ouvert si c'est une limite.
+\end{enumerate}
+\end{methode}
+
+\exemple Soit \( f(x)=-x^2+4x-1 \) sur \( I=\fo{2}{\pinf} \).
+On reprend le tableau de l'exemple 7 :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=4]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$2$,$+\infty$}
+\tkzTabLine{z,-,}
+\tkzTabVar{+/$3$,-/$-\infty$}
+\end{tikzpicture}
+\end{center}
+\( f \) est continue (polynôme) et strictement décroissante sur \( \fo{2}{\pinf} \). Donc \( f \) est
+une bijection de \( \fo{2}{\pinf} \) vers \( J=\of{\minf}{3} \).
+
+\exemple Soit \( f(x)=\frac{2x+1}{x-1} \) sur \( I=\oo{1}{\pinf} \).
+\[
+\begin{aligned}
+f'(x) &= \frac{2(x-1)-(2x+1)}{(x-1)^2}\\
+      &= \frac{-3}{(x-1)^2}
+\end{aligned}
+\]
+Donc \( f'(x)<0 \). De plus \( \limi{x\to1^+}f(x)=\pinf \) et \( \limi{x\to\pinf}f(x)=2 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=4]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$1$,$+\infty$}
+\tkzTabLine{d,-,}
+\tkzTabVar{D+/$+\infty$,-/$2$}
+\end{tikzpicture}
+\end{center}
+\( f \) est continue et strictement décroissante sur \( \oo{1}{\pinf} \). Donc \( f \) est une
+bijection de \( \oo{1}{\pinf} \) vers \( J=\oo{2}{\pinf} \).
+
+\begin{attention}
+S'il y a \textbf{plusieurs flèches} sur \( I \), on ne peut pas appliquer le théorème sur \( I \)
+tout entier.
+\end{attention}
+
+\exerciceapp Soit \( f(x)=x^3-3x^2+2 \).
+\begin{enumerate}
+  \item Dresser le tableau de variations de \( f \) sur \( \R \).
+  \item Montrer que \( f \) est une bijection de \( \fo{2}{\pinf} \) vers un intervalle \( J \) à
+        préciser.
+  \item Calculer \( f(0) \) et \( f(3) \). \( f \) est-elle une bijection de \( \R \) vers \( \R \) ?
+\end{enumerate}
+
+\correction
+\begin{enumerate}
+  \item \( f'(x)=3x^2-6x=3x(x-2) \), qui s'annule en 0 et en 2. \( f(0)=2 \) et
+        \( f(2)=8-12+2=-2 \). À l'infini, \( f(x) \) a la même limite que \( x^3 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$0$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$2$,-/$-2$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+  \item \( f \) est un polynôme, donc elle est continue sur \( \fo{2}{\pinf} \). D'après le tableau,
+        elle y est strictement croissante. Donc \( f \) est une bijection de \( \fo{2}{\pinf} \)
+        vers \( J=\fo{-2}{\pinf} \).
+  \item \( f(0)=2 \) et \( f(3)=27-27+2=2 \). Le nombre 2 a au moins deux antécédents, donc \( f \)
+        n'est pas une bijection de \( \R \) vers \( \R \).
+\end{enumerate}
+
+%=========================================================
+\partie{VI. Pour aller plus loin : dérivabilité à gauche et à droite}
+%=========================================================
+\begin{propriete}
+On note \( f'_g(x_0) \) et \( f'_d(x_0) \) les limites, si elles sont réelles, de
+\( \frac{f(x)-f(x_0)}{x-x_0} \) à gauche et à droite de \( x_0 \).
+
+\( f \) est dérivable en \( x_0 \) si et seulement si ces deux nombres existent et sont
+\textbf{égaux}. S'ils sont différents, la courbe a un \textbf{point anguleux}.
+\end{propriete}
+
+\exemple \( f(x)=|x| \) en 0 :
+\[ f'_g(0)=\limi{x\to0^-}\frac{-x}{x}=-1 \qquad\text{et}\qquad
+   f'_d(0)=\limi{x\to0^+}\frac{x}{x}=1. \]
+Ces nombres sont différents : \( f \) n'est pas dérivable en 0.
+
+\exemple Soit \( g(x)=x^2 \) si \( x\leq1 \) et \( g(x)=2x-1 \) si \( x>1 \). On a \( g(1)=1 \).
+\[
+\begin{aligned}
+g'_g(1) &= \limi{x\to1^-}\frac{x^2-1}{x-1}\\
+        &= \limi{x\to1^-}(x+1)\\
+        &= 2
+\end{aligned}
+\qquad\qquad\qquad
+\begin{aligned}
+g'_d(1) &= \limi{x\to1^+}\frac{(2x-1)-1}{x-1}\\
+        &= \limi{x\to1^+}\frac{2(x-1)}{x-1}\\
+        &= 2
+\end{aligned}
+\]
+Ces nombres sont égaux : \( g \) est dérivable en 1 et \( g'(1)=2 \).
+
+\begin{bilan}
+\begin{itemize}[label=$\bullet$,nosep]
+  \item \textbf{Dérivabilité} : polynôme sur \( \R \) ; fraction sur \( D_f \) ;
+        \( \sqrt{ax+b} \) quand \( ax+b>0 \).
+  \item \textbf{Tangente en \( x_0 \)} : \( y=f'(x_0)(x-x_0)+f(x_0) \).
+  \item \textbf{Variations} : elles dépendent du signe de \( f'(x) \).
+  \item \textbf{Bijection} : \( f \) continue et strictement monotone sur \( I \) ; on lit
+        \( J=f(I) \) dans le tableau.
+\end{itemize}
+\end{bilan}
+
+%=========================================================
+\partie{Exercices de renforcement}
+%=========================================================
+
+\exercice Déterminer l'ensemble de dérivabilité, puis calculer la dérivée :
+\begin{enumerate}
+  \item \( f(x)=-x^3+4x-5 \)
+  \item \( g(x)=\frac{3x-1}{x^2-5x+6} \)
+  \item \( h(x)=\sqrt{6-3x} \)
+\end{enumerate}
+
+\exercice Soit \( f(x)=\frac{2x-1}{x+1} \) et \( (C) \) sa courbe.
+\begin{enumerate}
+  \item Déterminer \( D_f \) et l'ensemble de dérivabilité de \( f \).
+  \item Calculer les limites de \( f \) en \( \minf \), en \( \pinf \), à gauche et à droite en
+        \( -1 \).
+  \item Calculer \( f'(x) \) et dresser le tableau de variations de \( f \).
+  \item Déterminer une équation de la tangente à \( (C) \) au point d'abscisse 0.
+  \item Montrer que \( f \) est une bijection de \( \oo{-1}{\pinf} \) vers un intervalle \( J \) à
+        préciser.
+\end{enumerate}
+
+\exercice Soit \( f(x)=x^3-12x+5 \).
+\begin{enumerate}
+  \item Dresser le tableau de variations de \( f \) et préciser ses extrémums locaux.
+  \item Déterminer une équation de la tangente à la courbe au point d'abscisse 1.
+  \item Montrer que \( f \) est une bijection de \( [-2\,;2] \) vers un intervalle \( J \) à préciser.
+\end{enumerate}
+
+\exercice \textit{(pour aller plus loin)}
+Soit \( k(x)=x^2 \) si \( x<0 \) et \( k(x)=3x \) si \( x\geq0 \). La fonction \( k \) est-elle
+dérivable en 0 ?
+
+%=========================================================
+% CORRIGÉ DES EXERCICES DE RENFORCEMENT : supprimer d'ici jusqu'à
+% \end{document} (sans effacer \end{document}) pour la version élève
+%=========================================================
+\newpage
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé des exercices de renforcement}}}
+\end{center}
+
+\souspartie{Exercice 1}
+\begin{enumerate}
+  \item \( f \) est un polynôme : elle est dérivable sur \( \R \) et \( f'(x)=-3x^2+4 \).
+  \item \( x^2-5x+6=0 \) : \( \Delta=1 \), les racines sont 2 et 3. Donc \( g \) est dérivable sur
+        \( \oo{\minf}{2} \), sur \( \oo{2}{3} \) et sur \( \oo{3}{\pinf} \).
+\[
+\begin{aligned}
+g'(x) &= \frac{3(x^2-5x+6)-(3x-1)(2x-5)}{(x^2-5x+6)^2}\\
+      &= \frac{3x^2-15x+18-(6x^2-17x+5)}{(x^2-5x+6)^2}\\
+      &= \frac{-3x^2+2x+13}{(x^2-5x+6)^2}
+\end{aligned}
+\]
+  \item On résout \( 6-3x>0 \) :
+\[
+\begin{aligned}
+6-3x>0 &\Leftrightarrow -3x>-6\\
+       &\Leftrightarrow x<2
+\end{aligned}
+\]
+        Donc \( h \) est dérivable sur \( \oo{\minf}{2} \) et
+        \( h'(x)=\frac{-3}{2\sqrt{6-3x}} \).
+\end{enumerate}
+
+\souspartie{Exercice 2}
+\begin{enumerate}
+  \item \( D_f=\R\setminus\{-1\} \). \( f \) est une fraction rationnelle : elle est dérivable sur
+        \( \oo{\minf}{-1} \) et sur \( \oo{-1}{\pinf} \).
+  \item \( \limi{x\to\minf}f(x)=\limi{x\to\minf}\frac{2x}{x}=2 \) et, de même,
+        \( \limi{x\to\pinf}f(x)=2 \).
+
+        En \( -1 \), le numérateur tend vers \( -3<0 \). À gauche de \( -1 \), \( x+1<0 \) ; à
+        droite, \( x+1>0 \). Donc \( \limi{x\to-1^-}f(x)=\pinf \) et
+        \( \limi{x\to-1^+}f(x)=\minf \).
+  \item On a :
+\[
+\begin{aligned}
+f'(x) &= \frac{2(x+1)-(2x-1)}{(x+1)^2}\\
+      &= \frac{3}{(x+1)^2}
+\end{aligned}
+\]
+        Donc \( f'(x)>0 \) sur \( D_f \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3.4]{$x$/.7,$f'(x)$/.7,$f(x)$/1.8}{$-\infty$,$-1$,$+\infty$}
+\tkzTabLine{,+,d,+,}
+\tkzTabVar{-/$2$,+D-/$+\infty$/$-\infty$,+/$2$}
+\end{tikzpicture}
+\end{center}
+  \item \( f(0)=-1 \) et \( f'(0)=3 \) :
+\[
+\begin{aligned}
+y &= 3(x-0)+(-1)\\
+  &= 3x-1
+\end{aligned}
+\]
+  \item \( f \) est continue sur \( \oo{-1}{\pinf} \) (fraction rationnelle) et strictement croissante
+        d'après le tableau. Donc \( f \) est une bijection de \( \oo{-1}{\pinf} \) vers
+        \( J=\oo{\minf}{2} \).
+\end{enumerate}
+
+\souspartie{Exercice 3}
+\begin{enumerate}
+  \item \( f'(x)=3x^2-12=3(x-2)(x+2) \), qui s'annule en \( -2 \) et en 2.
+        \( f(-2)=-8+24+5=21 \) et \( f(2)=8-24+5=-11 \).
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=3]{$x$/.7,$f'(x)$/.7,$f(x)$/1.6}{$-\infty$,$-2$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$21$,-/$-11$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+        Maximum local : 21, atteint en \( -2 \). Minimum local : \( -11 \), atteint en 2.
+  \item \( f(1)=1-12+5=-6 \) et \( f'(1)=3-12=-9 \) :
+\[
+\begin{aligned}
+y &= -9(x-1)-6\\
+  &= -9x+3
+\end{aligned}
+\]
+  \item \( f \) est continue (polynôme) et strictement décroissante sur \( [-2\,;2] \).
+        Donc \( f \) est une bijection de \( [-2\,;2] \) vers \( J=[-11\,;21] \).
+\end{enumerate}
+
+\souspartie{Exercice 4}
+On a \( k(0)=0 \).
+\[ k'_g(0)=\limi{x\to0^-}\frac{x^2}{x}=\limi{x\to0^-}x=0 \qquad\text{et}\qquad
+   k'_d(0)=\limi{x\to0^+}\frac{3x}{x}=3. \]
+Ces nombres sont différents : \( k \) n'est pas dérivable en 0. Sa courbe a un point anguleux
+en 0.
+
+\end{document}
