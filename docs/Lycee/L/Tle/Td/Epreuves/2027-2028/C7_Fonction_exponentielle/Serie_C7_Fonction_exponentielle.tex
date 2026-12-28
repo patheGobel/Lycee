@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Série d'exercices n\textsuperscript{o}~7 : Fonction exponentielle népérienne}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+\textit{Difficulté :} \textcolor{myorange}{$\star$} application directe \quad
+\textcolor{myorange}{$\star\star$} entraînement \quad \textcolor{myorange}{$\star\star\star$} recherche
+
+\begin{points}
+\pp{Reconnaître et utiliser les formules avec \( \ln \) et \( e \)}{1 à 3}
+\pp{Résoudre des équations et des inéquations}{4 et 5}
+\pp{Dérivées et limites}{6 et 7}
+\pp{\rule[-9pt]{0pt}{26pt}Étudier \( e^x \), \( xe^x \), \( \frac{x}{e^x} \)}{8 à 10}
+\pp{Étudier une fonction simple avec l'exponentielle}{11 et 12}
+\pp{Problème}{13}
+\end{points}
+\exo{1}{Utiliser les formules}
+Simplifier, en citant la formule utilisée.
+\begin{multicols}{3}\begin{enumerate}
+\item \( e^{\ln4} \)
+\item \( \ln(e^{-3}) \)
+\item \( e^{2\ln5} \)
+\item \( e^{-\ln2} \)
+\item \( \ln(e^2\times e^5) \)
+\item \( e^{1+\ln3} \)
+\end{enumerate}\end{multicols}
+\exo{1}{Passer de \( \ln \) à \( e \)}
+Résoudre en utilisant : \( \ln X=Y \) si et seulement si \( X=e^Y \).
+\begin{multicols}{3}\begin{enumerate}
+\item \( \ln x=4 \)
+\item \( e^x=7 \)
+\item \( \ln x=-1 \)
+\item \( e^x=\frac13 \)
+\item \( \ln(x-1)=2 \)
+\item \( e^{2x}=5 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Propriétés de calcul}
+Simplifier chaque expression.
+\begin{multicols}{2}\begin{enumerate}
+\item \( A=\frac{e^x\times e^3}{e^{x-1}} \)
+\item \( B=\frac{(e^{2x})^3}{e^{5x}} \)
+\item \( C=(e^x+1)(e^x-1)-e^{2x} \)
+\item \( D=\frac{e^{2x}-4}{e^x-2} \), avec \( x\neq\ln2 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Équations}
+\begin{multicols}{2}\begin{enumerate}
+\item \( e^{3x+1}=e^{x-5} \)
+\item \( e^{x^2-3x}=1 \)
+\item \( 2e^x-10=0 \)
+\item \( e^x+3=0 \)
+\item \( e^{2x}-5e^x+6=0 \)
+\item \( e^{2x}+2e^x-3=0 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Inéquations}
+\begin{multicols}{2}\begin{enumerate}
+\item \( e^{2x}>e^6 \)
+\item \( e^x\leq4 \)
+\item \( e^{-x}<3 \)
+\item \( e^{2x}-4e^x+3<0 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Ensemble de définition et dérivée}
+Déterminer \( D_f \) et \( f'(x) \).
+\begin{multicols}{3}\begin{enumerate}
+\item \( f(x)=e^{4x-3} \)
+\item \( f(x)=(2x+1)e^x \)
+\item \( f(x)=e^{x^2} \)
+\item \( f(x)=x^2e^{-x} \)
+\item \( f(x)=\frac{e^x+2}{e^x-1} \)
+\item \( f(x)=\ln(e^x+1) \)
+\end{enumerate}\end{multicols}
+\exo{2}{Limites}
+\begin{multicols}{2}\begin{enumerate}
+\item \( \limi{x\to\minf}(x^2+e^x) \)
+\item \( \limi{x\to\pinf}(e^x-5x) \)
+\item \( \limi{x\to\minf}(x-2)e^x \)
+\item \( \limi{x\to\pinf}\frac{3x+1}{e^x} \)
+\item \( \limi{x\to\pinf}\frac{2e^x+1}{e^x-3} \)
+\item \( \limi{x\to\minf}\frac{2e^x+1}{e^x-3} \)
+\end{enumerate}\end{multicols}
+\exo{1}{La fonction \( e^x \)}
+\begin{enumerate}
+\item Dresser le tableau de variations de \( f(x)=e^x \) et tracer sa courbe.
+\item Déterminer une équation de la tangente à la courbe au point d'abscisse 0, puis au point d'abscisse 1.
+\item Dans le même repère, tracer la courbe de \( \ln \) par symétrie.
+\end{enumerate}
+\exo{2}{Type \( xe^x \)}
+Soit \( f(x)=(x-2)e^x \).
+\begin{enumerate}
+\item Calculer les limites de \( f \) en \( \minf \) et en \( \pinf \). Donner l'asymptote.
+\item Montrer que \( f'(x)=(x-1)e^x \) et dresser le tableau de variations.
+\item Trouver les points d'intersection avec les axes, puis tracer la courbe.
+\end{enumerate}
+\exo{2}{Type \( \frac{x}{e^x} \)}
+Soit \( f(x)=\frac{x+1}{e^x} \).
+\begin{enumerate}
+\item Calculer les limites de \( f \) en \( \minf \) et en \( \pinf \).
+\item Montrer que \( f'(x)=\frac{-x}{e^x} \) et dresser le tableau de variations.
+\item Trouver les points d'intersection avec les axes, puis tracer la courbe.
+\end{enumerate}
+\exo{2}{Avec une asymptote oblique}
+Soit \( f(x)=e^x-2x \).
+\begin{enumerate}
+\item Calculer les limites de \( f \) en \( \minf \) et en \( \pinf \).
+\item Montrer que la droite \( y=-2x \) est une asymptote oblique en \( \minf \).
+\item Étudier les variations de \( f \). Montrer que son minimum est \( 2-2\ln2 \).
+\item Tracer la droite et la courbe.
+\end{enumerate}
+\exo{2}{Avec un quotient}
+Soit \( f(x)=\frac{2e^x}{e^x+1} \).
+\begin{enumerate}
+\item Déterminer \( D_f \), les limites et les asymptotes.
+\item Calculer \( f'(x) \) et dresser le tableau de variations.
+\item Montrer que \( f(-x)+f(x)=2 \). Que peut-on en déduire pour la courbe ?
+\item Tracer la courbe.
+\end{enumerate}
+\exo{3}{Le thé refroidit}
+On verse un thé très chaud dans un verre. Après \( t \) minutes, sa température, en degrés, est
+\( T(t)=20+60e^{-0{,}1t} \).
+\begin{enumerate}
+\item Calculer \( T(0) \) et \( T(10) \) (arrondir à l'unité).
+\item Étudier le sens de variation de \( T \) sur \( \fo{0}{\pinf} \).
+\item Calculer \( \limi{t\to\pinf}T(t) \) et interpréter ce résultat.
+\item Au bout de combien de temps la température est-elle de 30 degrés ?
+\end{enumerate}
+
+\end{document}

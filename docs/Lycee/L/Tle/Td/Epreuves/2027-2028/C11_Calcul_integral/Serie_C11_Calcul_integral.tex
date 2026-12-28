@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Série d'exercices n\textsuperscript{o}~11 : Calcul intégral}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+\textit{Difficulté :} \textcolor{myorange}{$\star$} application directe \quad
+\textcolor{myorange}{$\star\star$} entraînement \quad \textcolor{myorange}{$\star\star\star$} recherche
+
+\begin{points}
+\pp{Calculer des primitives}{1 à 4}
+\pp{Calculer une intégrale sur un segment}{5 et 6}
+\pp{Calculer une aire}{7 à 9}
+\pp{Synthèse avec \( \ln \) et l'exponentielle}{10 et 11}
+\end{points}
+\exo{1}{Vérifier une primitive}
+Montrer que \( F \) est une primitive de \( f \).
+\begin{enumerate}
+\item \( F(x)=x^3-2x^2+5 \) et \( f(x)=3x^2-4x \)
+\item \( F(x)=(x-1)e^x \) et \( f(x)=xe^x \)
+\item \( F(x)=\ln(x^2+4) \) et \( f(x)=\frac{2x}{x^2+4} \)
+\end{enumerate}
+\exo{1}{Primitives usuelles}
+Trouver une primitive de chaque fonction sur \( \oo{0}{\pinf} \).
+\begin{multicols}{3}\begin{enumerate}
+\item \( f(x)=4x^3-6x+1 \)
+\item \( f(x)=\frac2x+5 \)
+\item \( f(x)=3e^x-\frac{1}{x^2} \)
+\item \( f(x)=e^{5x-2} \)
+\item \( f(x)=\frac{1}{\sqrt x}-4 \)
+\item \( f(x)=x^2-\frac x2 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Reconnaître une forme}
+Reconnaître la forme \( u'u^n \), \( \frac{u'}{u} \) ou \( u'e^u \), puis trouver une primitive.
+\begin{multicols}{2}\begin{enumerate}
+\item \( f(x)=2x(x^2+3)^2 \)
+\item \( f(x)=\frac{3x^2}{x^3+1} \) sur \( \fo{0}{\pinf} \)
+\item \( f(x)=(2x-1)e^{x^2-x} \)
+\item \( f(x)=\frac{x}{x^2+5} \)
+\end{enumerate}\end{multicols}
+\exo{2}{Primitive avec une condition}
+Trouver la primitive \( F \) de \( f \) qui vérifie la condition donnée.
+\begin{enumerate}
+\item \( f(x)=6x-4 \) et \( F(1)=2 \)
+\item \( f(x)=e^x+1 \) et \( F(0)=3 \)
+\item \( f(x)=\frac1x \) sur \( \oo{0}{\pinf} \) et \( F(e)=4 \)
+\end{enumerate}
+\exo{2}{Calculer des intégrales}
+\begin{multicols}{2}\begin{enumerate}
+\item \( \integ02(3x^2-4x+1)\dx \)
+\item \( \integ{-1}{1}(x^3+x)\dx \)
+\item \( \integ1e\frac2x\dx \)
+\item \( \integ0{\ln2}e^x\dx \)
+\item \( \integ19\frac{1}{\sqrt x}\dx \)
+\item \( \integ012x(x^2+1)^2\dx \)
+\end{enumerate}\end{multicols}
+\newpage
+\exo{2}{Utiliser les propriétés}
+On donne \( \integ13f(x)\dx=5 \), \( \integ37f(x)\dx=-2 \) et \( \integ13g(x)\dx=4 \). Calculer :
+\begin{multicols}{3}\begin{enumerate}
+\item \( \integ17f(x)\dx \)
+\item \( \integ13\big[2f(x)-3g(x)\big]\dx \)
+\item \( \integ73f(x)\dx \)
+\end{enumerate}\end{multicols}
+\exo{2}{Aire sous une courbe}
+La courbe de \( f(x)=4x-x^2 \) est tracée ci-dessous. Les unités sont 2 cm sur \( (Ox) \) et 1 cm sur \( (Oy) \).
+\begin{center}\begin{tikzpicture}
+\begin{axis}[repere,axis on top,x=1.1cm,y=0.8cm,xmin=-0.9,xmax=5,ymin=-1.2,ymax=4.8]
+\addplot[airep,domain=0:4]{4*x-x^2}\closedcycle;
+\addplot[courbe,domain=-0.25:4.25]{4*x-x^2};
+\node at (axis cs:2,1.6) {$\mathcal A$};
+\end{axis}
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Étudier le signe de \( f \) sur \( [0\,;4] \).
+\item Calculer l'aire \( \mathcal A \) du domaine colorié, en unités d'aire, puis en cm².
+\end{enumerate}
+\exo{2}{Quand la fonction change de signe}
+Soit \( f(x)=x^2-2x-3 \).
+\begin{enumerate}
+\item Étudier le signe de \( f \) sur \( [0\,;4] \).
+\item Calculer \( \integ04f(x)\dx \).
+\item Calculer l'aire du domaine limité par la courbe, l'axe \( (Ox) \) et les droites \( x=0 \) et \( x=4 \).
+\item Pourquoi les deux résultats sont-ils différents ?
+\end{enumerate}
+\exo{2}{Aire entre deux courbes}
+Dans chaque cas, trouver les points d'intersection, puis calculer l'aire comprise entre les deux courbes.
+\begin{multicols}{2}\begin{enumerate}
+\item \( y=x^2 \) et \( y=4 \)
+\item \( y=x^2 \) et \( y=2x \)
+\end{enumerate}\end{multicols}
+\exo{2}{Avec \( \ln \) et l'exponentielle}
+Calculer l'aire du domaine limité par la courbe de \( f \), l'axe \( (Ox) \) et les droites données.
+\begin{enumerate}
+\item \( f(x)=\frac1x \), \( x=1 \) et \( x=4 \)
+\item \( f(x)=xe^x \), \( x=0 \) et \( x=1 \). On utilisera l'exercice 1.
+\end{enumerate}
+\exo{3}{Synthèse}
+Soit \( f(x)=\frac{x^2+1}{x} \) sur \( \oo{0}{\pinf} \), et \( (D) \) la droite \( y=x \).
+\begin{enumerate}
+\item Montrer que \( f(x)=x+\frac1x \), et que \( (D) \) est une asymptote oblique de la courbe.
+\item Étudier la position de la courbe par rapport à \( (D) \).
+\item Calculer \( \integ12f(x)\dx \).
+\item Calculer l'aire du domaine compris entre la courbe, la droite \( (D) \) et les droites \( x=1 \) et
+\( x=2 \).
+\end{enumerate}
+
+\end{document}

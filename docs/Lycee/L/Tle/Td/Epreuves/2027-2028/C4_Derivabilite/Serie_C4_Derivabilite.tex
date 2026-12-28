@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Série d'exercices n\textsuperscript{o}~4 : Dérivabilité}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+\textit{Difficulté :} \textcolor{myorange}{$\star$} application directe \quad
+\textcolor{myorange}{$\star\star$} entraînement \quad \textcolor{myorange}{$\star\star\star$} recherche
+
+\begin{points}
+\pp{Nombre dérivé et calcul de dérivées}{1 et 2}
+\pp{Trouver l'ensemble de dérivabilité}{3 et 4}
+\pp{Trouver une équation de la tangente}{5 et 6}
+\pp{Sens de variation et extrémums}{7}
+\pp{Montrer que \( f \) est une bijection}{8 et 9}
+\pp{Synthèse}{10 et 11}
+\pp{Pour aller plus loin}{12}
+\end{points}
+\exo{1}{Avec la définition}
+En utilisant la définition, montrer que \( f \) est dérivable en \( x_0 \) et calculer \( f'(x_0) \).
+\begin{multicols}{2}\begin{enumerate}
+\item \( f(x)=x^2-4x \) et \( x_0=3 \)
+\item \( f(x)=\frac1x \) et \( x_0=2 \)
+\end{enumerate}\end{multicols}
+\exo{1}{Calculer des dérivées}
+Calculer \( f'(x) \) sans chercher l'ensemble de dérivabilité.
+\begin{multicols}{3}\begin{enumerate}
+\item \( f(x)=5x^3-2x^2+7x-1 \)
+\item \( f(x)=\frac{2x-3}{x+4} \)
+\item \( f(x)=\sqrt{3x+1} \)
+\item \( f(x)=\frac{x^2+1}{x-2} \)
+\item \( f(x)=(2x-1)^3 \)
+\item \( f(x)=\frac4x+x \)
+\end{enumerate}\end{multicols}
+\exo{2}{Ensemble de dérivabilité}
+Déterminer l'ensemble de dérivabilité de chaque fonction.
+\begin{multicols}{2}\begin{enumerate}
+\item \( f(x)=x^3-6x+2 \)
+\item \( f(x)=\frac{x+1}{x^2-3x-10} \)
+\item \( f(x)=\sqrt{2x+8} \)
+\item \( f(x)=\sqrt{9-3x} \)
+\end{enumerate}\end{multicols}
+\exo{2}{Définie, continue, dérivable}
+Soit \( f(x)=\sqrt{4x-12} \).
+\begin{enumerate}
+\item Donner l'ensemble de définition, l'ensemble de continuité et l'ensemble de dérivabilité de \( f \).
+\item Quel nombre fait la différence entre ces ensembles ? Expliquer.
+\end{enumerate}
+\exo{2}{Équation de la tangente}
+Déterminer une équation de la tangente à la courbe de \( f \) au point \( M_0 \) d'abscisse \( x_0 \).
+\begin{enumerate}
+\item \( f(x)=x^2-5x+4 \) et \( x_0=2 \)
+\item \( f(x)=\frac{x+3}{x-1} \) et \( x_0=3 \)
+\item \( f(x)=\sqrt{x+7} \) et \( x_0=2 \)
+\end{enumerate}
+\exo{2}{Tangentes particulières}
+Soit \( f(x)=x^3-3x^2-9x+2 \).
+\begin{enumerate}
+\item En quels points la tangente est-elle horizontale ?
+\item En quels points la tangente a-t-elle pour coefficient directeur \( -9 \) ?
+\end{enumerate}
+\exo{2}{Tableaux de variations}
+Dresser le tableau de variations de chaque fonction et préciser ses extrémums.
+\begin{multicols}{3}\begin{enumerate}
+\item \( f(x)=x^2-6x+5 \)
+\item \( f(x)=-x^3+3x^2+9x-2 \)
+\item \( f(x)=\frac{x^2+4}{x} \)
+\end{enumerate}\end{multicols}
+\exo{2}{Bijection}
+Dans chaque cas, montrer que \( f \) est une bijection de \( I \) vers un intervalle \( J \) à préciser.
+\begin{enumerate}
+\item \( f(x)=x^2-6x+5 \) et \( I=\fo{3}{\pinf} \)
+\item \( f(x)=\frac{3x-1}{x+2} \) et \( I=\oo{-2}{\pinf} \)
+\item \( f(x)=\sqrt{2x+8} \) et \( I=\fo{-4}{\pinf} \)
+\end{enumerate}
+\exo{2}{Lire un tableau de variations}
+Voici le tableau de variations d'une fonction \( f \) continue sur \( \R \) :
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=1.6,espcl=2.8]{$x$/.7,$f(x)$/1.6}{$-\infty$,$-2$,$1$,$+\infty$}
+\tkzTabVar{+/$+\infty$,-/$-3$,+/$4$,-/$-\infty$}
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Donner le signe de \( f'(x) \) sur chaque intervalle, puis les extrémums de \( f \).
+\item Montrer que \( f \) est une bijection de \( [-2\,;1] \) vers un intervalle à préciser.
+\item Même question sur \( \fo{1}{\pinf} \).
+\item \( f \) est-elle une bijection de \( \R \) vers \( \R \) ? Justifier.
+\end{enumerate}
+\exo{2}{L'enclos}
+Un éleveur a 40 m de grillage pour faire un enclos rectangulaire. On note \( x \) la largeur, en mètres.
+\begin{enumerate}
+\item Montrer que l'aire de l'enclos est \( A(x)=20x-x^2 \), avec \( 0<x<20 \).
+\item Étudier les variations de \( A \).
+\item Quelles dimensions donnent l'aire la plus grande ? Quelle est cette aire ?
+\end{enumerate}
+\exo{2}{Synthèse}
+Soit \( f(x)=\frac{x^2+3}{x-1} \).
+\begin{enumerate}
+\item Déterminer l'ensemble de dérivabilité de \( f \).
+\item Montrer que \( f'(x)=\frac{(x+1)(x-3)}{(x-1)^2} \), puis dresser le tableau de variations.
+\item Déterminer une équation de la tangente au point d'abscisse 2.
+\item Montrer que \( f \) est une bijection de \( \fo{3}{\pinf} \) vers un intervalle \( J \) à préciser.
+\end{enumerate}
+\exo{3}{Pour aller plus loin}
+Étudier la dérivabilité de \( f \) en \( x_0 \) (à gauche, puis à droite).
+\begin{enumerate}
+\item \( f(x)=|x-2| \) et \( x_0=2 \)
+\item \( f(x)=x^2-1 \) si \( x\leq1 \), \( f(x)=2x-2 \) si \( x>1 \), et \( x_0=1 \)
+\end{enumerate}
+
+\end{document}

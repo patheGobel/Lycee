@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Série d'exercices n\textsuperscript{o}~5 : Étude de fonctions}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+\textit{Difficulté :} \textcolor{myorange}{$\star$} application directe \quad
+\textcolor{myorange}{$\star\star$} entraînement \quad \textcolor{myorange}{$\star\star\star$} recherche
+
+\begin{points}
+\pp{Parité}{1}
+\pp{Montrer qu'une droite est axe de symétrie}{2}
+\pp{Montrer qu'un point est centre de symétrie}{3}
+\pp{Trouver les asymptotes, dont l'asymptote oblique}{4 et 5}
+\pp{Lire une courbe}{6}
+\pp{Étudier et représenter une fonction}{7 à 10}
+\pp{Synthèse et pour aller plus loin}{11 et 12}
+\end{points}
+\exo{1}{Parité}
+Étudier la parité de chaque fonction et donner la conséquence pour sa courbe.
+\begin{multicols}{2}\begin{enumerate}
+\item \( f(x)=x^4-3x^2 \)
+\item \( f(x)=x^3+x \)
+\item \( f(x)=x^2+x \)
+\item \( f(x)=\frac{x^2+1}{x} \)
+\end{enumerate}\end{multicols}
+\exo{2}{Axe de symétrie}
+Montrer que la droite \( (D) \) est un axe de symétrie de la courbe de \( f \).
+\begin{enumerate}
+\item \( f(x)=x^2+4x-1 \) et \( (D) : x=-2 \)
+\item \( f(x)=\frac{1}{x^2-6x+10} \) et \( (D) : x=3 \)
+\end{enumerate}
+\exo{2}{Centre de symétrie}
+Montrer que le point \( I \) est un centre de symétrie de la courbe de \( f \).
+\begin{enumerate}
+\item \( f(x)=\frac{3x-2}{x-1} \) et \( I(1\,;3) \)
+\item \( f(x)=x^3+3x^2-1 \) et \( I(-1\,;1) \). \quad On donne \( (-2-x)^3=-x^3-6x^2-12x-8 \).
+\end{enumerate}
+\exo{1}{Asymptotes verticales et horizontales}
+Déterminer les asymptotes de la courbe de chaque fonction.
+\begin{multicols}{3}\begin{enumerate}
+\item \( f(x)=\frac{2x-5}{x+1} \)
+\item \( f(x)=\frac{x^2+1}{x^2-9} \)
+\item \( f(x)=\frac{3}{x-2} \)
+\end{enumerate}\end{multicols}
+\exo{2}{Asymptote oblique}
+Pour chaque fonction, trouver une équation de l'asymptote oblique, puis étudier la position de la courbe par
+rapport à cette droite.
+\begin{multicols}{3}\begin{enumerate}
+\item \( f(x)=\frac{x^2+3x+5}{x+1} \)
+\item \( f(x)=\frac{3x^2-5x+1}{x-2} \)
+\item \( f(x)=\frac{x^2-1}{2x} \)
+\end{enumerate}\end{multicols}
+\exo{2}{Lecture graphique}
+La courbe d'une fonction \( f \) et ses asymptotes sont tracées ci-dessous.
+\begin{center}\begin{tikzpicture}
+\begin{axis}[repere,x=0.72cm,y=0.72cm,xmin=-3.6,xmax=5.6,ymin=-5.3,ymax=5.3]
+\addplot[courbe,domain=-3.5:0.8]{x-1+1/(x-1)};
+\addplot[courbe,domain=1.2:5.5]{x-1+1/(x-1)};
+\addplot[asym] coordinates {(1,-5.3)(1,5.3)};
+\addplot[asym] coordinates {(-3.6,-4.6)(5.6,4.6)};
+\pt{0,-2}{above left}{}\pt{2,2}{below}{}\pt{1,0}{below right}{}
+\end{axis}
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Donner \( D_f \) et les limites aux bornes de \( D_f \).
+\item Donner une équation de chaque asymptote et les coordonnées du centre de symétrie.
+\item Dresser le tableau de variations de \( f \).
+\item Donner le nombre de solutions des équations \( f(x)=3 \), \( f(x)=2 \) et \( f(x)=1 \).
+\end{enumerate}
+\exo{2}{Un polynôme}
+Soit \( f(x)=x^3-6x^2+9x-1 \).
+\begin{enumerate}
+\item Calculer les limites de \( f \) en \( \minf \) et en \( \pinf \).
+\item Calculer \( f'(x) \) et dresser le tableau de variations.
+\item Calculer \( f(0) \), \( f(2) \) et \( f(4) \), puis tracer la courbe.
+\end{enumerate}
+\exo{2}{Une fraction rationnelle}
+Soit \( f(x)=\frac{2x-4}{x+1} \).
+\begin{enumerate}
+\item Déterminer \( D_f \), les limites aux bornes et les asymptotes.
+\item Calculer \( f'(x) \) et dresser le tableau de variations.
+\item Montrer que \( I(-1\,;2) \) est un centre de symétrie de la courbe.
+\item Trouver les points d'intersection avec les axes, puis tracer la courbe.
+\end{enumerate}
+\exo{2}{Avec une asymptote oblique}
+Soit \( f(x)=\frac{x^2-3x+3}{x-1} \).
+\begin{enumerate}
+\item Montrer que \( f(x)=x-2+\frac{1}{x-1} \).
+\item Déterminer les limites aux bornes de \( D_f \) et les asymptotes.
+\item Montrer que \( f'(x)=\frac{x(x-2)}{(x-1)^2} \) et dresser le tableau de variations.
+\item Tracer les asymptotes et la courbe.
+\end{enumerate}
+\exo{2}{Une racine carrée}
+Étudier et représenter la fonction \( f(x)=\sqrt{3x+9} \). On calculera \( f(0) \) et
+\( f\left(\frac73\right) \).
+\exo{2}{Le coût moyen}
+Une artisane fabrique \( x \) dizaines de paniers, avec \( 0<x\leq10 \). Le coût moyen d'un panier, en
+centaines de francs, est \( C(x)=\frac{x^2+16}{x} \).
+\begin{enumerate}
+\item Calculer \( \limi{x\to0^+}C(x) \) et interpréter ce résultat.
+\item Montrer que \( C'(x)=\frac{(x-4)(x+4)}{x^2} \) et dresser le tableau de variations sur \( \of{0}{10} \).
+\item Pour combien de paniers le coût moyen est-il le plus bas ? Quel est ce coût ?
+\end{enumerate}
+\exo{3}{Pour aller plus loin}
+Étudier la branche infinie de la courbe en \( \pinf \) :
+\begin{multicols}{2}\begin{enumerate}
+\item \( f(x)=x^2+x \)
+\item \( f(x)=\sqrt{x+1} \)
+\end{enumerate}\end{multicols}
+
+\end{document}

@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Série d'exercices n\textsuperscript{o}~8 : Suites numériques}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+\textit{Difficulté :} \textcolor{myorange}{$\star$} application directe \quad
+\textcolor{myorange}{$\star\star$} entraînement \quad \textcolor{myorange}{$\star\star\star$} recherche
+
+\begin{points}
+\pp{Déterminer une suite (terme général, récurrence)}{1}
+\pp{Étudier le sens de variation}{2}
+\pp{Reconnaître une suite arithmétique ou géométrique}{3}
+\pp{Calculer \( u_n \) en fonction du premier terme et de la raison}{4 et 5}
+\pp{Somme de termes d'une suite arithmétique}{6}
+\pp{Somme de termes d'une suite géométrique}{7}
+\pp{Convergence, dont celle d'une suite géométrique}{8}
+\pp{Synthèse}{9 à 11}
+\end{points}
+\exo{1}{Calculer des termes}
+Calculer les quatre premiers termes de chaque suite.
+\begin{multicols}{2}\begin{enumerate}
+\item \( u_n=3n^2-n+1 \), \( n\geq0 \)
+\item \( u_n=\frac{n+4}{n+1} \), \( n\geq0 \)
+\item \( u_0=5 \) et \( u_{n+1}=3u_n-4 \)
+\item \( u_1=2 \) et \( u_{n+1}=u_n^2-1 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Sens de variation}
+Étudier le sens de variation de chaque suite.
+\begin{multicols}{2}\begin{enumerate}
+\item \( u_n=2n^2+n \)
+\item \( u_n=\frac{3n+2}{n+1} \)
+\item \( u_n=7-4n \)
+\item \( u_n=\left(\frac12\right)^n \)
+\end{enumerate}\end{multicols}
+\exo{2}{Arithmétique, géométrique ou ni l'un ni l'autre ?}
+Justifier chaque réponse. Donner la raison et le premier terme quand ils existent.
+\begin{multicols}{3}\begin{enumerate}
+\item \( u_n=4n-1 \)
+\item \( u_n=5\times3^n \)
+\item \( u_n=n^2 \)
+\item \( u_n=\frac{2^n}{3^{n+1}} \)
+\item \( u_n=7-\frac n2 \)
+\item \( u_{n+1}-u_n=-3 \), \( u_0=1 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Terme général d'une suite arithmétique}
+Exprimer \( u_n \) en fonction de \( n \), puis calculer \( u_{20} \).
+\begin{multicols}{3}\begin{enumerate}
+\item \( u_0=-2 \) et \( r=5 \)
+\item \( u_1=10 \) et \( r=-3 \)
+\item \( u_4=13 \) et \( u_9=28 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Terme général d'une suite géométrique}
+Exprimer \( u_n \) en fonction de \( n \), puis calculer \( u_4 \).
+\begin{multicols}{3}\begin{enumerate}
+\item \( u_0=2 \) et \( q=5 \)
+\item \( u_1=81 \) et \( q=\frac13 \)
+\item \( u_2=20 \) et \( u_5=160 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Sommes arithmétiques}
+\begin{enumerate}
+\item Soit \( u_n=5n-2 \). Calculer la somme des 20 premiers termes, à partir de \( u_0 \).
+\item Calculer \( S=3+7+11+\dots+99 \). On cherchera d'abord le nombre de termes.
+\item Calculer, en fonction de \( n \), la somme \( 1+2+3+\dots+n \).
+\end{enumerate}
+\exo{2}{Sommes géométriques}
+\begin{enumerate}
+\item Calculer \( S=1+3+3^2+\dots+3^7 \).
+\item Soit \( (u_n) \) géométrique avec \( u_0=8 \) et \( q=\frac12 \). Calculer la somme des 6 premiers termes.
+\item Pour la même suite, exprimer \( S_n=u_0+u_1+\dots+u_n \) en fonction de \( n \), puis calculer sa limite.
+\end{enumerate}
+\exo{2}{Convergence}
+Étudier la convergence de chaque suite. Préciser celles qui sont géométriques.
+\begin{multicols}{3}\begin{enumerate}
+\item \( u_n=5\times(0{,}3)^n \)
+\item \( u_n=\frac{4n-1}{2n+3} \)
+\item \( u_n=3-n^2 \)
+\item \( u_n=(-2)^n \)
+\item \( u_n=6+\left(\frac23\right)^n \)
+\item \( u_n=(1{,}02)^n \)
+\item \( u_n=e^{-2n} \)
+\item \( u_n=\left(-\frac12\right)^n \)
+\item \( u_n=\frac{n+5}{n^2+1} \)
+\end{enumerate}\end{multicols}
+\exo{2}{Deux contrats de travail}
+On propose à Fatou un salaire de départ de 150\,000 F par mois.
+\begin{itemize}[label=$\bullet$,nosep]
+\item \textbf{Contrat A :} le salaire mensuel augmente de 5\,000 F chaque année.
+\item \textbf{Contrat B :} le salaire mensuel augmente de 3\,\% chaque année.
+\end{itemize}
+On note \( a_n \) et \( b_n \) les salaires mensuels au bout de \( n \) années, donc \( a_0=b_0=150\,000 \).
+\begin{enumerate}
+\item Calculer \( a_1 \), \( a_2 \), \( b_1 \) et \( b_2 \).
+\item Donner la nature de chaque suite, puis exprimer \( a_n \) et \( b_n \) en fonction de \( n \).
+\item Comparer les deux salaires au bout de 5 ans, puis au bout de 10 ans.
+\item Quel contrat lui conseilles-tu ?
+\end{enumerate}
+\exo{3}{Avec une suite auxiliaire}
+On donne \( u_0=1 \) et \( u_{n+1}=\frac13u_n+4 \). On pose \( v_n=u_n-6 \).
+\begin{enumerate}
+\item Calculer \( u_1 \) et \( u_2 \). La suite \( (u_n) \) est-elle arithmétique ? géométrique ?
+\item Montrer que \( (v_n) \) est géométrique. Préciser sa raison et son premier terme.
+\item Exprimer \( v_n \), puis \( u_n \), en fonction de \( n \).
+\item Étudier la convergence de \( (u_n) \).
+\end{enumerate}
+\exo{2}{Le forage}
+On creuse un puits. Le premier mètre coûte 10\,000 F, et chaque mètre suivant coûte 2\,000 F de plus que le
+précédent. On note \( u_n \) le prix du \( n \)-ième mètre.
+\begin{enumerate}
+\item Calculer \( u_1 \), \( u_2 \) et \( u_3 \), puis exprimer \( u_n \) en fonction de \( n \).
+\item Calculer le prix total d'un puits de 15 mètres.
+\end{enumerate}
+
+\end{document}

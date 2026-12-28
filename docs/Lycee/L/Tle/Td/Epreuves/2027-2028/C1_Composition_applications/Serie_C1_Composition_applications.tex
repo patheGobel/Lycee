@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Série d'exercices n\textsuperscript{o}~1 : Composition des applications}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+\textit{Difficulté :} \textcolor{myorange}{$\star$} application directe \quad
+\textcolor{myorange}{$\star\star$} entraînement \quad \textcolor{myorange}{$\star\star\star$} recherche
+
+\begin{points}
+\pp{Reconnaître \( (g\circ f)(x) \)}{1 à 4}
+\pp{Calculer \( (g\circ f)(x) \)}{5 à 9}
+\pp{Synthèse et recherche}{10 et 11}
+\end{points}
+\exo{1}{Vrai ou faux}
+Répondre par vrai ou faux, puis corriger les phrases fausses.
+\begin{enumerate}
+\item Pour calculer \( (g\circ f)(x) \), on applique d'abord \( g \), puis \( f \).
+\item \( (g\circ f)(x)=g\big(f(x)\big) \).
+\item On a toujours \( g\circ f=f\circ g \).
+\item \( (g\circ f)(x)=g(x)\times f(x) \).
+\end{enumerate}
+\exo{1}{Avec un tableau de valeurs}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}\hline
+\( x \) & 1 & 2 & 3 & 4 \\ \hline
+\( f(x) \) & 3 & 1 & 4 & 2 \\ \hline
+\( g(x) \) & 2 & 4 & 1 & 3 \\ \hline
+\end{tabular}\end{center}
+Calculer \( (g\circ f)(1) \), \( (g\circ f)(4) \), \( (f\circ g)(1) \), \( (f\circ g)(3) \) et \( (f\circ f)(2) \).
+\exo{2}{Retrouver les deux fonctions}
+Écrire chaque fonction \( h \) sous la forme \( g\circ f \), en précisant \( f \) et \( g \).
+\begin{multicols}{2}\begin{enumerate}
+\item \( h(x)=(3x-2)^2 \)
+\item \( h(x)=\sqrt{x+5} \)
+\item \( h(x)=\frac{1}{2x-1} \)
+\item \( h(x)=(x^2+1)^3 \)
+\item \( h(x)=|x-4| \)
+\item \( h(x)=5x^2-7 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Quelle composée ?}
+On donne \( f(x)=3x \) et \( g(x)=x+2 \). Associer chaque expression à l'une des composées
+\( g\circ f \), \( f\circ g \), \( f\circ f \) ou \( g\circ g \) :
+\[ 3x+6 \qquad;\qquad x+4 \qquad;\qquad 3x+2 \qquad;\qquad 9x \]
+\exo{1}{Calculer l'image d'un nombre}
+Soit \( f(x)=x^2-3 \) et \( g(x)=2x+1 \). Calculer \( (g\circ f)(2) \), \( (f\circ g)(2) \),
+\( (g\circ f)(-1) \) et \( (f\circ f)(2) \).
+\exo{2}{Calculer les expressions}
+Dans chaque cas, calculer \( (g\circ f)(x) \) et \( (f\circ g)(x) \), puis comparer.
+\begin{multicols}{2}\begin{enumerate}
+\item \( f(x)=4x-1 \) et \( g(x)=2x+5 \)
+\item \( f(x)=x+3 \) et \( g(x)=x^2-2x \)
+\item \( f(x)=x^2 \) et \( g(x)=3x-1 \)
+\item \( f(x)=x+6 \) et \( g(x)=x-6 \)
+\end{enumerate}\end{multicols}
+\exo{2}{Avec un ensemble de définition}
+Calculer \( (g\circ f)(x) \) et déterminer l'ensemble de définition de \( g\circ f \).
+\begin{enumerate}
+\item \( f(x)=x-4 \) et \( g(x)=\sqrt x \)
+\item \( f(x)=2x+6 \) et \( g(x)=\frac1x \)
+\item \( f(x)=x^2 \) et \( g(x)=\frac{1}{x-9} \)
+\end{enumerate}
+\exo{2}{Choisir la bonne réponse}
+Soit \( f(x)=x^2+2 \) et \( g(x)=\frac{x-1}{x+1} \). Choisir la bonne réponse et justifier par un calcul.
+\begin{enumerate}
+\item \( (g\circ f)(x) \) est égal à : \quad
+\textbf{a.} \( \frac{x^2+1}{x^2+3} \) \qquad \textbf{b.} \( \left(\frac{x-1}{x+1}\right)^2+2 \) \qquad
+\textbf{c.} \( \frac{x^2-1}{x^2+1} \)
+\item \( (f\circ g)(0) \) est égal à : \quad \textbf{a.} \( \frac13 \) \qquad \textbf{b.} 3 \qquad
+\textbf{c.} \( -1 \)
+\end{enumerate}
+\exo{2}{Trouver l'erreur}
+Soit \( f(x)=x-3 \) et \( g(x)=x^2+1 \). Un élève écrit : \og \( (g\circ f)(x)=x-3^2+1=x-8 \) \fg{}.
+Expliquer son erreur et donner le bon résultat.
+\exo{2}{Le tailleur}
+Un tailleur achète un tissu à \( x \) francs. Il ajoute 2\,000 F de fournitures, puis augmente le total de
+20\,\% pour son bénéfice. On pose \( f(x)=x+2\,000 \) et \( g(x)=1{,}2x \).
+\begin{enumerate}
+\item Quel est le prix de vente si le tissu coûte 5\,000 F ?
+\item Exprimer le prix de vente en fonction de \( x \). De quelle composée s'agit-il ?
+\item Calculer \( (f\circ g)(x) \). Que ferait le tailleur dans ce cas ?
+\item Quelle méthode lui rapporte le plus ? De combien ?
+\end{enumerate}
+\exo{3}{Recherche}
+Soit \( f(x)=2x+3 \). Trouver une fonction affine \( g(x)=ax+b \) telle que
+\( (g\circ f)(x)=6x+7 \) pour tout réel \( x \).
+
+\end{document}

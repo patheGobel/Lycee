@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Série d'exercices n\textsuperscript{o}~10 : Statistique : séries à deux variables}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+\textit{Difficulté :} \textcolor{myorange}{$\star$} application directe \quad
+\textcolor{myorange}{$\star\star$} entraînement \quad \textcolor{myorange}{$\star\star\star$} recherche
+
+\begin{points}
+\pp{Nuage de points, point moyen, paramètres}{1 et 2}
+\pp{Déterminer la droite de régression de \( Y \) en \( X \)}{3 et 4}
+\pp{Calculer et interpréter le coefficient de corrélation}{5 et 6}
+\pp{Faire une prévision}{7 à 9}
+\pp{Quand la corrélation est faible}{10}
+\end{points}
+\exo{1}{Nuage de points et point moyen}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+\( x_i \) & 2 & 3 & 5 & 6 & 9 \\ \hline
+\( y_i \) & 5 & 7 & 8 & 11 & 14 \\ \hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Représenter le nuage de points de cette série.
+\item Calculer les coordonnées du point moyen \( G \) et le placer.
+\end{enumerate}
+\exo{2}{Variances et covariance}
+On reprend la série de l'exercice 1.
+\begin{enumerate}
+\item Faire le tableau des calculs : \( x_i \), \( y_i \), \( x_i^2 \), \( y_i^2 \), \( x_iy_i \) et les sommes.
+\item Calculer \( V(X) \), \( V(Y) \) et \( \mathrm{Cov}(X,Y) \).
+\end{enumerate}
+\exo{2}{Droite de régression}
+On reprend la série de l'exercice 1.
+\begin{enumerate}
+\item Déterminer une équation de la droite de régression de \( Y \) en \( X \). Arrondir \( a \) et \( b \) à 0,01.
+\item Tracer cette droite sur le graphique de l'exercice 1.
+\end{enumerate}
+\exo{2}{À partir des paramètres}
+Pour une série double, on donne \( \overline x=12 \), \( \overline y=30 \), \( V(X)=9 \), \( V(Y)=16 \) et
+\( \mathrm{Cov}(X,Y)=-10{,}8 \).
+\begin{enumerate}
+\item Déterminer une équation de la droite de régression de \( Y \) en \( X \).
+\item Calculer le coefficient de corrélation \( r \) et l'interpréter.
+\end{enumerate}
+\exo{1}{Associer}
+Associer à chaque nuage son coefficient de corrélation : \( r=-0{,}95 \) ; \( r=0{,}02 \) ; \( r=0{,}98 \).
+\begin{center}\begin{tikzpicture}
+\begin{axis}[name=A,nuage,width=5.4cm,height=4cm,xmin=0,xmax=7,ymin=0,ymax=7,xtick=\empty,ytick=\empty,title={\small Nuage 1}]
+\addplot[points,mark size=1.7pt] coordinates {(1,3.1)(1.5,5.5)(2.2,1.6)(3,4.3)(3.6,6)(4.3,1.7)(5.1,5.1)(5.9,3.3)};
+\end{axis}
+\begin{axis}[name=B,at={(A.east)},anchor=west,xshift=1.3cm,nuage,width=5.4cm,height=4cm,xmin=0,xmax=7,ymin=0,ymax=7,xtick=\empty,ytick=\empty,title={\small Nuage 2}]
+\addplot[points,mark size=1.7pt] coordinates {(1,1)(1.6,2.1)(2.2,2)(3,3.4)(3.7,3.5)(4.4,4.9)(5.2,5)(6,6.2)};
+\end{axis}
+\begin{axis}[at={(B.east)},anchor=west,xshift=1.3cm,nuage,width=5.4cm,height=4cm,xmin=0,xmax=7,ymin=0,ymax=7,xtick=\empty,ytick=\empty,title={\small Nuage 3}]
+\addplot[points,mark size=1.7pt] coordinates {(1,5.4)(1.6,5.9)(2.2,4.6)(3,4.7)(3.7,3)(4.4,3.3)(5.2,1.6)(6,1.7)};
+\end{axis}
+\end{tikzpicture}\end{center}
+\exo{2}{Coefficient de corrélation}
+\begin{enumerate}
+\item Calculer le coefficient de corrélation de la série de l'exercice 1. L'interpréter.
+\item Une autre série a pour droite de régression \( y=1{,}5x+4 \), avec \( \overline x=6 \), \( V(X)=4 \) et
+\( V(Y)=10 \). Calculer \( \overline y \), \( \mathrm{Cov}(X,Y) \), puis \( r \) à 0,01 près.
+\end{enumerate}
+\exo{1}{Lire et utiliser une droite de régression}
+Dans une ferme, le poids \( y \) d'un agneau, en kg, et son âge \( x \), en semaines, sont liés par la droite
+\( y=1{,}8x+4{,}5 \). Le coefficient de corrélation est \( r=0{,}96 \), pour des agneaux de 1 à 12 semaines.
+\begin{enumerate}
+\item Peut-on utiliser cette droite pour faire des prévisions ? Justifier.
+\item Prévoir le poids d'un agneau de 10 semaines.
+\item À quel âge un agneau pèse-t-il environ 18 kg ?
+\item Pourquoi ne faut-il pas utiliser cette droite pour un animal de 2 ans ?
+\end{enumerate}
+\exo{2}{Le prix d'une moto}
+On a relevé l'âge \( x_i \) (en années) et le prix de vente \( y_i \) (en dizaines de milliers de francs) de
+5 motos du même modèle.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\textbf{Âge} \( x_i \) & 1 & 2 & 3 & 4 & 5 \\ \hline
+\textbf{Prix} \( y_i \) & 40 & 35 & 31 & 24 & 20 \\ \hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Calculer \( \overline x \), \( \overline y \), \( V(X) \), \( V(Y) \) et \( \mathrm{Cov}(X,Y) \).
+\item Calculer \( r \) à 0,001 près et l'interpréter.
+\item Déterminer une équation de la droite de régression de \( Y \) en \( X \).
+\item Quel prix peut-on prévoir pour une moto de 6 ans ?
+\item Que donne la formule pour une moto de 10 ans ? Que faut-il en penser ?
+\end{enumerate}
+\exo{2}{La récolte d'une coopérative}
+Le tableau donne la production d'arachide d'une coopérative, en tonnes. L'année 2020 a le rang 1.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+\textbf{Année} & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 \\ \hline
+\textbf{Rang} \( x_i \) & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+\textbf{Production} \( y_i \) & 12 & 15 & 17 & 20 & 21 & 23 \\ \hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Représenter le nuage de points et placer le point moyen \( G \).
+\item Calculer le coefficient de corrélation. Un ajustement par une droite est-il justifié ?
+\item Déterminer une équation de la droite de régression de \( Y \) en \( X \) (coefficients à 0,01 près), puis la
+tracer.
+\item Quelle production peut-on prévoir en 2028 ?
+\end{enumerate}
+\exo{2}{Une prévision est-elle possible ?}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\textbf{Numéro du maillot} \( x_i \) & 1 & 2 & 3 & 4 & 5 \\ \hline
+\textbf{Buts marqués} \( y_i \) & 7 & 12 & 6 & 13 & 7 \\ \hline
+\end{tabular}\end{center}
+Calculer \( r \) à 0,01 près. Peut-on prévoir le nombre de buts du joueur qui porte le numéro 6 ? Justifier.
+
+\end{document}

@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Série d'exercices n\textsuperscript{o}~9 : Probabilités}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+\textit{Difficulté :} \textcolor{myorange}{$\star$} application directe \quad
+\textcolor{myorange}{$\star\star$} entraînement \quad \textcolor{myorange}{$\star\star\star$} recherche
+
+\begin{points}
+\pp{Vocabulaire et formules}{1 et 2}
+\pp{Équiprobabilité : liste, tableau}{3 à 5}
+\pp{Équiprobabilité : dénombrement}{6 à 8}
+\pp{Non-équiprobabilité}{9 à 11}
+\pp{Synthèse}{12}
+\end{points}
+\exo{1}{Vocabulaire}
+On tire au hasard une carte numérotée de 1 à 12. On note \( A \) : \og le numéro est pair \fg{}, \( B \) :
+\og le numéro est un multiple de 3 \fg{} et \( C \) : \og le numéro est 1 \fg{}.
+\begin{enumerate}
+\item Écrire \( \Omega \), \( A \), \( B \) et \( C \).
+\item Déterminer \( A\cap B \), \( A\cup B \) et \( \overline A \).
+\item \( A \) et \( C \) sont-ils incompatibles ? Donner un exemple d'événement impossible.
+\end{enumerate}
+\exo{1}{Formules}
+\begin{enumerate}
+\item On donne \( p(A)=0{,}45 \), \( p(B)=0{,}3 \) et \( p(A\cap B)=0{,}15 \). Calculer \( p(\overline A) \) et
+\( p(A\cup B) \), puis la probabilité que ni \( A \) ni \( B \) ne soit réalisé.
+\item \( C \) et \( D \) sont incompatibles, \( p(C)=\frac14 \) et \( p(D)=\frac25 \). Calculer
+\( p(C\cup D) \).
+\end{enumerate}
+\exo{1}{Un dé à 8 faces}
+On lance un dé équilibré à 8 faces, numérotées de 1 à 8. Calculer la probabilité d'obtenir :
+\begin{multicols}{2}\begin{enumerate}
+\item un numéro impair ;
+\item un multiple de 3 ;
+\item un numéro strictement supérieur à 5 ;
+\item un numéro différent de 8.
+\end{enumerate}\end{multicols}
+\exo{2}{Le produit de deux dés}
+On lance deux dés équilibrés à 6 faces et on calcule le \textbf{produit} des numéros.
+\begin{enumerate}
+\item Faire un tableau à double entrée avec tous les produits possibles.
+\item Calculer la probabilité que le produit soit égal à 12.
+\item Calculer la probabilité que le produit soit impair, puis celle qu'il soit pair.
+\item Calculer la probabilité que le produit soit strictement supérieur à 20.
+\end{enumerate}
+\exo{2}{Au lycée}
+Dans un groupe de 50 élèves, il y a 28 filles. Parmi les filles, 12 sont internes. Parmi les garçons, 8 sont
+internes.
+\begin{enumerate}
+\item Recopier et compléter le tableau.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|}\hline
+ & \textbf{Filles} & \textbf{Garçons} & \textbf{Total} \\ \hline
+\textbf{Internes} & 12 & & \\ \hline
+\textbf{Externes} & & & \\ \hline
+\textbf{Total} & 28 & & 50 \\ \hline
+\end{tabular}\end{center}
+\item On choisit un élève au hasard. On note \( F \) : \og c'est une fille \fg{} et \( I \) : \og l'élève est
+interne \fg{}. Calculer \( p(F) \), \( p(I) \), \( p(F\cap I) \) et \( p(F\cup I) \).
+\end{enumerate}
+\exo{2}{Tirage simultané}
+Une urne contient 6 boules rouges et 4 boules bleues, indiscernables au toucher. On tire simultanément
+2 boules. Calculer la probabilité d'obtenir :
+\begin{multicols}{2}\begin{enumerate}
+\item deux boules rouges ;
+\item deux boules de couleurs différentes ;
+\item deux boules de la même couleur ;
+\item au moins une boule bleue.
+\end{enumerate}\end{multicols}
+\exo{2}{Tirages successifs}
+Cinq jetons portent les lettres A, B, C, D et E. On en tire trois, l'un après l'autre, et on note les lettres
+dans l'ordre pour former un \og mot \fg{} (avec ou sans signification).
+\begin{enumerate}
+\item On suppose que le tirage se fait \textbf{sans remise}.
+\begin{enumerate}
+\item Combien de mots peut-on former ?
+\item Calculer la probabilité que le mot commence par A.
+\item Calculer la probabilité que le mot contienne la lettre A.
+\end{enumerate}
+\item On suppose que le tirage se fait \textbf{avec remise}.
+\begin{enumerate}
+\item Combien de mots peut-on former ?
+\item Calculer la probabilité que les trois lettres soient différentes.
+\end{enumerate}
+\end{enumerate}
+\exo{2}{Une équipe}
+On choisit au hasard 3 élèves parmi 5 garçons et 4 filles. Calculer la probabilité que l'équipe compte :
+\begin{multicols}{3}\begin{enumerate}
+\item trois filles ;
+\item exactement deux filles ;
+\item au moins une fille.
+\end{enumerate}\end{multicols}
+\exo{1}{La roue}
+Une roue a quatre secteurs. Les probabilités sont données par le tableau :
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|c|c|}\hline
+\textbf{Couleur} & rouge & bleu & vert & jaune \\ \hline
+\textbf{Probabilité} & 0,3 & 0,25 & \( x \) & \( 2x \) \\ \hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Calculer \( x \).
+\item Les quatre couleurs sont-elles équiprobables ?
+\item Calculer la probabilité d'obtenir vert ou jaune, puis celle de ne pas obtenir rouge.
+\end{enumerate}
+\exo{2}{Un dé truqué}
+Un dé est truqué : chaque numéro pair a deux fois plus de chances de sortir que chaque numéro impair.
+\begin{enumerate}
+\item Calculer la probabilité de chaque numéro.
+\item Calculer la probabilité d'obtenir un numéro pair, puis un numéro supérieur ou égal à 5.
+\end{enumerate}
+\exo{3}{Des probabilités proportionnelles}
+Un dé est truqué : la probabilité de chaque numéro est proportionnelle à ce numéro, c'est-à-dire \( p_k=k\,x \)
+pour \( k=1\,;2\,;\dots\,;6 \).
+\begin{enumerate}
+\item Montrer que \( x=\frac{1}{21} \).
+\item Calculer la probabilité d'obtenir un numéro pair, puis celle d'obtenir au plus 3.
+\end{enumerate}
+\exo{3}{La tombola}
+Une tombola compte 100 billets : 1 billet gagne 10\,000 F, 4 billets gagnent 2\,000 F, 15 billets gagnent
+500 F, et les autres ne gagnent rien.
+\begin{enumerate}
+\item Modou achète un billet au hasard. Calculer la probabilité qu'il gagne quelque chose, puis celle qu'il
+gagne au moins 2\,000 F.
+\item Awa achète deux billets en même temps. Calculer la probabilité qu'elle ne gagne rien, puis celle qu'elle
+ait au moins un billet gagnant.
+\end{enumerate}
+
+\end{document}
