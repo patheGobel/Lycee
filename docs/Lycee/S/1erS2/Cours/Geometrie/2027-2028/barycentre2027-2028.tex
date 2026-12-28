@@ -1,0 +1,751 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\renewcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+\providecommand{\bary}{}\renewcommand{\bary}{\mathrm{bary}}
+\newcommand{\V}[1]{\overrightarrow{#1}}
+
+\begin{document}
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Barycentre de quatre points pondérés}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 5 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Restituer la définition du barycentre de quatre points et la relation vectorielle qui le caractérise.
+  \item Réduire un vecteur somme $a\V{MA}+b\V{MB}+c\V{MC}+d\V{MD}$.
+  \item Construire, s'il existe, le barycentre de quatre points et calculer ses coordonnées.
+  \item Calculer la distance d'un point à une droite.
+  \item Déterminer les lignes de niveau $\vec u\cdot\V{OM}=k$, $\V{MA}\cdot\V{MB}=k$ et $aMA^2+bMB^2=k$.
+  \item Déterminer le centre d'inertie d'une plaque homogène simple ou d'un disque évidé.
+\end{itemize}
+\end{tcolorbox}
+
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\jot}{6pt}
+
+\section*{I. Barycentre de quatre points}
+
+\subsection*{1. Rappel : barycentre de deux et de trois points}
+
+\begin{itemize}
+  \item Si $a+b\neq 0$, $G=\bary\{(A,a),(B,b)\}$ est l'unique point tel que $a\V{GA}+b\V{GB}=\vec 0$. On le construit avec $\V{AG}=\frac{b}{a+b}\V{AB}$.
+  \item Si $a+b+c\neq 0$, $G=\bary\{(A,a),(B,b),(C,c)\}$ est l'unique point tel que $a\V{GA}+b\V{GB}+c\V{GC}=\vec 0$.
+\end{itemize}
+
+\subsection*{2. Activité}
+
+$ABCD$ est un quadrilatère. $I$ est le milieu de $[AB]$, $J$ est le milieu de $[CD]$ et $G$ est le milieu de $[IJ]$.
+\begin{enumerate}
+  \item Faire une figure.
+  \item Exprimer $\V{GA}+\V{GB}$ en fonction de $\V{GI}$, puis $\V{GC}+\V{GD}$ en fonction de $\V{GJ}$.
+  \item En déduire que $\V{GA}+\V{GB}+\V{GC}+\V{GD}=\vec 0$.
+  \item Soit $M$ un point quelconque. Montrer que $\V{MA}+\V{MB}+\V{MC}+\V{MD}=4\V{MG}$.
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{minipage}[c]{0.6\linewidth}
+\begin{enumerate}
+  \item Voir la figure.
+  \item $I$ est le milieu de $[AB]$, donc $\V{GA}+\V{GB}=2\V{GI}$. De même, $\V{GC}+\V{GD}=2\V{GJ}$.
+  \item $G$ est le milieu de $[IJ]$, donc $\V{GI}+\V{GJ}=\vec 0$ :
+  \[
+  \begin{aligned}
+  \V{GA}+\V{GB}+\V{GC}+\V{GD}&=2\V{GI}+2\V{GJ}\\
+  &=2(\V{GI}+\V{GJ})\\
+  &=\vec 0
+  \end{aligned}
+  \]
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8,>=latex]
+  \coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (5.6,3); \coordinate (D) at (1,4);
+  \coordinate (I) at ($(A)!0.5!(B)$); \coordinate (J) at ($(C)!0.5!(D)$); \coordinate (G) at ($(I)!0.5!(J)$);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle; \draw[blue,thick] (I)--(J);
+  \foreach \p/\pos in {A/below left,B/below right,C/right,D/above left,I/below,J/above right} \fill (\p) circle (1.7pt) node[\pos]{$\p$};
+  \fill[red] (G) circle (2.4pt) node[right]{$G$};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[start=4]
+  \item On introduit $G$ avec la relation de Chasles :
+  \[
+  \begin{aligned}
+  \V{MA}+\V{MB}+\V{MC}+\V{MD}&=4\V{MG}+(\V{GA}+\V{GB}+\V{GC}+\V{GD})\\
+  &=4\V{MG}
+  \end{aligned}
+  \]
+\end{enumerate}
+\textbf{Conclusion :} $G$ est le \textbf{barycentre} des points $A$, $B$, $C$, $D$ affectés du même coefficient $1$.
+
+\subsection*{3. Définition et relation caractéristique}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Définition}]
+Soit $A$, $B$, $C$, $D$ quatre points et $a$, $b$, $c$, $d$ quatre réels tels que $a+b+c+d\neq 0$. Le \textbf{barycentre} du système $\{(A,a),(B,b),(C,c),(D,d)\}$ est l'\textbf{unique} point $G$ tel que :
+\[
+a\V{GA}+b\V{GB}+c\V{GC}+d\V{GD}=\vec 0
+\]
+\end{tcolorbox}
+
+\textit{Pourquoi un seul point ?} On écrit $\V{GB}=\V{GA}+\V{AB}$, $\V{GC}=\V{GA}+\V{AC}$ et $\V{GD}=\V{GA}+\V{AD}$. L'égalité devient $(a+b+c+d)\V{AG}=b\V{AB}+c\V{AC}+d\V{AD}$. Comme $a+b+c+d\neq 0$, un seul point $G$ convient :
+\[
+\V{AG}=\frac{b\V{AB}+c\V{AC}+d\V{AD}}{a+b+c+d}
+\]
+Si $a+b+c+d=0$, le barycentre \textbf{n'existe pas}.
+
+\exemple \textbf{Existence.} Pour $\{(A,2),(B,3),(C,-1),(D,4)\}$, la somme est $8\neq 0$ : le barycentre existe. Pour $\{(A,1),(B,-2),(C,3),(D,-2)\}$, la somme est $0$ : il n'existe pas.
+
+\exemple \textbf{Retrouver les coefficients.} On sait que $2\V{AG}+3\V{GB}-\V{DC}=\vec 0$. Écrivons $G$ comme barycentre de $A$, $B$, $C$, $D$. On fait partir tous les vecteurs de $G$, avec $\V{DC}=\V{GC}-\V{GD}$ :
+\[
+\begin{aligned}
+2\V{AG}+3\V{GB}-\V{DC}=\vec 0&\iff -2\V{GA}+3\V{GB}-(\V{GC}-\V{GD})=\vec 0\\
+&\iff -2\V{GA}+3\V{GB}-\V{GC}+\V{GD}=\vec 0
+\end{aligned}
+\]
+Comme $-2+3-1+1=1\neq 0$, $G=\bary\{(A,-2),(B,3),(C,-1),(D,1)\}$.
+
+\subsection*{4. Propriétés}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title={\textbf{Propriétés} (avec $s=a+b+c+d$)}]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Homogénéité :} on peut multiplier tous les coefficients par un même réel \textbf{non nul}, sans changer $G$.
+  \item \textbf{Barycentre partiel :} on peut remplacer des points par leur barycentre, affecté de la \textbf{somme} de leurs coefficients, si cette somme n'est pas nulle.
+  \item \textbf{Réduction, si $s\neq 0$ :} pour tout point $M$, $a\V{MA}+b\V{MB}+c\V{MC}+d\V{MD}=s\,\V{MG}$.
+  \item \textbf{Réduction, si $s=0$ :} le vecteur $a\V{MA}+b\V{MB}+c\V{MC}+d\V{MD}$ \textbf{ne dépend pas} de $M$. On le calcule en choisissant un point $M$ simple, par exemple $M=A$.
+  \item \textbf{Coordonnées :} $x_G=\dfrac{ax_A+bx_B+cx_C+dx_D}{s}$ \ et \ $y_G=\dfrac{ay_A+by_B+cy_C+dy_D}{s}$.
+\end{itemize}
+\end{tcolorbox}
+
+Si $a=b=c=d$, $G$ s'appelle l'\textbf{isobarycentre} de $A$, $B$, $C$, $D$. Pour un parallélogramme, c'est son centre.
+
+\exemple \textbf{Réduire un vecteur somme.} $ABCD$ est un parallélogramme de centre $O$.
+\begin{itemize}
+  \item $\V{MA}+\V{MB}+\V{MC}+\V{MD}$ : la somme est $4$ et l'isobarycentre est $O$. Le vecteur est égal à $4\V{MO}$.
+  \item $\V{MA}-2\V{MB}+3\V{MC}-2\V{MD}$ : la somme est $0$. On prend $M=A$ :
+  \[
+  \begin{aligned}
+  \V{MA}-2\V{MB}+3\V{MC}-2\V{MD}&=-2\V{AB}+3\V{AC}-2\V{AD}\\
+  &=-2(\V{AB}+\V{AD})+3\V{AC}\\
+  &=-2\V{AC}+3\V{AC}\\
+  &=\V{AC}
+  \end{aligned}
+  \]
+\end{itemize}
+
+\exemple \textbf{Calculer les coordonnées.} On donne $A(1,2)$, $B(3,-1)$, $C(-1,0)$, $D(2,4)$ et le point $G$ défini par :
+\[ G=\bary\{(A,1),(B,2),(C,-1),(D,2)\} \]
+La somme des coefficients est $4$ :
+\[
+\begin{aligned}
+x_G&=\frac{1\times 1+2\times 3-1\times(-1)+2\times 2}{4}=\frac{12}{4}=3\\
+y_G&=\frac{1\times 2+2\times(-1)-1\times 0+2\times 4}{4}=\frac84=2
+\end{aligned}
+\]
+Donc $G(3,2)$.
+
+\subsection*{5. Construire le barycentre de quatre points}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : les barycentres partiels}]
+\begin{enumerate}
+  \item On calcule la somme des coefficients. Si elle est nulle, on s'arrête : $G$ n'existe pas.
+  \item On regroupe les points \textbf{deux par deux}, avec des sommes \textbf{non nulles}. On construit $I$ et $J$, les deux barycentres partiels.
+  \item $G$ est le barycentre de $I$ et $J$ : on le place sur la droite $(IJ)$.
+\end{enumerate}
+\textbf{Attention :} avec les coefficients $1$, $-1$, $2$, $3$, on ne peut pas regrouper les deux premiers points ($1-1=0$). On change alors de groupes.
+\end{tcolorbox}
+
+\exemple Construisons $G=\bary\{(A,2),(B,3),(C,-1),(D,4)\}$. La somme est $8\neq 0$.
+
+\begin{minipage}[c]{0.52\linewidth}
+\begin{itemize}
+  \item $I=\bary\{(A,2),(B,3)\}$ : $\V{AI}=\frac35\V{AB}$.
+  \item $J=\bary\{(C,-1),(D,4)\}$ : $\V{CJ}=\frac43\V{CD}$. Le point $J$ est au-delà de $D$.
+  \item $G=\bary\{(I,5),(J,3)\}$ : $\V{IG}=\frac38\V{IJ}$.
+\end{itemize}
+\textbf{Autre méthode :} en prenant $M=A$ dans la réduction, on a
+$\V{AG}=\frac38\V{AB}-\frac18\V{AC}+\frac12\V{AD}$. On met ces trois vecteurs bout à bout à partir de $A$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8,>=latex]
+  \coordinate (A) at (0,0); \coordinate (B) at (6,0); \coordinate (C) at (7,4); \coordinate (D) at (1,5);
+  \coordinate (I) at ($(A)!3/5!(B)$); \coordinate (J) at ($(C)!4/3!(D)$); \coordinate (G) at ($(I)!3/8!(J)$);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle; \draw[dashed] (D)--(J); \draw[blue,thick] (I)--(J);
+  \foreach \p/\pos in {A/below left,B/below right,C/right,D/above right,I/below,J/above left} \fill (\p) circle (1.7pt) node[\pos]{$\p$};
+  \fill[red] (G) circle (2.4pt) node[right]{$G$};
+\end{tikzpicture}
+\end{minipage}
+
+\paragraph{Application 1 :}
+\begin{enumerate}
+  \item On donne $A(0,1)$, $B(2,3)$, $C(4,-1)$ et $D(-2,0)$. Calculer les coordonnées du point $G$, barycentre du système $\{(A,1),(B,2),(C,3),(D,-2)\}$.
+  \item $ABCD$ est un carré de centre $O$ et de côté $4$. Soit $G=\bary\{(A,1),(B,1),(C,1),(D,3)\}$.
+  \begin{enumerate}
+    \item Montrer que $4\V{GO}+2\V{GD}=\vec 0$, puis construire $G$.
+    \item Déterminer l'ensemble $(\Gamma)$ des points $M$ tels que $\|\V{MA}+\V{MB}+\V{MC}+3\V{MD}\|=12$.
+    \item Déterminer l'ensemble $(\Delta)$ des points $M$ tels que $\|\V{MA}+\V{MB}+\V{MC}+3\V{MD}\|=3\,\|\V{MA}+\V{MC}\|$.
+  \end{enumerate}
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item La somme est $1+2+3-2=4\neq 0$, donc $G$ existe :
+  \[
+  \begin{aligned}
+  x_G&=\frac{0+4+12+4}{4}=5\\
+  y_G&=\frac{1+6-3+0}{4}=1
+  \end{aligned}
+  \]
+  Donc $G(5,1)$.
+\end{enumerate}
+\begin{minipage}[c]{0.6\linewidth}
+\begin{enumerate}[start=2]
+  \item
+  \begin{enumerate}
+    \item On sépare $3\V{GD}=\V{GD}+2\V{GD}$. Comme $O$ est l'isobarycentre du carré :
+    \[
+    \begin{aligned}
+    \V{GA}+\V{GB}+\V{GC}+3\V{GD}=\vec 0
+    &\iff 4\V{GO}+2\V{GD}=\vec 0
+    \end{aligned}
+    \]
+    Donc $G=\bary\{(O,2),(D,1)\}$ et $\V{OG}=\frac13\V{OD}$.
+    \item La somme est $6$, donc $\|6\V{MG}\|=12\iff MG=2$. $(\Gamma)$ est le \textbf{cercle de centre $G$ et de rayon $2$}.
+    \item $O$ est le milieu de $[AC]$, donc $\V{MA}+\V{MC}=2\V{MO}$ :
+    \[
+    \begin{aligned}
+    6MG=3\times 2MO&\iff MG=MO
+    \end{aligned}
+    \]
+    $(\Delta)$ est la \textbf{médiatrice de $[OG]$}.
+  \end{enumerate}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.92,>=latex]
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,4); \coordinate (D) at (0,4);
+  \coordinate (O) at (2,2); \coordinate (G) at ($(O)!1/3!(D)$); \coordinate (N) at ($(O)!0.5!(G)$);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle; \draw[dashed] (A)--(C) (B)--(D);
+  \draw[red,thick] (G) circle (2); \draw[green!50!black,thick] ($(N)-(2,2)$)--($(N)+(2.6,2.6)$) node[right]{$(\Delta)$};
+  \node[red] at (-0.95,1.2) {$(\Gamma)$};
+  \foreach \p/\pos in {A/below left,B/below right,C/right,D/above left,O/below} \fill (\p) circle (1.7pt) node[\pos]{$\p$};
+  \fill[red] (G) circle (2.4pt) node[left,xshift=-1pt]{$G$};
+\end{tikzpicture}
+\end{minipage}
+
+\section*{II. Distance d'un point à une droite}
+
+Dans cette partie, le plan est muni d'un repère \textbf{orthonormé} $(O,\vec i,\vec j)$.
+
+\begin{minipage}[c]{0.6\linewidth}
+\paragraph{Définition :} Soit $H$ le projeté orthogonal d'un point $A$ sur une droite $(D)$. La \textbf{distance de $A$ à $(D)$} est la longueur $AH$. C'est la plus petite distance entre $A$ et un point de $(D)$.
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Propriété}]
+Si $(D) : ax+by+c=0$ et $A(x_A,y_A)$, alors :
+\[
+d(A,(D))=\frac{|ax_A+by_A+c|}{\sqrt{a^2+b^2}}
+\]
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8,>=latex]
+  \draw[thick] (-0.5,-0.25)--(6,3) node[above]{$(D)$};
+  \coordinate (H) at (3,1.5); \coordinate (A) at (2,3.5);
+  \draw[blue,very thick] (A)--(H); \draw (H) ++(0.224,0.112) -- ++(-0.112,0.224) -- ++(-0.224,-0.112);
+  \draw[->,red,thick] (4.8,2.4)--++(-0.5,1) node[above]{$\vec n(a,b)$};
+  \fill (A) circle (1.8pt) node[above]{$A$} (H) circle (1.8pt) node[below right]{$H$};
+\end{tikzpicture}
+\end{minipage}
+
+\textit{Démonstration.} Le vecteur $\vec n(a,b)$ est normal à $(D)$. Comme $H\in(D)$, $ax_H+by_H=-c$ :
+\[
+\begin{aligned}
+\vec n\cdot\V{AH}&=a(x_H-x_A)+b(y_H-y_A)\\
+&=-(ax_A+by_A+c)
+\end{aligned}
+\]
+Or $\vec n$ et $\V{AH}$ sont colinéaires, donc $|\vec n\cdot\V{AH}|=\sqrt{a^2+b^2}\times AH$. On en déduit la formule.
+
+\exemple La distance de $A(2,1)$ à $(D) : 3x+4y+5=0$ est $\dfrac{|3\times 2+4\times 1+5|}{\sqrt{3^2+4^2}}=\dfrac{15}{5}=3$.
+
+\paragraph{Application 2 :} On donne $A(1,4)$, $B(-1,0)$ et $C(3,3)$.
+\begin{enumerate}
+  \item Déterminer une équation de la droite $(BC)$, puis calculer $d(A,(BC))$.
+  \item En déduire l'aire du triangle $ABC$.
+  \item Montrer que le cercle de centre $A$ et de rayon $2$ est tangent à $(BC)$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item $\V{BC}(4,3)$, donc $\vec n(3,-4)$ est normal à $(BC)$ et $(BC) : 3x-4y+c=0$. Comme $B\in(BC)$, $-3+c=0$, donc $c=3$. Ainsi $(BC) : 3x-4y+3=0$ et :
+  \[
+  d(A,(BC))=\frac{|3-16+3|}{\sqrt{3^2+(-4)^2}}=\frac{10}{5}=2
+  \]
+  \item $BC=\sqrt{4^2+3^2}=5$. L'aire est $\dfrac{BC\times d(A,(BC))}{2}=\dfrac{5\times 2}{2}=5$ unités d'aire.
+  \item La distance du centre $A$ à la droite est égale au rayon ($2$) : la droite $(BC)$ est tangente au cercle.
+\end{enumerate}
+
+\section*{III. Lignes de niveau}
+
+\paragraph{Définition :} Soit $f$ une application qui, à tout point $M$ du plan, associe un réel $f(M)$. La \textbf{ligne de niveau $k$} de $f$ est l'ensemble des points $M$ tels que $f(M)=k$.
+
+\subsection*{1. Ligne de niveau $\vec u\cdot\protect\overrightarrow{OM}=k$ \ ($\vec u\neq\vec 0$)}
+
+\begin{minipage}[c]{0.6\linewidth}
+On place le point $H$ tel que $\V{OH}=\frac{k}{\|\vec u\|^2}\vec u$. Alors $\vec u\cdot\V{OH}=k$ et :
+\[
+\begin{aligned}
+\vec u\cdot\V{OM}=k&\iff\vec u\cdot\V{OM}=\vec u\cdot\V{OH}\\
+&\iff\vec u\cdot\V{HM}=0
+\end{aligned}
+\]
+C'est la \textbf{droite passant par $H$ et de vecteur normal $\vec u$}.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8,>=latex]
+  \draw[dashed] (-0.8,0)--(4.6,0); \draw[->,blue,very thick] (0,0)--(1.6,0) node[midway,below]{$\vec u$};
+  \draw[red,very thick] (3.2,-1)--(3.2,2.3) node[left]{$\vec u\cdot\V{OM}=k$};
+  \draw (3.2,0.25)--(2.95,0.25)--(2.95,0); \draw[->] (0,0)--(3.2,1.3);
+  \fill (0,0) circle (1.8pt) node[below]{$O$} (3.2,0) circle (1.8pt) node[below right]{$H$} (3.2,1.3) circle (1.8pt) node[right]{$M$};
+\end{tikzpicture}
+
+\small Cas $k>0$
+\end{minipage}
+
+\exemple Si $\|\vec u\|=2$ et $k=6$, alors $\V{OH}=\frac64\vec u=\frac32\vec u$. L'ensemble est la droite perpendiculaire à la direction de $\vec u$, qui passe par $H$ avec $OH=3$.
+
+\subsection*{2. Ligne de niveau $\protect\overrightarrow{MA}\cdot\protect\overrightarrow{MB}=k$}
+
+Soit $I$ le milieu de $[AB]$. Comme $\V{IB}=-\V{IA}$ :
+\[
+\begin{aligned}
+\V{MA}\cdot\V{MB}&=(\V{MI}+\V{IA})\cdot(\V{MI}-\V{IA})\\
+&=MI^2-IA^2\\
+&=MI^2-\frac{AB^2}{4}
+\end{aligned}
+\]
+Donc $\V{MA}\cdot\V{MB}=k\iff MI^2=k+\dfrac{AB^2}{4}$. On regarde ensuite le \textbf{signe} du second membre.
+
+\exemple On prend $AB=6$, donc $\frac{AB^2}{4}=9$.
+\begin{itemize}
+  \item $\V{MA}\cdot\V{MB}=-5\iff MI^2=4\iff MI=2$ : c'est le cercle de centre $I$ et de rayon $2$.
+  \item $\V{MA}\cdot\V{MB}=-9\iff MI^2=0$ : c'est le point $I$ seul.
+  \item $\V{MA}\cdot\V{MB}=-12\iff MI^2=-3$ : c'est impossible, l'ensemble est vide.
+  \item $\V{MA}\cdot\V{MB}=0\iff MI=3$ : c'est le cercle de diamètre $[AB]$.
+\end{itemize}
+
+\subsection*{3. Ligne de niveau $aMA^2+bMB^2=k$}
+
+\textbf{1\textsuperscript{er} cas : $a+b\neq 0$.} Soit $G=\bary\{(A,a),(B,b)\}$. On introduit $G$ :
+\[
+\begin{aligned}
+aMA^2+bMB^2&=a(\V{MG}+\V{GA})^2+b(\V{MG}+\V{GB})^2\\
+&=(a+b)MG^2+2\V{MG}\cdot\underbrace{(a\V{GA}+b\V{GB})}_{\vec 0}+aGA^2+bGB^2\\
+&=(a+b)MG^2+aGA^2+bGB^2
+\end{aligned}
+\]
+On obtient $MG^2=\dfrac{k-aGA^2-bGB^2}{a+b}$ : un cercle de centre $G$, le point $G$ ou l'ensemble vide.
+
+\medskip
+\textbf{2\textsuperscript{e} cas : $a+b=0$} (avec $a\neq 0$ et $A\neq B$). Soit $I$ le milieu de $[AB]$. On factorise :
+\[
+\begin{aligned}
+MA^2-MB^2&=(\V{MA}-\V{MB})\cdot(\V{MA}+\V{MB})\\
+&=\V{BA}\cdot 2\V{MI}\\
+&=2\,\V{AB}\cdot\V{IM}
+\end{aligned}
+\]
+Donc $aMA^2-aMB^2=k\iff\V{AB}\cdot\V{IM}=\dfrac{k}{2a}$ : c'est une \textbf{droite perpendiculaire à $(AB)$}.
+
+\exemple On prend $AB=3$.
+\begin{itemize}
+  \item $MA^2+2MB^2=18$ : $G=\bary\{(A,1),(B,2)\}$, donc $GA=2$ et $GB=1$.
+  \[
+  \begin{aligned}
+  MA^2+2MB^2=18&\iff 3MG^2+4+2=18\\
+  &\iff MG^2=4\\
+  &\iff MG=2
+  \end{aligned}
+  \]
+  C'est le cercle de centre $G$ et de rayon $2$.
+  \item $MA^2-MB^2=9\iff\V{AB}\cdot\V{IM}=\frac92$. On place $H$ tel que $\V{IH}=\frac{9/2}{9}\V{AB}=\frac12\V{AB}$, donc $H=B$. C'est la droite perpendiculaire à $(AB)$ en $B$.
+\end{itemize}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : reconnaître une ligne de niveau}]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Forme} & \textbf{Point à introduire} & \textbf{Ensemble obtenu}\\ \hline
+$\vec u\cdot\V{OM}=k$ & $H$ tel que $\V{OH}=\frac{k}{\|\vec u\|^2}\vec u$ & une droite\\ \hline
+$\V{MA}\cdot\V{MB}=k$ & le milieu $I$ de $[AB]$ & cercle, point ou ensemble vide\\ \hline
+$aMA^2+bMB^2=k$, $a+b\neq 0$ & $G=\bary\{(A,a),(B,b)\}$ & cercle, point ou ensemble vide\\ \hline
+$aMA^2+bMB^2=k$, $a+b=0$ & le milieu $I$ de $[AB]$ & une droite\\ \hline
+\end{tabular}
+\end{tcolorbox}
+
+\newpage
+\paragraph{Application 3 :} $A$ et $B$ sont deux points tels que $AB=4$ et $I$ est le milieu de $[AB]$. Déterminer et construire l'ensemble des points $M$ tels que :
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $\V{AB}\cdot\V{AM}=4$
+  \item $\V{MA}\cdot\V{MB}=5$
+  \item $MA^2+3MB^2=28$
+  \item $MA^2-MB^2=8$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item On place $H$ tel que $\V{AH}=\frac{4}{4^2}\V{AB}=\frac14\V{AB}$, donc $AH=1$. L'ensemble $(\mathcal D_1)$ est la droite perpendiculaire à $(AB)$ en $H$.
+  \item $MI^2=5+\frac{4^2}{4}=9$, donc $MI=3$. L'ensemble $(\mathcal C_1)$ est le cercle de centre $I$ et de rayon $3$.
+\end{enumerate}
+\begin{minipage}[c]{0.56\linewidth}
+\begin{enumerate}[start=3]
+  \item Soit $G=\bary\{(A,1),(B,3)\}$. On a $\V{AG}=\frac34\V{AB}$, donc $GA=3$ et $GB=1$ :
+  \[
+  \begin{aligned}
+  MA^2+3MB^2=28&\iff 4MG^2+9+3=28\\
+  &\iff MG^2=4\\
+  &\iff MG=2
+  \end{aligned}
+  \]
+  L'ensemble $(\mathcal C_2)$ est le cercle de centre $G$ et de rayon $2$.
+  \item $2\V{AB}\cdot\V{IM}=8\iff\V{AB}\cdot\V{IM}=4$. On place $K$ tel que $\V{IK}=\frac{4}{16}\V{AB}=\frac14\V{AB}$. Alors $AK=2+1=3$, donc $K=G$. L'ensemble $(\mathcal D_2)$ est la droite perpendiculaire à $(AB)$ en $G$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.78]
+  \draw[dashed] (-1.6,0)--(5.8,0);
+  \draw[blue,thick] (2,0) circle (3); \draw[red,thick] (3,0) circle (2);
+  \draw[green!50!black,thick] (1,-3.2)--(1,3.4) node[above]{$(\mathcal D_1)$}; \draw[orange!90!black,thick] (3,-3.2)--(3,3.4) node[above]{$(\mathcal D_2)$};
+  \node[blue] at (-0.9,2.2) {$(\mathcal C_1)$}; \node[red] at (3.85,0.95) {$(\mathcal C_2)$};
+  \foreach \x/\n/\pos in {0/A/below,1/H/below left,2/I/below,3/G/below right,4/B/below} \fill (\x,0) circle (2pt) node[\pos]{$\n$};
+\end{tikzpicture}
+\end{minipage}
+
+\section*{IV. Centre d'inertie d'une plaque homogène}
+
+\subsection*{1. Définition et propriétés}
+
+Une plaque est \textbf{homogène} si sa masse est répartie uniformément : la masse est alors proportionnelle à l'\textbf{aire}. Son centre d'inertie $G$ est son « point d'équilibre ».
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Propriétés admises}]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Symétrie :} si la plaque a un centre de symétrie, c'est $G$ (disque, rectangle, parallélogramme). Si elle a un axe de symétrie, $G$ est sur cet axe.
+  \item \textbf{Triangle :} $G$ est le centre de gravité du triangle.
+  \item \textbf{Réunion :} si la plaque est formée de deux plaques sans chevauchement, de centres $G_1$, $G_2$ et d'aires $\mathcal A_1$, $\mathcal A_2$, alors $G=\bary\{(G_1,\mathcal A_1),(G_2,\mathcal A_2)\}$.
+  \item \textbf{Plaque évidée :} si on enlève la deuxième plaque de la première, alors $G=\bary\{(G_1,\mathcal A_1),(G_2,\mathbf{-}\mathcal A_2)\}$.
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+\subsection*{2. Exemples}
+
+\exemple \textbf{Une plaque en forme de L.}
+
+\begin{minipage}[c]{0.6\linewidth}
+On la découpe en deux rectangles :
+\begin{itemize}
+  \item à gauche : aire $2\times 6=12$, centre $G_1(1,3)$ ;
+  \item à droite : aire $4\times 2=8$, centre $G_2(4,1)$.
+\end{itemize}
+$G=\bary\{(G_1,12),(G_2,8)\}=\bary\{(G_1,3),(G_2,2)\}$, donc :
+\[
+\begin{aligned}
+x_G&=\frac{3\times 1+2\times 4}{5}=2{,}2\\
+y_G&=\frac{3\times 3+2\times 1}{5}=2{,}2
+\end{aligned}
+\]
+Ici, $G$ est en dehors de la plaque.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62,>=latex]
+  \fill[gray!20] (0,0)--(6,0)--(6,2)--(2,2)--(2,6)--(0,6)--cycle; \draw[thick] (0,0)--(6,0)--(6,2)--(2,2)--(2,6)--(0,6)--cycle;
+  \draw[->] (0,0)--(7,0) node[right]{$x$}; \draw[->] (0,0)--(0,7) node[above]{$y$}; \draw[dashed] (2,0)--(2,2);
+  \foreach \v in {2,6} {\node[below] at (\v,0) {$\v$}; \node[left] at (0,\v) {$\v$};} \node[below left] at (0,0) {$O$};
+  \draw[blue,dashed] (1,3)--(4,1); \fill[blue] (1,3) circle (2.6pt) node[above]{$G_1$} (4,1) circle (2.6pt) node[right]{$G_2$}; \fill[red] (2.2,2.2) circle (3pt) node[above right]{$G$};
+\end{tikzpicture}
+\end{minipage}
+
+\exemple \textbf{Un disque évidé d'un autre disque.} Dans un disque de centre $O$ et de rayon $R$, on enlève le disque de centre $O'$ et de rayon $\frac R2$, tangent intérieurement au premier.
+
+\begin{minipage}[c]{0.6\linewidth}
+Les aires sont $\pi R^2$ et $\pi\left(\frac R2\right)^2=\frac{\pi R^2}{4}$. On simplifie les coefficients :
+\[
+\begin{aligned}
+G&=\bary\left\{(O,\pi R^2),\left(O',-\tfrac{\pi R^2}{4}\right)\right\}\\
+&=\bary\{(O,4),(O',-1)\}
+\end{aligned}
+\]
+Donc $\V{OG}=-\frac13\V{OO'}$. Or $OO'=\frac R2$, donc $OG=\frac R6$, du côté opposé à $O'$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \fill[gray!25,even odd rule] (0,0) circle (2) (1,0) circle (1); \draw[thick] (0,0) circle (2) (1,0) circle (1); \draw[dashed] (-2.3,0)--(2.3,0);
+  \fill (0,0) circle (1.6pt) node[below right]{$O$} (1,0) circle (1.6pt) node[below right]{$O'$}; \fill[red] (-1/3,0) circle (2pt) node[above left]{$G$};
+\end{tikzpicture}
+\end{minipage}
+
+\paragraph{Application 4 :}
+\begin{enumerate}
+  \item Une plaque homogène est formée d'un carré de côté $6$ surmonté d'un triangle isocèle de hauteur $3$. Dans le repère de la figure, calculer les coordonnées de son centre d'inertie $G$.
+  \item Dans un disque homogène de centre $O$ et de rayon $R$, on découpe un carré de centre $C$ et de côté $\frac R2$, avec $OC=\frac R2$. Déterminer la position du centre d'inertie $G'$ de la plaque restante.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.5,>=latex]
+  \fill[gray!20] (0,0)--(6,0)--(6,6)--(3,9)--(0,6)--cycle; \draw[thick] (0,0)--(6,0)--(6,6)--(3,9)--(0,6)--cycle; \draw[dashed] (0,6)--(6,6) (3,9)--(0,9);
+  \draw[->] (0,0)--(7.2,0) node[right]{$x$}; \draw[->] (0,0)--(0,10) node[above]{$y$}; \node[below] at (6,0) {$6$}; \node[left] at (0,6) {$6$}; \node[left] at (0,9) {$9$};
+  \begin{scope}[shift={(15,4.5)},scale=2]
+    \fill[gray!25,even odd rule] (0,0) circle (2) (0.5,-0.5) rectangle (1.5,0.5); \draw[thick] (0,0) circle (2) (0.5,-0.5) rectangle (1.5,0.5); \draw[dashed] (-2.3,0)--(2.3,0);
+    \fill (0,0) circle (1.6pt) node[below]{$O$} (1,0) circle (1.6pt) node[below]{$C$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\subsection*{Correction de l'application 4}
+\begin{enumerate}
+  \item Le carré a pour aire $36$ et pour centre $G_1(3,3)$. Le triangle a pour sommets $(0,6)$, $(6,6)$ et $(3,9)$ : son aire est $\frac{6\times 3}{2}=9$ et son centre de gravité est $G_2\left(\frac{0+6+3}{3},\frac{6+6+9}{3}\right)$, soit $G_2(3,7)$.
+
+  $G=\bary\{(G_1,36),(G_2,9)\}=\bary\{(G_1,4),(G_2,1)\}$, donc :
+  \[
+  \begin{aligned}
+  x_G&=\frac{4\times 3+3}{5}=3\\
+  y_G&=\frac{4\times 3+7}{5}=3{,}8
+  \end{aligned}
+  \]
+  Donc $G(3\ ;\ 3{,}8)$. Ce point est bien sur l'axe de symétrie de la plaque, d'équation $x=3$.
+  \item Le disque a pour aire $\pi R^2$ et le carré enlevé $\frac{R^2}{4}$. On multiplie les coefficients par $\frac{4}{R^2}$ :
+  \[
+  \begin{aligned}
+  G'&=\bary\left\{(O,\pi R^2),\left(C,-\tfrac{R^2}{4}\right)\right\}\\
+  &=\bary\{(O,4\pi),(C,-1)\}
+  \end{aligned}
+  \]
+  Donc $\V{OG'}=-\frac{1}{4\pi-1}\V{OC}$ et $OG'=\frac{1}{4\pi-1}\times\frac R2\approx 0{,}043\,R$. $G'$ est sur la droite $(OC)$, du côté opposé à $C$, très près de $O$.
+\end{enumerate}
+\end{document}
