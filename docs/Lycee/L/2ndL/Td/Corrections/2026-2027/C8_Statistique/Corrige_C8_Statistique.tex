@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr,needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C8 : Statistique -- Corrigé de la série d'exercices}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+\newcommand{\pc}{\,\%}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\ecc}{E.C.C.}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\allowdisplaybreaks
+
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#2) grid (#3,#4);
+  \draw[->,thick] (#1,0)--(#3+0.5,0) node[below]{$x$};
+  \draw[->,thick] (0,#2)--(0,#4+0.5) node[left]{$y$};
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};}
+\newcommand{\point}[4][above right]{\fill (#2,#3) circle(2.5pt) node[#1]{$#4$};}
+\tikzset{da/.style={orangec,very thick},db/.style={vert,very thick},dc/.style={blue!70!black,very thick},
+  ha/.style={pattern=north east lines,pattern color=orangec!75},
+  hb/.style={pattern=north west lines,pattern color=vert!75},
+  hc/.style={pattern=horizontal lines,pattern color=gray},
+  lecture/.style={blue!70!black,thick,dashed}}
+\pgfplotsset{cours/.style={axis lines=left,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  xticklabel style={/pgf/number format/set thousands separator={}},
+  yticklabel style={/pgf/number format/use comma,/pgf/number format/set thousands separator={\,}},
+  enlargelimits=false,clip=false,width=\linewidth},
+  ligne/.style={orangec,very thick,mark=*,mark size=1.8pt},
+  ligneb/.style={vert,very thick,mark=*,mark size=1.8pt},
+  repere/.style={axis lines=middle,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\small},xlabel={$x$},ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)},anchor=north west},ylabel style={at={(ticklabel* cs:1)},anchor=south east},
+  xticklabel style={/pgf/number format/use comma},yticklabel style={/pgf/number format/use comma},
+  enlargelimits=false,clip=false,width=\linewidth},
+  courbe/.style={orangec,very thick,no marks,samples=80},
+  courbeb/.style={vert,very thick,no marks,samples=80},
+  pts/.style={only marks,mark=*,mark size=1.8pt,black}}
+\newcounter{exo}
+\newcommand{\correction}[1]{\refstepcounter{exo}\par\Needspace{8\baselineskip}\bigskip
+  {\bfseries\textcolor{vert}{Exercice \theexo\ : #1}}\par\nopagebreak\smallskip}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Corrigé de la série d'exercices\\[2pt] Chapitre 8 : Statistique}
+\end{tcolorbox}
+
+\correction{Vocabulaire, effectifs, fréquences et effectifs cumulés}
+\textbf{1.} La population est l'ensemble des élèves de la classe, le caractère est l'âge et $N=24$.
+
+\textbf{2.}
+\begin{center}\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|c|c|}\hline Âge&15&16&17&18&Total\\\hline Effectif&6&10&6&2&24\\\hline Fréquence&$25\pc$&$41{,}7\pc$&$25\pc$&$8{,}3\pc$&$100\pc$\\\hline \ecc&6&16&22&24&\\\hline\end{tabular}\end{center}
+\textbf{3.} 16 élèves ont 16 ans ou moins, et $24-16=8$ élèves ont plus de 16 ans.
+
+\correction{Mode, moyenne, médiane et quartiles d'une série discrète}
+\textbf{1.} Le plus grand effectif est 10 : le mode est 16 ans.
+\[\begin{aligned}
+\xb&=\frac{6\times15+10\times16+6\times17+2\times18}{24}\\&=\frac{388}{24}\\&\approx16{,}2
+\end{aligned}\]
+\textbf{2.} $N=24$ est pair : les valeurs de rangs 12 et 13 sont $16$ et $16$, donc $Me=16$.\\
+$\tfrac{24}4=6$ : la 6\ieme{} valeur est $15$, donc $Q_1=15$. \quad $\tfrac{3\times24}4=18$ : la 18\ieme{} valeur est $17$, donc $Q_3=17$.
+
+\textbf{3.} L'âge le plus fréquent est 16 ans. Au moins la moitié des élèves ont 16 ans ou moins. Au moins trois quarts des élèves ont 17 ans ou moins.
+
+\correction{Série non rangée d'effectif impair}
+\textbf{1.} On range d'abord les valeurs : $6$ ; $7$ ; $9$ ; $10$ ; $12$ ; $15$ ; $18$. $N=7$ est impair.\\
+Rang de la médiane : $\tfrac{7+1}2=4$, donc $Me=10$.\\
+$\tfrac74=1{,}75$ : rang 2, donc $Q_1=7$. \qquad $\tfrac{3\times7}4=5{,}25$ : rang 6, donc $Q_3=15$.
+
+\textbf{2.}
+\[\begin{aligned}
+\xb&=\frac{6+7+9+10+12+15+18}7\\&=\frac{77}7\\&=11
+\end{aligned}\]
+L'étendue est $18-6=12$ et l'écart interquartile est $15-7=8$.
+
+\correction{Interpréter un diagramme en bâtons}
+\textbf{1.} $4+7+9+5+3=28$ élèves.
+
+\textbf{2.} Le bâton le plus haut correspond à 2 : le mode est 2 jours.
+
+\textbf{3.} Les \ecc{} sont $4$ ; $11$ ; $20$ ; $25$ ; $28$.\\
+$N=28$ est pair : les valeurs de rangs 14 et 15 sont $2$ et $2$, donc $Me=2$.\\
+$\tfrac{28}4=7$ : $Q_1=1$. \qquad $\tfrac{3\times28}4=21$ : $Q_3=3$.
+
+\textbf{4.}
+\[\begin{aligned}
+\xb&=\frac{4\times0+7\times1+9\times2+5\times3+3\times4}{28}\\&=\frac{52}{28}\\&\approx1{,}9
+\end{aligned}\]
+
+\correction{Série regroupée en classes : histogramme, polygone et caractéristiques}
+\begin{minipage}[t]{0.48\linewidth}\centering
+\textbf{1.} Histogramme
+
+\begin{tikzpicture}\begin{axis}[cours,height=5.4cm,xmin=145,xmax=193,ymin=0,ymax=23,xtick={150,160,...,190},ytick={0,5,...,20},xmajorgrids=false,xlabel={Taille (cm)},ylabel={Effectif}]
+\filldraw[fill=vert!55,draw=vert] (axis cs:150,0) rectangle (axis cs:160,10);\filldraw[fill=orangec!70,draw=orangec] (axis cs:160,0) rectangle (axis cs:170,20);
+\filldraw[fill=vert!55,draw=vert] (axis cs:170,0) rectangle (axis cs:180,15);\filldraw[fill=vert!55,draw=vert] (axis cs:180,0) rectangle (axis cs:190,5);
+\end{axis}\end{tikzpicture}
+
+La classe modale est $[160\,;\,170[$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\textbf{2.} \ecc{} : $10$ ; $30$ ; $45$ ; $50$
+
+\begin{tikzpicture}\begin{axis}[cours,height=5.4cm,xmin=145,xmax=193,ymin=0,ymax=54,xtick={150,160,...,190},ytick={0,10,...,50},xlabel={Taille (cm)},ylabel={\ecc}]
+\addplot[ligne] coordinates {(150,0) (160,10) (170,30) (180,45) (190,50)};
+\draw[lecture] (axis cs:145,25)--(axis cs:167.5,25)--(axis cs:167.5,0);
+\draw[vert,thick,dashed] (axis cs:145,12.5)--(axis cs:161.25,12.5)--(axis cs:161.25,0) (axis cs:145,37.5)--(axis cs:175,37.5)--(axis cs:175,0);
+\end{axis}\end{tikzpicture}
+\end{minipage}
+
+$\tfrac N4=12{,}5$ ; $\tfrac N2=25$ ; $\tfrac{3N}4=37{,}5$. Par interpolation linéaire :
+\[\begin{aligned}
+Q_1&=160+\frac{10}{20}\times(12{,}5-10)\\&=161{,}25
+\end{aligned}\quad
+\begin{aligned}
+Me&=160+\frac{10}{20}\times(25-10)\\&=167{,}5
+\end{aligned}\quad
+\begin{aligned}
+Q_3&=170+\frac{10}{15}\times(37{,}5-30)\\&=175
+\end{aligned}\]
+\textbf{3.} Les centres des classes sont $155$ ; $165$ ; $175$ ; $185$.
+\[\begin{aligned}
+\xb&=\frac{10\times155+20\times165+15\times175+5\times185}{50}\\&=\frac{8\,400}{50}\\&=168
+\end{aligned}\]
+\[\begin{aligned}
+V&=\frac{10(155-168)^2+20(165-168)^2+15(175-168)^2+5(185-168)^2}{50}\\&=\frac{1\,690+180+735+1\,445}{50}\\&=81
+\end{aligned}\qquad
+\begin{aligned}
+\sigma&=\sqrt{81}\\&=9
+\end{aligned}\]
+\textbf{4.} Environ la moitié des élèves mesurent moins de 167,5 cm. L'écart interquartile est $175-161{,}25=13{,}75$ cm : environ la moitié des élèves ont une taille comprise entre 161,25 cm et 175 cm.
+
+\correction{Interpréter un polygone des effectifs cumulés croissants}
+\textbf{1.} Le point d'abscisse $20$ a pour ordonnée $24$ : 24 élèves.
+
+\textbf{2.} On lit les abscisses des points d'ordonnées $15$, $30$ et $45$ : $Q_1\approx15$ ; $Me\approx22{,}5$ ; $Q_3\approx29$.\\
+Contrôle par interpolation linéaire :
+\[\begin{aligned}
+Q_1&=10+\frac{10}{18}\times(15-6)\\&=15
+\end{aligned}\quad
+\begin{aligned}
+Me&=20+\frac{10}{24}\times(30-24)\\&=22{,}5
+\end{aligned}\quad
+\begin{aligned}
+Q_3&=20+\frac{10}{24}\times(45-24)\\&=28{,}75
+\end{aligned}\]
+La médiane est donc d'environ 2\,250 m.
+
+\textbf{3.} On soustrait les \ecc{} successifs :
+\begin{center}\begin{tabular}{|l|c|c|c|c|}\hline Classe&$[0\,;\,10[$&$[10\,;\,20[$&$[20\,;\,30[$&$[30\,;\,40[$\\\hline Effectif&$6$&$24-6=18$&$48-24=24$&$60-48=12$\\\hline\end{tabular}\end{center}
+La classe modale est $[20\,;\,30[$ : c'est là que le polygone est le plus incliné.
+
+\correction{Étendue, variance et écart type}
+\textbf{1.} $\xb=\tfrac{30}5=6$ et l'étendue est $9-3=6$.
+\[\begin{aligned}
+V&=\frac{(3-6)^2+2(5-6)^2+(8-6)^2+(9-6)^2}5\\&=\frac{9+2+4+9}5\\&=4{,}8
+\end{aligned}\qquad\qquad
+\begin{aligned}
+\sigma&=\sqrt{4{,}8}\\&\approx2{,}2
+\end{aligned}\]
+\textbf{2.} $\xb=\tfrac{15+28+27}{10}=7$ et l'étendue est $9-5=4$.
+\[\begin{aligned}
+V&=\frac{3(5-7)^2+4(7-7)^2+3(9-7)^2}{10}\\&=\frac{12+0+12}{10}\\&=2{,}4
+\end{aligned}\qquad\qquad
+\begin{aligned}
+\sigma&=\sqrt{2{,}4}\\&\approx1{,}5
+\end{aligned}\]
+
+\correction{Comparer deux séries}
+\textbf{1.} $\xb_A=\tfrac{500}5=100$ et $\xb_B=\tfrac{500}5=100$.
+\[\begin{aligned}
+V_A&=\frac{(-20)^2+(-10)^2+0^2+10^2+20^2}5\\&=\frac{1\,000}5\\&=200
+\end{aligned}\qquad\qquad
+\begin{aligned}
+V_B&=\frac{(-60)^2+(-30)^2+0^2+30^2+60^2}5\\&=\frac{9\,000}5\\&=1\,800
+\end{aligned}\]
+$\sigma_A=\sqrt{200}\approx14{,}1$ mm et $\sigma_B=\sqrt{1\,800}\approx42{,}4$ mm.
+
+\textbf{2.} Les moyennes sont égales, mais $\sigma_A<\sigma_B$ : les pluies sont plus régulières dans le village A.
+
+\correction{Exercice de synthèse : moyenne ou médiane ?}
+\textbf{1.} Soit $x$ la cinquième note.
+\[\begin{aligned}
+\frac{10+14+9+13+x}5=12&\Leftrightarrow46+x=60\\&\Leftrightarrow x=14
+\end{aligned}\]
+Il doit obtenir 14.
+
+\textbf{2.} $\xb=\tfrac{600}5=120$, soit 120\,000 F. La série est rangée et $N=5$ : la valeur de rang 3 est $Me=70$, soit 70\,000 F.\\
+La médiane décrit mieux la situation : quatre employés sur cinq gagnent 75\,000 F ou moins. La moyenne est tirée vers le haut par un seul salaire très élevé.
+
+\textbf{3.} $\xb=\tfrac{650}5=130$ : la moyenne augmente de 10\,000 F. La médiane reste 70\,000 F.
+
+\end{document}

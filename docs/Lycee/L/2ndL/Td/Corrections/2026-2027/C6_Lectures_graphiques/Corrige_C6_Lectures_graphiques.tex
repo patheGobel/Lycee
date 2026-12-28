@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr,needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C6 : Lectures graphiques -- Corrigé de la série d'exercices}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+\newcommand{\pc}{\,\%}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\allowdisplaybreaks
+
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#2) grid (#3,#4);
+  \draw[->,thick] (#1,0)--(#3+0.5,0) node[below]{$x$};
+  \draw[->,thick] (0,#2)--(0,#4+0.5) node[left]{$y$};
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};}
+\newcommand{\point}[4][above right]{\fill (#2,#3) circle(2.5pt) node[#1]{$#4$};}
+\tikzset{da/.style={orangec,very thick},db/.style={vert,very thick},dc/.style={blue!70!black,very thick},
+  ha/.style={pattern=north east lines,pattern color=orangec!75},
+  hb/.style={pattern=north west lines,pattern color=vert!75},
+  hc/.style={pattern=horizontal lines,pattern color=gray},
+  lecture/.style={blue!70!black,thick,dashed}}
+\pgfplotsset{cours/.style={axis lines=left,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  xticklabel style={/pgf/number format/set thousands separator={}},
+  yticklabel style={/pgf/number format/use comma,/pgf/number format/set thousands separator={\,}},
+  enlargelimits=false,clip=false,width=\linewidth},
+  ligne/.style={orangec,very thick,mark=*,mark size=1.8pt},
+  ligneb/.style={vert,very thick,mark=*,mark size=1.8pt},
+  repere/.style={axis lines=middle,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\small},xlabel={$x$},ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)},anchor=north west},ylabel style={at={(ticklabel* cs:1)},anchor=south east},
+  xticklabel style={/pgf/number format/use comma},yticklabel style={/pgf/number format/use comma},
+  enlargelimits=false,clip=false,width=\linewidth},
+  courbe/.style={orangec,very thick,no marks,samples=80},
+  courbeb/.style={vert,very thick,no marks,samples=80},
+  pts/.style={only marks,mark=*,mark size=1.8pt,black}}
+\newcounter{exo}
+\newcommand{\correction}[1]{\refstepcounter{exo}\par\Needspace{8\baselineskip}\bigskip
+  {\bfseries\textcolor{vert}{Exercice \theexo\ : #1}}\par\nopagebreak\smallskip}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=orangec,colframe=orangec,coltext=white,halign=center]
+{\Large\bfseries Corrigé de la série d'exercices\\[2pt] Chapitre 6 : Lectures graphiques}
+\end{tcolorbox}
+
+\correction{Choisir et construire une représentation}
+\begin{minipage}{0.5\linewidth}
+\textbf{1.} a) Une courbe. b) Un diagramme circulaire. c) Un diagramme en bâtons.
+
+\textbf{2.} Voir la figure.
+
+\textbf{3.} Les augmentations sont $36$ ; $16$ ; $14$ ; $12$ ; $10$ cm. Il a le plus grandi entre 0 et 2 ans : c'est le segment le plus incliné de la courbe.
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\begin{tikzpicture}\begin{axis}[cours,height=5.6cm,xmin=0,xmax=10.8,ymin=0,ymax=155,xtick={0,2,...,10},ytick={0,20,...,140},xlabel={Âge (ans)},ylabel={Taille (cm)}]
+\addplot[ligne] coordinates {(0,50) (2,86) (4,102) (6,116) (8,128) (10,138)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+
+\correction{Diagramme en bâtons et diagramme circulaire}
+\begin{minipage}{0.52\linewidth}
+\textbf{1.}
+
+\begin{tikzpicture}\begin{axis}[cours,height=5.2cm,ybar,bar width=14pt,xmin=0.4,xmax=4.6,ymin=0,ymax=16,ytick={0,2,...,14},xtick={1,2,3,4},xticklabels={Football,Basket,Lutte,Athlét.},xmajorgrids=false,ylabel={Effectif}]
+\addplot[fill=vert!60,draw=vert] coordinates {(1,14) (2,6) (3,11) (4,5)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}
+\textbf{2.} Coefficient : $\tfrac{360}{36}=10$. Les angles sont $140^\circ$ ; $60^\circ$ ; $110^\circ$ ; $50^\circ$. Total : $360^\circ$.
+\begin{center}\begin{tikzpicture}[scale=1.5,font=\footnotesize]
+\filldraw[fill=vert!35] (0,0)--(0:1) arc(0:140:1)--cycle;\filldraw[fill=orangec!35] (0,0)--(140:1) arc(140:200:1)--cycle;
+\filldraw[fill=blue!18] (0,0)--(200:1) arc(200:310:1)--cycle;\filldraw[fill=gray!25] (0,0)--(310:1) arc(310:360:1)--cycle;
+\node at (70:0.55){Football};\node at (170:0.65){Basket};\node at (255:0.6){Lutte};\node at (335:0.65){Athlét.};
+\end{tikzpicture}\end{center}
+\end{minipage}
+
+\correction{Lire une courbe}
+\textbf{1.} 60 L au bout de 2 h et 20 L au bout de 6 h.
+
+\textbf{2.} Au bout de 1 h, de 5 h et de 8 h.
+
+\textbf{3.} Le maximum est 60 L, entre 2 h et 4 h. Le minimum est 10 L, au bout de 10 h.
+
+\textbf{4.} Le volume augmente de 0 à 2 h, reste stable de 2 h à 4 h, diminue de 4 h à 6 h, augmente de 6 h à 8 h, puis diminue de 8 h à 10 h.
+
+\correction{Lire deux courbes sur un même graphique}
+\textbf{1.} Moussa part 1 h après Fatou.
+
+\textbf{2.} Les courbes se coupent en $\cp{1{,}5}6$ : Moussa rattrape Fatou 1 h 30 min après le départ de celle-ci, à 6 km du village.
+
+\textbf{3.} Au bout de 1 h, Fatou a 4 km d'avance. Au bout de 2 h, Moussa est à 12 km et Fatou à 8 km : Moussa a 4 km d'avance.
+
+\textbf{4.}
+\[\begin{aligned}
+v_{\text{Fatou}}&=\frac{12}3\\&=4\text{ km/h}
+\end{aligned}\qquad\qquad
+\begin{aligned}
+v_{\text{Moussa}}&=\frac{12}{2-1}\\&=12\text{ km/h}
+\end{aligned}\]
+
+\correction{Émettre une conjecture : une hausse régulière}
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}\begin{axis}[cours,height=5.6cm,xmin=0.5,xmax=6.5,ymin=0,ymax=310,xtick={1,...,6},xticklabels={Janv.,Févr.,Mars,Avr.,Mai,Juin},ytick={0,50,...,300},ylabel={Prix (F)}]
+\addplot[ligne] coordinates {(1,200) (2,215) (3,225) (4,240) (5,255)};\addplot[orangec,thick,dashed,mark=o] coordinates {(5,255) (6,269)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\textbf{1.} Le prix augmente chaque mois, de façon presque régulière.
+
+\textbf{2.}
+\[\begin{aligned}
+\frac{255-200}4&=\frac{55}4\\&=13{,}75
+\end{aligned}\]
+Le prix augmente d'environ 14 F par mois.
+
+\textbf{3.} Si la tendance continue, le prix sera d'environ $255+14=269$ F en juin.
+\end{minipage}
+
+Ce n'est pas démontré : une nouvelle récolte ou un arrivage de mil, par exemple, peut faire baisser le prix.
+
+\correction{Émettre une conjecture : une évolution qui ralentit}
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}\begin{axis}[cours,height=5.4cm,xmin=2018.6,xmax=2023.6,ymin=0,ymax=58,xtick={2019,...,2023},ytick={0,10,...,50},xlabel={Année},ylabel={Membres}]
+\addplot[ligneb] coordinates {(2019,12) (2020,30) (2021,42) (2022,48) (2023,50)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\textbf{1.} Les augmentations sont $+18$ ; $+12$ ; $+6$ ; $+2$.
+
+\textbf{2.} Non : l'augmentation est de plus en plus faible, donc la moyenne de 9,5 ne décrit pas la tendance récente. La courbe s'aplatit.\\
+Conjecture plus raisonnable : le nombre de membres semble se stabiliser un peu au-dessus de 50.
+\end{minipage}
+
+\correction{Interpolation linéaire par le calcul}
+\textbf{1.} De 8 h à 12 h : 4 h et $34-22=12\,^\circ$C de plus. $9-8=1$ h et $28-22=6\,^\circ$C.
+\begin{center}\begin{tabular}{|l|c|c|c|}\hline Heures en plus&4&1&$t$\\\hline Degrés en plus&12&$d$&6\\\hline\end{tabular}\end{center}
+\[\begin{aligned}
+d&=\frac{12\times1}4\\&=3
+\end{aligned}\qquad\qquad
+\begin{aligned}
+t&=\frac{4\times6}{12}\\&=2
+\end{aligned}\]
+Il fait environ $22+3=25\,^\circ$C à 9 h, et 28\,$^\circ$C vers $8+2=10$ h.
+
+\textbf{2.}
+\[\begin{aligned}
+y&=45+\frac{75-45}{20-10}\times(13-10)\\&=45+3\times3\\&=54
+\end{aligned}\qquad\qquad
+\begin{aligned}
+45+3(x-10)=60&\Leftrightarrow3(x-10)=15\\&\Leftrightarrow x=15
+\end{aligned}\]
+
+\correction{Interpolation linéaire sur un graphique}
+\begin{minipage}{0.5\linewidth}
+\textbf{1. et 2.}
+
+\begin{tikzpicture}\begin{axis}[cours,height=6.2cm,xmin=30,xmax=106,ymin=0,ymax=96,xtick={40,50,...,100},ytick={0,10,...,90},xlabel={Vitesse (km/h)},ylabel={Distance (m)}]
+\addplot[ligne] coordinates {(40,18) (60,36) (80,58) (100,86)};
+\draw[lecture] (axis cs:70,0)--(axis cs:70,47)--(axis cs:30,47);\draw[vert,thick,dashed] (axis cs:30,72)--(axis cs:90,72)--(axis cs:90,0);
+\end{axis}\end{tikzpicture}
+
+On lit environ 47 m et 90 km/h.
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\textbf{3.} Entre 60 et 80 km/h :
+\[\begin{aligned}
+y&=36+\frac{58-36}{80-60}\times(70-60)\\&=36+11\\&=47
+\end{aligned}\]
+Entre 80 et 100 km/h, la distance augmente de 28 m pour 20 km/h. Pour $72-58=14$ m de plus :
+\[\begin{aligned}
+t&=\frac{20\times14}{28}\\&=10
+\end{aligned}\]
+donc la vitesse est $80+10=90$ km/h.
+\end{minipage}
+
+\textbf{4.} Non : $\tfrac{18}{40}=0{,}45$ et $\tfrac{36}{60}=0{,}6$. Les quotients sont différents.
+
+\correction{Exercice de synthèse : la production de lait}
+\begin{minipage}{0.5\linewidth}
+\textbf{1.}
+
+\begin{tikzpicture}\begin{axis}[cours,height=5.6cm,xmin=0.5,xmax=7.5,ymin=0,ymax=86,xtick={1,...,7},ytick={0,10,...,80},xlabel={Semaine},ylabel={Production (L)}]
+\addplot[ligneb] coordinates {(1,40) (2,46) (3,55) (4,58) (6,70)};\draw[lecture] (axis cs:5,0)--(axis cs:5,64)--(axis cs:0.5,64);
+\addplot[vert,thick,dashed,mark=o] coordinates {(6,70) (7,76)};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\textbf{2.}
+\[\begin{aligned}
+y&=58+\frac{70-58}{6-4}\times(5-4)\\&=64
+\end{aligned}\]
+Environ 64 L.
+
+\textbf{3.}
+\[\begin{aligned}
+\frac{70-40}{6-1}&=6
+\end{aligned}\]
+La production augmente de 6 L par semaine en moyenne.
+\end{minipage}
+
+\textbf{4.} Si la tendance continue, la production sera d'environ $70+6=76$ L. Ce n'est pas une interpolation, car la semaine 7 est en dehors des valeurs connues : c'est une extrapolation, moins sûre.
+
+\end{document}
