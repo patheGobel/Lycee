@@ -1,0 +1,516 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Série -- Théorème de Thalès}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Série d'exercices}\\[2mm]
+{\large Théorème de Thalès}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Points du programme et exercices correspondants}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+\item \raggedright Reconnaître une configuration de Thalès. \hspace*{\fill}\mbox{(Ex. 1, 5, 6, 13)}
+\item \raggedright Restituer le théorème de Thalès et sa conséquence dans le cas du triangle. \hspace*{\fill}\mbox{(Ex. 2, 8)}
+\item \raggedright Restituer le théorème de Thalès dans le cas du trapèze. \hspace*{\fill}\mbox{(Ex. 2, 9)}
+\item \raggedright Restituer la réciproque du théorème de Thalès. \hspace*{\fill}\mbox{(Ex. 2, 7, 8)}
+\item \raggedright Utiliser le théorème de Thalès dans le cas du trapèze pour calculer des longueurs. \hspace*{\fill}\mbox{(Ex. 9, 10)}
+\item \raggedright Utiliser le théorème de Thalès pour calculer des longueurs. \hspace*{\fill}\mbox{(Ex. 3, 4, 5, 6, 13)}
+\item \raggedright Utiliser le théorème de Thalès pour partager un segment dans un rapport donné. \hspace*{\fill}\mbox{(Ex. 11)}
+\item \raggedright Utiliser le théorème de Thalès pour placer un point d'abscisse connue sur une droite graduée. \hspace*{\fill}\mbox{(Ex. 12)}
+\end{enumerate}
+\smallskip
+\niv{1} application directe \qquad \niv{2} entraînement \qquad \niv{3} approfondissement
+\end{tcolorbox}
+
+\partie{I}{Le théorème de Thalès direct et sa conséquence}
+
+\begin{exercice}{Exercice 1 : Reconnaître une configuration de Thalès \quad \niv{1}}
+Pour chaque figure, dis si c'est une configuration de Thalès. Justifie. Si oui, écris l'égalité des trois quotients.
+\begin{center}
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick] (1.286,2.711) -- (0.000,0.000) -- (3.500,0.000) -- (1.286,2.711);
+\draw[thick,myred] (0.514,1.084) -- (2.614,1.084);
+\fill (1.286,2.711) circle (1.6pt);
+\node[font=\small] at (1.232,3.026) {$D$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.278,-0.158) {$E$};
+\fill (3.500,0.000) circle (1.6pt);
+\node[font=\small] at (3.789,-0.137) {$F$};
+\fill (0.514,1.084) circle (1.6pt);
+\node[font=\small] at (0.199,1.137) {$R$};
+\fill (2.614,1.084) circle (1.6pt);
+\node[font=\small] at (2.929,1.140) {$S$};
+
+\end{tikzpicture}\\ Figure 1 : $(RS) \parallel (EF)$
+\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0.000,0.000) -- (1.360,3.116);
+\draw[thick] (2.500,0.000) -- (-0.390,3.116);
+\draw[thick] (0.000,0.000) -- (2.500,0.000);
+\draw[thick,myred] (1.360,3.116) -- (-0.390,3.116);
+\fill (0.800,1.833) circle (1.6pt);
+\node[font=\small] at (1.120,1.833) {$O$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.128,-0.293) {$A$};
+\fill (2.500,0.000) circle (1.6pt);
+\node[font=\small] at (2.718,-0.235) {$B$};
+\fill (1.360,3.116) circle (1.6pt);
+\node[font=\small] at (1.488,3.409) {$C$};
+\fill (-0.390,3.116) circle (1.6pt);
+\node[font=\small] at (-0.608,3.351) {$D$};
+
+\end{tikzpicture}\\ Figure 2 : $(CD) \parallel (AB)$
+\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick] (1.286,2.711) -- (0.000,0.000) -- (3.500,0.000) -- (1.286,2.711);
+\draw[thick,myred] (0.771,1.626) -- (2.946,0.678);
+\fill (1.286,2.711) circle (1.6pt);
+\node[font=\small] at (1.232,3.026) {$K$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.278,-0.158) {$L$};
+\fill (3.500,0.000) circle (1.6pt);
+\node[font=\small] at (3.789,-0.137) {$M$};
+\fill (0.771,1.626) circle (1.6pt);
+\node[font=\small] at (0.531,1.837) {$P$};
+\fill (2.946,0.678) circle (1.6pt);
+\node[font=\small] at (3.262,0.625) {$Q$};
+
+\end{tikzpicture}\\ Figure 3 : $(PQ)$ et $(LM)$ sécantes
+\end{minipage}
+\end{center}
+
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Restituer le cours \quad \niv{1}}
+Recopie et complète :
+\begin{enumerate}
+\item \textbf{Théorème de Thalès.} Soit deux droites $(BM)$ et $(CN)$ sécantes en $A$. Si $(MN) \dots (BC)$, alors $\frac{AM}{AB} = \dots = \dots$
+\item \textbf{Réciproque.} Si les points $A$, $B$, $M$ et les points $A$, $C$, $N$ sont alignés dans $\dots$ et si $\frac{AM}{AB} = \dots$, alors les droites $(MN)$ et $(BC)$ sont $\dots$
+\item \textbf{Trapèze.} $ABCD$ est un trapèze de bases $[AB]$ et $[DC]$, $M \in [AD]$ et $N \in [BC]$. Si $(MN)$ est parallèle aux $\dots$, alors $\frac{AM}{AD} = \dots$ et $\frac{AM}{MD} = \dots$
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 3 : Calculer des longueurs dans un triangle \quad \niv{1}}
+$ABC$ est un triangle, $M \in [AB]$, $N \in [AC]$ et $(MN) \parallel (BC)$. On donne $AB = 9$ cm, $AC = 12$ cm, $BC = 15$ cm et $AM = 6$ cm.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (2.160,2.880) -- (0.000,0.000) -- (6.000,0.000) -- (2.160,2.880);
+\draw[thick,myred] (0.720,0.960) -- (4.720,0.960);
+\fill (2.160,2.880) circle (1.6pt);
+\node[font=\small] at (2.070,3.187) {$A$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.302,-0.107) {$B$};
+\fill (6.000,0.000) circle (1.6pt);
+\node[font=\small] at (6.307,-0.090) {$C$};
+\fill (0.720,0.960) circle (1.6pt);
+\node[font=\small] at (0.400,0.960) {$M$};
+\fill (4.720,0.960) circle (1.6pt);
+\node[font=\small] at (5.040,0.960) {$N$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Calcule $AN$ et $MN$.
+\item Déduis-en $MB$ et $NC$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Avec une équation \quad \niv{2}}
+$M$ est un point de $[AB]$ et $N$ un point de $[AC]$, avec $(MN) \parallel (BC)$. On donne $AM = 4$ cm, $MB = 2$ cm, $NC = 3$ cm et $BC = 7{,}5$ cm. On pose $AN = x$.
+\begin{enumerate}
+\item Fais une figure à main levée. Exprime $AC$ en fonction de $x$.
+\item Écris une équation avec le théorème de Thalès, puis calcule $x$.
+\item Calcule $MN$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 5 : Configuration en papillon \quad \niv{1}}
+Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN) \parallel (BC)$. On donne $AB = 7{,}5$ cm, $AC = 9$ cm, $AM = 5$ cm et $MN = 8$ cm.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0.000,0.000) -- (2.816,3.184);
+\draw[thick] (4.080,0.000) -- (0.096,3.184);
+\draw[thick] (0.000,0.000) -- (4.080,0.000);
+\draw[thick,myred] (2.816,3.184) -- (0.096,3.184);
+\fill (1.689,1.910) circle (1.6pt);
+\node[font=\small] at (2.009,1.910) {$A$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.212,-0.240) {$B$};
+\fill (4.080,0.000) circle (1.6pt);
+\node[font=\small] at (4.330,-0.200) {$C$};
+\fill (2.816,3.184) circle (1.6pt);
+\node[font=\small] at (3.028,3.423) {$M$};
+\fill (0.096,3.184) circle (1.6pt);
+\node[font=\small] at (-0.154,3.383) {$N$};
+
+\end{tikzpicture}
+\end{center}
+
+Calcule $AN$ et $BC$.
+\end{exercice}
+
+\begin{exercice}{Exercice 6 : La hauteur d'un arbre \quad \niv{2}}
+Pour mesurer un arbre, Samba plante verticalement un bâton $[PQ]$ de $1{,}5$ m. À la même heure, l'extrémité de l'ombre du bâton et celle de l'ombre de l'arbre $[AH]$ sont au même point $O$. On mesure $OP = 2$ m et $PH = 10$ m.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw[thick] (0.000,0.000) -- (7.200,0.000) -- (7.200,5.400) -- (0.000,0.000);
+\draw[very thick,myred] (1.200,0.000) -- (1.200,0.900);
+\draw[very thick,mygreen] (7.200,0.000) -- (7.200,5.400);
+\draw (1.2,0) rectangle (1.4,.2) (7.2,0) rectangle (7,.2);
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.301,-0.109) {$O$};
+\fill (1.200,0.000) circle (1.6pt);
+\node[font=\small] at (1.200,-0.320) {$P$};
+\fill (1.200,0.900) circle (1.6pt);
+\node[font=\small] at (1.016,1.162) {$Q$};
+\fill (7.200,0.000) circle (1.6pt);
+\node[font=\small] at (7.360,-0.277) {$H$};
+\fill (7.200,5.400) circle (1.6pt);
+\node[font=\small] at (7.309,5.701) {$A$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Pourquoi les droites $(PQ)$ et $(AH)$ sont-elles parallèles ?
+\item Calcule la hauteur $AH$ de l'arbre.
+\end{enumerate}
+\end{exercice}
+
+\partie{II}{La réciproque du théorème de Thalès}
+
+\begin{exercice}{Exercice 7 : Des droites parallèles ? \quad \niv{1}}
+Dans chaque cas, dis si les droites $(MN)$ et $(BC)$ sont parallèles. Les longueurs sont en centimètres.
+\begin{enumerate}
+\item $M \in [AB]$, $N \in [AC]$, $AB = 12$ ; $AM = 9$ ; $AC = 16$ ; $AN = 12$.
+\item $M \in [AB]$, $N \in [AC]$, $AB = 10$ ; $AM = 4$ ; $AC = 12$ ; $AN = 5$.
+\item $A \in [BM]$, $A \in [CN]$, $AB = 6$ ; $AM = 4$ ; $AC = 7{,}5$ ; $AN = 5$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 8 : Le théorème, puis sa réciproque \quad \niv{3}}
+$ABCD$ est un quadrilatère et $E$ est un point de la diagonale $[AC]$. La parallèle à $(BC)$ passant par $E$ coupe $[AB]$ en $M$. La parallèle à $(CD)$ passant par $E$ coupe $[AD]$ en $N$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0.000,1.600) -- (3.200,3.600) -- (7.000,2.000) -- (2.600,0.000) -- (0.000,1.600);
+\draw[thick,dashed] (0.000,1.600) -- (7.000,2.000);
+\draw[thick,myred] (1.920,2.800) -- (4.200,1.840) -- (1.560,0.640);
+\fill (0.000,1.600) circle (1.6pt);
+\node[font=\small] at (-0.320,1.600) {$A$};
+\fill (3.200,3.600) circle (1.6pt);
+\node[font=\small] at (3.232,3.918) {$B$};
+\fill (7.000,2.000) circle (1.6pt);
+\node[font=\small] at (7.318,2.032) {$C$};
+\fill (2.600,0.000) circle (1.6pt);
+\node[font=\small] at (2.522,-0.310) {$D$};
+\fill (4.200,1.840) circle (1.6pt);
+\node[font=\small] at (4.283,2.149) {$E$};
+\fill (1.920,2.800) circle (1.6pt);
+\node[font=\small] at (1.706,3.038) {$M$};
+\fill (1.560,0.640) circle (1.6pt);
+\node[font=\small] at (1.294,0.462) {$N$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Compare $\frac{AM}{AB}$ et $\frac{AE}{AC}$, puis $\frac{AE}{AC}$ et $\frac{AN}{AD}$.
+\item Démontre que les droites $(MN)$ et $(BD)$ sont parallèles.
+\item On donne $AE = \frac{3}{5}AC$ et $BD = 6$ cm. Calcule $MN$.
+\end{enumerate}
+\end{exercice}
+
+\partie{III}{Le théorème de Thalès dans le cas du trapèze}
+
+\begin{exercice}{Exercice 9 : Calculer des longueurs dans un trapèze \quad \niv{2}}
+$ABCD$ est un trapèze de bases $[AB]$ et $[DC]$. On donne $AB = 6$ cm, $DC = 12$ cm, $AD = 5$ cm et $BC = 7{,}5$ cm. $M$ est le point de $[AD]$ tel que $AM = 2$ cm. La parallèle aux bases passant par $M$ coupe $[AC]$ en $K$ et $[BC]$ en $N$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0.198,2.492) -- (3.198,2.492) -- (6.000,0.000) -- (0.000,0.000) -- (0.198,2.492);
+\draw[thick,myred] (0.119,1.495) -- (4.319,1.495);
+\draw[thick,dashed] (0.198,2.492) -- (6.000,0.000);
+\fill (0.198,2.492) circle (1.6pt);
+\node[font=\small] at (-0.096,2.618) {$A$};
+\fill (3.198,2.492) circle (1.6pt);
+\node[font=\small] at (3.223,2.811) {$B$};
+\fill (6.000,0.000) circle (1.6pt);
+\node[font=\small] at (6.294,-0.126) {$C$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.297,-0.119) {$D$};
+\fill (0.119,1.495) circle (1.6pt);
+\node[font=\small] at (-0.200,1.522) {$M$};
+\fill (4.319,1.495) circle (1.6pt);
+\node[font=\small] at (4.632,1.559) {$N$};
+\fill (2.519,1.495) circle (1.6pt);
+\node[font=\small] at (2.654,1.785) {$K$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Calcule $BN$, puis $NC$.
+\item Calcule $MK$ dans le triangle $ADC$, puis $KN$ dans le triangle $CAB$.
+\item Déduis-en $MN$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 10 : La droite des milieux d'un trapèze \quad \niv{2}}
+$ABCD$ est un trapèze de bases $[AB]$ et $[DC]$, avec $AB = 8$ cm et $DC = 14$ cm. $M$ est le milieu de $[AD]$. La parallèle aux bases passant par $M$ coupe $[AC]$ en $K$ et $[BC]$ en $N$.
+\begin{enumerate}
+\item Démontre que $N$ est le milieu de $[BC]$.
+\item Calcule $MK$, $KN$ et $MN$.
+\item Compare $MN$ et $\frac{AB + DC}{2}$.
+\end{enumerate}
+\end{exercice}
+
+\partie{IV}{Partager un segment et placer un point}
+
+\begin{exercice}{Exercice 11 : Partager un segment \quad \niv{1}}
+Utilise la règle, l'équerre et le compas. Laisse les traits de construction.
+\begin{enumerate}
+\item Trace un segment $[AB]$ de $6$ cm. Construis le point $M$ de $[AB]$ tel que $\frac{AM}{AB} = \frac{3}{4}$.
+\item Trace un segment $[AB]$ de $7{,}5$ cm. Construis le point $N$ de $[AB]$ tel que $\frac{NA}{NB} = \frac{3}{2}$.
+\item Calcule $AM$ et $AN$ pour contrôler tes constructions.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 12 : Placer un point d'abscisse connue \quad \niv{1}}
+Sur une droite graduée de repère $(O\,;\,I)$ avec $OI = 3$ cm, construis sans mesurer, sur deux figures différentes :
+\begin{enumerate}
+\item le point $E$ d'abscisse $\frac{4}{3}$ ;
+\item le point $F$ d'abscisse $-\frac{3}{5}$.
+\end{enumerate}
+Justifie la première construction.
+\end{exercice}
+
+\begin{exercice}{Exercice 13 : La largeur d'un fleuve \quad \niv{3}}
+Pour mesurer la largeur $AD$ d'un fleuve, Aminata repère un arbre $D$ sur l'autre rive, juste en face du point $A$. Elle marche le long de la rive : $AB = 30$ m, puis $BC = 10$ m. En $C$, elle s'éloigne perpendiculairement à la rive jusqu'au point $E$ aligné avec $D$ et $B$. Elle mesure $CE = 24$ m.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\fill[myblue!12] (-1,0) rectangle (6,3.6);
+\draw[thick] (-1.000,0.000) -- (6.000,0.000);
+\draw[thick] (-1.000,3.600) -- (6.000,3.600);
+\draw[thick] (0.000,3.600) -- (0.000,0.000);
+\draw[thick,myred] (0.000,3.600) -- (4.000,-1.200);
+\draw[thick] (4.000,0.000) -- (4.000,-1.200);
+\draw (0,0) rectangle (.2,.2) (4,0) rectangle (3.8,-.2);
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.000,-0.320) {$A$};
+\fill (3.000,0.000) circle (1.6pt);
+\node[font=\small] at (2.891,-0.301) {$B$};
+\fill (4.000,0.000) circle (1.6pt);
+\node[font=\small] at (4.160,0.277) {$C$};
+\fill (0.000,3.600) circle (1.6pt);
+\node[font=\small] at (0.000,3.920) {$D$};
+\fill (4.000,-1.200) circle (1.6pt);
+\node[font=\small] at (4.277,-1.360) {$E$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Démontre que $(AD)$ et $(CE)$ sont parallèles.
+\item Calcule la largeur du fleuve.
+\end{enumerate}
+\end{exercice}
+
+\end{document}

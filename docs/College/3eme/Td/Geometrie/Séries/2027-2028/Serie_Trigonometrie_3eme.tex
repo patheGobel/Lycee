@@ -1,0 +1,409 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Série -- Trigonométrie}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Série d'exercices}\\[2mm]
+{\large Relations trigonométriques dans un triangle rectangle}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Points du programme et exercices correspondants}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+\item \raggedright Restituer la définition du cosinus dans un triangle rectangle. \hspace*{\fill}\mbox{(Ex. 1)}
+\item \raggedright Calculer le cosinus d'un angle aigu dans un triangle rectangle. \hspace*{\fill}\mbox{(Ex. 2, 7)}
+\item \raggedright Calculer la longueur d'un côté connaissant un cosinus et une autre longueur. \hspace*{\fill}\mbox{(Ex. 3, 6)}
+\item \raggedright Restituer la définition du sinus dans un triangle rectangle. \hspace*{\fill}\mbox{(Ex. 1)}
+\item \raggedright Calculer le sinus d'un angle aigu dans un triangle rectangle. \hspace*{\fill}\mbox{(Ex. 2, 7)}
+\item \raggedright Calculer la longueur d'un côté connaissant un sinus et une autre longueur. \hspace*{\fill}\mbox{(Ex. 4, 6, 12)}
+\item \raggedright Restituer la définition de la tangente d'un angle aigu dans un triangle rectangle. \hspace*{\fill}\mbox{(Ex. 1)}
+\item \raggedright Calculer la tangente d'un angle aigu dans un triangle rectangle. \hspace*{\fill}\mbox{(Ex. 2, 7)}
+\item \raggedright Calculer la longueur d'un côté connaissant une tangente et une autre longueur. \hspace*{\fill}\mbox{(Ex. 5, 6, 12, 13)}
+\item \raggedright Utiliser la relation entre le cosinus et le sinus d'angles complémentaires. \hspace*{\fill}\mbox{(Ex. 8)}
+\item \raggedright Restituer les cosinus, sinus et tangente d'un angle de $30\D$, $45\D$ ou $60\D$. \hspace*{\fill}\mbox{(Ex. 9, 10)}
+\item \raggedright Utiliser les cosinus, sinus et tangente d'un angle de $30\D$, $45\D$ ou $60\D$. \hspace*{\fill}\mbox{(Ex. 10, 11, 12, 13)}
+\end{enumerate}
+\smallskip
+\niv{1} application directe \qquad \niv{2} entraînement \qquad \niv{3} approfondissement
+\end{tcolorbox}
+
+\partie{I}{Cosinus, sinus et tangente d'un angle aigu}
+
+\begin{exercice}{Exercice 1 : Restituer les définitions \quad \niv{1}}
+$RST$ est un triangle rectangle en $R$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0.000,0.000) -- (3.800,0.000) -- (0.000,2.400) -- (0.000,0.000);
+\draw (0.25,0) -- (0.25,0.25) -- (0,0.25);
+\node[font=\small] at (-0.271,-0.171) {$R$};
+\node[font=\small] at (4.105,-0.096) {$S$};
+\node[font=\small] at (-0.199,2.651) {$T$};
+\node[below,font=\small] at (1.9,0) {};\node[left,font=\small] at (0,1.2) {};\node[above right,font=\small,inner sep=2pt] at (1.9,1.2) {};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Nomme l'hypoténuse, puis le côté adjacent et le côté opposé à l'angle $\ang{RST}$.
+\item Recopie et complète avec des longueurs du triangle :
+\[ \cos \ang{RST} = \dots \quad ; \quad \sin \ang{RST} = \dots \quad ; \quad \tan \ang{RST} = \dots \]
+\item Écris de même $\cos \ang{RTS}$, $\sin \ang{RTS}$ et $\tan \ang{RTS}$.
+\item Pourquoi le cosinus et le sinus d'un angle aigu sont-ils toujours plus petits que $1$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Calculer un cosinus, un sinus et une tangente \quad \niv{1}}
+$ABC$ est un triangle rectangle en $A$, avec $AB = 9$ cm et $AC = 12$ cm.
+\begin{enumerate}
+\item Calcule $BC$.
+\item Calcule le cosinus, le sinus et la tangente de $\ang{ABC}$.
+\item Calcule le cosinus, le sinus et la tangente de $\ang{ACB}$. Que remarques-tu ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 3 : Calculer une longueur avec un cosinus \quad \niv{1}}
+$EFG$ est un triangle rectangle en $E$.
+\begin{enumerate}
+\item On donne $FG = 20$ cm et $\cos \ang{EFG} = 0{,}35$. Calcule $EF$.
+\item On donne $EF = 9$ cm et $\cos \ang{EFG} = 0{,}6$. Calcule $FG$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Calculer une longueur avec un sinus \quad \niv{1}}
+$KLM$ est un triangle rectangle en $K$.
+\begin{enumerate}
+\item On donne $LM = 25$ cm et $\sin \ang{KLM} = 0{,}28$. Calcule $KM$, puis $KL$.
+\item On donne $KM = 6$ cm et $\sin \ang{KLM} = 0{,}75$. Calcule $LM$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 5 : Calculer une longueur avec une tangente \quad \niv{1}}
+$PQR$ est un triangle rectangle en $P$.
+\begin{enumerate}
+\item On donne $PQ = 5$ cm et $\tan \ang{PQR} = 1{,}2$. Calcule $PR$.
+\item On donne $PR = 9$ cm et $\tan \ang{PQR} = 1{,}5$. Calcule $PQ$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 6 : Choisir la bonne relation \quad \niv{2}}
+Utilise la calculatrice (en mode degrés) et arrondis les longueurs au dixième.
+\begin{enumerate}
+\item $ABC$ est rectangle en $A$, $BC = 8$ cm et $\ang{ABC} = 35\D$. Calcule $AB$ et $AC$.
+\item $EFG$ est rectangle en $E$, $EG = 5$ cm et $\ang{EFG} = 50\D$. Calcule $EF$ et $FG$.
+\item $KLM$ est rectangle en $K$, $KL = 4$ cm et $LM = 7$ cm. Calcule $\cos \ang{KLM}$, puis trouve la mesure de $\ang{KLM}$ arrondie au degré.
+\end{enumerate}
+\end{exercice}
+
+\partie{II}{Relations trigonométriques}
+
+\begin{exercice}{Exercice 7 : Passer du sinus au cosinus, et inversement \quad \niv{2}}
+$x$ est la mesure d'un angle aigu.
+\begin{enumerate}
+\item On donne $\sin x = \frac{5}{13}$. Calcule la valeur exacte de $\cos x$, puis de $\tan x$.
+\item On donne $\cos x = \frac{1}{3}$. Calcule la valeur exacte de $\sin x$, puis de $\tan x$.
+\item Démontre que $(\cos x + \sin x)^2 = 1 + 2\cos x \sin x$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 8 : Angles complémentaires \quad \niv{2}}
+\begin{enumerate}
+\item Recopie et complète : si $x$ et $y$ sont les mesures de deux angles aigus et si $x + y = 90\D$, alors $\cos x = \dots$ et $\sin x = \dots$
+\item On donne $\sin 40\D \approx 0{,}64$. Donne sans calculatrice une valeur approchée de $\cos 50\D$.
+\item Calcule sans calculatrice :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$A = \sin 15\D - \cos 75\D$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$B = \sin^2 10\D + \sin^2 80\D$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$C = \frac{\cos 28\D}{\sin 62\D}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$D = \tan 20\D \times \tan 70\D$
+\end{minipage}\par\smallskip
+
+\end{enumerate}
+\end{exercice}
+
+\partie{III}{Angles remarquables : 30°, 45° et 60°}
+
+\begin{exercice}{Exercice 9 : Retrouver le tableau \quad \niv{1}}
+\begin{enumerate}
+\item $ABC$ est un triangle équilatéral de côté $2$ cm et $H$ est le milieu de $[BC]$.
+\begin{enumerate}[label=\alph*)]
+\item Donne $BH$, les mesures de $\ang{ABH}$ et de $\ang{BAH}$, puis calcule $AH$.
+\item Déduis-en le cosinus, le sinus et la tangente de $60\D$ et de $30\D$.
+\end{enumerate}
+\item Avec un triangle rectangle isocèle dont les côtés de l'angle droit mesurent $1$ cm, retrouve le cosinus, le sinus et la tangente de $45\D$.
+\item Présente les résultats dans un tableau.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 10 : Calculs avec des valeurs exactes \quad \niv{1}}
+Calcule la valeur exacte de chaque expression, sans calculatrice :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$A = 2\sin 30\D + 4\cos 60\D$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$B = \sin^2 45\D + \cos^2 30\D$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$C = \tan 60\D \times \tan 30\D$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$D = \frac{\sin 60\D}{\cos 60\D} - \tan 45\D$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 11 : Longueurs exactes \quad \niv{2}}
+\begin{enumerate}
+\item $ABC$ est rectangle en $A$, $AB = 6$ cm et $\ang{ABC} = 30\D$. Calcule les valeurs exactes de $AC$ et de $BC$.
+\item Un triangle équilatéral a $8$ cm de côté. Calcule la valeur exacte de sa hauteur, puis de son aire.
+\item Un triangle rectangle isocèle a une hypoténuse de $10$ cm. Calcule la valeur exacte des côtés de l'angle droit.
+\end{enumerate}
+\end{exercice}
+
+\partie{IV}{Problèmes}
+
+\begin{exercice}{Exercice 12 : L'échelle et la rampe \quad \niv{2}}
+\begin{enumerate}
+\item Une échelle de $6$ m est appuyée contre un mur vertical. Elle fait un angle de $60\D$ avec le sol horizontal.
+\begin{enumerate}[label=\alph*)]
+\item Calcule la valeur exacte, puis l'arrondi au dixième, de la hauteur atteinte sur le mur.
+\item À quelle distance du mur se trouve le pied de l'échelle ?
+\end{enumerate}
+\item Une rampe pour fauteuil roulant monte de $0{,}6$ m sur une distance horizontale de $7{,}5$ m. Calcule la tangente de l'angle de la rampe avec le sol, puis cet angle, arrondi au degré.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 13 : La hauteur du minaret \quad \niv{3}}
+Du point $A$, on voit le sommet $S$ d'un minaret $[HS]$ sous un angle de $45\D$. On recule de $20$ m jusqu'au point $B$ : l'angle n'est plus que de $30\D$. On note $h$ la hauteur $HS$, en mètres.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0.000,0.000) -- (7.100,0.000);
+\draw[very thick,mygreen] (0.000,0.000) -- (0.000,4.100);
+\draw[thick] (0.000,4.100) -- (4.100,0.000);
+\draw[thick] (0.000,4.100) -- (7.100,0.000);
+\draw (0,0) rectangle (.2,.2);
+\node[font=\small] at (3.2,.27) {$45\D$};
+\node[font=\small] at (5.75,.27) {$30\D$};
+\node[below,font=\small] at (5.6,0) {$20$ m};
+\node[left,font=\small] at (0,2) {$h$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.000,-0.320) {$H$};
+\fill (0.000,4.100) circle (1.6pt);
+\node[font=\small] at (0.000,4.420) {$S$};
+\fill (4.100,0.000) circle (1.6pt);
+\node[font=\small] at (4.100,-0.320) {$A$};
+\fill (7.100,0.000) circle (1.6pt);
+\node[font=\small] at (7.100,-0.320) {$B$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Démontre que $HA = h$ et que $HB = h\sqrt{3}$.
+\item Déduis-en que $h(\sqrt{3} - 1) = 20$.
+\item Calcule la valeur exacte de $h$ sans radical au dénominateur, puis l'arrondi au dixième.
+\end{enumerate}
+\end{exercice}
+
+\end{document}

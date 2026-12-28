@@ -1,0 +1,487 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Série -- Angles inscrits}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Série d'exercices}\\[2mm]
+{\large Angles inscrits}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Points du programme et exercices correspondants}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+\item \raggedright Identifier un angle au centre, un angle inscrit, un arc intercepté. \hspace*{\fill}\mbox{(Ex. 1, 2, 5, 9)}
+\item \raggedright Reconnaître un angle au centre et un angle inscrit qui interceptent le même arc. \hspace*{\fill}\mbox{(Ex. 3, 6, 7, 8, 9)}
+\item \raggedright Restituer la relation entre l'angle au centre et l'angle inscrit interceptant le même arc. \hspace*{\fill}\mbox{(Ex. 4, 5, 6, 7, 8, 9, 10)}
+\end{enumerate}
+\smallskip
+\niv{1} application directe \qquad \niv{2} entraînement \qquad \niv{3} approfondissement
+\end{tcolorbox}
+
+\partie{I}{Angle au centre, angle inscrit, arc intercepté}
+
+\begin{exercice}{Exercice 1 : Reconnaître les angles \quad \niv{1}}
+Pour chaque figure, dis si l'angle $\ang{EFG}$ est un angle au centre, un angle inscrit, ou ni l'un ni l'autre. Justifie. $O$ est le centre du cercle.
+\begin{center}
+\begin{minipage}{0.24\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.3);
+\draw[thick,blue] (-1.222,-0.445) -- (0.336,1.256) -- (0.996,-0.836);
+\fill (-1.222,-0.445) circle (1.6pt);
+\node[font=\small] at (-1.504,-0.547) {$E$};
+\fill (0.336,1.256) circle (1.6pt);
+\node[font=\small] at (0.414,1.545) {$F$};
+\fill (0.996,-0.836) circle (1.6pt);
+\node[font=\small] at (1.226,-1.028) {$G$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.000,-0.300) {$O$};
+
+\end{tikzpicture}\\ Figure 1
+\end{minipage}\hfill
+\begin{minipage}{0.24\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.3);
+\draw[thick,blue] (1.222,0.445) -- (0.000,0.000) -- (-0.996,0.836);
+\fill (1.222,0.445) circle (1.6pt);
+\node[font=\small] at (1.504,0.547) {$E$};
+\fill (-0.996,0.836) circle (1.6pt);
+\node[font=\small] at (-1.226,1.028) {$G$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.000,-0.300) {$F = O$};
+
+\end{tikzpicture}\\ Figure 2
+\end{minipage}\hfill
+\begin{minipage}{0.24\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.3);
+\draw[thick,blue] (-1.178,-0.549) -- (0.300,0.700) -- (1.178,-0.549);
+\fill (-1.178,-0.549) circle (1.6pt);
+\node[font=\small] at (-1.450,-0.676) {$E$};
+\fill (1.178,-0.549) circle (1.6pt);
+\node[font=\small] at (1.450,-0.676) {$G$};
+\fill (0.300,0.700) circle (1.6pt);
+\node[font=\small] at (0.418,0.976) {$F$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.000,-0.300) {$O$};
+
+\end{tikzpicture}\\ Figure 3
+\end{minipage}\hfill
+\begin{minipage}{0.24\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.3);
+\draw[thick,blue] (-0.966,-0.870) -- (1.900,0.700) -- (0.650,-1.126);
+\fill (-0.966,-0.870) circle (1.6pt);
+\node[font=\small] at (-1.189,-1.071) {$E$};
+\fill (0.650,-1.126) circle (1.6pt);
+\node[font=\small] at (0.800,-1.386) {$G$};
+\fill (1.900,0.700) circle (1.6pt);
+\node[font=\small] at (2.182,0.804) {$F$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.052,0.295) {$O$};
+
+\end{tikzpicture}\\ Figure 4
+\end{minipage}
+\end{center}
+
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Nommer l'arc intercepté \quad \niv{1}}
+$A$, $B$, $C$ et $D$ sont quatre points d'un cercle de centre $O$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (2);
+\draw[thick,blue] (-1.638,-1.147) -- (1.638,-1.147) -- (1.286,1.532) -- (-1.147,1.638) -- (-1.638,-1.147);
+\draw[thick,blue] (-1.147,1.638) -- (1.638,-1.147);
+\draw[thick,blue] (-1.638,-1.147) -- (1.286,1.532);
+\draw[thick,blue] (-1.638,-1.147) -- (0.000,0.000) -- (1.638,-1.147);
+\fill (-1.638,-1.147) circle (1.6pt);
+\node[font=\small] at (-1.884,-1.319) {$A$};
+\fill (1.638,-1.147) circle (1.6pt);
+\node[font=\small] at (1.884,-1.319) {$B$};
+\fill (1.286,1.532) circle (1.6pt);
+\node[font=\small] at (1.478,1.762) {$C$};
+\fill (-1.147,1.638) circle (1.6pt);
+\node[font=\small] at (-1.319,1.884) {$D$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.000,-0.300) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Recopie et complète le tableau :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|}
+\hline\tete
+Angle & \textbf{Au centre ou inscrit ?} & \textbf{Arc intercepté} \\ \hline
+$\ang{ACB}$ & &  \\ \hline
+$\ang{AOB}$ & &  \\ \hline
+$\ang{DBC}$ & &  \\ \hline
+$\ang{ABC}$ & &  \\ \hline
+\end{tabular}
+\end{center}
+
+\item Cite deux angles inscrits de sommet $D$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 3 : Angles qui interceptent le même arc \quad \niv{1}}
+On reprend la figure de l'exercice 2.
+\begin{enumerate}
+\item Cite deux angles inscrits et un angle au centre qui interceptent le petit arc \arcc{AB}.
+\item Quel angle inscrit intercepte le même arc que $\ang{DBC}$ ?
+\item Quel angle inscrit intercepte le même arc que $\ang{BAC}$ ? Et le même arc que $\ang{ACD}$ ?
+\end{enumerate}
+\end{exercice}
+
+\partie{II}{Relation entre l'angle au centre et l'angle inscrit}
+
+\begin{exercice}{Exercice 4 : Restituer et appliquer \quad \niv{1}}
+$A$, $B$ et $M$ sont sur un cercle de centre $O$. L'angle inscrit $\ang{AMB}$ et l'angle au centre $\ang{AOB}$ interceptent le même arc.
+\begin{enumerate}
+\item Recopie et complète : \quad $\ang{AOB} = \dots \times \ang{AMB}$ \quad et \quad $\ang{AMB} = \dots$
+\item Recopie et complète le tableau :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|}
+\hline\tete
+$\ang{AMB}$ & $25\D$ & $\dots$ & $62\D$ & $\dots$ \\ \hline
+$\ang{AOB}$ & $\dots$ & $84\D$ & $\dots$ & $135\D$ \\ \hline
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 5 : Le cas de l'angle obtus \quad \niv{2}}
+$A$, $B$, $M$ et $N$ sont sur un cercle de centre $O$. $\ang{AOB} = 130\D$. $M$ est sur le grand arc \arcc{AB} et $N$ sur le petit arc \arcc{AB}.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.9);
+\draw[thick,blue] (-1.722,-0.803) -- (0.330,1.871) -- (1.722,-0.803);
+\draw[thick,blue] (-1.722,-0.803) -- (0.330,-1.871) -- (1.722,-0.803);
+\draw[thick,blue] (-1.722,-0.803) -- (0.000,0.000) -- (1.722,-0.803);
+\fill (-1.722,-0.803) circle (1.6pt);
+\node[font=\small] at (-1.994,-0.930) {$A$};
+\fill (1.722,-0.803) circle (1.6pt);
+\node[font=\small] at (1.994,-0.930) {$B$};
+\fill (0.330,1.871) circle (1.6pt);
+\node[font=\small] at (0.382,2.167) {$M$};
+\fill (0.330,-1.871) circle (1.6pt);
+\node[font=\small] at (0.382,-2.167) {$N$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.150,0.260) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Calcule $\ang{AMB}$.
+\item Quel arc l'angle $\ang{ANB}$ intercepte-t-il ? Calcule l'angle au centre qui intercepte cet arc, puis $\ang{ANB}$.
+\item Calcule $\ang{AMB} + \ang{ANB}$. Que remarques-tu ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 6 : Trouver un angle avec une équation \quad \niv{2}}
+$A$, $B$ et $M$ sont sur un cercle de centre $O$. $\ang{AMB}$ et $\ang{AOB}$ interceptent le même arc. On donne, en degrés, $\ang{AMB} = 2x + 10$ et $\ang{AOB} = 6x - 20$.
+\begin{enumerate}
+\item Écris une équation et calcule $x$.
+\item Déduis-en les mesures des deux angles. Vérifie.
+\end{enumerate}
+\end{exercice}
+
+\partie{III}{Conséquences et problèmes}
+
+\begin{exercice}{Exercice 7 : Diamètre et angle droit \quad \niv{1}}
+$[AB]$ est un diamètre d'un cercle de centre $O$. $C$ et $D$ sont deux points du cercle, de part et d'autre de $(AB)$. On donne $\ang{BAC} = 28\D$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.9);
+\draw[thick,blue] (-1.900,0.000) -- (1.062,1.575) -- (1.900,0.000) -- (-0.650,-1.785) -- (-1.900,0.000);
+\draw[thick,blue] (-1.900,0.000) -- (1.900,0.000);
+\draw[thick,blue] (1.062,1.575) -- (-0.650,-1.785);
+\fill (-1.900,0.000) circle (1.6pt);
+\node[font=\small] at (-2.200,0.000) {$A$};
+\fill (1.900,0.000) circle (1.6pt);
+\node[font=\small] at (2.200,0.000) {$B$};
+\fill (1.062,1.575) circle (1.6pt);
+\node[font=\small] at (1.230,1.824) {$C$};
+\fill (-0.650,-1.785) circle (1.6pt);
+\node[font=\small] at (-0.752,-2.067) {$D$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.212,0.212) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Quelle est la mesure de $\ang{ACB}$ ? Justifie.
+\item Calcule $\ang{ABC}$.
+\item Calcule $\ang{BDC}$, puis $\ang{BOC}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 8 : Triangle inscrit dans un cercle \quad \niv{2}}
+$ABC$ est un triangle inscrit dans un cercle de centre $O$. $O$ est à l'intérieur du triangle. On donne $\ang{BAC} = 50\D$ et $\ang{ABC} = 60\D$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.8);
+\draw[thick,blue] (-0.313,1.773) -- (-1.379,-1.157) -- (1.379,-1.157) -- (-0.313,1.773);
+\draw[thick,blue] (-0.313,1.773) -- (0.000,0.000) -- (-1.379,-1.157);
+\draw[thick,blue] (0.000,0.000) -- (1.379,-1.157);
+\fill (-0.313,1.773) circle (1.6pt);
+\node[font=\small] at (-0.365,2.068) {$A$};
+\fill (-1.379,-1.157) circle (1.6pt);
+\node[font=\small] at (-1.609,-1.350) {$B$};
+\fill (1.379,-1.157) circle (1.6pt);
+\node[font=\small] at (1.609,-1.350) {$C$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.282,0.103) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Calcule $\ang{ACB}$.
+\item Calcule les trois angles au centre $\ang{BOC}$, $\ang{AOC}$ et $\ang{AOB}$.
+\item Vérifie que leur somme est $360\D$.
+\item Quelle est la nature du triangle $BOC$ ? Calcule $\ang{OBC}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 9 : Le pentagone régulier \quad \niv{2}}
+$ABCDE$ est un pentagone régulier inscrit dans un cercle de centre $O$ : ses cinq côtés ont la même longueur.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.8);
+\draw[thick,blue] (0.000,1.800) -- (-1.712,0.556) -- (-1.058,-1.456) -- (1.058,-1.456) -- (1.712,0.556) -- (0.000,1.800);
+\draw[thick,blue] (-1.058,-1.456) -- (0.000,1.800) -- (1.058,-1.456);
+\draw[thick,blue] (-1.058,-1.456) -- (0.000,0.000) -- (1.058,-1.456);
+\fill (0.000,1.800) circle (1.6pt);
+\node[font=\small] at (0.000,2.100) {$A$};
+\fill (-1.712,0.556) circle (1.6pt);
+\node[font=\small] at (-1.997,0.649) {$B$};
+\fill (-1.058,-1.456) circle (1.6pt);
+\node[font=\small] at (-1.234,-1.699) {$C$};
+\fill (1.058,-1.456) circle (1.6pt);
+\node[font=\small] at (1.234,-1.699) {$D$};
+\fill (1.712,0.556) circle (1.6pt);
+\node[font=\small] at (1.997,0.649) {$E$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.000,0.300) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Calcule l'angle au centre $\ang{COD}$.
+\item Déduis-en $\ang{CAD}$.
+\item Calcule $\ang{BAC}$ et $\ang{DAE}$, puis $\ang{BAE}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 10 : Le cercle et les hauteurs \quad \niv{3}}
+$ABC$ est un triangle dont tous les angles sont aigus. Le cercle de diamètre $[BC]$ recoupe $[AB]$ en $H$ et $[AC]$ en $K$.
+\begin{enumerate}
+\item Fais une figure.
+\item Quelle est la nature des triangles $BHC$ et $BKC$ ?
+\item Que représentent les droites $(CH)$ et $(BK)$ pour le triangle $ABC$ ?
+\item $(CH)$ et $(BK)$ se coupent en $I$. Démontre que $(AI)$ est perpendiculaire à $(BC)$.
+\item Compare les angles $\ang{BHK}$ et $\ang{BCK}$ : quelle est leur somme ? Justifie.
+\end{enumerate}
+\end{exercice}
+
+\end{document}

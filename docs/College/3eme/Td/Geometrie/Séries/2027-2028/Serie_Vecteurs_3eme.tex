@@ -1,0 +1,420 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Série -- Vecteurs}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Série d'exercices}\\[2mm]
+{\large Vecteurs}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Points du programme et exercices correspondants}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+\item \raggedright Construire le vecteur somme de deux vecteurs. \hspace*{\fill}\mbox{(Ex. 1, 2, 3)}
+\item \raggedright Restituer la relation de Chasles. \hspace*{\fill}\mbox{(Ex. 4)}
+\item \raggedright Utiliser la relation de Chasles pour démontrer une égalité. \hspace*{\fill}\mbox{(Ex. 4, 5, 8, 10, 11, 12)}
+\item \raggedright Construire le vecteur produit d'un vecteur par un réel donné. \hspace*{\fill}\mbox{(Ex. 6, 8)}
+\item \raggedright Restituer les propriétés de la multiplication d'un vecteur par un réel. \hspace*{\fill}\mbox{(Ex. 7, 8)}
+\item \raggedright Utiliser ces propriétés pour démontrer la colinéarité de deux vecteurs. \hspace*{\fill}\mbox{(Ex. 9, 11, 12)}
+\item \raggedright Utiliser ces propriétés pour démontrer le parallélisme de droites. \hspace*{\fill}\mbox{(Ex. 10, 12)}
+\end{enumerate}
+\smallskip
+\niv{1} application directe \qquad \niv{2} entraînement \qquad \niv{3} approfondissement
+\end{tcolorbox}
+
+\partie{I}{Rappels sur les vecteurs}
+
+\begin{exercice}{Exercice 1 : Vecteurs égaux, vecteurs opposés \quad \niv{1}}
+$ABCD$ est un parallélogramme de centre $O$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0.000,0.000) -- (4.000,0.000) -- (5.200,2.000) -- (1.200,2.000) -- (0.000,0.000);
+\draw[thin] (0.000,0.000) -- (5.200,2.000);
+\draw[thin] (4.000,0.000) -- (1.200,2.000);
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.299,-0.115) {$A$};
+\fill (4.000,0.000) circle (1.6pt);
+\node[font=\small] at (4.260,-0.186) {$B$};
+\fill (5.200,2.000) circle (1.6pt);
+\node[font=\small] at (5.499,2.115) {$C$};
+\fill (1.200,2.000) circle (1.6pt);
+\node[font=\small] at (0.940,2.186) {$D$};
+\fill (2.600,1.000) circle (1.6pt);
+\node[font=\small] at (2.600,0.680) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Avec les lettres de la figure, donne un vecteur égal à : \quad $\V{AB}$ \quad ; \quad $\V{BC}$ \quad ; \quad $\V{AO}$ \quad ; \quad $\V{OB}$.
+\item Donne deux vecteurs opposés à $\V{AD}$.
+\item Vrai ou faux ? Justifie.
+\begin{enumerate}[label=\alph*)]
+\item $\V{OA} = \V{OC}$
+\item $AC = 2AO$ et $\V{AC} = 2\V{AO}$
+\item $\V{AB}$ et $\V{CD}$ ont la même direction et la même longueur.
+\end{enumerate}
+\item Avec la règle du parallélogramme, donne un vecteur égal à $\V{AB} + \V{AD}$.
+\end{enumerate}
+\end{exercice}
+
+\partie{II}{Somme de deux vecteurs}
+
+\begin{exercice}{Exercice 2 : Construire une somme et une différence \quad \niv{1}}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!50,thin,step=1] (0,0) grid (16,6);
+\draw[vec,blue] (1.000,2.000) -- (4.000,3.000);
+\node[blue,font=\small] at (2.358,2.927) {$\vec{u}$};
+\draw[vec,mygreen] (6.000,5.000) -- (8.000,2.000);
+\node[mygreen,font=\small] at (7.374,3.750) {$\vec{v}$};
+\draw[vec,myorange] (11.000,1.000) -- (13.000,4.000);
+\node[myorange,font=\small] at (11.626,2.750) {$\vec{w}$};
+
+\end{tikzpicture}
+\end{center}
+
+Reproduis les vecteurs $\vec{u}$, $\vec{v}$ et $\vec{w}$ sur un quadrillage. Place un point $A$, puis construis :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\V{AM} = \vec{u} + \vec{v}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\V{AN} = \vec{u} - \vec{v}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\V{AP} = \vec{u} + \vec{v} + \vec{w}$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 3 : La règle du parallélogramme \quad \niv{1}}
+$A$, $B$ et $C$ sont trois points non alignés.
+\begin{enumerate}
+\item Construis le point $D$ tel que $\V{AD} = \V{AB} + \V{AC}$. Quelle est la nature de $ABDC$ ?
+\item Construis le point $E$ tel que $\V{AE} = \V{AB} - \V{AC}$. Quelle est la nature de $ACBE$ ?
+\item Démontre que $B$ est le milieu de $[DE]$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Relation de Chasles \quad \niv{1}}
+\begin{enumerate}
+\item Écris la relation de Chasles pour trois points $E$, $F$ et $G$.
+\item Recopie et complète : \quad $\V{AB} + \V{B\dots} = \V{AK}$ \quad ; \quad $\V{RS} = \V{RT} + \V{\dots S}$ \quad ; \quad $\V{MN} + \V{N\dots} = \vec{0}$.
+\item Réduis chaque somme :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\V{AB} + \V{CD} + \V{BC}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\V{MN} - \V{PN}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\V{AB} - \V{AC} + \V{BC}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$\V{EF} + \V{GE} - \V{GF}$
+\end{minipage}\par\smallskip
+
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 5 : Démontrer une égalité vectorielle \quad \niv{2}}
+\begin{enumerate}
+\item $A$, $B$, $C$ et $D$ sont quatre points du plan. Démontre que $\V{AB} + \V{DC} = \V{AC} + \V{DB}$.
+\item $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[CD]$. Démontre que $\V{AC} + \V{BD} = 2\V{IJ}$.
+\end{enumerate}
+\end{exercice}
+
+\partie{III}{Multiplication d'un vecteur par un réel}
+
+\begin{exercice}{Exercice 6 : Construire le produit d'un vecteur par un réel \quad \niv{1}}
+\begin{enumerate}
+\item Sur un quadrillage, trace un vecteur $\vec{u}$ : $2$ carreaux vers la droite et $1$ vers le haut. Trace aussi un vecteur $\vec{v}$ : $4$ carreaux vers la droite et $2$ vers le bas. Place un point $A$, puis construis :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\V{AB} = 3\vec{u}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\V{AC} = -2\vec{u}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\V{AD} = \frac{1}{2}\vec{v}$
+\end{minipage}\par\smallskip
+
+\item Pour chaque vecteur construit, compare la direction, le sens et la longueur avec ceux du vecteur de départ.
+\item $E$ et $F$ sont deux points distants de $6$ cm. Place les points $M$ et $N$ tels que $\V{EM} = \frac{2}{3}\V{EF}$ et $\V{EN} = -\frac{1}{2}\V{EF}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 7 : Propriétés de la multiplication par un réel \quad \niv{1}}
+\begin{enumerate}
+\item $\vec{u}$ et $\vec{v}$ sont deux vecteurs, $k$ et $k'$ deux réels. Recopie et complète :
+\[ k(\vec{u} + \vec{v}) = \dots \quad ; \quad (k + k')\vec{u} = \dots \quad ; \quad k(k'\vec{u}) = \dots \quad ; \quad k\vec{u} = \vec{0} \text{ équivaut à } \dots \]
+\item Réduis : \quad a) $4\vec{u} - 7\vec{u} + \vec{u}$ \quad ; \quad b) $3(\vec{u} - 2\vec{v}) + 5\vec{v}$ \quad ; \quad c) $-\frac{1}{2}(6\vec{u} - 4\vec{v}) - 2\vec{v}$.
+\item Exprime $\vec{x}$ en fonction de $\vec{u}$, sachant que $2\vec{u} - 3\vec{x} = 5\vec{u}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 8 : Un point défini par une égalité \quad \niv{2}}
+$A$ et $B$ sont deux points distants de $9$ cm. $M$ est le point tel que $\V{AM} = \frac{2}{3}\V{AB}$.
+\begin{enumerate}
+\item Place le point $M$.
+\item Démontre que $\V{MB} = \frac{1}{3}\V{AB}$.
+\item Démontre que $\V{MA} + 2\V{MB} = \vec{0}$.
+\end{enumerate}
+\end{exercice}
+
+\partie{IV}{Vecteurs colinéaires et droites parallèles}
+
+\begin{exercice}{Exercice 9 : Démontrer que deux vecteurs sont colinéaires \quad \niv{1}}
+$ABC$ est un triangle. Dans chaque cas, démontre que $\vec{u}$ et $\vec{v}$ sont colinéaires :
+\begin{enumerate}
+\item $\vec{u} = 3\V{AB} - \V{AC}$ \quad et \quad $\vec{v} = -6\V{AB} + 2\V{AC}$
+\item $\vec{u} = \V{AB} + \frac{1}{2}\V{AC}$ \quad et \quad $\vec{v} = 2\V{AB} + \V{AC}$
+\item $\vec{u} = 2\V{AB} + 2\V{BC}$ \quad et \quad $\vec{v} = \V{AB} - \V{CB}$
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 10 : Démontrer que deux droites sont parallèles \quad \niv{2}}
+$ABC$ est un triangle. $E$ et $F$ sont les points tels que $\V{AE} = \frac{2}{5}\V{AB}$ et $\V{AF} = \frac{2}{5}\V{AC}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (1.600,2.900) -- (0.000,0.000) -- (5.200,0.000) -- (1.600,2.900);
+\draw[thick,myred] (0.960,1.740) -- (3.040,1.740);
+\fill (1.600,2.900) circle (1.6pt);
+\node[font=\small] at (1.508,3.207) {$A$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.296,-0.121) {$B$};
+\fill (5.200,0.000) circle (1.6pt);
+\node[font=\small] at (5.507,-0.092) {$C$};
+\fill (0.960,1.740) circle (1.6pt);
+\node[font=\small] at (0.695,1.919) {$E$};
+\fill (3.040,1.740) circle (1.6pt);
+\node[font=\small] at (3.266,1.966) {$F$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Démontre que $\V{EF} = \frac{2}{5}\V{BC}$.
+\item Que peux-tu dire des droites $(EF)$ et $(BC)$ ? Quelle est la nature de $EFCB$ ?
+\item On donne $BC = 7$ cm. Calcule $EF$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 11 : Démontrer que trois points sont alignés \quad \niv{3}}
+$ABCD$ est un parallélogramme. $E$ et $F$ sont les points tels que $\V{BE} = \frac{1}{2}\V{AB}$ et $\V{AF} = 3\V{AD}$.
+\begin{enumerate}
+\item Fais une figure.
+\item Démontre que $\V{CE} = \frac{1}{2}\V{AB} - \V{AD}$.
+\item Démontre que $\V{CF} = -\V{AB} + 2\V{AD}$.
+\item Déduis-en que les points $C$, $E$ et $F$ sont alignés.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 12 : Les milieux des côtés d'un quadrilatère \quad \niv{3}}
+$ABCD$ est un quadrilatère. $I$, $J$, $K$ et $L$ sont les milieux de $[AB]$, $[BC]$, $[CD]$ et $[DA]$.
+\begin{enumerate}
+\item Démontre que $\V{IJ} = \frac{1}{2}\V{AC}$.
+\item Démontre de même que $\V{LK} = \frac{1}{2}\V{AC}$.
+\item Déduis-en la nature du quadrilatère $IJKL$.
+\item Que peux-tu dire des droites $(IJ)$, $(LK)$ et $(AC)$ ?
+\end{enumerate}
+\end{exercice}
+
+\end{document}
