@@ -1,0 +1,406 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\usepackage{needspace}
+
+% Notations
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\bary}{\mathrm{bary}}
+% Cube ABCDEFGH (l'argument ajoute des tracés)
+\newcommand{\cube}[1]{\begin{tikzpicture}[scale=0.85]
+  \coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(4.2,1);\coordinate(D)at(1.2,1);
+  \coordinate(E)at(0,3);\coordinate(F)at(3,3);\coordinate(G)at(4.2,4);\coordinate(H)at(1.2,4);
+  \draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(F)--(B);
+  \draw[dashed](A)--(D)--(C)(D)--(H);
+  \foreach\p/\q in{A/below left,B/below right,C/right,D/above left,E/left,F/below right,G/above right,H/above left}\node[\q] at(\p){$\p$};
+  #1
+\end{tikzpicture}}
+% Cercle trigonométrique : \ctrig[échelle]{tracés}
+\newcommand{\ctrig}[2][1.7]{\begin{tikzpicture}[scale=#1,>=latex]
+  \draw[->](-1.3,0)--(1.35,0);\draw[->](0,-1.3)--(0,1.35);\draw[thick](0,0)circle(1);
+  #2
+\end{tikzpicture}}
+
+
+% Titre d'une partie
+\newcommand{\partie}[2][5.5cm]{\par\Needspace{#1}\medskip{\large\textbf{\textcolor{blue!60!black}{#2}}}\par\nobreak\vspace{1pt}{\color{blue!60!black}\hrule height 0.8pt}\nobreak\medskip}
+% Exercice : \exo[place minimale]{niveau}{titre}, niveau de 1 à 3
+\newcounter{exo}
+\newcommand{\exo}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{orange!90!black}{\ifcase#2\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}\par\nobreak\smallskip}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Corrigé de la série : Transformations du plan}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Chapitre C13 \quad --- \quad Année scolaire : 2026 -- 2027}
+\end{center}
+
+\partie[8.5cm]{A. Rappels sur les transformations usuelles}
+
+\exo{1}{Construire des images}
+Voici les quatre images.
+\begin{center}\begin{tikzpicture}[scale=0.62,>=latex]\repere{-4}{7}{-3}{5}\draw[thick,blue,fill=blue!10](1,1)--(3,1)--(1,2)--cycle;\draw[thick,red](-3,2)--(-1,2)--(-3,3)--cycle;\draw[thick,green!50!black](-1,-1)--(-3,-1)--(-1,-2)--cycle;\draw[thick,orange](2,2)--(6,2)--(2,4)--cycle;\draw[thick,violet](-1,1)--(-1,3)--(-2,1)--cycle;\node[red] at(-3.4,2.4){$t$};\node[green!50!black] at(-2.2,-2){$s_O$};\node[orange] at(5,3.3){$h$};\node[violet] at(-1.5,0.5){$r$};\end{tikzpicture}\end{center}
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|c|c|}\hline&\textbf{Image de $A$}&\textbf{Image de $B$}&\textbf{Image de $C$}\\\hline$t$&$(-3,2)$&$(-1,2)$&$(-3,3)$\\\hline$s_O$&$(-1,-1)$&$(-3,-1)$&$(-1,-2)$\\\hline$h$&$(2,2)$&$(6,2)$&$(2,4)$\\\hline$r$&$(-1,1)$&$(-1,3)$&$(-2,1)$\\\hline\end{tabular}\end{center}
+
+\exo{1}{Trouver la transformation}
+\begin{enumerate}
+\item C'est la translation de vecteur $\vv{AD}$. L'image de $B$ est $C$, car $\vv{BC}=\vv{AD}$.
+\item Son angle est $(\vv{OA},\vv{OB})=\frac\pi2$. L'image de $D$ est $A$.
+\item Son angle est $(\vv{AB},\vv{AD})=\frac\pi2$.
+\item $\vv{AC}=2\vv{AO}$ : son rapport est $2$.
+\item Son axe est la médiatrice de $[BD]$, c'est-à-dire $(AC)$. Ses points invariants sont tous les points de $(AC)$.
+\end{enumerate}
+
+\exo{1}{Longueurs, angles et aires}
+\begin{enumerate}
+\item $A'B'=|-2|\times 3=6$ cm, $\widehat{A'B'C'}=40^\circ$ et l'aire est $(-2)^2\times 5=20$ cm$^2$. Les droites $(AB)$ et $(A'B')$ sont parallèles.
+\item Une rotation est une isométrie : $A'B'=3$ cm, $\widehat{A'B'C'}=40^\circ$ et l'aire est $5$ cm$^2$.
+\item $5k^2=45\iff k^2=9\iff k=3$ ou $k=-3$.
+\end{enumerate}
+
+\partie{B. Composée de deux transformations}
+
+\exo{2}{Avec un triangle équilatéral}
+\begin{enumerate}
+\item Translation de vecteur $\vv{AB}+\vv{BC}=\vv{AC}$.
+\item Translation de vecteur $2\vv{BC}$.
+\item Les axes se coupent en $A$ et $(\vv{AB},\vv{AC})=\frac\pi3$ : c'est la rotation $r\left(A,\frac{2\pi}{3}\right)$.
+\item On change l'ordre : c'est la rotation $r\left(A,-\frac{2\pi}{3}\right)$.
+\item Même centre : c'est la rotation $r\left(A,\frac\pi2\right)$.
+\item Même centre : c'est l'homothétie $h(A,-2)$.
+\end{enumerate}
+
+\exo{3}{Composées de rotations}
+\begin{enumerate}
+\item On étudie $f$.
+\begin{enumerate}
+\item $\frac{2\pi}{3}-\frac\pi3=\frac\pi3\neq 0\ [2\pi]$ : $f$ est une rotation d'angle $\frac\pi3$.
+\item $r\left(G,\frac{2\pi}{3}\right)$ transforme $C$ en $A$. Comme $BA=BC$ et $(\vv{BA},\vv{BC})=-\frac\pi3\ [2\pi]$, la rotation $r\left(B,-\frac\pi3\right)$ transforme $A$ en $C$. Donc $f(C)=C$ : $C$ est le centre et $f=r\left(C,\frac\pi3\right)$.
+\end{enumerate}
+\item $-\frac\pi3+\frac\pi3=0$ et les centres sont différents : $g$ est une translation. $B$ est invariant par $r\left(B,-\frac\pi3\right)$. Son image $B'$ par $r\left(C,\frac\pi3\right)$ est telle que $CBB'$ est équilatéral de sens direct : $B'$ est le symétrique de $A$ par rapport à $(BC)$. Alors $ABB'C$ est un losange et $\vv{BB'}=\vv{AC}$. Donc $g$ est la translation de vecteur $\vv{AC}$.
+\end{enumerate}
+
+\exo{2}{Composées d'homothéties}
+\begin{enumerate}
+\item $-2\times\left(-\frac12\right)=1$ : $f$ est une translation. $A$ est invariant par $h\left(A,-\frac12\right)$, et son image $A_1$ par $h(B,-2)$ vérifie $\vv{BA_1}=-2\vv{BA}=2\vv{AB}$. Donc $\vv{AA_1}=\vv{AB}+2\vv{AB}=3\vv{AB}$ : $f$ est la translation de vecteur $3\vv{AB}$.
+\item $g$ est une homothétie de rapport $2\times 3=6$. $A$ est invariant par $h(A,3)$, donc $\vv{BA'}=2\vv{BA}$ et $\vv{AA'}=\vv{AB}-2\vv{AB}=-\vv{AB}$. Le centre vérifie $\vv{\Omega A'}=6\vv{\Omega A}$ :
+\[\begin{aligned}\vv{\Omega A}+\vv{AA'}=6\vv{\Omega A}&\iff 5\vv{\Omega A}=-\vv{AB}\\&\iff\vv{A\Omega}=\frac15\vv{AB}\end{aligned}\]
+\end{enumerate}
+
+\partie{C. Expression analytique d'une transformation}
+
+\exo{1}{Donner une expression analytique}
+\begin{enumerate}
+\item $\begin{cases}x'=-x-4\\y'=-y+10\end{cases}$
+\item $\begin{cases}x'=-3(x+1)-1\\y'=-3(y-2)+2\end{cases}$, soit $\begin{cases}x'=-3x-4\\y'=-3y+8\end{cases}$
+\item $\begin{cases}x'=-\frac12x-\frac{\sqrt3}{2}y\\[8pt]y'=\frac{\sqrt3}{2}x-\frac12y\end{cases}$
+\item $\cos\left(-\frac\pi2\right)=0$ et $\sin\left(-\frac\pi2\right)=-1$ : $\begin{cases}x'-3=y+1\\y'+1=-(x-3)\end{cases}$, soit $\begin{cases}x'=y+4\\y'=-x+2\end{cases}$
+\end{enumerate}
+
+\exo{2}{Symétrie orthogonale d'axe oblique}
+\begin{enumerate}
+\item $\vec n(1,1)$ est normal à $(D)$ et $\vv{MM'}$ est colinéaire à $\vec n$ : $\vv{MM'}=\lambda\vec n$.
+\item Le milieu a pour coordonnées $\left(x+\frac\lambda2,\,y+\frac\lambda2\right)$ :
+\[\begin{aligned}x+\frac\lambda2+y+\frac\lambda2-3=0&\iff\lambda=3-x-y\end{aligned}\]
+Donc $s : \begin{cases}x'=-y+3\\y'=-x+3\end{cases}$
+\item $s(A)$ a pour coordonnées $(3,2)$. $s(B)$ a pour coordonnées $(2,1)$ : $B$ est invariant, car $2+1-3=0$, donc $B\in(D)$.
+\end{enumerate}
+
+\exo{2}{Images d'une droite et d'un cercle}
+\begin{enumerate}
+\item On exprime $x=2-y'$ et $y=x'-4$ :
+\[\begin{aligned}M\in(D)&\iff 2(2-y')-(x'-4)+1=0\\&\iff x'+2y'-9=0\end{aligned}\]
+L'image de $(D)$ est la droite d'équation $x+2y-9=0$, perpendiculaire à $(D)$. $r(A)$ a pour coordonnées $(6,1)$ : l'image de $\mathcal C$ est le cercle de centre $(6,1)$ et de rayon $2$.
+\item On exprime $x=-\frac{x'+4}{3}$ et $y=\frac{8-y'}{3}$ :
+\[\begin{aligned}M\in(D)&\iff-\frac{2(x'+4)}{3}-\frac{8-y'}{3}+1=0\\&\iff-2x'-8-8+y'+3=0\\&\iff 2x'-y'+13=0\end{aligned}\]
+L'image de $(D)$ est la droite d'équation $2x-y+13=0$, parallèle à $(D)$. $h(A)$ a pour coordonnées $(-7,2)$ : l'image de $\mathcal C$ est le cercle de centre $(-7,2)$ et de rayon $3\times 2=6$.
+\end{enumerate}
+
+\exo{2}{Reconnaître une transformation}
+\begin{enumerate}
+\item Translation de vecteur $\vec u(-3,2)$.
+\item Homothétie de rapport $4$. $x=4x-9$ donne $x=3$ et $y=4y+6$ donne $y=-2$ : le centre est $\Omega(3,-2)$.
+\item Symétrie centrale. $2x=-2$ et $2y=8$ : le centre est $\Omega(-1,4)$.
+\item Forme $x'=ax-by+c$ ; $y'=bx+ay+d$ avec $a=0$ et $b=-1$ : rotation d'angle $-\frac\pi2$. Les égalités $x=y-1$ et $y=-x+3$ donnent $x=1$ et $y=2$ : le centre est $\Omega(1,2)$.
+\item Forme $x'=ax+by+c$ ; $y'=bx-ay+d$ avec $a=0$ et $b=-1$. Les points invariants vérifient $x=-y-2$ et $y=-x-2$, qui sont la même équation : c'est la symétrie orthogonale d'axe $x+y+2=0$.
+\item $x'=x$ pour tout $x$ et $y=-y+6\iff y=3$ : c'est la symétrie orthogonale d'axe $y=3$.
+\end{enumerate}
+
+\exo{2}{Composer avec les expressions analytiques}
+\begin{enumerate}
+\item $s_1$ transforme $(x,y)$ en $(x,-y)$ et $s_2$ échange les coordonnées.
+\[s_2\circ s_1 : \begin{cases}x'=-y\\y'=x\end{cases}\qquad\qquad s_1\circ s_2 : \begin{cases}x'=y\\y'=-x\end{cases}\]
+Ce sont les rotations de centre $O$ et d'angles $\frac\pi2$ et $-\frac\pi2$. L'angle entre les axes est bien $\frac\pi4$.
+\item $s_3$ transforme $x$ en $2-x$ et $s_4$ transforme $x$ en $-4-x$. Donc $x'=-4-(2-x)=x-6$ et $y'=y$ : c'est la translation de vecteur $-6\vec i$. (Les axes sont distants de $3$, et $6=2\times 3$.)
+\item $t$ transforme $(x,y)$ en $(x-2,y)$, puis $r$ transforme $(x-2,y)$ en $(-y,x-2)$. Donc $r\circ t : \begin{cases}x'=-y\\y'=x-2\end{cases}$. C'est une rotation d'angle $\frac\pi2$. Les égalités $x=-y$ et $y=x-2$ donnent $x=1$ et $y=-1$ : le centre est $\Omega(1,-1)$.
+\end{enumerate}
+
+\partie{D. Utiliser les transformations pour résoudre des problèmes}
+
+\exo{3}{Incidence : la droite d'Euler}
+\begin{enumerate}
+\item $G$ est aux deux tiers de la médiane $[AA']$ : $\vv{GA'}=-\frac12\vv{GA}$, donc $h(A)=A'$. De même, $h(B)=B'$ et $h(C)=C'$.
+\item La hauteur issue de $A$ passe par $A$ et est perpendiculaire à $(BC)$. Son image est une droite parallèle à cette hauteur, donc perpendiculaire à $(BC)$. Elle passe par $h(A)=A'$, milieu de $[BC]$ : c'est la médiatrice de $[BC]$.
+\item De même, l'image de la hauteur issue de $B$ est la médiatrice de $[CA]$. $H$ est sur les deux hauteurs, donc $h(H)$ est sur les deux médiatrices : $h(H)=O$. Le centre $G$, le point $H$ et son image $O$ sont alignés. De plus $\vv{GO}=-\frac12\vv{GH}$. (Si le triangle est équilatéral, les trois points sont confondus.)
+\end{enumerate}
+
+\exo{2}{Lieux géométriques}
+\begin{enumerate}
+\item On cherche des transformations fixes.
+\begin{enumerate}
+\item $\vv{MN}=\vv{AB}$ : $N$ est l'image de $M$ par la translation $t_{\vv{AB}}$. Le lieu de $N$ est $t_{\vv{AB}}(d)$. Comme $(d)$ est parallèle à $(AB)$, c'est la droite $(d)$ elle-même.
+\item $I$ est le milieu de la diagonale $[BM]$ : $\vv{BI}=\frac12\vv{BM}$. $I$ est l'image de $M$ par $h\left(B,\frac12\right)$. Le lieu de $I$ est l'image de $(d)$ : une droite parallèle à $(d)$, à mi-distance de $(AB)$ et de $(d)$.
+\end{enumerate}
+\item $AP=AM$ et $(\vv{AM},\vv{AP})=\frac\pi3$ : $P$ est l'image de $M$ par la rotation $r\left(A,\frac\pi3\right)$. Le lieu de $P$ est le cercle de rayon $R$ et de centre $O'=r(O)$, où $r=r\left(A,\frac\pi3\right)$.
+\end{enumerate}
+
+\exo{3}{Construction : un carré dans un triangle}
+\begin{enumerate}
+\item On obtient la figure suivante, avec le petit carré en bleu et le carré cherché en rouge.
+\begin{center}\begin{tikzpicture}[scale=0.95]\draw[thick](0,0)node[below left]{$B$}--(6,0)node[below right]{$C$}--(2,4)node[above]{$A$}--cycle;\draw[blue,thick](0.5,0)rectangle(1.5,1);\draw[red,very thick](1.2,0)rectangle(3.6,2.4);\draw[dashed](0,0)--(4.2,2.8);\node[blue,above left,font=\small] at(0.55,0.95){$Q_1$};\node[blue,above right,font=\small,inner sep=1pt] at(1.3,1.12){$P_1$};\node[blue,below,font=\small] at(0.5,0){$M_1$};\node[blue,below,font=\small] at(1.65,0){$N_1$};\node[red,below,font=\small] at(1.12,-0.32){$M$};\node[red,below] at(3.6,0){$N$};\node[red,above] at(3.6,2.45){$P$};\node[red,above left] at(1.2,2.4){$Q$};\end{tikzpicture}\end{center}
+\item Soit $k=\frac{BQ}{BQ_1}$ et $h=h(B,k)$. $Q$ et $Q_1$ sont sur $[AB]$, donc $h(Q_1)=Q$. Une homothétie transforme un carré en un carré dont les côtés sont parallèles à ceux du premier, et $h$ transforme $(BC)$ en elle-même. L'image du petit carré est donc le carré de sommet $Q$ qui a un côté sur $(BC)$, du même côté : c'est $MNPQ$.
+\item $P=h(P_1)$, donc $P$ est sur la droite $(BP_1)$. \textbf{Construction :} on trace $(BP_1)$, qui coupe $[AC]$ en $P$. On trace la parallèle à $(BC)$ passant par $P$ : elle coupe $[AB]$ en $Q$. $M$ et $N$ sont les projetés orthogonaux de $Q$ et $P$ sur $(BC)$.
+\end{enumerate}
+
+\exo{3}{Optimisation : où placer le pont ?}
+\begin{enumerate}
+\item $\vv{MN}(0,-1)$, donc $A'(0,4)$. La translation transforme $A$ en $A'$ et $M$ en $N$, et elle conserve les distances : $AM=A'N$.
+\item On remplace $AM$ par $A'N$ :
+\[\begin{aligned}AM+MN+NB&=A'N+1+NB\\&\geq A'B+1\end{aligned}\]
+\item L'égalité a lieu quand $N$ est sur $[A'B]$. La droite $(A'B)$ a pour coefficient directeur $\frac{-2-4}{6}=-1$, donc pour équation $y=-x+4$. Pour $y=0$, on trouve $x=4$ : le pont relie $M(4,1)$ et $N(4,0)$. La longueur du trajet est $1+\sqrt{6^2+6^2}=1+6\sqrt2\approx 9{,}5$ km.
+\end{enumerate}
+
+\exo{3}{Deux triangles équilatéraux}
+Le triangle $ABC$ est de sens direct et les deux triangles équilatéraux sont à l'extérieur, donc :
+\begin{itemize}
+\item $AD=AB$ et $(\vv{AD},\vv{AB})=\frac\pi3\ [2\pi]$ : $r(D)=B$ ;
+\item $AC=AE$ et $(\vv{AC},\vv{AE})=\frac\pi3\ [2\pi]$ : $r(C)=E$.
+\end{itemize}
+Le segment $[DC]$ a pour image $[BE]$. Une rotation conserve les distances, donc $DC=BE$. De plus $(\vv{DC},\vv{BE})=\frac\pi3\ [2\pi]$ : les droites forment un angle de $60^\circ$.
+
+\end{document}

@@ -1,0 +1,402 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\usepackage{needspace}
+
+% Notations
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\bary}{\mathrm{bary}}
+% Cube ABCDEFGH (l'argument ajoute des tracés)
+\newcommand{\cube}[1]{\begin{tikzpicture}[scale=0.85]
+  \coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(4.2,1);\coordinate(D)at(1.2,1);
+  \coordinate(E)at(0,3);\coordinate(F)at(3,3);\coordinate(G)at(4.2,4);\coordinate(H)at(1.2,4);
+  \draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(F)--(B);
+  \draw[dashed](A)--(D)--(C)(D)--(H);
+  \foreach\p/\q in{A/below left,B/below right,C/right,D/above left,E/left,F/below right,G/above right,H/above left}\node[\q] at(\p){$\p$};
+  #1
+\end{tikzpicture}}
+% Cercle trigonométrique : \ctrig[échelle]{tracés}
+\newcommand{\ctrig}[2][1.7]{\begin{tikzpicture}[scale=#1,>=latex]
+  \draw[->](-1.3,0)--(1.35,0);\draw[->](0,-1.3)--(0,1.35);\draw[thick](0,0)circle(1);
+  #2
+\end{tikzpicture}}
+
+
+% Titre d'une partie
+\newcommand{\partie}[2][5.5cm]{\par\Needspace{#1}\medskip{\large\textbf{\textcolor{blue!60!black}{#2}}}\par\nobreak\vspace{1pt}{\color{blue!60!black}\hrule height 0.8pt}\nobreak\medskip}
+% Exercice : \exo[place minimale]{niveau}{titre}, niveau de 1 à 3
+\newcounter{exo}
+\newcommand{\exo}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{orange!90!black}{\ifcase#2\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}\par\nobreak\smallskip}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Corrigé de la série : Vecteurs du plan et de l'espace}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Chapitre C2 \quad --- \quad Année scolaire : 2026 -- 2027}
+\end{center}
+
+\partie{A. Opérations et colinéarité dans le plan}
+
+\exo{1}{Relation de Chasles}
+\begin{enumerate}
+\item $\vv{AB}+\vv{BC}+\vv{CD}=\vv{AD}$.
+\item $\vv{AB}-\vv{AC}=\vv{CB}$, et $\vv{CB}+\vv{BC}=\vec 0$.
+\item $2(\vv{MA}-\vv{MB})+\vv{AB}=2\vv{BA}+\vv{AB}=\vv{BA}$.
+\item $(\vv{AB}-\vv{AC})+\vv{BD}-\vv{CD}=\vv{CB}+\vv{BD}-\vv{CD}=\vv{CD}-\vv{CD}=\vec 0$.
+\end{enumerate}
+
+\exo{2}{Un parallélogramme dans un parallélogramme}
+\begin{enumerate}
+\item On obtient la figure suivante.
+\begin{center}\begin{tikzpicture}[scale=0.8]\draw[thick](0,0)node[below left]{$A$}--(5,0)node[below right]{$B$}--(7,3)node[above right]{$C$}--(2,3)node[above left]{$D$}--cycle;\draw[dashed](0,0)--(7,3);\draw[red,thick](2,3)--(1.75,0.75)--(5,0)--(5.25,2.25)--cycle;\fill(1.75,0.75)circle(2pt)node[below left]{$E$}(5.25,2.25)circle(2pt)node[above right]{$F$};\end{tikzpicture}\end{center}
+\item $\vv{DE}=\vv{DA}+\vv{AE}=\vv{DA}+\frac14\vv{AC}$. De plus $\vv{FB}=\vv{FC}+\vv{CB}=\frac14\vv{AC}+\vv{DA}$, car $\vv{CB}=\vv{DA}$. Donc $\vv{DE}=\vv{FB}$ : $DEBF$ est un parallélogramme.
+\item $[BD]$ et $[EF]$ sont les diagonales du parallélogramme $DEBF$, donc elles ont le même milieu. $[AC]$ et $[BD]$ sont celles de $ABCD$, donc elles ont aussi le même milieu. C'est le même point pour les trois segments.
+\end{enumerate}
+
+\exo{1}{Avec les coordonnées}
+\begin{enumerate}
+\item $m\times m-8\times 2=0\iff m^2=16\iff m=4$ ou $m=-4$.
+\item $\vv{AB}(3,2)$ et $\vv{AC}(9,6)$, donc $\vv{AC}=3\vv{AB}$ : les points sont alignés.
+\item $\vv{AD}(6,y-1)$ et $\vv{AB}(3,2)$ sont colinéaires si et seulement si $6\times 2-3(y-1)=0$, soit $15-3y=0$. Donc $y=5$.
+\end{enumerate}
+
+\partie{B. Décomposition d'un vecteur du plan}
+
+\exo{2}{Trois points alignés}
+\begin{enumerate}
+\item On obtient la figure suivante.
+\begin{center}\begin{tikzpicture}[scale=0.75]\coordinate(A)at(3.6,3.6);\coordinate(B)at(3,0);\coordinate(C)at(6.6,0);\coordinate(D)at(-0.6,0);\coordinate(I)at($(A)!0.5!(B)$);\coordinate(F)at($(A)!0.3333!(C)$);\draw[thick](A)--(B)--(C)--cycle;\draw[dashed](B)--(D);\draw[red,thick](D)--($(D)!1.1!(F)$);\foreach\p/\q in{A/above,B/below,C/below right,D/below left,I/above left,F/above right}\fill(\p)circle(2pt)node[\q]{$\p$};\end{tikzpicture}\end{center}
+\item $B$ est le milieu de $[CD]$, donc $\vv{BD}=\vv{CB}=\vv{AB}-\vv{AC}$. Ainsi :
+\[\begin{aligned}\vv{AD}&=\vv{AB}+\vv{BD}\\&=2\vv{AB}-\vv{AC}\end{aligned}\qquad\begin{aligned}\vv{ID}&=\vv{AD}-\vv{AI}\\&=\frac32\vv{AB}-\vv{AC}\end{aligned}\qquad\begin{aligned}\vv{IF}&=\vv{AF}-\vv{AI}\\&=-\frac12\vv{AB}+\frac13\vv{AC}\end{aligned}\]
+\item $-3\vv{IF}=\frac32\vv{AB}-\vv{AC}=\vv{ID}$. Les vecteurs sont colinéaires : $D$, $I$ et $F$ sont alignés.
+\end{enumerate}
+
+\exo{2}{Changer de base}
+\begin{enumerate}
+\item $3\times 2-(-1)\times 1=7\neq 0$ : $\vec u$ et $\vec v$ ne sont pas colinéaires, donc $(\vec u,\vec v)$ est une base.
+\item On cherche $a$ et $b$ tels que $\vec w=a\vec u+b\vec v$ :
+\[\begin{aligned}\begin{cases}3a-b=3\\a+2b=8\end{cases}&\iff\begin{cases}b=3a-3\\7a-6=8\end{cases}\\&\iff\begin{cases}a=2\\b=3\end{cases}\end{aligned}\]
+Donc $\vec w=2\vec u+3\vec v$.
+\item Comme $\vec i$ a pour coordonnées $(1,0)$ :
+\[\begin{aligned}\begin{cases}3a-b=1\\a+2b=0\end{cases}&\iff\begin{cases}a=-2b\\-7b=1\end{cases}\\&\iff\begin{cases}a=\frac27\\[8pt]b=-\frac17\end{cases}\end{aligned}\]
+Donc $\vec i=\frac27\vec u-\frac17\vec v$.
+\end{enumerate}
+
+\exo{3}{Point d'intersection}
+\begin{enumerate}
+\item On utilise $\vv{AC}=\vv{AB}+\vv{AD}$ et $\vv{DI}=\vv{AI}-\vv{AD}$ :
+\[\begin{aligned}\vv{AK}&=k\,\vv{AC}\\&=k\,\vv{AB}+k\,\vv{AD}\end{aligned}\qquad\qquad\begin{aligned}\vv{AK}&=\vv{AD}+m\,\vv{DI}\\&=\vv{AD}+m\left(\frac12\vv{AB}-\vv{AD}\right)\\&=\frac m2\vv{AB}+(1-m)\vv{AD}\end{aligned}\]
+\item La décomposition est unique, donc :
+\[\begin{aligned}\begin{cases}k=\frac m2\\k=1-m\end{cases}&\iff\begin{cases}\frac{3m}{2}=1\\[6pt]k=1-m\end{cases}\\&\iff\begin{cases}m=\frac23\\[6pt]k=\frac13\end{cases}\end{aligned}\]
+Donc $\vv{AK}=\frac13\vv{AC}$ : $K$ est situé au premier tiers de $[AC]$ à partir de $A$.
+\end{enumerate}
+
+\partie{C. Réduction d'une somme de vecteurs}
+
+\exo{1}{Avec trois points}
+\begin{enumerate}
+\item $s=4\neq 0$. Soit $I$ le milieu de $[AB]$ : $\vv{MA}+\vv{MB}=2\vv{MI}$. Le vecteur est égal à $2(\vv{MI}+\vv{MC})=4\vv{MG}$, où $G$ est le milieu de $[IC]$.
+\item $s=2-5+3=0$. Le vecteur ne dépend pas de $M$. Avec $M=A$, on trouve $-5\vv{AB}+3\vv{AC}$.
+\item $s=2\neq 0$ : le vecteur est égal à $2\vv{MG}$, avec $\vv{AG}=\frac12(-\vv{AB}-\vv{AC})$. Soit $K$ le milieu de $[BC]$ : $\vv{AB}+\vv{AC}=2\vv{AK}$, donc $\vv{AG}=-\vv{AK}$. $G$ est le symétrique de $K$ par rapport à $A$.
+\end{enumerate}
+
+\exo{2}{Avec quatre points}
+\begin{enumerate}
+\item $s=6$. $O$ est le milieu de $[AC]$ et de $[BD]$, donc $(\vv{OA}+\vv{OC})+2(\vv{OB}+\vv{OD})=\vec 0$ et $\vec u=6\vv{MO}$.
+\item $s=0$. On prend $M=D$ : $\vec v=\vv{DA}+\vv{DB}+\vv{DC}$. Or $\vv{DA}+\vv{DC}=\vv{DB}$, donc $\vec v=2\vv{DB}$.
+\item $s=4$ et $\vv{AG}=\frac14(\vv{AB}-\vv{AC}+\vv{AD})=\frac14(\vv{AC}-\vv{AC})=\vec 0$. Donc $G=A$ et $\vec w=4\vv{MA}$.
+\item $\|\vec u\|=\|\vec v\|\iff 6MO=2DB\iff MO=\frac{DB}{3}$. C'est le cercle de centre $O$ et de rayon $\frac{DB}{3}$.
+\end{enumerate}
+
+\partie{D. Vecteurs de l'espace}
+
+\exo{1}{Lecture dans un cube}
+\begin{enumerate}
+\item $\vv{AB}+\vv{CG}=\vv{AB}+\vv{BF}=\vv{AF}$ ; \ $\vv{EF}+\vv{EH}+\vv{EA}=\vv{EC}$ (règle du parallélépipède à partir de $E$) ; \ $\vv{AG}-\vv{AE}=\vv{EG}$.
+\item $\vv{HB}=\vv{HD}+\vv{DA}+\vv{AB}=\vv{AB}-\vv{AD}-\vv{AE}$.
+\item On cherche si l'un des vecteurs s'exprime en fonction des deux autres.
+\begin{enumerate}
+\item Oui : $\vv{AF}=\vv{AB}+\vv{BF}=\vv{AB}+\vv{DH}$.
+\item Oui : $\vv{EG}=\vv{AC}=1\,\vv{AC}+0\,\vv{BF}$.
+\item Non : $\vv{BC}=\vv{AD}$ et $\vv{AG}=\vv{AB}+\vv{AD}+\vv{AE}$. Une combinaison de $\vv{AB}$ et $\vv{AD}$ n'a pas de composante suivant $\vv{AE}$.
+\end{enumerate}
+\end{enumerate}
+
+\exo{3}{Un point dans un plan}
+\begin{enumerate}
+\item On a $\vv{AG}=\vv{AB}+\vv{AD}+\vv{AE}$, donc :
+\[\begin{aligned}\vv{BP}&=\vv{BA}+\frac13\vv{AG}\\&=-\frac23\vv{AB}+\frac13\vv{AD}+\frac13\vv{AE}\end{aligned}\qquad\qquad\begin{aligned}\vv{BD}&=-\vv{AB}+\vv{AD}\\\vv{BE}&=-\vv{AB}+\vv{AE}\end{aligned}\]
+\item $\frac13(\vv{BD}+\vv{BE})=\frac13(-2\vv{AB}+\vv{AD}+\vv{AE})=\vv{BP}$. Les vecteurs $\vv{BP}$, $\vv{BD}$ et $\vv{BE}$ sont coplanaires : $P$ appartient au plan $(BDE)$.
+\item D'après la question 2, $3\vv{BP}=\vv{BD}+\vv{BE}$. On fait apparaître $P$ :
+\[\begin{aligned}3\vv{BP}=(\vv{BP}+\vv{PD})+(\vv{BP}+\vv{PE})&\iff\vv{BP}=\vv{PD}+\vv{PE}\\&\iff\vv{PB}+\vv{PD}+\vv{PE}=\vec 0\end{aligned}\]
+$P$ est le centre de gravité du triangle $BDE$.
+\end{enumerate}
+
+\exo{2}{Dans un tétraèdre}
+\begin{enumerate}
+\item On passe par $B$, puis par $D$ :
+\[\begin{aligned}\vv{IJ}&=\vv{IB}+\vv{BJ}\\&=\frac12\vv{AB}+\frac12\vv{BC}\\&=\frac12\vv{AC}\end{aligned}\qquad\qquad\begin{aligned}\vv{LK}&=\vv{LD}+\vv{DK}\\&=\frac12\vv{AD}+\frac12\vv{DC}\\&=\frac12\vv{AC}\end{aligned}\]
+$\vv{IJ}=\vv{LK}$, donc $IJKL$ est un parallélogramme.
+\item $\vv{GB}+\vv{GC}+\vv{GD}=\vec 0$, donc $\vv{AB}+\vv{AC}+\vv{AD}=3\vv{AG}$ et $\vv{AG}=\frac13\vv{AB}+\frac13\vv{AC}+\frac13\vv{AD}$.
+\item De même, $\vv{NB}+\vv{NC}+\vv{ND}=3\vv{NG}$. Comme $N$ est le milieu de $[AG]$, $3\vv{NA}+3\vv{NG}=\vec 0$.
+\end{enumerate}
+
+\partie{E. Coordonnées dans l'espace}
+
+\exo{1}{Vecteur, milieu, parallélogramme}
+\begin{enumerate}
+\item $\vv{AB}(2,2,-4)$ et $I(3,0,1)$.
+\item $\vv{DC}=\vv{AB}\iff(-x,\,3-y,\,1-z)=(2,2,-4)$. Donc $D(-2,1,5)$. Le centre est le milieu de $[AC]$ : $(1,1,2)$.
+\item $\vv{AE}(6,6,-12)$, donc $E(8,5,-9)$.
+\end{enumerate}
+
+\exo{2}{Alignement et parallélisme}
+\begin{enumerate}
+\item $\vv{AB}(2,-1,3)$ et $\vv{AC}(6,-3,9)=3\vv{AB}$ : les points sont alignés.
+\item $\vv{DE}(-4,2,-6)=-2\vv{AB}$ : les droites sont parallèles. $\vv{AD}(-1,-1,2)$ n'est pas colinéaire à $\vv{AB}$, donc $D\notin(AB)$ : elles ne sont pas confondues.
+\item $\vv{AF}(4,-2,z+1)$. Les deux premières coordonnées imposent $\vv{AF}=2\vv{AB}$, donc $z+1=6$ et $z=5$.
+\end{enumerate}
+
+\exo{2}{Vecteurs coplanaires et base}
+\begin{enumerate}
+\item On cherche $x$ et $y$ tels que $\vec w=x\vec u+y\vec v$. La deuxième coordonnée donne $2x=4$, donc $x=2$. La première donne $2+2y=4$, donc $y=1$. La troisième est vérifiée : $-2+1=-1$. Donc $\vec w=2\vec u+\vec v$ : les vecteurs sont coplanaires.
+\item $\vec u$ et $\vec v$ ne sont pas colinéaires. Si $\vec t=x\vec u+y\vec v$, alors $2x=1$ donne $x=\frac12$, puis $\frac12+2y=1$ donne $y=\frac14$. Mais $-x+y=-\frac14\neq 1$ : c'est impossible. Les vecteurs ne sont pas coplanaires, donc $(\vec u,\vec v,\vec t)$ est une base.
+\item On cherche $a$, $b$ et $c$ tels que $\vec s=a\vec u+b\vec v+c\vec t$ :
+\[\begin{aligned}\begin{cases}a+2b+c=4\\2a+c=3\\-a+b+c=1\end{cases}&\iff\begin{cases}c=3-2a\\-a+2b=1\\-3a+b=-2\end{cases}\\&\iff\begin{cases}c=3-2a\\b=3a-2\\5a=5\end{cases}\\&\iff\begin{cases}a=1\\b=1\\c=1\end{cases}\end{aligned}\]
+Donc $\vec s=\vec u+\vec v+\vec t$.
+\end{enumerate}
+
+\exo{3}{Quatre points coplanaires}
+\begin{enumerate}
+\item $\vv{AB}(1,2,1)$ et $\vv{AC}(-1,1,3)$ : les coordonnées ne sont pas proportionnelles, donc les points ne sont pas alignés.
+\item $\vv{AD}(1,5,m)$. On cherche $x$ et $y$ tels que $\vv{AD}=x\vv{AB}+y\vv{AC}$ :
+\[\begin{aligned}\begin{cases}x-y=1\\2x+y=5\\x+3y=m\end{cases}&\iff\begin{cases}x=2\\y=1\\m=2+3=5\end{cases}\end{aligned}\]
+Donc $m=5$ et $\vv{AD}=2\vv{AB}+\vv{AC}$.
+\end{enumerate}
+
+\end{document}

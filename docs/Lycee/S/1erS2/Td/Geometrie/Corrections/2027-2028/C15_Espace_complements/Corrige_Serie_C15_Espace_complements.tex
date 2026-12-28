@@ -1,0 +1,402 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\usepackage{needspace}
+
+% Notations
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\bary}{\mathrm{bary}}
+% Cube ABCDEFGH (l'argument ajoute des tracés)
+\newcommand{\cube}[1]{\begin{tikzpicture}[scale=0.85]
+  \coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(4.2,1);\coordinate(D)at(1.2,1);
+  \coordinate(E)at(0,3);\coordinate(F)at(3,3);\coordinate(G)at(4.2,4);\coordinate(H)at(1.2,4);
+  \draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(F)--(B);
+  \draw[dashed](A)--(D)--(C)(D)--(H);
+  \foreach\p/\q in{A/below left,B/below right,C/right,D/above left,E/left,F/below right,G/above right,H/above left}\node[\q] at(\p){$\p$};
+  #1
+\end{tikzpicture}}
+% Cercle trigonométrique : \ctrig[échelle]{tracés}
+\newcommand{\ctrig}[2][1.7]{\begin{tikzpicture}[scale=#1,>=latex]
+  \draw[->](-1.3,0)--(1.35,0);\draw[->](0,-1.3)--(0,1.35);\draw[thick](0,0)circle(1);
+  #2
+\end{tikzpicture}}
+
+
+% Titre d'une partie
+\newcommand{\partie}[2][5.5cm]{\par\Needspace{#1}\medskip{\large\textbf{\textcolor{blue!60!black}{#2}}}\par\nobreak\vspace{1pt}{\color{blue!60!black}\hrule height 0.8pt}\nobreak\medskip}
+% Exercice : \exo[place minimale]{niveau}{titre}, niveau de 1 à 3
+\newcounter{exo}
+\newcommand{\exo}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{orange!90!black}{\ifcase#2\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}\par\nobreak\smallskip}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Corrigé de la série : Complément de géométrie dans l'espace}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Chapitre C15 \quad --- \quad Année scolaire : 2026 -- 2027}
+\end{center}
+
+\partie{A. Bilan des acquis}
+
+\exo{1}{Vrai ou faux ?}
+\begin{enumerate}
+\item \textbf{Vrai.} $\|\vec u\|=\sqrt{1+16+64}=\sqrt{81}=9$.
+\item \textbf{Vrai.} $\vec u\cdot\vec v=2+1-3=0$.
+\item \textbf{Faux.} Le rayon est bien $4$, mais le centre est $\Omega(-1,0,2)$.
+\item \textbf{Faux.} Les vecteurs sont orthogonaux deux à deux, mais leur norme est $3$. Le repère $\left(A,\frac13\vv{AB},\frac13\vv{AD},\frac13\vv{AE}\right)$ est orthonormal.
+\end{enumerate}
+
+\partie{B. Bases, repères et distances}
+
+\exo{1}{Dans un pavé droit}
+\begin{enumerate}
+\item On divise chaque vecteur par sa norme : $\left(A,\frac14\vv{AB},\frac12\vv{AD},\frac15\vv{AE}\right)$.
+\item $B(4,0,0)$, $H(0,2,5)$, $F(4,0,5)$, $G(4,2,5)$ et $I(4,1,5)$.
+\item $BH=\sqrt{16+4+25}=\sqrt{45}=3\sqrt5$ et $AI=\sqrt{16+1+25}=\sqrt{42}$.
+\end{enumerate}
+
+\exo{2}{Une nouvelle base orthonormale}
+\begin{enumerate}
+\item On vérifie les produits scalaires, puis les normes.
+\begin{itemize}
+\item $\vec u\cdot\vec v=\frac{6-18+12}{49}=0$, \quad $\vec v\cdot\vec w=\frac{18-12-6}{49}=0$, \quad $\vec u\cdot\vec w=\frac{12+6-18}{49}=0$.
+\item $\|\vec u\|=\|\vec v\|=\|\vec w\|=\sqrt{\frac{4+9+36}{49}}=1$.
+\end{itemize}
+Trois vecteurs non nuls orthogonaux deux à deux ne sont pas coplanaires : c'est une base orthonormale.
+\item $\vec t\cdot\vec u=a\,\vec u\cdot\vec u+b\,\vec v\cdot\vec u+c\,\vec w\cdot\vec u=a$. Donc $a=7\times\frac27=2$. De même, $b=\vec t\cdot\vec v=3$ et $c=\vec t\cdot\vec w=6$. Ainsi $\vec t=2\vec u+3\vec v+6\vec w$.
+\end{enumerate}
+
+\exo{2}{Plan médiateur}
+\begin{enumerate}
+\item Pour tout point $M(x,y,z)$ :
+\[\begin{aligned}MA^2=MB^2&\iff(x-2)^2+(y+1)^2+(z-3)^2=(x-4)^2+(y-3)^2+(z-1)^2\\&\iff-4x+2y-6z+14=-8x-6y-2z+26\\&\iff 4x+8y-4z-12=0\\&\iff x+2y-z-3=0\end{aligned}\]
+Le milieu $I(3,1,2)$ vérifie bien $3+2-2-3=0$.
+\item $N(0,0,z)$ appartient à $\mathcal P$ si $-z-3=0$, donc $N(0,0,-3)$. Vérification : $NA^2=4+1+36=41$ et $NB^2=16+9+16=41$.
+\end{enumerate}
+
+\partie{C. Orthogonalité dans l'espace}
+
+\exo{3}{Droite et plan dans un cube}
+\begin{enumerate}
+\item $C(1,1,0)$, $D(0,1,0)$, $F(1,0,1)$ et $H(0,1,1)$. Donc $\vv{DF}(1,-1,1)$, $\vv{AC}(1,1,0)$ et $\vv{AH}(0,1,1)$ :
+\[\vv{DF}\cdot\vv{AC}=1-1+0=0\quad\text{et}\quad\vv{DF}\cdot\vv{AH}=0-1+1=0\]
+$(DF)$ est orthogonale à deux droites sécantes de $(ACH)$, donc à ce plan.
+\item $\vv{DF}$ est normal à $(ACH)$, qui passe par $A$ : $\vv{DF}\cdot\vv{AM}=0\iff x-y+z=0$.
+\item $K\in(DF)$, donc $\vv{DK}=t\,\vv{DF}$ et $K(t,\,1-t,\,t)$. Comme $K\in(ACH)$ :
+\[\begin{aligned}t-(1-t)+t=0&\iff 3t=1\\&\iff t=\frac13\end{aligned}\]
+Donc $K\left(\frac13,\frac23,\frac13\right)$. Le centre de gravité de $ACH$ a pour coordonnées $\left(\frac{0+1+0}{3},\frac{0+1+1}{3},\frac{0+0+1}{3}\right)$ : c'est $K$.
+\end{enumerate}
+
+\exo{2}{Vecteur normal et équation d'un plan}
+\begin{enumerate}
+\item On écrit que les deux produits scalaires sont nuls :
+\[\begin{aligned}\begin{cases}a+b-c=0\\2a+c=0\end{cases}&\iff\begin{cases}c=-2a\\b=-3a\end{cases}\end{aligned}\]
+Pour $a=1$ : $\vec n(1,-3,-2)$.
+\item $\vec n\cdot\vv{AM}=0\iff x-3(y-1)-2(z-2)=0\iff x-3y-2z+7=0$.
+\item Pour $B$ : $1-6-2+7=0$, donc $B\in\mathcal P$. Pour $C$ : $2-3-2+7=4\neq 0$, donc $C\notin\mathcal P$.
+\end{enumerate}
+
+\exo{3}{Distance d'un point à un plan et aire}
+\begin{enumerate}
+\item $\vv{AB}(-2,1,0)$ et $\vv{AC}(-2,0,2)$. Soit $\vec n(a,b,c)$ :
+\[\begin{aligned}\begin{cases}-2a+b=0\\-2a+2c=0\end{cases}&\iff\begin{cases}b=2a\\c=a\end{cases}\end{aligned}\]
+Pour $a=1$ : $\vec n(1,2,1)$. L'équation est $(x-2)+2y+z=0$, soit $x+2y+z-2=0$.
+\item $\vv{OH}$ est colinéaire à $\vec n$ : $H(t,2t,t)$. $H\in(ABC)\iff 6t-2=0\iff t=\frac13$. Donc $H\left(\frac13,\frac23,\frac13\right)$ et $OH=\frac13\|\vec n\|=\frac{\sqrt6}{3}$.
+\item L'aire de $OAB$ est $\frac{2\times 1}{2}=1$, donc le volume est $\frac13\times 1\times 2=\frac23$. On a aussi :
+\[\begin{aligned}\frac23=\frac13\times\mathcal A\times OH&\iff\mathcal A=\frac{2}{OH}\\&\iff\mathcal A=\frac{6}{\sqrt6}=\sqrt6\end{aligned}\]
+L'aire du triangle $ABC$ est $\sqrt6$ unités d'aire.
+\end{enumerate}
+
+\exo{3}{Tétraèdre régulier, sans coordonnées}
+\begin{enumerate}
+\item On utilise $\vv{CD}=\vv{AD}-\vv{AC}$ :
+\[\begin{aligned}\vv{AI}\cdot\vv{CD}&=\frac12(\vv{AC}+\vv{AD})\cdot(\vv{AD}-\vv{AC})\\&=\frac12(AD^2-AC^2)\\&=0\end{aligned}\]
+\item De la même façon, $\vv{BI}\cdot\vv{CD}=\frac12(BD^2-BC^2)=0$. $(CD)$ est orthogonale aux droites sécantes $(AI)$ et $(BI)$, donc au plan $(ABI)$. Elle est alors orthogonale à toutes les droites de ce plan, en particulier à $(AB)$.
+\item $[AI]$ et $[BI]$ sont des hauteurs de triangles équilatéraux de côté $a$ : $AI=BI=\frac{a\sqrt3}{2}$. Le triangle $ABI$ est isocèle en $I$, donc sa médiane $(IJ)$ est perpendiculaire à $(AB)$. Dans le triangle $AJI$, rectangle en $J$ :
+\[\begin{aligned}IJ^2&=AI^2-AJ^2\\&=\frac{3a^2}{4}-\frac{a^2}{4}\\&=\frac{a^2}{2}\end{aligned}\]
+Donc $IJ=\frac{a\sqrt2}{2}$.
+\end{enumerate}
+
+\partie{D. Compléments sur la sphère}
+
+\exo{2}{Sphère passant par quatre points}
+\begin{enumerate}
+\item On cherche une équation de la forme $x^2+y^2+z^2+\alpha x+\beta y+\gamma z+\delta=0$ :
+\[\begin{aligned}\begin{cases}\delta=0&(O\in S)\\36+6\alpha+\delta=0&(A\in S)\\4-2\beta+\delta=0&(B\in S)\\16+4\gamma+\delta=0&(C\in S)\end{cases}&\iff\begin{cases}\delta=0\\\alpha=-6\\\beta=2\\\gamma=-4\end{cases}\end{aligned}\]
+Donc $(S) : x^2+y^2+z^2-6x+2y-4z=0$.
+\item $(x-3)^2+(y+1)^2+(z-2)^2=14$ : le centre est $\Omega(3,-1,2)$ et le rayon est $\sqrt{14}$.
+\item $36+4+16-36-4-16=0$ : $D$ est sur $(S)$. Le milieu de $[OD]$ est $(3,-1,2)$, c'est-à-dire $\Omega$ : $[OD]$ est un diamètre.
+\end{enumerate}
+
+\exo{1}{Positions par rapport à une sphère}
+\begin{enumerate}
+\item $\Omega A=\sqrt{4+4+1}=3$ : $A$ est sur $(S)$. $\Omega B=\sqrt{1+1+0}=\sqrt2<3$ : $B$ est à l'intérieur. $\Omega C=4>3$ : $C$ est à l'extérieur.
+\item $(S) : (x-2)^2+(y+1)^2+(z-1)^2=9$. On remplace $z$ par sa valeur.
+\begin{itemize}
+\item $z=1$ : $(x-2)^2+(y+1)^2=9$, cercle de centre $\Omega$ et de rayon $3$ (le plan passe par le centre).
+\item $z=3$ : $(x-2)^2+(y+1)^2=5$, cercle de centre $(2,-1,3)$ et de rayon $\sqrt5$.
+\item $z=4$ : $(x-2)^2+(y+1)^2=0$, le plan est tangent à $(S)$ au point $(2,-1,4)$.
+\item $z=5$ : $(x-2)^2+(y+1)^2=-7$, aucun point commun.
+\end{itemize}
+\item $y=z=0$ : $(x-2)^2+1+1=9\iff(x-2)^2=7\iff x=2\pm\sqrt7$. Les points sont $(2+\sqrt7,0,0)$ et $(2-\sqrt7,0,0)$.
+\end{enumerate}
+
+\exo{2}{Plans tangents}
+\begin{enumerate}
+\item $(x-1)^2+(y+2)^2+(z-2)^2=1+4+4=9$ : sphère de centre $\Omega(1,-2,2)$ et de rayon $3$.
+\item $4+0+16-4+0-16=0$ : $T\in(S)$. On a $\vv{\Omega T}(1,2,2)$ et $\vv{TM}(x-2,\,y,\,z-4)$ :
+\[\begin{aligned}\vv{\Omega T}\cdot\vv{TM}=0&\iff(x-2)+2y+2(z-4)=0\\&\iff x+2y+2z-10=0\end{aligned}\]
+\item $O\in(S)$ et $\vv{\Omega O}(-1,2,-2)$. Le plan tangent a pour équation $-x+2y-2z=0$, soit $x-2y+2z=0$.
+\end{enumerate}
+
+\exo{3}{Un plan quelconque et une sphère}
+\begin{enumerate}
+\item $\vec n(2,-1,2)$ est normal à $\mathcal P$. $\vv{\Omega H}=t\,\vec n$, donc $H(1+2t,\,-t,\,-1+2t)$ :
+\[\begin{aligned}H\in\mathcal P&\iff 2(1+2t)+t+2(-1+2t)-9=0\\&\iff 9t=9\\&\iff t=1\end{aligned}\]
+Donc $H(3,-1,1)$ et $\Omega H=\|\vec n\|=\sqrt{4+1+4}=3$.
+\item $3<5$ : le plan coupe la sphère. L'intersection est le cercle du plan $\mathcal P$, de centre $H$ et de rayon $\sqrt{25-9}=4$.
+\item Il faut que le rayon soit égal à $\Omega H$, donc à $3$. Le point de contact est $H(3,-1,1)$.
+\end{enumerate}
+
+\partie{E. Problèmes}
+
+\exo{2}{Le mât et ses câbles}
+\begin{enumerate}
+\item $SA=\sqrt{16+0+36}=\sqrt{52}=2\sqrt{13}$ m, $SB=\sqrt{4+9+36}=7$ m et $SC=\sqrt{4+9+36}=7$ m. La longueur totale est $14+2\sqrt{13}\approx 21{,}2$ m.
+\item $\vv{OS}(0,0,6)$, $\vv{AB}(-6,3,0)$ et $\vv{AC}(-6,-3,0)$. Donc $\vv{OS}\cdot\vv{AB}=0$ et $\vv{OS}\cdot\vv{AC}=0$. Le mât est orthogonal à deux droites sécantes du sol, donc au sol.
+\item $\vv{SB}(-2,3,-6)$ et $\vv{SC}(-2,-3,-6)$ : $\vv{SB}\cdot\vv{SC}=4-9+36=31$. Donc $\cos\widehat{BSC}=\frac{31}{49}$ et $\widehat{BSC}\approx 51^\circ$.
+\end{enumerate}
+
+\exo{2}{Le réservoir d'eau}
+\begin{enumerate}
+\item $\Omega(0,0,8)$ et $x^2+y^2+(z-8)^2=25$.
+\item Pour $x=y=0$ : $(z-8)^2=25\iff z=3$ ou $z=13$. Le point le plus bas est à $3$ m et le plus haut à $13$ m.
+\item On remplace $z$ par $11$ : $x^2+y^2=25-9=16$. Le bord de la surface de l'eau est un cercle, donc la surface est un disque de rayon $4$ m. Son aire est $16\pi\approx 50{,}3$ m$^2$.
+\item Il faut $(z-8)^2=9$, donc $z=11$ ou $z=5$. L'autre hauteur est $5$ m.
+\end{enumerate}
+
+\end{document}
