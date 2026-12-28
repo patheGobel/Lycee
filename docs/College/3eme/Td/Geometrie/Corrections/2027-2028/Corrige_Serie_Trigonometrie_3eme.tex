@@ -1,0 +1,491 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Trigonométrie}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Relations trigonométriques dans un triangle rectangle}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Cosinus, sinus et tangente d'un angle aigu}
+
+\begin{correction}{Exercice 1 : Restituer les définitions}
+\begin{enumerate}
+\item Hypoténuse : $[ST]$ ; côté adjacent à $\ang{RST}$ : $[RS]$ ; côté opposé : $[RT]$.
+\item $\cos \ang{RST} = \frac{RS}{ST}$ \quad ; \quad $\sin \ang{RST} = \frac{RT}{ST}$ \quad ; \quad $\tan \ang{RST} = \frac{RT}{RS}$
+\item $\cos \ang{RTS} = \frac{RT}{ST}$ \quad ; \quad $\sin \ang{RTS} = \frac{RS}{ST}$ \quad ; \quad $\tan \ang{RTS} = \frac{RS}{RT}$
+\item On divise un côté de l'angle droit par l'hypoténuse, qui est le plus grand côté : le quotient est plus petit que $1$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Calculer un cosinus, un sinus et une tangente}
+\begin{enumerate}
+\item D'après le théorème de Pythagore, $BC^2 = 9^2 + 12^2 = 81 + 144 = 225$, donc $BC = \sqrt{225} = \boxed{15\ \text{cm}}$.
+\item $\cos \ang{ABC} = \frac{AB}{BC} = \frac{9}{15} = \mathbf{0{,}6}$ \quad ; \quad $\sin \ang{ABC} = \frac{AC}{BC} = \frac{12}{15} = \mathbf{0{,}8}$ \quad ; \quad $\tan \ang{ABC} = \frac{AC}{AB} = \frac{12}{9} = \mathbf{\frac{4}{3}}$
+\item $\cos \ang{ACB} = \frac{12}{15} = \mathbf{0{,}8}$ \quad ; \quad $\sin \ang{ACB} = \frac{9}{15} = \mathbf{0{,}6}$ \quad ; \quad $\tan \ang{ACB} = \frac{9}{12} = \mathbf{0{,}75}$\\
+Les deux angles sont complémentaires : le cosinus de l'un est le sinus de l'autre, et leurs tangentes sont inverses.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Calculer une longueur avec un cosinus}
+Le côté $[EF]$ est adjacent à l'angle $\ang{EFG}$ et l'hypoténuse est $[FG]$ : $\cos \ang{EFG} = \frac{EF}{FG}$.
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+&0{,}35 = \frac{EF}{20} \\
+\iff\ &EF = 20 \times 0{,}35 \\
+\iff\ &\boxed{EF = 7\ \text{cm}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+&0{,}6 = \frac{9}{FG} \\
+\iff\ &FG = \frac{9}{0{,}6} \\
+\iff\ &\boxed{FG = 15\ \text{cm}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\needspace{7cm}
+
+\begin{correction}{Exercice 4 : Calculer une longueur avec un sinus}
+Le côté $[KM]$ est opposé à l'angle $\ang{KLM}$ : $\sin \ang{KLM} = \frac{KM}{LM}$.
+\begin{enumerate}
+\item $\begin{aligned}[t]
+&0{,}28 = \frac{KM}{25} \\
+\iff\ &KM = 25 \times 0{,}28 \\
+\iff\ &\boxed{KM = 7\ \text{cm}}
+\end{aligned}$\\[2mm]
+D'après le théorème de Pythagore, $KL^2 = 25^2 - 7^2 = 625 - 49 = 576$, donc $KL = \boxed{24\ \text{cm}}$.
+\item $\begin{aligned}[t]
+&0{,}75 = \frac{6}{LM} \\
+\iff\ &LM = \frac{6}{0{,}75} \\
+\iff\ &\boxed{LM = 8\ \text{cm}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 5 : Calculer une longueur avec une tangente}
+$\tan \ang{PQR} = \frac{PR}{PQ}$ (côté opposé sur côté adjacent).
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+&1{,}2 = \frac{PR}{5} \\
+\iff\ &PR = 5 \times 1{,}2 \\
+\iff\ &\boxed{PR = 6\ \text{cm}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+&1{,}5 = \frac{9}{PQ} \\
+\iff\ &PQ = \frac{9}{1{,}5} \\
+\iff\ &\boxed{PQ = 6\ \text{cm}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\begin{correction}{Exercice 6 : Choisir la bonne relation}
+\begin{enumerate}
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\cos 35\D = \frac{AB}{8} \\
+\iff\ &AB = 8 \times \cos 35\D \\
+\iff\ &\boxed{AB \approx 6{,}6\ \text{cm}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\sin 35\D = \frac{AC}{8} \\
+\iff\ &AC = 8 \times \sin 35\D \\
+\iff\ &\boxed{AC \approx 4{,}6\ \text{cm}}
+\end{aligned}$
+\end{minipage}\par
+
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\tan 50\D = \frac{5}{EF} \\
+\iff\ &EF = \frac{5}{\tan 50\D} \\
+\iff\ &\boxed{EF \approx 4{,}2\ \text{cm}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\sin 50\D = \frac{5}{FG} \\
+\iff\ &FG = \frac{5}{\sin 50\D} \\
+\iff\ &\boxed{FG \approx 6{,}5\ \text{cm}}
+\end{aligned}$
+\end{minipage}\par
+
+\item $\cos \ang{KLM} = \frac{KL}{LM} = \frac{4}{7}$. La touche $\cos^{-1}$ (ou Acs) de la calculatrice donne $\ang{KLM} \approx \mathbf{55\D}$.
+\end{enumerate}
+\end{correction}
+
+\partie{II}{Relations trigonométriques}
+
+\begin{correction}{Exercice 7 : Passer du sinus au cosinus, et inversement}
+\begin{enumerate}
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+\cos^2 x &= 1 - \sin^2 x \\
+&= 1 - \frac{25}{169} \\
+&= \frac{144}{169}
+\end{aligned}$\par\smallskip $\cos x > 0$, donc $\boxed{\cos x = \frac{12}{13}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+\tan x &= \frac{\sin x}{\cos x} \\
+&= \frac{5}{13} \times \frac{13}{12} \\
+&= \boxed{\frac{5}{12}}
+\end{aligned}$
+\end{minipage}\par
+
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+\sin^2 x &= 1 - \cos^2 x \\
+&= 1 - \frac{1}{9} \\
+&= \frac{8}{9}
+\end{aligned}$\par\smallskip $\sin x > 0$, donc $\boxed{\sin x = \frac{2\sqrt{2}}{3}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+\tan x &= \frac{\sin x}{\cos x} \\
+&= \frac{2\sqrt{2}}{3} \times 3 \\
+&= \boxed{2\sqrt{2}}
+\end{aligned}$
+\end{minipage}\par
+
+\item $\begin{aligned}[t]
+(\cos x + \sin x)^2 &= \cos^2 x + 2\cos x \sin x + \sin^2 x \\
+&= 1 + 2\cos x \sin x
+\end{aligned}$\\[2mm]
+car $\cos^2 x + \sin^2 x = 1$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 8 : Angles complémentaires}
+\begin{enumerate}
+\item $\cos x = \sin y$ et $\sin x = \cos y$.
+\item $40\D + 50\D = 90\D$, donc $\cos 50\D = \sin 40\D \approx \mathbf{0{,}64}$.
+\item a) $15\D + 75\D = 90\D$, donc $\cos 75\D = \sin 15\D$ et $\boxed{A = 0}$.\\
+b) $\sin 80\D = \cos 10\D$, donc $B = \sin^2 10\D + \cos^2 10\D = \boxed{1}$.\\
+c) $28\D + 62\D = 90\D$, donc $\sin 62\D = \cos 28\D$ et $\boxed{C = 1}$.\\
+d) $\begin{aligned}[t]
+D &= \frac{\sin 20\D}{\cos 20\D} \times \frac{\sin 70\D}{\cos 70\D} \\
+&= \frac{\sin 20\D}{\cos 20\D} \times \frac{\cos 20\D}{\sin 20\D} \\
+&= \boxed{1}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\partie{III}{Angles remarquables : 30°, 45° et 60°}
+
+\begin{correction}{Exercice 9 : Retrouver le tableau}
+\begin{enumerate}
+\item a) $BH = 1$ cm, $\ang{ABH} = 60\D$ et $\ang{BAH} = 30\D$. Le triangle $ABH$ est rectangle en $H$ : $AH^2 = 2^2 - 1^2 = 3$, donc $AH = \sqrt{3}$ cm.\\
+b) $\cos 60\D = \frac{BH}{AB} = \frac{1}{2}$ ; $\sin 60\D = \frac{AH}{AB} = \frac{\sqrt{3}}{2}$ ; $\tan 60\D = \frac{AH}{BH} = \sqrt{3}$.\\
+$\cos 30\D = \frac{AH}{AB} = \frac{\sqrt{3}}{2}$ ; $\sin 30\D = \frac{BH}{AB} = \frac{1}{2}$ ; $\tan 30\D = \frac{BH}{AH} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$.
+\item L'hypoténuse mesure $\sqrt{1^2 + 1^2} = \sqrt{2}$ cm : $\cos 45\D = \sin 45\D = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$ et $\tan 45\D = \frac{1}{1} = 1$.
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|}
+\hline\tete
+Angle $x$ & $30\D$ & $45\D$ & $60\D$ \\ \hline
+\haut $\cos x$ & $\frac{\sqrt{3}}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{1}{2}$ \\ \hline
+\haut $\sin x$ & $\frac{1}{2}$ & $\frac{\sqrt{2}}{2}$ & $\frac{\sqrt{3}}{2}$ \\ \hline
+\haut $\tan x$ & $\frac{\sqrt{3}}{3}$ & $1$ & $\sqrt{3}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 10 : Calculs avec des valeurs exactes}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+A &= 2 \times \frac{1}{2} + 4 \times \frac{1}{2} \\
+&= 1 + 2 \\
+&= \boxed{3}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+B &= \left(\frac{\sqrt{2}}{2}\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2 \\
+&= \frac{2}{4} + \frac{3}{4} \\
+&= \boxed{\frac{5}{4}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{aligned}[t]
+C &= \sqrt{3} \times \frac{\sqrt{3}}{3} \\
+&= \frac{3}{3} \\
+&= \boxed{1}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$\begin{aligned}[t]
+D &= \tan 60\D - \tan 45\D \\
+&= \boxed{\sqrt{3} - 1}
+\end{aligned}$
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\needspace{7cm}
+
+\begin{correction}{Exercice 11 : Longueurs exactes}
+\begin{enumerate}
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\tan 30\D = \frac{AC}{6} \\
+\iff\ &AC = 6 \times \frac{\sqrt{3}}{3} \\
+\iff\ &\boxed{AC = 2\sqrt{3}\ \text{cm}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\cos 30\D = \frac{6}{BC} \\
+\iff\ &BC = 6 \times \frac{2}{\sqrt{3}} \\
+\iff\ &BC = \frac{12\sqrt{3}}{3} \\
+\iff\ &\boxed{BC = 4\sqrt{3}\ \text{cm}}
+\end{aligned}$
+\end{minipage}\par
+
+\item La hauteur est le côté opposé à un angle de $60\D$ dans un triangle rectangle d'hypoténuse $8$ cm :\\
+$h = 8 \times \sin 60\D = 8 \times \frac{\sqrt{3}}{2} = \boxed{4\sqrt{3}\ \text{cm}}$ \qquad $\mathcal{A} = \frac{8 \times 4\sqrt{3}}{2} = \boxed{16\sqrt{3}\ \text{cm}^2}$
+\item Les angles aigus mesurent $45\D$ : chaque côté mesure $10 \times \cos 45\D = 10 \times \frac{\sqrt{2}}{2} = \boxed{5\sqrt{2}\ \text{cm}}$.
+\end{enumerate}
+\end{correction}
+
+\partie{IV}{Problèmes}
+
+\begin{correction}{Exercice 12 : L'échelle et la rampe}
+\begin{enumerate}
+\item Le mur, le sol et l'échelle forment un triangle rectangle d'hypoténuse $6$ m.\\
+a) $h = 6 \times \sin 60\D = 6 \times \frac{\sqrt{3}}{2} = \boxed{3\sqrt{3}\ \text{m}}$, soit environ $5{,}2$ m.\\
+b) $d = 6 \times \cos 60\D = 6 \times \frac{1}{2} = \boxed{3\ \text{m}}$.
+\item $\tan \alpha = \frac{0{,}6}{7{,}5} = 0{,}08$. La calculatrice donne $\alpha \approx \mathbf{5\D}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 13 : La hauteur du minaret}
+\begin{enumerate}
+\item Dans le triangle $SHA$ rectangle en $H$, $\tan 45\D = \frac{h}{HA}$ et $\tan 45\D = 1$, donc $HA = h$.\\
+Dans le triangle $SHB$ rectangle en $H$, $\tan 30\D = \frac{h}{HB}$, donc $HB = \frac{h}{\tan 30\D} = h \times \frac{3}{\sqrt{3}} = h\sqrt{3}$.
+\item $AB = HB - HA$, donc $20 = h\sqrt{3} - h = h(\sqrt{3} - 1)$.
+\item $\begin{aligned}[t]
+h &= \frac{20}{\sqrt{3} - 1} \\
+&= \frac{20(\sqrt{3} + 1)}{(\sqrt{3} - 1)(\sqrt{3} + 1)} \\
+&= \frac{20(\sqrt{3} + 1)}{2} \\
+&= \boxed{10(\sqrt{3} + 1)}
+\end{aligned}$ \qquad \textbf{Le minaret mesure environ $27{,}3$ m.}
+\end{enumerate}
+\end{correction}
+
+\end{document}

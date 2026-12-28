@@ -1,0 +1,457 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Théorème de Thalès}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Théorème de Thalès}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Le théorème de Thalès direct et sa conséquence}
+
+\begin{correction}{Exercice 1 : Reconnaître une configuration de Thalès}
+\textbf{Figure 1 :} oui. $(ER)$ et $(FS)$ sont sécantes en $D$ et $(RS) \parallel (EF)$. \quad $\frac{DR}{DE} = \frac{DS}{DF} = \frac{RS}{EF}$
+
+\textbf{Figure 2 :} oui, c'est la configuration en papillon. $(AC)$ et $(BD)$ sont sécantes en $O$ et $(CD) \parallel (AB)$. \quad $\frac{OC}{OA} = \frac{OD}{OB} = \frac{CD}{AB}$
+
+\textbf{Figure 3 :} non, car les droites $(PQ)$ et $(LM)$ ne sont pas parallèles.
+\end{correction}
+
+\begin{correction}{Exercice 2 : Restituer le cours}
+\begin{enumerate}
+\item Si $(MN) \parallel (BC)$, alors $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.
+\item Les points sont alignés dans \textbf{le même ordre} et $\frac{AM}{AB} = \frac{AN}{AC}$ : les droites $(MN)$ et $(BC)$ sont \textbf{parallèles}.
+\item Si $(MN)$ est parallèle aux \textbf{bases}, alors $\frac{AM}{AD} = \frac{BN}{BC}$ et $\frac{AM}{MD} = \frac{BN}{NC}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Calculer des longueurs dans un triangle}
+\begin{enumerate}
+\item $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN) \parallel (BC)$. D'après le théorème de Thalès, $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\frac{6}{9} = \frac{AN}{12} \\
+\iff\ &AN = \frac{6 \times 12}{9} \\
+\iff\ &\boxed{AN = 8\ \text{cm}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\frac{6}{9} = \frac{MN}{15} \\
+\iff\ &MN = \frac{6 \times 15}{9} \\
+\iff\ &\boxed{MN = 10\ \text{cm}}
+\end{aligned}$
+\end{minipage}\par
+
+\item $MB = AB - AM = 9 - 6 = \mathbf{3}$ \textbf{cm} \qquad $NC = AC - AN = 12 - 8 = \mathbf{4}$ \textbf{cm}
+\end{enumerate}
+\end{correction}
+
+\needspace{7cm}
+
+\begin{correction}{Exercice 4 : Avec une équation}
+\begin{enumerate}
+\item $AC = AN + NC = x + 3$.
+\item $AB = 4 + 2 = 6$ cm et $\frac{AM}{AB} = \frac{AN}{AC}$ :\par\smallskip
+$\begin{aligned}[t]
+&\frac{4}{6} = \frac{x}{x + 3} \\
+\iff\ &4(x + 3) = 6x \\
+\iff\ &4x + 12 = 6x \\
+\iff\ &2x = 12 \\
+\iff\ &\boxed{x = 6}
+\end{aligned}$ \qquad Donc $AN = 6$ cm et $AC = 9$ cm.
+\item $\begin{aligned}[t]
+MN &= \frac{AM \times BC}{AB} \\
+&= \frac{4 \times 7{,}5}{6} \\
+&= \boxed{5\ \text{cm}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 5 : Configuration en papillon}
+D'après le théorème de Thalès, $\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}$.
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\frac{5}{7{,}5} = \frac{AN}{9} \\
+\iff\ &AN = \frac{5 \times 9}{7{,}5} \\
+\iff\ &\boxed{AN = 6\ \text{cm}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+&\frac{5}{7{,}5} = \frac{8}{BC} \\
+\iff\ &BC = \frac{8 \times 7{,}5}{5} \\
+\iff\ &\boxed{BC = 12\ \text{cm}}
+\end{aligned}$
+\end{minipage}\par
+
+\end{correction}
+
+\begin{correction}{Exercice 6 : La hauteur d'un arbre}
+\begin{enumerate}
+\item $(PQ)$ et $(AH)$ sont toutes les deux perpendiculaires au sol $(OH)$ : elles sont donc parallèles.
+\item $OH = OP + PH = 2 + 10 = 12$ m. Les droites $(PH)$ et $(QA)$ sont sécantes en $O$ et $(PQ) \parallel (AH)$. D'après le théorème de Thalès :\par\smallskip
+$\begin{aligned}[t]
+&\frac{OP}{OH} = \frac{PQ}{AH} \\
+\iff\ &\frac{2}{12} = \frac{1{,}5}{AH} \\
+\iff\ &AH = \frac{1{,}5 \times 12}{2} \\
+\iff\ &\boxed{AH = 9\ \text{m}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\partie{II}{La réciproque du théorème de Thalès}
+
+\begin{correction}{Exercice 7 : Des droites parallèles ?}
+\begin{enumerate}
+\item $\frac{AM}{AB} = \frac{9}{12} = \frac{3}{4}$ et $\frac{AN}{AC} = \frac{12}{16} = \frac{3}{4}$. Les rapports sont égaux et les points $A$, $M$, $B$ et $A$, $N$, $C$ sont alignés dans le même ordre. D'après la réciproque du théorème de Thalès, \textbf{$(MN) \parallel (BC)$}.
+\item $\frac{AM}{AB} = \frac{4}{10} = \frac{2}{5}$ et $\frac{AN}{AC} = \frac{5}{12}$. $2 \times 12 = 24$ et $5 \times 5 = 25$, donc $\frac{2}{5} \neq \frac{5}{12}$ : \textbf{les droites ne sont pas parallèles}.
+\item $\frac{AM}{AB} = \frac{4}{6} = \frac{2}{3}$ et $\frac{AN}{AC} = \frac{5}{7{,}5} = \frac{2}{3}$. Les rapports sont égaux et les points $M$, $A$, $B$ et $N$, $A$, $C$ sont alignés dans le même ordre : \textbf{$(MN) \parallel (BC)$}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 8 : Le théorème, puis sa réciproque}
+\begin{enumerate}
+\item Dans le triangle $ABC$, $(EM) \parallel (BC)$ : d'après le théorème de Thalès, $\frac{AM}{AB} = \frac{AE}{AC}$.\\
+Dans le triangle $ACD$, $(EN) \parallel (CD)$ : d'après le théorème de Thalès, $\frac{AE}{AC} = \frac{AN}{AD}$.
+\item On en déduit $\frac{AM}{AB} = \frac{AN}{AD}$. Les points $A$, $M$, $B$ et $A$, $N$, $D$ sont alignés dans le même ordre. D'après la réciproque du théorème de Thalès, \textbf{$(MN) \parallel (BD)$}.
+\item Dans le triangle $ABD$, $\frac{MN}{BD} = \frac{AM}{AB} = \frac{AE}{AC} = \frac{3}{5}$, donc $MN = \frac{3}{5} \times 6 = \boxed{3{,}6\ \text{cm}}$.
+\end{enumerate}
+\end{correction}
+
+\partie{III}{Le théorème de Thalès dans le cas du trapèze}
+
+\begin{correction}{Exercice 9 : Calculer des longueurs dans un trapèze}
+\begin{enumerate}
+\item D'après le théorème de Thalès dans le trapèze :\par\smallskip
+$\begin{aligned}[t]
+&\frac{AM}{AD} = \frac{BN}{BC} \\
+\iff\ &\frac{2}{5} = \frac{BN}{7{,}5} \\
+\iff\ &BN = \frac{2 \times 7{,}5}{5} \\
+\iff\ &\boxed{BN = 3\ \text{cm}}
+\end{aligned}$ \qquad $NC = 7{,}5 - 3 = \mathbf{4{,}5}$ \textbf{cm}
+\item Dans le triangle $ADC$, $(MK) \parallel (DC)$ : $\frac{MK}{DC} = \frac{AM}{AD} = \frac{2}{5}$, donc $MK = \frac{2}{5} \times 12 = \mathbf{4{,}8}$ \textbf{cm}.\\
+Dans le triangle $CAB$, $(KN) \parallel (AB)$ : $\frac{KN}{AB} = \frac{CN}{CB} = \frac{4{,}5}{7{,}5} = \frac{3}{5}$, donc $KN = \frac{3}{5} \times 6 = \mathbf{3{,}6}$ \textbf{cm}.
+\item $MN = MK + KN = 4{,}8 + 3{,}6 = \boxed{8{,}4\ \text{cm}}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 10 : La droite des milieux d'un trapèze}
+\begin{enumerate}
+\item D'après le théorème de Thalès dans le trapèze, $\frac{BN}{BC} = \frac{AM}{AD} = \frac{1}{2}$, donc $BN = \frac{1}{2}BC$. Comme $N \in [BC]$, $N$ est le milieu de $[BC]$.
+\item $\frac{MK}{DC} = \frac{AM}{AD} = \frac{1}{2}$, donc $MK = \mathbf{7}$ \textbf{cm}. \quad $\frac{KN}{AB} = \frac{CN}{CB} = \frac{1}{2}$, donc $KN = \mathbf{4}$ \textbf{cm}. \quad $MN = 7 + 4 = \mathbf{11}$ \textbf{cm}.
+\item $\frac{AB + DC}{2} = \frac{8 + 14}{2} = 11$ : \textbf{les deux nombres sont égaux}.
+\end{enumerate}
+\end{correction}
+
+\partie{IV}{Partager un segment et placer un point}
+
+\begin{correction}{Exercice 11 : Partager un segment}
+\begin{enumerate}
+\item On reporte $4$ longueurs égales sur $[Ax)$. On joint $A_4$ à $B$, puis on trace la parallèle à $(A_4B)$ passant par $A_3$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0.000,0.000) -- (6.000,0.000);
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.304,-0.101) {$A$};
+\fill (6.000,0.000) circle (1.6pt);
+\node[font=\small] at (6.304,-0.101) {$B$};
+\draw[thick] (0.000,0.000) -- (5.173,3.233);
+\draw[thick,blue] (4.579,2.862) -- (6.000,0.000);
+\draw[thick,myred] (3.435,2.146) -- (4.500,0.000);
+\fill (1.145,0.715) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (1.145,0.715) {$A_1$};
+\fill (2.290,1.431) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (2.290,1.431) {$A_2$};
+\fill (3.435,2.146) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (3.435,2.146) {$A_3$};
+\fill (4.579,2.862) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (4.579,2.862) {$A_4$};
+\fill (4.500,0.000) circle (1.6pt);
+\node[font=\small] at (4.500,-0.320) {$M$};
+\node[font=\small] at (5.428,3.391) {$x$};
+
+\end{tikzpicture}
+\end{center}
+
+\item $\frac{NA}{NB} = \frac{3}{2}$ : il y a $3 + 2 = 5$ parts, donc $\frac{AN}{AB} = \frac{3}{5}$. On reporte $5$ longueurs égales, on joint $A_5$ à $B$, puis on trace la parallèle passant par $A_3$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0.000,0.000) -- (7.500,0.000);
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.309,-0.082) {$A$};
+\fill (7.500,0.000) circle (1.6pt);
+\node[font=\small] at (7.809,-0.082) {$B$};
+\draw[thick] (0.000,0.000) -- (5.682,3.550);
+\draw[thick,blue] (5.088,3.180) -- (7.500,0.000);
+\draw[thick,myred] (3.053,1.908) -- (4.500,0.000);
+\fill (1.018,0.636) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (1.018,0.636) {$A_1$};
+\fill (2.035,1.272) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (2.035,1.272) {$A_2$};
+\fill (3.053,1.908) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (3.053,1.908) {$A_3$};
+\fill (4.071,2.544) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (4.071,2.544) {$A_4$};
+\fill (5.088,3.180) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (5.088,3.180) {$A_5$};
+\fill (4.500,0.000) circle (1.6pt);
+\node[font=\small] at (4.500,-0.320) {$N$};
+\node[font=\small] at (5.936,3.709) {$x$};
+
+\end{tikzpicture}
+\end{center}
+
+\item $AM = \frac{3}{4} \times 6 = \mathbf{4{,}5}$ \textbf{cm} \qquad $AN = \frac{3}{5} \times 7{,}5 = \mathbf{4{,}5}$ \textbf{cm}
+\end{enumerate}
+\end{correction}
+
+\needspace{7cm}
+
+\begin{correction}{Exercice 12 : Placer un point d'abscisse connue}
+\begin{enumerate}
+\item On reporte $4$ longueurs égales sur $[Ox)$. On joint $A_3$ à $I$, puis on trace la parallèle à $(A_3I)$ passant par $A_4$.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[->,thick] (-0.700,0.000) -- (6.400,0.000);
+\draw[thick] (0,.1) -- (0,-.1);\node[font=\small,below right] at (0,-0.05) {$O$};
+\draw[thick] (3,.1) -- (3,-.1);\node[font=\small,below] at (3,-0.1) {$I$};
+\draw[thick] (0.000,0.000) -- (3.658,2.561);
+\draw[thick,blue] (2.335,1.635) -- (3.000,0.000);
+\draw[thick,myred] (3.113,2.180) -- (4.000,0.000);
+\fill (0.778,0.545) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (0.778,0.545) {$A_1$};
+\fill (1.556,1.090) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (1.556,1.090) {$A_2$};
+\fill (2.335,1.635) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (2.335,1.635) {$A_3$};
+\fill (3.113,2.180) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (3.113,2.180) {$A_4$};
+\fill[myred] (4.000,0.000) circle (2pt);\node[myred,font=\small] at (4.000,-0.350) {$E$};
+
+\end{tikzpicture}
+\end{center}
+
+$(A_4E) \parallel (A_3I)$, donc, d'après le théorème de Thalès, $\frac{OE}{OI} = \frac{OA_4}{OA_3} = \frac{4}{3}$. $E$ est sur $[OI)$ : son abscisse est $\frac{4}{3}$.
+\item On reporte $5$ longueurs sur $[Ox)$ et $3$ longueurs sur la demi-droite opposée. On joint $A_5$ à $I$, puis on trace la parallèle passant par $A'_3$.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[->,thick] (-3.400,0.000) -- (4.000,0.000);
+\draw[thick] (0,.1) -- (0,-.1);\node[font=\small,below right] at (0,-0.05) {$O$};
+\draw[thick] (3,.1) -- (3,-.1);\node[font=\small,below] at (3,-0.1) {$I$};
+\draw[thick] (-2.879,-2.016) -- (4.436,3.106);
+\draw[thick,blue] (3.891,2.724) -- (3.000,0.000);
+\draw[thick,myred] (-2.335,-1.635) -- (-1.800,0.000);
+\fill (0.778,0.545) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (0.778,0.545) {$A_1$};
+\fill (1.556,1.090) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (1.556,1.090) {$A_2$};
+\fill (2.335,1.635) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (2.335,1.635) {$A_3$};
+\fill (3.113,2.180) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (3.113,2.180) {$A_4$};
+\fill (3.891,2.724) circle (1.6pt);\node[above left,font=\small,inner sep=2pt] at (3.891,2.724) {$A_5$};
+\fill (-0.778,-0.545) circle (1.6pt);\node[below right,font=\small,inner sep=2pt] at (-0.778,-0.545) {$A'_1$};
+\fill (-1.556,-1.090) circle (1.6pt);\node[below right,font=\small,inner sep=2pt] at (-1.556,-1.090) {$A'_2$};
+\fill (-2.335,-1.635) circle (1.6pt);\node[below right,font=\small,inner sep=2pt] at (-2.335,-1.635) {$A'_3$};
+\fill[myred] (-1.800,0.000) circle (2pt);\node[myred,font=\small] at (-1.800,0.350) {$F$};
+
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 13 : La largeur d'un fleuve}
+\begin{enumerate}
+\item $(AD)$ et $(CE)$ sont perpendiculaires à la même droite $(AC)$ : elles sont parallèles.
+\item Les droites $(AC)$ et $(DE)$ sont sécantes en $B$ et $(AD) \parallel (CE)$. D'après le théorème de Thalès :\par\smallskip
+$\begin{aligned}[t]
+&\frac{BA}{BC} = \frac{AD}{CE} \\
+\iff\ &\frac{30}{10} = \frac{AD}{24} \\
+\iff\ &AD = 3 \times 24 \\
+\iff\ &\boxed{AD = 72\ \text{m}}
+\end{aligned}$ \qquad \textbf{Le fleuve a une largeur de $72$ m.}
+\end{enumerate}
+\end{correction}
+
+\end{document}

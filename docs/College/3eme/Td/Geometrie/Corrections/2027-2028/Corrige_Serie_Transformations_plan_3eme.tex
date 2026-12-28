@@ -1,0 +1,441 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Transformations du plan}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Transformations du plan}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Rappels sur les transformations du plan}
+
+\begin{correction}{Exercice 1 : Reconnaître une transformation}
+\begin{enumerate}
+\item L'image de $A$ est $\mathbf{B}$ et celle de $L$ est $\mathbf{J}$.
+\item L'image de $A$ est $\mathbf{C}$ et celle de $J$ est $\mathbf{L}$.
+\item $\V{AI} = \V{LO} = \V{KC}$ : l'image de $L$ est $\mathbf{O}$ et celle de $K$ est $\mathbf{C}$.
+\item L'image de $B$ est $\mathbf{C}$ et celle de $L$ est $\mathbf{I}$.
+\end{enumerate}
+\end{correction}
+
+\partie{II}{Deux symétries orthogonales successives}
+
+\begin{correction}{Exercice 2 : Axes parallèles : construire}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+\draw[gray!50,thin,step=1] (0,0) grid (16,6);
+\draw[thick,myblue,fill=myblue!15] (1.000,1.000) -- (4.000,1.000) -- (3.000,4.000) -- cycle;
+\node[font=\small,myblue] at (0.640,0.784) {$A$};
+\node[font=\small,myblue] at (4.336,0.748) {$B$};
+\node[font=\small,myblue] at (3.069,4.414) {$C$};
+\draw[thick,gray,fill=gray!15] (9.000,1.000) -- (6.000,1.000) -- (7.000,4.000) -- cycle;
+\node[font=\small,gray] at (9.360,0.784) {$A'$};
+\node[font=\small,gray] at (5.664,0.748) {$B'$};
+\node[font=\small,gray] at (6.931,4.414) {$C'$};
+\draw[thick,myred,fill=myred!15] (7.000,1.000) -- (10.000,1.000) -- (9.000,4.000) -- cycle;
+\node[font=\small,myred] at (6.640,0.784) {$A''$};
+\node[font=\small,myred] at (10.336,0.748) {$B''$};
+\node[font=\small,myred] at (9.069,4.414) {$C''$};
+\draw[very thick,myorange] (5.000,0.000) -- (5.000,6.000);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (5.000,6.400) {$(D_1)$};
+\draw[very thick,myorange] (8.000,0.000) -- (8.000,6.000);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (8.000,6.400) {$(D_2)$};
+
+\end{tikzpicture}
+\end{center}
+
+\item La \textbf{translation} de vecteur $\V{AA''}$. Sa direction est perpendiculaire aux axes, son sens va de $(D_1)$ vers $(D_2)$. Les axes sont distants de $3$ carreaux : sa longueur est $2 \times 3 = \mathbf{6}$ \textbf{carreaux}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Axes parallèles : calculer}
+\begin{enumerate}
+\item $2 \times 4{,}5 = \mathbf{9}$ \textbf{cm}
+\item $7 \div 2 = \mathbf{3{,}5}$ \textbf{cm}
+\item On obtient encore une translation, avec la même direction et la même longueur, mais le \textbf{sens est contraire} : il va de $(D_2)$ vers $(D_1)$.
+\item La distance est nulle : chaque point revient à sa place.
+\end{enumerate}
+\end{correction}
+
+\needspace{7cm}
+
+\begin{correction}{Exercice 4 : Axes perpendiculaires : construire}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+\draw[gray!50,thin,step=1] (-6,-4) grid (6,4);
+\draw[thick,myblue,fill=myblue!15] (-5.000,1.000) -- (-2.000,1.000) -- (-2.000,3.000) -- cycle;
+\node[font=\small,myblue] at (-5.398,0.867) {$A$};
+\node[font=\small,myblue] at (-1.651,0.767) {$B$};
+\node[font=\small,myblue] at (-1.748,3.336) {$C$};
+\draw[thick,gray,fill=gray!15] (5.000,1.000) -- (2.000,1.000) -- (2.000,3.000) -- cycle;
+\node[font=\small,gray] at (5.398,0.867) {$A'$};
+\node[font=\small,gray] at (1.651,0.767) {$B'$};
+\node[font=\small,gray] at (1.748,3.336) {$C'$};
+\draw[thick,myred,fill=myred!15] (5.000,-1.000) -- (2.000,-1.000) -- (2.000,-3.000) -- cycle;
+\node[font=\small,myred] at (5.398,-0.867) {$A''$};
+\node[font=\small,myred] at (1.651,-0.767) {$B''$};
+\node[font=\small,myred] at (1.748,-3.336) {$C''$};
+\draw[very thick,myorange] (0.000,-4.000) -- (0.000,4.000);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (0.000,4.400) {$(D_1)$};
+\draw[very thick,myorange] (-6.000,0.000) -- (6.000,0.000);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (6.700,0.000) {$(D_2)$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.283,-0.283) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\item $O$ est le milieu de $[AA'']$. C'est la \textbf{symétrie centrale de centre $O$}.
+\item On obtient la même image finale : quand les axes sont perpendiculaires, \textbf{l'ordre n'a pas d'importance}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 5 : Avec des coordonnées}
+\begin{enumerate}
+\item L'abscisse ne change pas et l'ordonnée change de signe : $A_1(3\,;\,-2)$ et $B_1(-1\,;\,-4)$.
+\item L'ordonnée ne change pas et l'abscisse change de signe : $A_2(-3\,;\,-2)$ et $B_2(1\,;\,-4)$.
+\item Milieu de $[AA_2]$ : $\left(\frac{3 - 3}{2}\,;\,\frac{2 - 2}{2}\right) = (0\,;\,0)$. Milieu de $[BB_2]$ : $\left(\frac{-1 + 1}{2}\,;\,\frac{4 - 4}{2}\right) = (0\,;\,0)$. Les axes $(Ox)$ et $(Oy)$ sont perpendiculaires en $O$ : c'est la \textbf{symétrie centrale de centre $O$}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 6 : Axes sécants : construire}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[very thick,myorange] (-2.000,0.000) -- (5.500,0.000);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (6.000,0.000) {$(D_1)$};
+\draw[very thick,myorange] (-1.732,-1.000) -- (4.760,2.750);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (5.200,3.000) {$(D_2)$};
+\draw[thin,dashed] (3.940,0.695) -- (3.940,-0.695) -- (1.368,3.759);
+\draw[thick,mygreen] (3.940,0.695) -- (0.000,0.000) -- (1.368,3.759);
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.056,-0.315) {$O$};
+\fill (3.940,0.695) circle (1.6pt);
+\node[font=\small] at (4.217,0.855) {$M$};
+\fill (3.940,-0.695) circle (1.6pt);
+\node[font=\small] at (4.185,-0.901) {$M_1$};
+\fill (1.368,3.759) circle (1.6pt);
+\node[font=\small] at (1.477,4.060) {$M_2$};
+
+\end{tikzpicture}
+\end{center}
+
+\item $OM = OM_1 = OM_2 = 4$ cm, car une symétrie orthogonale conserve les longueurs et $O$ est sur les deux axes. On mesure $\ang{MOM_2} = \mathbf{60\D}$.
+\item La \textbf{rotation} de centre $O$ et d'angle $2 \times 30\D = 60\D$, dans le sens de $(D_1)$ vers $(D_2)$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 7 : Axes sécants : calculer}
+\begin{enumerate}
+\item L'angle de la rotation est le double de l'angle des axes.
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|}
+\hline\tete
+Angle des axes & $15\D$ & $50\D$ & $\mathbf{35\D}$ & $90\D$ \\ \hline
+Angle de la rotation & $\mathbf{30\D}$ & $\mathbf{100\D}$ & $70\D$ & $\mathbf{180\D}$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item La rotation d'angle $180\D$ est la \textbf{symétrie centrale} de centre $O$.
+\item On choisit deux droites sécantes en $O$ qui forment un angle de $120\D \div 2 = \mathbf{60\D}$.
+\end{enumerate}
+\end{correction}
+
+\partie{III}{Deux translations successives}
+
+\begin{correction}{Exercice 8 : Construire l'image par deux translations}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[gray!50,thin,step=1] (0,0) grid (17,7);
+\draw[thick,myblue,fill=myblue!15] (1.000,1.000) -- (3.000,1.000) -- (1.000,3.000) -- cycle;
+\node[font=\small,myblue] at (0.703,0.703) {$A$};
+\node[font=\small,myblue] at (3.376,0.812) {$B$};
+\node[font=\small,myblue] at (0.812,3.376) {$C$};
+\draw[thick,gray,fill=gray!15] (5.000,4.000) -- (7.000,4.000) -- (5.000,6.000) -- cycle;
+\node[font=\small,gray] at (4.703,3.703) {$A'$};
+\node[font=\small,gray] at (7.376,3.812) {$B'$};
+\node[font=\small,gray] at (4.812,6.376) {$C'$};
+\draw[thick,myred,fill=myred!15] (8.000,2.000) -- (10.000,2.000) -- (8.000,4.000) -- cycle;
+\node[font=\small,myred] at (7.703,1.703) {$A''$};
+\node[font=\small,myred] at (10.376,1.812) {$B''$};
+\node[font=\small,myred] at (7.812,4.376) {$C''$};
+\draw[vec,myorange] (1.000,1.000) -- (8.000,2.000);
+\draw[vec,blue] (12.000,1.000) -- (16.000,4.000);
+\node[blue,font=\small] at (13.730,2.860) {$\vec{u}$};
+\draw[vec,mygreen] (11.000,6.000) -- (14.000,4.000);
+\node[mygreen,font=\small] at (12.750,5.374) {$\vec{v}$};
+
+\end{tikzpicture}
+\end{center}
+
+\item $\vec{u} + \vec{v}$ correspond à $7$ carreaux vers la droite et $1$ vers le haut (en orange) : l'extrémité est le point $A''$, donc $\V{AA''} = \vec{u} + \vec{v}$.
+\item La \textbf{translation de vecteur} $\vec{u} + \vec{v}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 9 : Reconnaître la translation obtenue}
+\begin{enumerate}
+\item $\V{EF} + \V{FG} = \boxed{\V{EG}}$ (relation de Chasles)
+\item $4\vec{u} - \vec{u} = \boxed{3\vec{u}}$
+\item $\V{AB} + \V{BA} = \boxed{\vec{0}}$ : chaque point revient à sa place.
+\item $\V{AB} + \V{AD} = \boxed{\V{AC}}$ (règle du parallélogramme)
+\item $\boxed{\vec{u} + \vec{v}\ \co{3}{2}}$. L'image de $M$ est $M'(4 + 3\,;\,-1 + 2)$, soit $\boxed{M'(7\,;\,1)}$.
+\end{enumerate}
+\end{correction}
+
+\partie{IV}{Synthèse}
+
+\begin{correction}{Exercice 10 : Quatre situations}
+\begin{enumerate}
+\item Les diagonales d'un carré sont perpendiculaires en $O$ : \textbf{symétrie centrale de centre $O$}. L'image de $A$ est $\mathbf{C}$.
+\item $(AD) \parallel (BC)$ et leur distance est $4$ cm : \textbf{translation} de vecteur $2\V{AB}$, de longueur $8$ cm. L'image de $A$ est le point $A''$ tel que $\V{AA''} = 2\V{AB}$ : $B$ est le milieu de $[AA'']$.
+\item $(AB)$ et $(AC)$ sont sécantes en $A$ et forment un angle de $45\D$ : \textbf{rotation} de centre $A$ et d'angle $90\D$, dans le sens de $B$ vers $D$. L'image de $A$ est $\mathbf{A}$, car $A$ est le centre.
+\item $\V{AI} + \V{BJ} = \V{AI} + \V{IO} = \V{AO}$ : \textbf{translation de vecteur $\V{AO}$}. L'image de $A$ est $\mathbf{O}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 11 : Retrouver un axe}
+\begin{enumerate}
+\item La transformation obtenue est une translation de longueur $2d$, où $d$ est la distance des axes : $2d = 10$, donc $d = \boxed{5\ \text{cm}}$.
+\item Il y a \textbf{deux positions} : $(D_2)$ est à $5$ cm de $(D_1)$, d'un côté ou de l'autre. Le vecteur $\V{MM''}$ va toujours de $(D_1)$ vers $(D_2)$.
+\begin{center}
+\begin{minipage}{0.48\linewidth}\centering
+\begin{tikzpicture}[scale=0.33]
+\draw[thin,dashed] (-10.000,0.000) -- (9.000,0.000);
+\draw[very thick,myorange] (0.000,-1.600) -- (0.000,1.600);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (0.000,2.400) {$(D_1)$};
+\draw[very thick,myorange] (5.000,-1.600) -- (5.000,1.600);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (5.000,2.400) {$(D_2)$};
+\fill (-2.000,0.000) circle (1.6pt);
+\node[font=\small] at (-2.000,-0.800) {$M$};
+\fill (2.000,0.000) circle (1.6pt);
+\node[font=\small] at (2.000,-0.800) {$M'$};
+\fill (8.000,0.000) circle (1.6pt);
+\node[font=\small] at (8.000,-0.800) {$M''$};
+
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\begin{tikzpicture}[scale=0.33]
+\draw[thin,dashed] (-10.000,0.000) -- (9.000,0.000);
+\draw[very thick,myorange] (0.000,-1.600) -- (0.000,1.600);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (0.000,2.400) {$(D_1)$};
+\draw[very thick,myorange] (-5.000,-1.600) -- (-5.000,1.600);
+\node[myorange,font=\small,fill=white,inner sep=1pt] at (-5.000,2.400) {$(D_2)$};
+\fill (-2.000,0.000) circle (1.6pt);
+\node[font=\small] at (-2.000,-0.800) {$M$};
+\fill (2.000,0.000) circle (1.6pt);
+\node[font=\small] at (2.000,-0.800) {$M'$};
+\fill (-12.000,0.000) circle (1.6pt);
+\node[font=\small] at (-12.000,-0.800) {$M''$};
+
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+\item \textbf{Non} : pour une translation, tous les points se déplacent de la même longueur. On a toujours $MM'' = 10$ cm.
+\end{enumerate}
+\end{correction}
+
+\end{document}

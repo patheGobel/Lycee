@@ -1,0 +1,457 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Repérage dans le plan}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Repérage dans le plan}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Coordonnées d'un vecteur}
+
+\begin{correction}{Exercice 1 : Calculer et comparer des coordonnées}
+\begin{enumerate}
+\item $\V{AB}\co{1 + 2}{-1 - 3}$, soit $\boxed{\V{AB}\co{3}{-4}}$ \quad ; \quad $\V{BC}\co{4 - 1}{2 + 1}$, soit $\boxed{\V{BC}\co{3}{3}}$ \quad ; \quad $\V{CA}\co{-2 - 4}{3 - 2}$, soit $\boxed{\V{CA}\co{-6}{1}}$
+\item Vecteur nul : $\vec{s}$. \quad Vecteurs égaux : $\vec{r}$ et $\vec{u}$, car $\sqrt{16} = 4$. \quad Vecteurs opposés : $\vec{r}$ et $\vec{t}$ (ou $\vec{u}$ et $\vec{t}$).
+\item $\begin{aligned}[t]
+&\begin{cases} x - 1 = 2 \\ y + 1 = 3 \end{cases} \\
+\iff\ &\boxed{\begin{cases} x = 3 \\ y = 2 \end{cases}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Le quatrième sommet d'un parallélogramme}
+\begin{enumerate}
+\item $ABCD$ est un parallélogramme équivaut à $\V{AB} = \V{DC}$, avec $\V{AB}\co{3}{-4}$ et $\V{DC}\co{4 - x}{2 - y}$.\par\smallskip
+$\begin{aligned}[t]
+&\begin{cases} 4 - x = 3 \\ 2 - y = -4 \end{cases} \\
+\iff\ &\begin{cases} x = 1 \\ y = 6 \end{cases}
+\end{aligned}$ \qquad donc $\boxed{D(1\,;\,6)}$
+\item $x_I = \frac{-2 + 4}{2} = 1$ et $y_I = \frac{3 + 2}{2} = 2{,}5$ : $\boxed{I(1\,;\,2{,}5)}$.\\
+Milieu de $[BD]$ : $\frac{1 + 1}{2} = 1$ et $\frac{-1 + 6}{2} = 2{,}5$. C'est bien $I$.
+\end{enumerate}
+\end{correction}
+
+\needspace{7cm}
+
+\begin{correction}{Exercice 3 : Somme et produit par un réel}
+\begin{enumerate}
+\item $\vec{u} + \vec{v}$ : $\co{3 - 1}{-2 + 4} = \boxed{\co{2}{2}}$ \quad ; \quad $-2\vec{u}$ : $\co{-2 \times 3}{-2 \times (-2)} = \boxed{\co{-6}{4}}$ \quad ; \quad $3\vec{u} - \vec{v}$ : $\co{9 + 1}{-6 - 4} = \boxed{\co{10}{-10}}$
+\item $2\vec{w} = \vec{v} - \vec{u}$ a pour coordonnées $\co{-1 - 3}{4 + 2} = \co{-4}{6}$, donc $\boxed{\vec{w}\co{-2}{3}}$.
+\end{enumerate}
+\end{correction}
+
+\partie{II}{Vecteurs colinéaires, distance, vecteurs orthogonaux}
+
+\begin{correction}{Exercice 4 : Vecteurs colinéaires et points alignés}
+\begin{enumerate}
+\item a) $xy' - x'y = 6 \times 6 - (-9) \times (-4) = 36 - 36 = 0$ : \textbf{oui}. \qquad b) $2 \times 9 - 4 \times 5 = 18 - 20 = -2 \neq 0$ : \textbf{non}.
+\item $\begin{aligned}[t]
+&x \times 6 - 4 \times 3 = 0 \\
+\iff\ &6x = 12 \\
+\iff\ &\boxed{x = 2}
+\end{aligned}$
+\item $\V{AB}\co{2}{3}$ et $\V{AC}\co{6}{9}$ : $2 \times 9 - 6 \times 3 = 18 - 18 = 0$. $\V{AB}$ et $\V{AC}$ sont colinéaires, donc \textbf{$A$, $B$ et $C$ sont alignés}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 5 : Distances et triangle}
+\begin{enumerate}
+\item \mbox{}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+AB &= \sqrt{(3 + 1)^2 + (5 - 2)^2} \\
+&= \sqrt{16 + 9} \\
+&= \boxed{5}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+AC &= \sqrt{(2 + 1)^2 + (-2 - 2)^2} \\
+&= \sqrt{9 + 16} \\
+&= \boxed{5}
+\end{aligned}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{aligned}[t]
+BC &= \sqrt{(2 - 3)^2 + (-2 - 5)^2} \\
+&= \sqrt{1 + 49} \\
+&= \boxed{5\sqrt{2}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+
+\end{minipage}\par\smallskip
+
+\item $AB = AC$ : le triangle est isocèle en $A$. De plus, $AB^2 + AC^2 = 25 + 25 = 50 = BC^2$ : d'après la réciproque du théorème de Pythagore, il est rectangle en $A$. \textbf{$ABC$ est rectangle et isocèle en $A$.}
+\item $AD = \sqrt{(-4 + 1)^2 + (-2 - 2)^2} = \sqrt{9 + 16} = 5 = AB$ : \textbf{oui}, $D$ est sur ce cercle.
+\end{enumerate}
+\end{correction}
+
+\needspace{7cm}
+
+\begin{correction}{Exercice 6 : Vecteurs orthogonaux}
+\begin{enumerate}
+\item a) $xx' + yy' = 3 \times 4 + (-2) \times 6 = 12 - 12 = 0$ : \textbf{oui}. \qquad b) $1 \times (-5) + 5 \times 2 = -5 + 10 = 5 \neq 0$ : \textbf{non}.
+\item $\begin{aligned}[t]
+&m \times 3 + 2 \times (-6) = 0 \\
+\iff\ &3m = 12 \\
+\iff\ &\boxed{m = 4}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 7 : Nature d'un quadrilatère}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+\draw[gray!50,thin,step=1] (-4,-1) grid (4,5);
+\draw[->,thick] (-4,0) -- (4.7,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-2,0) -- (2,2) -- (1,4) -- (-3,2) -- (-2,0);
+\fill (-2,0) circle (2pt);
+\fill (2,2) circle (2pt);
+\fill (1,4) circle (2pt);
+\fill (-3,2) circle (2pt);
+\node[font=\small,fill=white,inner sep=1pt] at (-1.800,-0.346) {$A$};
+\node[font=\small,fill=white,inner sep=1pt] at (2.400,2.000) {$B$};
+\node[font=\small,fill=white,inner sep=1pt] at (1.200,4.346) {$C$};
+\node[font=\small,fill=white,inner sep=1pt] at (-3.376,2.137) {$D$};
+\end{tikzpicture}
+\end{center}
+
+\item $\V{AB}\co{4}{2}$ et $\V{DC}\co{1 + 3}{4 - 2}$, soit $\V{DC}\co{4}{2}$. $\V{AB} = \V{DC}$ : \textbf{$ABCD$ est un parallélogramme}.
+\item $\V{BC}\co{-1}{2}$ et $4 \times (-1) + 2 \times 2 = 0$ : $\V{AB}$ et $\V{BC}$ sont orthogonaux, donc $(AB) \perp (BC)$. Un parallélogramme qui a un angle droit est un \textbf{rectangle}.
+\item $AB = \sqrt{16 + 4} = \sqrt{20} = 2\sqrt{5}$ et $BC = \sqrt{1 + 4} = \sqrt{5}$. \quad $\mathcal{A} = 2\sqrt{5} \times \sqrt{5} = \boxed{10}$ unités d'aire.
+\end{enumerate}
+\end{correction}
+
+\partie{III}{Équations d'une droite}
+
+\begin{correction}{Exercice 8 : Équation générale}
+\begin{enumerate}
+\item a) $E$ : $6 + 0 - 6 = 0$, \textbf{oui}. \quad $F$ : $0 + 6 - 6 = 0$, \textbf{oui}. \quad $G$ : $12 - 4 - 6 = 2 \neq 0$, \textbf{non}.\\
+b) $\vec{u}\co{-b}{a}$, soit $\boxed{\vec{u}\co{-2}{3}}$.
+\item $M(x\,;\,y)$ est sur la droite si, et seulement si, $\V{AM}\co{x - 1}{y + 2}$ et $\vec{u}\co{2}{-1}$ sont colinéaires.\par\smallskip
+$\begin{aligned}[t]
+&(x - 1) \times (-1) - 2(y + 2) = 0 \\
+\iff\ &\mathopen{}-x + 1 - 2y - 4 = 0 \\
+\iff\ &\boxed{x + 2y + 3 = 0}
+\end{aligned}$
+\item $\V{BC}\co{3}{-6}$ est un vecteur directeur et $\V{BM}\co{x + 1}{y - 3}$.\par\smallskip
+$\begin{aligned}[t]
+&(x + 1) \times (-6) - 3(y - 3) = 0 \\
+\iff\ &\mathopen{}-6x - 3y + 3 = 0 \\
+\iff\ &\boxed{2x + y - 1 = 0}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 9 : Équation réduite}
+\begin{enumerate}
+\item a) $m = \frac{y_B - y_A}{x_B - x_A} = \frac{2 + 1}{4 + 2} = \frac{1}{2}$. $B$ est sur la droite : $2 = \frac{1}{2} \times 4 + p$, donc $p = 0$. \quad $\boxed{y = \frac{1}{2}x}$\\
+b) $5 = -2 \times 1 + p$, donc $p = 7$. \quad $\boxed{y = -2x + 7}$
+\item $y_E = y_F = 2$ : $(EF)$ a pour équation $\boxed{y = 2}$, elle est parallèle à l'axe des \textbf{abscisses}.\\
+$x_G = x_H = 4$ : $(GH)$ a pour équation $\boxed{x = 4}$, elle est parallèle à l'axe des \textbf{ordonnées}.
+\item $x + 5 = 0$ s'écrit $x = -5$ : parallèle à l'axe des ordonnées. \quad $2y = 7$ s'écrit $y = 3{,}5$ : parallèle à l'axe des abscisses. Les deux autres ne sont parallèles à aucun axe.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 10 : Passer d'une forme à l'autre}
+\begin{enumerate}
+\item a) $2y = -3x + 6$, donc $\boxed{y = -\frac{3}{2}x + 3}$ \qquad b) $\boxed{y = 5x + 4}$ \qquad c) $3y = x$, donc $\boxed{y = \frac{1}{3}x}$
+\item a) $\boxed{4x + y - 7 = 0}$ \qquad b) $3y = 2x - 3$, donc $\boxed{2x - 3y - 3 = 0}$
+\item L'équation est de la forme $y = \frac{1}{3}x + p$ et $A$ est sur la droite :\par\smallskip
+$\begin{aligned}[t]
+&2 = \frac{1}{3} \times (-3) + p \\
+\iff\ &2 = -1 + p \\
+\iff\ &p = 3
+\end{aligned}$ \qquad $y = \frac{1}{3}x + 3$, donc $3y = x + 9$ et $\boxed{x - 3y + 9 = 0}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 11 : Représenter des droites}
+
+\noindent\begin{minipage}{0.48\linewidth}\centering
+\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-4,-3) grid (4,5);
+\draw[->,thick] (-4,0) -- (4.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-4.000,-3.000) -- (4.000,5.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (2.6,4.4) {$(D_1)$};
+\draw[red,very thick] (2.500,-3.000) -- (-1.500,5.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (2.9,-2.2) {$(D_2)$};
+\fill (-3,-2) circle (2pt);
+\fill (1,2) circle (2pt);
+\fill (-1,4) circle (2pt);
+\fill (0,2) circle (2pt);
+\node[font=\small,fill=white,inner sep=1pt] at (-2.624,-2.137) {$A$};
+\node[font=\small,fill=white,inner sep=1pt] at (1.376,1.863) {$B$};
+\node[font=\small,fill=white,inner sep=1pt] at (-1.394,3.931) {$C$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-4,-3) grid (4,5);
+\draw[->,thick] (-4,0) -- (4.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (4.000,-0.333) -- (-4.000,2.333);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (-3.2,2.7) {$(D_3)$};
+\draw[red,very thick] (4.000,4.667) -- (-4.000,-0.667);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (2,4.1) {$(D_4)$};
+\draw[mygreen,very thick] (3.000,-3.000) -- (3.000,5.000);
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (3.5,-1.3) {$(D_5)$};
+\draw[myorange,very thick] (4.000,-2.000) -- (-4.000,-2.000);
+\node[myorange,fill=white,inner sep=1.5pt,font=\small] at (-3,-1.6) {$(D_6)$};
+\fill (0,1) circle (2pt);
+\fill (3,0) circle (2pt);
+\fill (0,2) circle (2pt);
+\fill (-3,0) circle (2pt);
+\node[font=\small,fill=white,inner sep=1pt] at (0.306,1.257) {$E$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+
+\begin{enumerate}
+\item $(D_2)$ : à partir de $C$, on avance de $1$ et on descend de $2$ : on arrive au point $(0\,;\,2)$.
+\item $(D_3)$ : à partir de $E$, on avance de $3$ et on descend de $1$ : point $(3\,;\,0)$. \quad $(D_4)$ : si $x = 0$, $y = 2$ ; si $y = 0$, $x = -3$.
+\end{enumerate}
+\end{correction}
+
+\partie{IV}{Droites parallèles et droites perpendiculaires}
+
+\begin{correction}{Exercice 12 : Reconnaître la position de deux droites}
+\begin{enumerate}
+\item a) $m = m' = 3$ : \textbf{parallèles}. \quad b) $2 \times \left(-\frac{1}{2}\right) = -1$ : \textbf{perpendiculaires}. \quad c) $1 \neq -3$ et $1 \times (-3) = -3 \neq -1$ : \textbf{ni l'un ni l'autre}.
+\item Parallèle : $\mathbf{\frac{3}{4}}$. \quad Perpendiculaire : $m' \times \frac{3}{4} = -1$, donc $m' = \mathbf{-\frac{4}{3}}$.
+\item $\vec{u}\co{1}{2}$ dirige $(D)$ et $\vec{v}\co{-2}{1}$ dirige $(D')$. $1 \times (-2) + 2 \times 1 = 0$ : $\vec{u}$ et $\vec{v}$ sont orthogonaux, donc \textbf{$(D) \perp (D')$}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 13 : Déterminer une parallèle et une perpendiculaire}
+\begin{enumerate}
+\item $4 \times 2 - 1 = 7 \neq 3$ : \textbf{non}.
+\item $m = 4$ et $3 = 4 \times 2 + p$, donc $p = -5$ : $\boxed{y = 4x - 5}$.
+\item $m' \times 4 = -1$, donc $m' = -\frac{1}{4}$. $3 = -\frac{1}{4} \times 2 + p$, donc $p = 3 + \frac{1}{2} = \frac{7}{2}$ : $\boxed{y = -\frac{1}{4}x + \frac{7}{2}}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 14 : Problème de synthèse}
+\begin{enumerate}
+\item $x_I = \frac{4 + 0}{2} = 2$ et $y_I = \frac{3 + 7}{2} = 5$ : $\boxed{I(2\,;\,5)}$. $m = \frac{5 - 1}{2 + 2} = 1$ et $1 = -2 + p$, donc $p = 3$ : $\boxed{(AI) : y = x + 3}$.
+\item $(BC)$ a pour coefficient directeur $\frac{7 - 3}{0 - 4} = -1$. La hauteur est perpendiculaire à $(BC)$ : $m' \times (-1) = -1$, donc $m' = 1$. Elle passe par $A$ : $1 = -2 + p$, donc $p = 3$. \quad $\boxed{y = x + 3}$\\
+La médiane et la hauteur issues de $A$ sont \textbf{confondues}.
+\item $AB = \sqrt{6^2 + 2^2} = \sqrt{40}$ et $AC = \sqrt{2^2 + 6^2} = \sqrt{40}$ : $ABC$ est isocèle en $A$. C'est cohérent, car dans un triangle isocèle, la médiane et la hauteur issues du sommet principal sont confondues.
+\item $BC = \sqrt{4^2 + 4^2} = 4\sqrt{2}$ et $AI = \sqrt{4^2 + 4^2} = 4\sqrt{2}$. \quad $\mathcal{A} = \frac{4\sqrt{2} \times 4\sqrt{2}}{2} = \boxed{16}$ unités d'aire.
+\end{enumerate}
+\end{correction}
+
+\end{document}
