@@ -1,0 +1,469 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Racine carrée}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Racine carrée}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Définition, valeur exacte et valeur approchée}
+
+\begin{correction}{Exercice 1 : Définition de la racine carrée}
+\begin{enumerate}
+\item $\sqrt{81} = 9$ \quad ; \quad $\sqrt{0{,}49} = 0{,}7$ \quad ; \quad $\sqrt{\frac{16}{25}} = \frac{4}{5}$ \quad ; \quad $\sqrt{0} = 0$ \quad ; \quad $\sqrt{1} = 1$ \quad ; \quad $-\sqrt{36} = -6$.
+\item $(\sqrt{13})^2 = 13$ \quad ; \quad $(-\sqrt{7})^2 = 7$ \quad ; \quad $(2\sqrt{5})^2 = 4 \times 5 = 20$ \quad ; \quad $\left(\sqrt{\frac{3}{4}}\right)^2 = \frac{3}{4}$.
+\item $\sqrt{-9}$ n'a pas de sens, car $-9 < 0$. \quad $-\sqrt{9} = -3$. \quad $\sqrt{(-9)^2} = \sqrt{81} = 9$.\\
+$\sqrt{3 - \pi}$ n'a pas de sens, car $\pi > 3$, donc $3 - \pi < 0$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Le côté d'un champ carré}
+\begin{enumerate}
+\item $c^2 = 250$ et $c > 0$, donc $c = \sqrt{250}$.
+\item $15^2 = 225$ et $16^2 = 256$. Comme $225 < 250 < 256$, on a $15 < c < 16$.
+\item $15{,}8^2 = 249{,}64$ et $15{,}9^2 = 252{,}81$, donc $15{,}8 < c < 15{,}9$.\\
+Valeur approchée par défaut : $15{,}8$ m ; par excès : $15{,}9$ m.
+\item $\begin{aligned}[t]
+\mathcal{P} &= 4\sqrt{250} \\
+&= 4\sqrt{25 \times 10} \\
+&= 4 \times 5\sqrt{10} \\
+&= \boxed{20\sqrt{10}\ \text{m}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\partie{II}{Ensemble $\mathbb{R}$ des nombres réels}
+
+\begin{correction}{Exercice 3 : Rationnels et irrationnels}
+\begin{enumerate}
+\item Rationnels : $-\sqrt{49} = -7$ ; $\frac{22}{7}$ ; $\sqrt{\frac{1}{9}} = \frac{1}{3}$ ; $0$ ; $3{,}14$. \qquad Irrationnels : $\sqrt{20}$ ; $1 - \sqrt{3}$.
+\item $\sqrt{10} \notin \mathbb{Q}$ \quad ; \quad $-\sqrt{2} \in \R_-$ \quad ; \quad $\sqrt{\frac{9}{4}} = 1{,}5 \in \mathbb{D}$ \quad ; \quad $\sqrt{2} - 2 \notin \R_+$, car $\sqrt{2} < 2$.
+\item a) \textbf{Vrai} : $\mathbb{D} \subset \mathbb{Q} \subset \R$.\\
+b) \textbf{Faux} : par exemple, $\sqrt{2} + (-\sqrt{2}) = 0$ et $0$ est rationnel.
+\end{enumerate}
+\end{correction}
+
+\partie{III}{Propriétés de la racine carrée}
+
+\begin{correction}{Exercice 4 : Restituer et utiliser les propriétés}
+\begin{enumerate}
+\item $\sqrt{a} \times \sqrt{b} = \sqrt{ab}$ \quad ; \quad $\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}$ \quad ; \quad $(\sqrt{a})^2 = a$ \quad ; \quad $\sqrt{a^2} = a$ (car $a \ge 0$).
+\item $A = \sqrt{81} = 9$ \quad ; \quad $B = \sqrt{49} = 7$ \quad ; \quad $C = \frac{5}{12}$ \quad ; \quad $D = \sqrt{0{,}09} \times \sqrt{400} = 0{,}3 \times 20 = 6$.
+\item $\sqrt{144 + 25} = \sqrt{169} = 13$ et $\sqrt{144} + \sqrt{25} = 12 + 5 = 17$. En général, $\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 5 : Écrire sous la forme $a\sqrt{b}$}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\sqrt{45} = \sqrt{9 \times 5} = 3\sqrt{5}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\sqrt{200} = \sqrt{100 \times 2} = 10\sqrt{2}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\sqrt{147} = \sqrt{49 \times 3} = 7\sqrt{3}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$2\sqrt{80} = 2\sqrt{16 \times 5} = 8\sqrt{5}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~$\sqrt{\frac{3}{4}} = \frac{\sqrt{3}}{2} = \frac{1}{2}\sqrt{3}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{f)}}~$\sqrt{2^{10}} = 2^5 = 32$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{g)}}~$\sqrt{5^7} = \sqrt{5^6 \times 5} = 5^3\sqrt{5} = 125\sqrt{5}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{h)}}~$\sqrt{6} \times \sqrt{15} = \sqrt{90} = 3\sqrt{10}$
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\partie{IV}{Calculs sur les radicaux}
+
+\begin{correction}{Exercice 6 : Sommes algébriques}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+A &= 2\sqrt{5} + 3 \times 3\sqrt{5} - \sqrt{5} \\
+&= 2\sqrt{5} + 9\sqrt{5} - \sqrt{5} \\
+&= \boxed{10\sqrt{5}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+B &= 2 \times 4\sqrt{3} - 5\sqrt{3} + 3\sqrt{3} \\
+&= 8\sqrt{3} - 5\sqrt{3} + 3\sqrt{3} \\
+&= \boxed{6\sqrt{3}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{aligned}[t]
+C &= 5\sqrt{2} - 2 \times 3\sqrt{2} + 2\sqrt{3} \\
+&= 5\sqrt{2} - 6\sqrt{2} + 2\sqrt{3} \\
+&= \boxed{2\sqrt{3} - \sqrt{2}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\begin{correction}{Exercice 7 : Développer et factoriser avec des radicaux}
+\begin{enumerate}
+\item \mbox{}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+A &= \sqrt{36} - 2\sqrt{3} \\
+&= \boxed{6 - 2\sqrt{3}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+B &= 5 + 4\sqrt{5} + 4 \\
+&= \boxed{9 + 4\sqrt{5}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{aligned}[t]
+C &= 9 - 6\sqrt{2} + 2 \\
+&= \boxed{11 - 6\sqrt{2}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$\begin{aligned}[t]
+D &= (\sqrt{7})^2 - (\sqrt{3})^2 \\
+&= 7 - 3 \\
+&= \boxed{4}
+\end{aligned}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~$\begin{aligned}[t]
+E &= 2 \times 3 - 8\sqrt{3} + \sqrt{3} - 4 \\
+&= \boxed{2 - 7\sqrt{3}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+
+\end{minipage}\par\smallskip
+
+\item $F = x^2 - (\sqrt{5})^2 = \boxed{(x - \sqrt{5})(x + \sqrt{5})}$ \qquad $G = x^2 - 2 \times x \times \sqrt{3} + (\sqrt{3})^2 = \boxed{(x - \sqrt{3})^2}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 8 : Rendre rationnel le dénominateur}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+\frac{6}{\sqrt{3}} &= \frac{6\sqrt{3}}{3} \\
+&= \boxed{2\sqrt{3}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+\frac{5}{2\sqrt{5}} &= \frac{5\sqrt{5}}{2 \times 5} \\
+&= \boxed{\frac{\sqrt{5}}{2}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{aligned}[t]
+\frac{4}{\sqrt{7} - \sqrt{3}} &= \frac{4(\sqrt{7} + \sqrt{3})}{7 - 3} \\
+&= \boxed{\sqrt{7} + \sqrt{3}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$\begin{aligned}[t]
+\frac{\sqrt{2}}{3 + \sqrt{2}} &= \frac{\sqrt{2}(3 - \sqrt{2})}{9 - 2} \\
+&= \boxed{\frac{3\sqrt{2} - 2}{7}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~$\begin{aligned}[t]
+\frac{1 + \sqrt{3}}{2 - \sqrt{3}} &= \frac{(1 + \sqrt{3})(2 + \sqrt{3})}{4 - 3} \\
+&= 2 + \sqrt{3} + 2\sqrt{3} + 3 \\
+&= \boxed{5 + 3\sqrt{3}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\begin{correction}{Exercice 9 : Deux nombres inverses}
+\begin{enumerate}
+\item a) $\begin{aligned}[t]
+a &= \frac{\sqrt{5} + 2}{(\sqrt{5} - 2)(\sqrt{5} + 2)} \\
+&= \frac{\sqrt{5} + 2}{5 - 4} \\
+&= \boxed{\sqrt{5} + 2}
+\end{aligned}$\\[2mm]
+b) $ab = (\sqrt{5} + 2)(\sqrt{5} - 2) = 5 - 4 = 1$ : $a$ et $b$ sont \textbf{inverses} l'un de l'autre.\\
+$a - b = \sqrt{5} + 2 - \sqrt{5} + 2 = 4$.
+\item $\begin{aligned}[t]
+\frac{1}{\sqrt{3} + \sqrt{2}} + \frac{1}{\sqrt{3} - \sqrt{2}} &= \frac{(\sqrt{3} - \sqrt{2}) + (\sqrt{3} + \sqrt{2})}{(\sqrt{3} + \sqrt{2})(\sqrt{3} - \sqrt{2})} \\
+&= \frac{2\sqrt{3}}{3 - 2} \\
+&= \boxed{2\sqrt{3}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 10 : Comparer et ranger}
+\begin{enumerate}
+\item a) $(5\sqrt{2})^2 = 50$ et $(4\sqrt{3})^2 = 48$. Les deux nombres sont positifs et $50 > 48$, donc $5\sqrt{2} > 4\sqrt{3}$.\\
+b) $(3\sqrt{5})^2 = 45$ et $(2\sqrt{11})^2 = 44$, donc $3\sqrt{5} > 2\sqrt{11}$ et, en prenant les opposés, $-3\sqrt{5} < -2\sqrt{11}$.\\
+c) $(2\sqrt{7})^2 = 28$ et $5^2 = 25$, donc $2\sqrt{7} > 5$.\\
+d) $(1 + \sqrt{3})^2 = 4 + 2\sqrt{3}$ et $(\sqrt{7})^2 = 7 = 4 + 3$. Or $(2\sqrt{3})^2 = 12$ et $3^2 = 9$, donc $2\sqrt{3} > 3$. Ainsi $1 + \sqrt{3} > \sqrt{7}$.
+\item Les carrés sont $54$ ; $49$ ; $52$ ; $50$. Tous les nombres sont positifs, donc : \quad $\boxed{7 < 5\sqrt{2} < 2\sqrt{13} < 3\sqrt{6}}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 11 : Valeur numérique d'une expression}
+\begin{enumerate}
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+Pour $x = \sqrt{2}$ :\par $\begin{aligned}[t]
+A &= 2 \times 2 - 3\sqrt{2} + 1 \\
+&= \boxed{5 - 3\sqrt{2}}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+Pour $x = 1 + \sqrt{3}$, $x^2 = 4 + 2\sqrt{3}$ :\par $\begin{aligned}[t]
+A &= 2(4 + 2\sqrt{3}) - 3(1 + \sqrt{3}) + 1 \\
+&= 8 + 4\sqrt{3} - 3 - 3\sqrt{3} + 1 \\
+&= \boxed{6 + \sqrt{3}}
+\end{aligned}$
+\end{minipage}\par
+
+\item $\begin{aligned}[t]
+B &= (\sqrt{5} - 1)(\sqrt{5} + 3) \\
+&= 5 + 3\sqrt{5} - \sqrt{5} - 3 \\
+&= \boxed{2 + 2\sqrt{5}}
+\end{aligned}$
+\item $\begin{aligned}[t]
+C &= \frac{\sqrt{6} - \sqrt{2}}{\sqrt{6} + \sqrt{2}} \\
+&= \frac{(\sqrt{6} - \sqrt{2})^2}{6 - 2} \\
+&= \frac{6 - 2\sqrt{12} + 2}{4} \\
+&= \frac{8 - 4\sqrt{3}}{4} \\
+&= \boxed{2 - \sqrt{3}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 12 : Encadrer une expression}
+\begin{enumerate}
+\item $2{,}236 < \sqrt{5} < 2{,}237$, donc $4{,}472 < 2\sqrt{5} < 4{,}474$, puis $\boxed{5{,}472 < A < 5{,}474}$.\\
+Par défaut : $5{,}47$ ; par excès : $5{,}48$.
+\item En prenant les opposés, le sens change : $-2{,}237 < -\sqrt{5} < -2{,}236$, puis $\boxed{4{,}763 < B < 4{,}764}$.\\
+Par défaut : $4{,}76$.
+\item $C = \frac{\sqrt{5} + 2}{5 - 4} = \sqrt{5} + 2$, donc $\boxed{4{,}236 < C < 4{,}237}$.
+\item La calculatrice donne $A \approx 5{,}4721$ ; $B \approx 4{,}7639$ ; $C \approx 4{,}2361$.
+\end{enumerate}
+\end{correction}
+
+\partie{V}{Valeur absolue et racine carrée d'un carré}
+
+\begin{correction}{Exercice 13 : Valeur absolue}
+\begin{enumerate}
+\item $|-a| = |a|$ \quad ; \quad $|a \times b| = |a| \times |b|$ \quad ; \quad $\left|\frac{a}{b}\right| = \frac{|a|}{|b|}$ \quad ; \quad $|a| = 0$ équivaut à $a = 0$.
+\item a) $|-8| = 8$ \quad b) $|-2\sqrt{7}| = 2\sqrt{7}$ \quad c) $\sqrt{5} < 3$, donc $|\sqrt{5} - 3| = 3 - \sqrt{5}$.\\
+d) $\sqrt{2} > 1$, donc $|1 - \sqrt{2}| = \sqrt{2} - 1$ \quad e) $\pi > 3$, donc $|\pi - 3| = \pi - 3$.
+\item $|\sqrt{2} - (-3)| = |\sqrt{2} + 3| = \sqrt{2} + 3$.
+\item $4 < 7 < 9$, donc $2 < \sqrt{7} < 3$ : $\sqrt{7} - 2 > 0$ et $\sqrt{7} - 3 < 0$.\\
+$|\sqrt{7} - 2| + |\sqrt{7} - 3| = (\sqrt{7} - 2) + (3 - \sqrt{7}) = \boxed{1}$, qui est bien un entier.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 14 : Racine carrée d'un carré}
+\begin{enumerate}
+\item $\sqrt{(-11)^2} = |-11| = 11$ \quad ; \quad $\sqrt{(\sqrt{3} - 2)^2} = |\sqrt{3} - 2| = 2 - \sqrt{3}$, car $\sqrt{3} < 2$.\\
+$\sqrt{(1 - x)^2} = |1 - x|$ : c'est $1 - x$ si $x \le 1$ et $x - 1$ si $x \ge 1$.
+\item $(2 + \sqrt{5})^2 = 4 + 4\sqrt{5} + 5 = 9 + 4\sqrt{5}$ \quad ; \quad $(2 - \sqrt{5})^2 = 4 - 4\sqrt{5} + 5 = 9 - 4\sqrt{5}$.
+\item $M = \sqrt{(2 + \sqrt{5})^2} = |2 + \sqrt{5}| = \boxed{2 + \sqrt{5}}$.\\
+$N = \sqrt{(2 - \sqrt{5})^2} = |2 - \sqrt{5}| = \boxed{\sqrt{5} - 2}$, car $\sqrt{5} > 2$.
+\item $M - N = 2 + \sqrt{5} - \sqrt{5} + 2 = \boxed{4}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 15 : Problème de synthèse}
+\begin{enumerate}
+\item $AB = \sqrt{4 \times 3} = \boxed{2\sqrt{3}}$ cm.
+\item D'après le théorème de Pythagore, $BC^2 = AB^2 + AC^2 = 12 + 15 = 27$, donc $BC = \sqrt{27} = \boxed{3\sqrt{3}}$ cm.
+\item $\begin{aligned}[t]
+\mathcal{A} &= \frac{AB \times AC}{2} \\
+&= \frac{\sqrt{12 \times 15}}{2} \\
+&= \frac{\sqrt{180}}{2} \\
+&= \frac{6\sqrt{5}}{2} \\
+&= \boxed{3\sqrt{5}\ \text{cm}^2}
+\end{aligned}$
+\item $\mathcal{P} = 2\sqrt{3} + 3\sqrt{3} + \sqrt{15} = \boxed{5\sqrt{3} + \sqrt{15}}$ cm.
+\item $8{,}660 < 5\sqrt{3} < 8{,}665$, donc $8{,}660 + 3{,}872 < \mathcal{P} < 8{,}665 + 3{,}873$, soit $\boxed{12{,}532 < \mathcal{P} < 12{,}538}$.\\
+La valeur approchée à $0{,}1$ cm près par défaut est $12{,}5$ cm.
+\end{enumerate}
+\end{correction}
+
+\end{document}

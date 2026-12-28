@@ -1,0 +1,481 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Statistiques}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Statistiques}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Vocabulaire et regroupement en classes}
+
+\begin{correction}{Exercice 1 : Vocabulaire de la statistique}
+\begin{enumerate}
+\item Population : les $320$ familles du village. Échantillon : les $40$ familles interrogées. Caractère : le nombre de chèvres.
+\item Qualitatifs : a) la langue maternelle ; e) la couleur d'un boubou.\\
+Quantitatifs discrets : b) le nombre de chèvres ; f) le nombre de frères.\\
+Quantitatifs continus : c) la distance maison-école ; d) la masse d'un sac de mil.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Regrouper une série brute}
+\begin{enumerate}
+\item Étendue : $59 - 41 = 18$ kg.
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Classe & $[40\,;\,45[$ & $[45\,;\,50[$ & $[50\,;\,55[$ & $[55\,;\,60[$ & \textbf{Total} \\ \hline
+Effectif & $4$ & $8$ & $7$ & $5$ & $24$ \\ \hline
+Centre & $42{,}5$ & $47{,}5$ & $52{,}5$ & $57{,}5$ & -- \\ \hline
+\end{tabular}
+\end{center}
+
+\item Dans la classe $[50\,;\,55[$ : la borne $50$ y est comprise, alors qu'elle est exclue de $[45\,;\,50[$.
+\item $4 + 8 = 12$ élèves et $\frac{12}{24} \times 100 = 50$ : $\mathbf{50\,\%}$ des élèves.
+\end{enumerate}
+\end{correction}
+
+\partie{II}{Effectifs cumulés et fréquences cumulées}
+
+\begin{correction}{Exercice 3 : Cas d'un caractère discret}
+\begin{enumerate}
+\item et \textbf{2.} L'effectif total est $N = 25$. On divise les effectifs cumulés par $25$ pour obtenir les fréquences cumulées.
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Nombre d'absences & $0$ & $1$ & $2$ & $3$ & $4$ \\ \hline
+Effectif & $5$ & $8$ & $6$ & $4$ & $2$ \\ \hline
+ECC & $5$ & $13$ & $19$ & $23$ & $25$ \\ \hline
+ECD & $25$ & $20$ & $12$ & $6$ & $2$ \\ \hline
+FCC & $0{,}2$ & $0{,}52$ & $0{,}76$ & $0{,}92$ & $1$ \\ \hline
+FCD & $1$ & $0{,}8$ & $0{,}48$ & $0{,}24$ & $0{,}08$ \\ \hline
+\end{tabular}
+\end{center}
+
+\setcounter{enumi}{2}
+\item Au plus $2$ absences : l'ECC de $2$ est $19$, donc $\mathbf{19}$ \textbf{élèves}. Au moins $3$ absences : l'ECD de $3$ est $6$, donc $\mathbf{6}$ \textbf{élèves}.
+\item La FCD de $1$ est $0{,}8$ : $\mathbf{80\,\%}$ des élèves.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 4 : Cas d'un regroupement en classes}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Dépense & $[0\,;\,2[$ & $[2\,;\,4[$ & $[4\,;\,6[$ & $[6\,;\,8[$ & $[8\,;\,10[$ \\ \hline
+Effectif & $6$ & $14$ & $18$ & $8$ & $4$ \\ \hline
+ECC & $6$ & $20$ & $38$ & $46$ & $50$ \\ \hline
+ECD & $50$ & $44$ & $30$ & $12$ & $4$ \\ \hline
+FCC & $0{,}12$ & $0{,}4$ & $0{,}76$ & $0{,}92$ & $1$ \\ \hline
+FCD & $1$ & $0{,}88$ & $0{,}6$ & $0{,}24$ & $0{,}08$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item L'ECC de la classe $[4\,;\,6[$ est $38$ : $\mathbf{38}$ \textbf{clients}.
+\item La FCD de la classe $[4\,;\,6[$ est $0{,}6$ : $\mathbf{60\,\%}$ des clients.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 5 : Retrouver les effectifs}
+\begin{enumerate}
+\item Le dernier ECC donne l'effectif total : $N = 30$.
+\item On calcule les différences des ECC : $10 - 3 = 7$ ; $18 - 10 = 8$ ; $27 - 18 = 9$ ; $30 - 27 = 3$.
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Note & $[0\,;\,4[$ & $[4\,;\,8[$ & $[8\,;\,12[$ & $[12\,;\,16[$ & $[16\,;\,20[$ \\ \hline
+Effectif & $3$ & $7$ & $8$ & $9$ & $3$ \\ \hline
+ECC & $3$ & $10$ & $18$ & $27$ & $30$ \\ \hline
+ECD & $30$ & $27$ & $20$ & $12$ & $3$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item L'ECD de $[12\,;\,16[$ est $12$ : $\frac{12}{30} \times 100 = 40$, soit $\mathbf{40\,\%}$.
+\end{enumerate}
+\end{correction}
+
+\partie{III}{Représentations graphiques}
+
+\begin{correction}{Exercice 6 : Histogramme et polygone des effectifs}
+\begin{enumerate}
+\item et \textbf{3.} \mbox{}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=6cm,grid=major,xlabel={Dépense (en milliers de F)},ylabel={Effectif},xmin=0,xmax=11,ymin=0,ymax=20,xtick={0,2,...,10},ytick={0,2,...,18}]
+\addplot[ybar interval,fill=myblue!25,draw=myblue,thick] coordinates {(0,6) (2,14) (4,18) (6,8) (8,4) (10,0)};\addplot[myorange,thick,mark=*] coordinates {(1,6) (3,14) (5,18) (7,8) (9,4)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\setcounter{enumi}{1}
+\item Le rectangle le plus haut est celui de la classe $\mathbf{[4\,;\,6[}$ : c'est la classe modale.
+\setcounter{enumi}{2}
+\item Les points du polygone ont pour abscisses les centres des classes : $1$ ; $3$ ; $5$ ; $7$ ; $9$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 7 : Diagramme circulaire}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Sport & \textbf{Football} & \textbf{Lutte} & \textbf{Basket} & \textbf{Athlétisme} & \textbf{Total} \\ \hline
+Effectif & $24$ & $15$ & $12$ & $9$ & $60$ \\ \hline
+Fréquence (\%) & $40$ & $25$ & $20$ & $15$ & $100$ \\ \hline
+Angle (en degrés) & $144$ & $90$ & $72$ & $54$ & $360$ \\ \hline
+\end{tabular}
+\end{center}
+
+Par exemple, pour le football : $\frac{24}{60} = 0{,}4$ et $0{,}4 \times 360 = 144$.
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick,fill=myblue!25] (0,0) -- (0:2.6) arc (0:144:2.6) -- cycle;
+\node[font=\small,align=center] at (72.0:1.56) {Football\\$40\,\%$};
+\draw[thick,fill=myorange!25] (0,0) -- (144:2.6) arc (144:234:2.6) -- cycle;
+\node[font=\small,align=center] at (189.0:1.56) {Lutte\\$25\,\%$};
+\draw[thick,fill=mygreen!25] (0,0) -- (234:2.6) arc (234:306:2.6) -- cycle;
+\node[font=\small,align=center] at (270.0:1.56) {Basket\\$20\,\%$};
+\draw[thick,fill=myviolet!25] (0,0) -- (306:2.6) arc (306:360:2.6) -- cycle;
+\node[font=\small,align=center] at (333.0:1.56) {Athlétisme\\$15\,\%$};
+\end{tikzpicture}
+\end{center}
+
+\item Le mode est le \textbf{football}. Le caractère est qualitatif : ses modalités ne sont pas des nombres, donc on ne peut calculer ni moyenne ni médiane.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 8 : Lire un histogramme}
+\begin{enumerate}
+\item $8 + 14 + 10 + 6 + 2 = \mathbf{40}$ visiteurs.
+\item $\mathbf{[10\,;\,20[}$ : les visiteurs de $10$ à moins de $20$ ans sont les plus nombreux.
+\item $8 + 14 = \mathbf{22}$ visiteurs.
+\item $\frac{6 + 2}{40} \times 100 = \mathbf{20\,\%}$ des visiteurs.
+\item $\begin{aligned}[t]
+\overline{x} &= \frac{8 \times 5 + 14 \times 15 + 10 \times 25 + 6 \times 35 + 2 \times 45}{40} \\
+&= \frac{40 + 210 + 250 + 210 + 90}{40} \\
+&= \frac{800}{40} \\
+&= \boxed{20\ \text{ans}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 9 : Lire un diagramme en bâtons}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Nombre d'enfants & $1$ & $2$ & $3$ & $4$ & $5$ \\ \hline
+Effectif & $3$ & $6$ & $7$ & $3$ & $1$ \\ \hline
+ECC & $3$ & $9$ & $16$ & $19$ & $20$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item Le bâton le plus haut est celui de $3$ : le mode est $\mathbf{3}$ \textbf{enfants}.
+\item $\begin{aligned}[t]
+\overline{x} &= \frac{3 \times 1 + 6 \times 2 + 7 \times 3 + 3 \times 4 + 1 \times 5}{20} \\
+&= \frac{53}{20} \\
+&= \boxed{2{,}65}
+\end{aligned}$
+\item $N = 20$ est pair : on prend la $10$\ieme{} et la $11$\ieme{} valeur. L'ECC de $2$ est $9$ et celui de $3$ est $16$ : ces deux valeurs sont $3$. Donc $M_e = \frac{3 + 3}{2} = \mathbf{3}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 10 : Diagrammes cumulatifs}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.8cm,grid=major,xlabel={Nombre d'absences},ylabel={ECC},xmin=0,xmax=5.5,ymin=0,ymax=28,xtick={0,1,...,5},ytick={0,5,13,19,23,25},yticklabel style={font=\scriptsize}]
+\addplot[const plot,myblue,very thick,mark=none] coordinates {(0,5) (1,13) (2,19) (3,23) (4,25) (5.3,25)};
+\addplot[only marks,myblue,mark=*] coordinates {(0,5) (1,13) (2,19) (3,23) (4,25)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item Les ECC se placent aux bornes supérieures des classes et les ECD aux bornes inférieures.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=7.5cm,grid=major,xlabel={Dépense (en milliers de F)},ylabel={Effectif cumulé},xmin=0,xmax=11,ymin=0,ymax=55,xtick={0,1,...,10},ytick={0,5,...,50}]
+\addplot[myblue,thick,mark=*] coordinates {(0,0) (2,6) (4,20) (6,38) (8,46) (10,50)};\addlegendentry{ECC}\addplot[myred,thick,mark=square*] coordinates {(0,50) (2,44) (4,30) (6,12) (8,4) (10,0)};\addlegendentry{ECD}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+\end{correction}
+
+\partie{IV}{Paramètres de position}
+
+\begin{correction}{Exercice 11 : Mode et moyenne}
+\begin{enumerate}
+\item Le mode est $\mathbf{11}$ (plus grand effectif : $8$).\par\smallskip
+$\begin{aligned}[t]
+\overline{x} &= \frac{2 \times 7 + 5 \times 9 + 8 \times 11 + 6 \times 13 + 4 \times 16}{25} \\
+&= \frac{289}{25} \\
+&= \boxed{11{,}56}
+\end{aligned}$
+\item Soit $x$ la cinquième note.\par
+$\begin{aligned}[t]
+&\frac{10 + 13 + 9 + 15 + x}{5} = 12 \\
+\iff\ &47 + x = 60 \\
+\iff\ &\boxed{x = 13}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 12 : Médiane d'un caractère discret}
+\begin{enumerate}[label=\alph*)]
+\item Série ordonnée : $5 \;;\; 7 \;;\; 8 \;;\; \mathbf{9} \;;\; 10 \;;\; 12 \;;\; 14$. $N = 7$ : le rang est $\frac{7 + 1}{2} = 4$, donc $\boxed{M_e = 9}$.
+\item Série ordonnée : $3 \;;\; 4 \;;\; 6 \;;\; \mathbf{8} \;;\; \mathbf{9} \;;\; 10 \;;\; 11 \;;\; 15$. $N = 8$ : $M_e = \frac{8 + 9}{2}$, donc $\boxed{M_e = 8{,}5}$.
+\item $N = 25$ : le rang est $\frac{25 + 1}{2} = 13$. L'ECC de $1$ est $13$, donc la $13$\ieme{} valeur est $1$ : $\boxed{M_e = 1}$.\\
+Au moins la moitié des élèves ont au plus $1$ absence et au moins la moitié en ont au moins $1$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 13 : Médiane et moyenne d'une série regroupée en classes}
+\begin{enumerate}
+\item La médiane est l'abscisse du point d'intersection des deux courbes. On lit $M_e \approx 4{,}6$.
+\item $\frac{N}{2} = 25$ et $20 < 25 \le 38$ : la classe médiane est $[4\,;\,6[$.\par\smallskip
+$\begin{aligned}[t]
+M_e &= 4 + (6 - 4) \times \frac{25 - 20}{38 - 20} \\
+&= 4 + 2 \times \frac{5}{18} \\
+&= 4 + \frac{5}{9}
+\end{aligned}$ \qquad $\boxed{M_e \approx 4{,}56}$, soit environ $4\,560$~F.
+\item $\begin{aligned}[t]
+\overline{x} &= \frac{6 \times 1 + 14 \times 3 + 18 \times 5 + 8 \times 7 + 4 \times 9}{50} \\
+&= \frac{6 + 42 + 90 + 56 + 36}{50} \\
+&= \frac{230}{50} \\
+&= 4{,}6
+\end{aligned}$ \qquad \textbf{La dépense moyenne est $4\,600$~F.}
+\item Environ la moitié des clients ont dépensé moins de $4\,560$~F et l'autre moitié plus de $4\,560$~F.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 14 : Exploiter les courbes des fréquences cumulées}
+\begin{enumerate}
+\item La FCC en $4$ est $0{,}45$ : $\mathbf{45\,\%}$ des élèves. La FCD en $6$ est $0{,}15$ : $\mathbf{15\,\%}$ des élèves.
+\item On obtient les fréquences par différence des FCC, puis on multiplie par $80$.
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Distance & $[0\,;\,2[$ & $[2\,;\,4[$ & $[4\,;\,6[$ & $[6\,;\,8[$ & \textbf{Total} \\ \hline
+FCC & $0{,}15$ & $0{,}45$ & $0{,}85$ & $1$ & -- \\ \hline
+Fréquence & $0{,}15$ & $0{,}3$ & $0{,}4$ & $0{,}15$ & $1$ \\ \hline
+Effectif & $12$ & $24$ & $32$ & $12$ & $80$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item Les courbes se coupent au point d'ordonnée $0{,}5$ ; on lit $M_e \approx 4{,}3$. Par le calcul, dans la classe $[4\,;\,6[$ :\par\smallskip
+$\begin{aligned}[t]
+M_e &= 4 + (6 - 4) \times \frac{0{,}5 - 0{,}45}{0{,}85 - 0{,}45} \\
+&= 4 + 2 \times \frac{0{,}05}{0{,}4} \\
+&= \boxed{4{,}25\ \text{km}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 15 : Problème de synthèse}
+\begin{enumerate}
+\item $x = 30 - (4 + 12 + 5) = \mathbf{9}$.
+\item La classe modale est $\mathbf{[10\,;\,15[}$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.2cm,grid=major,xlabel={Durée (en h)},ylabel={Effectif},xmin=0,xmax=22,ymin=0,ymax=14,xtick={0,5,...,20},ytick={0,2,...,12}]
+\addplot[ybar interval,fill=myblue!25,draw=myblue,thick] coordinates {(0,4) (5,9) (10,12) (15,5) (20,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item $\begin{aligned}[t]
+\overline{x} &= \frac{4 \times 2{,}5 + 9 \times 7{,}5 + 12 \times 12{,}5 + 5 \times 17{,}5}{30} \\
+&= \frac{10 + 67{,}5 + 150 + 87{,}5}{30} \\
+&= \frac{315}{30} \\
+&= \boxed{10{,}5\ \text{h}}
+\end{aligned}$
+\item ECC : $4$ ; $13$ ; $25$ ; $30$. On part de $\frac{N}{2} = 15$ sur l'axe des ordonnées et on lit $M_e \approx 11$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6cm,grid=major,xlabel={Durée (en h)},ylabel={ECC},xmin=0,xmax=22,ymin=0,ymax=33,xtick={0,5,...,20},ytick={0,5,...,30}]
+\addplot[myblue,thick,mark=*] coordinates {(0,0) (5,4) (10,13) (15,25) (20,30)};\draw[->,myred,thick,dashed] (axis cs:0,15) -- (axis cs:10.83,15) -- (axis cs:10.83,0);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item $13 < 15 \le 25$ : la classe médiane est $[10\,;\,15[$.\par\smallskip
+$\begin{aligned}[t]
+M_e &= 10 + (15 - 10) \times \frac{15 - 13}{25 - 13} \\
+&= 10 + 5 \times \frac{2}{12} \\
+&= 10 + \frac{5}{6}
+\end{aligned}$ \qquad $\boxed{M_e \approx 10{,}83\ \text{h}}$. La médiane est un peu plus grande que la moyenne.
+\item $\frac{12 + 5}{30} \times 100 \approx 56{,}7$ : environ $\mathbf{57\,\%}$ des élèves.
+\end{enumerate}
+\end{correction}
+
+\end{document}

@@ -1,0 +1,446 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Systèmes d'équations}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Équations et systèmes d'équations à deux inconnues}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Équation du premier degré à deux inconnues}
+
+\begin{correction}{Exercice 1 : Couples solutions d'une équation}
+\begin{enumerate}
+\item $(3\,;\,2)$ : $12 - 6 = 6$, \textbf{oui}. \quad $(0\,;\,-2)$ : $0 + 6 = 6$, \textbf{oui}.\\
+$(-3\,;\,-5)$ : $-12 + 15 = 3 \neq 6$, \textbf{non}. \quad $\left(\frac{3}{2}\,;\,0\right)$ : $6 - 0 = 6$, \textbf{oui}.
+\item $\begin{aligned}[t]
+&4x - 3 \times 4 = 6 \\
+\iff\ &4x = 18 \\
+\iff\ &\boxed{x = \frac{9}{2}}
+\end{aligned}$
+\item $\begin{aligned}[t]
+&4x - 3y = 6 \\
+\iff\ &\mathopen{}-3y = 6 - 4x \\
+\iff\ &\boxed{y = \frac{4}{3}x - 2}
+\end{aligned}$\\[2mm]
+Par exemple, $x = 6$ donne $y = 6$ et $x = -3$ donne $y = -6$ : $(6\,;\,6)$ et $(-3\,;\,-6)$ sont solutions.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Résolution graphique d'une équation}
+\begin{enumerate}
+\item $(D_1)$ passe par $(0\,;\,3)$ et $(3\,;\,0)$. $(D_2)$ passe par $(0\,;\,2)$ et $(-1\,;\,0)$. $(D_3)$ est parallèle à l'axe des abscisses. $(D_4)$ a pour équation $x = 2$ : elle est parallèle à l'axe des ordonnées.
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+\draw[gray!50,thin,step=1] (-4,-3) grid (5,5);
+\draw[->,thick] (-4,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (5.000,-2.000) -- (-2.000,5.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (4.4,-2.2) {$(D_1)$};
+\draw[red,very thick] (-2.500,-3.000) -- (1.500,5.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (-2.3,-1.8) {$(D_2)$};
+\draw[mygreen,very thick] (5.000,-1.000) -- (-4.000,-1.000);
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (-3.3,-.6) {$(D_3)$};
+\draw[myorange,very thick] (2.000,-3.000) -- (2.000,5.000);
+\node[myorange,fill=white,inner sep=1.5pt,font=\small] at (2.6,4.3) {$(D_4)$};
+\fill (0,3) circle (2pt);
+\fill (3,0) circle (2pt);
+\fill (0,2) circle (2pt);
+\fill (-1,0) circle (2pt);
+\fill (-1,4) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\item Le point $(-1\,;\,4)$ est sur $(D_1)$ : le couple est solution. Vérification : $-1 + 4 = 3$.
+\end{enumerate}
+\end{correction}
+
+\partie{II}{Résolution d'un système par le calcul}
+
+\begin{correction}{Exercice 3 : Vérifier qu'un couple est solution d'un système}
+\begin{enumerate}
+\item $(2\,;\,1)$ : $4 + 3 = 7$ et $2 - 1 = 1$, donc \textbf{il est solution}.\\
+$(5\,;\,-1)$ : $10 - 3 = 7$, mais $5 + 1 = 6 \neq 1$, donc il n'est pas solution.\\
+$(3\,;\,2)$ : $6 + 6 = 12 \neq 7$, donc il n'est pas solution.
+\item On remplace $x$ par $1$ et $y$ par $-2$ :\par
+$\begin{aligned}[t]
+&\begin{cases} a - 2 = 3 \\ 1 - 2b = 5 \end{cases} \\
+\iff\ &\boxed{\begin{cases} a = 5 \\ b = -2 \end{cases}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 4 : Méthode par substitution}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+&\begin{cases} y = 3x - 4 \\ 2x + 3x - 4 = 6 \end{cases} \\
+\iff\ &\begin{cases} y = 3x - 4 \\ 5x = 10 \end{cases} \\
+\iff\ &\begin{cases} y = 2 \\ x = 2 \end{cases}
+\end{aligned}$\par\smallskip $\sol{\{(2\,;\,2)\}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+&\begin{cases} x = 4y - 2 \\ 3(4y - 2) + 2y = 8 \end{cases} \\
+\iff\ &\begin{cases} x = 4y - 2 \\ 14y = 14 \end{cases} \\
+\iff\ &\begin{cases} x = 2 \\ y = 1 \end{cases}
+\end{aligned}$\par\smallskip $\sol{\{(2\,;\,1)\}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{aligned}[t]
+&\begin{cases} y = 2x - 5 \\ 4x + 3(2x - 5) = 0 \end{cases} \\
+\iff\ &\begin{cases} y = 2x - 5 \\ 10x = 15 \end{cases} \\
+\iff\ &\begin{cases} y = -2 \\ x = \frac{3}{2} \end{cases}
+\end{aligned}$\par\smallskip $\sol{\left\{\left(\frac{3}{2}\,;\,-2\right)\right\}}$
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\begin{correction}{Exercice 5 : Méthode par addition}
+a) On additionne : $8x = 8$, donc $x = 1$. Puis $5 \times 1 + 2y = 1$ donne $2y = -4$ et $y = -2$. \hfill $\sol{\{(1\,;\,-2)\}}$
+\medskip
+
+b) On multiplie la première équation par $3$ et la deuxième par $-2$ pour éliminer $x$ :\par\smallskip
+$\begin{aligned}[t]
+&\begin{cases} 6x + 15y = 3 \\ -6x - 4y = -14 \end{cases}
+\end{aligned}$ \quad L'addition donne $11y = -11$, donc $y = -1$. Puis $2x - 5 = 1$ donne $x = 3$.\par\hfill $\sol{\{(3\,;\,-1)\}}$
+\medskip
+
+c) On multiplie la première équation par $3$ et la deuxième par $-2$ :\par\smallskip
+$\begin{aligned}[t]
+&\begin{cases} 12x - 9y = 33 \\ -12x - 10y = -14 \end{cases}
+\end{aligned}$ \quad L'addition donne $-19y = 19$, donc $y = -1$. Puis $4x + 3 = 11$ donne $x = 2$.\par\hfill $\sol{\{(2\,;\,-1)\}}$
+\end{correction}
+
+\begin{correction}{Exercice 6 : Méthode par comparaison}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+&2x - 7 = -x + 2 \\
+\iff\ &3x = 9 \\
+\iff\ &x = 3
+\end{aligned}$\par $y = -3 + 2 = -1$\par\smallskip $\sol{\{(3\,;\,-1)\}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$x = 5 - 3y$ et $x = 2y - 5$ :\par $\begin{aligned}[t]
+&5 - 3y = 2y - 5 \\
+\iff\ &\mathopen{}-5y = -10 \\
+\iff\ &y = 2
+\end{aligned}$\par $x = 2 \times 2 - 5 = -1$\par\smallskip $\sol{\{(-1\,;\,2)\}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$y = 4 - 2x$ et $y = 3x - 1$ :\par $\begin{aligned}[t]
+&4 - 2x = 3x - 1 \\
+\iff\ &\mathopen{}-5x = -5 \\
+\iff\ &x = 1
+\end{aligned}$\par $y = 4 - 2 = 2$\par\smallskip $\sol{\{(1\,;\,2)\}}$
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\begin{correction}{Exercice 7 : Choisir sa méthode}
+a) On multiplie la première équation par $6$ : $3x + 2y = 12$. La deuxième donne $x = y - 1$. Par substitution :\par\smallskip
+$\begin{aligned}[t]
+&3(y - 1) + 2y = 12 \\
+\iff\ &5y = 15 \\
+\iff\ &y = 3
+\end{aligned}$ \qquad Puis $x = 3 - 1 = 2$. \qquad $\sol{\{(2\,;\,3)\}}$
+\medskip
+
+b) On multiplie la première équation par $10$ et la deuxième par $-2$, puis on additionne :\par\smallskip
+$\begin{aligned}[t]
+&\begin{cases} 5x + 2y = 20 \\ -2x - 2y = -14 \end{cases}
+\end{aligned}$ \quad donne $3x = 6$, donc $x = 2$ et $y = 7 - 2 = 5$. \qquad $\sol{\{(2\,;\,5)\}}$
+\end{correction}
+
+\partie{III}{Résolution graphique et position relative de deux droites}
+
+\begin{correction}{Exercice 8 : Résoudre graphiquement un système}
+
+\noindent\begin{minipage}{0.48\linewidth}\centering
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+\draw[gray!50,thin,step=1] (-2,-4) grid (5,4);
+\draw[->,thick] (-2,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-4) -- (0,4.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (5.000,-3.000) -- (-2.000,4.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (-.4,3.3) {$x+y=2$};
+\draw[red,very thick] (0.000,-4.000) -- (4.000,4.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (2.2,-2.8) {$2x-y=4$};
+\fill (0,2) circle (2pt);
+\fill (2,0) circle (2pt);
+\fill (0,-4) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+\draw[gray!50,thin,step=1] (-3,-2) grid (5,5);
+\draw[->,thick] (-3,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (5.000,3.500) -- (-3.000,-0.500);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (3.7,3.6) {$x-2y=-2$};
+\draw[red,very thick] (5.000,-1.000) -- (-1.000,5.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (4.2,.9) {$x+y=4$};
+\fill (0,1) circle (2pt);
+\fill (-2,0) circle (2pt);
+\fill (0,4) circle (2pt);
+\fill (4,0) circle (2pt);
+\fill (2,2) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+
+a) Les droites se coupent au point $(2\,;\,0)$. Vérification : $2 + 0 = 2$ et $4 - 0 = 4$. \hfill $\sol{\{(2\,;\,0)\}}$
+
+b) Les droites se coupent au point $(2\,;\,2)$. Vérification : $2 - 4 = -2$ et $2 + 2 = 4$. \hfill $\sol{\{(2\,;\,2)\}}$
+\end{correction}
+
+\begin{correction}{Exercice 9 : Position relative de deux droites}
+\begin{enumerate}
+\item On écrit chaque équation sous la forme $y = mx + p$.\\
+a) $y = \frac{1}{2}x - \frac{3}{2}$ dans les deux cas : droites \textbf{confondues}, \textbf{une infinité} de solutions.\\
+b) $y = -2x + 1$ et $y = -2x - \frac{3}{2}$ : même coefficient directeur, ordonnées à l'origine différentes. Droites \textbf{strictement parallèles}, \textbf{aucune} solution.\\
+c) $y = -x + 2$ et $y = x - 2$ : $-1 \neq 1$. Droites \textbf{sécantes}, \textbf{une seule} solution.
+\item Les équations réduites sont $y = -\frac{m}{2}x + \frac{1}{2}$ et $y = -3x + 4$.\par
+$\begin{aligned}[t]
+&\mathopen{}-\frac{m}{2} = -3 \\
+\iff\ &\boxed{m = 6}
+\end{aligned}$\\[2mm]
+$\frac{1}{2} \neq 4$ : les droites sont strictement parallèles et le système n'a \textbf{aucune solution}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 10 : Lire un graphique}
+\begin{enumerate}
+\item $(D_1)$ passe par $(0\,;\,1)$ et $(-1\,;\,0)$ : $0 - 1 = -1$ et $-1 - 0 = -1$, donc $(D_1) : x - y = -1$.\\
+$(D_2)$ passe par $(0\,;\,4)$ et $(2\,;\,0)$ : $0 + 4 = 4$ et $4 + 0 = 4$, donc $(D_2) : 2x + y = 4$.
+\item Les droites se coupent au point $(1\,;\,2)$. Vérification : $2 \times 1 + 2 = 4$ et $1 - 2 = -1$. \quad $\sol{\{(1\,;\,2)\}}$
+\item $(D_3)$ passe par $(2\,;\,0)$ et $(0\,;\,-2)$. Elle a le même coefficient directeur que $(D_1)$ : les droites sont strictement parallèles et le système n'a \textbf{aucune solution}.
+\end{enumerate}
+\end{correction}
+
+\partie{IV}{Problèmes et systèmes d'équations}
+
+\begin{correction}{Exercice 11 : Au marché}
+\begin{enumerate}
+\item Soient $x$ le prix d'un kilogramme de riz et $y$ celui d'un kilogramme d'oignons, en francs.\par\smallskip
+$\begin{aligned}[t]
+&\begin{cases} 2x + 3y = 2\,550 \\ 4x + y = 2\,850 \end{cases} \\
+\iff\ &\begin{cases} -4x - 6y = -5\,100 \\ 4x + y = 2\,850 \end{cases}
+\end{aligned}$ \quad L'addition donne $-5y = -2\,250$, donc $y = 450$.\\[2mm]
+Puis $4x = 2\,850 - 450 = 2\,400$, donc $x = 600$.\\
+\textbf{Le riz coûte $600$~F le kilogramme et les oignons $450$~F.} Vérification : $1\,200 + 1\,350 = 2\,550$.
+\item Soient $x$ le nombre de pièces de $100$~F et $y$ le nombre de pièces de $250$~F.\par\smallskip
+$\begin{aligned}[t]
+&\begin{cases} x + y = 35 \\ 100x + 250y = 5\,000 \end{cases} \\
+\iff\ &\begin{cases} x = 35 - y \\ 100(35 - y) + 250y = 5\,000 \end{cases} \\
+\iff\ &\begin{cases} x = 35 - y \\ 150y = 1\,500 \end{cases} \\
+\iff\ &\begin{cases} x = 25 \\ y = 10 \end{cases}
+\end{aligned}$\\[2mm]
+\textbf{Elle a $25$ pièces de $100$~F et $10$ pièces de $250$~F.} Vérification : $2\,500 + 2\,500 = 5\,000$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 12 : Une classe et un terrain}
+\begin{enumerate}
+\item Soient $f$ le nombre de filles et $g$ le nombre de garçons.\par\smallskip
+$\begin{aligned}[t]
+&\begin{cases} f + g = 48 \\ g = \frac{3}{5}f \end{cases} \\
+\iff\ &\begin{cases} \frac{8}{5}f = 48 \\ g = \frac{3}{5}f \end{cases} \\
+\iff\ &\begin{cases} f = 30 \\ g = 18 \end{cases}
+\end{aligned}$ \qquad \textbf{Il y a $30$ filles et $18$ garçons.}
+\item Soient $L$ la longueur et $\ell$ la largeur, en mètres.\par\smallskip
+$\begin{aligned}[t]
+&\begin{cases} 2(L + \ell) = 50 \\ L - 3 = \ell + 2 \end{cases} \\
+\iff\ &\begin{cases} L + \ell = 25 \\ L - \ell = 5 \end{cases} \\
+\iff\ &\begin{cases} L = 15 \\ \ell = 10 \end{cases}
+\end{aligned}$\\[2mm]
+\textbf{La longueur est $15$ m, la largeur $10$ m et l'aire $150\ \text{m}^2$.} Vérification : $15 - 3 = 12$ et $10 + 2 = 12$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 13 : Changement d'inconnues}
+\begin{enumerate}
+\item \textbf{Substitution :} $a = b + 1$, donc $2(b + 1) + b = 11$, soit $3b = 9$ et $b = 3$ ; puis $a = 4$.\\
+\textbf{Addition :} $3a = 12$, donc $a = 4$ ; puis $b = a - 1 = 3$.\\
+\textbf{Comparaison :} $b = 11 - 2a$ et $b = a - 1$, donc $11 - 2a = a - 1$, soit $a = 4$ ; puis $b = 3$.\\
+$\sol{\{(4\,;\,3)\}}$
+\item On pose $a = x^2$ et $b = |y|$. On obtient le système précédent, donc $x^2 = 4$ et $|y| = 3$.\\
+$x = 2$ ou $x = -2$ ; \quad $y = 3$ ou $y = -3$. Il y a quatre couples :\\[1mm]
+$\sol{\{(2\,;\,3)\,;\,(2\,;\,-3)\,;\,(-2\,;\,3)\,;\,(-2\,;\,-3)\}}$
+\end{enumerate}
+\end{correction}
+
+\end{document}

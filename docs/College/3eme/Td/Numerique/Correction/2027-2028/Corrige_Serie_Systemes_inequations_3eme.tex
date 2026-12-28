@@ -1,0 +1,491 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Systèmes d'inéquations}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Inéquations et systèmes d'inéquations à deux inconnues}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Inéquation du premier degré à deux inconnues}
+
+\begin{correction}{Exercice 1 : Couples solutions d'une inéquation}
+\begin{enumerate}
+\item $(1\,;\,2)$ : $2 + 2 = 4 \le 4$, \textbf{oui}. \quad $(2\,;\,1)$ : $4 + 1 = 5 > 4$, \textbf{non}.\\
+$(-1\,;\,5)$ : $-2 + 5 = 3 \le 4$, \textbf{oui}. \quad $(0\,;\,0)$ : $0 \le 4$, \textbf{oui}.
+\item $(5\,;\,1)$ : $5 - 3 = 2$ et $2 > 2$ est faux, \textbf{non}. \quad $(0\,;\,-1)$ : $0 + 3 = 3 > 2$, \textbf{oui}. \quad $(-2\,;\,-3)$ : $-2 + 9 = 7 > 2$, \textbf{oui}.
+\item $-1 + 4 - 3 = 0$. $0 < 0$ est faux : le couple \textbf{n'est pas solution} de la première. $0 \le 0$ est vrai : il \textbf{est solution} de la deuxième.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Trouver des couples}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+&3 \times 2 - k \ge 1 \\
+\iff\ &\mathopen{}-k \ge -5 \\
+\iff\ &\boxed{k \le 5}
+\end{aligned}$
+\item Par exemple, $(0\,;\,0)$, $(1\,;\,1)$ et $(-2\,;\,3)$ donnent $0$, $3$ et $4$ : ils sont solutions. $(3\,;\,1)$ donne $5$, et $5 < 5$ est faux : il n'est pas solution.
+\item Si $y = 0$ : $x \le 3$, soit $(0\,;\,0)$, $(1\,;\,0)$, $(2\,;\,0)$, $(3\,;\,0)$. Si $y = 1$ : $x \le 1$, soit $(0\,;\,1)$, $(1\,;\,1)$. Si $y \ge 2$ : aucun. Il y a \textbf{six couples}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Lire un graphique}
+\begin{enumerate}
+\item Figure 1 : $O$ est dans la partie qui convient, $0 < 2$ et la droite n'est pas comprise : $\boxed{y < 2}$.\\
+Figure 2 : $O$ est dans la partie hachurée, $2 \times 0 + 0 = 0 < 2$ et la droite est comprise : $\boxed{2x + y \ge 2}$.
+\item Figure 1 : $(3\,;\,1)$ est solution ($1 < 2$) ; $(0\,;\,2)$ n'est pas solution ($2 < 2$ est faux).\\
+Figure 2 : $(3\,;\,1)$ est solution ($7 \ge 2$) ; $(0\,;\,2)$ est solution ($2 \ge 2$), car il est sur la droite.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 4 : Résoudre graphiquement une inéquation}
+
+\noindent\begin{minipage}{0.48\linewidth}\centering
+a) $x + y \le 3$\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-2,-2) grid (5,4);
+\fill[pattern=north east lines,pattern color=blue!60] (5.000,-2.000) -- (5.000,4.000) -- (-1.000,4.000) -- cycle;
+\draw[->,thick] (-2,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,4.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-2,-1,1,2,3,4} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (5.000,-2.000) -- (-1.000,4.000);
+\fill (0,3) circle (2pt);
+\fill (3,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+Test avec $O$ : $0 \le 3$ est vrai.
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+b) $2x - y > 2$\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-2,-3) grid (5,3);
+\fill[pattern=north east lines,pattern color=blue!60] (-2.000,-3.000) -- (-0.500,-3.000) -- (2.500,3.000) -- (-2.000,3.000) -- cycle;
+\draw[->,thick] (-2,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,3.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick,dashed] (-0.500,-3.000) -- (2.500,3.000);
+\fill (0,-2) circle (2pt);
+\fill (1,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+Test avec $O$ : $0 > 2$ est faux.
+\end{minipage}\par
+
+\medskip
+
+\noindent\begin{minipage}{0.48\linewidth}\centering
+c) $y \ge -1$\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-2,-3) grid (5,3);
+\fill[pattern=north east lines,pattern color=blue!60] (-2.000,-3.000) -- (5.000,-3.000) -- (5.000,-1.000) -- (-2.000,-1.000) -- cycle;
+\draw[->,thick] (-2,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,3.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (5.000,-1.000) -- (-2.000,-1.000);
+\end{tikzpicture}
+\end{center}
+Test avec $O$ : $0 \ge -1$ est vrai.
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+d) $x - 3y < 0$\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-3,-2) grid (4,3);
+\fill[pattern=north east lines,pattern color=blue!60] (-3.000,-2.000) -- (4.000,-2.000) -- (4.000,1.333) -- (-3.000,-1.000) -- cycle;
+\draw[->,thick] (-3,0) -- (4.7,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,3.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-3,-2,-1,1,2,3,4} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-2,-1,1,2,3} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick,dashed] (4.000,1.333) -- (-3.000,-1.000);
+\fill (3,1) circle (2pt);
+\fill (0,1) circle (2pt);
+\end{tikzpicture}
+\end{center}
+$O$ est sur la droite : on teste $(0\,;\,1)$, $-3 < 0$ est vrai.
+\end{minipage}\par
+
+\medskip
+Les solutions sont les couples de coordonnées des points de la partie non hachurée. La droite est comprise pour a) et c) ; elle n'est pas comprise pour b) et d).
+\end{correction}
+
+\partie{II}{Systèmes de deux inéquations à deux inconnues}
+
+\begin{correction}{Exercice 5 : Couples solutions d'un système}
+\begin{enumerate}
+\item $(2\,;\,3)$ : $2 + 6 = 8 \le 8$ et $6 - 3 = 3 > 0$, \textbf{il est solution}.\\
+$(1\,;\,3)$ : $1 + 6 = 7 \le 8$, mais $3 - 3 = 0$ et $0 > 0$ est faux, il n'est pas solution.\\
+$(4\,;\,-1)$ : $4 - 2 = 2 \le 8$ et $12 + 1 = 13 > 0$, \textbf{il est solution}.\\
+$(4\,;\,3)$ : $4 + 6 = 10 > 8$, il n'est pas solution.
+\item a) \textbf{Faux} : $0 \le 8$ est vrai, mais $0 > 0$ est faux.\\
+b) \textbf{Faux} : il doit vérifier les deux inéquations à la fois.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 6 : Résoudre graphiquement un système}
+
+\noindent\begin{minipage}{0.48\linewidth}\centering
+a)\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-3,-2) grid (5,5);
+\fill[pattern=north east lines,pattern color=blue!60] (5.000,-1.000) -- (5.000,5.000) -- (-1.000,5.000) -- cycle;
+\fill[pattern=north west lines,pattern color=red!60] (3.000,5.000) -- (-3.000,5.000) -- (-3.000,-1.000) -- cycle;
+\draw[->,thick] (-3,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (5.000,-1.000) -- (-1.000,5.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (4,1.2) {$x+y=4$};
+\draw[red,very thick] (3.000,5.000) -- (-3.000,-1.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (-1.8,1.7) {$x-y=-2$};
+\fill (0,4) circle (2pt);
+\fill (4,0) circle (2pt);
+\fill (0,2) circle (2pt);
+\fill (-2,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+b)\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-3,-3) grid (5,4);
+\fill[pattern=north east lines,pattern color=blue!60] (-3.000,-3.000) -- (5.000,-3.000) -- (5.000,1.500) -- (-3.000,-2.500) -- cycle;
+\fill[pattern=north west lines,pattern color=red!60] (-3.000,-3.000) -- (-1.000,-3.000) -- (-1.000,4.000) -- (-3.000,4.000) -- cycle;
+\draw[->,thick] (-3,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,4.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3,4} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick,dashed] (5.000,1.500) -- (-3.000,-2.500);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (3.8,1.7) {$x-2y=2$};
+\draw[red,very thick] (-1.000,-3.000) -- (-1.000,4.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (-1.9,3.3) {$x=-1$};
+\fill (0,-1) circle (2pt);
+\fill (2,0) circle (2pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+
+a) Test avec $O$ : $0 \le 4$ et $0 \ge -2$ sont vrais. Les deux droites sont comprises.\\
+b) Test avec $O$ : $0 < 2$ et $0 \ge -1$ sont vrais. La droite d'équation $x - 2y = 2$ n'est pas comprise ; celle d'équation $x = -1$ est comprise.\\
+Les solutions sont les couples de coordonnées des points de la partie non hachurée.
+\end{correction}
+
+\begin{correction}{Exercice 7 : Droites parallèles}
+
+\noindent\begin{minipage}{0.48\linewidth}\centering
+a)\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-3,-3) grid (4,4);
+\fill[pattern=north east lines,pattern color=blue!60] (-2.000,-3.000) -- (4.000,-3.000) -- (4.000,3.000) -- cycle;
+\fill[pattern=north west lines,pattern color=red!60] (2.000,4.000) -- (-3.000,4.000) -- (-3.000,-1.000) -- cycle;
+\draw[->,thick] (-3,0) -- (4.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,4.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-3,-2,-1,1,2,3,4} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3,4} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-2.000,-3.000) -- (4.000,3.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (3,1) {$x-y=1$};
+\draw[red,very thick] (2.000,4.000) -- (-3.000,-1.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (-1.7,2) {$x-y=-2$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+b)\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-3,-3) grid (4,4);
+\fill[pattern=north east lines,pattern color=blue!60] (2.000,-3.000) -- (4.000,-3.000) -- (4.000,4.000) -- (-3.000,4.000) -- (-3.000,2.000) -- cycle;
+\fill[pattern=north west lines,pattern color=red!60] (-3.000,-3.000) -- (4.000,-3.000) -- (4.000,-2.000) -- (-2.000,4.000) -- (-3.000,4.000) -- cycle;
+\draw[->,thick] (-3,0) -- (4.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,4.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-3,-2,-1,1,2,3,4} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3,4} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (2.000,-3.000) -- (-3.000,2.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (-1.9,-1) {$x+y=-1$};
+\draw[red,very thick] (4.000,-2.000) -- (-2.000,4.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (1.7,2) {$x+y=2$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par
+
+Dans chaque système, les deux droites sont parallèles.\\
+a) Les solutions sont les couples de coordonnées des points de la \textbf{bande} située entre les deux droites, droites comprises.\\
+b) Tout le plan est hachuré : aucun couple ne vérifie à la fois $x + y \le -1$ et $x + y \ge 2$. $\sol{\varnothing}$
+\end{correction}
+
+\begin{correction}{Exercice 8 : Retrouver le système}
+\begin{enumerate}
+\item On teste le point $(3\,;\,1)$, situé dans la partie non hachurée : $2 \times 3 + 1 = 7 \ge 4$ et $3 - 1 = 2 > -1$. $(D_1)$ est comprise et $(D_2)$ ne l'est pas.
+\[ \boxed{\begin{cases} 2x + y \ge 4 \\ x - y > -1 \end{cases}} \]
+\item Les droites se coupent au point $(1\,;\,2)$. $1 - 2 = -1$ et $-1 > -1$ est faux : \textbf{ce couple n'est pas solution}.
+\item Par exemple $(2\,;\,1)$ : $4 + 1 = 5 \ge 4$ et $2 - 1 = 1 > -1$.
+\end{enumerate}
+\end{correction}
+
+\partie{III}{Problèmes et approfondissement}
+
+\begin{correction}{Exercice 9 : Charger une camionnette}
+\begin{enumerate}
+\item $\begin{cases} 50x + 25y \le 500 \\ x + y \le 14 \end{cases}$. En divisant la première par $25$, on obtient $\begin{cases} 2x + y \le 20 \\ x + y \le 14 \end{cases}$.
+\item $(5\,;\,9)$ : $10 + 9 = 19 \le 20$ et $5 + 9 = 14 \le 14$, \textbf{oui}. \quad $(8\,;\,5)$ : $16 + 5 = 21 > 20$, \textbf{non}.
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[x=.36cm,y=.36cm]
+\draw[gray!40,thin,step=2] (0,0) grid (16,22);
+\fill[pattern=north east lines,pattern color=blue!60] (10.000,0.000) -- (16.000,0.000) -- (16.000,22.000) -- (0.000,22.000) -- (0.000,20.000) -- cycle;
+\fill[pattern=north west lines,pattern color=red!60] (14.000,0.000) -- (16.000,0.000) -- (16.000,22.000) -- (0.000,22.000) -- (0.000,14.000) -- cycle;
+\draw[blue,very thick] (10.000,0.000) -- (0.000,20.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (4.6,18) {$2x+y=20$};
+\draw[red,very thick] (14.000,0.000) -- (0.000,14.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (13,4.5) {$x+y=14$};
+\draw[->,thick] (0,0) -- (17.5,0) node[right] {$x$};
+\draw[->,thick] (0,0) -- (0,23.5) node[above] {$y$};
+\foreach \i in {2,4,...,16} \node[below,font=\scriptsize] at (\i,0) {$\i$};
+\foreach \i in {2,4,...,22} \node[left,font=\scriptsize] at (0,\i) {$\i$};
+\node[below left,font=\scriptsize] at (0,0) {$O$};
+\fill (6,8) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+Les chargements possibles sont donnés par les points à coordonnées entières de la partie non hachurée, bords compris.
+\item $\begin{aligned}[t]
+&\begin{cases} 2x + y = 20 \\ x + y = 14 \end{cases} \\
+\iff\ &\begin{cases} x = 6 \\ y = 8 \end{cases}
+\end{aligned}$ \qquad \textbf{Un seul chargement : $6$ sacs de riz et $8$ sacs de mil.}
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 10 : L'artisane}
+\begin{enumerate}
+\item $\begin{cases} x + y \le 6 \\ 500x + 1\,000y \ge 4\,000 \end{cases}$, soit $\boxed{\begin{cases} x + y \le 6 \\ x + 2y \ge 8 \end{cases}}$ en divisant la deuxième par $500$.
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+\draw[gray!50,thin,step=1] (0,0) grid (9,7);
+\fill[pattern=north east lines,pattern color=blue!60] (6.000,0.000) -- (9.000,0.000) -- (9.000,7.000) -- (0.000,7.000) -- (0.000,6.000) -- cycle;
+\fill[pattern=north west lines,pattern color=red!60] (0.000,0.000) -- (8.000,0.000) -- (0.000,4.000) -- cycle;
+\draw[->,thick] (0,0) -- (9.7,0) node[below] {$x$};
+\draw[->,thick] (0,0) -- (0,7.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {1,2,3,4,5,6,7,8,9} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {1,2,3,4,5,6,7} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (6.000,0.000) -- (0.000,6.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (1.6,5.6) {$x+y=6$};
+\draw[red,very thick] (8.000,0.000) -- (0.000,4.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (6.6,1.6) {$x+2y=8$};
+\fill (0,4) circle (2pt);
+\fill (0,5) circle (2pt);
+\fill (0,6) circle (2pt);
+\fill (1,4) circle (2pt);
+\fill (1,5) circle (2pt);
+\fill (2,3) circle (2pt);
+\fill (2,4) circle (2pt);
+\fill (3,3) circle (2pt);
+\fill (4,2) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\item Il y a neuf choix : $(0\,;\,4)$ ; $(0\,;\,5)$ ; $(0\,;\,6)$ ; $(1\,;\,4)$ ; $(1\,;\,5)$ ; $(2\,;\,3)$ ; $(2\,;\,4)$ ; $(3\,;\,3)$ ; $(4\,;\,2)$.
+\item Le gain est $500x + 1\,000y$. Le plus grand gain est obtenu pour $(0\,;\,6)$ : \textbf{$6$ colliers et aucun bracelet, soit $6\,000$~F.}
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 11 : Une région du plan}
+\begin{enumerate}
+\item et \textbf{3.} La première région est bordée en bleu. La deuxième est coloriée.
+\begin{center}
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+\draw[gray!50,thin,step=1] (-1,-1) grid (5,5);
+\fill[myorange!30] (0,0) -- (2,2) -- (0,4) -- cycle;
+\draw[->,thick] (-1,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (0,0) -- (4,0) -- (0,4) -- (0,0);
+\draw[red,very thick] (-1.000,-1.000) -- (5.000,5.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (4.3,3.7) {$y=x$};
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (3.6,1.4) {$x+y=4$};
+\fill (4,0) circle (2pt);
+\fill (0,4) circle (2pt);
+\fill (2,2) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\setcounter{enumi}{1}
+\item C'est un \textbf{triangle rectangle et isocèle} de sommets $(0\,;\,0)$, $(4\,;\,0)$ et $(0\,;\,4)$. Son aire est $\frac{4 \times 4}{2} = \mathbf{8}\ \textbf{cm}^2$.
+\item Les droites d'équations $y = x$ et $x + y = 4$ se coupent au point $(2\,;\,2)$. La région est le triangle de sommets $(0\,;\,0)$, $(2\,;\,2)$ et $(0\,;\,4)$. Sa base sur l'axe des ordonnées mesure $4$ cm et sa hauteur $2$ cm : son aire est $\frac{4 \times 2}{2} = \mathbf{4}\ \textbf{cm}^2$.
+\end{enumerate}
+\end{correction}
+
+\end{document}

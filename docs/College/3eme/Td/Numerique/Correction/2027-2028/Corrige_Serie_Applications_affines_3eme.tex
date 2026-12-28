@@ -1,0 +1,527 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1}}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé -- Applications affines}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Corrigé de la série d'exercices}\\[2mm]
+{\large Applications affines et affines par intervalles}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\partie{I}{Applications affines}
+
+\begin{correction}{Exercice 1 : Reconnaître une application affine}
+a) $f(x) = -7x + 2$ : \textbf{affine}, $a = -7$ et $b = 2$.\\
+b) $g(x) = x^2 + x - x^2 = x$ : \textbf{affine et linéaire}, $a = 1$ et $b = 0$.\\
+c) $h(x) = \frac{3}{2}x - \frac{1}{2}$ : \textbf{affine}, $a = \frac{3}{2}$ et $b = -\frac{1}{2}$.\\
+d) $k(x) = \sqrt{x}$ : \textbf{non affine}.\\
+e) $p(x) = |x|$ : \textbf{non affine} sur $\R$ (elle est affine par intervalles).\\
+f) $q(x) = -5$ : \textbf{affine et constante}, $a = 0$ et $b = -5$.\\
+g) $r(x) = x^2 + 4x + 4 - x^2 = 4x + 4$ : \textbf{affine}, $a = 4$ et $b = 4$.\\
+h) $s(x) = \frac{1}{x}$ : \textbf{non affine}.
+\end{correction}
+
+\begin{correction}{Exercice 2 : Images et antécédents}
+\begin{enumerate}
+\item $f(0) = -3$ \quad ; \quad $f(-2) = -8 - 3 = -11$ \quad ; \quad $f\left(\frac{3}{4}\right) = 3 - 3 = 0$ \quad ; \quad $f(\sqrt{3}) = 4\sqrt{3} - 3$.
+\item \mbox{}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+&4x - 3 = 5 \\
+\iff\ &4x = 8 \\
+\iff\ &\boxed{x = 2}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+&4x - 3 = -3 \\
+\iff\ &4x = 0 \\
+\iff\ &\boxed{x = 0}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{aligned}[t]
+&4x - 3 = \frac{1}{2} \\
+\iff\ &4x = \frac{7}{2} \\
+\iff\ &\boxed{x = \frac{7}{8}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+
+\item $f(10) = 40 - 3 = 37$ : $A$ \textbf{est} sur la représentation graphique.\\
+$f(-1) = -4 - 3 = -7 \neq -6$ : $B$ \textbf{n'est pas} sur la représentation graphique.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Tableaux de valeurs}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+$x$ & $-6$ & $0$ & $3$ & $\mathbf{6}$ & $\mathbf{-3}$ \\ \hline
+$g(x)$ & $\mathbf{8}$ & $\mathbf{4}$ & $\mathbf{2}$ & $0$ & $6$ \\ \hline
+\end{tabular}
+\end{center}
+
+Par exemple : $-\frac{2}{3}x + 4 = 6 \iff -\frac{2}{3}x = 2 \iff x = -3$.
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\ \hline
+$h(x)$ & $8$ & $5$ & $2$ & $-1$ & $-4$ \\ \hline
+\end{tabular}
+\end{center}
+
+$h(x)$ diminue de $3$ quand $x$ augmente de $1$. $a = -3 < 0$ : $h$ est \textbf{décroissante}.
+\item Pour $u$ : $\frac{5 - 3}{1 - 0} = 2$ ; $\frac{7 - 5}{2 - 1} = 2$ ; $\frac{11 - 7}{4 - 2} = 2$. Le quotient est constant : $u$ est affine, $a = 2$ et $b = u(0) = 3$, donc $\boxed{u(x) = 2x + 3}$.\\
+Pour $v$ : $2 - 1 = 1$ et $4 - 2 = 2$ : l'accroissement n'est pas constant, donc $v$ n'est pas affine.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 4 : Déterminer l'expression littérale}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+a &= \frac{f(3) - f(1)}{3 - 1} \\
+&= \frac{10 - 4}{2} \\
+&= 3
+\end{aligned}$\par $f(1) = 4$ : $3 + b = 4$, donc $b = 1$.\par\smallskip $\boxed{f(x) = 3x + 1}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+a &= \frac{g(4) - g(-2)}{4 - (-2)} \\
+&= \frac{2 - 5}{6} \\
+&= -\frac{1}{2}
+\end{aligned}$\par $g(4) = 2$ : $-2 + b = 2$, donc $b = 4$.\par\smallskip $\boxed{g(x) = -\frac{1}{2}x + 4}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$h(x) = -2x + b$ et $h(3) = 1$ :\par $-6 + b = 1$, donc $b = 7$.\par\smallskip $\boxed{h(x) = -2x + 7}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$k(x) = ax$ et $k(6) = -4$ :\par $6a = -4$, donc $a = -\frac{2}{3}$.\par\smallskip $\boxed{k(x) = -\frac{2}{3}x}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~$b = p(0) = -3$ et $a = \frac{7 - (-3)}{5 - 0} = 2$.\par\smallskip $\boxed{p(x) = 2x - 3}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\partie{II}{Représentation graphique}
+
+\begin{correction}{Exercice 5 : Représenter des applications affines}
+\begin{enumerate}
+\item $f$ : points $(0\,;\,-1)$ et $(2\,;\,3)$. \quad $g$ : points $(0\,;\,2)$ et $(2\,;\,0)$. \quad $h$ : droite parallèle à l'axe des abscisses. \quad $k$ : points $(0\,;\,0)$ et $(3\,;\,1)$.
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm]
+\draw[gray!50,thin,step=1] (-4,-3) grid (5,5);
+\draw[->,thick] (-4,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-1.000,-3.000) -- (3.000,5.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (2.2,4.4) {$f$};
+\draw[red,very thick] (5.000,-3.000) -- (-3.000,5.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (-1.8,4.4) {$g$};
+\draw[mygreen,very thick] (5.000,-2.000) -- (-4.000,-2.000);
+\node[mygreen,fill=white,inner sep=1.5pt,font=\small] at (-3.4,-1.6) {$h$};
+\draw[myorange,very thick] (5.000,1.667) -- (-4.000,-1.333);
+\node[myorange,fill=white,inner sep=1.5pt,font=\small] at (4.5,1.9) {$k$};
+\fill (0,-1) circle (2pt);
+\fill (2,3) circle (2pt);
+\fill (0,2) circle (2pt);
+\fill (2,0) circle (2pt);
+\fill (3,1) circle (2pt);
+\fill (1,1) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\item $f$ et $k$ sont \textbf{croissantes} ($2 > 0$ et $\frac{1}{3} > 0$). $g$ est \textbf{décroissante} ($-1 < 0$). $h$ est \textbf{constante}.
+\item $\begin{aligned}[t]
+&2x - 1 = -x + 2 \\
+\iff\ &3x = 3 \\
+\iff\ &x = 1
+\end{aligned}$ \qquad $f(1) = 1$ : les droites se coupent au point $\mathbf{(1\,;\,1)}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 6 : Lire des images et des antécédents}
+\begin{enumerate}
+\item $f(0) = 2$ \quad ; \quad $f(4) = 0$ \quad ; \quad $f(-2) = 3$.
+\item L'antécédent de $1$ est $2$, celui de $0$ est $4$ et celui de $4$ est $-4$.
+\item $b = f(0) = 2$ et $a = \frac{f(4) - f(0)}{4 - 0} = \frac{0 - 2}{4} = -\frac{1}{2}$, donc $\boxed{f(x) = -\frac{1}{2}x + 2}$.\\
+Vérification : $f(-2) = 1 + 2 = 3$ et $f(4) = -2 + 2 = 0$.
+\item Graphiquement, la droite est au-dessus de l'axe des abscisses pour $x < 4$. Par le calcul :\par
+$\begin{aligned}[t]
+&\mathopen{}-\frac{1}{2}x + 2 > 0 \\
+\iff\ &\mathopen{}-\frac{1}{2}x > -2 \\
+\iff\ &\boxed{x < 4}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 7 : Comparer deux applications sur un graphique}
+\begin{enumerate}
+\item $f(0) = -1$ et $f(1) = 0$ : $b = -1$ et $a = 1$, donc $\boxed{f(x) = x - 1}$.\\
+$g(0) = 5$ et $g(2) = 1$ : $b = 5$ et $a = \frac{1 - 5}{2} = -2$, donc $\boxed{g(x) = -2x + 5}$.
+\item Les droites se coupent au point d'abscisse $2$. Par le calcul : \par
+$\begin{aligned}[t]
+&x - 1 = -2x + 5 \\
+\iff\ &3x = 6 \\
+\iff\ &\boxed{x = 2}
+\end{aligned}$
+\item $(D_f)$ est au-dessus de $(D_g)$ pour $\mathbf{x > 2}$.
+\end{enumerate}
+\end{correction}
+
+\partie{III}{Applications affines par intervalles}
+
+\begin{correction}{Exercice 8 : Images et antécédents}
+\begin{enumerate}
+\item En $-1$ : $2 \times (-1) + 3 = 1$. En $2$ : $-2 + 3 = 1$. On retrouve bien la valeur $1$.
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+$x$ & $-3$ & $-1$ & $0$ & $2$ & $5$ \\ \hline
+$f(x)$ & $-3$ & $1$ & $1$ & $1$ & $-2$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item Antécédents de $-1$ :\\
+-- si $x \le -1$ : $2x + 3 = -1$ donne $x = -2$, et $-2 \le -1$ : on garde ;\\
+-- si $-1 \le x \le 2$ : $1 = -1$ est faux ;\\
+-- si $x \ge 2$ : $-x + 3 = -1$ donne $x = 4$, et $4 \ge 2$ : on garde.\\
+\textbf{Les antécédents de $-1$ sont $-2$ et $4$.}\\[1mm]
+Antécédents de $3$ : $2x + 3 = 3$ donne $x = 0$, qui n'est pas inférieur ou égal à $-1$ ; $1 = 3$ est faux ; $-x + 3 = 3$ donne $x = 0$, qui n'est pas supérieur ou égal à $2$. \textbf{$3$ n'a pas d'antécédent.}
+\item Pour $x \le -1$, $2x + 3 = 1$ donne $x = -1$. Pour $x \ge 2$, $-x + 3 = 1$ donne $x = 2$. Les antécédents de $1$ sont donc \textbf{tous les réels de l'intervalle $[-1\,;\,2]$}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 9 : Représenter une application affine par intervalles}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.72cm]
+\draw[gray!50,thin,step=1] (-4,-4) grid (6,3);
+\draw[->,thick] (-4,0) -- (6.7,0) node[below] {$x$};
+\draw[->,thick] (0,-4) -- (0,3.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4,5,6} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-4,-3,-2,-1,1,2,3} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-3.5,-4) -- (-1,1) -- (2,1) -- (6,-3);
+\draw[red,thick,dashed] (-4,-1) -- (6,-1);
+\fill (-3,-3) circle (2pt);
+\fill (-1,1) circle (2pt);
+\fill (2,1) circle (2pt);
+\fill (5,-2) circle (2pt);
+\fill (-2,-1) circle (2pt);
+\fill (4,-1) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\item $f$ est \textbf{croissante} pour $x \le -1$ ($2 > 0$), \textbf{constante} sur $[-1\,;\,2]$ et \textbf{décroissante} pour $x \ge 2$ ($-1 < 0$).
+\item La droite d'équation $y = -1$ coupe la représentation aux points d'abscisses $-2$ et $4$ : ce sont les antécédents de $-1$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 10 : Avec une valeur absolue}
+\begin{enumerate}
+\item $2x - 4 \ge 0$ équivaut à $x \ge 2$. Donc :
+\[ \begin{cases} g(x) = 2x - 4 - 1 = \mathbf{2x - 5} & \text{si } x \ge 2 \\ g(x) = -2x + 4 - 1 = \mathbf{-2x + 3} & \text{si } x \le 2 \end{cases} \]
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+$x$ & $-1$ & $0$ & $2$ & $3$ & $4$ \\ \hline
+$g(x)$ & $5$ & $3$ & $-1$ & $1$ & $3$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+\draw[gray!50,thin,step=1] (-2,-2) grid (6,6);
+\draw[->,thick] (-2,0) -- (6.7,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,6.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-2,-1,1,2,3,4,5,6} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-2,-1,1,2,3,4,5,6} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-1.5,6) -- (2,-1) -- (5.5,6);
+\draw[red,thick,dashed] (-2,3) -- (6,3);
+\fill (-1,5) circle (2pt);
+\fill (0,3) circle (2pt);
+\fill (2,-1) circle (2pt);
+\fill (3,1) circle (2pt);
+\fill (4,3) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\item $g(x) = 3$ : on lit $x = 0$ et $x = 4$. Par le calcul, $|2x - 4| = 4 \iff 2x - 4 = 4$ ou $2x - 4 = -4 \iff x = 4$ ou $x = 0$.\\
+$g(x) = 0$ : $|2x - 4| = 1 \iff 2x = 5$ ou $2x = 3 \iff \boxed{x = \frac{5}{2} \text{ ou } x = \frac{3}{2}}$, ce qui correspond au graphique.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 11 : Deux valeurs absolues}
+\begin{enumerate}
+\item Si $x \le -2$ : $h(x) = (-x + 1) - (-x - 2) = \mathbf{3}$.\\
+Si $-2 \le x \le 1$ : $h(x) = (-x + 1) - (x + 2) = \mathbf{-2x - 1}$.\\
+Si $x \ge 1$ : $h(x) = (x - 1) - (x + 2) = \mathbf{-3}$.
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}[x=0.68cm,y=0.68cm]
+\draw[gray!50,thin,step=1] (-5,-4) grid (5,4);
+\draw[->,thick] (-5,0) -- (5.7,0) node[below] {$x$};
+\draw[->,thick] (0,-4) -- (0,4.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-5,-4,-3,-2,-1,1,2,3,4,5} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-5,3) -- (-2,3) -- (1,-3) -- (5,-3);
+\fill (-2,3) circle (2pt);
+\fill (1,-3) circle (2pt);
+\fill (0,-1) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\item $3 \neq 0$ et $-3 \neq 0$, donc on cherche sur $[-2\,;\,1]$ : $-2x - 1 = 0$ donne $\boxed{x = -\frac{1}{2}}$, qui est bien dans l'intervalle.\\
+$-2x - 1 = 3$ donne $x = -2$ : les antécédents de $3$ sont \textbf{tous les réels de $\mathopen{]}-\infty\,;\,-2]$}.
+\end{enumerate}
+\end{correction}
+
+\partie{IV}{Problèmes se ramenant à une application affine}
+
+\begin{correction}{Exercice 12 : Le prix de l'eau}
+\begin{enumerate}
+\item $\boxed{R(x) = 250x + 1\,500}$ est affine et $\boxed{B(x) = 400x}$ est linéaire.
+\item $R(12) = 250 \times 12 + 1\,500 = \mathbf{4\,500}$ \textbf{F}.\par
+$\begin{aligned}[t]
+&250x + 1\,500 = 7\,500 \\
+\iff\ &250x = 6\,000 \\
+\iff\ &x = 24
+\end{aligned}$ \qquad On obtient $\mathbf{24\ m^3}$.
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=7cm,grid=major,xlabel={Volume (en m$^3$)},ylabel={Prix (en milliers de F)},xmin=0,xmax=17,ymin=0,ymax=7,xtick={0,2,...,16},ytick={0,1,...,7}]
+\addplot[myblue,thick,mark=none] coordinates {(0,1.5) (16,5.5)};\addlegendentry{$R$}\addplot[myred,thick,mark=none] coordinates {(0,0) (16,6.4)};\addlegendentry{$B$}\draw[dashed,thick] (axis cs:10,0) -- (axis cs:10,4) -- (axis cs:0,4);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item Les droites se coupent au point d'abscisse $10$. Par le calcul :\par
+$\begin{aligned}[t]
+&250x + 1\,500 < 400x \\
+\iff\ &\mathopen{}-150x < -1\,500 \\
+\iff\ &x > 10
+\end{aligned}$\\[2mm]
+\textbf{Le robinet est moins cher au-delà de $10\ \text{m}^3$.} Pour $10\ \text{m}^3$, les deux prix sont égaux ($4\,000$~F).
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 13 : Un réservoir qui se vide}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+a &= \frac{V(8) - V(3)}{8 - 3} \\
+&= \frac{280 - 480}{5} \\
+&= -40
+\end{aligned}$\\[2mm]
+$V(3) = 480$ : $-40 \times 3 + b = 480$, donc $b = 600$. \qquad $\boxed{V(t) = -40t + 600}$
+\item $b = 600$ : le réservoir contient $600$ L au départ. $a = -40$ : il perd $40$ L par heure.
+\item À moitié vide : $-40t + 600 = 300 \iff t = 7{,}5$, soit \textbf{$7$ h $30$ min}.\\
+Vide : $-40t + 600 = 0 \iff t = 15$, soit \textbf{$15$ heures}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 14 : Envoyer un colis}
+\begin{enumerate}
+\item $p(3) = \mathbf{1\,000}$ \textbf{F}. Pour $8$ kg, il y a $3$ kg supplémentaires : $p(8) = 1\,000 + 3 \times 300 = \mathbf{1\,900}$ \textbf{F}.
+\item Si $0 < x \le 5$ : $p(x) = 1\,000$. Si $x \ge 5$ :\par\smallskip
+$\begin{aligned}[t]
+p(x) &= 1\,000 + 300(x - 5) \\
+&= 1\,000 + 300x - 1\,500 \\
+&= \boxed{300x - 500}
+\end{aligned}$
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=13cm,height=7cm,grid=major,xlabel={Masse (en kg)},ylabel={Prix (en milliers de F)},xmin=0,xmax=16,ymin=0,ymax=4.6,xtick={0,1,...,15},ytick={0,0.5,...,4.5},yticklabel style={/pgf/number format/fixed}]
+\addplot[myblue,thick,mark=none] coordinates {(0,1) (5,1) (15,4)};\draw[dashed,thick,myred] (axis cs:0,3.4) -- (axis cs:13,3.4) -- (axis cs:13,0);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item On lit $13$ kg. Par le calcul : $3\,400 > 1\,000$, donc $x > 5$.\par
+$\begin{aligned}[t]
+&300x - 500 = 3\,400 \\
+\iff\ &300x = 3\,900 \\
+\iff\ &x = 13
+\end{aligned}$ \qquad \textbf{Le colis pèse $13$ kg.}
+\end{enumerate}
+\end{correction}
+
+\end{document}
