@@ -1,0 +1,223 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myblue}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Devoir 1}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=2em
+\begin{document}
+\noindent\textbf{Lycée Dindéfélo} \hfill \textbf{Année scolaire :} 2026 -- 2027\\
+\textbf{Classe :} 3\ieme{} \hfill \textbf{Prof :} M. BA\par\vspace{2mm}
+\begin{tcolorbox}[enhanced,colback=myblue!5!white,colframe=myblue,arc=2mm,boxrule=1pt,top=2mm,bottom=2mm]
+\centering
+{\Large\bfseries\color{myblue} Devoir surveillé n\textsuperscript{o}~1}\\[1.5mm]
+{\large Applications affines et affines par intervalles}\\[2mm]
+\normalsize\textbf{Durée :} 2 heures \hfill \textbf{Note :} \makebox[1cm]{\dotfill} / 20 \hfill \textbf{Date :} \makebox[3cm]{\dotfill}
+\end{tcolorbox}
+
+\begin{exercice}{Exercice 1 : Reconnaître et déterminer une application affine \quad (5 points)}
+\begin{enumerate}
+\item Parmi ces applications, lesquelles sont affines ? Donne alors $a$ et $b$.~\hfill\mbox{\small\textbf{(2 pts)}}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$f(x) = 5 - 2x$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$g(x) = x^2 - 3$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$h(x) = \frac{x + 4}{2}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$k(x) = \sqrt{3}$
+\end{minipage}\par\smallskip
+
+\item $p$ est une application affine telle que $p(-1) = -5$ et $p(2) = 4$. Détermine $p(x)$.~\hfill\mbox{\small\textbf{(2 pts)}}
+\item $q$ est une application linéaire telle que $q(4) = -2$. Détermine $q(x)$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Étude d'une application affine \quad (6 points)}
+Soit $f(x) = -2x + 3$.
+\begin{enumerate}
+\item Calcule les images de $-1$ ; $0$ et $\sqrt{2}$.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Calcule les antécédents de $7$ et de $0$.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Dresse un tableau de valeurs de $f$ pour les entiers de $-1$ à $2$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Représente $f$ dans un repère orthonormal.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Quel est le sens de variation de $f$ ? Justifie.~\hfill\mbox{\small\textbf{(0,5 pt)}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 3 : Application affine par intervalles \quad (5 points)}
+Soit $g(x) = |x - 1| + 2$.
+\begin{enumerate}
+\item Écris $g(x)$ sans barres de valeur absolue si $x \ge 1$, puis si $x \le 1$.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Dresse un tableau de valeurs pour $x$ égal à $-2$ ; $0$ ; $1$ et $3$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Représente $g$ dans un repère orthonormal.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Lis sur le graphique les antécédents de $4$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Louer un groupe électrogène \quad (4 points)}
+Pour louer un groupe électrogène, Modou demande un forfait de $3\,000$~F, plus $500$~F par heure. On note $p(x)$ le prix, en francs, pour $x$ heures.
+\begin{enumerate}
+\item Exprime $p(x)$. Quelle est la nature de $p$ ?~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Calcule le prix pour $6$ heures. Combien d'heures de location a-t-on pour $8\,000$~F ?~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Ousmane demande $800$~F par heure, sans forfait. À partir de combien d'heures Modou est-il moins cher ?~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\end{enumerate}
+\end{exercice}
+
+\end{document}

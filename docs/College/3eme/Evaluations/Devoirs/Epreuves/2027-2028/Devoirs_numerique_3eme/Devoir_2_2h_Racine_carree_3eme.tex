@@ -1,0 +1,218 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myblue}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Devoir 2}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=2em
+\begin{document}
+\noindent\textbf{Lycée Dindéfélo} \hfill \textbf{Année scolaire :} 2026 -- 2027\\
+\textbf{Classe :} 3\ieme{} \hfill \textbf{Prof :} M. BA\par\vspace{2mm}
+\begin{tcolorbox}[enhanced,colback=myblue!5!white,colframe=myblue,arc=2mm,boxrule=1pt,top=2mm,bottom=2mm]
+\centering
+{\Large\bfseries\color{myblue} Devoir surveillé n\textsuperscript{o}~2}\\[1.5mm]
+{\large Racine carrée}\\[2mm]
+\normalsize\textbf{Durée :} 2 heures \hfill \textbf{Note :} \makebox[1cm]{\dotfill} / 20 \hfill \textbf{Date :} \makebox[3cm]{\dotfill}
+\end{tcolorbox}
+
+\begin{exercice}{Exercice 1 : Vrai ou faux \quad (4 points)}
+Réponds par vrai ou faux et justifie chaque réponse.~\hfill\mbox{\small\textbf{(4 pts)}}
+\begin{enumerate}[label=\alph*)]
+\item Si $a \ge 0$, $\sqrt{a}$ est le nombre positif ou nul dont le carré est $a$.
+\item $\sqrt{9 + 16} = \sqrt{9} + \sqrt{16}$
+\item $(-\sqrt{3})^2 = -3$
+\item $\sqrt{(-5)^2} = 5$
+\item $\sqrt{2} \in \R$, mais $\sqrt{2} \notin \mathbb{Q}$.
+\item Pour tous réels $a$ et $b$, $|a + b| = |a| + |b|$.
+\item Pour tous réels $a$ et $b$, $|a \times b| = |a| \times |b|$.
+\item $\sqrt{50} = 2\sqrt{5}$
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Calculs sur les radicaux \quad (6 points)}
+Calcule et simplifie :
+\begin{enumerate}
+\item $A = \sqrt{98} - 3\sqrt{8} + \sqrt{50}$~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item $B = (\sqrt{6} + \sqrt{2})(\sqrt{6} - \sqrt{2})$~\hfill\mbox{\small\textbf{(1 pt)}}
+\item $C = (3 + \sqrt{5})^2$~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Déduis-en une écriture simple de $\sqrt{14 + 6\sqrt{5}}$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Écris $D = \frac{\sqrt{5} + 1}{\sqrt{5} - 1}$ sans radical au dénominateur.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 3 : Comparaison et valeur absolue \quad (5 points)}
+On donne $a = 2\sqrt{3}$ et $b = \sqrt{13}$.
+\begin{enumerate}
+\item Compare $a$ et $b$ sans calculatrice.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Compare $-a$ et $-b$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Écris $|a - b|$ sans barres de valeur absolue.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Écris $\sqrt{(1 - \sqrt{2})^2}$ sans le grand radical.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item On donne $M = |x - 2|$. Écris $M$ sans barres pour $x = \sqrt{3}$, puis pour $x = \sqrt{5}$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Triangle rectangle \quad (5 points)}
+$ABC$ est un triangle rectangle en $A$, avec $AB = \sqrt{18}$ cm et $AC = \sqrt{32}$ cm.
+\begin{enumerate}
+\item Écris $AB$ et $AC$ sous la forme $a\sqrt{2}$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Calcule la valeur exacte de $BC$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Calcule la valeur exacte du périmètre et de l'aire du triangle.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item On donne $1{,}414 < \sqrt{2} < 1{,}415$. Encadre le périmètre, puis donne sa valeur approchée à $0{,}1$ cm près par défaut.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Calcule $E = x^2 - x\sqrt{2}$ pour $x = 3\sqrt{2}$.~\hfill\mbox{\small\textbf{(0,5 pt)}}
+\end{enumerate}
+\end{exercice}
+
+\end{document}
