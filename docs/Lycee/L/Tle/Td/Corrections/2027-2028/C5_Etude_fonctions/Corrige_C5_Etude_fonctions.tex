@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé de la série n\textsuperscript{o}~5 : Étude de fonctions}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item \( f(-x)=x^4-3x^2=f(x) \) : \( f \) est paire. \( (Oy) \) est un axe de symétrie de la courbe.
+\item \( f(-x)=-x^3-x=-f(x) \) : \( f \) est impaire. \( O \) est un centre de symétrie de la courbe.
+\item \( f(1)=2 \) et \( f(-1)=0 \) : \( f \) n'est ni paire ni impaire.
+\item \( D_f=\R\setminus\{0\} \) et \( f(-x)=\frac{x^2+1}{-x}=-f(x) \) : \( f \) est impaire. \( O \) est un centre
+de symétrie de la courbe.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( a=-2 \), donc \( 2a-x=-4-x \), et \( D_f=\R \).
+\al{f(-4-x)&=(-4-x)^2+4(-4-x)-1\\&=16+8x+x^2-16-4x-1\\&=x^2+4x-1\\&=f(x)}
+La droite \( x=-2 \) est un axe de symétrie.
+\item \( x^2-6x+10 \) a pour discriminant \( -4<0 \), donc \( D_f=\R \). \( a=3 \) et \( 2a-x=6-x \).
+\al{(6-x)^2-6(6-x)+10&=36-12x+x^2-36+6x+10\\&=x^2-6x+10}
+Donc \( f(6-x)=f(x) \) : la droite \( x=3 \) est un axe de symétrie.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( a=1 \), \( b=3 \), \( 2a-x=2-x \). Si \( x\neq1 \), alors \( 2-x\neq1 \).
+\[\begin{aligned}f(2-x)&=\frac{3(2-x)-2}{(2-x)-1}\\&=\frac{4-3x}{1-x}\\&=\frac{3x-4}{x-1}\end{aligned}\qquad\qquad
+\begin{aligned}f(2-x)+f(x)&=\frac{3x-4+3x-2}{x-1}\\&=\frac{6(x-1)}{x-1}\\&=6\end{aligned}\]
+\( 2b=6 \) : \( I(1\,;3) \) est un centre de symétrie.
+\item \( a=-1 \), \( b=1 \), \( 2a-x=-2-x \), et \( D_f=\R \).
+\al{f(-2-x)&=(-2-x)^3+3(-2-x)^2-1\\&=-x^3-6x^2-12x-8+12+12x+3x^2-1\\&=-x^3-3x^2+3}
+\( f(-2-x)+f(x)=-x^3-3x^2+3+x^3+3x^2-1=2=2b \) : \( I(-1\,;1) \) est un centre de symétrie.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item En \( -1 \), le numérateur tend vers \( -7\neq0 \) : \( x=-1 \) est asymptote verticale. À l'infini, la
+limite est 2 : \( y=2 \) est asymptote horizontale.
+\item \( x^2-9=0 \) donne \( x=\pm3 \), et le numérateur y vaut 10 : \( x=-3 \) et \( x=3 \) sont asymptotes
+verticales. À l'infini, la limite est 1 : \( y=1 \) est asymptote horizontale.
+\item \( x=2 \) est asymptote verticale et \( y=0 \) est asymptote horizontale.
+\end{enumerate}
+\cor{}On divise le numérateur par le dénominateur.
+\begin{enumerate}
+\item \( f(x)=x+2+\frac{3}{x+1} \). Asymptote : \( y=x+2 \). La courbe est au-dessus si \( x>-1 \), au-dessous
+si \( x<-1 \).
+\item \( f(x)=3x+1+\frac{3}{x-2} \). Asymptote : \( y=3x+1 \). La courbe est au-dessus si \( x>2 \), au-dessous si
+\( x<2 \).
+\item \( f(x)=\frac x2-\frac{1}{2x} \). Asymptote : \( y=\frac x2 \). La courbe est au-dessous si \( x>0 \),
+au-dessus si \( x<0 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( D_f=\oo{\minf}{1}\cup\oo{1}{\pinf} \). \( \limi{x\to\minf}f(x)=\minf \) ;
+\( \limi{x\to1^-}f(x)=\minf \) ; \( \limi{x\to1^+}f(x)=\pinf \) ; \( \limi{x\to\pinf}f(x)=\pinf \).
+\item Les asymptotes sont \( x=1 \) et \( y=x-1 \). Le centre de symétrie est \( (1\,;0) \), leur point
+d'intersection.
+\item Les extrémums sont \( f(0)=-2 \) et \( f(2)=2 \).
+\tabv{$-\infty$,$0$,$1$,$2$,$+\infty$}{,+,z,-,d,-,z,+,}{-/$-\infty$,+/$-2$,-D+/$-\infty$/$+\infty$,-/$2$,+/$+\infty$}
+\item \( f(x)=3 \) a deux solutions ; \( f(x)=2 \) a une solution (\( x=2 \)) ; \( f(x)=1 \) n'a pas de solution.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( \limi{x\to\minf}f(x)=\limi{x\to\minf}x^3=\minf \) et \( \limi{x\to\pinf}f(x)=\pinf \).
+\item \( f'(x)=3x^2-12x+9=3(x-1)(x-3) \) ; \( f(1)=3 \) et \( f(3)=-1 \).
+\tabv{$-\infty$,$1$,$3$,$+\infty$}{,+,z,-,z,+,}{-/$-\infty$,+/$3$,-/$-1$,+/$+\infty$}
+\item \( f(0)=-1 \) ; \( f(2)=1 \) ; \( f(4)=3 \).
+\begin{graphe}{-1.5}{5.5}{-2.6}{4.6}
+\addplot[courbe,domain=-0.2:4.3]{x^3-6*x^2+9*x-1};
+\addplot[tgte] coordinates {(0.4,3)(1.6,3)};\addplot[tgte] coordinates {(2.4,-1)(3.6,-1)};
+\pt{0,-1}{left}{}\pt{1,3}{above}{}\pt{2,1}{right}{}\pt{3,-1}{below}{}\pt{4,3}{right}{}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( D_f=\R\setminus\{-1\} \). À l'infini, la limite est 2. En \( -1 \), le numérateur tend vers \( -6<0 \) :
+\( \limi{x\to-1^-}f(x)=\pinf \) et \( \limi{x\to-1^+}f(x)=\minf \). Asymptotes : \( x=-1 \) et \( y=2 \).
+\item \( f'(x)=\frac{2(x+1)-(2x-4)}{(x+1)^2}=\frac{6}{(x+1)^2}>0 \).
+\tabv{$-\infty$,$-1$,$+\infty$}{,+,d,+,}{-/$2$,+D-/$+\infty$/$-\infty$,+/$2$}
+\item \( 2a-x=-2-x \) :
+\[\begin{aligned}f(-2-x)&=\frac{2(-2-x)-4}{(-2-x)+1}\\&=\frac{-2x-8}{-x-1}\\&=\frac{2x+8}{x+1}\end{aligned}\qquad\qquad
+\begin{aligned}f(-2-x)+f(x)&=\frac{2x+8+2x-4}{x+1}\\&=\frac{4(x+1)}{x+1}\\&=4\end{aligned}\]
+\( 2b=4 \) : \( I(-1\,;2) \) est un centre de symétrie.
+\item \( f(0)=-4 \) et \( f(x)=0\Leftrightarrow x=2 \) : points \( (0\,;-4) \) et \( (2\,;0) \).
+\begin{graphe}[x=0.55cm,y=0.55cm]{-7.5}{6.5}{-5.8}{9}
+\addplot[courbe,domain=-7.4:-1.87]{(2*x-4)/(x+1)};\addplot[courbe,domain=-0.2:6.4]{(2*x-4)/(x+1)};
+\addplot[asym] coordinates {(-1,-5.8)(-1,9)};\addplot[asym] coordinates {(-7.5,2)(6.5,2)};
+\pt{0,-4}{right}{}\pt{2,0}{below right}{}\pt{-1,2}{above right}{$I$}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item On part du résultat :
+\al{x-2+\frac{1}{x-1}&=\frac{(x-2)(x-1)+1}{x-1}\\&=\frac{x^2-3x+3}{x-1}\\&=f(x)}
+\item \( \limi{x\to\minf}f(x)=\minf \) et \( \limi{x\to\pinf}f(x)=\pinf \). En 1, le numérateur tend vers 1 :
+\( \limi{x\to1^-}f(x)=\minf \) et \( \limi{x\to1^+}f(x)=\pinf \). Comme \( \frac{1}{x-1} \) tend vers 0 à
+l'infini, les asymptotes sont \( x=1 \) et \( y=x-2 \).
+\item On dérive l'écriture du 1 ; \( f(0)=-3 \) et \( f(2)=1 \).
+\al{f'(x)&=1-\frac{1}{(x-1)^2}\\&=\frac{(x-1)^2-1}{(x-1)^2}\\&=\frac{x(x-2)}{(x-1)^2}}
+\tabv{$-\infty$,$0$,$1$,$2$,$+\infty$}{,+,z,-,d,-,z,+,}{-/$-\infty$,+/$-3$,-D+/$-\infty$/$+\infty$,-/$1$,+/$+\infty$}
+\item Courbe :
+\begin{graphe}[x=0.62cm,y=0.62cm]{-3.5}{6}{-6}{5}
+\addplot[courbe,domain=-3.4:0.77]{x-2+1/(x-1)};\addplot[courbe,domain=1.17:5.9]{x-2+1/(x-1)};
+\addplot[asym] coordinates {(1,-6)(1,5)};\addplot[asym] coordinates {(-3.5,-5.5)(6,4)};
+\pt{0,-3}{above left}{}\pt{2,1}{below}{}
+\end{graphe}
+\end{enumerate}
+\cor{}\( 3x+9\geq0\Leftrightarrow x\geq-3 \) : \( D_f=\fo{-3}{\pinf} \). \( f(-3)=0 \) et
+\( \limi{x\to\pinf}f(x)=\pinf \). Pour \( x>-3 \), \( f'(x)=\frac{3}{2\sqrt{3x+9}}>0 \).
+\tabv{$-3$,$+\infty$}{d,+,}{-/$0$,+/$+\infty$}
+\( f(0)=3 \) et \( f\left(\frac73\right)=\sqrt{16}=4 \). La demi-tangente en \( (-3\,;0) \) est verticale.
+\begin{graphe}{-4}{6}{-0.8}{5.6}
+\addplot[courbe,domain=0:5.1,variable=\t]({(\t^2-9)/3},{\t});\addplot[tgte] coordinates {(-3,0)(-3,1.4)};
+\pt{-3,0}{below}{}\pt{0,3}{above left}{}\pt{2.333,4}{above left}{}
+\end{graphe}
+\cor
+\begin{enumerate}
+\item Le numérateur tend vers 16 et le dénominateur vers \( 0^+ \) : \( \limi{x\to0^+}C(x)=\pinf \). Si on
+fabrique très peu de paniers, chacun coûte très cher.
+\item \( C(x)=x+\frac{16}{x} \), donc \( C'(x)=1-\frac{16}{x^2}=\frac{x^2-16}{x^2}=\frac{(x-4)(x+4)}{x^2} \).
+Sur \( \of{0}{10} \), le signe est celui de \( x-4 \). \( C(4)=8 \) et \( C(10)=11{,}6 \).
+\tabv[C]{$0$,$4$,$10$}{d,-,z,+,}{D+/$+\infty$,-/$8$,+/${11{,}6}$}
+\item Le coût moyen est le plus bas pour \( x=4 \), soit 40 paniers. Il est alors de 800 F par panier.
+\end{enumerate}
+\cor{}Les deux fonctions tendent vers \( \pinf \). On calcule la limite de \( \frac{f(x)}{x} \).
+\begin{enumerate}
+\item \( \limi{x\to\pinf}\frac{x^2+x}{x}=\limi{x\to\pinf}(x+1)=\pinf \) : branche parabolique de direction
+\( (Oy) \).
+\item Pour \( x>0 \), \( \frac{\sqrt{x+1}}{x}=\sqrt{\frac{x+1}{x^2}} \), qui tend vers 0 : branche parabolique de
+direction \( (Ox) \).
+\end{enumerate}
+
+\end{document}

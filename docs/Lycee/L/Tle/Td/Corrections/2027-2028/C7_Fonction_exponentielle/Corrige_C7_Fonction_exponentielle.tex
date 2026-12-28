@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé de la série n\textsuperscript{o}~7 : Fonction exponentielle népérienne}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item \( e^{\ln4}=4 \) \quad (formule \( e^{\ln X}=X \))
+\item \( \ln(e^{-3})=-3 \) \quad (formule \( \ln(e^Y)=Y \))
+\item \( e^{2\ln5}=e^{\ln(5^2)}=25 \)
+\item \( e^{-\ln2}=\frac{1}{e^{\ln2}}=\frac12 \)
+\item \( \ln(e^2\times e^5)=\ln(e^7)=7 \)
+\item \( e^{1+\ln3}=e^1\times e^{\ln3}=3e \)
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( x=e^4 \)
+\item \( x=\ln7 \)
+\item \( x=e^{-1}=\frac1e \)
+\item \( x=\ln\frac13=-\ln3 \)
+\item Il faut \( x>1 \). \( x-1=e^2 \), donc \( x=1+e^2 \).
+\item \( 2x=\ln5 \), donc \( x=\frac{\ln5}{2} \).
+\end{enumerate}
+\cor
+\[\begin{aligned}A&=e^{x+3-(x-1)}\\&=e^4\end{aligned}\qquad\quad
+\begin{aligned}B&=\frac{e^{6x}}{e^{5x}}\\&=e^x\end{aligned}\qquad\quad
+\begin{aligned}C&=e^{2x}-1-e^{2x}\\&=-1\end{aligned}\qquad\quad
+\begin{aligned}D&=\frac{(e^x-2)(e^x+2)}{e^x-2}\\&=e^x+2\end{aligned}\]
+\cor
+\begin{enumerate}
+\item \( 3x+1=x-5\Leftrightarrow x=-3 \) : \( S=\{-3\} \).
+\item \( x^2-3x=0\Leftrightarrow x(x-3)=0 \) : \( S=\{0\,;3\} \).
+\item \( e^x=5\Leftrightarrow x=\ln5 \) : \( S=\{\ln5\} \).
+\item \( e^x=-3 \) est impossible, car \( e^x>0 \) : \( S=\varnothing \).
+\item On pose \( X=e^x>0 \) : \( X^2-5X+6=0 \), \( X=2 \) ou \( X=3 \). \( S=\{\ln2\,;\ln3\} \).
+\item On pose \( X=e^x>0 \) : \( X^2+2X-3=0 \), \( X=1 \) ou \( X=-3 \). On rejette \( -3 \). \( e^x=1 \) donne
+\( S=\{0\} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( 2x>6\Leftrightarrow x>3 \) : \( S=\oo{3}{\pinf} \).
+\item \( x\leq\ln4 \) : \( S=\of{\minf}{\ln4} \).
+\item \( -x<\ln3\Leftrightarrow x>-\ln3 \) : \( S=\oo{-\ln3}{\pinf} \).
+\item On pose \( X=e^x>0 \) : \( X^2-4X+3<0 \) si \( 1<X<3 \). Donc \( 1<e^x<3 \), soit \( 0<x<\ln3 \) :
+\( S=\oo{0}{\ln3} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( D_f=\R \) et \( f'(x)=4e^{4x-3} \).
+\item \( D_f=\R \) et \( f'(x)=2e^x+(2x+1)e^x=(2x+3)e^x \).
+\item \( D_f=\R \) et \( f'(x)=2x\,e^{x^2} \).
+\item \( D_f=\R \) et \( f'(x)=2xe^{-x}-x^2e^{-x}=x(2-x)e^{-x} \).
+\item \( e^x-1\neq0\Leftrightarrow x\neq0 \) : \( D_f=\R\setminus\{0\} \).
+\al{f'(x)&=\frac{e^x(e^x-1)-(e^x+2)e^x}{(e^x-1)^2}\\&=\frac{-3e^x}{(e^x-1)^2}}
+\item \( e^x+1>0 \) : \( D_f=\R \) et \( f'(x)=\frac{e^x}{e^x+1} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( x^2 \) tend vers \( \pinf \) et \( e^x \) vers 0 : la limite est \( \pinf \).
+\item F.I. \( e^x-5x=x\left(\frac{e^x}{x}-5\right) \) : la limite est \( \pinf \).
+\item \( (x-2)e^x=xe^x-2e^x \) : la limite est 0.
+\item \( \frac{3x+1}{e^x}=3\,\frac{x}{e^x}+\frac{1}{e^x} \) : la limite est 0.
+\item On met \( e^x \) en facteur : \( \frac{2+e^{-x}}{1-3e^{-x}} \). La limite est 2.
+\item \( e^x \) tend vers 0 : la limite est \( \frac{1}{-3}=-\frac13 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( f'(x)=e^x>0 \).
+\tabv{$-\infty$,$+\infty$}{,+,}{-/$0$,+/$+\infty$}
+\item En 0 : \( f(0)=1 \) et \( f'(0)=1 \), donc \( y=x+1 \). En 1 : \( f(1)=e \) et \( f'(1)=e \), donc
+\( y=e(x-1)+e=ex \).
+\item On prend le symétrique par rapport à la droite \( y=x \).
+\begin{graphe}[x=0.62cm,y=0.62cm]{-4.3}{5.6}{-3.4}{5.6}
+\addplot[courbe,domain=-4.2:1.72]{exp(x)};\addplot[gray,very thick,domain=-3.4:1.7,variable=\t]({exp(\t)},{\t});
+\addplot[asym] coordinates {(-3.3,-3.3)(5.4,5.4)};\addplot[tgte] coordinates {(-2.2,-1.2)(2,3)};
+\pt{0,1}{above left}{}\pt{1,2.718}{left}{}
+\node[myblue,font=\small] at (axis cs:2.7,5) {$y=e^x$};\node[gray,font=\small] at (axis cs:4.6,0.7) {$y=\ln x$};
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item En \( \minf \), \( f(x)=xe^x-2e^x \) tend vers 0 : \( y=0 \) est asymptote. En \( \pinf \), la limite est
+\( \pinf \).
+\item \( f'(x)=e^x+(x-2)e^x=(x-1)e^x \), du signe de \( x-1 \). \( f(1)=-e\approx-2{,}72 \).
+\tabv{$-\infty$,$1$,$+\infty$}{,-,z,+,}{+/$0$,-/$-e$,+/$+\infty$}
+\item \( f(x)=0\Leftrightarrow x=2 \) et \( f(0)=-2 \) : points \( (2\,;0) \) et \( (0\,;-2) \).
+\begin{graphe}[x=0.8cm,y=0.7cm]{-5}{3.6}{-3.7}{3.5}
+\addplot[courbe,domain=-4.9:2.3]{(x-2)*exp(x)};\addplot[tgte] coordinates {(0.3,-2.718)(1.7,-2.718)};
+\pt{1,-2.718}{below}{}\pt{0,-2}{left}{}\pt{2,0}{below right}{}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item En \( \minf \), \( f(x)=(x+1)e^{-x} \) : la limite est \( \minf \). En \( \pinf \),
+\( f(x)=\frac{x}{e^x}+\frac{1}{e^x} \) : la limite est 0, donc \( y=0 \) est asymptote.
+\item On dérive un quotient ; \( f(0)=1 \).
+\al{f'(x)&=\frac{e^x-(x+1)e^x}{(e^x)^2}\\&=\frac{-x}{e^x}}
+\tabv{$-\infty$,$0$,$+\infty$}{,+,z,-,}{-/$-\infty$,+/$1$,-/$0$}
+\item \( f(x)=0\Leftrightarrow x=-1 \) et \( f(0)=1 \) : points \( (-1\,;0) \) et \( (0\,;1) \).
+\begin{graphe}[x=0.9cm,y=0.9cm]{-2.5}{5.5}{-3}{1.9}
+\addplot[courbe,domain=-1.6:5.3]{(x+1)*exp(-x)};\addplot[tgte] coordinates {(-0.7,1)(0.7,1)};
+\pt{-1,0}{above left}{}\pt{0,1}{above right}{}\pt{1,0.736}{above right}{}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item En \( \minf \), \( e^x \) tend vers 0 et \( -2x \) vers \( \pinf \) : la limite est \( \pinf \). En \( \pinf \),
+\( f(x)=x\left(\frac{e^x}{x}-2\right) \) : la limite est \( \pinf \).
+\item \( f(x)-(-2x)=e^x \), qui tend vers 0 en \( \minf \) : \( y=-2x \) est asymptote oblique en \( \minf \).
+\item \( f'(x)=e^x-2 \), et \( f'(x)>0\Leftrightarrow x>\ln2 \).
+\al{f(\ln2)&=e^{\ln2}-2\ln2\\&=2-2\ln2\approx0{,}61}
+\tabv{$-\infty$,$\ln2$,$+\infty$}{,-,z,+,}{+/$+\infty$,-/$2-2\ln2$,+/$+\infty$}
+\item \( f(0)=1 \) ; \( f(2)\approx3{,}39 \).
+\begin{graphe}[x=0.8cm,y=0.65cm]{-3.5}{3.5}{-1.8}{6.8}
+\addplot[courbe,domain=-3.3:2.4]{exp(x)-2*x};\addplot[asym] coordinates {(-3.3,6.6)(0.8,-1.6)};
+\addplot[tgte] coordinates {(0,0.614)(1.4,0.614)};
+\pt{0.693,0.614}{below right}{}\pt{0,1}{above right}{}\pt{2,3.389}{right}{}
+\node[myred,font=\small] at (axis cs:-2.6,3.2) {$y=-2x$};
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( e^x+1>0 \), donc \( D_f=\R \). En \( \minf \), la limite est 0. En \( \pinf \),
+\( f(x)=\frac{2}{1+e^{-x}} \) tend vers 2. Asymptotes : \( y=0 \) en \( \minf \) et \( y=2 \) en \( \pinf \).
+\item La fonction est strictement croissante :
+\al{f'(x)&=\frac{2e^x(e^x+1)-2e^x\times e^x}{(e^x+1)^2}\\&=\frac{2e^x}{(e^x+1)^2}>0}
+\tabv{$-\infty$,$+\infty$}{,+,}{-/$0$,+/$2$}
+\item On multiplie en haut et en bas par \( e^x \) : \( f(-x)=\frac{2e^{-x}}{e^{-x}+1}=\frac{2}{1+e^x} \).
+\al{f(-x)+f(x)&=\frac{2+2e^x}{1+e^x}\\&=2}
+Le point \( I(0\,;1) \) est un centre de symétrie de la courbe.
+\item \( f(1)\approx1{,}46 \) ; \( f(2)\approx1{,}76 \).
+\begin{graphe}[x=0.9cm,y=1cm]{-5}{5.2}{-0.6}{2.7}
+\addplot[courbe,domain=-4.9:4.9]{2*exp(x)/(exp(x)+1)};\addplot[asym] coordinates {(-5,2)(5,2)};
+\pt{0,1}{above left}{$I$}\pt{1,1.462}{below right}{}\pt{2,1.762}{below right}{}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( T(0)=20+60=80 \) degrés et \( T(10)=20+60e^{-1}\approx42 \) degrés.
+\item \( T'(t)=-6e^{-0{,}1t}<0 \) : \( T \) est strictement décroissante. Le thé refroidit.
+\item \( e^{-0{,}1t} \) tend vers 0, donc \( \limi{t\to\pinf}T(t)=20 \). La température du thé se rapproche de
+20 degrés, la température de la pièce.
+\item On résout \( T(t)=30 \) :
+\al{60e^{-0{,}1t}&=10\\e^{-0{,}1t}&=\frac16\\-0{,}1t&=-\ln6\\t&=10\ln6\approx17{,}9}
+Il faut attendre environ 18 minutes.
+\end{enumerate}
+
+\end{document}

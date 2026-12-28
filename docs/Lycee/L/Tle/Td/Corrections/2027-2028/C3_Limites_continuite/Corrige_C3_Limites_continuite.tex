@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé de la série n\textsuperscript{o}~3 : Limites et continuité}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item Polynôme : \( D_f=\R \).
+\item \( x^2-7x+10=0 \) : \( \Delta=9 \), racines 2 et 5. \( D_f=\R\setminus\{2\,;5\} \).
+\item \( x^2+9>0 \) : le dénominateur ne s'annule pas. \( D_f=\R \).
+\item \( x^2+2x+1=(x+1)^2 \) s'annule en \( -1 \). \( D_f=\R\setminus\{-1\} \).
+\item \( 5x-15\geq0\Leftrightarrow x\geq3 \). \( D_f=\fo{3}{\pinf} \).
+\item \( 8-4x\geq0\Leftrightarrow-4x\geq-8\Leftrightarrow x\leq2 \). \( D_f=\of{\minf}{2} \).
+\end{enumerate}
+\cor{}On remplace \( x \) par sa valeur.
+\begin{multicols}{3}\begin{enumerate}
+\item \( 8-6+1=3 \)
+\item \( \frac{2+3}{1+4}=1 \)
+\item \( \sqrt{16}=4 \)
+\end{enumerate}\end{multicols}
+\cor
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|c|c|c|c|c|}\hline
+limite de \( f \) & 3 & \( \pinf \) & \( \minf \) & \( \pinf \) & 0 \\ \hline
+limite de \( g \) & \( \minf \) & \( \pinf \) & \( \pinf \) & \( -2 \) & \( \pinf \) \\ \hline
+limite de \( f+g \) & \( \minf \) & \( \pinf \) & F.I. & \( \pinf \) & \( \pinf \) \\ \hline
+limite de \( f\times g \) & \( \minf \) & \( \pinf \) & \( \minf \) & \( \minf \) & F.I. \\ \hline
+\end{tabular}\end{center}
+\cor{}On garde le terme de plus haut degré.
+\begin{enumerate}
+\item \( \limi{x\to\pinf}4x^3=\pinf \) \quad et \quad \( \limi{x\to\minf}4x^3=\minf \)
+\item \( \limi{x\to\pinf}(-2x^2)=\minf \) \quad et \quad \( \limi{x\to\minf}(-2x^2)=\minf \)
+\item \( \limi{x\to\pinf}(-x^3)=\minf \) \quad et \quad \( \limi{x\to\minf}(-x^3)=\pinf \)
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( \limi{x\to\pinf}\frac{4x^2}{2x^2}=2 \)
+\item \( \limi{x\to\minf}\frac{5x}{x^2}=\limi{x\to\minf}\frac5x=0 \)
+\item \( \limi{x\to\minf}\frac{x^2}{x}=\limi{x\to\minf}x=\minf \)
+\item \( \limi{x\to\pinf}\frac{-6x}{2x}=-3 \)
+\end{enumerate}
+\cor
+\begin{itemize}
+\item \( \limi{x\to\pinf}(5x-15)=\pinf \), donc \( \limi{x\to\pinf}\sqrt{5x-15}=\pinf \).
+\item \( \limi{x\to\minf}(8-4x)=\pinf \), donc \( \limi{x\to\minf}\sqrt{8-4x}=\pinf \).
+\item \( \limi{x\to-2}\sqrt{8-4x}=\sqrt{16}=4 \).
+\end{itemize}
+\cor
+\begin{enumerate}
+\item Le numérateur tend vers \( 9>0 \). \( x-4<0 \) à gauche et \( x-4>0 \) à droite. Donc
+\( \limi{x\to4^-}f(x)=\minf \) et \( \limi{x\to4^+}f(x)=\pinf \).
+\item Le numérateur tend vers \( -7<0 \). \( x+2<0 \) à gauche et \( x+2>0 \) à droite. Donc
+\( \limi{x\to-2^-}f(x)=\pinf \) et \( \limi{x\to-2^+}f(x)=\minf \).
+\item Le numérateur tend vers \( 5>0 \). \( x^2-4 \) est négatif entre \( -2 \) et 2, positif après 2. Donc
+\( \limi{x\to2^-}f(x)=\minf \) et \( \limi{x\to2^+}f(x)=\pinf \).
+\end{enumerate}
+\cor{}On factorise, puis on simplifie.
+\[\begin{aligned}\limi{x\to4}\frac{(x-4)(x+4)}{x-4}&=\limi{x\to4}(x+4)\\&=8\end{aligned}\qquad
+\begin{aligned}\limi{x\to1}\frac{(x-1)(x-3)}{(x-1)(x+1)}&=\limi{x\to1}\frac{x-3}{x+1}\\&=-1\end{aligned}\qquad
+\begin{aligned}\limi{x\to2}\frac{(x-2)(x+3)}{x-2}&=\limi{x\to2}(x+3)\\&=5\end{aligned}\]
+\cor
+\begin{enumerate}
+\item \( f \) est un polynôme, donc \( f \) est continue sur \( \R \).
+\item \( f \) est une fraction rationnelle. \( x^2+x-12=0 \) : \( \Delta=49 \), racines \( -4 \) et 3. Donc \( f \)
+est continue sur \( \oo{\minf}{-4} \), sur \( \oo{-4}{3} \) et sur \( \oo{3}{\pinf} \).
+\item \( 2x+7\geq0\Leftrightarrow x\geq-\frac72 \). Donc \( f \) est continue sur \( \fo{-\tfrac72}{\pinf} \).
+\item \( f \) est une fraction rationnelle et \( x^2+1 \) ne s'annule pas, donc \( f \) est continue sur \( \R \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( x^2-1=0 \) donne \( x=1 \) ou \( x=-1 \) : \( D_f=\R\setminus\{-1\,;1\} \).
+\item À l'infini, \( f(x) \) a la même limite que \( \frac{2x^2}{x^2}=2 \). Donc
+\( \limi{x\to\minf}f(x)=\limi{x\to\pinf}f(x)=2 \).
+\item \( x^2-1 \) est positif à l'extérieur des racines \( -1 \) et 1, négatif entre les racines.
+
+En \( -1 \), le numérateur tend vers \( 2+3-2=3>0 \) : \( \limi{x\to-1^-}f(x)=\pinf \) et
+\( \limi{x\to-1^+}f(x)=\minf \).
+
+En 1, le numérateur tend vers \( 2-3-2=-3<0 \) : \( \limi{x\to1^-}f(x)=\pinf \) et
+\( \limi{x\to1^+}f(x)=\minf \).
+\item \( f \) est continue sur \( \oo{\minf}{-1} \), sur \( \oo{-1}{1} \) et sur \( \oo{1}{\pinf} \).
+\item \( 2x^2-3x-2=0 \) : \( \Delta=25 \), racines \( -\frac12 \) et 2, qui sont dans \( D_f \). Donc
+\( S=\left\{-\frac12\,;2\right\} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( \limi{x\to2^-}f(x)=2^2+1=5 \) ; \( \limi{x\to2^+}f(x)=3\times2-1=5 \) ; \( f(2)=5 \). Les trois valeurs
+sont égales : \( f \) est continue en 2.
+\item \( \limi{x\to1^-}g(x)=2+m \) et \( g(1)=\limi{x\to1^+}g(x)=4 \). Il faut \( 2+m=4 \), donc \( m=2 \).
+\item On cherche la limite de \( h \) en \( -5 \) :
+\al{\limi{x\to-5}\frac{(x-5)(x+5)}{x+5}&=\limi{x\to-5}(x-5)\\&=-10}
+La limite est un réel : oui, on peut prolonger \( h \) par continuité, en donnant la valeur \( -10 \) en
+\( -5 \).
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé de la série n\textsuperscript{o}~10 : Statistique : séries à deux variables}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item Voir le graphique de l'exercice 3.
+\item \( \overline x=\frac{25}{5}=5 \) et \( \overline y=\frac{45}{5}=9 \), donc \( G(5\,;9) \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Tableau des calculs :
+\begin{center}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|c|c|c|}\hline
+&\( x_i \)&\( y_i \)&\( x_i^2 \)&\( y_i^2 \)&\( x_iy_i \)\\\hline
+&2&5&4&25&10\\\hline&3&7&9&49&21\\\hline&5&8&25&64&40\\\hline&6&11&36&121&66\\\hline&9&14&81&196&126\\\hline
+\textbf{Somme}&\textbf{25}&\textbf{45}&\textbf{155}&\textbf{455}&\textbf{263}\\\hline\end{tabular}\end{center}
+\item On applique les formules :
+\[\begin{aligned}V(X)&=\frac{155}{5}-5^2\\&=6\end{aligned}\qquad\quad
+\begin{aligned}V(Y)&=\frac{455}{5}-9^2\\&=10\end{aligned}\qquad\quad
+\begin{aligned}\mathrm{Cov}(X,Y)&=\frac{263}{5}-5\times9\\&=7{,}6\end{aligned}\]
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item On calcule \( a \), puis \( b \) :
+\[\begin{aligned}a&=\frac{7{,}6}{6}\\&\approx1{,}27\end{aligned}\qquad\qquad
+\begin{aligned}b&=9-\frac{7{,}6}{6}\times5\\&\approx2{,}67\end{aligned}\]
+L'équation est \( y=1{,}27x+2{,}67 \).
+\item La droite passe par \( G(5\,;9) \) et par \( (0\,;2{,}67) \).
+\begin{center}\begin{tikzpicture}\begin{axis}[nuage,width=9cm,height=5.6cm,xmin=0,xmax=10.5,ymin=0,ymax=17,
+xtick distance=1,ytick distance=2,xlabel={$x$},ylabel={$y$}]
+\addplot[droite,domain=0:10.3]{1.2667*x+2.6667};
+\addplot[points] coordinates {(2,5)(3,7)(5,8)(6,11)(9,14)};
+\addplot[only marks,mark=square*,mark size=2.6pt,myred] coordinates {(5,9)};
+\node[myred,above left] at (axis cs:5,9) {$G$};
+\end{axis}\end{tikzpicture}\end{center}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( a=\frac{-10{,}8}{9}=-1{,}2 \) et \( b=30-(-1{,}2)\times12=44{,}4 \). L'équation est \( y=-1{,}2x+44{,}4 \).
+\item On calcule \( r \) :
+\al{r&=\frac{-10{,}8}{\sqrt{9\times16}}\\&=\frac{-10{,}8}{12}\\&=-0{,}9}
+\( |r|=0{,}9\geq0{,}87 \) : la corrélation est forte. \( r<0 \) : \( X \) et \( Y \) varient en sens contraire.
+\end{enumerate}
+\cor
+\begin{itemize}
+\item \textbf{Nuage 1 :} \( r=0{,}02 \). Les points sont dispersés, sans alignement.
+\item \textbf{Nuage 2 :} \( r=0{,}98 \). Les points sont presque alignés et ils montent.
+\item \textbf{Nuage 3 :} \( r=-0{,}95 \). Les points sont presque alignés et ils descendent.
+\end{itemize}
+\cor
+\begin{enumerate}
+\item \( r=\frac{7{,}6}{\sqrt{6\times10}}\approx0{,}98 \). La corrélation est forte, et \( X \) et \( Y \) varient dans le
+même sens.
+\item La droite passe par \( G \), donc \( \overline y=1{,}5\times6+4=13 \). De plus
+\( a=\frac{\mathrm{Cov}(X,Y)}{V(X)} \), donc \( \mathrm{Cov}(X,Y)=1{,}5\times4=6 \).
+\al{r&=\frac{6}{\sqrt{4\times10}}\\&\approx0{,}95}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Oui : \( r=0{,}96\geq0{,}87 \), la corrélation est forte.
+\item \( y=1{,}8\times10+4{,}5=22{,}5 \). Un agneau de 10 semaines pèse environ 22,5 kg.
+\item On résout \( y=18 \) :
+\al{1{,}8x+4{,}5&=18\\1{,}8x&=13{,}5\\x&=7{,}5}
+Il pèse environ 18 kg à 7 semaines et demie.
+\item Les données vont de 1 à 12 semaines. Deux ans, c'est 104 semaines : la formule donnerait environ 192 kg, ce
+qui n'est pas réaliste. L'animal ne grossit pas toujours au même rythme.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( \overline x=3 \) ; \( \overline y=\frac{150}{5}=30 \) ; \( \sum x_i^2=55 \) ; \( \sum y_i^2=4\,762 \) ;
+\( \sum x_iy_i=399 \).
+\[\begin{aligned}V(X)&=\frac{55}{5}-3^2\\&=2\end{aligned}\qquad\quad
+\begin{aligned}V(Y)&=\frac{4\,762}{5}-30^2\\&=52{,}4\end{aligned}\qquad\quad
+\begin{aligned}\mathrm{Cov}(X,Y)&=\frac{399}{5}-3\times30\\&=-10{,}2\end{aligned}\]
+\item \( r=\frac{-10{,}2}{\sqrt{2\times52{,}4}}\approx-0{,}996 \). La corrélation est très forte, et le prix diminue
+quand l'âge augmente.
+\item \( a=\frac{-10{,}2}{2}=-5{,}1 \) et \( b=30+5{,}1\times3=45{,}3 \). L'équation est \( y=-5{,}1x+45{,}3 \).
+\item \( y=-5{,}1\times6+45{,}3=14{,}7 \). On peut prévoir environ 147\,000 F.
+\item \( y=-5{,}1\times10+45{,}3=-5{,}7 \). Un prix négatif est impossible : 10 ans est trop loin des données, la
+droite n'est plus valable.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( \overline x=\frac{21}{6}=3{,}5 \) et \( \overline y=\frac{108}{6}=18 \), donc \( G(3{,}5\,;18) \). Le graphique
+est à la question 3.
+\item \( \sum x_i^2=91 \) ; \( \sum y_i^2=2\,028 \) ; \( \sum x_iy_i=416 \).
+\[\begin{aligned}V(X)&=\frac{91}{6}-3{,}5^2\\&\approx2{,}917\end{aligned}\qquad
+\begin{aligned}V(Y)&=\frac{2\,028}{6}-18^2\\&=14\end{aligned}\qquad
+\begin{aligned}\mathrm{Cov}(X,Y)&=\frac{416}{6}-3{,}5\times18\\&\approx6{,}333\end{aligned}\]
+\( r=\frac{6{,}333}{\sqrt{2{,}917\times14}}\approx0{,}99 \). La corrélation est très forte : un ajustement par une
+droite est justifié.
+\item \( a=\frac{6{,}333}{2{,}917}\approx2{,}17 \) et \( b=18-\frac{6{,}333}{2{,}917}\times3{,}5\approx10{,}40 \). L'équation
+est \( y=2{,}17x+10{,}40 \).
+\begin{center}\begin{tikzpicture}\begin{axis}[nuage,width=9cm,height=5.6cm,xmin=0,xmax=9.8,ymin=0,ymax=33,
+xtick distance=1,ytick distance=5,xlabel={rang de l'année},ylabel={production (t)}]
+\addplot[droite,domain=0:9.6]{2.1714*x+10.4};
+\addplot[points] coordinates {(1,12)(2,15)(3,17)(4,20)(5,21)(6,23)};
+\addplot[only marks,mark=square*,mark size=2.6pt,myred] coordinates {(3.5,18)};
+\node[myred,below right] at (axis cs:3.5,18) {$G$};
+\end{axis}\end{tikzpicture}\end{center}
+\item 2028 a le rang \( 2028-2019=9 \) : \( y=2{,}17\times9+10{,}40\approx29{,}9 \). On peut prévoir environ
+30 tonnes.
+\end{enumerate}
+\cor{}\( \overline x=3 \) ; \( \overline y=9 \) ; \( \sum x_i^2=55 \) ; \( \sum y_i^2=447 \) ; \( \sum x_iy_i=136 \).
+\[\begin{aligned}V(X)&=\frac{55}{5}-3^2\\&=2\end{aligned}\qquad
+\begin{aligned}V(Y)&=\frac{447}{5}-9^2\\&=8{,}4\end{aligned}\qquad
+\begin{aligned}\mathrm{Cov}(X,Y)&=\frac{136}{5}-3\times9\\&=0{,}2\end{aligned}\qquad
+\begin{aligned}r&=\frac{0{,}2}{\sqrt{2\times8{,}4}}\\&\approx0{,}05\end{aligned}\]
+\( r \) est proche de 0 : la corrélation est très faible. On ne peut pas prévoir le nombre de buts du joueur
+numéro 6. C'est logique : le numéro du maillot n'a pas de lien avec les buts marqués.
+
+\end{document}

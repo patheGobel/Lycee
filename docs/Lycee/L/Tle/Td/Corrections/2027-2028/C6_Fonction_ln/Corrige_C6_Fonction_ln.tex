@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé de la série n\textsuperscript{o}~6 : Fonction logarithme népérien}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item \( \ln10=\ln(2\times5)=\ln2+\ln5 \)
+\item \( \ln40=\ln(2^3\times5)=3\ln2+\ln5 \)
+\item \( \ln\frac{8}{25}=\ln(2^3)-\ln(5^2)=3\ln2-2\ln5 \)
+\item \( \ln\sqrt{20}=\frac12\ln(2^2\times5)=\ln2+\frac12\ln5 \)
+\end{enumerate}
+\cor
+\[\begin{aligned}A&=4-(-\ln e)\\&=4+1\\&=5\end{aligned}\qquad\qquad
+\begin{aligned}B&=\ln9+\ln4-\ln6\\&=\ln\frac{36}{6}\\&=\ln6\end{aligned}\qquad\qquad
+\begin{aligned}C&=\frac12\ln e+2\\&=\frac12+2\\&=\frac52\end{aligned}\]
+\cor
+\begin{enumerate}
+\item \( D=\oo{0}{\pinf} \). \( x=e^2 \) : \( S=\{e^2\} \).
+\item \( D=\oo{\tfrac23}{\pinf} \). \( 3x-2=1\Leftrightarrow x=1 \), et \( 1\in D \) : \( S=\{1\} \).
+\item Il faut \( x>-4 \) et \( x>\frac12 \) : \( D=\oo{\tfrac12}{\pinf} \).
+\( x+4=2x-1\Leftrightarrow x=5 \), et \( 5\in D \) : \( S=\{5\} \).
+\item Il faut \( x>-1 \) et \( x>-\frac52 \) : \( D=\oo{-1}{\pinf} \).
+\( x+1=2x+5\Leftrightarrow x=-4 \), mais \( -4\notin D \) : \( S=\varnothing \).
+\item Il faut \( x>0 \) et \( x>2 \) : \( D=\oo{2}{\pinf} \).
+\al{\ln x+\ln(x-2)=\ln3&\Leftrightarrow\ln\big(x(x-2)\big)=\ln3\\&\Leftrightarrow x^2-2x-3=0\\
+&\Leftrightarrow x=-1\ \text{ ou }\ x=3}
+Seul 3 est dans \( D \) : \( S=\{3\} \).
+\item \( D=\oo{0}{\pinf} \). On pose \( X=\ln x \) : \( X^2-X-6=0 \), \( \Delta=25 \), \( X=-2 \) ou \( X=3 \). Donc
+\( S=\{e^{-2}\,;e^3\} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( D=\oo{0}{\pinf} \). \( \ln x\geq\ln e\Leftrightarrow x\geq e \) : \( S=\fo{e}{\pinf} \).
+\item \( D=\oo{2}{\pinf} \). \( 2x-4<6\Leftrightarrow x<5 \) : \( S=\oo{2}{5} \).
+\item \( D=\oo{3}{\pinf} \). \( x-3\leq1\Leftrightarrow x\leq4 \) : \( S=\of{3}{4} \).
+\item \( D=\oo{0}{\pinf} \). On pose \( X=\ln x \) : \( X^2-4\leq0\Leftrightarrow-2\leq X\leq2 \). Donc
+\( e^{-2}\leq x\leq e^2 \) : \( S=[e^{-2}\,;e^2] \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( 5-2x>0 \) : \( D_f=\oo{\minf}{\tfrac52} \) et \( f'(x)=\frac{-2}{5-2x} \).
+\item \( x^2+1>0 \) pour tout \( x \) : \( D_f=\R \) et \( f'(x)=\frac{2x}{x^2+1} \).
+\item Racines de \( x^2-4x+3 \) : 1 et 3. \( D_f=\oo{\minf}{1}\cup\oo{3}{\pinf} \) et
+\( f'(x)=\frac{2x-4}{x^2-4x+3} \).
+\item \( \frac{x+3}{x-2} \) a le signe de \( (x+3)(x-2) \) : \( D_f=\oo{\minf}{-3}\cup\oo{2}{\pinf} \).
+Avec \( u(x)=\frac{x+3}{x-2} \) et \( u'(x)=\frac{-5}{(x-2)^2} \) :
+\al{f'(x)&=\frac{-5}{(x-2)^2}\times\frac{x-2}{x+3}\\&=\frac{-5}{(x-2)(x+3)}}
+\item \( D_f=\oo{0}{\pinf} \) et \( f'(x)=2x-\frac3x \).
+\item \( D_f=\R\setminus\{-1\} \) et \( f'(x)=\frac{1}{x+1} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( x \) tend vers 0 et \( \ln x \) vers \( \minf \) : la limite est \( \minf \).
+\item F.I. \( 3x-2\ln x=x\left(3-2\,\frac{\ln x}{x}\right) \), et la parenthèse tend vers 3 : la limite est
+\( \pinf \).
+\item \( x^2\ln x \) tend vers 0 : la limite est 4.
+\item \( \frac{\ln x}{x} \) tend vers 0 : la limite est \( -2 \).
+\item \( \frac{2x+1}{x-1} \) tend vers 2 : la limite est \( \ln2 \).
+\item \( \ln x \) tend vers \( \minf \) et \( \frac1x \) vers \( \pinf \) : la limite est \( \minf \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( (\ln x)'=\frac1x>0 \) sur \( \oo{0}{\pinf} \).
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.6]{$x$/.7,$(\ln x)'$/.7,$\ln x$/1.5}{$0$,$1$,$+\infty$}
+\tkzTabLine{d,+,t,+,}
+\tkzTabVar{D-/$-\infty$,R/,+/$+\infty$}
+\tkzTabIma{1}{3}{2}{$0$}
+\end{tikzpicture}\end{center}
+\item La courbe \( (C) \) de \( \ln \) est en gris.
+\begin{itemize}
+\item \( |\ln x| \) : on garde la partie de \( (C) \) au-dessus de \( (Ox) \) et on prend le symétrique de
+l'autre partie par rapport à \( (Ox) \).
+\item \( \ln|x| \) : la fonction est paire. On garde \( (C) \) et on ajoute son symétrique par rapport à
+\( (Oy) \).
+\item \( \ln(x^2)=2\ln|x| \) : on multiplie par 2 les ordonnées de la courbe de \( \ln|x| \).
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}\begin{axis}[repere,x=0.62cm,y=0.62cm,xmin=-0.7,xmax=6,ymin=-3,ymax=3.4,title={\small$y=|\ln x|$}]
+\addplot[gray,thick,domain=-3:0,variable=\t]({exp(\t)},{\t});
+\addplot[courbe,domain=-3.2:0,variable=\t]({exp(\t)},{-\t});\addplot[courbe,domain=0:1.76,variable=\t]({exp(\t)},{\t});
+\end{axis}\end{tikzpicture}\quad
+\begin{tikzpicture}\begin{axis}[repere,x=0.55cm,y=0.62cm,xmin=-4.8,xmax=5,ymin=-3,ymax=3.4,title={\small$y=\ln|x|$}]
+\addplot[courbe,domain=-3:1.6,variable=\t]({exp(\t)},{\t});\addplot[courbe,domain=-3:1.55,variable=\t]({-exp(\t)},{\t});
+\end{axis}\end{tikzpicture}\quad
+\begin{tikzpicture}\begin{axis}[repere,x=0.55cm,y=0.62cm,xmin=-4.8,xmax=5,ymin=-3,ymax=3.4,title={\small$y=\ln(x^2)$}]
+\addplot[gray,thick,domain=-3:1.6,variable=\t]({exp(\t)},{\t});
+\addplot[courbe,domain=-1.5:1.6,variable=\t]({exp(\t)},{2*\t});\addplot[courbe,domain=-1.5:1.55,variable=\t]({-exp(\t)},{2*\t});
+\end{axis}\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( D_f=\oo{0}{\pinf} \). \( 2x \) et \( x\ln x \) tendent vers 0 : \( \limi{x\to0^+}f(x)=0 \).
+\item \( f(x)=2x-x\ln x=x(2-\ln x) \). En \( \pinf \), \( x \) tend vers \( \pinf \) et \( 2-\ln x \) vers
+\( \minf \) : \( \limi{x\to\pinf}f(x)=\minf \).
+\item \( f'(x)=2-\left(\ln x+x\times\frac1x\right)=1-\ln x \). \( f'(x)>0\Leftrightarrow x<e \), et
+\( f(e)=2e-e=e \).
+\tabv{$0$,$e$,$+\infty$}{d,+,z,-,}{D-/$0$,+/$e$,-/$-\infty$}
+\item Comme \( x\neq0 \), \( f(x)=0\Leftrightarrow\ln x=2\Leftrightarrow x=e^2\approx7{,}39 \).
+\begin{graphe}{-0.8}{9.5}{-2}{3.7}
+\addplot[courbe,domain=0.002:9.2]{2*x-x*ln(x)};\addplot[tgte] coordinates {(1.9,2.718)(3.6,2.718)};
+\draw[myblue,fill=white,thick] (axis cs:0,0) circle (2pt);
+\pt{2.718,2.718}{above}{}\pt{7.389,0}{above right}{$e^2$}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item En \( 0^+ \), les deux termes tendent vers 0 : \( \limi{x\to0^+}f(x)=0 \). En \( \pinf \),
+\( f(x)=x^2\left(\ln x-\frac12\right) \) et les deux facteurs tendent vers \( \pinf \) :
+\( \limi{x\to\pinf}f(x)=\pinf \).
+\item \( f'(x)=2x\ln x+x^2\times\frac1x-x=2x\ln x \). Comme \( x>0 \), \( f'(x) \) a le signe de \( \ln x \).
+\( f(1)=-\frac12 \).
+\tabv{$0$,$1$,$+\infty$}{d,-,z,+,}{D+/$0$,-/$-\frac12$,+/$+\infty$}
+\item \( f(x)=0\Leftrightarrow\ln x=\frac12\Leftrightarrow x=\sqrt e\approx1{,}65 \) ; \( f(2)\approx0{,}77 \) ;
+\( f(3)\approx5{,}39 \).
+\begin{graphe}[x=1.1cm,y=0.7cm]{-0.6}{3.8}{-1.3}{6}
+\addplot[courbe,domain=0.002:3]{x^2*ln(x)-x^2/2};\addplot[tgte] coordinates {(0.5,-0.5)(1.5,-0.5)};
+\draw[myblue,fill=white,thick] (axis cs:0,0) circle (2pt);
+\pt{1,-0.5}{below}{}\pt{1.649,0}{below right}{}\pt{2,0.77}{right}{}\pt{3,5.39}{right}{}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( D_f=\oo{0}{\pinf} \). En \( 0^+ \), \( 1+\ln x \) tend vers \( \minf \) et \( \frac1x \) vers \( \pinf \) :
+la limite est \( \minf \). En \( \pinf \), \( f(x)=\frac1x+\frac{\ln x}{x} \) tend vers 0. Les droites
+\( x=0 \) et \( y=0 \) sont asymptotes.
+\item On dérive un quotient ; \( f(1)=1 \).
+\al{f'(x)&=\frac{\frac1x\times x-(1+\ln x)}{x^2}\\&=\frac{-\ln x}{x^2}}
+\tabv{$0$,$1$,$+\infty$}{d,+,z,-,}{D-/$-\infty$,+/$1$,-/$0$}
+\item \( f(x)=0\Leftrightarrow\ln x=-1\Leftrightarrow x=\frac1e\approx0{,}37 \).
+\begin{graphe}[x=0.9cm,y=1.1cm]{-0.7}{8}{-2.3}{1.7}
+\addplot[courbe,domain=-1.7:2.05,variable=\t]({exp(\t)},{(1+\t)*exp(-\t)});\addplot[tgte] coordinates {(0.4,1)(1.6,1)};
+\pt{0.368,0}{below right}{$\frac1e$}\pt{1,1}{above}{}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Il faut \( x>0 \) et \( \ln x\neq0 \), donc \( x\neq1 \). \( \limi{x\to0^+}f(x)=0 \) ;
+\( \limi{x\to1^-}f(x)=\minf \) (car \( \ln x<0 \)) ; \( \limi{x\to1^+}f(x)=\pinf \). En \( \pinf \),
+\( \frac{\ln x}{x} \) tend vers 0 en restant positif, donc \( \limi{x\to\pinf}f(x)=\pinf \).
+\item On dérive un quotient ; \( f(e)=2e\approx5{,}44 \).
+\al{f'(x)&=\frac{2\ln x-2x\times\frac1x}{(\ln x)^2}\\&=\frac{2(\ln x-1)}{(\ln x)^2}}
+\tabv{$0$,$1$,$e$,$+\infty$}{d,-,d,-,z,+,}{D+/$0$,-D+/$-\infty$/$+\infty$,-/$2e$,+/$+\infty$}
+\item L'asymptote verticale est \( x=1 \).
+\begin{graphe}[x=0.7cm,y=0.5cm]{-0.8}{8}{-4.6}{10.5}
+\addplot[courbe,domain=0.0005:0.71]{2*x/ln(x)};\addplot[courbe,domain=1.25:7.8]{2*x/ln(x)};
+\addplot[asym] coordinates {(1,-4.6)(1,10.5)};\addplot[tgte] coordinates {(1.9,5.437)(3.6,5.437)};
+\draw[myblue,fill=white,thick] (axis cs:0,0) circle (2pt);\pt{2.718,5.437}{below}{$(e\,;2e)$}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( f(x)=\ln x(\ln x-2) \). En \( 0^+ \), les deux facteurs tendent vers \( \minf \) ; en \( \pinf \), ils
+tendent vers \( \pinf \). Dans les deux cas, la limite est \( \pinf \).
+\item \( f'(x)=\frac{2\ln x}{x}-\frac2x=\frac{2(\ln x-1)}{x} \), du signe de \( \ln x-1 \). \( f(e)=1-2=-1 \).
+\tabv{$0$,$e$,$+\infty$}{d,-,z,+,}{D+/$+\infty$,-/$-1$,+/$+\infty$}
+\item \( \ln x=0 \) ou \( \ln x=2 \) : \( S=\{1\,;e^2\} \).
+\begin{graphe}{-0.8}{9.5}{-1.7}{4.6}
+\addplot[courbe,domain=-1.3:2.24,variable=\t]({exp(\t)},{\t^2-2*\t});\addplot[tgte] coordinates {(1.9,-1)(3.6,-1)};
+\pt{1,0}{above right}{}\pt{2.718,-1}{below}{}\pt{7.389,0}{below right}{$e^2$}
+\end{graphe}
+\end{enumerate}
+\cor{}\textbf{Ensemble de définition :} les racines de \( x^2-2x-3 \) sont \( -1 \) et 3, donc
+\( D_f=\oo{\minf}{-1}\cup\oo{3}{\pinf} \).
+
+\textbf{Symétrie :} \( 2-x\in D_f \) si \( x\in D_f \), et \( (2-x)^2-2(2-x)-3=x^2-2x-3 \). Donc
+\( f(2-x)=f(x) \) : la droite \( x=1 \) est un axe de symétrie.
+
+\textbf{Limites :} \( \pinf \) en \( \minf \) et en \( \pinf \) ; \( \minf \) en \( -1^- \) et en \( 3^+ \). Les
+droites \( x=-1 \) et \( x=3 \) sont asymptotes.
+
+\textbf{Dérivée :} \( f'(x)=\frac{2x-2}{x^2-2x-3} \) a le signe de \( 2x-2 \) sur \( D_f \).
+\tabv{$-\infty$,$-1$,$3$,$+\infty$}{,-,d,h,d,+,}{+/$+\infty$,-DH/$-\infty$,D-/$-\infty$,+/$+\infty$}
+\textbf{Points utiles :} \( f(4)=f(-2)=\ln5\approx1{,}61 \) ; \( f(5)=f(-3)=\ln12\approx2{,}48 \).
+\begin{graphe}[x=0.62cm,y=0.62cm]{-5}{7.2}{-3.3}{3.8}
+\addplot[courbe,domain=-4.9:-1.1]{ln(x^2-2*x-3)};\addplot[courbe,domain=-1.1:-1.01]{ln(x^2-2*x-3)};
+\addplot[courbe,domain=3.01:3.1]{ln(x^2-2*x-3)};\addplot[courbe,domain=3.1:7]{ln(x^2-2*x-3)};
+\addplot[asym] coordinates {(-1,-3.3)(-1,3.8)};\addplot[asym] coordinates {(3,-3.3)(3,3.8)};
+\pt{4,1.61}{right}{}\pt{-2,1.61}{left}{}\pt{5,2.48}{below right}{}\pt{-3,2.48}{below left}{}
+\end{graphe}
+\cor
+\begin{enumerate}
+\item \( \frac{x+1}{x-1} \) a le signe de \( (x+1)(x-1) \), positif à l'extérieur de \( -1 \) et 1 :
+\( D_f=\oo{\minf}{-1}\cup\oo{1}{\pinf} \). Si \( x\in D_f \), alors \( -x\in D_f \) et :
+\al{f(-x)&=\ln\left(\frac{-x+1}{-x-1}\right)\\&=\ln\left(\frac{x-1}{x+1}\right)\\&=-f(x)}
+Donc \( f \) est impaire.
+\item À l'infini, le quotient tend vers 1 : \( f(x) \) tend vers \( \ln1=0 \). En \( -1^- \), le quotient tend vers
+\( 0^+ \) : la limite est \( \minf \). En \( 1^+ \), il tend vers \( \pinf \) : la limite est \( \pinf \).
+Asymptotes : \( y=0 \), \( x=-1 \) et \( x=1 \).
+\item Avec \( u(x)=\frac{x+1}{x-1} \) et \( u'(x)=\frac{-2}{(x-1)^2} \) :
+\al{f'(x)&=\frac{-2}{(x-1)^2}\times\frac{x-1}{x+1}\\&=\frac{-2}{(x-1)(x+1)}}
+Sur \( D_f \), \( (x-1)(x+1)>0 \), donc \( f'(x)<0 \).
+\tabv{$-\infty$,$-1$,$1$,$+\infty$}{,-,d,h,d,-,}{+/$0$,-DH/$-\infty$,D+/$+\infty$,-/$0$}
+\item \( f(2)=\ln3 \) et \( f'(2)=-\frac23 \) :
+\al{y&=-\frac23(x-2)+\ln3\\&=-\frac23x+\frac43+\ln3}
+\( f(2)\approx1{,}10 \) ; \( f(3)=\ln2\approx0{,}69 \) ; \( f(5)\approx0{,}41 \).
+\begin{graphe}[x=0.65cm,y=0.65cm]{-6.5}{6.8}{-3.7}{3.9}
+\addplot[courbe,domain=1.04:1.5]{ln((x+1)/(x-1))};\addplot[courbe,domain=1.5:6.6]{ln((x+1)/(x-1))};
+\addplot[courbe,domain=-6.4:-1.5]{ln((x+1)/(x-1))};\addplot[courbe,domain=-1.5:-1.05]{ln((x+1)/(x-1))};
+\addplot[asym] coordinates {(-1,-3.7)(-1,3.9)};\addplot[asym] coordinates {(1,-3.7)(1,3.9)};
+\addplot[tgte] coordinates {(0.8,1.899)(3.6,0.032)};
+\pt{2,1.0986}{above right}{}\pt{3,0.693}{above right}{}\pt{-2,-1.0986}{below left}{}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( C_1=50\,000\times1{,}04=52\,000 \) F et \( C_2=52\,000\times1{,}04=54\,080 \) F.
+\item On cherche \( n \) tel que \( C_n\geq100\,000 \) :
+\al{50\,000\times(1{,}04)^n\geq100\,000&\Leftrightarrow(1{,}04)^n\geq2\\&\Leftrightarrow n\ln(1{,}04)\geq\ln2\\
+&\Leftrightarrow n\geq\frac{\ln2}{\ln(1{,}04)}\approx17{,}7}
+Le capital aura doublé au bout de 18 ans.
+\end{enumerate}
+
+\end{document}

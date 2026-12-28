@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé de la série n\textsuperscript{o}~8 : Suites numériques}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item \( u_0=1 \) ; \( u_1=3 \) ; \( u_2=11 \) ; \( u_3=25 \).
+\item \( u_0=4 \) ; \( u_1=\frac52 \) ; \( u_2=\frac63=2 \) ; \( u_3=\frac74 \).
+\item \( u_0=5 \) ; \( u_1=15-4=11 \) ; \( u_2=33-4=29 \) ; \( u_3=87-4=83 \).
+\item \( u_1=2 \) ; \( u_2=4-1=3 \) ; \( u_3=9-1=8 \) ; \( u_4=64-1=63 \).
+\end{enumerate}
+\cor{}On étudie le signe de \( u_{n+1}-u_n \).
+\begin{enumerate}
+\item La suite est strictement croissante :
+\al{u_{n+1}-u_n&=2(n+1)^2+(n+1)-2n^2-n\\&=2n^2+4n+2+n+1-2n^2-n\\&=4n+3>0}
+\item La suite est strictement croissante :
+\al{u_{n+1}-u_n&=\frac{3n+5}{n+2}-\frac{3n+2}{n+1}\\&=\frac{(3n+5)(n+1)-(3n+2)(n+2)}{(n+2)(n+1)}\\
+&=\frac{1}{(n+2)(n+1)}>0}
+\item \( u_{n+1}-u_n=7-4(n+1)-7+4n=-4<0 \) : strictement décroissante.
+\item \( u_{n+1}-u_n=\left(\frac12\right)^n\left(\frac12-1\right)=-\frac12\left(\frac12\right)^n<0 \) :
+strictement décroissante.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( u_{n+1}-u_n=4 \) : arithmétique, \( r=4 \), \( u_0=-1 \).
+\item \( \frac{u_{n+1}}{u_n}=3 \) : géométrique, \( q=3 \), \( u_0=5 \).
+\item \( u_0=0 \), \( u_1=1 \), \( u_2=4 \). \( u_1-u_0=1 \) et \( u_2-u_1=3 \) : pas arithmétique.
+\( \frac{u_2}{u_1}=4 \) et \( \frac{u_3}{u_2}=\frac94 \) : pas géométrique. Ni l'un ni l'autre.
+\item \( u_n=\frac13\times\left(\frac23\right)^n \) : géométrique, \( q=\frac23 \), \( u_0=\frac13 \).
+\item \( u_{n+1}-u_n=-\frac12 \) : arithmétique, \( r=-\frac12 \), \( u_0=7 \).
+\item La différence est constante : arithmétique, \( r=-3 \), \( u_0=1 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( u_n=-2+5n \) et \( u_{20}=98 \).
+\item \( u_n=10-3(n-1)=13-3n \) et \( u_{20}=-47 \).
+\item \( u_9=u_4+5r \) donne \( 28=13+5r \), donc \( r=3 \). \( u_0=u_4-4r=13-12=1 \). Donc \( u_n=1+3n \) et
+\( u_{20}=61 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( u_n=2\times5^n \) et \( u_4=2\times625=1\,250 \).
+\item \( u_n=81\times\left(\frac13\right)^{n-1} \) et \( u_4=81\times\frac{1}{27}=3 \).
+\item \( u_5=u_2\times q^3 \) donne \( q^3=\frac{160}{20}=8 \), donc \( q=2 \).
+\( u_0=\frac{u_2}{q^2}=\frac{20}{4}=5 \). Donc \( u_n=5\times2^n \) et \( u_4=80 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item La suite est arithmétique de raison 5. Les 20 premiers termes vont de \( u_0=-2 \) à \( u_{19}=93 \) :
+\al{S&=20\times\frac{-2+93}{2}\\&=910}
+\item C'est une suite arithmétique de raison 4. Le nombre de termes est \( \frac{99-3}{4}+1=25 \) :
+\al{S&=25\times\frac{3+99}{2}\\&=1\,275}
+\item Il y a \( n \) termes, de 1 à \( n \) : \( 1+2+\dots+n=\frac{n(n+1)}{2} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Il y a 8 termes, le premier est 1 et la raison est 3 :
+\al{S&=\frac{1-3^8}{1-3}\\&=\frac{6\,560}{2}\\&=3\,280}
+\item On applique la formule avec 6 termes :
+\al{S&=8\times\frac{1-\left(\frac12\right)^6}{1-\frac12}\\&=16\left(1-\frac{1}{64}\right)\\&=15{,}75}
+\item De \( u_0 \) à \( u_n \), il y a \( n+1 \) termes : \( S_n=16\left[1-\left(\frac12\right)^{n+1}\right] \). Comme
+\( \left(\frac12\right)^{n+1} \) tend vers 0, \( S_n \) tend vers 16.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Géométrique, \( q=0{,}3 \) et \( -1<q<1 \) : converge vers 0.
+\item Limite de \( \frac{4n}{2n} \) : converge vers 2.
+\item Limite \( \minf \) : divergente.
+\item Géométrique, \( q=-2\leq-1 \) : pas de limite, divergente.
+\item \( \left(\frac23\right)^n \) tend vers 0 : converge vers 6.
+\item Géométrique, \( q=1{,}02>1 \) : limite \( \pinf \), divergente.
+\item \( u_n=(e^{-2})^n \), géométrique avec \( q=e^{-2}\approx0{,}14 \) : converge vers 0.
+\item Géométrique, \( q=-\frac12 \) et \( -1<q<1 \) : converge vers 0.
+\item Limite de \( \frac{n}{n^2}=\frac1n \) : converge vers 0.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( a_1=155\,000 \) ; \( a_2=160\,000 \) ; \( b_1=150\,000\times1{,}03=154\,500 \) ;
+\( b_2=154\,500\times1{,}03=159\,135 \).
+\item \( a_{n+1}=a_n+5\,000 \) : arithmétique, \( a_n=150\,000+5\,000n \).
+\( b_{n+1}=1{,}03\,b_n \) : géométrique, \( b_n=150\,000\times(1{,}03)^n \).
+\item Au bout de 5 ans : \( a_5=175\,000 \) F et \( b_5\approx173\,891 \) F, le contrat A paie mieux. Au bout de
+10 ans : \( a_{10}=200\,000 \) F et \( b_{10}\approx201\,587 \) F, le contrat B paie mieux.
+\item Le salaire B dépasse le salaire A à partir de \( n=8 \) (\( a_8=190\,000 \) F et \( b_8\approx190\,016 \) F).
+Si Fatou compte rester peu de temps, le contrat A est préférable ; pour une longue carrière, le contrat B
+devient plus intéressant.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( u_1=\frac13+4=\frac{13}{3} \) et \( u_2=\frac{13}{9}+4=\frac{49}{9} \).
+\( u_1-u_0=\frac{10}{3} \) et \( u_2-u_1=\frac{10}{9} \) : pas arithmétique. \( \frac{u_1}{u_0}=\frac{13}{3} \) et
+\( \frac{u_2}{u_1}=\frac{49}{39} \) : pas géométrique.
+\item On exprime \( v_{n+1} \) en fonction de \( v_n \) :
+\al{v_{n+1}&=u_{n+1}-6\\&=\frac13u_n-2\\&=\frac13(u_n-6)\\&=\frac13v_n}
+\( (v_n) \) est géométrique de raison \( \frac13 \) et de premier terme \( v_0=u_0-6=-5 \).
+\item \( v_n=-5\times\left(\frac13\right)^n \), donc \( u_n=v_n+6=6-5\times\left(\frac13\right)^n \).
+\item \( \left(\frac13\right)^n \) tend vers 0, donc \( u_n \) tend vers 6 : \( (u_n) \) est convergente.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( u_1=10\,000 \) ; \( u_2=12\,000 \) ; \( u_3=14\,000 \). La suite est arithmétique de raison 2\,000 :
+\( u_n=10\,000+2\,000(n-1)=8\,000+2\,000n \).
+\item \( u_{15}=38\,000 \). Le prix total est la somme de 15 termes :
+\al{S&=15\times\frac{10\,000+38\,000}{2}\\&=360\,000}
+Un puits de 15 mètres coûte 360\,000 F.
+\end{enumerate}
+
+\end{document}

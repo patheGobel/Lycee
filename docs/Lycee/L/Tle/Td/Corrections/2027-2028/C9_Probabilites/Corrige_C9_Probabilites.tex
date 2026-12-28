@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé de la série n\textsuperscript{o}~9 : Probabilités}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item \( \Omega=\{1\,;2\,;\dots\,;12\} \) ; \( A=\{2\,;4\,;6\,;8\,;10\,;12\} \) ; \( B=\{3\,;6\,;9\,;12\} \) ;
+\( C=\{1\} \).
+\item \( A\cap B=\{6\,;12\} \) ; \( A\cup B=\{2\,;3\,;4\,;6\,;8\,;9\,;10\,;12\} \) ;
+\( \overline A=\{1\,;3\,;5\,;7\,;9\,;11\} \).
+\item \( A\cap C=\varnothing \) : oui, ils sont incompatibles. Exemple d'événement impossible : \og obtenir le
+numéro 13 \fg{}.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( p(\overline A)=1-0{,}45=0{,}55 \) et :
+\al{p(A\cup B)&=0{,}45+0{,}3-0{,}15\\&=0{,}6}
+La probabilité que ni \( A \) ni \( B \) ne soit réalisé est \( 1-0{,}6=0{,}4 \).
+\item Ils sont incompatibles : \( p(C\cup D)=\frac14+\frac25=\frac{13}{20} \).
+\end{enumerate}
+\cor{}Le dé est équilibré : \( \card\Omega=8 \).
+\begin{enumerate}
+\item \( \{1\,;3\,;5\,;7\} \) : \( \frac48=\frac12 \).
+\item \( \{3\,;6\} \) : \( \frac28=\frac14 \).
+\item \( \{6\,;7\,;8\} \) : \( \frac38 \).
+\item C'est le contraire de \og obtenir 8 \fg{} : \( 1-\frac18=\frac78 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Il y a \( 6\times6=36 \) cas possibles, tous équiprobables.
+\begin{center}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+\( \times \)&\textbf1&\textbf2&\textbf3&\textbf4&\textbf5&\textbf6\\\hline
+\textbf1&1&2&3&4&5&6\\\hline\textbf2&2&4&6&8&10&12\\\hline\textbf3&3&6&9&12&15&18\\\hline
+\textbf4&4&8&12&16&20&24\\\hline\textbf5&5&10&15&20&25&30\\\hline\textbf6&6&12&18&24&30&36\\\hline
+\end{tabular}\end{center}
+\item 12 apparaît 4 fois : \( \frac{4}{36}=\frac19 \).
+\item Il y a 9 produits impairs : \( \frac{9}{36}=\frac14 \). Pour un produit pair : \( 1-\frac14=\frac34 \).
+\item Les produits supérieurs à 20 sont 24 ; 24 ; 25 ; 30 ; 30 ; 36 : \( \frac{6}{36}=\frac16 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item On complète le tableau :
+\begin{center}\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|}\hline
+&\textbf{Filles}&\textbf{Garçons}&\textbf{Total}\\\hline\textbf{Internes}&12&8&20\\\hline
+\textbf{Externes}&16&14&30\\\hline\textbf{Total}&28&22&50\\\hline\end{tabular}\end{center}
+\item \( p(F)=\frac{28}{50}=\frac{14}{25} \) ; \( p(I)=\frac{20}{50}=\frac25 \) ;
+\( p(F\cap I)=\frac{12}{50}=\frac{6}{25} \).
+\al{p(F\cup I)&=\frac{28}{50}+\frac{20}{50}-\frac{12}{50}\\&=\frac{36}{50}\\&=\frac{18}{25}}
+\end{enumerate}
+\cor{}Tirage simultané (partie à 2 éléments) : \( \card\Omega=C_{10}^2=\frac{10\times9}{2\times1}=45 \).
+\begin{enumerate}
+\item \( C_6^2=15 \) : \( \frac{15}{45}=\frac13 \).
+\item \( C_6^1\times C_4^1=24 \) : \( \frac{24}{45}=\frac{8}{15} \).
+\item C'est l'événement contraire : \( 1-\frac{8}{15}=\frac{7}{15} \).
+\item C'est le contraire de \og deux boules rouges \fg{} : \( 1-\frac13=\frac23 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Sans remise : suites à 3 éléments distincts.
+\begin{enumerate}
+\item \( A_5^3=5\times4\times3=60 \) mots.
+\item La première lettre est A, puis \( A_4^2=12 \) choix : \( \frac{12}{60}=\frac15 \).
+\item Sans la lettre A, il y a \( A_4^3=24 \) mots : \( 1-\frac{24}{60}=\frac35 \).
+\end{enumerate}
+\item Avec remise : suites à 3 éléments non distincts.
+\begin{enumerate}
+\item \( 5^3=125 \) mots.
+\item Il y a \( A_5^3=60 \) mots avec trois lettres différentes : \( \frac{60}{125}=\frac{12}{25} \).
+\end{enumerate}
+\end{enumerate}
+\cor{}L'ordre ne compte pas : \( \card\Omega=C_9^3=\frac{9\times8\times7}{3\times2\times1}=84 \).
+\begin{enumerate}
+\item \( C_4^3=4 \) : \( \frac{4}{84}=\frac{1}{21} \).
+\item \( C_4^2\times C_5^1=6\times5=30 \) : \( \frac{30}{84}=\frac{5}{14} \).
+\item Le contraire est \og trois garçons \fg{} : \( C_5^3=10 \). Donc \( 1-\frac{10}{84}=\frac{74}{84}=\frac{37}{42} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item La somme est égale à 1 :
+\al{0{,}3+0{,}25+x+2x&=1\\3x&=0{,}45\\x&=0{,}15}
+\item Non : les probabilités 0,3 ; 0,25 ; 0,15 et 0,3 ne sont pas toutes égales.
+\item Vert ou jaune : \( 0{,}15+0{,}3=0{,}45 \). Pas rouge : \( 1-0{,}3=0{,}7 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item On note \( x \) la probabilité d'un numéro impair ; celle d'un numéro pair est \( 2x \).
+\al{3x+3\times2x&=1\\9x&=1\\x&=\frac19}
+\( p_1=p_3=p_5=\frac19 \) et \( p_2=p_4=p_6=\frac29 \).
+\item Pair : \( 3\times\frac29=\frac23 \). Supérieur ou égal à 5 : \( p_5+p_6=\frac19+\frac29=\frac13 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item La somme est égale à 1 :
+\al{x+2x+3x+4x+5x+6x&=1\\21x&=1\\x&=\frac{1}{21}}
+\item Pair : \( \frac{2+4+6}{21}=\frac{12}{21}=\frac47 \). Au plus 3 : \( \frac{1+2+3}{21}=\frac{6}{21}=\frac27 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Il y a \( 1+4+15=20 \) billets gagnants : \( \frac{20}{100}=\frac15 \). Au moins 2\,000 F : \( 1+4=5 \)
+billets, soit \( \frac{5}{100}=\frac{1}{20} \).
+\item \( \card\Omega=C_{100}^2=\frac{100\times99}{2}=4\,950 \). Il y a 80 billets perdants, et
+\( C_{80}^2=\frac{80\times79}{2}=3\,160 \).
+\al{p(\text{ne rien gagner})&=\frac{3\,160}{4\,950}\\&=\frac{316}{495}\approx0{,}64}
+Au moins un billet gagnant : \( 1-\frac{316}{495}=\frac{179}{495}\approx0{,}36 \).
+\end{enumerate}
+
+\end{document}

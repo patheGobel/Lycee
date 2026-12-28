@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé de la série n\textsuperscript{o}~2 : Factorisation des polynômes}}}\\[0.3cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Année scolaire : 2026 -- 2027}
+  \hfill \textbf{Classe : Terminale L}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item \( \Delta=1 \), racines 2 et 3 : \( x^2-5x+6=(x-2)(x-3) \). Positif à l'extérieur des racines, négatif
+entre 2 et 3.
+\item \( \Delta=25 \), racines \( -\frac32 \) et 1 : \( 2x^2+x-3=2\left(x+\frac32\right)(x-1)=(2x+3)(x-1) \).
+Positif à l'extérieur des racines, négatif entre \( -\frac32 \) et 1.
+\item \( \Delta=0 \), racine double \( -2 \) : \( x^2+4x+4=(x+2)^2 \). Positif, et nul en \( -2 \).
+\item \( \Delta=-3<0 \) : pas de factorisation. Toujours strictement positif, car \( a=1>0 \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( P(-1)=-1-4-1+6=0 \) ; \( P(1)=1-4+1+6=4 \) ; \( P(2)=8-16+2+6=0 \) ; \( P(3)=27-36+3+6=0 \).
+\item Les racines sont \( -1 \), 2 et 3. \( P(x) \) est de degré 3 et son premier coefficient est 1, donc
+\( P(x)=(x+1)(x-2)(x-3) \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( P(2)=8+4-20+8=0 \), donc 2 est une racine.
+\item Les trois méthodes donnent le quotient \( x^2+3x-4 \).
+\[\textbf{a.}\quad\renewcommand{\arraystretch}{1.15}\begin{array}{rrrr|l}
+x^3&+x^2&-10x&+8&x-2\\\cline{5-5}
+-x^3&+2x^2&&&x^2+3x-4\\\cline{1-2}
+0&3x^2&-10x&+8&\\&-3x^2&+6x&&\\\cline{2-3}
+&0&-4x&+8&\\&&4x&-8&\\\cline{3-4}&&0&0&\end{array}\qquad\qquad
+\textbf{b.}\quad\begin{array}{r|rrrr}&1&1&-10&8\\2&\downarrow&2&6&-8\\\hline&1&3&-4&\boxed0\end{array}\]
+\textbf{c.} \( (x-2)(ax^2+bx+c)=ax^3+(b-2a)x^2+(c-2b)x-2c \). On identifie :
+\[\left\{\begin{aligned}a&=1\\b-2a&=1\\c-2b&=-10\\-2c&=8\end{aligned}\right.\qquad\text{donc}\qquad
+\left\{\begin{aligned}a&=1\\b&=3\\c&=-4\end{aligned}\right.\]
+\item Réponse personnelle. La méthode de Horner est souvent la plus rapide.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( P(1)=1-13+12=0 \).
+\item Les coefficients sont \( 1\,;0\,;-13\,;12 \) (il ne faut pas oublier le 0).
+\[\begin{array}{r|rrrr}&1&0&-13&12\\1&\downarrow&1&1&-12\\\hline&1&1&-12&\boxed0\end{array}\]
+Donc \( P(x)=(x-1)(x^2+x-12) \).
+\item Pour \( x^2+x-12 \) : \( \Delta=49 \), racines \( -4 \) et 3. Donc \( P(x)=(x-1)(x-3)(x+4) \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( P(2)=16-60+20+24=0 \) \quad et \quad \( P(-1)=1-15-10+24=0 \).
+\item et 3.\ \ On utilise la méthode de Horner deux fois :
+\[\begin{array}{r|rrrrr}&1&0&-15&10&24\\2&\downarrow&2&4&-22&-24\\\hline&1&2&-11&-12&\boxed0\\
+-1&\downarrow&-1&-1&12&\\\hline&1&1&-12&\boxed0&\end{array}\]
+\( Q(x)=x^3+2x^2-11x-12 \), puis \( P(x)=(x-2)(x+1)(x^2+x-12) \). D'après l'exercice 4,
+\( x^2+x-12=(x-3)(x+4) \). Donc \( P(x)=(x-2)(x+1)(x-3)(x+4) \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( A(x)=x(x^2-9)=x(x-3)(x+3) \).
+\item 1 est une racine évidente : \( B(x)=(x-1)(x^2+3x+2) \). Racines de \( x^2+3x+2 \) : \( -1 \) et \( -2 \).
+Donc \( B(x)=(x-1)(x+1)(x+2) \).
+\item On divise par \( x-3 \) : \( C(x)=(x-3)(2x^2+5x+2) \). \( \Delta=9 \), racines \( -2 \) et
+\( -\frac12 \). Donc \( C(x)=(x-3)(x+2)(2x+1) \).
+\item \( D(x)=x^2(x-1)+(x-1)=(x-1)(x^2+1) \). On s'arrête là, car \( x^2+1 \) n'a pas de racine.
+\end{enumerate}
+\cor{}Les racines sont \( -2 \), 1 et 4.
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.2]{$x$/.6,$x-1$/.6,$x+2$/.6,$4-x$/.6,$E(x)$/.7}{$-\infty$,$-2$,$1$,$4$,$+\infty$}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,z,+,t,+,t,+,}
+\tkzTabLine{,+,t,+,t,+,z,-,}
+\tkzTabLine{,+,z,-,z,+,z,-,}
+\end{tikzpicture}\end{center}
+\( E(x)>0 \) pour \( S=\oo{\minf}{-2}\cup\oo{1}{4} \).
+\cor
+\begin{enumerate}
+\item \( x^3-13x+12=(x-1)(x-3)(x+4) \) (exercice 4). Racines dans l'ordre : \( -4 \), 1, 3.
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=2.2]{$x$/.6,$x^3-13x+12$/.7}{$-\infty$,$-4$,$1$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}\end{center}
+\( S=\oo{\minf}{-4}\cup\oo{1}{3} \).
+\item \( x^3-4x^2+x+6=(x+1)(x-2)(x-3) \) (exercice 2).
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=2.2]{$x$/.6,$x^3-4x^2+x+6$/.7}{$-\infty$,$-1$,$2$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}\end{center}
+\( S=[-1\,;2]\cup\fo{3}{\pinf} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item Valeur interdite : \( -3 \).
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.4]{$x$/.6,$x-2$/.6,$x+3$/.6,$f(x)$/.7}{$-\infty$,$-3$,$2$,$+\infty$}
+\tkzTabLine{,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,d,-,z,+,}
+\end{tikzpicture}\end{center}
+\( S=\oo{\minf}{-3}\cup\fo{2}{\pinf} \).
+\item Valeur interdite : 2. Les racines de \( x^2-5x+4 \) sont 1 et 4.
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2.4,espcl=2.2]{$x$/.6,$x^2-5x+4$/.6,$x-2$/.6,$f(x)$/.7}{$-\infty$,$1$,$2$,$4$,$+\infty$}
+\tkzTabLine{,+,z,-,t,-,z,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,z,+,d,-,z,+,}
+\end{tikzpicture}\end{center}
+\( S=\fo{1}{2}\cup\fo{4}{\pinf} \).
+\item Valeurs interdites : \( -1 \) et 1. Le numérateur est \( (x+1)(x-2)(x-3) \).
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=1.9]{$x$/.6,$x^3-4x^2+x+6$/.6,$x^2-1$/.6,$f(x)$/.7}{$-\infty$,$-1$,$1$,$2$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,z,-,z,+,}
+\tkzTabLine{,+,z,-,z,+,t,+,t,+,}
+\tkzTabLine{,-,d,-,d,+,z,-,z,+,}
+\end{tikzpicture}\end{center}
+\( S=\of{1}{2}\cup\fo{3}{\pinf} \). On peut simplifier par \( x+1 \), mais \( -1 \) reste interdite.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( B(0)=-16 \) : sans production, le menuisier perd 160\,000 F par mois.
+\item \( B(2)=-8+36-12-16=0 \).
+\[\begin{array}{r|rrrr}&-1&9&-6&-16\\2&\downarrow&-2&14&16\\\hline&-1&7&8&\boxed0\end{array}\]
+\( B(x)=(x-2)(-x^2+7x+8) \). \( \Delta=81 \), racines \( -1 \) et 8. Donc \( B(x)=-(x-2)(x+1)(x-8) \).
+\item Sur \( [0\,;10] \), \( B(x) \) s'annule en 2 et en 8.
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2.6,espcl=2.4]{$x$/.6,$x-2$/.6,$-x^2+7x+8$/.6,$B(x)$/.7}{$0$,$2$,$8$,$10$}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,+,t,+,z,-,}
+\tkzTabLine{,-,z,+,z,-,}
+\end{tikzpicture}\end{center}
+\item Il gagne de l'argent si \( 2<x<8 \), donc s'il fabrique plus de 20 et moins de 80 tabourets.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item On résout \( P(2)=0 \) :
+\al{8+4a-28+24&=0\\4a&=-4\\a&=-1}
+\item \( P(x)=x^3-x^2-14x+24=(x-2)(x^2+x-12)=(x-2)(x-3)(x+4) \). \( P(x)=0 \) donne
+\( S=\{-4\,;2\,;3\} \).
+\begin{center}\begin{tikzpicture}
+\tkzTabInit[lgt=2,espcl=2.2]{$x$/.6,$P(x)$/.7}{$-\infty$,$-4$,$2$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}\end{center}
+\( P(x)\leq0 \) pour \( S=\of{\minf}{-4}\cup[2\,;3] \).
+\end{enumerate}
+
+\end{document}
