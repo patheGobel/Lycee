@@ -1,0 +1,371 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\usepackage{needspace}
+
+% Notations
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+
+% Titre d'une partie
+\newcommand{\partie}[2][5.5cm]{\par\Needspace{#1}\medskip{\large\textbf{\textcolor{blue!60!black}{#2}}}\par\nobreak\vspace{1pt}{\color{blue!60!black}\hrule height 0.8pt}\nobreak\medskip}
+% Exercice : \exo[place minimale]{niveau}{titre}, niveau de 1 à 3
+\newcounter{exo}
+\newcommand{\exo}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{orange!90!black}{\ifcase#2\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}\par\nobreak\smallskip}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Série d'exercices : Limites et continuité}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Chapitre C6 \quad --- \quad Année scolaire : 2026 -- 2027}
+\end{center}
+
+{\small\textit{Niveau : $\bigstar$ application directe, \ $\bigstar\bigstar$ entraînement, \ $\bigstar\bigstar\bigstar$ approfondissement.}}
+
+\partie[11cm]{A. Notion de limite}
+
+\exo[9cm]{1}{Lecture graphique}
+La courbe ci-dessous représente une fonction $f$ définie sur $\R\setminus\{-1\}$. Les droites en pointillés sont d'équations $x=-1$ et $y=2$.
+\begin{center}\begin{tikzpicture}[scale=0.55,>=latex]\repere{-8}{6}{-4}{8}\begin{scope}\clip(-8,-4)rectangle(6,8);\draw[red,dashed,thick](-1,-4)--(-1,8)(-8,2)--(6,2);\draw[blue,very thick,domain=-8:-1.2,samples=80]plot(\x,{2*\x/(\x+1)});\draw[blue,very thick,domain=-0.75:6,samples=80]plot(\x,{2*\x/(\x+1)});\end{scope}\node[below right,font=\small] at(0,0){$O$};\node[below,font=\small] at(1,0){$1$};\end{tikzpicture}\end{center}
+Lire $\limi{\minf}f(x)$, $\limi{\pinf}f(x)$, $\limi{-1^-}f(x)$, $\limi{-1^+}f(x)$ et $\limi{0}f(x)$. La fonction $f$ a-t-elle une limite en $-1$ ?
+
+\partie{B. Calcul de limites}
+
+\exo{1}{Polynômes et fonctions rationnelles}
+Calculer :
+\begin{multicols}{3}\begin{enumerate}
+\item $\limi{-2}(x^3+3x-1)$
+\item $\limi{\minf}(2x^3-x^2+5)$
+\item $\limi{\pinf}(-x^4+6x^3)$
+\item $\limi{\minf}\frac{3x^2-x}{x^2+2}$
+\item $\limi{\pinf}\frac{x+4}{x^3-1}$
+\item $\limi{\minf}\frac{x^3+1}{x^2-4}$
+\end{enumerate}\end{multicols}
+
+\exo{1}{Limites à gauche et à droite}
+Étudier la limite à gauche et la limite à droite en $a$.
+\begin{multicols}{2}\begin{enumerate}
+\item $f(x)=\frac{x+2}{x-4}$, $a=4$
+\item $f(x)=\frac{3-x}{x+1}$, $a=-1$
+\item $f(x)=\frac{1}{(x-2)^2}$, $a=2$
+\item $f(x)=\frac{x-1}{x^2-9}$, $a=3$
+\end{enumerate}\end{multicols}
+
+\exo{2}{Forme $\frac00$ : factoriser}
+Calculer :
+\begin{multicols}{2}\begin{enumerate}
+\item $\limi{3}\frac{x^2-5x+6}{x-3}$
+\item $\limi{-2}\frac{x^2+x-2}{x^2-4}$
+\item $\limi{2}\frac{x^3-8}{x-2}$
+\item $\limi{1}\frac{2x^2-3x+1}{x-1}$
+\end{enumerate}\end{multicols}
+
+\exo{2}{Avec l'expression conjuguée}
+Calculer :
+\begin{multicols}{2}\begin{enumerate}
+\item $\limi{4}\frac{\sqrt{x+5}-3}{x-4}$
+\item $\limi{2}\frac{x-2}{\sqrt{x+2}-2}$
+\item $\limi{\pinf}\left(\sqrt{x+9}-\sqrt x\right)$
+\item $\limi{\pinf}\left(\sqrt{x^2+4x}-x\right)$
+\end{enumerate}\end{multicols}
+
+\exo{3}{Attention au signe de $x$}
+Soit $f(x)=\frac{\sqrt{4x^2+1}}{x}$. Calculer $\limi{\pinf}f(x)$ et $\limi{\minf}f(x)$. (On rappelle que $\sqrt{x^2}=|x|$.)
+
+\exo{2}{Théorèmes de comparaison}
+\begin{enumerate}
+\item Montrer que $x^2+\cos x\geq x^2-1$ pour tout réel $x$. En déduire $\limi{\pinf}(x^2+\cos x)$.
+\item Calculer $\limi{\pinf}(-x+2\sin x)$.
+\item Encadrer $\frac{3+\sin x}{x}$ pour $x>0$. En déduire sa limite en $\pinf$.
+\item Une fonction $f$ vérifie $|f(x)-4|\leq\frac1x$ pour tout $x>0$. Déterminer $\limi{\pinf}f(x)$.
+\end{enumerate}
+
+\partie[11cm]{C. Continuité}
+
+\exo[9cm]{1}{Lecture graphique}
+La fonction $f$ est définie sur $\ii{[}{-3}{4}{]}$ par la courbe ci-dessous.
+\begin{center}\begin{tikzpicture}[scale=0.8,>=latex]\repere{-4}{5}{-2}{4}\draw[blue,very thick](-3,-1)--(0,2)--(2,0)(2,3)--(4,1);\plein{(-3,-1)}\plein{(2,0)}\vide{(2,3)}\plein{(4,1)}\node[below left,font=\small] at(0,0){$O$};\node[below,font=\small] at(1,0){$1$};\node[left,font=\small] at(0,1.2){$1$};\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item La fonction $f$ est-elle continue en $0$ ? en $2$ ? Préciser la continuité à gauche et à droite en $2$.
+\item Donner les plus grands intervalles sur lesquels $f$ est continue.
+\end{enumerate}
+
+\exo{2}{Continuité en un point}
+Étudier la continuité de chaque fonction au point $a$.
+\begin{enumerate}
+\item $f(x)=\frac{x^2-x-2}{x-2}$ si $x\neq 2$ et $f(2)=3$ ; $a=2$
+\item $g(x)=\frac{\sqrt x-1}{x-1}$ si $x\geq 0$ et $x\neq 1$, et $g(1)=\frac12$ ; $a=1$
+\item $h(x)=\frac{|x-1|}{x-1}$ si $x\neq 1$ et $h(1)=1$ ; $a=1$
+\end{enumerate}
+
+\exo{2}{Avec des paramètres}
+\begin{enumerate}
+\item Déterminer $a$ pour que $f$ soit continue en $1$ : $f(x)=\begin{cases}x^2+ax&\text{si }x\leq 1\\3x+2&\text{si }x>1\end{cases}$
+\item Déterminer $a$ et $b$ pour que $g$ soit continue sur $\R$ : $g(x)=\begin{cases}x+a&\text{si }x<0\\x^2+1&\text{si }0\leq x\leq 2\\bx-1&\text{si }x>2\end{cases}$
+\end{enumerate}
+
+\exo{1}{Continuité sur un intervalle}
+Donner les plus grands intervalles sur lesquels chaque fonction est continue.
+\begin{multicols}{2}\begin{enumerate}
+\item $f(x)=5x^4-x+2$
+\item $g(x)=\frac{x-2}{x^2-1}$
+\item $h(x)=\sqrt{3-x}$
+\item $k(x)=\frac{|x|}{x+2}$
+\end{enumerate}\end{multicols}
+
+\partie{D. Problèmes}
+
+\exo{2}{Le coût moyen}
+Une couturière paie $2\,000$ F de frais fixes, puis $500$ F par foulard fabriqué. Le coût moyen d'un foulard, quand elle en fabrique $x$, est $C(x)=\frac{500x+2\,000}{x}$, avec $x>0$.
+\begin{enumerate}
+\item Calculer $C(1)$, $C(10)$ et $C(100)$.
+\item Calculer $\limi{0^+}C(x)$ et $\limi{\pinf}C(x)$. Interpréter la deuxième limite.
+\item À partir de combien de foulards le coût moyen est-il inférieur ou égal à $550$ F ?
+\end{enumerate}
+
+\exo{2}{Le parking}
+Un parking est payant : $200$ F pour une durée $t$ (en heures) telle que $0<t\leq 1$, $300$ F si $1<t\leq 2$ et $400$ F si $2<t\leq 3$. On note $p(t)$ le prix.
+\begin{enumerate}
+\item Représenter la fonction $p$ sur $\ii{]}{0}{3}{]}$.
+\item Étudier la continuité de $p$ en $1$, à gauche et à droite.
+\item Donner les plus grands intervalles sur lesquels $p$ est continue.
+\end{enumerate}
+
+\end{document}

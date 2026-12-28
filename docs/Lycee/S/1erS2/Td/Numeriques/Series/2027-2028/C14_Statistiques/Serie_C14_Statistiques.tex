@@ -1,0 +1,343 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\usepackage{needspace}
+
+% Notations
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+
+% Titre d'une partie
+\newcommand{\partie}[2][5.5cm]{\par\Needspace{#1}\medskip{\large\textbf{\textcolor{blue!60!black}{#2}}}\par\nobreak\vspace{1pt}{\color{blue!60!black}\hrule height 0.8pt}\nobreak\medskip}
+% Exercice : \exo[place minimale]{niveau}{titre}, niveau de 1 à 3
+\newcounter{exo}
+\newcommand{\exo}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{orange!90!black}{\ifcase#2\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}\par\nobreak\smallskip}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Série d'exercices : Statistiques à deux variables}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Chapitre C14 \quad --- \quad Année scolaire : 2026 -- 2027}
+\end{center}
+
+{\small\textit{Niveau : $\bigstar$ application directe, \ $\bigstar\bigstar$ entraînement, \ $\bigstar\bigstar\bigstar$ approfondissement.}}
+
+\partie{A. Tableau à double entrée}
+
+\exo{1}{De la liste au tableau}
+On a relevé, pour $12$ familles, le nombre $X$ d'enfants scolarisés et le nombre $Y$ de téléphones :
+\begin{center}$(1,0)$ ; $(2,1)$ ; $(1,1)$ ; $(3,1)$ ; $(2,0)$ ; $(1,0)$ ; $(2,1)$ ; $(3,2)$ ; $(2,2)$ ; $(1,1)$ ; $(2,1)$ ; $(3,2)$\end{center}
+\begin{enumerate}
+\item Dresser le tableau à double entrée des effectifs, avec les effectifs marginaux.
+\item Donner $n_{22}$, $n_{2\bullet}$ et $n_{\bullet 3}$, puis interpréter chaque nombre.
+\item Donner les effectifs conditionnels de $Y$ sachant $X=3$.
+\end{enumerate}
+
+\exo[9cm]{2}{Tableau de fréquences}
+Une enquête porte sur $80$ personnes. Le tableau donne les fréquences des couples $(X,Y)$.
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|c|c|}\hline$X\ \backslash\ Y$&$0$&$1$&\textbf{Total}\\\hline$1$&$0{,}20$&\dots&$0{,}30$\\\hline$2$&$0{,}15$&$0{,}25$&\dots\\\hline$3$&\dots&\dots&\dots\\\hline\textbf{Total}&$0{,}40$&\dots&$1$\\\hline\end{tabular}\end{center}
+\begin{enumerate}
+\item Compléter le tableau des fréquences, puis dresser le tableau des effectifs.
+\item Calculer la fréquence conditionnelle de $Y=1$ sachant $X=3$, puis celle de $X=3$ sachant $Y=1$.
+\end{enumerate}
+
+\exo[9cm]{2}{Moyennes marginales et moyenne conditionnelle}
+On a relevé l'âge $X$ de $50$ élèves et le nombre $Y$ d'activités sportives pratiquées.
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|c|c|}\hline$X\ \backslash\ Y$&$1$&$2$&$3$\\\hline$14$ ans&$6$&$3$&$1$\\\hline$16$ ans&$2$&$10$&$8$\\\hline$18$ ans&$2$&$7$&$11$\\\hline\end{tabular}\end{center}
+\begin{enumerate}
+\item Calculer les effectifs marginaux, puis les moyennes $\xb$ et $\yb$.
+\item Calculer le nombre moyen d'activités pour les élèves de $14$ ans, puis pour ceux de $18$ ans. Que constate-t-on ?
+\end{enumerate}
+
+\partie[11cm]{B. Nuage de points et ajustement affine}
+
+\exo[9cm]{1}{Droite d'ajustement à main levée}
+On étudie la série double suivante.
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|c|c|c|c|}\hline$x_i$&$2$&$4$&$6$&$8$&$10$\\\hline$y_i$&$5$&$6$&$9$&$10$&$15$\\\hline\end{tabular}\end{center}
+\begin{enumerate}
+\item Représenter le nuage de points. Calculer les coordonnées du point moyen $G$ et le placer.
+\item Un élève trace à main levée la droite $(d)$ passant par $G$ et par le point $A(2,5)$. Déterminer une équation de $(d)$ et la tracer.
+\item À l'aide de $(d)$, estimer $y$ pour $x=12$.
+\end{enumerate}
+
+\exo{2}{Méthode des moindres carrés}
+On reprend la série de l'exercice précédent.
+\begin{enumerate}
+\item Calculer $V(x)$ et $\cov(x,y)$.
+\item Déterminer une équation de la droite des moindres carrés $(D)$. Vérifier qu'elle passe par $G$.
+\item Estimer $y$ pour $x=12$. Comparer avec l'estimation faite à main levée.
+\end{enumerate}
+
+\exo{2}{Comprendre les « moindres carrés »}
+On donne les points $M_1(1,2)$, $M_2(2,3)$ et $M_3(3,7)$.
+\begin{enumerate}
+\item Pour la droite $d_1 : y=2x$, calculer la somme $S_1$ des carrés des écarts $y_i-(ax_i+b)$.
+\item Calculer de même $S_2$ pour la droite $d_2 : y=3x-2$.
+\item Déterminer la droite des moindres carrés $(D)$, puis calculer la somme $S$ correspondante. Que constate-t-on ?
+\end{enumerate}
+
+\exo{2}{Retrouver des données}
+\begin{enumerate}
+\item La droite des moindres carrés d'une série double est $y=2x+b$. Le point moyen est $G(5,12)$ et $V(x)=3$. Calculer $b$ et $\cov(x,y)$.
+\item Dans la série $(1,3)$, $(2,5)$, $(3,m)$, $(4,9)$, la moyenne $\yb$ est égale à $6$. Calculer $m$. Que remarque-t-on alors pour les quatre points ?
+\end{enumerate}
+
+\partie[11cm]{C. Problèmes}
+
+\exo[9cm]{2}{La récolte de maïs}
+Le tableau donne la récolte de maïs d'un village, en tonnes.
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|c|c|c|c|c|c|}\hline Année&2021&2022&2023&2024&2025&2026\\\hline Rang $x_i$&$1$&$2$&$3$&$4$&$5$&$6$\\\hline Récolte $y_i$&$12$&$15$&$16$&$19$&$20$&$23$\\\hline\end{tabular}\end{center}
+\begin{enumerate}
+\item Calculer les coordonnées du point moyen.
+\item Déterminer une équation de la droite des moindres carrés (arrondir $a$ et $b$ à $0{,}01$ près).
+\item On suppose que l'évolution se poursuit. Estimer la récolte en 2029. À partir de quelle année dépassera-t-elle $30$ tonnes ?
+\item Citer un événement qui pourrait rendre cette estimation fausse.
+\end{enumerate}
+
+\exo[9cm]{3}{Le bon prix}
+Une commerçante note le nombre $y$ de sacs vendus par mois selon le prix $x$, en milliers de francs.
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|c|c|c|c|c|c|}\hline$x_i$&$2$&$3$&$4$&$5$&$6$\\\hline$y_i$&$48$&$41$&$37$&$29$&$20$\\\hline\end{tabular}\end{center}
+\begin{enumerate}
+\item Déterminer une équation de la droite des moindres carrés.
+\item Combien de sacs peut-elle espérer vendre au prix de $7\,000$ F ?
+\item Avec cet ajustement, la recette, en milliers de francs, est $R(x)=x(ax+b)$. À l'aide de la dérivée, déterminer le prix qui donne la recette maximale (arrondir à $100$ F près).
+\end{enumerate}
+
+\end{document}

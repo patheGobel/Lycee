@@ -1,0 +1,374 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\usepackage{needspace}
+
+% Notations
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+
+% Titre d'une partie
+\newcommand{\partie}[2][5.5cm]{\par\Needspace{#1}\medskip{\large\textbf{\textcolor{blue!60!black}{#2}}}\par\nobreak\vspace{1pt}{\color{blue!60!black}\hrule height 0.8pt}\nobreak\medskip}
+% Exercice : \exo[place minimale]{niveau}{titre}, niveau de 1 à 3
+\newcounter{exo}
+\newcommand{\exo}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{orange!90!black}{\ifcase#2\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}\par\nobreak\smallskip}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Série d'exercices : Dérivabilité}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Chapitre C7 \quad --- \quad Année scolaire : 2026 -- 2027}
+\end{center}
+
+{\small\textit{Niveau : $\bigstar$ application directe, \ $\bigstar\bigstar$ entraînement, \ $\bigstar\bigstar\bigstar$ approfondissement.}}
+
+\partie{A. Nombre dérivé}
+
+\exo{1}{Avec la définition}
+En utilisant le taux d'accroissement, montrer que $f$ est dérivable en $a$ et calculer $f'(a)$.
+\begin{multicols}{3}\begin{enumerate}
+\item $f(x)=3x^2-2x$, $a=1$
+\item $f(x)=\sqrt x$, $a=4$
+\item $f(x)=\frac2x$, $a=-1$
+\end{enumerate}\end{multicols}
+
+\exo{2}{Dérivabilité à gauche et à droite}
+\begin{enumerate}
+\item Soit $f(x)=|x^2-4|$. Calculer $f'_g(2)$ et $f'_d(2)$. La fonction $f$ est-elle dérivable en $2$ ? Est-elle continue en $2$ ?
+\item Soit $g(x)=x|x|$. Montrer que $g$ est dérivable en $0$ et calculer $g'(0)$.
+\end{enumerate}
+
+\exo{2}{Raccorder deux courbes}
+Déterminer les réels $a$ et $b$ pour que $f$ soit dérivable en $1$ : $f(x)=\begin{cases}x^2+ax+b&\text{si }x<1\\3x-1&\text{si }x\geq 1\end{cases}$
+
+\partie[11cm]{B. Tangentes}
+
+\exo[9cm]{1}{Lecture graphique}
+Les droites rouges sont les tangentes à $\mathcal C_f$ aux points d'abscisses $-1$, $0$ et $2$.
+\begin{center}\begin{tikzpicture}[scale=0.62,>=latex]\repere{-4}{5}{-3}{7}\begin{scope}\clip(-4,-3)rectangle(5,7);\draw[red,thick](-4,-3)--(1,7)(-2,4)--(2,4)(0.25,7)--(2.75,-3);\draw[blue,very thick,domain=-2.7:2.7,samples=60]plot(\x,{4-\x*\x});\end{scope}\foreach\p in{(-1,3),(0,4),(2,0)}\fill\p circle(3pt);\node[blue,left] at(-2.1,-1){$\mathcal C_f$};\node[below left,font=\small] at(0,0){$O$};\node[below,font=\small] at(1,0){$1$};\node[left,font=\small] at(0,1){$1$};\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Lire $f(-1)$, $f'(-1)$, $f(0)$, $f'(0)$, $f(2)$ et $f'(2)$.
+\item Donner une équation de chacune des trois tangentes.
+\end{enumerate}
+
+\exo{2}{Équations de tangentes}
+Soit $f(x)=x^3-2x+1$.
+\begin{enumerate}
+\item Déterminer une équation de la tangente à $\mathcal C_f$ au point d'abscisse $1$.
+\item En quels points de $\mathcal C_f$ la tangente est-elle parallèle à la droite $y=10x+3$ ?
+\end{enumerate}
+
+\exo{3}{Tangentes passant par un point donné}
+Soit $\mathcal C$ la parabole d'équation $y=x^2$ et $A(1,-3)$.
+\begin{enumerate}
+\item Montrer que la tangente à $\mathcal C$ au point d'abscisse $a$ a pour équation $y=2ax-a^2$.
+\item Déterminer les tangentes à $\mathcal C$ qui passent par $A$.
+\end{enumerate}
+
+\partie{C. Calcul de dérivées}
+
+\exo{1}{Dix dérivées}
+Calculer la dérivée de chaque fonction (on ne demande pas l'ensemble de dérivabilité).
+\begin{multicols}{2}\begin{enumerate}
+\item $f(x)=5x^3-4x^2+7$
+\item $f(x)=x^2-\frac3x$
+\item $f(x)=(2x-3)\sqrt x$
+\item $f(x)=\frac{x^2-1}{x^2+1}$
+\item $f(x)=\frac{3x+2}{x-4}$
+\item $f(x)=(x^2+3x)^3$
+\item $f(x)=\sqrt{4x+1}$
+\item $f(x)=\frac{1}{x^2+x+1}$
+\item $f(x)=\sin\left(2x-\frac\pi3\right)$
+\item $f(x)=\cos^2x$
+\end{enumerate}\end{multicols}
+
+\exo{2}{Dérivabilité et demi-tangente verticale}
+Soit $f(x)=\sqrt{x-3}$.
+\begin{enumerate}
+\item Déterminer $D_f$. Étudier la dérivabilité de $f$ à droite en $3$ et interpréter le résultat.
+\item Sur quel intervalle $f$ est-elle dérivable ? Calculer $f'(x)$.
+\end{enumerate}
+
+\partie{D. Applications de la dérivée}
+
+\exo{2}{Tableaux de variation}
+Étudier les variations de chaque fonction et préciser ses extrema relatifs.
+\begin{enumerate}
+\item $f(x)=x^3+3x^2-9x+2$ sur $\R$
+\item $g(x)=\frac{x^2+5}{x-2}$ sur $\R\setminus\{2\}$
+\item $h(x)=\frac{x}{x^2+9}$ sur $\R$
+\end{enumerate}
+
+\exo{2}{Retrouver une fonction}
+La fonction $f(x)=x^3+ax+b$ admet en $2$ un extremum relatif égal à $-10$. Déterminer $a$ et $b$, puis vérifier que cet extremum est bien un minimum relatif.
+
+\exo{3}{Démontrer une inégalité}
+On pose $g(x)=1+\frac x2-\sqrt{1+x}$, pour $x\geq -1$.
+\begin{enumerate}
+\item Calculer $g'(x)$ pour $x>-1$ et étudier son signe.
+\item En déduire que, pour tout $x\geq -1$, $\sqrt{1+x}\leq 1+\frac x2$.
+\item Sans calculatrice, donner un majorant de $\sqrt{1{,}02}$.
+\end{enumerate}
+
+\partie{E. Problèmes}
+
+\exo{2}{L'enclos contre un mur}
+Un éleveur construit un enclos rectangulaire contre un mur. Il dispose de $60$ m de grillage pour les trois autres côtés. On note $x$ la longueur, en mètres, de chacun des deux côtés perpendiculaires au mur.
+\begin{enumerate}
+\item Montrer que l'aire est $A(x)=60x-2x^2$. Dans quel intervalle varie $x$ ?
+\item Déterminer les dimensions de l'enclos d'aire maximale et cette aire.
+\end{enumerate}
+
+\exo{2}{Le coût moyen minimal}
+Le coût total de fabrication de $x$ objets, en milliers de francs, est $C(x)=x^2+10x+900$, avec $x>0$. Le coût moyen d'un objet est $M(x)=\frac{C(x)}{x}$.
+\begin{enumerate}
+\item Montrer que $M'(x)=\frac{x^2-900}{x^2}$.
+\item Combien faut-il fabriquer d'objets pour que le coût moyen soit minimal ? Quel est ce coût ?
+\end{enumerate}
+
+\exo{2}{La balle lancée vers le haut}
+On lance une balle vers le haut. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t)=20t-5t^2$. Sa vitesse à l'instant $t$ est $v(t)=h'(t)$.
+\begin{enumerate}
+\item Calculer $v(t)$. Quelle est la vitesse au moment du lancer ?
+\item À quel instant la balle atteint-elle sa hauteur maximale ? Quelle est cette hauteur ?
+\item À quel instant retombe-t-elle au sol ? Quelle est alors sa vitesse ? Que signifie son signe ?
+\end{enumerate}
+
+\end{document}
