@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ BARÈME DE CHAQUE QUESTION ===============
+\newcommand{\pts}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\textit{(#1)}}%
+  \parfillskip=0pt \finalhyphendemerits=0 \par}}
+%================ EXERCICE NOTÉ : \exod{points}{titre} =====
+\newcommand{\exod}[2]{\par\needspace{6\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myred}{\underline{Exercice \theexo}} : #2} \hfill \textbf{(#1 points)}\par\nopagebreak\smallskip}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  \textbf{Lycée de Dindéfélo} \hfill \textbf{Année scolaire : 2026 -- 2027}\\[0.1cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Classe : Terminale L}\\[0.3cm]
+  {\Large\bfseries\underline{\textcolor{red}{Devoir de mathématiques : Probabilités}}}\\[0.15cm]
+  \textbf{Durée : 2 heures} \qquad Calculatrice autorisée \qquad \textbf{Note : \dots\dots/20}
+\end{center}
+
+\exod{4}{Vocabulaire et formules}
+On tire au hasard une carte numérotée de 1 à 10. On note \( A \) : \og le numéro est un multiple de 3 \fg{} et \( B \) :
+\og le numéro est pair \fg{}.
+\begin{enumerate}
+\item Écrire \( \Omega \), \( A \), \( B \), \( A\cap B \) et \( \overline B \) sous forme d'ensembles. \pts{1,5 pt}
+\item \( A \) et \( B \) sont-ils incompatibles ? Justifier. \pts{0,5 pt}
+\item Calculer \( p(A) \), \( p(B) \), \( p(A\cap B) \), puis \( p(\overline B) \) et \( p(A\cup B) \). \pts{2 pts}
+\end{enumerate}
+\exod{4}{Le plus grand des deux numéros}
+On lance deux dés équilibrés à 6 faces et on note le \textbf{plus grand} des deux numéros. Si les deux numéros sont égaux,
+on note ce numéro.
+\begin{enumerate}
+\item Faire un tableau à double entrée. \pts{1,5 pt}
+\item Calculer la probabilité de noter 6, celle de noter un numéro inférieur ou égal à 3, puis celle de noter un numéro
+pair. \pts{2,5 pts}
+\end{enumerate}
+\exod{5}{Tirage simultané}
+Une urne contient 4 boules rouges et 5 boules vertes, indiscernables au toucher. On tire simultanément 3 boules.
+\begin{enumerate}
+\item Calculer le nombre de tirages possibles. \pts{1 pt}
+\item Calculer la probabilité d'obtenir : trois boules vertes ; exactement deux boules rouges ; au moins une boule rouge ;
+trois boules de la même couleur. \pts{4 pts}
+\end{enumerate}
+\exod{4}{Tirages successifs}
+Un sac contient 7 jetons numérotés de 1 à 7. On tire 2 jetons, l'un après l'autre, et on note les numéros dans l'ordre.
+\begin{enumerate}
+\item Le tirage se fait \textbf{sans remise}. Calculer le nombre de résultats possibles, puis la probabilité d'obtenir deux
+numéros impairs. \pts{2 pts}
+\item Le tirage se fait \textbf{avec remise}. Calculer le nombre de résultats possibles, puis la probabilité d'obtenir deux
+numéros impairs et celle d'obtenir deux fois le même numéro. \pts{2 pts}
+\end{enumerate}
+\exod{3}{Un dé truqué}
+Un dé est truqué : les numéros 1, 2, 3, 4 et 5 ont la même probabilité \( x \), et le numéro 6 a pour probabilité \( 3x \).
+\begin{enumerate}
+\item Y a-t-il équiprobabilité ? Calculer \( x \). \pts{1,5 pt}
+\item Calculer la probabilité d'obtenir un numéro pair, puis celle de ne pas obtenir 6. \pts{1,5 pt}
+\end{enumerate}
+
+\bigskip
+\begin{center}\textit{La clarté de la rédaction et la justification des réponses seront prises en compte.}\end{center}
+
+\end{document}

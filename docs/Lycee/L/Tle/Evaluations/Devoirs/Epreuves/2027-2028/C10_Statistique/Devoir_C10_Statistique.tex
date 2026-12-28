@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ BARÈME DE CHAQUE QUESTION ===============
+\newcommand{\pts}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\textit{(#1)}}%
+  \parfillskip=0pt \finalhyphendemerits=0 \par}}
+%================ EXERCICE NOTÉ : \exod{points}{titre} =====
+\newcommand{\exod}[2]{\par\needspace{6\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myred}{\underline{Exercice \theexo}} : #2} \hfill \textbf{(#1 points)}\par\nopagebreak\smallskip}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  \textbf{Lycée de Dindéfélo} \hfill \textbf{Année scolaire : 2026 -- 2027}\\[0.1cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Classe : Terminale L}\\[0.3cm]
+  {\Large\bfseries\underline{\textcolor{red}{Devoir de mathématiques : Statistique : séries à deux variables}}}\\[0.15cm]
+  \textbf{Durée : 2 heures} \qquad Calculatrice autorisée \qquad \textbf{Note : \dots\dots/20}
+\end{center}
+
+\exod{12}{Le travail et la note}
+On a relevé, pour 5 élèves, le temps de révision \( x_i \) (en heures) et la note \( y_i \) (sur 20).
+\begin{center}\renewcommand{\arraystretch}{1.2}\begin{tabular}{|l|c|c|c|c|c|}\hline
+\textbf{Temps} \( x_i \) & 1 & 2 & 4 & 5 & 8 \\ \hline
+\textbf{Note} \( y_i \) & 6 & 8 & 10 & 12 & 14 \\ \hline\end{tabular}\end{center}
+\begin{enumerate}
+\item Calculer les coordonnées du point moyen \( G \). Représenter le nuage de points et placer \( G \). \pts{2,5 pts}
+\item Faire le tableau des calculs (\( x_i \), \( y_i \), \( x_i^2 \), \( y_i^2 \), \( x_iy_i \)), puis calculer \( V(X) \), \( V(Y) \)
+et \( \mathrm{Cov}(X,Y) \). \pts{3,5 pts}
+\item Calculer le coefficient de corrélation \( r \) à 0,01 près et l'interpréter. \pts{1,5 pt}
+\item Déterminer une équation de la droite de régression de \( Y \) en \( X \) (coefficients à 0,01 près), puis la tracer. \pts{2,5 pts}
+\item Quelle note peut-on prévoir pour un élève qui révise 6 heures ? Arrondir à l'unité. \pts{1 pt}
+\item Que donne la formule pour 20 heures de révision ? Que faut-il en penser ? \pts{1 pt}
+\end{enumerate}
+\exod{4}{À partir des paramètres}
+Pour une série double, on donne \( \overline x=10 \), \( \overline y=24 \), \( V(X)=25 \), \( V(Y)=4 \) et
+\( \mathrm{Cov}(X,Y)=-9 \).
+\begin{enumerate}
+\item Déterminer une équation de la droite de régression de \( Y \) en \( X \). \pts{2 pts}
+\item Calculer \( r \). La corrélation est-elle forte ? Dans quel sens varient \( X \) et \( Y \) ? \pts{2 pts}
+\end{enumerate}
+\exod{4}{Vrai ou faux}
+Répondre par vrai ou faux et justifier.
+\begin{enumerate}
+\item On peut trouver un coefficient de corrélation égal à 1,2.
+\item Si \( r=0{,}05 \), on peut faire des prévisions avec la droite de régression.
+\item Si \( r=-0{,}96 \), la corrélation est faible.
+\item Si \( \overline x=7 \) et si la droite de régression a pour équation \( y=2x+5 \), alors \( \overline y=19 \).
+\end{enumerate}
+
+\bigskip
+\begin{center}\textit{La clarté de la rédaction et la justification des réponses seront prises en compte.}\end{center}
+
+\end{document}

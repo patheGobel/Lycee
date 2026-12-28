@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ BARÈME DE CHAQUE QUESTION ===============
+\newcommand{\pts}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfill\mbox{\textit{(#1)}}%
+  \parfillskip=0pt \finalhyphendemerits=0 \par}}
+%================ EXERCICE NOTÉ : \exod{points}{titre} =====
+\newcommand{\exod}[2]{\par\needspace{6\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myred}{\underline{Exercice \theexo}} : #2} \hfill \textbf{(#1 points)}\par\nopagebreak\smallskip}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  \textbf{Lycée de Dindéfélo} \hfill \textbf{Année scolaire : 2026 -- 2027}\\[0.1cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Classe : Terminale L}\\[0.3cm]
+  {\Large\bfseries\underline{\textcolor{red}{Devoir de mathématiques : Suites numériques}}}\\[0.15cm]
+  \textbf{Durée : 2 heures} \qquad Calculatrice autorisée \qquad \textbf{Note : \dots\dots/20}
+\end{center}
+
+\exod{4}{Déterminer une suite et étudier ses variations}
+On donne \( u_n=\frac{2n+3}{n+1} \), et la suite \( (v_n) \) définie par \( v_0=4 \) et \( v_{n+1}=2v_n-3 \).
+\begin{enumerate}
+\item Calculer \( u_0 \), \( u_1 \), \( u_2 \), puis \( v_1 \), \( v_2 \), \( v_3 \). \pts{1,5 pt}
+\item Montrer que \( u_{n+1}-u_n=\frac{-1}{(n+1)(n+2)} \). En déduire le sens de variation de \( (u_n) \). \pts{1,5 pt}
+\item Étudier la convergence de \( (u_n) \). \pts{1 pt}
+\end{enumerate}
+\exod{5}{Suites arithmétiques}
+\begin{enumerate}
+\item Montrer que la suite \( w_n=6n-1 \) est arithmétique. Préciser sa raison et son premier terme \( w_0 \). \pts{1,5 pt}
+\item \( (a_n) \) est une suite arithmétique telle que \( a_2=9 \) et \( a_6=25 \).
+\begin{enumerate}
+\item Calculer la raison et \( a_0 \), puis exprimer \( a_n \) en fonction de \( n \). \pts{2 pts}
+\item Calculer la somme \( S=a_0+a_1+\dots+a_{24} \). \pts{1,5 pt}
+\end{enumerate}
+\end{enumerate}
+\exod{5}{Suites géométriques}
+\begin{enumerate}
+\item Montrer que la suite \( t_n=7\times\left(\frac13\right)^n \) est géométrique. Est-elle convergente ? \pts{1,5 pt}
+\item \( (b_n) \) est une suite géométrique telle que \( b_1=10 \) et \( b_4=80 \).
+\begin{enumerate}
+\item Calculer la raison et \( b_0 \), puis exprimer \( b_n \) en fonction de \( n \). \pts{2 pts}
+\item Calculer la somme \( S'=b_0+b_1+\dots+b_7 \). \pts{1,5 pt}
+\end{enumerate}
+\end{enumerate}
+\exod{3}{Nature et convergence}
+\begin{enumerate}
+\item Montrer que la suite \( c_n=3n^2+1 \) n'est ni arithmétique ni géométrique. \pts{1,5 pt}
+\item Étudier la convergence des suites \( x_n=(0{,}8)^n \), \( y_n=5-2n \) et \( z_n=\frac{4n+1}{n+2} \). \pts{1,5 pt}
+\end{enumerate}
+\exod{3}{L'épargne de Moussa}
+Moussa place 100\,000 F à 5\,\% par an. On note \( C_n \) son capital au bout de \( n \) années, avec \( C_0=100\,000 \).
+\begin{enumerate}
+\item Calculer \( C_1 \) et \( C_2 \). \pts{1 pt}
+\item Montrer que \( (C_n) \) est géométrique, puis exprimer \( C_n \) en fonction de \( n \). \pts{1 pt}
+\item Calculer le capital au bout de 10 ans. Arrondir au franc. \pts{1 pt}
+\end{enumerate}
+
+\bigskip
+\begin{center}\textit{La clarté de la rédaction et la justification des réponses seront prises en compte.}\end{center}
+
+\end{document}
