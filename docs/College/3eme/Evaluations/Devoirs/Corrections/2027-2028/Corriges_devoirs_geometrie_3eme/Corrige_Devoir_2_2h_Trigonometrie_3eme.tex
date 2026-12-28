@@ -1,0 +1,303 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myblue}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé du devoir 2}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+\noindent\textbf{Lycée Dindéfélo} \hfill \textbf{Année scolaire :} 2026 -- 2027\\
+\textbf{Classe :} 3\ieme{} \hfill \textbf{Prof :} M. BA\par\vspace{2mm}
+\begin{tcolorbox}[enhanced,colback=myblue!5!white,colframe=myblue,arc=2mm,boxrule=1pt,top=2mm,bottom=2mm]
+\centering
+{\Large\bfseries\color{myblue} Corrigé du devoir n\textsuperscript{o}~2}\\[1.5mm]
+{\large Relations trigonométriques dans un triangle rectangle}\\[2mm]
+\normalsize\textbf{Durée :} 2 heures
+\end{tcolorbox}
+
+\begin{correction}{Exercice 1 : Vrai ou faux \quad (5 points)}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{Faux} : le côté adjacent est plus petit que l'hypoténuse, donc le cosinus est plus petit que $1$.
+\item \textbf{Vrai} : $[AC]$ est le côté opposé à $\ang{ABC}$ et $[AB]$ le côté adjacent.
+\item \textbf{Faux} : $\sin \ang{ABC} = \frac{AC}{BC}$. Le quotient $\frac{AB}{BC}$ est le cosinus.
+\item \textbf{Vrai} : $25\D + 65\D = 90\D$, les deux angles sont complémentaires.
+\item \textbf{Faux} : $\sin 60\D = \frac{\sqrt{3}}{2}$ et $2 \times \sin 30\D = 2 \times \frac{1}{2} = 1$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Passer d'un rapport à l'autre \quad (5 points)}
+\begin{enumerate}
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+\cos^2 x &= 1 - \sin^2 x \\
+&= 1 - \frac{64}{289} \\
+&= \frac{225}{289}
+\end{aligned}$\par\smallskip $\cos x > 0$, donc $\boxed{\cos x = \frac{15}{17}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+\tan x &= \frac{\sin x}{\cos x} \\
+&= \frac{8}{17} \times \frac{17}{15} \\
+&= \boxed{\frac{8}{15}}
+\end{aligned}$
+\end{minipage}\par
+
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+\sin^2 x &= 1 - \cos^2 x \\
+&= 1 - \frac{5}{9} \\
+&= \frac{4}{9}
+\end{aligned}$\par\smallskip $\sin x > 0$, donc $\boxed{\sin x = \frac{2}{3}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+\tan x &= \frac{2}{3} \times \frac{3}{\sqrt{5}} \\
+&= \frac{2}{\sqrt{5}} \\
+&= \boxed{\frac{2\sqrt{5}}{5}}
+\end{aligned}$
+\end{minipage}\par
+
+\item $\begin{aligned}[t]
+1 + \tan^2 x &= 1 + \frac{\sin^2 x}{\cos^2 x} \\
+&= \frac{\cos^2 x + \sin^2 x}{\cos^2 x} \\
+&= \frac{1}{\cos^2 x}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Calculs sans calculatrice \quad (5 points)}
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{aligned}[t]
+A &= 4 \times \frac{3}{4} - 2 \times \frac{1}{2} \\
+&= 3 - 1 \\
+&= \boxed{2}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{aligned}[t]
+B &= \left(\frac{\sqrt{3}}{2} + \frac{\sqrt{3}}{2}\right)^2 \\
+&= (\sqrt{3})^2 \\
+&= \boxed{3}
+\end{aligned}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$35\D + 55\D = 90\D$, donc $\cos 55\D = \sin 35\D$ :\par\smallskip $\begin{aligned}[t]
+C &= \cos^2 35\D + \sin^2 35\D \\
+&= \boxed{1}
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$\begin{aligned}[t]
+D &= \frac{\sqrt{3}}{3} \times \sqrt{3} - \left(\frac{\sqrt{2}}{2}\right)^2 \\
+&= 1 - \frac{1}{2} \\
+&= \boxed{\frac{1}{2}}
+\end{aligned}$
+\end{minipage}\par\smallskip
+
+\end{correction}
+
+\begin{correction}{Exercice 4 : Cerf-volant et château d'eau \quad (5 points)}
+\begin{enumerate}
+\item On travaille dans un triangle rectangle dont l'hypoténuse est la ficelle ($50$ m).\\
+a) $h = 50 \times \sin 55\D \approx 41{,}0$ m. La main est à $1{,}5$ m du sol : $41{,}0 + 1{,}5 = 42{,}5$.\\
+\textbf{Le cerf-volant est à environ $42{,}5$ m du sol.}\\
+b) $d = 50 \times \cos 55\D \approx \boxed{28{,}7\ \text{m}}$
+\item $\begin{aligned}[t]
+&\tan 38\D = \frac{h}{40} \\
+\iff\ &h = 40 \times \tan 38\D \\
+\iff\ &\boxed{h \approx 31{,}3\ \text{m}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\end{document}

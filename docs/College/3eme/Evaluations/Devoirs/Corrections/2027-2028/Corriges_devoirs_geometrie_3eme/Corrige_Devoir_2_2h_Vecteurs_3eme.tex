@@ -1,0 +1,283 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myblue}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé du devoir 2}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\begin{document}
+\noindent\textbf{Lycée Dindéfélo} \hfill \textbf{Année scolaire :} 2026 -- 2027\\
+\textbf{Classe :} 3\ieme{} \hfill \textbf{Prof :} M. BA\par\vspace{2mm}
+\begin{tcolorbox}[enhanced,colback=myblue!5!white,colframe=myblue,arc=2mm,boxrule=1pt,top=2mm,bottom=2mm]
+\centering
+{\Large\bfseries\color{myblue} Corrigé du devoir n\textsuperscript{o}~2}\\[1.5mm]
+{\large Vecteurs}\\[2mm]
+\normalsize\textbf{Durée :} 2 heures
+\end{tcolorbox}
+
+\begin{correction}{Exercice 1 : Vrai ou faux \quad (4 points)}
+\begin{enumerate}[label=\alph*)]
+\item \textbf{Vrai} : c'est la relation de Chasles.
+\item \textbf{Faux} : pour les longueurs, l'égalité est vraie seulement si $F \in [EG]$. Sinon, $EF + FG > EG$.
+\item \textbf{Faux} : $2(\vec{u} + \vec{v}) = 2\vec{u} + 2\vec{v}$.
+\item \textbf{Vrai} : l'un est le produit de l'autre par un réel.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Parallélogramme et constructions \quad (5 points)}
+\begin{enumerate}
+\item $\V{AB} + \V{AD} = \V{AC}$ \quad ; \quad $\V{OA} + \V{OC} = \vec{0}$ \quad ; \quad $\V{AB} - \V{AD} = \V{DA} + \V{AB} = \V{DB}$
+\item et \textbf{3.}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[gray!50,thin,step=1] (0,0) grid (10,5);
+\draw[thick] (1.000,1.000) -- (5.000,1.000) -- (7.000,3.000) -- (3.000,3.000) -- (1.000,1.000);
+\draw[thick,dashed] (5.000,1.000) -- (9.000,1.000) -- (7.000,3.000);
+\draw[vec,mygreen] (3.000,3.000) -- (5.000,1.000);
+\draw[vec,mygreen] (3.000,3.000) -- (7.000,3.000);
+\draw[vec,myred] (3.000,3.000) -- (9.000,1.000);
+\draw[vec,myviolet] (1.000,1.000) -- (4.000,4.000);
+\fill (1.000,1.000) circle (1.6pt);
+\node[font=\small] at (0.790,0.636) {$A$};
+\fill (5.000,1.000) circle (1.6pt);
+\node[font=\small] at (5.000,0.580) {$B$};
+\fill (7.000,3.000) circle (1.6pt);
+\node[font=\small] at (7.297,3.297) {$C$};
+\fill (3.000,3.000) circle (1.6pt);
+\node[font=\small] at (2.586,3.073) {$D$};
+\fill (9.000,1.000) circle (1.6pt);
+\node[font=\small] at (9.297,0.703) {$E$};
+\fill (4.000,4.000) circle (1.6pt);
+\node[font=\small] at (4.210,4.364) {$F$};
+
+\end{tikzpicture}
+\end{center}
+
+$DBEC$ est un parallélogramme (règle du parallélogramme). $F$ est sur $[AD)$ avec $AF = 1{,}5\,AD$.
+\setcounter{enumi}{3}
+\item $DBEC$ est un parallélogramme, donc $\V{BE} = \V{DC}$. $ABCD$ est un parallélogramme, donc $\V{DC} = \V{AB}$. Ainsi $\V{AB} = \V{BE}$ : \textbf{$B$ est le milieu de $[AE]$}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Trois points alignés \quad (6 points)}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+\V{AI} &= \V{AB} + \V{BI} \\
+&= \V{AB} + \frac{1}{2}\V{BC} \\
+&= \V{AB} + \frac{1}{2}(\V{BA} + \V{AC}) \\
+&= \frac{1}{2}\V{AB} + \frac{1}{2}\V{AC}
+\end{aligned}$
+\item $\V{AG} = \frac{2}{3}\left(\frac{1}{2}\V{AB} + \frac{1}{2}\V{AC}\right) = \boxed{\frac{1}{3}\V{AB} + \frac{1}{3}\V{AC}}$
+\item $\begin{aligned}[t]
+\V{BG} &= \V{BA} + \V{AG} \\
+&= -\V{AB} + \frac{1}{3}\V{AB} + \frac{1}{3}\V{AC} \\
+&= -\frac{2}{3}\V{AB} + \frac{1}{3}\V{AC}
+\end{aligned}$
+\item $\V{BK} = \V{BA} + \V{AK} = \boxed{-\V{AB} + \frac{1}{2}\V{AC}}$
+\item $\frac{2}{3}\V{BK} = -\frac{2}{3}\V{AB} + \frac{1}{3}\V{AC} = \V{BG}$. $\V{BG}$ et $\V{BK}$ sont colinéaires et ont le point $B$ en commun : \textbf{$B$, $G$ et $K$ sont alignés}.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 4 : Calcul vectoriel et droites parallèles \quad (5 points)}
+\begin{enumerate}
+\item $3\vec{u} - 3\vec{v} - 2\vec{u} + 4\vec{v} = \boxed{\vec{u} + \vec{v}}$
+\item $\begin{aligned}[t]
+&3\vec{x} - \vec{x} = -3\vec{u} - \vec{u} \\
+\iff\ &2\vec{x} = -4\vec{u} \\
+\iff\ &\boxed{\vec{x} = -2\vec{u}}
+\end{aligned}$
+\item a) $\begin{aligned}[t]
+\V{MN} &= \V{MB} + \V{BC} + \V{CN} \\
+&= \frac{1}{2}\V{AB} + \V{BC} + \frac{1}{2}\V{BA} \\
+&= \V{BC}
+\end{aligned}$\\[2mm]
+b) $\V{MN}$ et $\V{BC}$ sont égaux, donc colinéaires : \textbf{$(MN) \parallel (BC)$}.
+\end{enumerate}
+\end{correction}
+
+\end{document}
