@@ -1,0 +1,261 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% CORRIGÉS DES EXERCICES
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+\newcounter{exo}
+\newcommand{\exo}{%
+  \par\medskip\needspace{6\baselineskip}%
+  \refstepcounter{exo}%
+  \textbf{\textcolor{myorange}{Exercice \theexo :}} \ignorespaces
+}
+
+% Titre d'une partie (un point du cours)
+\newcommand{\point}[1]{%
+  \par\needspace{11\baselineskip}\vspace{0.35cm}%
+  {\Large\underline{\textbf{\textcolor{red}{#1}}}}\par}
+
+% Espacement plus serré autour des listes en colonnes
+\setlength{\multicolsep}{5pt plus 1pt minus 1pt}
+
+% Double barre bien visible dans les tableaux
+\tkzTabSetup[doubledistance=2.5pt]
+\tikzset{double style/.append style={line width=1.2pt}}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Corrigé de la série : Dénombrement}}\\[0.15cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+% =====================================================
+\point{I. Suites à $p$ éléments non distincts}
+
+\exo
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Situation} & \textbf{L'ordre compte ?} & \textbf{Répétition possible ?} \\
+\hline
+Composer un code de $4$ chiffres & oui & oui \\
+\hline
+Choisir $3$ élèves pour porter des tables & non & non \\
+\hline
+Attribuer les médailles d'or, d'argent et de bronze & oui & non \\
+\hline
+Lancer un dé $5$ fois et noter les résultats & oui & oui \\
+\hline
+Tirer $2$ boules en même temps dans une urne & non & non \\
+\hline
+\end{tabular}
+\end{center}
+
+\exo \\
+L'ordre compte et la répétition est permise : on calcule $n^p$.
+\begin{enumerate}
+    \item $n = 3$ lettres et $p = 4$ : \; $3^4 = 81$ mots.
+    \item $n = 6$ faces et $p = 2$ dés : \; $6^2 = 36$ résultats. Les dés ont des couleurs différentes, donc l'ordre compte.
+    \item $n = 10$ chiffres et $p = 3$ : \; $10^3 = 1\,000$ numéros.
+    \item $n = 2$ réponses et $p = 6$ questions : \; $2^6 = 64$ façons.
+\end{enumerate}
+\needspace{13\baselineskip}
+
+\exo
+
+\vspace{0.25cm}
+\begin{minipage}[c]{0.5\textwidth}
+On note $E_1$, $E_2$ les entrées, $P_1$, $P_2$, $P_3$ les plats et $D_1$, $D_2$ les desserts. L'arbre se termine par $12$ branches : il y a \textbf{$12$ menus}.
+
+\medskip
+\textbf{Par le calcul :} $2$ choix d'entrée, puis $3$ choix de plat, puis $2$ choix de dessert : $2 \times 3 \times 2 = 12$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=0.42cm]
+\coordinate (r) at (0,0);
+\foreach \k/\y in {1/3,2/-3}{
+  \node (e) at (1.5,\y) {$E_\k$};
+  \draw[blue,thick] (r) -- (e.west);
+  \foreach \l/\d in {1/2,2/0,3/-2}{
+    \node (p) at (3.2,\y+\d) {$P_\l$};
+    \draw[blue,thick] (e.east) -- (p.west);
+    \foreach \m/\g in {1/0.5,2/-0.5}{
+      \node (d) at (5,\y+\d+\g) {\small $D_\m$};
+      \draw[blue,thick] (p.east) -- (d.west);}}}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.25cm}
+
+% =====================================================
+\point{II. Suites à $p$ éléments distincts}
+
+\exo
+\begin{multicols}{2}
+    \begin{enumerate}
+        \item $A_9^2 = 9 \times 8 = 72$
+        \item $A_5^3 = 5 \times 4 \times 3 = 60$
+        \item $5! = 5 \times 4 \times 3 \times 2 \times 1 = 120$
+        \item $\frac{6!}{4!} = \frac{6 \times 5 \times 4!}{4!} = 6 \times 5 = 30$
+        \item $A_4^4 = 4! = 4 \times 3 \times 2 \times 1 = 24$
+    \end{enumerate}
+\end{multicols}
+
+\exo \\
+L'ordre compte et la répétition est interdite.
+\begin{enumerate}
+    \item $A_{10}^3 = 10 \times 9 \times 8 = 720$ podiums.
+    \item MATHS a $5$ lettres différentes : \; $A_5^3 = 5 \times 4 \times 3 = 60$ mots.
+    \item On range toutes les lettres, qui sont différentes : \; $4! = 24$ façons.
+    \item On range les $7$ élèves : \; $7! = 5\,040$ files.
+\end{enumerate}
+
+% =====================================================
+\point{III. Parties à $p$ éléments}
+
+\exo \\
+Les parties à $2$ éléments sont : $\{a\,;b\}$, $\{a\,;c\}$, $\{a\,;d\}$, $\{a\,;e\}$, $\{b\,;c\}$, $\{b\,;d\}$, $\{b\,;e\}$, $\{c\,;d\}$, $\{c\,;e\}$ et $\{d\,;e\}$. Il y en a $10$. \\[0.1cm]
+Avec la formule : $C_5^2 = \frac{5 \times 4}{2 \times 1} = 10$.
+
+\exo
+\begin{multicols}{2}
+    \begin{enumerate}
+        \item $C_9^2 = \frac{9 \times 8}{2 \times 1} = 36$
+        \item $C_8^3 = \frac{8 \times 7 \times 6}{3 \times 2 \times 1} = 56$
+        \item $C_{12}^{10} = C_{12}^2 = \frac{12 \times 11}{2 \times 1} = 66$
+        \item $C_5^5 = 1$
+        \item $C_{20}^1 = 20$
+    \end{enumerate}
+\end{multicols}
+
+\exo \\
+L'ordre ne compte pas.
+\begin{enumerate}
+    \item $C_8^3 = 56$ choix.
+    \item Un match, c'est un groupe de $2$ équipes : $C_{10}^2 = \frac{10 \times 9}{2 \times 1} = 45$ matchs.
+    \item Un segment est formé par $2$ points : $C_6^2 = \frac{6 \times 5}{2 \times 1} = 15$ segments. \\[0.1cm]
+    Un triangle est formé par $3$ points : $C_6^3 = \frac{6 \times 5 \times 4}{3 \times 2 \times 1} = 20$ triangles.
+\end{enumerate}
+
+\exo
+\begin{enumerate}
+    \item On choisit $4$ élèves parmi $12$ : $C_{12}^4 = \frac{12 \times 11 \times 10 \times 9}{4 \times 3 \times 2 \times 1} = \frac{11\,880}{24} = 495$ groupes.
+    \item $C_7^2 \times C_5^2 = 21 \times 10 = 210$ groupes.
+    \item On choisit $4$ filles parmi $7$ : $C_7^4 = C_7^3 = \frac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$ groupes.
+    \item « Au moins un garçon » est le contraire de « que des filles » : $495 - 35 = 460$ groupes.
+\end{enumerate}
+
+% =====================================================
+\point{IV. Bien choisir sa méthode}
+
+\exo
+\begin{enumerate}
+    \item Ordre et répétition : \; $8^3 = 512$ tirages.
+    \item Ordre, sans répétition : \; $A_8^3 = 8 \times 7 \times 6 = 336$ tirages.
+    \item Sans ordre : \; $C_8^3 = \frac{336}{6} = 56$ tirages.
+\end{enumerate}
+
+\exo
+\begin{enumerate}
+    \item Deux rôles différents, pas de répétition : suite à $2$ éléments distincts. \; $A_{15}^2 = 15 \times 14 = 210$.
+    \item Pas d'ordre : partie à $3$ éléments. \; $C_{15}^3 = \frac{15 \times 14 \times 13}{3 \times 2 \times 1} = 455$.
+    \item Les prix sont différents (l'ordre compte) et la répétition est permise : suite à $3$ éléments non distincts. \; $15^3 = 3\,375$.
+\end{enumerate}
+
+\exo \\
+Ousmane a calculé $A_{10}^2$, comme si l'ordre comptait : il compte deux fois chaque groupe («~Ali et Binta~», puis «~Binta et Ali~»). Dans un groupe, l'ordre ne compte pas. Il faut diviser par $2! = 2$ : \; $C_{10}^2 = \frac{90}{2} = $ \textbf{$45$ groupes}.
+
+% =====================================================
+\point{V. Synthèse}
+
+\exo
+\begin{enumerate}
+    \item $26^2 \times 10^3 = 676 \times 1\,000 = 676\,000$ plaques.
+    \item $A_{26}^2 \times A_{10}^3 = (26 \times 25) \times (10 \times 9 \times 8) = 650 \times 720 = 468\,000$ plaques.
+\end{enumerate}
+
+\exo
+\begin{enumerate}
+    \item Une poignée de main, c'est un groupe de $2$ personnes, donc $C_n^2 = 45$. \\[0.1cm]
+    $\begin{aligned}[t]
+    \frac{n(n - 1)}{2} = 45 &\iff n(n - 1) = 90 \\
+    &\iff n^2 - n - 90 = 0
+    \end{aligned}$ \\[0.1cm]
+    $\Delta = 1 + 360 = 361 = 19^2$, donc $n = \frac{1 + 19}{2} = 10$ (l'autre solution, $-9$, est négative). Il y a \textbf{$10$ personnes}.
+    \item $\begin{aligned}[t]
+    A_n^2 = 56 &\iff n(n - 1) = 56 \\
+    &\iff n^2 - n - 56 = 0
+    \end{aligned}$ \\[0.1cm]
+    $\Delta = 1 + 224 = 225 = 15^2$, donc $n = \frac{1 + 15}{2} = 8$ (l'autre solution, $-7$, est négative).
+\end{enumerate}
+
+\end{document}
