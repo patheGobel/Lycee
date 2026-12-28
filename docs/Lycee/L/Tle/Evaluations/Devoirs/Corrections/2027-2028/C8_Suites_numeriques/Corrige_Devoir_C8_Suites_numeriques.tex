@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  \textbf{Lycée de Dindéfélo} \hfill \textbf{Année scolaire : 2026 -- 2027}\\[0.1cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Classe : Terminale L}\\[0.3cm]
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé du devoir : Suites numériques}}}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item \( u_0=3 \) ; \( u_1=\frac52 \) ; \( u_2=\frac73 \). \quad \( v_1=8-3=5 \) ; \( v_2=10-3=7 \) ; \( v_3=14-3=11 \).
+\item On calcule la différence :
+\al{u_{n+1}-u_n&=\frac{2n+5}{n+2}-\frac{2n+3}{n+1}\\&=\frac{(2n+5)(n+1)-(2n+3)(n+2)}{(n+2)(n+1)}\\
+&=\frac{2n^2+7n+5-2n^2-7n-6}{(n+2)(n+1)}\\&=\frac{-1}{(n+1)(n+2)}}
+Elle est négative pour tout \( n \) : \( (u_n) \) est strictement décroissante.
+\item \( u_n \) a la même limite que \( \frac{2n}{n}=2 \) : la suite converge vers 2.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( w_{n+1}-w_n=6(n+1)-1-6n+1=6 \), qui est constant : la suite est arithmétique de raison 6 et \( w_0=-1 \).
+\item \begin{enumerate}
+\item \( a_6=a_2+4r \) donne \( 25=9+4r \), donc \( r=4 \). \( a_0=a_2-2r=1 \). Donc \( a_n=1+4n \).
+\item Il y a 25 termes et \( a_{24}=97 \) :
+\al{S&=25\times\frac{1+97}{2}\\&=1\,225}
+\end{enumerate}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( t_{n+1}=7\times\left(\frac13\right)^{n+1}=\frac13t_n \) : la suite est géométrique de raison \( \frac13 \) et \( t_0=7 \).
+Comme \( -1<\frac13<1 \), elle converge vers 0.
+\item \begin{enumerate}
+\item \( b_4=b_1\times q^3 \) donne \( q^3=\frac{80}{10}=8 \), donc \( q=2 \). \( b_0=\frac{b_1}{q}=5 \). Donc \( b_n=5\times2^n \).
+\item Il y a 8 termes :
+\al{S'&=5\times\frac{1-2^8}{1-2}\\&=5\times255\\&=1\,275}
+\end{enumerate}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( c_0=1 \), \( c_1=4 \), \( c_2=13 \). \( c_1-c_0=3 \) et \( c_2-c_1=9 \) : pas arithmétique. \( \frac{c_1}{c_0}=4 \) et
+\( \frac{c_2}{c_1}=\frac{13}{4} \) : pas géométrique.
+\item \( (x_n) \) est géométrique avec \( -1<0{,}8<1 \) : elle converge vers 0. \( (y_n) \) a pour limite \( \minf \) : elle est
+divergente. \( z_n \) a la même limite que \( \frac{4n}{n}=4 \) : elle converge vers 4.
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( C_1=100\,000\times1{,}05=105\,000 \) F et \( C_2=105\,000\times1{,}05=110\,250 \) F.
+\item \( C_{n+1}=C_n+0{,}05\,C_n=1{,}05\,C_n \) : la suite est géométrique de raison 1,05. Donc
+\( C_n=100\,000\times(1{,}05)^n \).
+\item \( C_{10}=100\,000\times(1{,}05)^{10}\approx162\,889 \) F.
+\end{enumerate}
+
+\end{document}

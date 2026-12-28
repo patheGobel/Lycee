@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+
+%================ ENCODAGE ET LANGUE =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+
+%================ MATHÉMATIQUES ==========================
+\usepackage{amsmath,amssymb}
+\everymath{\displaystyle}
+\setlength{\jot}{6pt} % espace entre les lignes de calcul
+
+%================ MISE EN PAGE ===========================
+\usepackage[left=1.5cm,right=1.5cm,top=1.1cm,bottom=1.4cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}        % évite de couper un exemple en bas de page
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%================ COULEURS, BOÎTES, TABLEAUX =============
+\usepackage[most]{tcolorbox}
+\usepackage{tkz-tab}
+\definecolor{myred}{RGB}{180,40,40}
+\definecolor{myblue}{RGB}{20,50,120}
+\definecolor{mygreen}{RGB}{20,110,60}
+\definecolor{myorange}{RGB}{200,95,0}
+
+%================ FILIGRANE ==============================
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \AtTextCenter{\makebox[0pt]{\rotatebox{45}{%
+    \textcolor[gray]{0.93}{\fontsize{5cm}{5cm}\selectfont PGB}}}}}
+
+%================ LISTES =================================
+\newcommand\circitem[1]{\tikz[baseline=(c.base)]
+  \node[circle,draw=gray,fill=red!45,minimum size=1.3em,inner sep=0](c){#1};}
+\newcommand\boxitem[1]{\tikz[baseline=(c.base)]
+  \node[fill=cyan!50,minimum size=1.3em,inner sep=0](c){#1};}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\signe}[1]{\text{signe de }#1}
+
+\newcommand{\oo}[2]{\mathopen{]}#1\,;#2\mathclose{[}} % ]a;b[
+\newcommand{\fo}[2]{\mathopen{[}#1\,;#2\mathclose{[}} % [a;b[
+\newcommand{\of}[2]{\mathopen{]}#1\,;#2\mathclose{]}} % ]a;b]
+\newcommand{\limi}[1]{\lim\limits_{#1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+
+%================ COURBES ================================
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15,
+  repere/.style={axis lines=middle,xlabel={$x$},ylabel={$y$},
+    grid=major,major grid style={gray!35},x=0.85cm,y=0.85cm,
+    xtick distance=1,ytick distance=1,
+    ticklabel style={font=\tiny,inner sep=1pt},samples=120,clip=true},
+  courbe/.style={myblue,very thick,mark=none},
+  asym/.style={myred,thick,dashed,mark=none,samples=2},
+  tgte/.style={mygreen,thick,mark=none,samples=2}}
+\newcommand{\pt}[3]{\fill[myred] (axis cs:#1) circle (2.2pt) node[#2,font=\small]{#3};}
+
+\pgfplotsset{nuage/.style={axis lines=left,grid=major,major grid style={gray!35},
+  ticklabel style={font=\scriptsize},xlabel style={font=\small},ylabel style={font=\small}},
+  points/.style={only marks,mark=*,mark size=2.3pt,myblue},
+  droite/.style={myred,thick,mark=none,samples=2}}
+
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{babel}          % évite un conflit entre le français et TikZ
+\newcommand{\dx}{\,\mathrm{d}x}
+\newcommand{\integ}[2]{\int_{#1}^{#2}}
+\pgfplotsset{airep/.style={draw=none,fill=myblue!25},airen/.style={draw=none,fill=myred!25}}
+
+%================ SÉRIE D'EXERCICES ======================
+\usepackage{multicol}
+\setlength{\multicolsep}{3pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=1pt}
+\newcounter{exo}
+\newcommand{\exo}[2]{\par\needspace{7\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{myblue}{Exercice \theexo}}\quad
+  \textcolor{myorange}{\ifcase#1\or$\star$\or$\star\star$\or$\star\star\star$\fi}\quad
+  \textbf{#2}\par\nopagebreak}
+\newenvironment{points}{\begin{center}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|l|c|}\hline\textbf{Points du chapitre} & \textbf{Exercices}\\ \hline}
+  {\end{tabular}\end{center}}
+\newcommand{\pp}[2]{#1 & #2\\ \hline}
+
+%================ CORRIGÉ ================================
+\newcommand{\card}{\mathrm{card}\,}
+\newcommand{\cor}{\par\needspace{5\baselineskip}\medskip\refstepcounter{exo}%
+  \textbf{\textcolor{mygreen}{Corrigé de l'exercice \theexo}}\par\nopagebreak}
+% Calcul sur plusieurs lignes
+\newcommand{\al}[1]{\[\begin{aligned}#1\end{aligned}\]}
+% Tableau de variations : \tabv[f]{valeurs de x}{signes de f'}{variations de f}
+\newcommand{\tabv}[4][f]{\begin{center}\begin{tikzpicture}
+  \tkzTabInit[lgt=1.7,espcl=2.5]{$x$/.7,$#1'(x)$/.7,$#1(x)$/1.5}{#2}
+  \tkzTabLine{#3}
+  \tkzTabVar{#4}
+  \end{tikzpicture}\end{center}}
+% Courbe : \begin{graphe}[options]{xmin}{xmax}{ymin}{ymax}
+\newenvironment{graphe}[5][]{\begin{center}\begin{tikzpicture}
+  \begin{axis}[repere,x=0.7cm,y=0.7cm,xmin=#2,xmax=#3,ymin=#4,ymax=#5,#1]}
+  {\end{axis}\end{tikzpicture}\end{center}}
+
+\begin{document}
+%================ EN-TÊTE (à adapter) ====================
+\begin{center}
+  \textbf{Lycée de Dindéfélo} \hfill \textbf{Année scolaire : 2026 -- 2027}\\[0.1cm]
+  \textbf{Prof : M. BA} \hfill \textbf{Classe : Terminale L}\\[0.3cm]
+  {\Large\bfseries\underline{\textcolor{red}{Corrigé du devoir : Fonction exponentielle népérienne}}}
+\end{center}
+
+\cor
+\begin{enumerate}
+\item \( A=7 \) ; \quad \( B=-4 \) ; \quad \( C=e^{\ln(2^3)}=8 \) ; \quad \( D=\frac{e^{3x+2}}{e^{3x}}=e^2 \).
+\item \( \ln x=5\Leftrightarrow x=e^5 \) \quad et \quad \( e^x=\frac12\Leftrightarrow x=\ln\frac12=-\ln2 \).
+\item On note \( f(x)=e^x \). \( f(0)=1 \) et \( f'(0)=1 \) : la tangente a pour équation \( y=x+1 \).
+\tabv{$-\infty$,$+\infty$}{,+,}{-/$0$,+/$+\infty$}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( 4x-3=x+6\Leftrightarrow x=3 \) : \( S=\{3\} \).
+\item \( e^x=7\Leftrightarrow x=\ln7 \) : \( S=\{\ln7\} \).
+\item \( e^x=-1 \) est impossible, car \( e^x>0 \) : \( S=\varnothing \).
+\item On pose \( X=e^x>0 \) : \( X^2-7X+10=0 \), \( \Delta=9 \), \( X=2 \) ou \( X=5 \). \( S=\{\ln2\,;\ln5\} \).
+\item \( e^{2x-1}\leq e^0\Leftrightarrow2x-1\leq0\Leftrightarrow x\leq\frac12 \) : \( S=\of{\minf}{\tfrac12} \).
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item \( xe^x \) tend vers 0 en \( \minf \) : la première limite est 2.
+
+\( \frac{3x-1}{e^x}=3\,\frac{x}{e^x}-\frac{1}{e^x} \) : la deuxième limite est 0.
+
+\( e^x-4x=x\left(\frac{e^x}{x}-4\right) \) : la troisième limite est \( \pinf \).
+\item \( f'(x)=2xe^x+(x^2+1)e^x=(x^2+2x+1)e^x=(x+1)^2e^x \) \quad et \quad \( g'(x)=-2e^{5-2x} \).
+\al{h'(x)&=\frac{e^x(e^x+2)-e^x\times e^x}{(e^x+2)^2}\\&=\frac{2e^x}{(e^x+2)^2}}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item En \( \minf \), \( f(x)=3e^x-xe^x \) tend vers 0 : la droite \( y=0 \) est asymptote. En \( \pinf \), \( 3-x \) tend vers
+\( \minf \) et \( e^x \) vers \( \pinf \) : la limite est \( \minf \).
+\item \( f'(x)=-e^x+(3-x)e^x=(2-x)e^x \), du signe de \( 2-x \). \( f(2)=e^2 \).
+\tabv{$-\infty$,$2$,$+\infty$}{,+,z,-,}{-/$0$,+/$e^2$,-/$-\infty$}
+\item \( f(x)=0\Leftrightarrow x=3 \) et \( f(0)=3 \) : points \( (3\,;0) \) et \( (0\,;3) \).
+\begin{graphe}[x=0.85cm,y=0.5cm]{-5}{4}{-3.5}{8.8}
+\addplot[courbe,domain=-4.9:3.14]{(3-x)*exp(x)};\addplot[tgte] coordinates {(1.3,7.389)(2.7,7.389)};
+\pt{2,7.389}{above}{}\pt{0,3}{above left}{}\pt{3,0}{below left}{}
+\end{graphe}
+\end{enumerate}
+\cor
+\begin{enumerate}
+\item En \( \minf \), \( g(x)=(x-1)e^{-x} \) : \( x-1 \) tend vers \( \minf \) et \( e^{-x} \) vers \( \pinf \), donc la limite est
+\( \minf \). En \( \pinf \), \( g(x)=\frac{x}{e^x}-\frac{1}{e^x} \) : la limite est 0.
+\item On dérive un quotient ; \( g(2)=\frac{1}{e^2}\approx0{,}14 \).
+\al{g'(x)&=\frac{e^x-(x-1)e^x}{(e^x)^2}\\&=\frac{2-x}{e^x}}
+\tabv[g]{$-\infty$,$2$,$+\infty$}{,+,z,-,}{-/$-\infty$,+/$\frac{1}{e^2}$,-/$0$}
+\end{enumerate}
+
+\end{document}
