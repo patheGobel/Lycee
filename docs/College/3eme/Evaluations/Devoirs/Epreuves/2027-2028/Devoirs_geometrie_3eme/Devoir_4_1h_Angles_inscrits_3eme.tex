@@ -1,0 +1,277 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myblue}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Devoir 4}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+% Pyramide à base carrée SABCD de centre O, en perspective
+\newcommand{\pyramide}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (4.8,1.3); \coordinate (D) at (1.4,1.3);
+  \coordinate (O) at (2.4,0.65); \coordinate (S) at (2.4,4.6);
+  \fill[myblue!8] (S) -- (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (S) -- (A) -- (B) -- (C) -- cycle (S) -- (B);
+  \draw[thick,dashed] (A) -- (D) -- (C) (S) -- (D); \draw[dashed] (A) -- (C) (B) -- (D) (S) -- (O);
+  \node[above] at (S) {$S$}; \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[above right=-1pt] at (D) {$D$}; \node[below] at (O) {$O$};}
+% Cône de révolution : \cone{rayon}{hauteur}
+\newcommand{\cone}[2]{%
+  \coordinate (O) at (0,0); \coordinate (S) at (0,#2); \coordinate (M) at (#1,0);
+  \fill[myblue!8] (S) -- (-#1,0) arc (180:360:{#1} and {0.28*#1}) -- cycle;
+  \draw[thick] (-#1,0) arc (180:360:{#1} and {0.28*#1}); \draw[thick,dashed] (#1,0) arc (0:180:{#1} and {0.28*#1});
+  \draw[thick] (S) -- (-#1,0); \draw[thick,myred] (S) -- (M); \draw[dashed] (S) -- (O) -- (M);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node[above] at (S) {$S$}; \node[above left=-1pt] at (O) {$O$}; \node[right] at (M) {$M$};}
+% Patron d'un cône : \patroncone{génératrice}{rayon}{demi-angle du secteur}
+\newcommand{\patroncone}[3]{%
+  \draw[thick,fill=myblue!8] (0,0) -- ({-90-#3}:#1) arc ({-90-#3}:{-90+#3}:#1) -- cycle;
+  \draw[thick,fill=myorange!12] (0,{-#1-#2}) circle (#2);
+  \draw[myblue,thick] ({-90-#3}:0.9) arc ({-90-#3}:{-90+#3}:0.9);
+  \draw[myred,thick] (0,{-#1-#2}) -- ++(#2,0); \fill (0,{-#1-#2}) circle (2.5pt) (0,0) circle (2.5pt);
+  \draw[myred,thick] (0,0) -- ({-90+#3}:#1); \node[above] at (0,0) {$S$}; \node[left] at (0,{-#1-#2}) {$O$};}
+
+
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\D}{^\circ}
+\newcommand{\co}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\providecommand{\wideparen}{}\renewcommand{\wideparen}[1]{\overset{\frown}{#1}}
+\newcommand{\arcc}[1]{$\wideparen{#1}$}
+\newcommand{\ang}[1]{\widehat{#1}}
+\tikzset{vec/.style={-{Stealth[length=2.6mm]},line width=1.2pt}}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=2em
+\begin{document}
+\noindent\textbf{Lycée Dindéfélo} \hfill \textbf{Année scolaire :} 2026 -- 2027\\
+\textbf{Classe :} 3\ieme{} \hfill \textbf{Prof :} M. BA\par\vspace{2mm}
+\begin{tcolorbox}[enhanced,colback=myblue!5!white,colframe=myblue,arc=2mm,boxrule=1pt,top=2mm,bottom=2mm]
+\centering
+{\Large\bfseries\color{myblue} Devoir surveillé n\textsuperscript{o}~4}\\[1.5mm]
+{\large Angles inscrits}\\[2mm]
+\normalsize\textbf{Durée :} 1 heure \hfill \textbf{Note :} \makebox[1cm]{\dotfill} / 20 \hfill \textbf{Date :} \makebox[3cm]{\dotfill}
+\end{tcolorbox}
+
+\begin{exercice}{Exercice 1 : Des deux côtés d'une corde \quad (7 points)}
+$A$, $B$, $M$, $N$ et $P$ sont sur un cercle de centre $O$. $\ang{AOB} = 100\D$. $M$ et $N$ sont sur le grand arc \arcc{AB} et $P$ est sur le petit arc \arcc{AB}.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.9);
+\draw[thick,blue] (-1.455,-1.221) -- (-0.650,1.785) -- (1.455,-1.221);
+\draw[thick,blue] (-1.455,-1.221) -- (1.221,1.455) -- (1.455,-1.221);
+\draw[thick,blue] (-1.455,-1.221) -- (0.492,-1.835) -- (1.455,-1.221);
+\draw[thick,blue] (-1.455,-1.221) -- (0.000,0.000) -- (1.455,-1.221);
+\fill (-1.455,-1.221) circle (1.6pt);
+\node[font=\small] at (-1.685,-1.414) {$A$};
+\fill (1.455,-1.221) circle (1.6pt);
+\node[font=\small] at (1.685,-1.414) {$B$};
+\fill (-0.650,1.785) circle (1.6pt);
+\node[font=\small] at (-0.752,2.067) {$M$};
+\fill (1.221,1.455) circle (1.6pt);
+\node[font=\small] at (1.414,1.685) {$N$};
+\fill (0.492,-1.835) circle (1.6pt);
+\node[font=\small] at (0.569,-2.125) {$P$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (0.052,0.295) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Calcule $\ang{AMB}$. Justifie.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Déduis-en $\ang{ANB}$.~\hfill\mbox{\small\textbf{(1 pt)}}
+\item Calcule $\ang{APB}$.~\hfill\mbox{\small\textbf{(2,5 pts)}}
+\item Quelle est la nature du triangle $AOB$ ? Calcule $\ang{OAB}$.~\hfill\mbox{\small\textbf{(2 pts)}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : L'octogone régulier \quad (7 points)}
+$ABCDEFGH$ est un octogone régulier inscrit dans un cercle de centre $O$ : ses huit côtés ont la même longueur.
+\begin{enumerate}
+\item Calcule $\ang{AOB}$.~\hfill\mbox{\small\textbf{(2 pts)}}
+\item Calcule l'angle inscrit $\ang{ACB}$.~\hfill\mbox{\small\textbf{(2 pts)}}
+\item Calcule $\ang{AOC}$. Quel arc l'angle $\ang{ABC}$ intercepte-t-il ? Calcule $\ang{ABC}$.~\hfill\mbox{\small\textbf{(3 pts)}}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 3 : Deux cordes parallèles \quad (6 points)}
+$[AB]$ et $[CD]$ sont deux cordes parallèles d'un cercle de centre $O$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (0,0) circle (1.9);
+\draw[thick,blue] (-1.221,1.455) -- (1.221,1.455);
+\draw[thick,blue] (-1.722,-0.803) -- (1.722,-0.803);
+\draw[thick,blue] (1.221,1.455) -- (-1.722,-0.803);
+\draw[thick,blue] (-1.221,1.455) -- (0.000,0.000) -- (-1.722,-0.803);
+\draw[thick,blue] (1.221,1.455) -- (0.000,0.000) -- (1.722,-0.803);
+\fill (-1.221,1.455) circle (1.6pt);
+\node[font=\small] at (-1.414,1.685) {$A$};
+\fill (1.221,1.455) circle (1.6pt);
+\node[font=\small] at (1.414,1.685) {$B$};
+\fill (-1.722,-0.803) circle (1.6pt);
+\node[font=\small] at (-1.994,-0.930) {$C$};
+\fill (1.722,-0.803) circle (1.6pt);
+\node[font=\small] at (1.994,-0.930) {$D$};
+\fill (0.000,0.000) circle (1.6pt);
+\node[font=\small] at (-0.052,0.295) {$O$};
+
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Démontre que $\ang{ABC} = \ang{BCD}$.~\hfill\mbox{\small\textbf{(1,5 pt)}}
+\item Déduis-en que $\ang{AOC} = \ang{BOD}$.~\hfill\mbox{\small\textbf{(2,5 pts)}}
+\item On donne $\ang{ABC} = 37{,}5\D$. Calcule $\ang{AOC}$ et $\ang{BOD}$.~\hfill\mbox{\small\textbf{(2 pts)}}
+\end{enumerate}
+\end{exercice}
+
+\end{document}
