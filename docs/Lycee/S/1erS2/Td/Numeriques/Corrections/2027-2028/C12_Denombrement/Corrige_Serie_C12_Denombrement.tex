@@ -1,0 +1,368 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\usepackage{needspace}
+
+% Notations
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+
+% Titre d'une partie
+\newcommand{\partie}[2][5.5cm]{\par\Needspace{#1}\medskip{\large\textbf{\textcolor{blue!60!black}{#2}}}\par\nobreak\vspace{1pt}{\color{blue!60!black}\hrule height 0.8pt}\nobreak\medskip}
+% Exercice : \exo[place minimale]{niveau}{titre}, niveau de 1 à 3
+\newcounter{exo}
+\newcommand{\exo}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{orange!90!black}{\ifcase#2\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}\par\nobreak\smallskip}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Corrigé de la série : Dénombrement}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Chapitre C12 \quad --- \quad Année scolaire : 2026 -- 2027}
+\end{center}
+
+\partie{A. Ensembles finis et cardinaux}
+
+\exo{1}{Vocabulaire des ensembles}
+\begin{enumerate}
+\item $A=\{3,6,9,12\}$ et $B=\{1,2,3,4,6,12\}$.
+\item $A\cap B=\{3,6,12\}$ : cardinal $3$. $A\cup B=\{1,2,3,4,6,9,12\}$ : cardinal $7$. $\overline A=\{1,2,4,5,7,8,10,11\}$ : cardinal $8$. $\overline{A\cup B}=\{5,7,8,10,11\}$ : cardinal $5$.
+\item $4+6-3=7$.
+\item Non, car $A\cap B\neq\varnothing$. Non, car $9\in A$ et $9\notin B$.
+\end{enumerate}
+
+\exo{1}{Les langues}
+\begin{center}\begin{tikzpicture}[scale=0.75]\draw[thick](-3.2,-1.9)rectangle(3.2,1.9);\draw[thick,blue](-0.8,0)circle(1.4);\draw[thick,red](0.8,0)circle(1.4);\node[blue] at(-2.3,1.4){$A$};\node[red] at(2.3,1.4){$S$};\node at(-1.4,0){$50$};\node at(0,0){$30$};\node at(1.4,0){$20$};\node at(2.7,-1.5){$20$};\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item $80+50-30=100$
+\item $80-30=50$
+\item $120-100=20$
+\item $50+20=70$
+\end{enumerate}
+
+\exo{3}{Trois boissons}
+\begin{enumerate}
+\item Centre : $3$. Café et thé seulement : $10-3=7$. Thé et jus seulement : $8-3=5$. Café et jus seulement : $7-3=4$. Café seul : $30-7-4-3=16$. Thé seul : $25-7-5-3=10$. Jus seul : $20-5-4-3=8$.
+\begin{center}\begin{tikzpicture}[scale=0.85]\draw[thick](-3.4,-3.2)rectangle(3.4,2.5);\draw[thick,brown](-0.9,0.5)circle(1.6);\draw[thick,green!50!black](0.9,0.5)circle(1.6);\draw[thick,orange](0,-1)circle(1.6);\node at(-1.6,0.9){$16$};\node at(1.6,0.9){$10$};\node at(0,-1.9){$8$};\node at(0,1.1){$7$};\node at(-0.95,-0.45){$4$};\node at(0.95,-0.45){$5$};\node at(0,0){$3$};\node at(2.9,-2.8){$7$};\node[brown] at(-2.6,2.1){Café};\node[green!50!black] at(2.6,2.1){Thé};\node[orange] at(-2,-2.3){Jus};\end{tikzpicture}\end{center}
+\item Seulement le café : $16$. Au moins une boisson : $16+10+8+7+5+4+3=53$. Aucune : $60-53=7$.
+\end{enumerate}
+
+\partie{B. Produit cartésien et $p$-listes}
+
+\exo{1}{Deux dés}
+\begin{enumerate}
+\item $6\times 6=36$.
+\item Somme $7$ : $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$, $(6,1)$, soit $6$ résultats. Somme $\geq 10$ : $(4,6)$, $(5,5)$, $(6,4)$, $(5,6)$, $(6,5)$, $(6,6)$, soit $6$ résultats. Doubles : $6$ résultats.
+\end{enumerate}
+
+\exo{2}{Plaques et mots de passe}
+\begin{enumerate}
+\item $26^2\times 10^4=676\times 10\,000=6\,760\,000$ plaques.
+\item Au total : $5^3=125$. Sans $a$ : $4^3=64$. Avec au moins un $a$ : $125-64=61$.
+\end{enumerate}
+
+\partie{C. Arrangements et permutations}
+
+\exo{2}{Des nombres de quatre chiffres}
+\begin{enumerate}
+\item $5$ choix pour le premier chiffre, puis $\Anp53$ pour les trois autres : $5\times 60=300$.
+\item Le dernier chiffre est $0$. Les trois premiers forment un arrangement de $3$ chiffres parmi $5$ : $\Anp53=60$.
+\item Terminés par $0$ : $60$. Terminés par $2$ ou $4$ : $2$ choix pour le dernier, $4$ pour le premier (ni $0$, ni le dernier), puis $4\times 3$ pour les deux autres, soit $2\times 4\times 12=96$. Au total : $60+96=156$.
+\end{enumerate}
+
+\exo{2}{La photo de famille}
+\begin{enumerate}
+\item $5!=120$.
+\item On considère Awa et Binta comme un seul bloc : $4!$ dispositions des $4$ éléments, puis $2$ ordres dans le bloc, soit $24\times 2=48$. Séparées : $120-48=72$.
+\item $2$ façons de placer Awa et Binta, puis $3!$ pour les autres : $2\times 6=12$.
+\end{enumerate}
+
+\exo{1}{Anagrammes}
+\begin{enumerate}
+\item Les cinq lettres sont différentes : $5!=120$.
+\item $2$ choix (A ou E) pour la première lettre, puis $4!$ : $2\times 24=48$.
+\item On permute les trois autres lettres : $3!=6$.
+\end{enumerate}
+
+\exo{2}{Calculer avec $\Anp np$, $\Cnp np$ et $n!$}
+\begin{enumerate}
+\item $\frac{(n+1)!}{(n-1)!}=\frac{(n+1)\times n\times(n-1)!}{(n-1)!}=n(n+1)$.
+\item On calcule :
+\[\begin{aligned}\Anp n2=42&\iff n(n-1)=42\\&\iff n^2-n-42=0\\&\iff n=7\ \text{ ou }\ n=-6\end{aligned}\qquad\qquad\begin{aligned}\Cnp n2=28&\iff\frac{n(n-1)}{2}=28\\&\iff n^2-n-56=0\\&\iff n=8\ \text{ ou }\ n=-7\end{aligned}\]
+Comme $n\geq 2$ : $n=7$ pour la première équation et $n=8$ pour la seconde.
+\end{enumerate}
+
+\partie{D. Combinaisons}
+
+\exo{2}{Le groupe de travail}
+\begin{enumerate}
+\item $\Cnp{15}5=3\,003$.
+\item $\Cnp93\times\Cnp62=84\times 15=1\,260$.
+\item Sans garçon : $\Cnp95=126$. Au moins un garçon : $3\,003-126=2\,877$.
+\item Aucun ou un seul garçon : $126+\Cnp61\times\Cnp94=126+6\times 126=882$.
+\end{enumerate}
+
+\exo{2}{Trois façons de tirer}
+\begin{enumerate}
+\item Possibles : $\Cnp93=84$. Même couleur : $\Cnp43+\Cnp33=4+1=5$ (il n'y a que deux vertes). Une de chaque couleur : $4\times 3\times 2=24$. Exactement deux blanches : $\Cnp42\times\Cnp51=6\times 5=30$.
+\item Possibles : $9^3=729$. Trois blanches : $4^3=64$.
+\item Possibles : $\Anp93=9\times 8\times 7=504$. Une de chaque couleur : pour chacun des $24$ groupes, il y a $3!=6$ ordres, soit $144$ tirages.
+\end{enumerate}
+
+\partie{E. Formule du binôme de Newton}
+
+\exo{2}{Développements}
+\begin{enumerate}
+\item Les lignes sont : $1$ ; \ $1\ 1$ ; \ $1\ 2\ 1$ ; \ $1\ 3\ 3\ 1$ ; \ $1\ 4\ 6\ 4\ 1$ ; \ $1\ 5\ 10\ 10\ 5\ 1$.
+\item On calcule :
+\[\begin{aligned}(2x-1)^4&=(2x)^4-4(2x)^3+6(2x)^2-4(2x)+1\\&=16x^4-32x^3+24x^2-8x+1\end{aligned}\qquad\begin{aligned}(1+\sqrt3)^3&=1+3\sqrt3+3\times 3+3\sqrt3\\&=10+6\sqrt3\end{aligned}\]
+\item $99^3=(100-1)^3=1\,000\,000-30\,000+300-1=970\,299$.
+\item Le terme général est $\Cnp5k(x^2)^{5-k}\left(\frac2x\right)^k=\Cnp5k\,2^k\,x^{10-3k}$. On veut $10-3k=4$, donc $k=2$. Le coefficient est $\Cnp52\times 2^2=10\times 4=40$.
+\end{enumerate}
+
+\partie{F. Problèmes}
+
+\exo{3}{Poignées de main et diagonales}
+\begin{enumerate}
+\item Une poignée de main est une combinaison de $2$ personnes parmi $n$ : $\frac{n(n-1)}{2}=45\iff n^2-n-90=0\iff n=10$ ou $n=-9$. Il y avait $10$ personnes.
+\item On relie deux sommets parmi $n$ : $\Cnp n2$ segments. On enlève les $n$ côtés : $\Cnp n2-n=\frac{n(n-1)-2n}{2}=\frac{n(n-3)}{2}$. Pour $n=12$ : $\frac{12\times 9}{2}=54$ diagonales.
+\item $(1+1)^n$ est la somme des termes $\Cnp nk\,1^{n-k}\,1^k=\Cnp nk$, pour $k$ allant de $0$ à $n$. Le nombre de parties à $k$ éléments est $\Cnp nk$ : un ensemble à $5$ éléments a donc $2^5=32$ parties.
+\end{enumerate}
+
+\end{document}
