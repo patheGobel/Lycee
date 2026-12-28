@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr,needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C6 : Lectures graphiques -- Série d'exercices}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+\newcommand{\pc}{\,\%}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\allowdisplaybreaks
+
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#2) grid (#3,#4);
+  \draw[->,thick] (#1,0)--(#3+0.5,0) node[below]{$x$};
+  \draw[->,thick] (0,#2)--(0,#4+0.5) node[left]{$y$};
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};}
+\newcommand{\point}[4][above right]{\fill (#2,#3) circle(2.5pt) node[#1]{$#4$};}
+\tikzset{da/.style={orangec,very thick},db/.style={vert,very thick},dc/.style={blue!70!black,very thick},
+  ha/.style={pattern=north east lines,pattern color=orangec!75},
+  hb/.style={pattern=north west lines,pattern color=vert!75},
+  hc/.style={pattern=horizontal lines,pattern color=gray},
+  lecture/.style={blue!70!black,thick,dashed}}
+\pgfplotsset{cours/.style={axis lines=left,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  xticklabel style={/pgf/number format/set thousands separator={}},
+  yticklabel style={/pgf/number format/use comma,/pgf/number format/set thousands separator={\,}},
+  enlargelimits=false,clip=false,width=\linewidth},
+  ligne/.style={orangec,very thick,mark=*,mark size=1.8pt},
+  ligneb/.style={vert,very thick,mark=*,mark size=1.8pt},
+  repere/.style={axis lines=middle,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\small},xlabel={$x$},ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)},anchor=north west},ylabel style={at={(ticklabel* cs:1)},anchor=south east},
+  xticklabel style={/pgf/number format/use comma},yticklabel style={/pgf/number format/use comma},
+  enlargelimits=false,clip=false,width=\linewidth},
+  courbe/.style={orangec,very thick,no marks,samples=80},
+  courbeb/.style={vert,very thick,no marks,samples=80},
+  pts/.style={only marks,mark=*,mark size=1.8pt,black}}
+\newcounter{exo}
+\newtcolorbox{cadreexo}[1]{enhanced,colback=orangec!5,colframe=orangec,fonttitle=\bfseries,
+  title={#1},boxrule=0.7pt,arc=2pt,before skip=9pt,after skip=9pt}
+\newenvironment{exercice}[1]{\refstepcounter{exo}\begin{cadreexo}{Exercice \theexo\ : #1}}{\end{cadreexo}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\Large\bfseries Série d'exercices\\[2pt] Chapitre 6 : Lectures graphiques}
+\end{tcolorbox}
+
+\emph{Les données de cette série sont fictives.}
+
+\begin{exercice}{Choisir et construire une représentation}
+\begin{enumerate}[nosep]
+\item Quel type de graphique choisir (courbe, diagramme en bâtons, diagramme circulaire) pour montrer : a) l'évolution du prix du riz pendant un an ; b) la part de chaque dépense dans un budget ; c) la comparaison du nombre d'élèves de cinq classes ?
+\item La taille d'un enfant a été relevée tous les deux ans. Représenter ces données par une courbe.
+\begin{center}\begin{tabular}{|l|c|c|c|c|c|c|}\hline Âge (ans)&0&2&4&6&8&10\\\hline Taille (cm)&50&86&102&116&128&138\\\hline\end{tabular}\end{center}
+\item Pendant quelle période de deux ans a-t-il le plus grandi ? Comment le voit-on sur la courbe ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Diagramme en bâtons et diagramme circulaire}
+On demande à 36 élèves leur sport préféré : football 14, basket 6, lutte 11, athlétisme 5.
+\begin{enumerate}[nosep]
+\item Représenter ces données par un diagramme en bâtons.
+\item Calculer l'angle de chaque secteur, puis tracer le diagramme circulaire.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Lire une courbe}
+\begin{minipage}{0.47\linewidth}
+La courbe donne le volume d'eau d'un réservoir pendant 10 heures.
+\begin{enumerate}[nosep]
+\item Quel est le volume au bout de 2 h ? de 6~h ?
+\item À quels instants le volume est-il de 40~L ?
+\item Donner le volume maximal, le volume minimal et les moments où ils sont atteints.
+\item Décrire les variations du volume.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.51\linewidth}
+\begin{tikzpicture}\begin{axis}[cours,height=5.6cm,xmin=0,xmax=10.7,ymin=0,ymax=70,xtick={0,...,10},ytick={0,10,...,60},xlabel={Temps (h)},ylabel={Volume (L)}]
+\addplot[ligneb] coordinates {(0,20) (2,60) (4,60) (6,20) (8,40) (10,10)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{exercice}{Lire deux courbes sur un même graphique}
+\begin{minipage}{0.47\linewidth}
+Fatou part à pied d'un village. Moussa part plus tard à vélo du même endroit, sur la même route.
+\begin{enumerate}[nosep]
+\item Combien de temps après Fatou Moussa part-il ?
+\item Quand et à quelle distance du village Moussa rattrape-t-il Fatou ?
+\item Qui est en avance au bout de 1 h ? de 2~h ? De combien ?
+\item Calculer la vitesse de chacun.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.51\linewidth}
+\begin{tikzpicture}\begin{axis}[cours,height=6cm,xmin=0,xmax=3.2,ymin=0,ymax=13.5,xtick={0,0.5,...,3},xticklabels={0,{0,5},1,{1,5},2,{2,5},3},ytick={0,2,...,12},xlabel={Temps (h)},ylabel={Distance (km)}]
+\addplot[ligne] coordinates {(0,0) (3,12)};\addplot[ligneb] coordinates {(1,0) (2,12)};
+\node[orangec,font=\footnotesize,below right] at (axis cs:2.35,9.6){Fatou};\node[vert,font=\footnotesize,left] at (axis cs:1.85,11){Moussa};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{exercice}{Émettre une conjecture : une hausse régulière}
+On relève le prix du kilogramme de mil sur un marché.
+\begin{center}\begin{tabular}{|l|c|c|c|c|c|}\hline Mois&Janv.&Févr.&Mars&Avr.&Mai\\\hline Prix (F)&200&215&225&240&255\\\hline\end{tabular}\end{center}
+\begin{enumerate}[nosep]
+\item Représenter ces données par une courbe et décrire la tendance.
+\item Calculer l'augmentation moyenne par mois.
+\item Émettre une conjecture sur le prix en juin. Pourquoi cette conjecture peut-elle être fausse ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Émettre une conjecture : une évolution qui ralentit}
+Nombre de membres d'un club de lecture :
+\begin{center}\begin{tabular}{|l|c|c|c|c|c|}\hline Année&2019&2020&2021&2022&2023\\\hline Membres&12&30&42&48&50\\\hline\end{tabular}\end{center}
+\begin{enumerate}[nosep]
+\item Représenter ces données et calculer les augmentations successives.
+\item Un élève affirme : « De 2019 à 2023, le club a gagné 38 membres, soit 9,5 par an en moyenne. En 2024, il aura donc environ 60 membres. » Cette conjecture est-elle raisonnable ? En proposer une autre.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Interpolation linéaire par le calcul}
+\begin{enumerate}[nosep]
+\item Il fait 22\,$^\circ$C à 8 h et 34\,$^\circ$C à 12 h. À l'aide d'un tableau de proportionnalité, estimer la température à 9 h, puis l'heure à laquelle il fait 28\,$^\circ$C.
+\item Une grandeur $y$ vaut $45$ pour $x=10$ et $75$ pour $x=20$. À l'aide de la formule, estimer $y$ pour $x=13$, puis $x$ pour $y=60$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Interpolation linéaire sur un graphique}
+Distance d'arrêt d'une voiture selon sa vitesse (valeurs fictives) :
+\begin{center}\begin{tabular}{|l|c|c|c|c|}\hline Vitesse (km/h)&40&60&80&100\\\hline Distance (m)&18&36&58&86\\\hline\end{tabular}\end{center}
+\begin{enumerate}[nosep]
+\item Représenter ces données en joignant les points par des segments.
+\item Estimer graphiquement la distance d'arrêt à 70 km/h, puis la vitesse qui correspond à une distance de 72 m.
+\item Retrouver ces deux résultats par le calcul.
+\item La distance d'arrêt est-elle proportionnelle à la vitesse ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice de synthèse : la production de lait}
+Un éleveur note sa production de lait. La valeur de la semaine 5 a été perdue.
+\begin{center}\begin{tabular}{|l|c|c|c|c|c|c|}\hline Semaine&1&2&3&4&5&6\\\hline Production (L)&40&46&55&58&?&70\\\hline\end{tabular}\end{center}
+\begin{enumerate}[nosep]
+\item Représenter les données connues par une courbe.
+\item Estimer la production de la semaine 5 par interpolation linéaire.
+\item Calculer l'augmentation moyenne par semaine entre les semaines 1 et 6.
+\item Émettre une conjecture sur la production de la semaine 7. Est-ce une interpolation ?
+\end{enumerate}
+\end{exercice}
+
+\end{document}

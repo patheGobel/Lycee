@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,multicol,fancyhdr,needspace}
+\usepackage{tikz}
+\usetikzlibrary{patterns,babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage[most]{tcolorbox}
+
+%------------- A PERSONNALISER -------------
+\newcommand{\classe}{Classe : 2ndL}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\etab}\chead{\classe}\rhead{\annee}
+\lfoot{C8 : Statistique -- Série d'exercices}\rfoot{\thepage}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\ou}{\quad\text{ou}\quad}
+\newcommand{\cp}[2]{(#1\,;\,#2)}
+\newcommand{\pc}{\,\%}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\ecc}{E.C.C.}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\allowdisplaybreaks
+
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#2) grid (#3,#4);
+  \draw[->,thick] (#1,0)--(#3+0.5,0) node[below]{$x$};
+  \draw[->,thick] (0,#2)--(0,#4+0.5) node[left]{$y$};
+  \node[below left,font=\scriptsize] at (0,0) {$O$};
+  \node[below,font=\scriptsize] at (1,0) {$1$};
+  \node[left,font=\scriptsize] at (0,1) {$1$};}
+\newcommand{\point}[4][above right]{\fill (#2,#3) circle(2.5pt) node[#1]{$#4$};}
+\tikzset{da/.style={orangec,very thick},db/.style={vert,very thick},dc/.style={blue!70!black,very thick},
+  ha/.style={pattern=north east lines,pattern color=orangec!75},
+  hb/.style={pattern=north west lines,pattern color=vert!75},
+  hc/.style={pattern=horizontal lines,pattern color=gray},
+  lecture/.style={blue!70!black,thick,dashed}}
+\pgfplotsset{cours/.style={axis lines=left,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  xticklabel style={/pgf/number format/set thousands separator={}},
+  yticklabel style={/pgf/number format/use comma,/pgf/number format/set thousands separator={\,}},
+  enlargelimits=false,clip=false,width=\linewidth},
+  ligne/.style={orangec,very thick,mark=*,mark size=1.8pt},
+  ligneb/.style={vert,very thick,mark=*,mark size=1.8pt},
+  repere/.style={axis lines=middle,grid=major,grid style={gray!30},
+  tick label style={font=\scriptsize},label style={font=\small},xlabel={$x$},ylabel={$y$},
+  xlabel style={at={(ticklabel* cs:1)},anchor=north west},ylabel style={at={(ticklabel* cs:1)},anchor=south east},
+  xticklabel style={/pgf/number format/use comma},yticklabel style={/pgf/number format/use comma},
+  enlargelimits=false,clip=false,width=\linewidth},
+  courbe/.style={orangec,very thick,no marks,samples=80},
+  courbeb/.style={vert,very thick,no marks,samples=80},
+  pts/.style={only marks,mark=*,mark size=1.8pt,black}}
+\newcounter{exo}
+\newtcolorbox{cadreexo}[1]{enhanced,colback=orangec!5,colframe=orangec,fonttitle=\bfseries,
+  title={#1},boxrule=0.7pt,arc=2pt,before skip=9pt,after skip=9pt}
+\newenvironment{exercice}[1]{\refstepcounter{exo}\begin{cadreexo}{Exercice \theexo\ : #1}}{\end{cadreexo}}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=vert,colframe=vert,coltext=white,halign=center]
+{\Large\bfseries Série d'exercices\\[2pt] Chapitre 8 : Statistique}
+\end{tcolorbox}
+
+\emph{Les données de cette série sont fictives.}
+
+\begin{exercice}{Vocabulaire, effectifs, fréquences et effectifs cumulés}
+Voici les âges de 24 élèves d'une classe :
+\begin{center}15 ; 16 ; 15 ; 17 ; 16 ; 16 ; 18 ; 15 ; 16 ; 17 ; 16 ; 15 ; 17 ; 16 ; 18 ; 16 ; 15 ; 17 ; 16 ; 16 ; 17 ; 15 ; 16 ; 17\end{center}
+\begin{enumerate}[nosep]
+\item Quelle est la population étudiée ? le caractère ? l'effectif total ?
+\item Dresser un tableau avec les effectifs, les fréquences en pourcentage (à $0{,}1$ près) et les effectifs cumulés croissants.
+\item Combien d'élèves ont 16 ans ou moins ? strictement plus de 16 ans ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Mode, moyenne, médiane et quartiles d'une série discrète}
+On reprend la série de l'exercice 1.
+\begin{enumerate}[nosep]
+\item Déterminer le mode, puis calculer la moyenne (à $0{,}1$ près).
+\item Déterminer la médiane et les quartiles.
+\item Interpréter le mode, la médiane et $Q_3$ par une phrase.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Série non rangée d'effectif impair}
+Nombre de poissons pêchés par un pêcheur pendant 7 jours :\quad 12 ; 7 ; 15 ; 9 ; 10 ; 18 ; 6.
+\begin{enumerate}[nosep]
+\item Déterminer la médiane et les quartiles.
+\item Calculer la moyenne, l'étendue et l'écart interquartile.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Interpréter un diagramme en bâtons}
+\begin{minipage}{0.48\linewidth}
+Le diagramme donne le nombre de jours d'absence des élèves d'une classe pendant un trimestre.
+\begin{enumerate}[nosep]
+\item Combien y a-t-il d'élèves dans cette classe ?
+\item Lire le mode.
+\item Déterminer la médiane et les quartiles à partir du diagramme.
+\item Calculer la moyenne à $0{,}1$ près.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}
+\begin{tikzpicture}\begin{axis}[cours,height=5.2cm,ybar,bar width=9pt,xmin=-0.6,xmax=4.6,ymin=0,ymax=10,xtick={0,...,4},ytick={0,...,9},xmajorgrids=false,xlabel={Jours d'absence},ylabel={Effectif}]
+\addplot[fill=vert!60,draw=vert] coordinates {(0,4) (1,7) (2,9) (3,5) (4,3)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{exercice}{Série regroupée en classes : histogramme, polygone et caractéristiques}
+Tailles de 50 élèves :
+\begin{center}\begin{tabular}{|l|c|c|c|c|}\hline Taille (cm)&$[150\,;\,160[$&$[160\,;\,170[$&$[170\,;\,180[$&$[180\,;\,190[$\\\hline Effectif&10&20&15&5\\\hline\end{tabular}\end{center}
+\begin{enumerate}[nosep]
+\item Tracer l'histogramme et donner la classe modale.
+\item Tracer le polygone des effectifs cumulés croissants. Lire la médiane et les quartiles, puis les préciser par le calcul.
+\item Calculer la moyenne, la variance et l'écart type.
+\item Interpréter la médiane et l'écart interquartile.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Interpréter un polygone des effectifs cumulés croissants}
+\begin{minipage}{0.48\linewidth}
+Le polygone des \ecc{} donne la distance entre la maison et le lycée pour 60 élèves (en centaines de mètres).
+\begin{enumerate}[nosep]
+\item Combien d'élèves habitent à moins de 20 centaines de mètres ?
+\item Lire la médiane et les quartiles.
+\item Retrouver l'effectif de chaque classe et la classe modale.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}
+\begin{tikzpicture}\begin{axis}[cours,height=6.4cm,xmin=0,xmax=42,ymin=0,ymax=65,xtick={0,5,...,40},ytick={0,5,...,60},yticklabels={0,,10,,20,,30,,40,,50,,60},xlabel={Distance (centaines de m)},ylabel={\ecc}]
+\addplot[ligne] coordinates {(0,0) (10,6) (20,24) (30,48) (40,60)};
+\end{axis}\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{exercice}{Étendue, variance et écart type}
+Calculer la moyenne, l'étendue, la variance et l'écart type (à $0{,}1$ près) de chaque série.
+\begin{enumerate}[nosep]
+\item Série A : \quad $3$ ; $5$ ; $5$ ; $8$ ; $9$.
+\item Série B : \quad \begin{tabular}{|l|c|c|c|}\hline Valeur&5&7&9\\\hline Effectif&3&4&3\\\hline\end{tabular}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Comparer deux séries}
+Pluies relevées dans deux villages pendant 5 mois (en mm) :
+\begin{center}Village A : 80 ; 90 ; 100 ; 110 ; 120 \qquad\qquad Village B : 40 ; 70 ; 100 ; 130 ; 160\end{center}
+\begin{enumerate}[nosep]
+\item Calculer la moyenne et l'écart type de chaque série (à $0{,}1$ près).
+\item Dans quel village les pluies sont-elles les plus régulières ? Justifier.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice de synthèse : moyenne ou médiane ?}
+\begin{enumerate}[nosep]
+\item Un élève a obtenu 10, 14, 9 et 13 à quatre devoirs de même coefficient. Quelle note doit-il avoir au cinquième pour obtenir exactement 12 de moyenne ?
+\item Les salaires mensuels de 5 employés sont, en milliers de francs : 60 ; 65 ; 70 ; 75 ; 330. Calculer la moyenne et la médiane. Laquelle décrit le mieux le salaire d'un employé de cette entreprise ? Pourquoi ?
+\item Le salaire de 330 passe à 380. Que deviennent la moyenne et la médiane ?
+\end{enumerate}
+\end{exercice}
+
+\end{document}
