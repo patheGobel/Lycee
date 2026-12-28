@@ -1,0 +1,702 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\renewcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\begin{document}
+% En-tête personnalisée
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Équations, inéquations et systèmes}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\begin{tcolorbox}[colback=blue!3,colframe=blue!50!black,title=\textbf{Objectifs du chapitre \hfill Durée : 8 h}]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Résoudre des équations irrationnelles du type $\sqrt{f(x)}=\sqrt{g(x)}$ et $\sqrt{f(x)}=ax+b$.
+  \item Résoudre des inéquations du type $\sqrt{f(x)}\leq\sqrt{g(x)}$, $\sqrt{f(x)}\leq ax+b$ et $\sqrt{f(x)}\geq ax+b$.
+  \item Résoudre un système d'équations par la méthode du pivot de Gauss.
+  \item Résoudre un problème de programmation linéaire et utiliser ces outils dans des problèmes.
+\end{itemize}
+\end{tcolorbox}
+
+\setlength{\parskip}{3pt plus 1pt}
+
+Dans tout le chapitre, $f$ et $g$ sont des polynômes de degré inférieur ou égal à $2$.
+
+\section*{I. Équations irrationnelles}
+
+\subsection*{1. Activité}
+
+Pour résoudre l'équation $(E) : \sqrt x=x-2$, un élève élève les deux membres au carré. Il écrit $x=(x-2)^2$.
+\begin{enumerate}
+  \item Résoudre l'équation $x=(x-2)^2$.
+  \item Vérifier si chaque nombre trouvé est solution de $(E)$.
+  \item Tracer dans un même repère la courbe $\mathcal C : y=\sqrt x$ et la droite $(D) : y=x-2$. Expliquer ce qui s'est passé.
+\end{enumerate}
+
+\subsection*{Correction de l'activité}
+\begin{minipage}[c]{0.6\linewidth}
+\begin{enumerate}
+  \item On développe :
+  \[
+  \begin{aligned}
+  x=(x-2)^2&\iff x^2-5x+4=0\\
+  &\iff(x-1)(x-4)=0\\
+  &\iff x=1\ \text{ ou }\ x=4
+  \end{aligned}
+  \]
+  \item Pour $x=4$ : $\sqrt4=2$ et $4-2=2$, donc $4$ est solution. Pour $x=1$ : $\sqrt1=1$, mais $1-2=-1$, donc $1$ \textbf{n'est pas} solution.
+  \item $\mathcal C$ et $(D)$ ont un seul point commun, d'abscisse $4$. En $1$, les deux membres sont \textbf{opposés} ($1$ et $-1$). Ils ont le même carré, sans être égaux.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.8,>=latex]
+  \repere{-1}{6}{-2}{4}
+  \draw[blue,very thick,domain=0:2.45,samples=60,variable=\t] plot ({\t*\t},\t);
+  \draw[red,very thick] (0,-2)--(6,4);
+  \draw[dashed] (4,0)--(4,2) (1,1)--(1,-1);
+  \fill (4,2) circle (2.4pt); \fill[blue] (1,1) circle (2pt); \fill[red] (1,-1) circle (2pt);
+  \node[below,font=\small] at (4,0) {$4$}; \node[below right,font=\small] at (1,0) {$1$};
+  \node[blue] at (5.4,1.9) {$\mathcal C$}; \node[red,left] at (5.3,3.6) {$(D)$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Conclusion :} élever au carré peut ajouter de « fausses solutions ». Il faut donc poser des \textbf{conditions}.
+
+\subsection*{2. Rappels utiles}
+
+\begin{itemize}
+  \item $\sqrt A$ existe si et seulement si $A\geq 0$, et alors $\sqrt A\geq 0$ et $\left(\sqrt A\right)^2=A$.
+  \item Si $A\geq 0$ et $B\geq 0$ : $A=B\iff A^2=B^2$ \ et \ $A\leq B\iff A^2\leq B^2$.
+  \item \textbf{Signe de $ax^2+bx+c$ :} si le trinôme a deux racines distinctes, il a le signe de $a$ à l'extérieur des racines et le signe contraire entre les racines.
+\end{itemize}
+
+\subsection*{3. Équations du type $\sqrt{f(x)}=\sqrt{g(x)}$}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Propriété}]
+\[
+\sqrt{f(x)}=\sqrt{g(x)}\iff\begin{cases}f(x)=g(x)\\g(x)\geq 0\end{cases}
+\]
+\end{tcolorbox}
+Comme $f(x)=g(x)$, une seule condition de signe suffit. On choisit la plus simple : $f(x)\geq 0$ ou $g(x)\geq 0$.
+
+\exemple Résolvons $\sqrt{x^2-5}=\sqrt{x+1}$. L'équation équivaut à $x^2-5=x+1$ avec $x+1\geq 0$.
+\[
+\begin{aligned}
+x^2-5=x+1&\iff x^2-x-6=0\\
+&\iff(x-3)(x+2)=0\\
+&\iff x=3\ \text{ ou }\ x=-2
+\end{aligned}
+\]
+Pour $x=3$ : $x+1=4\geq 0$, donc $3$ convient. Pour $x=-2$ : $x+1=-1<0$, donc $-2$ ne convient pas. Ainsi $S=\{3\}$.
+
+\exemple Résolvons $\sqrt{2x^2-3x+5}=\sqrt{x^2+2x-1}$.
+\[
+\begin{aligned}
+2x^2-3x+5=x^2+2x-1&\iff x^2-5x+6=0\\
+&\iff x=2\ \text{ ou }\ x=3
+\end{aligned}
+\]
+On teste la condition $x^2+2x-1\geq 0$ : pour $x=2$, on trouve $7$ ; pour $x=3$, on trouve $14$. Ainsi $S=\{2,3\}$.
+
+\subsection*{4. Équations du type $\sqrt{f(x)}=ax+b$}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Propriété}]
+\[
+\sqrt{f(x)}=ax+b\iff\begin{cases}ax+b\geq 0\\f(x)=(ax+b)^2\end{cases}
+\]
+\end{tcolorbox}
+La condition $f(x)\geq 0$ est inutile ici, car $f(x)$ est égal à un carré.
+
+\exemple
+\begin{itemize}
+  \item $\sqrt{2x+3}=x\iff x\geq 0$ et $2x+3=x^2$. Or $x^2-2x-3=0\iff x=3$ ou $x=-1$. Comme $x\geq 0$, $S=\{3\}$.
+  \item $\sqrt{x^2+1}=x-3\iff x\geq 3$ et $x^2+1=x^2-6x+9$. On trouve $6x=8$, donc $x=\frac43<3$ : $S=\varnothing$.
+\end{itemize}
+
+\paragraph{Application 1 :}
+\begin{enumerate}
+  \item Résoudre dans $\R$ :
+  \begin{multicols}{2}
+  \begin{enumerate}
+    \item $\sqrt{x^2-x-2}=\sqrt{2x+2}$
+    \item $\sqrt{x^2-4}=\sqrt{3x-6}$
+    \item $\sqrt{x+7}=x+1$
+    \item $\sqrt{5-x^2}=x-1$
+  \end{enumerate}
+  \end{multicols}
+  \item \textbf{Le champ.} Un champ rectangulaire a une largeur de $x$ mètres et une longueur de $12$ mètres. Sa diagonale mesure $8$ mètres de plus que sa largeur. Calculer $x$.
+\end{enumerate}
+
+\subsection*{Correction de l'application 1}
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item L'équation équivaut à $x^2-x-2=2x+2$ avec $2x+2\geq 0$. Or $x^2-3x-4=0\iff x=-1$ ou $x=4$. Pour $x=-1$, $2x+2=0$ ; pour $x=4$, $2x+2=10$. Les deux conviennent : $S=\{-1,4\}$.
+    \item L'équation équivaut à $x^2-4=3x-6$ avec $3x-6\geq 0$. Or $x^2-3x+2=0\iff x=1$ ou $x=2$. Pour $x=1$, $3x-6=-3<0$ ; pour $x=2$, $3x-6=0$. Donc $S=\{2\}$.
+    \item L'équation équivaut à $x\geq -1$ et $x+7=(x+1)^2$ :
+    \[
+    \begin{aligned}
+    x+7=x^2+2x+1&\iff x^2+x-6=0\\
+    &\iff x=2\ \text{ ou }\ x=-3
+    \end{aligned}
+    \]
+    Comme $x\geq -1$, $S=\{2\}$.
+    \item L'équation équivaut à $x\geq 1$ et $5-x^2=(x-1)^2$ :
+    \[
+    \begin{aligned}
+    5-x^2=x^2-2x+1&\iff 2x^2-2x-4=0\\
+    &\iff x^2-x-2=0\\
+    &\iff x=2\ \text{ ou }\ x=-1
+    \end{aligned}
+    \]
+    Comme $x\geq 1$, $S=\{2\}$.
+  \end{enumerate}
+  \item D'après le théorème de Pythagore, la diagonale mesure $\sqrt{x^2+144}$, avec $x>0$. On résout, avec $x+8\geq 0$ :
+  \[
+  \begin{aligned}
+  \sqrt{x^2+144}=x+8&\iff x^2+144=x^2+16x+64\\
+  &\iff 16x=80\\
+  &\iff x=5
+  \end{aligned}
+  \]
+  La largeur est $5$ m. On vérifie : la diagonale mesure $\sqrt{25+144}=13=5+8$.
+\end{enumerate}
+
+\section*{II. Inéquations irrationnelles}
+
+\subsection*{1. Les trois types}
+
+\begin{tcolorbox}[colback=red!4,colframe=red!70!black,title=\textbf{Propriétés}]
+\[
+\sqrt{f(x)}\leq\sqrt{g(x)}\iff\begin{cases}f(x)\geq 0\\f(x)\leq g(x)\end{cases}
+\qquad\qquad
+\sqrt{f(x)}\leq ax+b\iff\begin{cases}f(x)\geq 0\\ax+b\geq 0\\f(x)\leq(ax+b)^2\end{cases}
+\]
+\[
+\sqrt{f(x)}\geq ax+b\iff\begin{cases}f(x)\geq 0\\ax+b<0\end{cases}\quad\text{ou}\quad\begin{cases}ax+b\geq 0\\f(x)\geq(ax+b)^2\end{cases}
+\]
+\end{tcolorbox}
+\textit{Pourquoi deux cas pour le troisième type ?} Une racine carrée est positive ou nulle. Si $ax+b<0$, l'inégalité est donc vraie dès que la racine existe. Si $ax+b\geq 0$, on peut élever au carré.
+
+\newpage
+\subsection*{2. Exemples}
+
+\exemple \textbf{Type $\sqrt{f(x)}\leq\sqrt{g(x)}$.} Résolvons $\sqrt{x^2-4}\leq\sqrt{x+2}$.
+
+\begin{minipage}[c]{0.56\linewidth}
+\begin{itemize}
+  \item $x^2-4\geq 0\iff x\in\ii{]}{\minf}{-2}{]}\cup\ii{[}{2}{\pinf}{[}$.
+  \item $x^2-4\leq x+2\iff x^2-x-6\leq 0\iff x\in\ii{[}{-2}{3}{]}$.
+\end{itemize}
+On prend l'intersection : $S=\{-2\}\cup\ii{[}{2}{3}{]}$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62,>=latex]
+  \draw[->] (-5,0)--(6,0);
+  \foreach \v in {-2,2,3} {\draw (\v,0.12)--(\v,-0.12) node[below,font=\small]{$\v$};}
+  \draw[blue,line width=2pt] (-5,0.95)--(-2,0.95) (2,0.95)--(5.6,0.95); \fill[blue] (-2,0.95) circle (3.2pt) (2,0.95) circle (3.2pt);
+  \draw[orange!90!black,line width=2pt] (-2,0.5)--(3,0.5); \fill[orange!90!black] (-2,0.5) circle (3.2pt) (3,0.5) circle (3.2pt);
+  \draw[red,line width=2.6pt] (2,0)--(3,0); \fill[red] (-2,0) circle (3.6pt) (2,0) circle (3.6pt) (3,0) circle (3.6pt);
+  \node[blue,above,font=\small] at (-3.7,0.95) {$x^2-4\geq 0$}; \node[red,font=\small] at (0.5,-1.3) {$S$ en rouge};
+\end{tikzpicture}
+\end{minipage}
+
+\exemple \textbf{Type $\sqrt{f(x)}\leq ax+b$.} Résolvons $\sqrt{x+2}\leq x$. Il faut $x+2\geq 0$, $x\geq 0$ et $x+2\leq x^2$.
+
+Or $x^2-x-2\geq 0\iff x\in\ii{]}{\minf}{-1}{]}\cup\ii{[}{2}{\pinf}{[}$. Avec $x\geq -2$ et $x\geq 0$, on obtient $S=\ii{[}{2}{\pinf}{[}$.
+
+\exemple \textbf{Type $\sqrt{f(x)}\geq ax+b$.} Résolvons $\sqrt{x+2}\geq x$.
+
+\begin{minipage}[c]{0.6\linewidth}
+\begin{itemize}
+  \item \textbf{Cas 1 : $x<0$.} Il suffit que $x+2\geq 0$, c'est-à-dire $x\geq -2$. On obtient $S_1=\ii{[}{-2}{0}{[}$.
+  \item \textbf{Cas 2 : $x\geq 0$.} Il faut $x+2\geq x^2$, c'est-à-dire $x^2-x-2\leq 0$, donc $x\in\ii{[}{-1}{2}{]}$. Avec $x\geq 0$, on obtient $S_2=\ii{[}{0}{2}{]}$.
+\end{itemize}
+Donc $S=S_1\cup S_2=\ii{[}{-2}{2}{]}$.
+
+\textbf{Vérification graphique :} la courbe $y=\sqrt{x+2}$ est au-dessus de la droite $y=x$ pour $x$ compris entre $-2$ et $2$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.75,>=latex]
+  \repere{-3}{4}{-2}{4}
+  \draw[blue,very thick,domain=0:2.44,samples=60,variable=\t] plot ({\t*\t-2},\t);
+  \draw[orange!90!black,very thick] (-2,-2)--(4,4) node[left,yshift=-2pt]{$y=x$};
+  \draw[dashed] (2,0)--(2,2); \fill (2,2) circle (2.4pt);
+  \draw[red,line width=2.6pt] (-2,0)--(2,0); \fill[red] (-2,0) circle (3pt) (2,0) circle (3pt);
+  \node[below,font=\small] at (2,-0.05) {$2$}; \node[below,font=\small] at (-2.1,-0.05) {$-2$};
+  \node[blue,above] at (-1.6,1.1) {$y=\sqrt{x+2}$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode : résoudre une équation ou une inéquation irrationnelle}]
+\begin{enumerate}
+  \item On reconnaît le type et on écrit le système équivalent, avec \textbf{toutes} ses conditions.
+  \item On résout séparément chaque ligne du système.
+  \item On prend l'\textbf{intersection} des ensembles obtenus, en s'aidant d'une droite graduée. S'il y a deux cas, on fait ensuite la \textbf{réunion}.
+\end{enumerate}
+\end{tcolorbox}
+
+\paragraph{Application 2 :} Résoudre dans $\R$ :
+\begin{multicols}{2}
+\begin{enumerate}
+  \item $\sqrt{2x-4}\leq\sqrt{x+1}$
+  \item $\sqrt{x^2-5x+4}\leq x-2$
+  \item $\sqrt{x+5}\geq x-1$
+  \item $\sqrt{x^2-2x-3}\geq x-2$
+\end{enumerate}
+\end{multicols}
+
+\subsection*{Correction de l'application 2}
+\begin{enumerate}
+  \item $2x-4\geq 0\iff x\geq 2$ et $2x-4\leq x+1\iff x\leq 5$. Donc $S=\ii{[}{2}{5}{]}$.
+  \item Il y a trois conditions :
+  \begin{itemize}
+    \item $x^2-5x+4\geq 0\iff(x-1)(x-4)\geq 0\iff x\in\ii{]}{\minf}{1}{]}\cup\ii{[}{4}{\pinf}{[}$ ;
+    \item $x-2\geq 0\iff x\geq 2$ ;
+    \item $x^2-5x+4\leq(x-2)^2\iff -5x+4\leq -4x+4\iff x\geq 0$.
+  \end{itemize}
+  L'intersection est $S=\ii{[}{4}{\pinf}{[}$.
+  \item \textbf{Cas 1 : $x<1$.} Il suffit que $x+5\geq 0$ : $S_1=\ii{[}{-5}{1}{[}$.
+
+  \textbf{Cas 2 : $x\geq 1$.} Il faut $x+5\geq(x-1)^2$ :
+  \[
+  \begin{aligned}
+  x+5\geq x^2-2x+1&\iff x^2-3x-4\leq 0\\
+  &\iff(x+1)(x-4)\leq 0\\
+  &\iff x\in\ii{[}{-1}{4}{]}
+  \end{aligned}
+  \]
+  Avec $x\geq 1$, $S_2=\ii{[}{1}{4}{]}$. Donc $S=\ii{[}{-5}{4}{]}$.
+  \item \textbf{Cas 1 : $x<2$.} Il suffit que $x^2-2x-3\geq 0$, c'est-à-dire $(x+1)(x-3)\geq 0$, donc $x\leq -1$ ou $x\geq 3$. Avec $x<2$, $S_1=\ii{]}{\minf}{-1}{]}$.
+
+  \textbf{Cas 2 : $x\geq 2$.} Il faut $x^2-2x-3\geq(x-2)^2$ :
+  \[
+  \begin{aligned}
+  x^2-2x-3\geq x^2-4x+4&\iff 2x\geq 7\\
+  &\iff x\geq\frac72
+  \end{aligned}
+  \]
+  Donc $S_2=\ii{[}{\frac72}{\pinf}{[}$ et $S=\ii{]}{\minf}{-1}{]}\cup\ii{[}{\frac72}{\pinf}{[}$.
+\end{enumerate}
+
+\section*{III. Systèmes linéaires : méthode du pivot de Gauss}
+
+\subsection*{1. Principe}
+
+L'idée est de transformer le système en un système \textbf{triangulaire}, facile à résoudre « en remontant » :
+\[
+\begin{cases}x+y+z=6\\\phantom{x+{}}y-2z=-4\\\phantom{x+y+{}}z=3\end{cases}
+\quad\text{donne}\quad z=3,\quad\text{puis } y=-4+6=2,\quad\text{puis } x=6-2-3=1.
+\]
+\textbf{Opérations permises} (le nouveau système a les mêmes solutions) :
+\begin{itemize}
+  \item échanger deux lignes : $L_i\leftrightarrow L_j$ ;
+  \item multiplier une ligne par un réel \textbf{non nul} : $L_i\leftarrow kL_i$ ;
+  \item ajouter à une ligne un multiple d'une autre ligne : $L_i\leftarrow L_i+kL_j$.
+\end{itemize}
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode du pivot de Gauss (système $3\times 3$)}]
+\begin{enumerate}
+  \item On place en première ligne une équation où le coefficient de $x$ est simple ($1$ si possible) : c'est le \textbf{pivot}.
+  \item Avec $L_1$, on élimine $x$ dans $L_2$ et dans $L_3$.
+  \item Avec $L_2$, on élimine $y$ dans $L_3$.
+  \item On résout en remontant : $z$, puis $y$, puis $x$. On vérifie dans le système de départ.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection*{2. Exemples}
+
+\exemple \textbf{Une solution unique.}
+\[
+\begin{aligned}
+\begin{cases}x+y+z=6&(L_1)\\2x-y+z=3&(L_2)\\x+2y-z=2&(L_3)\end{cases}
+&\iff\begin{cases}x+y+z=6\\-3y-z=-9&L_2\leftarrow L_2-2L_1\\y-2z=-4&L_3\leftarrow L_3-L_1\end{cases}\\
+&\iff\begin{cases}x+y+z=6\\y-2z=-4&L_2\leftrightarrow L_3\\-3y-z=-9\end{cases}\\
+&\iff\begin{cases}x+y+z=6\\y-2z=-4\\-7z=-21&L_3\leftarrow L_3+3L_2\end{cases}
+\end{aligned}
+\]
+On remonte : $z=3$, $y=2$ et $x=1$. Donc $S=\{(1,2,3)\}$.
+
+\exemple \textbf{Les deux cas particuliers.} On remplace $m$ par $3$, puis par $5$ dans le système :
+\[
+\begin{aligned}
+\begin{cases}x+y+z=2\\x-y+2z=1\\2x+3z=m\end{cases}
+&\iff\begin{cases}x+y+z=2\\-2y+z=-1&L_2\leftarrow L_2-L_1\\-2y+z=m-4&L_3\leftarrow L_3-2L_1\end{cases}\\
+&\iff\begin{cases}x+y+z=2\\-2y+z=-1\\0=m-3&L_3\leftarrow L_3-L_2\end{cases}
+\end{aligned}
+\]
+\begin{itemize}
+  \item Si $m=5$, la dernière ligne s'écrit $0=2$ : le système n'a \textbf{pas de solution}, $S=\varnothing$.
+  \item Si $m=3$, la dernière ligne s'écrit $0=0$ : il y a une \textbf{infinité de solutions}. On exprime $z$ et $x$ en fonction de $y$ : $z=2y-1$ et $x=2-y-z=3-3y$. Donc $S=\{(3-3y,\ y,\ 2y-1)\ ;\ y\in\R\}$.
+\end{itemize}
+
+\paragraph{Application 3 :}
+\begin{enumerate}
+  \item Résoudre par la méthode du pivot de Gauss : $\begin{cases}2x+y-z=1\\x-y+2z=5\\3x+2y+z=10\end{cases}$
+  \item \textbf{À la boutique.} Trois élèves achètent des cahiers, des stylos et des règles. Awa paie $1\,100$ F pour $2$ cahiers, $3$ stylos et $1$ règle. Ibou paie $900$ F pour $1$ cahier, $2$ stylos et $2$ règles. Fatou paie $1\,200$ F pour $3$ cahiers, $1$ stylo et $1$ règle. Quel est le prix de chaque article ?
+\end{enumerate}
+
+\subsection*{Correction de l'application 3}
+\begin{enumerate}
+  \item On place d'abord la deuxième équation en première ligne :
+  \[
+  \begin{aligned}
+  \begin{cases}x-y+2z=5\\2x+y-z=1\\3x+2y+z=10\end{cases}
+  &\iff\begin{cases}x-y+2z=5\\3y-5z=-9&L_2\leftarrow L_2-2L_1\\5y-5z=-5&L_3\leftarrow L_3-3L_1\end{cases}\\
+  &\iff\begin{cases}x-y+2z=5\\3y-5z=-9\\10z=30&L_3\leftarrow 3L_3-5L_2\end{cases}
+  \end{aligned}
+  \]
+  On remonte : $z=3$, $3y=-9+15=6$ donc $y=2$, et $x=5+2-6=1$. Donc $S=\{(1,2,3)\}$.
+  \item Soit $c$, $s$ et $r$ les prix, en francs, d'un cahier, d'un stylo et d'une règle. On place l'achat d'Ibou en première ligne :
+  \[
+  \begin{aligned}
+  \begin{cases}c+2s+2r=900\\2c+3s+r=1\,100\\3c+s+r=1\,200\end{cases}
+  &\iff\begin{cases}c+2s+2r=900\\-s-3r=-700&L_2\leftarrow L_2-2L_1\\-5s-5r=-1\,500&L_3\leftarrow L_3-3L_1\end{cases}\\
+  &\iff\begin{cases}c+2s+2r=900\\-s-3r=-700\\10r=2\,000&L_3\leftarrow L_3-5L_2\end{cases}
+  \end{aligned}
+  \]
+  On remonte : $r=200$, $s=700-600=100$ et $c=900-200-400=300$. Un cahier coûte $300$ F, un stylo $100$ F et une règle $200$ F.
+\end{enumerate}
+
+\section*{IV. Programmation linéaire}
+
+\subsection*{1. Régionnement du plan}
+
+\begin{minipage}[c]{0.6\linewidth}
+\paragraph{Propriété :} La droite $(D) : ax+by+c=0$ partage le plan en deux demi-plans. Dans l'un, $ax+by+c>0$ ; dans l'autre, $ax+by+c<0$.
+
+\textbf{Pour trouver le bon demi-plan}, on teste un point qui n'est pas sur $(D)$, souvent $O(0,0)$.
+
+\exemple Résolvons $2x+y-4\leq 0$. On trace $(D) : 2x+y-4=0$, qui passe par $(2,0)$ et $(0,4)$. Pour $O$ : $0+0-4=-4\leq 0$ est vrai. Les solutions sont les points du demi-plan de frontière $(D)$ qui contient $O$, droite comprise.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72,>=latex]
+  \fill[green!18] (-2,-1)--(2.5,-1)--(0,4)--(-0.5,5)--(-2,5)--cycle;
+  \repere{-2}{4}{-1}{5}
+  \draw[blue,very thick] (2.5,-1)--(-0.5,5); \node[blue,right] at (1.3,1.9) {$(D)$};
+  \node[below left,font=\small] at (2,0) {$2$}; \node[right,font=\small] at (0.05,4.1) {$4$};
+  \fill (0,0) circle (2.2pt) node[below left]{$O$}; \node[green!40!black] at (-1,2.5) {$S$};
+\end{tikzpicture}
+\end{minipage}
+
+\subsection*{2. Résoudre un problème d'optimisation}
+
+Un problème de \textbf{programmation linéaire} consiste à rendre maximale ou minimale une quantité $ax+by$, où $x$ et $y$ vérifient un système d'inéquations appelées \textbf{contraintes}.
+
+\begin{tcolorbox}[colback=orange!5,colframe=orange!80!black,title=\textbf{Méthode}]
+\begin{enumerate}
+  \item On choisit les inconnues $x$ et $y$ et on traduit chaque contrainte par une inéquation, sans oublier $x\geq 0$ et $y\geq 0$.
+  \item On représente le \textbf{polygone des contraintes}, ensemble des points qui vérifient toutes les inéquations.
+  \item On exprime la quantité $Q=ax+by$ à optimiser. Les droites $ax+by=k$ sont \textbf{parallèles} entre elles.
+  \item On fait glisser cette droite : l'optimum est atteint en un \textbf{sommet} du polygone. On peut aussi calculer $Q$ en chaque sommet.
+\end{enumerate}
+\end{tcolorbox}
+
+\exemple \textbf{L'atelier de couture.} Un tailleur fabrique des robes et des chemises brodées. Une robe demande $2$ m de tissu et $1$ h de travail. Une chemise demande $1$ m de tissu et $2$ h de travail. Il dispose de $10$ m de tissu et de $14$ h de travail. Il gagne $3\,000$ F par robe et $2\,000$ F par chemise. Combien doit-il en fabriquer pour gagner le plus possible ?
+
+\begin{minipage}[c]{0.55\linewidth}
+Soit $x$ le nombre de robes et $y$ le nombre de chemises.
+\[
+\begin{cases}x\geq 0,\ y\geq 0\\2x+y\leq 10&\text{(tissu)}\\x+2y\leq 14&\text{(travail)}\end{cases}
+\]
+Le gain est $Q=3\,000x+2\,000y$. Les sommets du polygone sont $O(0,0)$, $A(5,0)$, $B(2,6)$ et $C(0,7)$. Le point $B$ est l'intersection des droites $2x+y=10$ et $x+2y=14$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Sommet & $O$ & $A$ & $B$ & $C$\\ \hline
+Gain $Q$ (F) & $0$ & $15\,000$ & \textcolor{red}{$\mathbf{18\,000}$} & $14\,000$\\ \hline
+\end{tabular}
+\end{center}
+Le gain est maximal en $B$ : il doit fabriquer $2$ robes et $6$ chemises, pour un gain de $18\,000$ F.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62,>=latex]
+  \fill[green!18] (0,0)--(5,0)--(2,6)--(0,7)--cycle;
+  \repere{0}{8}{0}{11}
+  \draw[blue,thick] (5,0)--(0,10) node[above right]{$2x+y=10$}; \draw[orange!90!black,thick] (0,7)--(8,3); \node[orange!90!black] at (6,5) {$x+2y=14$};
+  \draw[red,dashed,thick] (0,4.5)--(3,0) (0,6.75)--(4.5,0); \draw[red,very thick] (0,9)--(6,0); \node[red,right] at (4.9,2.2) {$Q=18\,000$};
+  \fill (0,0) circle (3pt) node[below left]{$O$} (5,0) circle (3pt) node[below]{$A$} (0,7) circle (3pt) node[left]{$C$}; \fill[red] (2,6) circle (3.6pt) node[above right]{$B$};
+\end{tikzpicture}
+\end{minipage}
+
+\paragraph{Application 4 (le transport scolaire) :} Pour une sortie, un lycée doit transporter au moins $100$ personnes et au moins $1\,500$ kg de bagages. Un transporteur propose deux types de véhicules :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Type} & \textbf{Places} & \textbf{Bagages} & \textbf{Prix} & \textbf{Nombre disponible}\\ \hline
+A & $20$ & $100$ kg & $30\,000$ F & $8$\\ \hline
+B & $10$ & $300$ kg & $20\,000$ F & $10$\\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Soit $x$ le nombre de véhicules A et $y$ le nombre de véhicules B. Écrire le système des contraintes et le simplifier.
+  \item Représenter le polygone des contraintes et donner les coordonnées de ses sommets.
+  \item Déterminer le nombre de véhicules de chaque type à louer pour que le coût soit minimal. Quel est ce coût ?
+\end{enumerate}
+
+\subsection*{Correction de l'application 4}
+\begin{enumerate}
+  \item Les contraintes sont $20x+10y\geq 100$ (personnes) et $100x+300y\geq 1\,500$ (bagages). En simplifiant :
+  \[
+  \begin{cases}0\leq x\leq 8,\ 0\leq y\leq 10\\2x+y\geq 10\\x+3y\geq 15\end{cases}\qquad\text{avec $x$ et $y$ entiers.}
+  \]
+  \item \begin{minipage}[t]{0.5\linewidth}
+  $O$ ne vérifie ni $2x+y\geq 10$ ni $x+3y\geq 15$ : on garde les demi-plans qui ne contiennent pas $O$.
+
+  Le sommet $B$ est l'intersection de $2x+y=10$ et de $x+3y=15$ :
+  \[
+  \begin{aligned}
+  \begin{cases}y=10-2x\\x+3(10-2x)=15\end{cases}
+  &\iff\begin{cases}y=10-2x\\-5x=-15\end{cases}\\
+  &\iff\begin{cases}x=3\\y=4\end{cases}
+  \end{aligned}
+  \]
+  Les sommets sont $A(0,10)$, $B(3,4)$, $C\left(8,\frac73\right)$ et $D(8,10)$.
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.42\linewidth}
+  \vspace{0pt}\centering
+  \begin{tikzpicture}[scale=0.55,>=latex]
+    \fill[green!18] (0,10)--(3,4)--(8,2.333)--(8,10)--cycle;
+    \repere{0}{10}{0}{11}
+    \draw[blue,thick] (0,10)--(5,0) node[pos=0.88,left]{$2x+y=10$}; \draw[orange!90!black,thick] (0,5)--(10,1.667); \node[orange!90!black] at (5.8,4.2) {$x+3y=15$};
+    \draw[thick] (8,0)--(8,11) (0,10)--(10,10);
+    \draw[red,very thick] (0,8.5)--(5.667,0) node[pos=0.93,right,xshift=2pt]{$k_0$};
+    \fill (0,10) circle (3.4pt) node[left]{$A$} (8,2.333) circle (3.4pt) node[above right]{$C$} (8,10) circle (3.4pt) node[above right]{$D$}; \fill[red] (3,4) circle (4pt) node[above right]{$B$};
+    \node[below,font=\small] at (8,0) {$8$};
+  \end{tikzpicture}
+  \end{minipage}
+  \item Le coût est $Q=30\,000x+20\,000y$. On calcule sa valeur aux sommets :
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|c|c|c|c|c|}
+  \hline
+  Sommet & $A(0,10)$ & $B(3,4)$ & $C\left(8,\tfrac73\right)$ & $D(8,10)$\\ \hline
+  Coût (F) & $200\,000$ & \textcolor{red}{$\mathbf{170\,000}$} & environ $286\,667$ & $440\,000$\\ \hline
+  \end{tabular}
+  \end{center}
+  Le coût est minimal en $B$, dont les coordonnées sont entières. Il faut louer $3$ véhicules A et $4$ véhicules B, pour $170\,000$ F. Sur la figure, $k_0$ est la droite $30\,000x+20\,000y=170\,000$.
+\end{enumerate}
+\end{document}
