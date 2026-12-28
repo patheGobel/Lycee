@@ -1,0 +1,424 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Série -- Équations et inéquations}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Série d'exercices}\\[2mm]
+{\large Équations et inéquations à une inconnue}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Points du programme et exercices correspondants}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+\item \raggedright Résoudre dans $\R$ des équations du type $|ax+b| = c$ et $|ax+b| = |cx+d|$. \hspace*{\fill}\mbox{(Ex. 3, 4, 5, 15)}
+\item \raggedright Résoudre dans $\R$ des problèmes en utilisant les équations. \hspace*{\fill}\mbox{(Ex. 5, 8, 9)}
+\item \raggedright Résoudre dans $\R$ une équation se ramenant au type $ax^2+b = 0$. \hspace*{\fill}\mbox{(Ex. 6, 7, 9, 15)}
+\item \raggedright Résoudre dans $\R$ une inéquation produit du type $(ax+b)(cx+d) < 0$ en utilisant des systèmes ou un tableau de signes. \hspace*{\fill}\mbox{(Ex. 10, 11, 12, 15)}
+\item \raggedright Résoudre une inéquation se ramenant au type $ax^2+b < 0$. \hspace*{\fill}\mbox{(Ex. 13)}
+\item \raggedright Résoudre des problèmes en utilisant les inéquations. \hspace*{\fill}\mbox{(Ex. 14)}
+\item \raggedright Vérifier qu'un nombre réel est solution d'une équation. \hspace*{\fill}\mbox{(Ex. 1, 2, 15)}
+\end{enumerate}
+\smallskip
+\niv{1} application directe \qquad \niv{2} entraînement \qquad \niv{3} approfondissement
+\end{tcolorbox}
+
+\partie{I}{Vérifier qu'un réel est solution d'une équation}
+
+\begin{exercice}{Exercice 1 : Solution ou pas solution ? \quad \niv{1}}
+\begin{enumerate}
+\item Parmi les nombres $-3$ ; $\frac{1}{2}$ et $1$, lesquels sont solutions de l'équation $2x^2 + 5x - 3 = 0$ ?
+\item $\sqrt{2}$ est-il solution de l'équation $x^2 + x = 2 + \sqrt{2}$ ?
+\item $-4$ est-il solution de l'équation $|x - 1| = |2x + 3|$ ?
+\item Trouve le réel $m$ pour que $2$ soit solution de l'équation $mx - 5 = 3x + 1$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Rappels : équations du premier degré et équations produit \quad \niv{1}}
+Résous dans $\R$, puis vérifie les solutions :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$5x - 3 = 2x + 9$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\frac{2x - 3}{4} = \frac{x + 1}{3}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$(3x + 6)(5 - x) = 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$x(2x - 7) = 0$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\partie{II}{Équations avec valeur absolue}
+
+\begin{exercice}{Exercice 3 : Équations du type $|ax+b| = c$ \quad \niv{1}}
+Résous dans $\R$ :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$|x - 7| = 2$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$|4x + 3| = 11$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$|3 - x| = 5$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$|5x - 2| = -1$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~$|7x + 14| = 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{f)}}~$3|x - 2| + 1 = 10$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Équations du type $|ax+b| = |cx+d|$ \quad \niv{2}}
+Résous dans $\R$ :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$|2x - 5| = |x + 4|$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$|x - 6| = |x + 2|$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$|3x + 1| - |1 - 2x| = 0$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 5 : Valeur absolue et distance \quad \niv{2}}
+Sur une droite graduée, $M$ est le point d'abscisse $x$.
+\begin{enumerate}
+\item Traduis l'égalité $|x - 3| = 4$ par une phrase avec le mot \og distance \fg{}, puis donne les solutions par lecture sur la droite graduée.
+\item $M$ est à la distance $5$ du point d'abscisse $-2$. Écris une équation et trouve $x$.
+\item $M$ est à la même distance des points d'abscisses $-1$ et $5$. Écris une équation et trouve $x$. Que représente $M$ ?
+\end{enumerate}
+\end{exercice}
+
+\partie{III}{Équations se ramenant au type $ax^2 + b = 0$}
+
+\begin{exercice}{Exercice 6 : Équations du type $ax^2 + b = 0$ \quad \niv{1}}
+Résous dans $\R$ :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$x^2 - 49 = 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$9x^2 - 4 = 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$2x^2 - 14 = 0$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$x^2 + 9 = 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~$7x^2 = 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{f)}}~$-3x^2 + 15 = 0$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 7 : Se ramener au type $ax^2 + b = 0$ \quad \niv{2}}
+Développe si nécessaire, puis résous dans $\R$ :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$6x^2 - 5 = 2x^2 + 11$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$(x - 3)^2 = 10 - 6x$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$(2x + 1)(2x - 1) = 8$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$x(x + 4) = 4x - 3$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\partie{IV}{Problèmes et équations}
+
+\begin{exercice}{Exercice 8 : Âges et partage \quad \niv{2}}
+\begin{enumerate}
+\item Aïssatou a $36$ ans et sa fille a $8$ ans. Dans combien d'années l'âge d'Aïssatou sera-t-il le triple de celui de sa fille ?
+\item Awa, Binta et Coumba se partagent $45\,000$~F. Binta reçoit le double de la part d'Awa. Coumba reçoit $5\,000$~F de plus qu'Awa. Calcule la part de chacune.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 9 : Aires et longueurs \quad \niv{2}}
+\begin{enumerate}
+\item La longueur d'un jardin rectangulaire est le double de sa largeur. Son aire est $162\ \text{m}^2$.
+\begin{enumerate}[label=\alph*)]
+\item Calcule sa largeur et sa longueur.
+\item On entoure le jardin d'un grillage à $1\,500$~F le mètre. Calcule la dépense.
+\end{enumerate}
+\item La diagonale d'un carré mesure $10$ cm. Calcule la valeur exacte de son côté.
+\end{enumerate}
+\end{exercice}
+
+\partie{V}{Inéquations à une inconnue}
+
+\begin{exercice}{Exercice 10 : Rappels : inéquations du premier degré et systèmes \quad \niv{1}}
+Résous dans $\R$, représente les solutions sur une droite graduée et écris $S$ avec un intervalle :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$5x + 2 \ge 3x - 6$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$7 - 3x > 1$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{cases} 3x - 6 < 0 \\ x + 5 \ge 0 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$\begin{cases} 2x - 1 > 5 \\ 4 - x > 6 \end{cases}$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 11 : Inéquation produit avec des systèmes \quad \niv{2}}
+Résous dans $\R$ en utilisant des systèmes :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$(x - 3)(x + 2) < 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$(x + 1)(5 - x) < 0$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 12 : Inéquation produit avec un tableau de signes \quad \niv{2}}
+Résous dans $\R$ avec un tableau de signes :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$(2x - 6)(x + 1) \le 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$(4 - x)(3x + 3) > 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$(2x + 1)(x - 2) > 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$x^2 - 5x < 0$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 13 : Inéquations se ramenant au type $ax^2 + b < 0$ \quad \niv{2}}
+Résous dans $\R$ :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$x^2 - 25 < 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$4x^2 - 9 \ge 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$2x^2 - 10 \le 0$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$x^2 + 4 > 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~$3 - x^2 < 0$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{f)}}~$3x^2 + 1 < x^2 + 9$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\partie{VI}{Problèmes et inéquations}
+
+\begin{exercice}{Exercice 14 : Budget, transport et bassin \quad \niv{2}}
+\begin{enumerate}
+\item Modou a $10\,000$~F. Il garde $1\,200$~F pour le transport et achète du riz à $650$~F le kilogramme. Combien de kilogrammes entiers peut-il acheter au maximum ?
+\item Pour louer une moto, le loueur A demande $5\,000$~F plus $200$~F par kilomètre. Le loueur B demande $350$~F par kilomètre. À partir de combien de kilomètres entiers le loueur A est-il le moins cher ?
+\item Dans un terrain carré de côté $x$ mètres, on construit un bassin de $36\ \text{m}^2$. L'aire qui reste doit être strictement positive et inférieure à $64\ \text{m}^2$. Quelles sont les valeurs possibles de $x$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 15 : Problème de synthèse \quad \niv{3}}
+On donne $A(x) = (2x - 3)^2 - (x + 1)^2$.
+\begin{enumerate}
+\item Développe et réduis $A(x)$.
+\item Factorise $A(x)$.
+\item $4$ est-il solution de l'équation $A(x) = 0$ ? Réponds par un calcul.
+\item Résous dans $\R$ : \quad a) $A(x) = 0$ \quad ; \quad b) $A(x) = 8$ \quad ; \quad c) $A(x) < 0$.
+\item Résous $|2x - 3| = |x + 1|$. Compare avec la question 4.a) et explique.
+\end{enumerate}
+\end{exercice}
+
+\end{document}

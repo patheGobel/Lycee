@@ -1,0 +1,351 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Série -- Systèmes d'équations}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Série d'exercices}\\[2mm]
+{\large Équations et systèmes d'équations à deux inconnues}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Points du programme et exercices correspondants}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+\item \raggedright Vérifier qu'un couple est solution ou non d'une équation du premier degré à deux inconnues. \hspace*{\fill}\mbox{(Ex. 1, 3)}
+\item \raggedright Résoudre graphiquement dans $\R^2$ une équation du premier degré à deux inconnues. \hspace*{\fill}\mbox{(Ex. 2)}
+\item \raggedright Résoudre dans $\R^2$ un système de deux équations par substitution. \hspace*{\fill}\mbox{(Ex. 4, 7, 13)}
+\item \raggedright Résoudre dans $\R^2$ un système de deux équations par addition. \hspace*{\fill}\mbox{(Ex. 5, 7, 13)}
+\item \raggedright Résoudre dans $\R^2$ un système de deux équations par comparaison. \hspace*{\fill}\mbox{(Ex. 6, 13)}
+\item \raggedright Résoudre graphiquement dans $\R^2$ un système de deux équations. \hspace*{\fill}\mbox{(Ex. 8, 10)}
+\item \raggedright Reconnaître la position relative des droites dont les équations interviennent dans le système. \hspace*{\fill}\mbox{(Ex. 9, 10)}
+\item \raggedright Résoudre des problèmes en utilisant un système de deux équations. \hspace*{\fill}\mbox{(Ex. 11, 12)}
+\end{enumerate}
+\smallskip
+\niv{1} application directe \qquad \niv{2} entraînement \qquad \niv{3} approfondissement
+\end{tcolorbox}
+
+\partie{I}{Équation du premier degré à deux inconnues}
+
+\begin{exercice}{Exercice 1 : Couples solutions d'une équation \quad \niv{1}}
+On considère l'équation $4x - 3y = 6$.
+\begin{enumerate}
+\item Parmi les couples $(3\,;\,2)$, $(0\,;\,-2)$, $(-3\,;\,-5)$ et $\left(\frac{3}{2}\,;\,0\right)$, lesquels sont solutions ?
+\item Trouve le réel $x$ pour que le couple $(x\,;\,4)$ soit solution.
+\item Exprime $y$ en fonction de $x$, puis donne deux autres couples solutions.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Résolution graphique d'une équation \quad \niv{1}}
+\begin{enumerate}
+\item Dans un même repère, trace les droites des solutions des équations suivantes :
+\[ (D_1) : x + y = 3 \quad ; \quad (D_2) : 2x - y = -2 \quad ; \quad (D_3) : y = -1 \quad ; \quad (D_4) : 3x = 6 \]
+\item Lis sur le graphique si le couple $(-1\,;\,4)$ est solution de la première équation. Vérifie par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\partie{II}{Résolution d'un système par le calcul}
+
+\begin{exercice}{Exercice 3 : Vérifier qu'un couple est solution d'un système \quad \niv{1}}
+\begin{enumerate}
+\item On considère le système $\begin{cases} 2x + 3y = 7 \\ x - y = 1 \end{cases}$. Parmi les couples $(2\,;\,1)$, $(5\,;\,-1)$ et $(3\,;\,2)$, lequel est solution ?
+\item Trouve les réels $a$ et $b$ pour que le couple $(1\,;\,-2)$ soit solution du système $\begin{cases} ax + y = 3 \\ x + by = 5 \end{cases}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Méthode par substitution \quad \niv{1}}
+Résous dans $\R^2$ par substitution :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{cases} y = 3x - 4 \\ 2x + y = 6 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{cases} x - 4y = -2 \\ 3x + 2y = 8 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{cases} 2x - y = 5 \\ 4x + 3y = 0 \end{cases}$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 5 : Méthode par addition \quad \niv{1}}
+Résous dans $\R^2$ par addition :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{cases} 5x + 2y = 1 \\ 3x - 2y = 7 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{cases} 2x + 5y = 1 \\ 3x + 2y = 7 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{cases} 4x - 3y = 11 \\ 6x + 5y = 7 \end{cases}$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 6 : Méthode par comparaison \quad \niv{1}}
+Résous dans $\R^2$ par comparaison :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{cases} y = 2x - 7 \\ y = -x + 2 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{cases} x + 3y = 5 \\ x - 2y = -5 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{cases} 2x + y = 4 \\ 3x - y = 1 \end{cases}$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 7 : Choisir sa méthode \quad \niv{2}}
+Transforme d'abord l'écriture du système, puis résous dans $\R^2$ avec la méthode de ton choix :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{cases} \frac{x}{2} + \frac{y}{3} = 2 \\ x - y = -1 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{cases} 0{,}5x + 0{,}2y = 2 \\ x + y = 7 \end{cases}$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\partie{III}{Résolution graphique et position relative de deux droites}
+
+\begin{exercice}{Exercice 8 : Résoudre graphiquement un système \quad \niv{2}}
+Résous graphiquement dans $\R^2$, puis vérifie par le calcul :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{cases} x + y = 2 \\ 2x - y = 4 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{cases} x - 2y = -2 \\ x + y = 4 \end{cases}$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 9 : Position relative de deux droites \quad \niv{2}}
+\begin{enumerate}
+\item Sans résoudre, donne la position relative des deux droites et le nombre de solutions du système :
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$\begin{cases} x - 2y = 3 \\ 3x - 6y = 9 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$\begin{cases} 2x + y = 1 \\ 4x + 2y = -3 \end{cases}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$\begin{cases} x + y = 2 \\ x - y = 2 \end{cases}$
+\end{minipage}\par\smallskip
+
+\item Trouve le réel $m$ pour que les droites d'équations $mx + 2y = 1$ et $3x + y = 4$ soient parallèles. Combien le système a-t-il alors de solutions ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 10 : Lire un graphique \quad \niv{2}}
+Les droites $(D_1)$ et $(D_2)$ sont tracées ci-dessous.
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\draw[gray!50,thin,step=1] (-3,-2) grid (4,5);
+\draw[->,thick] (-3,0) -- (4.7,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-3,-2,-1,1,2,3,4} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-3.000,-2.000) -- (4.000,5.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (3.2,3.4) {$(D_1)$};
+\draw[red,very thick] (3.000,-2.000) -- (-0.500,5.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (2.2,-1.4) {$(D_2)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Associe chaque droite à son équation : \quad $2x + y = 4$ \quad ; \quad $x - y = -1$. Justifie avec deux points de chaque droite.
+\item Lis la solution du système formé par ces deux équations. Vérifie par le calcul.
+\item Trace la droite $(D_3)$ d'équation $x - y = 2$. Combien de solutions a le système $\begin{cases} x - y = -1 \\ x - y = 2 \end{cases}$ ?
+\end{enumerate}
+\end{exercice}
+
+\partie{IV}{Problèmes et systèmes d'équations}
+
+\begin{exercice}{Exercice 11 : Au marché \quad \niv{2}}
+\begin{enumerate}
+\item $2$ kg de riz et $3$ kg d'oignons coûtent $2\,550$~F. $4$ kg de riz et $1$ kg d'oignons coûtent $2\,850$~F. Calcule le prix d'un kilogramme de riz et celui d'un kilogramme d'oignons.
+\item Une vendeuse a $35$ pièces dans sa caisse, des pièces de $100$~F et des pièces de $250$~F. Le total est $5\,000$~F. Combien a-t-elle de pièces de chaque sorte ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 12 : Une classe et un terrain \quad \niv{2}}
+\begin{enumerate}
+\item Une classe de 3\ieme{} compte $48$ élèves. Le nombre de garçons est égal aux $\frac{3}{5}$ du nombre de filles. Calcule le nombre de filles et le nombre de garçons.
+\item Un terrain rectangulaire a un périmètre de $50$ m. Si on diminue sa longueur de $3$ m et si on augmente sa largeur de $2$ m, on obtient un carré. Calcule ses dimensions, puis son aire.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 13 : Changement d'inconnues \quad \niv{3}}
+\begin{enumerate}
+\item Résous dans $\R^2$ le système $\begin{cases} 2a + b = 11 \\ a - b = 1 \end{cases}$ avec les trois méthodes : substitution, addition, comparaison.
+\item Déduis-en tous les couples $(x\,;\,y)$ de réels solutions du système $\begin{cases} 2x^2 + |y| = 11 \\ x^2 - |y| = 1 \end{cases}$.
+\end{enumerate}
+\end{exercice}
+
+\end{document}

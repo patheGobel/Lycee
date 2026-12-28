@@ -1,0 +1,902 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\pgfplotsset{compat=1.16}
+\usepackage[siunitx, european, RPvoltages]{circuitikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.7}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{exercice}
+\renewcommand{\theexercice}{\arabic{exercice}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{exercice}\textbf{Exercice \theexercice} }
+\begin{document}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand{\arrayrulewidth}{1.2pt}
+\begin{tikzpicture}[overlay,remember picture]
+    \node[draw=blue,line width=1.2pt,fill=purple,text=blue,inner sep=3mm,rounded corners,pattern=dots]at ([yshift=-2.5cm]current page.north) {\begingroup\setlength{\fboxsep}{0pt}\colorbox{white}{\begin{tabular}{|*1{>{\centering \arraybackslash}p{0.28\textwidth}} |*2{>{\centering \arraybackslash}p{0.2\textwidth}|} *1{>{\centering \arraybackslash}p{0.19\textwidth}|} }
+                \hline
+                \multicolumn{3}{|c|}{$\diamond$$\diamond$$\diamond$\ \textbf{Lycée de Dindéfélo}\ $\diamond$$\diamond$$\diamond$ } & \textbf{A.S. : 2026/2027}                                              \\ \hline
+                \textbf{Matière: Mathématiques}                                                                                    & \textbf{Niveau : 3}\textbf{M1} & \textbf{Date: 27/11/2026} & \textbf{} \\ \hline
+                \multicolumn{4}{|c|}{\parbox[c]{10cm}{\begin{center}
+                                                                  \textbf{{\Large\sffamily Statistiques}}
+                                                              \end{center}}}                                                                                                        \\ \hline
+            \end{tabular}}\endgroup};
+\end{tikzpicture}
+\vspace{3cm}
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item La population étudiée est l'ensemble des 50 établissements scolaires de la localité.
+    \item Le caractère étudié est le nombre de filles fréquentant une classe de terminales scientifiques. Sa nature est quantitative discrète.
+    \item Par exemple, la modalité 10 a pour effectif partiel 11 (onze établissements ont 10 filles).
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item Effectif moyen de filles :
+
+    \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{|l|*{16}{c|}}
+    \hline
+    Valeur $x_i$ & 0 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 \\
+    \hline
+    Effectif $n_i$ & 3 & 4 & 3 & 2 & 3 & 1 & 1 & 11 & 3 & 2 & 5 & 3 & 2 & 2 & 2 & 3 \\
+    \hline
+    $n_i x_i$ & 0 & 16 & 15 & 12 & 21 & 8 & 9 & 110 & 33 & 24 & 65 & 42 & 30 & 32 & 34 & 54 \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    $\bar{x}=\dfrac{\sum n_i x_i}{N}=\dfrac{505}{50}=10{,}1$
+
+    L'effectif moyen est de $10{,}1$ filles par établissement.
+
+    \item $N=50$ est pair, donc la médiane est la moyenne des 25\textsuperscript{e} et 26\textsuperscript{e} valeurs de la série ordonnée.
+    Les effectifs cumulés croissants sont 3, 7, 10, 12, 15, 16, 17, 28, \dots{} pour les valeurs 0, 4, 5, 6, 7, 8, 9, 10, \dots{}
+    Les 18\textsuperscript{e} à 28\textsuperscript{e} valeurs sont égales à 10, donc
+    $Me=\dfrac{10+10}{2}=10$.
+
+    \item Nombre d'établissements ayant au moins 10 filles :
+    $11+3+2+5+3+2+2+2+3=33$, ou encore $50-17=33$.
+    Il y a donc \textbf{33} établissements.
+  \end{enumerate}
+  \item
+  \begin{enumerate}
+    \item et \item Tableau statistique :
+
+    \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+    \hline
+    Classes & $[0\,;5[$ & $[5\,;10[$ & $[10\,;15[$ & $[15\,;20[$ & Total \\
+    \hline
+    Effectifs & 7 & 10 & 24 & 9 & 50 \\
+    \hline
+    E.C.D & 50 & 43 & 33 & 9 & \\
+    \hline
+    \end{tabular}
+    \end{center}
+  \end{enumerate}
+  \item Histogramme et polygone des effectifs cumulés décroissants :
+
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=12cm, height=7cm,
+    axis lines=left,
+    xmin=0, xmax=21, ymin=0, ymax=55,
+    xtick={0,5,10,15,20},
+    ytick={0,10,20,30,40,50},
+    ymajorgrids=true, grid style={gray!40},
+    xlabel={Nombre de filles}, ylabel={E.C.D},
+  ]
+  \addplot[ybar interval, fill=blue!25, draw=black]
+    coordinates {(0,50) (5,43) (10,33) (15,9) (20,0)};
+  \addplot[red, thick, mark=*]
+    coordinates {(0,50) (5,43) (10,33) (15,9) (20,0)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+
+\medskip
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item Tableau avec la ligne des effectifs cumulés croissants :
+
+  \begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{|l|*{12}{c|}}
+  \hline
+  Mois & Jan & Fév & Mars & Avr & Mai & Juin & Juil & Août & Sept & Oct & Nov & Déc \\
+  \hline
+  Nbre de cas de paludisme & 21 & 12 & 5 & 4 & 2 & 6 & 13 & 68 & 92 & 53 & 40 & 30 \\
+  \hline
+  E.C.C & 21 & 33 & 38 & 42 & 44 & 50 & 63 & 131 & 223 & 276 & 316 & 346 \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  \item Diagramme en bâtons (1 cm représente 10 malades) :
+
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    x=1cm, y=0.1cm,
+    axis lines=left,
+    xmin=0, xmax=13, ymin=0, ymax=100,
+    xtick={1,...,12},
+    xticklabels={Jan,Fév,Mars,Avr,Mai,Juin,Juil,Août,Sept,Oct,Nov,Déc},
+    x tick label style={font=\scriptsize},
+    ytick={0,10,...,100},
+    ymajorgrids=true, grid style={gray!40},
+    ylabel={Nombre de malades},
+  ]
+  \addplot[ycomb, thick, blue, mark=*] coordinates
+    {(1,21) (2,12) (3,5) (4,4) (5,2) (6,6) (7,13) (8,68) (9,92) (10,53) (11,40) (12,30)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  \item Courbe des effectifs cumulés croissants (2 cm représentent 50 malades) :
+
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    x=1cm, y=0.04cm,
+    axis lines=left,
+    xmin=0, xmax=13, ymin=0, ymax=360,
+    xtick={1,...,12},
+    xticklabels={Jan,Fév,Mars,Avr,Mai,Juin,Juil,Août,Sept,Oct,Nov,Déc},
+    x tick label style={font=\scriptsize},
+    ytick={0,50,...,350},
+    ymajorgrids=true, grid style={gray!40},
+    ylabel={E.C.C},
+  ]
+  \addplot[red, thick, mark=*] coordinates
+    {(1,21) (2,33) (3,38) (4,42) (5,44) (6,50) (7,63) (8,131) (9,223) (10,276) (11,316) (12,346)};
+  \draw[dashed, blue] (axis cs:0,173) -- (axis cs:9,173) -- (axis cs:9,0);
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  L'effectif total est $N=346$ et $\dfrac{N}{2}=173$. Comme $131<173\le 223$, la valeur $173$ est atteinte pendant le mois de septembre. La période médiane est donc \textbf{septembre}.
+
+  \item Nombre moyen de malades par mois :
+  $\bar{x}=\dfrac{346}{12}\approx 28{,}8$.
+  Il y a en moyenne environ \textbf{29 malades} du paludisme par mois.
+
+  \item
+  \begin{enumerate}
+    \item Nombre annuel de décès de malades du paludisme :
+    $346\times\dfrac{10{,}5}{100}\approx 36{,}3$, soit environ \textbf{36 décès}.
+    \item Ces 36 décès représentent $75\%$ des décès du dispensaire. Soit $D$ le nombre total de décès :
+    $D=\dfrac{36\times 100}{75}=48$.
+    Le dispensaire a enregistré \textbf{48 décès} dans l'année.
+  \end{enumerate}
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item Tableau complété :
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+  \hline
+  Notes & $[0\,;5[$ & $[5\,;10[$ & $[10\,;15[$ & $[15\,;20[$ & Totaux \\
+  \hline
+  Effectifs & 15 & 20 & 10 & 5 & 50 \\
+  \hline
+  Fréquences (en \%) & 30 & 40 & 20 & 10 & 100 \\
+  \hline
+  E.C.C & 15 & 35 & 45 & 50 & \\
+  \hline
+  E.C.D & 50 & 35 & 15 & 5 & \\
+  \hline
+  F.C.C (en \%) & 30 & 70 & 90 & 100 & \\
+  \hline
+  F.C.D (en \%) & 100 & 70 & 30 & 10 & \\
+  \hline
+  Centres de classes & 2,5 & 7,5 & 12,5 & 17,5 & \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  Justification : la fréquence de $[0\,;5[$ est $\dfrac{15}{50}=30\%$. Pour $[15\,;20[$, l'effectif est $\dfrac{10\times 50}{100}=5$. Pour $[10\,;15[$, l'effectif est $50-15-20-5=10$.
+
+  \item La classe modale est la classe d'effectif le plus grand : c'est $[5\,;10[$ (effectif 20).
+
+  \item Note moyenne :
+  \[
+  \bar{x}=\frac{15\times2{,}5+20\times7{,}5+10\times12{,}5+5\times17{,}5}{50}
+  =\frac{37{,}5+150+125+87{,}5}{50}=\frac{400}{50}=8
+  \]
+  La note moyenne est \textbf{8}.
+
+  \item Histogramme des E.C.C et détermination de la médiane :
+
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=12cm, height=7cm,
+    axis lines=left,
+    xmin=0, xmax=21, ymin=0, ymax=55,
+    xtick={0,5,10,15,20},
+    ytick={0,5,...,50},
+    ymajorgrids=true, grid style={gray!40},
+    xlabel={Notes}, ylabel={E.C.C},
+  ]
+  \addplot[ybar interval, fill=blue!25, draw=black]
+    coordinates {(0,15) (5,35) (10,45) (15,50) (20,0)};
+  \addplot[red, thick, mark=*]
+    coordinates {(0,0) (5,15) (10,35) (15,45) (20,50)};
+  \draw[dashed, blue] (axis cs:0,25) -- (axis cs:7.5,25) -- (axis cs:7.5,0);
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  On a $N=50$, donc $\dfrac{N}{2}=25$. Cette valeur se situe entre les E.C.C 15 (en 5) et 35 (en 10). Les points $A(5\,;15)$, $M(Me\,;25)$ et $B(10\,;35)$ sont alignés. D'après le théorème de Thalès :
+  \[
+  \frac{Me-5}{10-5}=\frac{25-15}{35-15}
+  \quad\Longrightarrow\quad
+  Me-5=\frac{10}{20}\times 5=2{,}5
+  \quad\Longrightarrow\quad
+  Me=7{,}5
+  \]
+  La note médiane est \textbf{7,5}.
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item Système d'équations.
+
+  \begin{itemize}
+    \item 90 élèves ont obtenu au moins 10 : $x+y+10=90$, soit $x+y=80$.
+    \item Les centres de classes sont 5 ; 7 ; 9 ; 11 ; 13 ; 15. La moyenne est $9{,}32$ et $N=20+50+90+x+y+10=170+x+y$.
+  \end{itemize}
+
+  D'après la première équation, $N=170+80=250$. Alors
+  \[
+  \frac{5\times20+7\times50+9\times90+11x+13y+15\times10}{250}=9{,}32
+  \iff 1410+11x+13y=2330
+  \iff 11x+13y=920 .
+  \]
+  On résout le système
+  \[
+  \begin{cases}
+  x+y=80\\
+  11x+13y=920
+  \end{cases}
+  \]
+  De la première équation, $y=80-x$. En remplaçant : $11x+13(80-x)=920$, soit $1040-2x=920$, donc $x=60$ puis $y=20$.
+
+  \medskip
+  \textbf{Tableau complété} (avec $x=60$ et $y=20$) :
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|c|}
+  \hline
+  Moyenne/20 & $[4\,;6[$ & $[6\,;8[$ & $[8\,;10[$ & $[10\,;12[$ & $[12\,;14[$ & $[14\,;16[$ \\
+  \hline
+  Nombre d'élèves & 20 & 50 & 90 & 60 & 20 & 10 \\
+  \hline
+  Centres de classes & 5 & 7 & 9 & 11 & 13 & 15 \\
+  \hline
+  Fréquences (en \%) & 8 & 20 & 36 & 24 & 8 & 4 \\
+  \hline
+  Fréquences cumulées décroissantes (en \%) & 100 & 92 & 72 & 36 & 12 & 4 \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  \item Élèves ayant obtenu moins de 08 : $20+50=70$ élèves, soit
+  $\dfrac{70}{250}\times100=28\%$.
+
+  Le pourcentage des élèves ayant obtenu moins de 08 est \textbf{28\%}.
+
+  \item Histogramme des fréquences et diagramme des fréquences cumulées décroissantes :
+
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=14cm, height=9cm,
+    axis lines=left,
+    xmin=2, xmax=17, ymin=0, ymax=105,
+    xtick={4,6,8,10,12,14,16},
+    ytick={0,10,...,100},
+    ymajorgrids=true, grid style={gray!40},
+    xlabel={Moyenne/20}, ylabel={Fréquences (en \%)},
+  ]
+  \addplot[ybar interval, fill=blue!25, draw=black]
+    coordinates {(4,8) (6,20) (8,36) (10,24) (12,8) (14,4) (16,0)};
+  \addplot[red, thick, mark=*]
+    coordinates {(4,100) (6,92) (8,72) (10,36) (12,12) (14,4) (16,0)};
+  \draw[dashed, blue] (axis cs:2,50) -- (axis cs:9.22,50) -- (axis cs:9.22,0);
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  \item Médiane par le théorème de Thalès. La médiane correspond à la fréquence cumulée décroissante $50\%$. Elle se trouve dans $[8\,;10[$, entre les points $A(8\,;72)$ et $B(10\,;36)$. Les points $A$, $M(Me\,;50)$ et $B$ sont alignés, donc
+  \[
+  \frac{Me-8}{10-8}=\frac{72-50}{72-36}=\frac{22}{36}
+  \quad\Longrightarrow\quad
+  Me=8+2\times\frac{22}{36}\approx 9{,}22 .
+  \]
+  La médiane est environ \textbf{9,22}.
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item Lecture de l'histogramme : les effectifs sont 4, 10, 12, 8 et 6, et leur somme est bien $40$.
+
+  \begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+  \hline
+  Mesures & $[2,5\,;3[$ & $[3\,;3,5[$ & $[3,5\,;4[$ & $[4\,;4,5[$ & $[4,5\,;5[$ \\
+  \hline
+  Effectifs & 4 & 10 & 12 & 8 & 6 \\
+  \hline
+  Fréquences (en \%) & 10 & 25 & 30 & 20 & 15 \\
+  \hline
+  Fréquences cumulées croissantes (en \%) & 10 & 35 & 65 & 85 & 100 \\
+  \hline
+  Centres de classes & 2,75 & 3,25 & 3,75 & 4,25 & 4,75 \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  Par exemple, $\dfrac{4}{40}\times100=10\%$.
+
+  \item
+  \begin{itemize}
+    \item Classe modale : c'est la classe d'effectif maximal, soit $[3,5\,;4[$ (effectif 12).
+    \item Moyenne :
+    \[
+    \bar{x}=\frac{4\times2{,}75+10\times3{,}25+12\times3{,}75+8\times4{,}25+6\times4{,}75}{40}
+    =\frac{11+32{,}5+45+34+28{,}5}{40}=\frac{151}{40}=3{,}775
+    \]
+    \item Étendue : $5-2{,}5=2{,}5$.
+  \end{itemize}
+
+  \item
+  \begin{enumerate}
+    \item Polygone des fréquences cumulées croissantes :
+
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+      width=13cm, height=8cm,
+      axis lines=left,
+      xmin=2, xmax=5.5, ymin=0, ymax=105,
+      xtick={2.5,3,3.5,4,4.5,5},
+      ytick={0,10,...,100},
+      ymajorgrids=true, grid style={gray!40},
+      xlabel={Mesures (m)}, ylabel={F.C.C (en \%)},
+    ]
+    \addplot[red, thick, mark=*] coordinates
+      {(2.5,0) (3,10) (3.5,35) (4,65) (4.5,85) (5,100)};
+    \draw[dashed, blue] (axis cs:2,50) -- (axis cs:3.75,50) -- (axis cs:3.75,0);
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+
+    \item Médiane : elle correspond à la fréquence cumulée $50\%$, qui se situe entre $35\%$ (en 3,5) et $65\%$ (en 4). Les points $A(3{,}5\,;35)$, $M(Me\,;50)$ et $B(4\,;65)$ sont alignés. D'après le théorème de Thalès :
+    \[
+    \frac{Me-3{,}5}{4-3{,}5}=\frac{50-35}{65-35}=\frac{15}{30}
+    \quad\Longrightarrow\quad
+    Me=3{,}5+0{,}5\times0{,}5=3{,}75
+    \]
+    La médiane est \textbf{3,75 m}.
+  \end{enumerate}
+
+  \item Les athlètes admis ont sauté plus de 4 m, donc ils sont dans les classes $[4\,;4,5[$ et $[4,5\,;5[$ :
+  $8+6=14$ athlètes, soit $\dfrac{14}{40}\times100=35\%$.
+
+  Le pourcentage d'athlètes admis est \textbf{35\%}.
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item Le caractère étudié est le prix du ticket de section (en FCFA). Sa nature est quantitative discrète.
+  \item Nombre d'usagers transportés : $N=2480+2730+2800+3200+2700=13\,910$.
+
+  L'entreprise a transporté \textbf{13\,910 usagers}.
+  \item Les modalités du caractère sont : 100 ; 150 ; 200 ; 250 et 300 (en FCFA).
+  \item Usagers ayant acheté un ticket de moins de 250 F : $2480+2730+2800=8010$ (c'est l'E.C.C de 200).
+
+  Il y en a \textbf{8\,010}.
+  \item Usagers ayant acheté un ticket d'au moins 250 F : $3200+2700=5900$, ou encore $13\,910-8010=5900$.
+
+  Il y en a \textbf{5\,900}.
+  \item $N=13\,910$ est pair, donc la médiane est la moyenne des 6955\textsuperscript{e} et 6956\textsuperscript{e} valeurs.
+  Les E.C.C sont 2480 ; 5210 ; 8010 ; \dots{} Comme $5210<6955\le 8010$, ces deux valeurs sont égales à 200.
+
+  Le prix médian est \textbf{200 F}.
+  \item Prix moyen :
+  \[
+  \bar{x}=\frac{100\times2480+150\times2730+200\times2800+250\times3200+300\times2700}{13\,910}
+  =\frac{2\,827\,500}{13\,910}\approx 203{,}27
+  \]
+  Le prix moyen du ticket est d'environ \textbf{203,27 F}.
+  \item Diagramme circulaire. L'angle de chaque secteur est $\alpha_i=\dfrac{360\times n_i}{13\,910}$ :
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|c|}
+  \hline
+  Prix (FCFA) & 100 & 150 & 200 & 250 & 300 & Total \\
+  \hline
+  Effectifs & 2480 & 2730 & 2800 & 3200 & 2700 & 13\,910 \\
+  \hline
+  Angles (en degré) & 64,18 & 70,65 & 72,47 & 82,82 & 69,88 & 360 \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  \begin{center}
+  \begin{tikzpicture}
+  \def\r{2.6}
+  \draw[fill=yellow!60]  (0,0) -- (0:\r)      arc (0:64.18:\r)       -- cycle;
+  \draw[fill=blue!30]    (0,0) -- (64.18:\r)  arc (64.18:134.83:\r)  -- cycle;
+  \draw[fill=red!35]     (0,0) -- (134.83:\r) arc (134.83:207.30:\r) -- cycle;
+  \draw[fill=green!40]   (0,0) -- (207.30:\r) arc (207.30:290.12:\r) -- cycle;
+  \draw[fill=orange!50]  (0,0) -- (290.12:\r) arc (290.12:360:\r)    -- cycle;
+  \node at (32:1.6)  {100 F};
+  \node at (99:1.6)  {150 F};
+  \node at (171:1.6) {200 F};
+  \node at (249:1.6) {250 F};
+  \node at (325:1.6) {300 F};
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item Calcul des effectifs : $25\%\times800=200$ ; $14\%\times800=112$ ; $26\%\times800=208$ ; $5\%\times800=40$.
+  Les autres élèves représentent $100-(25+14+26+5)=30\%$, soit $0{,}30\times800=240$.
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|c|}
+  \hline
+  DE (en km) & $[0\,;3[$ & $[3\,;6[$ & $[6\,;9[$ & $[9\,;12[$ & $[12\,;15[$ & Total \\
+  \hline
+  Effectifs & 200 & 112 & 208 & 40 & 240 & 800 \\
+  \hline
+  E.C.C & 200 & 312 & 520 & 560 & 800 & \\
+  \hline
+  Fréquences (en \%) & 25 & 14 & 26 & 5 & 30 & 100 \\
+  \hline
+  Centres de classes & 1,5 & 4,5 & 7,5 & 10,5 & 13,5 & \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  \item Élèves habitant à au moins 6 km : $208+40+240=488$, ou encore $800-312=488$.
+
+  Il y a \textbf{488 élèves}.
+
+  \item Polygone des effectifs cumulés croissants et $Q_3$ :
+
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=13cm, height=8cm,
+    axis lines=left,
+    xmin=0, xmax=16, ymin=0, ymax=850,
+    xtick={0,3,6,9,12,15},
+    ytick={0,100,...,800},
+    ymajorgrids=true, grid style={gray!40},
+    xlabel={DE (km)}, ylabel={E.C.C},
+  ]
+  \addplot[red, thick, mark=*] coordinates
+    {(0,0) (3,200) (6,312) (9,520) (12,560) (15,800)};
+  \draw[dashed, blue] (axis cs:0,600) -- (axis cs:12.5,600) -- (axis cs:12.5,0);
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  On a $N=800$, donc $\dfrac{3N}{4}=600$. Cette valeur est comprise entre les E.C.C 560 (en 12) et 800 (en 15). Les points $A(12\,;560)$, $M(Q_3\,;600)$ et $B(15\,;800)$ sont alignés. D'après le théorème de Thalès :
+  \[
+  \frac{Q_3-12}{15-12}=\frac{600-560}{800-560}=\frac{40}{240}=\frac{1}{6}
+  \quad\Longrightarrow\quad
+  Q_3=12+3\times\frac{1}{6}=12{,}5
+  \]
+  Le troisième quartile est $Q_3=\textbf{12,5 km}$.
+
+  \item Distance moyenne :
+  \[
+  \bar{x}=\frac{200\times1{,}5+112\times4{,}5+208\times7{,}5+40\times10{,}5+240\times13{,}5}{800}
+  =\frac{300+504+1560+420+3240}{800}=\frac{6024}{800}=7{,}53
+  \]
+  La distance moyenne domicile-école est de \textbf{7,53 km}.
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+\noindent\textbf{Première Partie}
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item $3$ est l'effectif de la modalité $6$ : $3$ élèves ont eu la note $6$.
+    \item $15$ est l'effectif cumulé croissant de la modalité $8$ : $15$ élèves ont une note inférieure ou égale à $8$.
+    \item $46$ est l'effectif cumulé décroissant de la modalité $5$ : $46$ élèves ont une note supérieure ou égale à $5$.
+    \item $98$ est la fréquence cumulée croissante (en \%) de la modalité $16$ : $98\%$ des élèves ont une note inférieure ou égale à $16$.
+  \end{enumerate}
+  \item Les élèves qui ont moins de $14$ sont ceux dont la note est inférieure ou égale à $13$. On lit la F.C.C de la modalité $13$ : $84\%$.
+
+  Le pourcentage des élèves qui ont moins de $14$ est \textbf{84\%}.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Deuxième Partie}
+
+\begin{enumerate}
+  \item Regroupement en classes d'amplitude $4$ :
+  \begin{itemize}
+    \item $[0\,;4[$ : notes $2$ et $3$, soit $2+1=3$ ;
+    \item $[4\,;8[$ : notes $4$, $5$, $6$, $7$, soit $1+2+3+2=8$ ;
+    \item $[8\,;12[$ : notes $8$, $9$, $10$, $11$, soit $4+6+7+6=23$ ;
+    \item $[12\,;16[$ : notes $12$, $13$, $14$, $15$, soit $5+3+2+3=13$ ;
+    \item $[16\,;20[$ : notes $16$ et $17$, soit $2+1=3$.
+  \end{itemize}
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|c|}
+  \hline
+  Notes & $[0\,;4[$ & $[4\,;8[$ & $[8\,;12[$ & $[12\,;16[$ & $[16\,;20[$ & Total \\
+  \hline
+  Effectifs & 3 & 8 & 23 & 13 & 3 & 50 \\
+  \hline
+  E.C.C & 3 & 11 & 34 & 47 & 50 & \\
+  \hline
+  Centres de classes & 2 & 6 & 10 & 14 & 18 & \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  \item Histogramme des effectifs cumulés croissants :
+
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=12cm, height=7cm,
+    axis lines=left,
+    xmin=0, xmax=21, ymin=0, ymax=55,
+    xtick={0,4,8,12,16,20},
+    ytick={0,5,...,50},
+    ymajorgrids=true, grid style={gray!40},
+    xlabel={Notes}, ylabel={E.C.C},
+  ]
+  \addplot[ybar interval, fill=blue!25, draw=black]
+    coordinates {(0,3) (4,11) (8,34) (12,47) (16,50) (20,0)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  \item Moyenne des notes :
+  \[
+  \bar{x}=\frac{3\times2+8\times6+23\times10+13\times14+3\times18}{50}
+  =\frac{6+48+230+182+54}{50}=\frac{520}{50}=10{,}4
+  \]
+  La moyenne des notes est \textbf{10,4}.
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item La somme des angles d'un diagramme circulaire vaut $360^\circ$ :
+  \[
+  A=360-(108+93{,}6+50{,}4+36)=360-288=72
+  \]
+  L'angle manquant est $A=\textbf{72}^\circ$.
+
+  \item L'effectif total est $N=50$ et l'effectif d'un secteur est proportionnel à son angle : $n_i=\dfrac{50\times\alpha_i}{360}$.
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|c|}
+  \hline
+  Notes & $[10\,;12[$ & $[12\,;14[$ & $[14\,;16[$ & $[16\,;18[$ & $[18\,;20[$ & Total \\
+  \hline
+  Angles (en degré) & 108 & 93,6 & 72 & 50,4 & 36 & 360 \\
+  \hline
+  Effectifs & 15 & 13 & 10 & 7 & 5 & 50 \\
+  \hline
+  E.C.C & 15 & 28 & 38 & 45 & 50 & \\
+  \hline
+  F.C.C (en \%) & 30 & 56 & 76 & 90 & 100 & \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  Par exemple, $\dfrac{50\times108}{360}=15$ et $\dfrac{50\times93{,}6}{360}=13$.
+
+  \item Valeur moyenne des bourses :
+  \[
+  \bar{x}=\frac{15\times10\,000+13\times15\,000+10\times20\,000+7\times25\,000+5\times30\,000}{50}
+  =\frac{870\,000}{50}=17\,400
+  \]
+  La bourse moyenne est de \textbf{17\,400 F}.
+
+  \item Élèves ayant une note au moins égale à 12 : $13+10+7+5=35$, ou encore $50-15=35$.
+
+  Il y a \textbf{35 élèves}, ce qui représente $\dfrac{35}{50}\times100=\textbf{70\%}$.
+
+  Élèves ayant une bourse au plus égale à 25\,000 F : $15+13+10+7=45$, ou encore $50-5=45$.
+
+  Il y a \textbf{45 élèves}.
+
+  \item Polygone des fréquences cumulées croissantes :
+
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=13cm, height=8cm,
+    axis lines=left,
+    xmin=8, xmax=21, ymin=0, ymax=105,
+    xtick={10,12,14,16,18,20},
+    ytick={0,10,...,100},
+    ymajorgrids=true, grid style={gray!40},
+    xlabel={Notes}, ylabel={F.C.C (en \%)},
+  ]
+  \addplot[red, thick, mark=*] coordinates
+    {(10,0) (12,30) (14,56) (16,76) (18,90) (20,100)};
+  \draw[dashed, blue] (axis cs:8,50) -- (axis cs:13.54,50) -- (axis cs:13.54,0);
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+
+  \item La médiane correspond à la fréquence cumulée $50\%$, comprise entre $30\%$ (en 12) et $56\%$ (en 14). Les points $A(12\,;30)$, $M(Me\,;50)$ et $B(14\,;56)$ sont alignés. D'après le théorème de Thalès :
+  \[
+  \frac{Me-12}{14-12}=\frac{50-30}{56-30}=\frac{20}{26}
+  \quad\Longrightarrow\quad
+  Me=12+2\times\frac{20}{26}\approx 13{,}54
+  \]
+  La note médiane est environ \textbf{13,54}.
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item La population étudiée est l'ensemble des $24$ membres de l'association.
+    \item Le caractère étudié est l'âge (en ans) des membres. Sa nature est quantitative discrète.
+  \end{enumerate}
+
+  \item Le diagramme est semi-circulaire : la somme des angles vaut $180^\circ$.
+  \[
+  A_2=180-(15+45+30)=180-90=90
+  \]
+  Donc $A_2=90^\circ$.
+
+  L'effectif est proportionnel à l'angle. L'effectif total est $24$ pour $180^\circ$, donc un membre correspond à $\dfrac{180}{24}=7{,}5^\circ$. On vérifie : $\dfrac{45}{7{,}5}=6$ et $\dfrac{90}{7{,}5}=12$, ce qui est cohérent avec le tableau. Alors
+  \[
+  n_1=\frac{15}{7{,}5}=2
+  \qquad\text{et}\qquad
+  n_4=\frac{30}{7{,}5}=4 .
+  \]
+  On retrouve bien $2+12+6+4=24$.
+
+  \item Pour la suite : $A_2=90^\circ$, $n_1=2$ et $n_4=4$.
+
+  \item
+  \begin{enumerate}
+    \item Membres dont l'âge est inférieur à $18$ ans : ceux de $16$ ans et de $17$ ans, soit $2+12=14$ membres.
+    \[
+    \frac{14}{24}\times100\approx 58{,}33\%
+    \]
+    Environ \textbf{58,33\%} des membres ont moins de $18$ ans.
+
+    \item \textbf{Âge médian.} Les effectifs cumulés croissants sont :
+
+    \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+    \hline
+    Âges (ans) & 16 & 17 & 18 & 19 & Total \\
+    \hline
+    Effectifs & 2 & 12 & 6 & 4 & 24 \\
+    \hline
+    E.C.C & 2 & 14 & 20 & 24 & \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    $N=24$ est pair, donc la médiane est la moyenne des $12^{\text{e}}$ et $13^{\text{e}}$ valeurs. Comme $2<12\le 14$ et $2<13\le14$, ces deux valeurs sont égales à $17$ :
+    $Me=\dfrac{17+17}{2}=17$.
+
+    L'âge médian est \textbf{17 ans}.
+
+    \textbf{Moyenne d'âge} :
+    \[
+    \bar{x}=\frac{16\times2+17\times12+18\times6+19\times4}{24}
+    =\frac{32+204+108+76}{24}=\frac{420}{24}=17{,}5
+    \]
+    La moyenne d'âge est de \textbf{17,5 ans}.
+  \end{enumerate}
+\end{enumerate}
+
+\fbox{\textbf{\exo}}
+
+Pour répondre à l'infirmière, on vérifie chacune des trois conditions.
+
+\medskip
+\noindent\textbf{Tableau de travail}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline
+Tensions artérielles & $[9\,;11[$ & $[11\,;13[$ & $[13\,;15[$ & $[15\,;17[$ & Total \\
+\hline
+Effectifs & 15 & 21 & 9 & 3 & 48 \\
+\hline
+Centres de classes & 10 & 12 & 14 & 16 & \\
+\hline
+E.C.C & 15 & 36 & 45 & 48 & \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Condition 1 : la tension moyenne est comprise entre 11 et 13.}
+\[
+\bar{x}=\frac{15\times10+21\times12+9\times14+3\times16}{48}
+=\frac{150+252+126+48}{48}=\frac{576}{48}=12
+\]
+On a $11\le 12\le 13$ : la condition 1 est \textbf{satisfaite}.
+
+\medskip
+\noindent\textbf{Condition 2 : au moins 35 patients ont une tension inférieure à 13.}
+
+Les patients ayant une tension inférieure à $13$ sont ceux des classes $[9\,;11[$ et $[11\,;13[$ :
+$15+21=36$. Comme $36\ge35$, la condition 2 est \textbf{satisfaite}.
+
+\medskip
+\noindent\textbf{Condition 3 : la tension médiane est comprise entre 11 et 12.}
+
+On a $N=48$, donc $\dfrac{N}{2}=24$. Cette valeur est comprise entre les E.C.C $15$ (en $11$) et $36$ (en $13$). Les points $A(11\,;15)$, $M(Me\,;24)$ et $B(13\,;36)$ sont alignés. D'après le théorème de Thalès :
+\[
+\frac{Me-11}{13-11}=\frac{24-15}{36-15}=\frac{9}{21}
+\quad\Longrightarrow\quad
+Me=11+2\times\frac{9}{21}\approx 11{,}86
+\]
+On a $11\le 11{,}86\le 12$ : la condition 3 est \textbf{satisfaite}.
+
+\medskip
+\noindent\textbf{Conclusion.} Les trois conditions sont satisfaites alors qu'il suffisait que deux le soient. L'infirmière peut donc être informée que \textbf{le médicament est efficace}.
+
+\fbox{\textbf{\exo}}
+
+\begin{enumerate}
+  \item Effectif total : $N=32+90+68+10=200$ producteurs.
+
+  Superficie moyenne cultivée (centres de classes 2 ; 6 ; 10 ; 14) :
+  \[
+  \bar{x}=\frac{32\times2+90\times6+68\times10+10\times14}{200}
+  =\frac{64+540+680+140}{200}=\frac{1424}{200}=7{,}12
+  \]
+  La superficie moyenne cultivée est de \textbf{7,12 ha}.
+
+  \item Tableau des effectifs cumulés croissants :
+
+  \begin{center}
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+  \hline
+  Superficies (en ha) & $[0\,;4[$ & $[4\,;8[$ & $[8\,;12[$ & $[12\,;16[$ & Total \\
+  \hline
+  Nombre de producteurs & 32 & 90 & 68 & 10 & 200 \\
+  \hline
+  Centres de classes & 2 & 6 & 10 & 14 & \\
+  \hline
+  E.C.C & 32 & 122 & 190 & 200 & \\
+  \hline
+  \end{tabular}
+  \end{center}
+
+  \item On a $N=200$, donc $\dfrac{N}{2}=100$. Cette valeur est comprise entre les E.C.C $32$ (en $4$) et $122$ (en $8$). Les points $A(4\,;32)$, $M(Me\,;100)$ et $B(8\,;122)$ sont alignés. D'après le théorème de Thalès :
+  \[
+  \frac{Me-4}{8-4}=\frac{100-32}{122-32}=\frac{68}{90}
+  \quad\Longrightarrow\quad
+  Me=4+4\times\frac{68}{90}\approx 7{,}02
+  \]
+  L'arrondi d'ordre 1 de la superficie médiane est \textbf{7,0 ha}.
+\end{enumerate}
+
+\end{document}

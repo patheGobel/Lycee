@@ -1,0 +1,411 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Série -- Applications affines}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Série d'exercices}\\[2mm]
+{\large Applications affines et affines par intervalles}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Points du programme et exercices correspondants}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+\item \raggedright Déterminer l'expression littérale d'une application affine. \hspace*{\fill}\mbox{(Ex. 1, 4, 6, 7, 13)}
+\item \raggedright Calculer des images et des antécédents à partir de l'expression littérale. \hspace*{\fill}\mbox{(Ex. 2, 3, 8, 10, 11, 12, 13, 14)}
+\item \raggedright Établir des tableaux de valeurs en utilisant l'expression littérale. \hspace*{\fill}\mbox{(Ex. 3, 8, 10)}
+\item \raggedright Résoudre un problème se ramenant à une application affine. \hspace*{\fill}\mbox{(Ex. 12, 13, 14)}
+\item \raggedright Représenter graphiquement une application affine dans un repère orthonormal. \hspace*{\fill}\mbox{(Ex. 5, 9, 10, 11, 12, 14)}
+\item \raggedright Déterminer des images ou des antécédents à partir de la représentation graphique. \hspace*{\fill}\mbox{(Ex. 6, 7, 9, 14)}
+\end{enumerate}
+\smallskip
+\niv{1} application directe \qquad \niv{2} entraînement \qquad \niv{3} approfondissement
+\end{tcolorbox}
+
+\partie{I}{Applications affines}
+
+\begin{exercice}{Exercice 1 : Reconnaître une application affine \quad \niv{1}}
+Parmi ces applications, lesquelles sont affines ? Donne alors $a$ et $b$, et précise si l'application est linéaire ou constante.
+\par\smallskip
+\noindent\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~$f(x) = 2 - 7x$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~$g(x) = x(x + 1) - x^2$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~$h(x) = \frac{3x - 1}{2}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~$k(x) = \sqrt{x}$
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~$p(x) = |x|$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{f)}}~$q(x) = -5$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{g)}}~$r(x) = (x + 2)^2 - x^2$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.23\linewidth}\raggedright
+\textcolor{myblue}{\textbf{h)}}~$s(x) = \frac{1}{x}$
+\end{minipage}\par\smallskip
+
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Images et antécédents \quad \niv{1}}
+Soit $f$ l'application affine définie par $f(x) = 4x - 3$.
+\begin{enumerate}
+\item Calcule les images de $0$ ; $-2$ ; $\frac{3}{4}$ et $\sqrt{3}$.
+\item Calcule les antécédents de $5$ ; $-3$ et $\frac{1}{2}$.
+\item Le point $A(10\,;\,37)$ est-il sur la représentation graphique de $f$ ? Et le point $B(-1\,;\,-6)$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 3 : Tableaux de valeurs \quad \niv{1}}
+\begin{enumerate}
+\item Soit $g(x) = -\frac{2}{3}x + 4$. Recopie et complète :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+$x$ & $-6$ & $0$ & $3$ & $\dots$ & $\dots$ \\ \hline
+$g(x)$ & $\dots$ & $\dots$ & $\dots$ & $0$ & $6$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item Soit $h(x) = -3x + 2$. Dresse le tableau des valeurs de $h$ pour les entiers de $-2$ à $2$. De combien varie $h(x)$ quand $x$ augmente de $1$ ? Quel est le sens de variation de $h$ ?
+\item L'un de ces deux tableaux est celui d'une application affine. Lequel ? Justifie, puis donne son expression.
+
+\noindent\begin{minipage}{0.48\linewidth}\centering
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|}
+\hline\tete
+$x$ & $0$ & $1$ & $2$ & $4$ \\ \hline
+$u(x)$ & $3$ & $5$ & $7$ & $11$ \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}\centering
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|}
+\hline\tete
+$x$ & $0$ & $1$ & $2$ & $3$ \\ \hline
+$v(x)$ & $1$ & $2$ & $4$ & $8$ \\ \hline
+\end{tabular}
+\end{center}
+\end{minipage}\par
+
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Déterminer l'expression littérale \quad \niv{2}}
+Détermine l'expression littérale de chaque application :
+\begin{enumerate}[label=\alph*)]
+\item $f$ est affine, $f(1) = 4$ et $f(3) = 10$.
+\item $g$ est affine, $g(-2) = 5$ et $g(4) = 2$.
+\item $h$ est affine de coefficient $-2$ et $h(3) = 1$.
+\item $k$ est linéaire et $k(6) = -4$.
+\item $p$ est affine, $p(0) = -3$ et $p(5) = 7$.
+\end{enumerate}
+\end{exercice}
+
+\partie{II}{Représentation graphique}
+
+\begin{exercice}{Exercice 5 : Représenter des applications affines \quad \niv{1}}
+\begin{enumerate}
+\item Dans un même repère orthonormal, représente :
+\[ f(x) = 2x - 1 \quad ; \quad g(x) = -x + 2 \quad ; \quad h(x) = -2 \quad ; \quad k(x) = \frac{1}{3}x \]
+\item Donne le sens de variation de chaque application.
+\item Calcule les coordonnées du point d'intersection des droites qui représentent $f$ et $g$. Vérifie sur le graphique.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 6 : Lire des images et des antécédents \quad \niv{1}}
+La droite $(D)$ représente une application affine $f$.
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+\draw[gray!50,thin,step=1] (-4,-2) grid (6,5);
+\draw[->,thick] (-4,0) -- (6.7,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4,5,6} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (6.000,-1.000) -- (-4.000,4.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (-3.2,4.2) {$(D)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Lis sur le graphique les images de $0$ ; $4$ et $-2$.
+\item Lis les antécédents de $1$ ; $0$ et $4$.
+\item Détermine l'expression littérale de $f$, puis vérifie la question 1.
+\item Pour quelles valeurs de $x$ a-t-on $f(x) > 0$ ? Réponds graphiquement, puis par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 7 : Comparer deux applications sur un graphique \quad \niv{2}}
+Les droites $(D_f)$ et $(D_g)$ représentent deux applications affines $f$ et $g$.
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+\draw[gray!50,thin,step=1] (-2,-3) grid (6,6);
+\draw[->,thick] (-2,0) -- (6.7,0) node[below] {$x$};
+\draw[->,thick] (0,-3) -- (0,6.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-2,-1,1,2,3,4,5,6} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5,6} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (-2.000,-3.000) -- (6.000,5.000);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (5.4,3.6) {$(D_f)$};
+\draw[red,very thick] (4.000,-3.000) -- (-0.500,6.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (.9,5) {$(D_g)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Lis $f(0)$, $f(1)$, $g(0)$ et $g(2)$. Déduis-en les expressions de $f(x)$ et de $g(x)$.
+\item Résous graphiquement l'équation $f(x) = g(x)$. Vérifie par le calcul.
+\item Pour quelles valeurs de $x$ a-t-on $f(x) > g(x)$ ?
+\end{enumerate}
+\end{exercice}
+
+\partie{III}{Applications affines par intervalles}
+
+\begin{exercice}{Exercice 8 : Images et antécédents \quad \niv{2}}
+Soit $f$ l'application définie par :
+\[ \begin{cases} f(x) = 2x + 3 & \text{si } x \le -1 \\ f(x) = 1 & \text{si } -1 \le x \le 2 \\ f(x) = -x + 3 & \text{si } x \ge 2 \end{cases} \]
+\begin{enumerate}
+\item Vérifie que les expressions donnent la même valeur en $-1$, puis en $2$.
+\item Recopie et complète :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+$x$ & $-3$ & $-1$ & $0$ & $2$ & $5$ \\ \hline
+$f(x)$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item Calcule les antécédents de $-1$, puis ceux de $3$.
+\item Quels sont les antécédents de $1$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 9 : Représenter une application affine par intervalles \quad \niv{2}}
+On reprend l'application $f$ de l'exercice 8.
+\begin{enumerate}
+\item Représente $f$ dans un repère orthonormal.
+\item Donne le sens de variation de $f$ sur chaque intervalle.
+\item Retrouve sur le graphique les antécédents de $-1$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 10 : Avec une valeur absolue \quad \niv{2}}
+Soit $g(x) = |2x - 4| - 1$.
+\begin{enumerate}
+\item Écris $g(x)$ sans barres de valeur absolue.
+\item Dresse un tableau de valeurs pour $x$ égal à $-1$ ; $0$ ; $2$ ; $3$ et $4$.
+\item Représente $g$ dans un repère orthonormal.
+\item Résous graphiquement $g(x) = 3$, puis $g(x) = 0$. Vérifie par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 11 : Deux valeurs absolues \quad \niv{3}}
+Soit $h(x) = |x - 1| - |x + 2|$.
+\begin{enumerate}
+\item Écris $h(x)$ sans barres de valeur absolue sur chacun des intervalles $\mathopen{]}-\infty\,;\,-2]$, $[-2\,;\,1]$ et $[1\,;\,+\infty[$.
+\item Représente $h$ dans un repère orthonormal.
+\item Calcule l'antécédent de $0$. Quels sont les antécédents de $3$ ?
+\end{enumerate}
+\end{exercice}
+
+\partie{IV}{Problèmes se ramenant à une application affine}
+
+\begin{exercice}{Exercice 12 : Le prix de l'eau \quad \niv{2}}
+Au village, une famille peut avoir l'eau de deux façons. \textbf{Au robinet :} $1\,500$~F par mois, puis $250$~F par mètre cube. \textbf{À la borne-fontaine :} $400$~F par mètre cube, sans autre frais. On note $R(x)$ et $B(x)$ les prix, en francs, pour $x$ mètres cubes dans le mois.
+\begin{enumerate}
+\item Exprime $R(x)$ et $B(x)$. Quelle est la nature de chaque application ?
+\item Calcule le prix de $12\ \text{m}^3$ au robinet. Quel volume d'eau obtient-on au robinet pour $7\,500$~F ?
+\item Représente $R$ et $B$ pour $0 \le x \le 16$. \textit{Échelle : $1$ cm pour $2\ \text{m}^3$ et $1$ cm pour $1\,000$~F.}
+\item À partir de quel volume le robinet est-il moins cher ? Réponds graphiquement, puis par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 13 : Un réservoir qui se vide \quad \niv{2}}
+Un réservoir se vide régulièrement. Le volume d'eau $V(t)$, en litres, est une application affine du temps $t$, en heures. Après $3$ heures, il reste $480$ L. Après $8$ heures, il reste $280$ L.
+\begin{enumerate}
+\item Détermine l'expression de $V(t)$.
+\item Que représentent les deux nombres trouvés, $a$ et $b$, pour ce réservoir ?
+\item Au bout de combien de temps le réservoir est-il à moitié vide ? Complètement vide ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 14 : Envoyer un colis \quad \niv{3}}
+Un transporteur demande $1\,000$~F pour un colis de $5$ kg ou moins. Au-delà de $5$ kg, il ajoute $300$~F par kilogramme supplémentaire. On note $p(x)$ le prix, en francs, pour un colis de $x$ kilogrammes ($x > 0$).
+\begin{enumerate}
+\item Calcule le prix pour $3$ kg, puis pour $8$ kg.
+\item Écris $p(x)$ si $0 < x \le 5$, puis montre que $p(x) = 300x - 500$ si $x \ge 5$.
+\item Représente $p$ pour $0 < x \le 15$. \textit{Échelle : $1$ cm pour $1$ kg et $1$ cm pour $500$~F.}
+\item Binta a payé $3\,400$~F. Trouve la masse de son colis sur le graphique, puis par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\end{document}
