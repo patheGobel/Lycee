@@ -1,0 +1,425 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myorange}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Série -- Statistiques}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=3mm,boxrule=0pt,top=4mm,bottom=3mm,
+  borderline south={1.5mm}{0pt}{myorange}]
+\centering\color{white}
+{\Large\bfseries Série d'exercices}\\[2mm]
+{\large Statistiques}\\[3mm]
+\normalsize\textbf{Prof :} M. BA \hfill \textbf{Classe :} 3\ieme{} \hfill \textbf{Année scolaire :} 2026 -- 2027
+\vspace{1.5mm}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!3!white,colframe=myblue,title=\textbf{Points du programme et exercices correspondants}]
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=0pt,topsep=0pt,leftmargin=*]
+\item \raggedright Regrouper en classes une série brute. \hspace*{\fill}\mbox{(Ex. 2)}
+\item \raggedright Déterminer le tableau des effectifs cumulés croissants ou décroissants. \hspace*{\fill}\mbox{(Ex. 3, 4, 5, 15)}
+\item \raggedright Déterminer le tableau des fréquences cumulées croissantes ou décroissantes. \hspace*{\fill}\mbox{(Ex. 3, 4, 5, 14)}
+\item \raggedright Construire un histogramme. \hspace*{\fill}\mbox{(Ex. 6, 15)}
+\item \raggedright Interpréter un graphique représentant une série statistique. \hspace*{\fill}\mbox{(Ex. 1, 7, 8, 9, 14)}
+\item \raggedright Déterminer la moyenne, la classe modale. \hspace*{\fill}\mbox{(Ex. 6, 8, 9, 11, 13, 15)}
+\item \raggedright Construire un diagramme cumulatif. \hspace*{\fill}\mbox{(Ex. 10, 14, 15)}
+\item \raggedright Déterminer, graphiquement et par le calcul, la médiane. \hspace*{\fill}\mbox{(Ex. 9, 12, 13, 14, 15)}
+\end{enumerate}
+\smallskip
+\niv{1} application directe \qquad \niv{2} entraînement \qquad \niv{3} approfondissement
+\end{tcolorbox}
+
+\partie{I}{Vocabulaire et regroupement en classes}
+
+\begin{exercice}{Exercice 1 : Vocabulaire de la statistique \quad \niv{1}}
+Un village compte $320$ familles. On interroge $40$ d'entre elles et on leur demande le nombre de chèvres qu'elles possèdent.
+\begin{enumerate}
+\item Quelle est la population étudiée ? Quel est l'échantillon ? Quel est le caractère étudié ?
+\item Quelle est la nature de chacun de ces caractères (qualitatif, quantitatif discret ou quantitatif continu) ?
+\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{a)}}~La langue maternelle
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{b)}}~Le nombre de chèvres
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{c)}}~La distance maison-école
+\end{minipage}\par\smallskip
+\noindent\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{d)}}~La masse d'un sac de mil
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{e)}}~La couleur d'un boubou
+\end{minipage}\hfill
+\begin{minipage}[t]{0.313\linewidth}\raggedright
+\textcolor{myblue}{\textbf{f)}}~Le nombre de frères
+\end{minipage}\par\smallskip
+
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 2 : Regrouper une série brute \quad \niv{1}}
+Voici les masses, en kilogrammes, de $24$ élèves d'une classe de 3\ieme{} :
+\begin{center}
+$41 \;;\; 44 \;;\; 47 \;;\; 52 \;;\; 48 \;;\; 55 \;;\; 43 \;;\; 50 \;;\; 46 \;;\; 58 \;;\; 49 \;;\; 53 \;;$\\
+$51 \;;\; 45 \;;\; 57 \;;\; 42 \;;\; 54 \;;\; 47 \;;\; 56 \;;\; 49 \;;\; 52 \;;\; 48 \;;\; 59 \;;\; 50$
+\end{center}
+\begin{enumerate}
+\item Calcule l'étendue de la série.
+\item Regroupe les masses en classes d'amplitude $5$. La première classe est $[40\,;\,45[$. Présente les effectifs et les centres dans un tableau.
+\item Dans quelle classe as-tu placé la masse $50$ ? Pourquoi ?
+\item Calcule le pourcentage des élèves qui pèsent moins de $50$ kg.
+\end{enumerate}
+\end{exercice}
+
+\partie{II}{Effectifs cumulés et fréquences cumulées}
+
+\begin{exercice}{Exercice 3 : Cas d'un caractère discret \quad \niv{1}}
+Voici le nombre d'absences de $25$ élèves pendant un mois :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Nombre d'absences & $0$ & $1$ & $2$ & $3$ & $4$ \\ \hline
+Effectif & $5$ & $8$ & $6$ & $4$ & $2$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item Dresse le tableau des effectifs cumulés croissants (ECC) et décroissants (ECD).
+\item Dresse le tableau des fréquences cumulées croissantes (FCC) et décroissantes (FCD).
+\item Combien d'élèves ont au plus $2$ absences ? Combien en ont au moins $3$ ?
+\item Quel pourcentage des élèves ont au moins une absence ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 4 : Cas d'un regroupement en classes \quad \niv{1}}
+Un boutiquier note les dépenses de $50$ clients, en milliers de francs :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Dépense & $[0\,;\,2[$ & $[2\,;\,4[$ & $[4\,;\,6[$ & $[6\,;\,8[$ & $[8\,;\,10[$ \\ \hline
+Effectif & $6$ & $14$ & $18$ & $8$ & $4$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item Complète ce tableau avec les lignes ECC, ECD, FCC et FCD.
+\item Combien de clients ont dépensé moins de $6\,000$~F ?
+\item Quel pourcentage des clients ont dépensé au moins $4\,000$~F ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 5 : Retrouver les effectifs \quad \niv{2}}
+Un élève a effacé une partie de son tableau :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Note & $[0\,;\,4[$ & $[4\,;\,8[$ & $[8\,;\,12[$ & $[12\,;\,16[$ & $[16\,;\,20[$ \\ \hline
+Effectif & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\ \hline
+ECC & $3$ & $10$ & $18$ & $27$ & $30$ \\ \hline
+ECD & $\dots$ & $\dots$ & $\dots$ & $\dots$ & $\dots$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item Quel est l'effectif total ?
+\item Retrouve les effectifs, puis les ECD.
+\item Calcule, en pourcentage, la fréquence des notes supérieures ou égales à $12$.
+\end{enumerate}
+\end{exercice}
+
+\partie{III}{Représentations graphiques}
+
+\begin{exercice}{Exercice 6 : Histogramme et polygone des effectifs \quad \niv{1}}
+On reprend la série des dépenses des $50$ clients (exercice 4).
+\begin{enumerate}
+\item Construis l'histogramme de cette série. \textit{Échelle : $2$ cm pour une classe et $1$ cm pour $2$ clients.}
+\item Quelle est la classe modale ?
+\item Sur la même figure, construis le polygone des effectifs en joignant les milieux des côtés supérieurs des rectangles.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 7 : Diagramme circulaire \quad \niv{2}}
+On demande à $60$ élèves leur sport préféré : football $24$ ; lutte $15$ ; basket $12$ ; athlétisme $9$.
+\begin{enumerate}
+\item Calcule la fréquence en pourcentage et l'angle du secteur pour chaque sport. Présente les résultats dans un tableau.
+\item Construis le diagramme circulaire.
+\item Quel est le mode de cette série ? Peut-on calculer une moyenne ou une médiane ? Pourquoi ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 8 : Lire un histogramme \quad \niv{1}}
+Cet histogramme donne l'âge, en années, des visiteurs d'une cascade un dimanche :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=6cm,grid=major,xlabel={Âge (en années)},ylabel={Effectif},xmin=0,xmax=54,ymin=0,ymax=16,xtick={0,10,...,50},ytick={0,2,...,14}]
+\addplot[ybar interval,fill=myblue!25,draw=myblue,thick] coordinates {(0,8) (10,14) (20,10) (30,6) (40,2) (50,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Combien y a-t-il eu de visiteurs ?
+\item Quelle est la classe modale ? Interprète.
+\item Combien de visiteurs ont moins de $20$ ans ?
+\item Quel pourcentage des visiteurs ont au moins $30$ ans ?
+\item Calcule l'âge moyen avec les centres des classes.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 9 : Lire un diagramme en bâtons \quad \niv{2}}
+Ce diagramme donne le nombre d'enfants de $20$ familles :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5cm,grid=major,xlabel={Nombre d'enfants},ylabel={Effectif},xmin=0,xmax=6,ymin=0,ymax=8.5,xtick={1,2,3,4,5},ytick={0,1,...,8}]
+\addplot[ycomb,myblue,line width=2.5pt,mark=*] coordinates {(1,3) (2,6) (3,7) (4,3) (5,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Dresse le tableau des effectifs et des ECC.
+\item Quel est le mode ?
+\item Calcule la moyenne.
+\item Détermine la médiane par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 10 : Diagrammes cumulatifs \quad \niv{2}}
+\begin{enumerate}
+\item Construis le diagramme en escalier des ECC de la série des absences (exercice 3).
+\item Construis, dans un même repère, le diagramme des ECC et celui des ECD de la série des dépenses (exercice 4). \textit{Échelle : $1$ cm pour $1\,000$~F et $1$ cm pour $5$ clients.}
+\end{enumerate}
+\end{exercice}
+
+\partie{IV}{Paramètres de position}
+
+\begin{exercice}{Exercice 11 : Mode et moyenne \quad \niv{1}}
+\begin{enumerate}
+\item Voici les notes de $25$ élèves à un devoir :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Note & $7$ & $9$ & $11$ & $13$ & $16$ \\ \hline
+Effectif & $2$ & $5$ & $8$ & $6$ & $4$ \\ \hline
+\end{tabular}
+\end{center}
+
+Donne le mode, puis calcule la moyenne.
+\item Après cinq devoirs, Khady a $12$ de moyenne. Ses quatre premières notes sont $10$ ; $13$ ; $9$ et $15$. Quelle est sa cinquième note ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 12 : Médiane d'un caractère discret \quad \niv{1}}
+Détermine la médiane de chaque série :
+\begin{enumerate}[label=\alph*)]
+\item $12 \;;\; 5 \;;\; 9 \;;\; 14 \;;\; 7 \;;\; 10 \;;\; 8$
+\item $3 \;;\; 11 \;;\; 6 \;;\; 4 \;;\; 9 \;;\; 15 \;;\; 8 \;;\; 10$
+\item la série des absences de l'exercice 3. Interprète le résultat.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 13 : Médiane et moyenne d'une série regroupée en classes \quad \niv{2}}
+On reprend la série des dépenses des $50$ clients (exercices 4 et 10).
+\begin{enumerate}
+\item Lis la médiane sur le graphique de l'exercice 10.
+\item Trouve la classe médiane, puis calcule la médiane avec la méthode de Thalès.
+\item Calcule la dépense moyenne avec les centres des classes.
+\item Interprète la médiane.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 14 : Exploiter les courbes des fréquences cumulées \quad \niv{3}}
+On a mesuré la distance entre la maison et l'école pour $80$ élèves. Voici les diagrammes des FCC et des FCD :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=7.5cm,grid=major,xlabel={Distance (en km)},ylabel={Fréquence cumulée},xmin=0,xmax=8.8,ymin=0,ymax=1.1,xtick={0,1,...,8},ytick={0,0.15,0.45,0.55,0.85,1},yticklabels={$0$,$0{,}15$,$0{,}45$,$0{,}55$,$0{,}85$,$1$}]
+\addplot[myblue,thick,mark=*] coordinates {(0,0) (2,0.15) (4,0.45) (6,0.85) (8,1)};\addlegendentry{FCC}\addplot[myred,thick,mark=square*] coordinates {(0,1) (2,0.85) (4,0.55) (6,0.15) (8,0)};\addlegendentry{FCD}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+\item Quel pourcentage des élèves habitent à moins de $4$ km de l'école ? À $6$ km ou plus ?
+\item Dresse le tableau des FCC, des fréquences et des effectifs pour les classes $[0\,;\,2[$, $[2\,;\,4[$, $[4\,;\,6[$ et $[6\,;\,8[$.
+\item Lis une valeur approchée de la médiane, puis retrouve-la par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}{Exercice 15 : Problème de synthèse \quad \niv{3}}
+On a noté la durée hebdomadaire de travail à la maison, en heures, de $30$ élèves :
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|}
+\hline\tete
+Durée & $[0\,;\,5[$ & $[5\,;\,10[$ & $[10\,;\,15[$ & $[15\,;\,20[$ \\ \hline
+Effectif & $4$ & $x$ & $12$ & $5$ \\ \hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+\item Calcule $x$.
+\item Construis l'histogramme et donne la classe modale.
+\item Calcule la durée moyenne.
+\item Dresse le tableau des ECC, construis le diagramme des ECC et lis la médiane.
+\item Calcule la médiane. Compare-la à la moyenne.
+\item Quel pourcentage des élèves travaillent au moins $10$ heures par semaine ? Donne l'arrondi à l'unité.
+\end{enumerate}
+\end{exercice}
+
+\end{document}
