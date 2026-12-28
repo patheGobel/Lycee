@@ -1,0 +1,336 @@
+%=========================================================
+%               CLASSE DU DOCUMENT
+%=========================================================
+\documentclass[12pt,a4paper]{article}
+
+%=========================================================
+%         ENCODAGE ET POLICES DE CARACTÈRES
+%=========================================================
+\usepackage[utf8]{inputenc}    % Encodage UTF-8 (inutile avec XeLaTeX/LuaLaTeX)
+\usepackage[T1]{fontenc}       % Meilleure gestion des caractères accentués
+\usepackage[french]{babel}     % Césures et typographie françaises
+\frenchsetup{StandardLists=true} % Garde les puces et la mise en forme d'enumitem
+
+%=========================================================
+%                MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath}           % Environnements mathématiques avancés
+\usepackage{amssymb}           % Symboles mathématiques supplémentaires
+\usepackage{amsfonts}          % Polices mathématiques
+\usepackage{mathptmx}           % Police Times pour le texte ET les formules
+\usepackage{mathrsfs}          % Police calligraphique (\mathscr)
+\usepackage{tkz-tab}           % Tableaux de signes et de variations
+\everymath{\displaystyle}      % Affiche toutes les formules en style "display"
+
+%=========================================================
+%               MISE EN PAGE
+%=========================================================
+\usepackage[
+    left=1cm,
+    right=1cm,
+    top=1cm,
+    bottom=1.7cm
+]{geometry}                    % Marges du document
+
+\usepackage{multicol}          % Texte sur plusieurs colonnes
+\usepackage{float}             % Placement précis des figures et tableaux
+
+%=========================================================
+%            TABLEAUX ET LISTES
+%=========================================================
+\usepackage{array}             % Colonnes de tableaux personnalisées
+\usepackage{multirow}          % Fusion de lignes dans les tableaux
+\usepackage{enumitem}          % Personnalisation des listes
+
+%=========================================================
+%            COULEURS ET BOÎTES
+%=========================================================
+\usepackage[most]{tcolorbox}   % Boîtes colorées très personnalisables
+\tcbuselibrary{skins,hooks}    % Bibliothèques supplémentaires de tcolorbox
+
+\usepackage{mdframed}          % Cadres autour de paragraphes
+\usepackage{varwidth}          % Largeur automatique des boîtes
+
+%=========================================================
+%                DESSINS ET GRAPHIQUES
+%=========================================================
+\usepackage{tikz}              % Dessins vectoriels
+\usetikzlibrary{calc,babel}    % babel : compatibilité TikZ / français
+\usetikzlibrary{
+    arrows,
+    shapes.geometric,
+    fit,
+    patterns
+}
+
+\usepackage{pgfplots}          % Tracés de fonctions et graphiques
+\pgfplotsset{compat=1.15}
+
+%=========================================================
+%              LIENS HYPERTEXTES
+%=========================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+]{hyperref}
+
+%=========================================================
+%          ÉLÉMENTS EN ARRIÈRE-PLAN
+%=========================================================
+\usepackage{eso-pic}           % Ajout de filigranes ou d'éléments sur chaque page
+
+%=========================================================
+%              SYMBOLES DIVERS
+%=========================================================
+\usepackage{pifont}            % Symboles (✓, ✗, etc.)
+
+%=========================================================
+%      PERSONNALISATION DES LISTES NUMÉROTÉES
+%=========================================================
+
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray,fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+%=========================================================
+%            COMMANDES PERSONNALISÉES
+%=========================================================
+
+% Soulignement coloré
+\newcommand{\myul}[2][black]{%
+{\color{#1}\underline{\textcolor{black}{#2}}}}
+
+% Tabulation horizontale
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+
+%=========================================================
+%             COMPTEURS PERSONNALISÉS
+%=========================================================
+
+%---------- Exemple ----------
+\newcounter{exemple}
+
+\newcommand{\exemple}{%
+\par\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}
+\ignorespaces}
+
+%---------- Solution ----------
+\newcounter{solution}
+
+\newcommand{\solution}{%
+\refstepcounter{solution}
+\textbf{\textcolor{orange}{Solution \thesolution : }}
+\ignorespaces}
+
+%---------- Exercices ----------
+\definecolor{myorange}{rgb}{1.0,0.8,0.0}
+
+\newcounter{exerciceapp}
+
+\newcommand{\exerciceapp}{%
+\refstepcounter{exerciceapp}
+\textbf{\textcolor{myorange}
+{Exercice d'application \theexerciceapp : }}
+\ignorespaces}
+
+%---------- Corrections ----------
+\newcounter{correction}
+
+\newcommand{\correction}{%
+\refstepcounter{correction}
+\textbf{\textcolor{myorange}
+{Correction \thecorrection : }}
+\ignorespaces}
+
+%---------- Remarques ----------
+\definecolor{myorange1}{rgb}{1.0,1.0,0.0}
+
+\newcounter{remarque}
+
+\newcommand{\remarque}{%
+\refstepcounter{remarque}
+\textbf{\textcolor{myorange1}
+{Remarque \theremarque : }}
+\ignorespaces}
+
+%=========================================================
+%                 FILIGRANE
+%=========================================================
+
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.92}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\setlength{\parindent}{0pt}
+
+% Intervalles : \ii{[}{0}{3}{]} donne [0 ; 3]
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+
+% Repère quadrillé : \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+
+% Limite : \limi{a} donne la limite quand x tend vers a
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+% Points des courbes : \plein (point qui appartient à la courbe), \vide (point exclu)
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.6pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (2.8pt);}
+
+% Évite qu'un titre reste seul en bas de page
+\makeatletter
+\newcommand{\besoin}[1]{\par\penalty10000
+  \begingroup\dimen0=\pagegoal\advance\dimen0 by -\pagetotal
+  \ifdim\dimen0<#1\relax\endgroup\newpage\else\endgroup\if@nobreak\else\penalty-50\fi\fi}
+\makeatother
+\renewcommand{\exemple}{%
+\besoin{4cm}\medskip\refstepcounter{exemple}%
+\textbf{\textcolor{orange}{Exemple \theexemple{} : }}\ignorespaces}
+
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+
+\usepackage{needspace}
+
+% Notations
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\bary}{\mathrm{bary}}
+% Cube ABCDEFGH (l'argument ajoute des tracés)
+\newcommand{\cube}[1]{\begin{tikzpicture}[scale=0.85]
+  \coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(4.2,1);\coordinate(D)at(1.2,1);
+  \coordinate(E)at(0,3);\coordinate(F)at(3,3);\coordinate(G)at(4.2,4);\coordinate(H)at(1.2,4);
+  \draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(F)--(B);
+  \draw[dashed](A)--(D)--(C)(D)--(H);
+  \foreach\p/\q in{A/below left,B/below right,C/right,D/above left,E/left,F/below right,G/above right,H/above left}\node[\q] at(\p){$\p$};
+  #1
+\end{tikzpicture}}
+% Cercle trigonométrique : \ctrig[échelle]{tracés}
+\newcommand{\ctrig}[2][1.7]{\begin{tikzpicture}[scale=#1,>=latex]
+  \draw[->](-1.3,0)--(1.35,0);\draw[->](0,-1.3)--(0,1.35);\draw[thick](0,0)circle(1);
+  #2
+\end{tikzpicture}}
+
+
+% Titre d'une partie
+\newcommand{\partie}[2][5.5cm]{\par\Needspace{#1}\medskip{\large\textbf{\textcolor{blue!60!black}{#2}}}\par\nobreak\vspace{1pt}{\color{blue!60!black}\hrule height 0.8pt}\nobreak\medskip}
+% Exercice : \exo[place minimale]{niveau}{titre}, niveau de 1 à 3
+\newcounter{exo}
+\newcommand{\exo}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{orange!90!black}{\ifcase#2\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}\par\nobreak\smallskip}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlength{\emergencystretch}{3em}
+
+% Barème aligné à droite : \pt{1,5}
+\newcommand{\pt}[1]{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill\mbox{\small\textbf{(#1 pt)}}}
+% Exercice d'un devoir : \exod[place minimale]{points}{titre}
+\newcommand{\exod}[3][4cm]{\par\Needspace{#1}\medskip\refstepcounter{exo}\noindent
+  \tcbox[on line,colback=orange!15,colframe=orange!80!black,boxrule=0.6pt,arc=2pt,left=3pt,right=3pt,top=1pt,bottom=1pt]{\textbf{Exercice \theexo}}\ \
+  \textbf{#3}\hfill\textcolor{red}{\textbf{(#2 points)}}\par\nobreak\smallskip}
+
+\begin{document}
+\hrule\smallskip
+\noindent Lycée Dindéfélo\hfill \textcolor{red}{\textbf{Corrigé du devoir}}\hfill Année scolaire : 2026 -- 2027
+\smallskip\hrule
+\begin{center}
+    \Large\textbf{\underline{\textcolor{red}{Devoir C9 : Angles orientés et trigonométrie}}}\\[0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1\textsuperscript{re} S2} \hfill \textbf{Note : /20}
+\end{center}
+
+\exod{4}{Angles orientés}
+\begin{enumerate}
+\item $\frac{17\pi}{6}+\frac{7\pi}{6}=4\pi=2\times 2\pi$ : oui. \pt{0,5}
+\item On divise le numérateur par le double du dénominateur : \pt{1,5}
+\begin{itemize}
+\item $37=8\times 4+5$ et $5>4$ : la mesure principale est $\frac{(5-8)\pi}{4}=-\frac{3\pi}{4}$ ;
+\item $-35=12\times(-3)+1$ : la mesure principale est $\frac\pi6$ ;
+\item $1999=6\times 333+1$ : la mesure principale est $\frac\pi3$.
+\end{itemize}
+\item On utilise la relation de Chasles.
+\begin{enumerate}
+\item $(\vec u,\vec w)=\frac\pi4+\frac{5\pi}{6}=\frac{13\pi}{12}\ [2\pi]$. La mesure principale est $\frac{13\pi}{12}-2\pi=-\frac{11\pi}{12}$. \pt{0,75}
+\item $(-\vec u,\vec w)=(\vec u,\vec w)+\pi=-\frac{11\pi}{12}+\pi=\frac{\pi}{12}\ [2\pi]$. \pt{0,75}
+\end{enumerate}
+\item $-9\pi=\pi-10\pi$, donc $(\vec a,\vec b)=\pi\ [2\pi]$ : ils sont colinéaires et de sens contraires. \pt{0,5}
+\end{enumerate}
+
+\exod{5}{Formules de trigonométrie}
+\begin{enumerate}
+\item $A=-\cos x+\sin x+\cos x+\sin x=2\sin x$. \pt{1}
+\item $\frac{3\pi}{4}+\frac\pi3=\frac{9\pi+4\pi}{12}=\frac{13\pi}{12}$. Donc : \pt{1,5}
+\[\begin{aligned}\cos\frac{13\pi}{12}&=\cos\frac{3\pi}{4}\cos\frac\pi3-\sin\frac{3\pi}{4}\sin\frac\pi3\\&=-\frac{\sqrt2}{2}\times\frac12-\frac{\sqrt2}{2}\times\frac{\sqrt3}{2}\\&=-\frac{\sqrt2+\sqrt6}{4}\end{aligned}\qquad\begin{aligned}\sin\frac{13\pi}{12}&=\sin\frac{3\pi}{4}\cos\frac\pi3+\cos\frac{3\pi}{4}\sin\frac\pi3\\&=\frac{\sqrt2}{2}\times\frac12-\frac{\sqrt2}{2}\times\frac{\sqrt3}{2}\\&=\frac{\sqrt2-\sqrt6}{4}\end{aligned}\]
+\item $\cos^2a=1-\frac{64}{289}=\frac{225}{289}$. Or $\cos a<0$ sur $\ii{]}{\frac\pi2}{\pi}{[}$, donc $\cos a=-\frac{15}{17}$. Ainsi : \pt{1,5}
+\[\begin{aligned}\cos 2a&=1-2\sin^2a\\&=1-\frac{128}{289}\\&=\frac{161}{289}\end{aligned}\qquad\qquad\begin{aligned}\sin 2a&=2\sin a\cos a\\&=2\times\frac{8}{17}\times\left(-\frac{15}{17}\right)\\&=-\frac{240}{289}\end{aligned}\]
+\item $\sin^2(5x)=\frac{1-\cos 10x}{2}$ \ et \ $\cos 6x\cos 2x=\frac12(\cos 8x+\cos 4x)$. \pt{1}
+\end{enumerate}
+
+\exod{6}{Équations trigonométriques}
+Dans tout l'exercice, $k\in\Z$.
+\begin{enumerate}
+\item $\cos x=-\frac{\sqrt3}{2}\iff x=\frac{5\pi}{6}+2k\pi$ ou $x=-\frac{5\pi}{6}+2k\pi$. Dans $\ii{]}{-\pi}{\pi}{]}$ : $S=\left\{-\frac{5\pi}{6},\frac{5\pi}{6}\right\}$. \pt{1}
+\item On se ramène aux équations fondamentales.
+\begin{enumerate}
+\item On écrit $\frac12=\sin\frac\pi6$ : \pt{1}
+\[\begin{aligned}\sin 3x=\sin\frac\pi6&\iff 3x=\frac\pi6+2k\pi\ \text{ ou }\ 3x=\frac{5\pi}{6}+2k\pi\\&\iff x=\frac{\pi}{18}+\frac{2k\pi}{3}\ \text{ ou }\ x=\frac{5\pi}{18}+\frac{2k\pi}{3}\end{aligned}\]
+\item $2x=-\frac\pi3+k\pi\iff x=-\frac\pi6+\frac{k\pi}{2}$. \pt{0,75}
+\item On pose $X=\sin x$ : $2X^2+3X-2=0\iff(2X-1)(X+2)=0\iff X=\frac12$ ou $X=-2$ (impossible). Donc $x=\frac\pi6+2k\pi$ ou $x=\frac{5\pi}{6}+2k\pi$. \pt{1,25}
+\end{enumerate}
+\item $r=\sqrt{1+3}=2$, $\cos\varphi=\frac12$ et $\sin\varphi=-\frac{\sqrt3}{2}$, donc $\varphi=-\frac\pi3$ convient et $\cos x-\sqrt3\sin x=2\cos\left(x+\frac\pi3\right)$ : \pt{2}
+\[\begin{aligned}2\cos\left(x+\frac\pi3\right)=\sqrt2&\iff\cos\left(x+\frac\pi3\right)=\cos\frac\pi4\\&\iff x+\frac\pi3=\frac\pi4+2k\pi\ \text{ ou }\ x+\frac\pi3=-\frac\pi4+2k\pi\\&\iff x=-\frac{\pi}{12}+2k\pi\ \text{ ou }\ x=-\frac{7\pi}{12}+2k\pi\end{aligned}\]
+\end{enumerate}
+
+\exod{3}{Inéquations trigonométriques}
+Voici les arcs qui conviennent, en rouge.
+\begin{center}
+\ctrig[1.2]{\draw[dashed](0.7071,-1.1)--(0.7071,1.1);\draw[red,line width=2pt](45:1)arc(45:315:1);\fill[red](45:1)circle(1.8pt)(-45:1)circle(1.8pt);\node[right] at(45:1.08){$\frac\pi4$};\node[right] at(-45:1.08){$-\frac\pi4$};\node at(0,-1.65){Question 1};}\hspace{1.2cm}
+\ctrig[1.2]{\draw[dashed](-1.1,-0.866)--(1.1,-0.866);\draw[red,line width=2pt](-60:1)arc(-60:240:1);\filldraw[red,fill=white,thick](-60:1)circle(1.8pt)(-120:1)circle(1.8pt);\node[left,inner sep=1pt] at(-1.12,-0.866){$-\frac{2\pi}{3}$};\node[right,inner sep=1pt] at(1.12,-0.866){$-\frac\pi3$};\node at(0,-1.65){Question 2};}\hspace{1.2cm}
+\ctrig[1.2]{\draw[dashed](0,0)--(0.7,1.212);\draw[red,line width=2pt](-90:1)arc(-90:60:1);\filldraw[red,fill=white,thick](60:1)circle(1.8pt)(-90:1)circle(1.8pt);\node[right] at(55:1.08){$\frac\pi3$};\node[right,inner sep=1pt] at(0.12,-1.2){\small$-\tfrac\pi2$};\node at(0,-1.65){Question 3};}
+\end{center}
+\begin{enumerate}
+\item $S=\ii{]}{-\pi}{-\frac\pi4}{]}\cup\ii{[}{\frac\pi4}{\pi}{]}$ \pt{1}
+\item $S=\ii{]}{-\pi}{-\frac{2\pi}{3}}{[}\cup\ii{]}{-\frac\pi3}{\pi}{]}$ \pt{1}
+\item $S=\ii{]}{-\frac\pi2}{\frac\pi3}{[}$ \pt{1}
+\end{enumerate}
+
+\exod{2}{Problème : la température d'une journée}
+On a $-9\leq t-9\leq 15$, donc $-\frac{3\pi}{4}\leq\frac{\pi}{12}(t-9)\leq\frac{5\pi}{4}$.
+\begin{enumerate}
+\item Le sinus est au plus égal à $1$ : le maximum est $34\,^\circ$C. Il est atteint quand $\frac{\pi}{12}(t-9)=\frac\pi2$, soit $t-9=6$ : à $15$ h. \pt{1}
+\item On résout $T(t)=31$ : \pt{1}
+\[\begin{aligned}\sin\left(\frac{\pi}{12}(t-9)\right)=\frac12&\iff\frac{\pi}{12}(t-9)=\frac\pi6\ \text{ ou }\ \frac{\pi}{12}(t-9)=\frac{5\pi}{6}\\&\iff t=11\ \text{ ou }\ t=19\end{aligned}\]
+Il fait $31\,^\circ$C à $11$ h et à $19$ h.
+\end{enumerate}
+
+\end{document}
