@@ -1,0 +1,250 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myblue}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé du devoir 3}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+\noindent\textbf{Lycée Dindéfélo} \hfill \textbf{Année scolaire :} 2026 -- 2027\\
+\textbf{Classe :} 3\ieme{} \hfill \textbf{Prof :} M. BA\par\vspace{2mm}
+\begin{tcolorbox}[enhanced,colback=myblue!5!white,colframe=myblue,arc=2mm,boxrule=1pt,top=2mm,bottom=2mm]
+\centering
+{\Large\bfseries\color{myblue} Corrigé du devoir n\textsuperscript{o}~3}\\[1.5mm]
+{\large Applications affines et affines par intervalles}\\[2mm]
+\normalsize\textbf{Durée :} 1 heure
+\end{tcolorbox}
+
+\begin{correction}{Exercice 1 : Expression, images et tableau \quad (7 points)}
+\begin{enumerate}
+\item \mbox{}
+\par\vspace{0.15cm}
+\noindent\begin{minipage}[t]{0.47\linewidth}\raggedright
+$\begin{aligned}[t]
+a &= \frac{g(4) - g(1)}{4 - 1} \\
+&= \frac{-7 - 2}{3} \\
+&= -3
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\raggedright
+$g(1) = 2$ :\par $\begin{aligned}[t]
+&\mathopen{}-3 \times 1 + b = 2 \\
+\iff\ &b = 5
+\end{aligned}$\par\smallskip $\boxed{g(x) = -3x + 5}$
+\end{minipage}\par
+
+\item $g(-2) = 6 + 5 = \mathbf{11}$. \qquad $\begin{aligned}[t]
+&\mathopen{}-3x + 5 = -1 \\
+\iff\ &\mathopen{}-3x = -6 \\
+\iff\ &\boxed{x = 2}
+\end{aligned}$
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+$x$ & $-1$ & $0$ & $1$ & $2$ & $3$ \\ \hline
+$g(x)$ & $8$ & $5$ & $2$ & $-1$ & $-4$ \\ \hline
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Représentation graphique \quad (7 points)}
+\begin{enumerate}
+\item $h$ : points $(0\,;\,-2)$ et $(4\,;\,0)$. \quad $k$ : points $(0\,;\,4)$ et $(4\,;\,0)$.
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+\draw[gray!50,thin,step=1] (-3,-4) grid (6,5);
+\draw[->,thick] (-3,0) -- (6.7,0) node[below] {$x$};
+\draw[->,thick] (0,-4) -- (0,5.7) node[left] {$y$};
+\node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};
+\foreach \i in {-3,-2,-1,1,2,3,4,5,6} \draw (\i,0.08) -- (\i,-0.08) node[below,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\foreach \i in {-4,-3,-2,-1,1,2,3,4,5} \draw (0.08,\i) -- (-0.08,\i) node[left,font=\scriptsize,inner sep=1pt,outer sep=1pt,fill=white,fill opacity=.8,text opacity=1] {$\i$};
+\draw[blue,very thick] (6.000,1.000) -- (-3.000,-3.500);
+\node[blue,fill=white,inner sep=1.5pt,font=\small] at (-2.4,-2.6) {$h$};
+\draw[red,very thick] (6.000,-2.000) -- (-1.000,5.000);
+\node[red,fill=white,inner sep=1.5pt,font=\small] at (1.2,3.6) {$k$};
+\fill (0,-2) circle (2pt);
+\fill (4,0) circle (2pt);
+\fill (0,4) circle (2pt);
+\fill (2,-1) circle (2pt);
+\fill (2,2) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+\item $h(2) = \mathbf{-1}$ et l'antécédent de $2$ par $k$ est $\mathbf{2}$.
+\item $\begin{aligned}[t]
+&\frac{1}{2}x - 2 = -x + 4 \\
+\iff\ &\frac{3}{2}x = 6 \\
+\iff\ &x = 4
+\end{aligned}$ \qquad $k(4) = 0$ : le point d'intersection est $\boxed{(4\,;\,0)}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Le salaire d'un vendeur \quad (6 points)}
+\begin{enumerate}
+\item $\boxed{s(x) = 500x + 40\,000}$
+\item $s$ est une application \textbf{affine}. $a = 500 > 0$ : elle est \textbf{croissante}.
+\item $s(30) = 15\,000 + 40\,000 = \mathbf{55\,000}$ \textbf{F}.
+\item $\begin{aligned}[t]
+&500x + 40\,000 = 65\,000 \\
+\iff\ &500x = 25\,000 \\
+\iff\ &x = 50
+\end{aligned}$ \qquad \textbf{Il doit vendre $50$ articles.}
+\end{enumerate}
+\end{correction}
+
+\end{document}

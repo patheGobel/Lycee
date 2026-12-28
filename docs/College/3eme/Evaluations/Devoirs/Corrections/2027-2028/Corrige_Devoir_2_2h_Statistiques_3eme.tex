@@ -1,0 +1,261 @@
+\documentclass[12pt,a4paper]{article}
+\PassOptionsToPackage{table}{xcolor}
+
+%=========================================================
+%                   ENCODAGE ET POLICES
+%=========================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+%=========================================================
+%                     MATHÉMATIQUES
+%=========================================================
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tkz-tab}
+\everymath{\displaystyle}
+
+%=========================================================
+%                     MISE EN PAGE
+%=========================================================
+\usepackage[left=1.5cm,right=1.5cm,top=1.5cm,bottom=1.8cm]{geometry}
+\usepackage{multicol}
+\usepackage{float}
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+
+%=========================================================
+%                GRAPHISMES ET COULEURS
+%=========================================================
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,babel,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+%=========================================================
+%                  LIENS ET ARRIÈRE-PLAN
+%=========================================================
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{eso-pic}
+
+%=========================================================
+%                   COULEURS ET STYLES
+%=========================================================
+\definecolor{myred}{RGB}{178, 34, 52}
+\definecolor{myblue}{RGB}{24, 62, 122}
+\definecolor{mygreen}{RGB}{28, 122, 74}
+\definecolor{myorange}{RGB}{204, 98, 16}
+\definecolor{myviolet}{RGB}{104, 58, 142}
+
+% Puces et numéros en couleur
+\frenchsetup{ItemLabels=\textcolor{myblue}{\footnotesize$\blacktriangleright$}}
+\setlist[enumerate]{font=\color{myblue}\bfseries}
+
+% Grande partie : \partie{I}{Titre}
+\newcommand{\partie}[2]{%
+  \needspace{12\baselineskip}\bigskip
+  \begin{tcolorbox}[enhanced,colback=myblue,colframe=myblue,arc=2mm,boxrule=0pt,
+    left=17mm,top=2mm,bottom=2mm,after=\par\nobreak\medskip,
+    overlay={\fill[myorange,rounded corners=2mm] (frame.south west) rectangle ([xshift=13mm]frame.north west);
+      \node[text=white,font=\Large\bfseries] at ([xshift=6.5mm]frame.west) {#1};}]
+  \color{white}\large\bfseries #2
+  \end{tcolorbox}}
+
+% Sous-partie : \souspartie{A}{Titre}
+\newcommand{\souspartie}[2]{%
+  \needspace{12\baselineskip}\medskip
+  \begin{tcolorbox}[enhanced,colback=myblue!10,colframe=myblue!10,arc=0mm,boxrule=0pt,
+    borderline west={1.5mm}{0pt}{myorange},left=5mm,top=1.2mm,bottom=1.2mm,after=\par\nobreak\medskip]
+  \color{myblue}\large\bfseries #1.\ #2
+  \end{tcolorbox}}
+
+% Rubrique du cours : \rubrique{2) Définitions}
+\newcommand{\rubrique}[1]{%
+  \needspace{9\baselineskip}\par\medskip
+  \noindent{\large\bfseries\color{myred}#1}\par\nobreak
+  \vspace{-1.5mm}\noindent{\color{myred}\rule{2.2cm}{1.2pt}}\par\nobreak\smallskip}
+
+% Encadrés
+\tcbset{cadre/.style 2 args={enhanced jigsaw,breakable,colback=#1!5,opacityback=0.6,colframe=#1,
+    coltitle=white,colbacktitle=#1,fonttitle=\bfseries,title={#2},
+    boxrule=0.7pt,arc=2mm,left=3mm,right=3mm,top=2.5mm,bottom=1.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    attach boxed title to top left={xshift=4mm,yshift=-2.8mm},
+    boxed title style={arc=1.5mm,boxrule=0pt,top=0.7mm,bottom=0.7mm},before upper=\smallskip}}
+\newtcolorbox{activite}[1]{cadre={myblue}{#1}}
+\newtcolorbox{exercice}[1]{cadre={myblue}{#1},breakable=false}
+\newtcolorbox{exemple}[1]{cadre={myviolet}{#1}}
+\newtcolorbox{retenir}[1][À retenir]{cadre={myred}{#1}}
+\newtcolorbox{correction}[1]{enhanced jigsaw,breakable,opacityback=0,frame hidden,boxrule=0pt,
+    borderline west={1mm}{0pt}{mygreen},left=5mm,right=1mm,top=0.5mm,bottom=0.5mm,
+    lines before break=4,before skip=7pt,after skip=7pt,
+    before upper={{\bfseries\color{mygreen}#1}\par\nobreak\smallskip}}
+
+% Petit titre : \sousrubrique{a) Cas ...}
+\newcommand{\sousrubrique}[1]{\needspace{8\baselineskip}\par\medskip
+  \noindent{\bfseries\color{myblue}#1}\par\nobreak\smallskip}
+% Ensemble des réels
+\newcommand{\R}{\mathbb{R}}
+% Mot de vocabulaire
+\newcommand{\mot}[1]{\textcolor{myred}{\textbf{#1}}}
+% Tableaux
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{myblue!70}
+\newcommand{\tete}{\rowcolor{myblue!14}}
+\newcommand{\haut}{\rule[-5.5mm]{0pt}{13.5mm}}
+% Graphiques
+\pgfplotsset{every axis/.append style={
+    width=11cm,height=5.8cm,axis lines=left,grid=major,grid style={gray!25},
+    every axis label/.append style={font=\small\bfseries},
+    tick label style={font=\small},
+    legend style={font=\small,draw=myblue!40,at={(1.03,1)},anchor=north west},
+    /pgf/number format/use comma}}
+
+% Repère orthonormé et droites
+\pgfplotsset{repere/.style={width=11cm,height=8cm,axis equal image,axis lines=middle,
+    xtick distance=1,ytick distance=1,xlabel={$x$},ylabel={$y$},
+    clip=false,xlabel style={at={(ticklabel* cs:1)},anchor=west},ylabel style={at={(ticklabel* cs:1)},anchor=south},
+    tick label style={font=\scriptsize}},
+  petit/.style={width=6.6cm,height=6.6cm,xmin=-2.3,xmax=5.3,ymin=-2.3,ymax=5.3,
+    xtick distance=2,ytick distance=2,title style={font=\small\bfseries,yshift=1mm}},
+  droite/.style={line width=1.3pt,samples=2,mark=none}}
+
+% Pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\footrule}{{\color{myorange}\hrule height 0.6pt}\vskip 2pt}
+\fancyfoot[L]{\small\color{myblue}Corrigé du devoir 2}
+\fancyfoot[C]{\small\bfseries\color{myblue}\thepage}
+\fancyfoot[R]{\small\color{myblue}Classe de 3\ieme{} -- M. BA}
+
+%=========================================================
+%                       FILIGRANE
+%=========================================================
+\AddToShipoutPicture{
+    \AtTextCenter{
+        \makebox[0pt]{
+            \rotatebox{45}{
+                \textcolor[gray]{0.95}{
+                    \fontsize{5cm}{5cm}\selectfont PGB
+                }
+            }
+        }
+    }
+}
+
+\newcommand{\niv}[1]{\ifcase#1\or$\bigstar$\or$\bigstar\bigstar$\or$\bigstar\bigstar\bigstar$\fi}
+\newcommand{\sol}[1]{\boxed{S = #1}}
+\setlength{\parindent}{0pt}
+\setlength{\normallineskiplimit}{2pt}\setlength{\normallineskip}{4pt}\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}\setlength{\jot}{5pt}
+% Saut de page seulement si la place manque vraiment
+\renewcommand{\needspace}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\vfil\break\fi}
+\begin{document}
+\noindent\textbf{Lycée Dindéfélo} \hfill \textbf{Année scolaire :} 2026 -- 2027\\
+\textbf{Classe :} 3\ieme{} \hfill \textbf{Prof :} M. BA\par\vspace{2mm}
+\begin{tcolorbox}[enhanced,colback=myblue!5!white,colframe=myblue,arc=2mm,boxrule=1pt,top=2mm,bottom=2mm]
+\centering
+{\Large\bfseries\color{myblue} Corrigé du devoir n\textsuperscript{o}~2}\\[1.5mm]
+{\large Statistiques}\\[2mm]
+\normalsize\textbf{Durée :} 2 heures
+\end{tcolorbox}
+
+\begin{correction}{Exercice 1 : Des mangues à peser \quad (5 points)}
+\begin{enumerate}
+\item Étendue : $390 - 210 = \mathbf{180}$ \textbf{g}.
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|}
+\hline\tete
+Masse (en g) & $[200\,;\,250[$ & $[250\,;\,300[$ & $[300\,;\,350[$ & $[350\,;\,400[$ & \textbf{Total} \\ \hline
+Effectif & $3$ & $7$ & $6$ & $4$ & $20$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item \mbox{}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.5cm,grid=major,xlabel={Masse (en g)},ylabel={Effectif},xmin=200,xmax=415,ymin=0,ymax=8.2,xtick={200,250,...,400},ytick={0,1,...,8}]
+\addplot[ybar interval,fill=myblue!25,draw=myblue,thick] coordinates {(200,3) (250,7) (300,6) (350,4) (400,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 2 : Les livres lus \quad (6 points)}
+\begin{enumerate}
+\item \mbox{}
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|c|c|}
+\hline\tete
+Nombre de livres & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ \\ \hline
+Effectif & $4$ & $9$ & $12$ & $8$ & $5$ & $2$ \\ \hline
+ECC & $4$ & $13$ & $25$ & $33$ & $38$ & $40$ \\ \hline
+ECD & $40$ & $36$ & $27$ & $15$ & $7$ & $2$ \\ \hline
+FCC & $0{,}1$ & $0{,}325$ & $0{,}625$ & $0{,}825$ & $0{,}95$ & $1$ \\ \hline
+FCD & $1$ & $0{,}9$ & $0{,}675$ & $0{,}375$ & $0{,}175$ & $0{,}05$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item Le mode est $\mathbf{2}$ \textbf{livres} (plus grand effectif : $12$).\par\smallskip
+$\begin{aligned}[t]
+\overline{x} &= \frac{4 \times 0 + 9 \times 1 + 12 \times 2 + 8 \times 3 + 5 \times 4 + 2 \times 5}{40} \\
+&= \frac{87}{40} \\
+&= \boxed{2{,}175}
+\end{aligned}$
+\item $N = 40$ est pair : on prend la $20$\ieme{} et la $21$\ieme{} valeur. L'ECC de $1$ est $13$ et celui de $2$ est $25$ : ces deux valeurs sont $2$. Donc $M_e = \frac{2 + 2}{2} = \boxed{2}$.
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 3 : Lecture d'une courbe \quad (6 points)}
+\begin{enumerate}
+\item La FCC en $20$ est $0{,}6$ : $\mathbf{60\,\%}$ des patients.
+\item Les fréquences sont $0{,}2$ ; $0{,}4$ ; $0{,}3$ ; $0{,}1$. On les multiplie par $50$.
+\begin{center}
+\begin{tabular}{|>{\bfseries}l|c|c|c|c|}
+\hline\tete
+Temps & $[0\,;\,10[$ & $[10\,;\,20[$ & $[20\,;\,30[$ & $[30\,;\,40[$ \\ \hline
+FCC & $0{,}2$ & $0{,}6$ & $0{,}9$ & $1$ \\ \hline
+Effectif & $10$ & $20$ & $15$ & $5$ \\ \hline
+\end{tabular}
+\end{center}
+
+\item On part de $0{,}5$ sur l'axe des ordonnées et on lit une valeur entre $17$ et $18$ minutes. Par le calcul, dans la classe $[10\,;\,20[$ :\par\smallskip
+$\begin{aligned}[t]
+M_e &= 10 + (20 - 10) \times \frac{0{,}5 - 0{,}2}{0{,}6 - 0{,}2} \\
+&= 10 + 10 \times \frac{0{,}3}{0{,}4} \\
+&= \boxed{17{,}5\ \text{min}}
+\end{aligned}$
+\item $\begin{aligned}[t]
+\overline{x} &= \frac{10 \times 5 + 20 \times 15 + 15 \times 25 + 5 \times 35}{50} \\
+&= \frac{900}{50} \\
+&= \boxed{18\ \text{min}}
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{correction}{Exercice 4 : Diagramme cumulatif \quad (3 points)}
+\begin{enumerate}
+\item ECC : $10$ ; $30$ ; $45$ ; $50$. \quad ECD : $50$ ; $40$ ; $20$ ; $5$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=7cm,grid=major,xlabel={Temps d'attente (en min)},ylabel={Effectif cumulé},xmin=0,xmax=43,ymin=0,ymax=55,xtick={0,5,...,40},ytick={0,5,...,50},yticklabel style={font=\scriptsize}]
+\addplot[myblue,thick,mark=*] coordinates {(0,0) (10,10) (20,30) (30,45) (40,50)};\addlegendentry{ECC}\addplot[myred,thick,mark=square*] coordinates {(0,50) (10,40) (20,20) (30,5) (40,0)};\addlegendentry{ECD}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\item Le point d'intersection est $\mathbf{(17{,}5\,;\,25)}$. Son abscisse est la médiane, $17{,}5$ minutes, et son ordonnée est la moitié de l'effectif total.
+\end{enumerate}
+\end{correction}
+
+\end{document}
