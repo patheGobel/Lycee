@@ -1,0 +1,1107 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C7 : Nombres décimaux relatifs}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+% \droite{min}{max}{abscisse/nom, ...} : droite graduée de 0,5 en 0,5
+\newcommand{\droite}[3]{\begin{tikzpicture}[x=1.25cm]
+\draw[->,thick] (#1-0.4,0)--(#2+0.6,0);
+\foreach \i in {#1,...,#2}{\draw[thick] (\i,-0.12)--(\i,0.12);\node[below,font=\small] at (\i,-0.12) {$\i$};}
+\foreach \i in {#1,...,\numexpr#2-1\relax}{\draw (\i+0.5,-0.07)--(\i+0.5,0.07);}
+\foreach \p/\n in {#3}{\fill[orangef] (\p,0) circle (2.2pt);\node[above,text=orangef] at (\p,0.1) {$\n$};}
+\end{tikzpicture}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=4mm,bottom=4mm]
+{\large Chapitre 7}\\[4pt]
+{\LARGE\bfseries NOMBRES DÉCIMAUX RELATIFS}\\[6pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee{} \quad|\quad Durée : 12 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt,topsep=1pt]
+\item placer des décimaux relatifs sur une droite graduée ;
+\item comparer deux nombres décimaux relatifs ;
+\item déterminer la valeur absolue d'un relatif ;
+\item déterminer la distance entre deux points sur une droite graduée ;
+\item calculer la somme de deux décimaux relatifs ;
+\item calculer la différence de deux décimaux relatifs ;
+\item restituer la règle des signes des puissances ;
+\item calculer le produit de deux relatifs ;
+\item effectuer une suite de calculs sans parenthèses ;
+\item effectuer la division dans $\mathbb{D}$ ;
+\item simplifier l'écriture d'une expression numérique comportant des sommes et des produits ;
+\item énoncer la définition de la puissance d'un décimal relatif d'exposant entier supérieur ou égal à $2$ ;
+\item appliquer la propriété du produit de deux puissances d'un même décimal ;
+\item appliquer la propriété de la puissance d'un produit de deux décimaux ;
+\item restituer les propriétés des puissances (produit, puissance d'un produit, puissance d'une puissance) ;
+\item restituer les règles d'organisation de calcul (priorités, suppression de parenthèses) ;
+\item calculer un produit, une somme ou une différence comportant des expressions littérales ;
+\item calculer une expression numérique ou littérale en utilisant les règles d'organisation de calcul ;
+\item traduire un énoncé par une suite de calculs, et inversement ;
+\item utiliser les règles de priorité ;
+\item utiliser la règle de suppression des parenthèses ;
+\item appliquer la commutativité, l'associativité et la distributivité.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Opérations sur les décimaux arithmétiques ; puissances dans $\mathbb{D}$ (chapitre 1).
+
+\Needspace{6cm}
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{vert!12}\textbf{Partie} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Repérage, valeur absolue et comparaison & 1, 2 et 3 & 1 h 30\\\hline
+II. Addition, soustraction et distance & 4, 5 et 6 & 2 h 30\\\hline
+III. Multiplication et division & 8 et 10 & 1 h 30\\\hline
+IV. Organisation des calculs & 9, 11, 16, 18, 20 et 21 & 2 h\\\hline
+V. Puissances d'un décimal relatif & 7, 12, 13, 14 et 15 & 1 h 30\\\hline
+VI. Propriétés des opérations et calcul littéral & 17, 19 et 22 & 2 h\\\hline
+VII. Exercices de synthèse & tous & 1 h\\\hline
+\end{tabular}\end{center}
+
+%==================================================
+\Needspace{10cm}
+\section{Repérage, valeur absolue et comparaison}
+\subsection{Placer des décimaux relatifs sur une droite graduée}
+
+\begin{activite}{lire et placer}
+\begin{center}\droite{-5}{5}{3/A,-2/B,1.5/C,-3.5/D}\end{center}
+\begin{enumerate}
+\item Quel nombre correspond à chacun des points $A$, $B$, $C$ et $D$ ?
+\item Quels points sont à gauche de $0$ ? Que remarque-t-on sur le signe de leur nombre ?
+\item Reproduire la droite et placer le point $E$ qui correspond au nombre $-0,5$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $A$ : $3$ ; \quad $B$ : $-2$ ; \quad $C$ : $1,5$ ; \quad $D$ : $-3,5$.
+\item $B$ et $D$ sont à gauche de $0$ : leur nombre est précédé du signe $-$.
+\item $E$ est à gauche de $0$, au milieu de l'intervalle entre $-1$ et $0$ :
+\begin{center}\droite{-5}{5}{-0.5/E}\end{center}
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+\begin{itemize}[itemsep=2pt]
+\item Un \textbf{nombre décimal relatif} est un nombre décimal précédé du signe $+$ (nombre \textbf{positif}) ou du signe $-$ (nombre \textbf{négatif}). $0$ est à la fois positif et négatif. L'ensemble des décimaux relatifs se note $\mathbb{D}$.
+\item Sur une droite graduée d'origine $O$, chaque point est repéré par un nombre relatif appelé son \textbf{abscisse}. On note $A(3)$ le point $A$ d'abscisse $3$.
+\item Deux nombres sont \textbf{opposés} s'ils ne diffèrent que par leur signe : l'opposé de $4,5$ est $-4,5$. L'opposé de $0$ est $0$.
+\end{itemize}
+\end{definition}
+
+\remarque On peut supprimer le signe $+$ d'un nombre positif : $+3=3$.
+
+\begin{exercice}
+\begin{enumerate}
+\item Tracer une droite graduée d'unité $1$ cm et placer les points $M(-1,5)$, $N(2,5)$, $P(-4)$, $R(0,5)$ et $S(3)$.
+\item Placer le point $T$ dont l'abscisse est l'opposé de celle de $N$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+L'abscisse de $T$ est $-2,5$.
+\begin{center}\droite{-5}{5}{-1.5/M,2.5/N,-4/P,0.5/R,3/S,-2.5/T}\end{center}
+\end{correction}
+
+\Needspace{7cm}
+\subsection{Valeur absolue}
+
+\begin{definition}
+La \textbf{valeur absolue} d'un nombre relatif $a$ est la distance entre l'origine $O$ et le point d'abscisse $a$. On la note $\va{a}$.
+
+En pratique, c'est le nombre écrit \textbf{sans son signe}. Une valeur absolue n'est jamais négative.
+\end{definition}
+
+\exemples $\va{-3,5}=3,5$ ; \qquad $\va{+7}=7$ ; \qquad $\va{0}=0$ ; \qquad $\va{-2}=\va{2}=2$.
+
+\begin{exercice}
+\begin{enumerate}
+\item Donner l'opposé et la valeur absolue de : \quad $-6$ ; \quad $2,8$ ; \quad $0$ ; \quad $-0,75$.
+\item Trouver tous les nombres relatifs dont la valeur absolue est $4$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+\begin{tabular}[t]{|l|c|c|c|c|}\hline
+Nombre & $-6$ & $2,8$ & $0$ & $-0,75$\\\hline
+Opposé & $6$ & $-2,8$ & $0$ & $0,75$\\\hline
+Valeur absolue & $6$ & $2,8$ & $0$ & $0,75$\\\hline
+\end{tabular}
+\item Il y a deux points situés à la distance $4$ de l'origine : les nombres sont $4$ et $-4$.
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Comparer deux décimaux relatifs}
+
+\begin{activite}{le plus froid}
+Un matin d'hiver, on relève les températures suivantes : Paris $2$°C ; Oslo $-7$°C ; Berlin $-3$°C ; Rome $5$°C.
+\begin{enumerate}
+\item Dans quelle ville fait-il le plus froid ? Comparer $-7$ et $-3$.
+\item Comparer les valeurs absolues de $-7$ et $-3$. Que remarque-t-on ?
+\item Ranger les quatre températures de la plus basse à la plus haute.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Il fait le plus froid à Oslo : $-7<-3$.
+\item $\va{-7}=7$ et $\va{-3}=3$, donc $\va{-7}>\va{-3}$ : l'ordre des valeurs absolues est l'inverse de l'ordre des nombres.
+\item $-7<-3<2<5$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 1]
+\begin{itemize}[itemsep=2pt]
+\item Un nombre négatif est plus petit qu'un nombre positif.
+\item De deux nombres \textbf{positifs}, le plus grand est celui qui a la plus \textbf{grande} valeur absolue.
+\item De deux nombres \textbf{négatifs}, le plus grand est celui qui a la plus \textbf{petite} valeur absolue.
+\end{itemize}
+Sur une droite graduée de gauche à droite, le plus grand nombre est le plus à droite.
+\end{propriete}
+
+\exemples $-8<1,5$ ; \qquad $-2,5>-6$ car $2,5<6$ ; \qquad $-4,25<-4,2$ car $4,25>4,2$.
+
+\begin{exercice}
+\begin{enumerate}
+\item Comparer : \quad a) $-5$ et $2$ \qquad b) $-3,7$ et $-3,2$ \qquad c) $-0,5$ et $-0,45$ \qquad d) $-12$ et $0$
+\item Ranger dans l'ordre croissant : \quad $-2$ ; \quad $3,5$ ; \quad $-4,1$ ; \quad $0$ ; \quad $-2,6$ ; \quad $1$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item a) $-5<2$ \qquad b) $-3,7<-3,2$ \qquad c) $-0,5<-0,45$ \qquad d) $-12<0$
+\item $-4,1<-2,6<-2<0<1<3,5$.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Addition, soustraction et distance}
+\subsection{Somme de deux décimaux relatifs}
+
+\begin{activite}{gains et pertes}
+Un jeu se joue en deux manches. Un gain de $5$ points se note $(+5)$ et une perte de $5$ points se note $(-5)$. Calculer le bilan de chaque joueur.
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|}\hline
+Joueur & Manche 1 & Manche 2 & Bilan\\\hline
+Aïda & $+5$ & $+3$ & \hspace{2cm}\\\hline
+Babacar & $-4$ & $-3$ & \\\hline
+Coumba & $+7$ & $-2$ & \\\hline
+Demba & $+3$ & $-8$ & \\\hline
+\end{tabular}\end{center}
+\end{activite}
+
+\begin{correction}
+\begin{itemize}[itemsep=2pt]
+\item Aïda gagne deux fois : $(+5)+(+3)=+8$.
+\item Babacar perd deux fois : $(-4)+(-3)=-7$.
+\item Coumba gagne plus qu'elle ne perd : $(+7)+(-2)=+5$.
+\item Demba perd plus qu'il ne gagne : $(+3)+(-8)=-5$.
+\end{itemize}
+\end{correction}
+
+\begin{propriete}[Propriété 2 : règle d'addition]
+\begin{itemize}[itemsep=2pt]
+\item Deux nombres de \textbf{même signe} : on garde ce signe et on \textbf{additionne} les valeurs absolues.
+\item Deux nombres de \textbf{signes contraires} : on prend le signe de celui qui a la plus grande valeur absolue et on \textbf{soustrait} la plus petite valeur absolue de la plus grande.
+\item La somme de deux nombres opposés est $0$.
+\end{itemize}
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t]&(-2,5)+(-4)\\&=-(2,5+4)\\&=-6,5\end{aligned}\qquad\quad
+\begin{aligned}[t]&(-9)+(+3,5)\\&=-(9-3,5)\\&=-5,5\end{aligned}\qquad\quad
+\begin{aligned}[t]&(+7,2)+(-3)\\&=+(7,2-3)\\&=+4,2\end{aligned}
+\]
+
+\begin{exercice}
+Calculer :
+\begin{multicols}{3}\begin{enumerate}[label=\textbf{\alph*)}]
+\item $(+6)+(+4,5)$
+\item $(-8)+(-3)$
+\item $(-12)+(+5)$
+\item $(+9,4)+(-6,1)$
+\item $(-2,7)+(+2,7)$
+\item $(-1,5)+(+4)$
+\end{enumerate}\end{multicols}
+\end{exercice}
+
+\begin{correction}
+\begin{multicols}{3}\begin{enumerate}[label=\textbf{\alph*)}]
+\item $\begin{aligned}[t]&(+6)+(+4,5)\\&=+(6+4,5)\\&=+10,5\end{aligned}$
+\item $\begin{aligned}[t]&(-8)+(-3)\\&=-(8+3)\\&=-11\end{aligned}$
+\item $\begin{aligned}[t]&(-12)+(+5)\\&=-(12-5)\\&=-7\end{aligned}$
+\item $\begin{aligned}[t]&(+9,4)+(-6,1)\\&=+(9,4-6,1)\\&=+3,3\end{aligned}$
+\item $(-2,7)+(+2,7)=0$ \\ (nombres opposés)
+\item $\begin{aligned}[t]&(-1,5)+(+4)\\&=+(4-1,5)\\&=+2,5\end{aligned}$
+\end{enumerate}\end{multicols}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Différence de deux décimaux relatifs}
+
+\begin{activite}{la hausse de température}
+La température passe de $-3$°C le matin à $+5$°C l'après-midi.
+\begin{enumerate}
+\item De combien de degrés a-t-elle augmenté ?
+\item Cette hausse est la différence $(+5)-(-3)$. Compléter : $(+5)-(-3)=\ldots$
+\item Calculer $(+5)+(+3)$. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Elle augmente de $3$ degrés pour atteindre $0$, puis de $5$ degrés : en tout $8$ degrés.
+\item $(+5)-(-3)=+8$. \quad Vérification : $(-3)+(+8)=+5$.
+\item $(+5)+(+3)=+8$ : soustraire $-3$ revient à ajouter $+3$, son opposé.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 3 : règle de soustraction]
+Soustraire un nombre relatif, c'est \textbf{ajouter son opposé} :
+\[a-b=a+(\text{opposé de }b)\]
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t]&(+4)-(+9)\\&=(+4)+(-9)\\&=-5\end{aligned}\qquad\quad
+\begin{aligned}[t]&(-6)-(-2,5)\\&=(-6)+(+2,5)\\&=-3,5\end{aligned}\qquad\quad
+\begin{aligned}[t]&(-3)-(+7)\\&=(-3)+(-7)\\&=-10\end{aligned}
+\]
+
+\begin{exercice}
+Calculer :
+\begin{multicols}{3}\begin{enumerate}[label=\textbf{\alph*)}]
+\item $(+8)-(+13)$
+\item $(-4)-(+6)$
+\item $(-7,5)-(-2)$
+\item $(+3,2)-(-1,8)$
+\item $0-(-9)$
+\item $(-5)-(-5)$
+\end{enumerate}\end{multicols}
+\end{exercice}
+
+\begin{correction}
+\begin{multicols}{3}\begin{enumerate}[label=\textbf{\alph*)}]
+\item $\begin{aligned}[t]&(+8)-(+13)\\&=(+8)+(-13)\\&=-5\end{aligned}$
+\item $\begin{aligned}[t]&(-4)-(+6)\\&=(-4)+(-6)\\&=-10\end{aligned}$
+\item $\begin{aligned}[t]&(-7,5)-(-2)\\&=(-7,5)+(+2)\\&=-5,5\end{aligned}$
+\item $\begin{aligned}[t]&(+3,2)-(-1,8)\\&=(+3,2)+(+1,8)\\&=+5\end{aligned}$
+\item $\begin{aligned}[t]&0-(-9)\\&=0+(+9)\\&=+9\end{aligned}$
+\item $\begin{aligned}[t]&(-5)-(-5)\\&=(-5)+(+5)\\&=0\end{aligned}$
+\end{enumerate}\end{multicols}
+\end{correction}
+
+\Needspace{9cm}
+\subsection{Distance entre deux points sur une droite graduée}
+
+\begin{activite}{mesurer un écart}
+\begin{center}\droite{-5}{5}{-2/A,3/B,-4.5/C}\end{center}
+\begin{enumerate}
+\item Lire sur la droite les distances $AB$ et $AC$, en unités de graduation.
+\item Calculer $3-(-2)$ et $(-2)-3$, puis leurs valeurs absolues. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $AB=5$ et $AC=2,5$.
+\item $3-(-2)=3+2=5$ et $(-2)-3=(-2)+(-3)=-5$.
+
+Les deux résultats ont la même valeur absolue, $5$, qui est la distance $AB$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 4]
+Sur une droite graduée, si $A$ a pour abscisse $x_A$ et $B$ pour abscisse $x_B$, alors :
+\[AB=\va{x_B-x_A}\]
+C'est la plus grande abscisse moins la plus petite.
+\end{propriete}
+
+\textbf{\color{bleuf}Exemple.} Avec $A(-2)$ et $C(-4,5)$ :
+\[\begin{aligned}AC&=\va{(-4,5)-(-2)}\\&=\va{-4,5+2}\\&=\va{-2,5}\\&=2,5\end{aligned}\]
+
+\begin{exercice}
+\begin{enumerate}
+\item On donne $E(-3,5)$, $F(2)$ et $G(-1)$. Calculer $EF$, $EG$ et $FG$.
+\item Quelles sont les abscisses des points situés à la distance $4$ du point $K(1)$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]EF&=\va{2-(-3,5)}\\&=\va{2+3,5}\\&=5,5\end{aligned}$\hfill
+$\begin{aligned}[t]EG&=\va{(-1)-(-3,5)}\\&=\va{-1+3,5}\\&=2,5\end{aligned}$\hfill
+$\begin{aligned}[t]FG&=\va{(-1)-2}\\&=\va{-3}\\&=3\end{aligned}$\hfill\mbox{}
+\item Un point est à droite de $K$ : $1+4=5$. L'autre est à gauche : $1-4=-3$. Les abscisses sont $5$ et $-3$.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Multiplication et division}
+\subsection{Produit de deux décimaux relatifs}
+
+\begin{activite}{découvrir la règle des signes}
+\begin{enumerate}
+\item Écrire $(-3)\times4$ comme une somme de quatre termes et calculer.
+\item Compléter la suite d'égalités en observant la régularité :
+\[\begin{aligned}(-3)\times3&=-9\\(-3)\times2&=-6\\(-3)\times1&=\ldots\\(-3)\times0&=\ldots\\(-3)\times(-1)&=\ldots\\(-3)\times(-2)&=\ldots\end{aligned}\]
+\item Quel semble être le signe du produit de deux nombres négatifs ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $(-3)\times4=(-3)+(-3)+(-3)+(-3)=-12$.
+\item À chaque ligne, le résultat augmente de $3$ : on trouve $-3$ ; $0$ ; $+3$ ; $+6$.
+\item Le produit de deux nombres négatifs semble être positif : $(-3)\times(-2)=+6$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 5 : règle des signes d'un produit]
+Pour multiplier deux nombres relatifs, on multiplie leurs valeurs absolues, et :
+\begin{itemize}[itemsep=1pt]
+\item si les deux nombres ont le \textbf{même signe}, le produit est \textbf{positif} ;
+\item si les deux nombres sont de \textbf{signes contraires}, le produit est \textbf{négatif}.
+\end{itemize}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}\hline
+$\times$ & $+$ & $-$\\\hline
+$+$ & $+$ & $-$\\\hline
+$-$ & $-$ & $+$\\\hline
+\end{tabular}\end{center}
+\end{propriete}
+
+\exemples $(-7)\times(+3)=-21$ ; \qquad $(-5)\times(-2,4)=+12$ ; \qquad $(-1)\times(+8)=-8$.
+
+\remarque Pour un produit de plusieurs facteurs non nuls, on compte les facteurs négatifs : s'il y en a un nombre \textbf{pair}, le produit est positif ; s'il y en a un nombre \textbf{impair}, il est négatif.
+
+\begin{exercice}
+Calculer :
+\begin{multicols}{3}\begin{enumerate}[label=\textbf{\alph*)}]
+\item $(-6)\times(+8)$
+\item $(-9)\times(-5)$
+\item $(+0,5)\times(-14)$
+\item $(-2,5)\times(-4)$
+\item $(-12)\times0$
+\item $(-1)\times(-2)\times(-5)\times3$
+\end{enumerate}\end{multicols}
+\end{exercice}
+
+\begin{correction}
+\begin{multicols}{2}\begin{enumerate}[label=\textbf{\alph*)}]
+\item $(-6)\times(+8)=-48$
+\item $(-9)\times(-5)=+45$
+\item $(+0,5)\times(-14)=-7$
+\item $(-2,5)\times(-4)=+10$
+\item $(-12)\times0=0$
+\item Il y a $3$ facteurs négatifs (impair) : \\
+$\begin{aligned}[t]&(-1)\times(-2)\times(-5)\times3\\&=-(1\times2\times5\times3)\\&=-30\end{aligned}$
+\end{enumerate}\end{multicols}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Division dans $\mathbb{D}$}
+
+\begin{activite}{le facteur manquant}
+\begin{enumerate}
+\item Compléter : \quad a) $(-4)\times\ldots=+20$ \qquad b) $\ldots\times(+3)=-18$
+\item En déduire $(+20)\div(-4)$ et $(-18)\div(+3)$.
+\item La règle des signes de la multiplication est-elle encore valable ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item a) $(-4)\times(-5)=+20$ \qquad b) $(-6)\times(+3)=-18$
+\item $(+20)\div(-4)=-5$ \; et \; $(-18)\div(+3)=-6$.
+\item Oui : dans les deux cas, les nombres sont de signes contraires et le quotient est négatif.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 6 : règle des signes d'un quotient]
+Pour diviser un nombre relatif par un nombre relatif \textbf{non nul}, on divise leurs valeurs absolues, et :
+\begin{itemize}[itemsep=1pt]
+\item si les deux nombres ont le \textbf{même signe}, le quotient est \textbf{positif} ;
+\item si les deux nombres sont de \textbf{signes contraires}, le quotient est \textbf{négatif}.
+\end{itemize}
+\end{propriete}
+
+\exemples $(-18)\div(+6)=-3$ ; \qquad $(-7,5)\div(-2,5)=+3$ ; \qquad $(+9)\div(-4)=-2,25$.
+
+\begin{attention}
+\begin{itemize}[itemsep=2pt]
+\item On ne divise jamais par $0$.
+\item Le quotient de deux décimaux n'est pas toujours un décimal : $7\div3=2,333\ldots$ ne s'arrête jamais, donc $(-7)\div(+3)$ n'est pas dans $\mathbb{D}$.
+\end{itemize}
+\end{attention}
+
+\begin{exercice}
+\begin{enumerate}
+\item Calculer : \quad a) $(+36)\div(-9)$ \qquad b) $(-45)\div(-5)$ \qquad c) $(-14)\div(+4)$
+
+\smallskip
+\hphantom{Calculer :} \quad d) $(-6,4)\div(-0,8)$ \qquad e) $0\div(-3)$
+\item Les quotients $(-10)\div(+4)$ et $(-10)\div(+3)$ sont-ils des nombres décimaux ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item a) $(+36)\div(-9)=-4$ \qquad b) $(-45)\div(-5)=+9$ \qquad c) $(-14)\div(+4)=-3,5$
+
+\smallskip
+d) $(-6,4)\div(-0,8)=+8$ \quad (car $6,4\div0,8=64\div8$) \qquad e) $0\div(-3)=0$
+\item $(-10)\div(+4)=-2,5$ : c'est un nombre décimal.
+
+$10\div3=3,333\ldots$ ne s'arrête jamais : $(-10)\div(+3)$ n'est pas un nombre décimal.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Organisation des calculs}
+\subsection{Calculs sans parenthèses}
+
+\begin{activite}{le compte d'Awa}
+Awa a $5\,000$ F sur son téléphone. Elle reçoit $2\,000$ F, dépense $3\,500$ F, reçoit $1\,500$ F, puis dépense $4\,000$ F.
+\begin{enumerate}
+\item Écrire la suite de calculs qui donne la somme restante.
+\item Calculer de gauche à droite.
+\item Recommencer en regroupant ce qu'elle avait ou a reçu, puis ce qu'elle a dépensé.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $5\,000+2\,000-3\,500+1\,500-4\,000$
+\item
+$\begin{aligned}[t]&5\,000+2\,000-3\,500+1\,500-4\,000\\&=7\,000-3\,500+1\,500-4\,000\\&=3\,500+1\,500-4\,000\\&=5\,000-4\,000\\&=1\,000\end{aligned}$
+\item $(5\,000+2\,000+1\,500)-(3\,500+4\,000)=8\,500-7\,500=1\,000$.
+
+Il lui reste $1\,000$ F. Les deux méthodes donnent le même résultat.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Règle : supprimer les parenthèses autour d'un nombre]
+\[\begin{aligned}+(+a)&=+a&\qquad\qquad -(-a)&=+a\\+(-a)&=-a&\qquad\qquad -(+a)&=-a\end{aligned}\]
+Deux signes identiques donnent $+$ ; deux signes contraires donnent $-$.
+\end{propriete}
+
+\begin{methode}[Méthode : effectuer une suite d'additions et de soustractions]
+\begin{enumerate}[itemsep=1pt]
+\item On supprime les parenthèses avec la règle ci-dessus.
+\item On regroupe les termes précédés de $+$, puis ceux précédés de $-$ (ou on calcule de gauche à droite).
+\end{enumerate}
+\end{methode}
+
+\exemples
+\[
+\begin{aligned}[t]A&=(-5)+(+3)-(-7)-(+2)\\&=-5+3+7-2\\&=(3+7)-(5+2)\\&=10-7\\&=3\end{aligned}\qquad\qquad\qquad
+\begin{aligned}[t]B&=12-7+4-15\\&=(12+4)-(7+15)\\&=16-22\\&=-6\end{aligned}
+\]
+
+\begin{exercice}
+\begin{enumerate}
+\item Supprimer les parenthèses, puis calculer :
+
+$A=(-8)+(+5)-(-4)-(+6)$ \hfill $B=(+2,5)-(+7)+(-1,5)-(-9)$
+\item Calculer : \quad $C=15-20+8-3$ \qquad\qquad $D=-6+11-4-9+2$
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]A&=(-8)+(+5)-(-4)-(+6)\\&=-8+5+4-6\\&=(5+4)-(8+6)\\&=9-14\\&=-5\end{aligned}$\hfill
+$\begin{aligned}[t]B&=(+2,5)-(+7)+(-1,5)-(-9)\\&=2,5-7-1,5+9\\&=(2,5+9)-(7+1,5)\\&=11,5-8,5\\&=3\end{aligned}$\hfill\mbox{}
+\item
+$\begin{aligned}[t]C&=15-20+8-3\\&=(15+8)-(20+3)\\&=23-23\\&=0\end{aligned}$\hfill
+$\begin{aligned}[t]D&=-6+11-4-9+2\\&=(11+2)-(6+4+9)\\&=13-19\\&=-6\end{aligned}$\hfill\mbox{}
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Règles de priorité}
+
+\begin{propriete}[Règle : ordre des calculs]
+Dans une expression, on effectue dans cet ordre :
+\begin{enumerate}[itemsep=1pt]
+\item les calculs entre parenthèses ;
+\item les puissances ;
+\item les multiplications et les divisions, de gauche à droite ;
+\item les additions et les soustractions, de gauche à droite.
+\end{enumerate}
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t]A&=(-3)\times(+4)-(-2)\times(+5)+(-6)\\&=(-12)-(-10)+(-6)\\&=-12+10-6\\&=-8\end{aligned}\qquad\qquad
+\begin{aligned}[t]B&=7-(-2)\times(3-8)\\&=7-(-2)\times(-5)\\&=7-(+10)\\&=7-10\\&=-3\end{aligned}
+\]
+
+\begin{exercice}
+\textbf{1.} Restituer les règles de priorité.
+
+\textbf{2.} Simplifier et calculer :
+
+\smallskip
+$E=(-5)\times(+3)+(-4)\times(-6)$ \hfill $F=12-(-3)\times(+2)-(+7)$
+
+\smallskip
+$G=(-18)\div(+3)-(+4)\times(-2,5)$ \hfill $H=(-2)\times(4-9)+(-7)$
+
+\smallskip
+$K=20-3\times2^3+(-4)$ \hfill $L=(5-8)^2-4\times(-2)$
+\end{exercice}
+
+\begin{correction}
+\textbf{1.} Parenthèses, puis puissances, puis multiplications et divisions, puis additions et soustractions.
+
+\textbf{2.}
+
+$\begin{aligned}[t]E&=(-5)\times(+3)+(-4)\times(-6)\\&=(-15)+(+24)\\&=-15+24\\&=9\end{aligned}$\hfill
+$\begin{aligned}[t]F&=12-(-3)\times(+2)-(+7)\\&=12-(-6)-(+7)\\&=12+6-7\\&=11\end{aligned}$\hfill\mbox{}
+
+\medskip
+$\begin{aligned}[t]G&=(-18)\div(+3)-(+4)\times(-2,5)\\&=(-6)-(-10)\\&=-6+10\\&=4\end{aligned}$\hfill
+$\begin{aligned}[t]H&=(-2)\times(4-9)+(-7)\\&=(-2)\times(-5)+(-7)\\&=10-7\\&=3\end{aligned}$\hfill\mbox{}
+
+\medskip
+$\begin{aligned}[t]K&=20-3\times2^3+(-4)\\&=20-3\times8-4\\&=20-24-4\\&=-8\end{aligned}$\hfill
+$\begin{aligned}[t]L&=(5-8)^2-4\times(-2)\\&=(-3)^2-(-8)\\&=9+8\\&=17\end{aligned}$\hfill\mbox{}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Supprimer des parenthèses contenant une somme ou une différence}
+
+\begin{activite}{avec ou sans parenthèses}
+\begin{enumerate}
+\item Calculer et comparer : \quad $20-(5+3)$ \; et \; $20-5-3$.
+\item Calculer et comparer : \quad $20-(5-3)$ \; et \; $20-5+3$.
+\item Que deviennent les signes des termes quand on supprime des parenthèses précédées du signe $-$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $20-(5+3)=20-8=12$ \; et \; $20-5-3=12$ : les résultats sont égaux.
+\item $20-(5-3)=20-2=18$ \; et \; $20-5+3=18$ : les résultats sont égaux.
+\item Les signes des termes qui étaient entre parenthèses sont changés.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Règle : suppression des parenthèses]
+\begin{itemize}[itemsep=2pt]
+\item Parenthèses précédées du signe $+$ : on les supprime \textbf{sans changer} les signes des termes.
+\[a+(b-c)=a+b-c\]
+\item Parenthèses précédées du signe $-$ : on les supprime \textbf{en changeant} les signes de tous les termes.
+\[a-(b+c)=a-b-c\qquad\text{et}\qquad a-(b-c)=a-b+c\]
+\end{itemize}
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t]A&=12-(4-7)+(-5+2)\\&=12-4+7-5+2\\&=21-9\\&=12\end{aligned}\qquad\qquad\qquad
+\begin{aligned}[t]B&=8-(x-3)\\&=8-x+3\\&=11-x\end{aligned}
+\]
+
+\begin{exercice}
+Supprimer les parenthèses, puis calculer ou simplifier :
+
+\smallskip
+$M=15-(6+4,5)+(-2+8)$ \hfill $N=-(3-7)-(-2+9)$
+
+\smallskip
+$P=10-(x+4)$ \hfill $R=(a-2)-(a-5)$
+\end{exercice}
+
+\begin{correction}
+$\begin{aligned}[t]M&=15-(6+4,5)+(-2+8)\\&=15-6-4,5-2+8\\&=23-12,5\\&=10,5\end{aligned}$\hfill
+$\begin{aligned}[t]N&=-(3-7)-(-2+9)\\&=-3+7+2-9\\&=9-12\\&=-3\end{aligned}$\hfill\mbox{}
+
+\medskip
+$\begin{aligned}[t]P&=10-(x+4)\\&=10-x-4\\&=6-x\end{aligned}$\hfill
+$\begin{aligned}[t]R&=(a-2)-(a-5)\\&=a-2-a+5\\&=3\end{aligned}$\hfill\mbox{}
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Puissances d'un décimal relatif}
+\subsection{Définition et règle des signes}
+
+\begin{activite}{les puissances de $-2$}
+\begin{enumerate}
+\item Calculer : \quad $(-2)\times(-2)$ ; \quad $(-2)\times(-2)\times(-2)$ ; \quad puis les produits de $4$ et de $5$ facteurs égaux à $-2$.
+\item Écrire ces produits sous forme de puissances.
+\item Quel est le lien entre l'exposant et le signe du résultat ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On trouve $4$ ; \; $-8$ ; \; $16$ ; \; $-32$.
+\item $(-2)^2=4$ ; \quad $(-2)^3=-8$ ; \quad $(-2)^4=16$ ; \quad $(-2)^5=-32$.
+\item Si l'exposant est pair, le résultat est positif ; s'il est impair, le résultat est négatif.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Soit $a$ un décimal relatif et $n$ un entier supérieur ou égal à $2$. La \textbf{puissance $n$-ième} de $a$ est le produit de $n$ facteurs égaux à $a$ :
+\[a^n=\underbrace{a\times a\times\cdots\times a}_{n\text{ facteurs}}\]
+Par convention, $a^1=a$ et, si $a\neq0$, $a^0=1$.
+\end{definition}
+
+\begin{propriete}[Propriété 7 : règle des signes des puissances]
+\begin{itemize}[itemsep=2pt]
+\item Une puissance d'un nombre positif est \textbf{positive}.
+\item Une puissance d'un nombre négatif est \textbf{positive si l'exposant est pair} et \textbf{négative si l'exposant est impair}.
+\end{itemize}
+\end{propriete}
+
+\exemples $(-3)^4=+81$ (exposant pair) ; \qquad $(-0,5)^3=-0,125$ (exposant impair).
+
+\begin{attention}
+Les parenthèses sont importantes : $(-3)^2=(-3)\times(-3)=9$, \\alors que $-3^2=-(3\times3)=-9$.
+\end{attention}
+
+\begin{exercice}
+\begin{enumerate}
+\item Calculer : \; $(-5)^2$ ; \; $(-10)^3$ ; \; $(-1)^8$ ; \; $(-1)^{15}$ ; \; $(-0,2)^3$ ; \; $-4^2$.
+\item Donner, sans calculer, le signe de : \quad $(-7)^{12}$ ; \quad $(-3,5)^9$ ; \quad $6^7$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $(-5)^2=25$ ; \quad $(-10)^3=-1\,000$ ; \quad $(-1)^8=1$ ; \quad $(-1)^{15}=-1$ ;
+
+\smallskip
+$(-0,2)^3=-0,008$ ; \quad $-4^2=-(4\times4)=-16$.
+\item $(-7)^{12}$ est positif, car $12$ est pair. \quad $(-3,5)^9$ est négatif, car $9$ est impair.
+
+$6^7$ est positif, car $6$ est positif.
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Propriétés des puissances}
+
+\begin{activite}{retrouver les propriétés du chapitre 1}
+\begin{enumerate}
+\item Écrire $(-3)^2\times(-3)^3$ sous forme d'un produit de facteurs, puis d'une seule puissance.
+\item Calculer $\bigl[(-2)\times5\bigr]^3$, puis $(-2)^3\times5^3$. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t](-3)^2\times(-3)^3&=\underbrace{(-3)\times(-3)}_{2\text{ facteurs}}\times\underbrace{(-3)\times(-3)\times(-3)}_{3\text{ facteurs}}\\&=(-3)^5\end{aligned}$
+\item $\bigl[(-2)\times5\bigr]^3=(-10)^3=-1\,000$ \; et \; $(-2)^3\times5^3=(-8)\times125=-1\,000$. Les résultats sont égaux.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 8]
+$a$ et $b$ sont des décimaux relatifs non nuls ; $n$ et $p$ sont des entiers naturels.
+\begin{itemize}[itemsep=3pt]
+\item \textbf{Produit de deux puissances d'un même décimal} : \quad $a^n\times a^p=a^{n+p}$
+\item \textbf{Puissance d'un produit de deux décimaux} : \quad $(a\times b)^n=a^n\times b^n$
+\item \textbf{Puissance d'une puissance} (vue au chapitre 1) : \quad $(a^n)^p=a^{n\times p}$
+\end{itemize}
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t](-2)^3\times(-2)^2&=(-2)^{3+2}\\&=(-2)^5\\&=-32\end{aligned}\qquad\quad
+\begin{aligned}[t](-5)^4\times2^4&=\bigl[(-5)\times2\bigr]^4\\&=(-10)^4\\&=10\,000\end{aligned}\qquad\quad
+\begin{aligned}[t]\bigl[(-1)^3\bigr]^5&=(-1)^{3\times5}\\&=(-1)^{15}\\&=-1\end{aligned}
+\]
+
+\begin{exercice}
+\begin{enumerate}
+\item Écrire sous la forme d'une seule puissance : \quad a) $(-4)^3\times(-4)^5$ \qquad b) $(-1,5)^2\times(-1,5)$
+
+\smallskip
+c) $\bigl[(-2)^3\bigr]^4$
+\item Écrire $\bigl[(-3)\times7\bigr]^4$ sous la forme d'un produit de deux puissances.
+\item Calculer astucieusement : \quad a) $(-2)^5\times5^5$ \qquad b) $(-0,25)^3\times4^3$
+\item Restituer : compléter $a^n\times a^p=\ldots$ ; \; $(a\times b)^n=\ldots$ ; \; $(a^n)^p=\ldots$
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+a) $\begin{aligned}[t](-4)^3\times(-4)^5&=(-4)^{3+5}\\&=(-4)^8\end{aligned}$\hfill
+b) $\begin{aligned}[t](-1,5)^2\times(-1,5)&=(-1,5)^{2+1}\\&=(-1,5)^3\end{aligned}$\hfill\mbox{}
+
+\smallskip
+c) $\begin{aligned}[t]\bigl[(-2)^3\bigr]^4&=(-2)^{3\times4}\\&=(-2)^{12}\end{aligned}$
+\item $\bigl[(-3)\times7\bigr]^4=(-3)^4\times7^4$
+\item
+a) $\begin{aligned}[t](-2)^5\times5^5&=\bigl[(-2)\times5\bigr]^5\\&=(-10)^5\\&=-100\,000\end{aligned}$\hfill
+b) $\begin{aligned}[t](-0,25)^3\times4^3&=\bigl[(-0,25)\times4\bigr]^3\\&=(-1)^3\\&=-1\end{aligned}$\hfill\mbox{}
+\item $a^n\times a^p=a^{n+p}$ ; \quad $(a\times b)^n=a^n\times b^n$ ; \quad $(a^n)^p=a^{n\times p}$.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Propriétés des opérations et calcul littéral}
+\subsection{Commutativité, associativité et distributivité}
+
+\begin{activite}{calculer malin}
+\begin{enumerate}
+\item Calculer $25\times(-7)\times4$ de gauche à droite, puis en commençant par $25\times4$. Quelle méthode est la plus rapide ?
+\item Un rectangle a pour largeur $3$ et pour longueur $10+4$. Calculer son aire de deux façons.
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+\fill[orangef!30] (0,0) rectangle (10,3);
+\fill[vert!25] (10,0) rectangle (14,3);
+\draw[thick] (0,0) rectangle (14,3);\draw[thick] (10,0)--(10,3);
+\node[below] at (5,0) {$10$};\node[below] at (12,0) {$4$};\node[left] at (0,1.5) {$3$};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item De gauche à droite : $25\times(-7)=-175$, puis $(-175)\times4=-700$.
+
+En commençant par $25\times4=100$ : $100\times(-7)=-700$. La seconde méthode est plus rapide.
+\item Avec la longueur totale : $3\times(10+4)=3\times14=42$.
+
+En ajoutant les deux aires : $3\times10+3\times4=30+12=42$.
+
+Donc $3\times(10+4)=3\times10+3\times4$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 9]
+Pour tous décimaux relatifs $a$, $b$, $c$ et $k$ :
+\begin{itemize}[itemsep=3pt]
+\item \textbf{Commutativité} (changer l'ordre) : \quad $a+b=b+a$ \; et \; $a\times b=b\times a$
+\item \textbf{Associativité} (changer les groupements) : \\ $(a+b)+c=a+(b+c)$ \; et \; $(a\times b)\times c=a\times(b\times c)$
+\item \textbf{Distributivité} : \quad $k\times(a+b)=k\times a+k\times b$ \; et \; $k\times(a-b)=k\times a-k\times b$
+\end{itemize}
+\end{propriete}
+
+\begin{attention}
+La soustraction et la division ne sont pas commutatives : $5-3=2$, mais $3-5=-2$.
+\end{attention}
+
+\exemples
+\[
+\begin{aligned}[t]&(-4)\times7\times(-25)\\&=(-4)\times(-25)\times7\\&=100\times7\\&=700\end{aligned}\qquad\qquad
+\begin{aligned}[t]&15\times102\\&=15\times(100+2)\\&=1\,500+30\\&=1\,530\end{aligned}\qquad\qquad
+\begin{aligned}[t]&7\times(-3,8)+7\times(-6,2)\\&=7\times(-3,8-6,2)\\&=7\times(-10)\\&=-70\end{aligned}
+\]
+
+\begin{exercice}
+Calculer astucieusement, en citant la propriété utilisée :
+
+\smallskip
+$A=(-2,5)\times17\times(-4)$ \hfill $B=-18+7,3+18$
+
+\smallskip
+$C=25\times99$ \hfill $D=(-6)\times13,5+(-6)\times(-3,5)$
+\end{exercice}
+
+\begin{correction}
+$\begin{aligned}[t]A&=(-2,5)\times(-4)\times17\\&=10\times17\\&=170\end{aligned}$\hfill
+$\begin{aligned}[t]B&=(-18+18)+7,3\\&=0+7,3\\&=7,3\end{aligned}$\hfill\mbox{}
+
+($A$ et $B$ : commutativité et associativité)
+
+\medskip
+$\begin{aligned}[t]C&=25\times(100-1)\\&=2\,500-25\\&=2\,475\end{aligned}$\hfill
+$\begin{aligned}[t]D&=(-6)\times(13,5-3,5)\\&=(-6)\times10\\&=-60\end{aligned}$\hfill\mbox{}
+
+($C$ et $D$ : distributivité)
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Calculer avec des expressions littérales}
+
+\begin{activite}{des baguettes et des lettres}
+Avec des baguettes de même longueur $x$ cm, on construit un triangle équilatéral et un carré séparés, dont chaque côté est une baguette.
+\begin{enumerate}
+\item Exprimer en fonction de $x$ le périmètre du triangle, puis celui du carré.
+\item Exprimer la longueur totale des baguettes utilisées. La calculer pour $x=5$.
+\item Exprimer l'aire du carré.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Triangle : $x+x+x=3x$. \qquad Carré : $x+x+x+x=4x$.
+\item $3x+4x=(3+4)\times x=7x$. \quad Pour $x=5$ : $7\times5=35$ cm.
+\item L'aire du carré est $x\times x=x^2$ (en cm\textsuperscript{2}).
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Une \textbf{expression littérale} est une expression qui contient une ou plusieurs lettres représentant des nombres.
+
+\textbf{Écriture simplifiée} : \quad $3\times x=3x$ ; \quad $1\times x=x$ ; \quad $(-1)\times x=-x$ ; \quad $a\times b=ab$ ; \quad $x\times x=x^2$.
+\end{definition}
+
+\begin{methode}[Méthode : calculer avec des lettres]
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Somme ou différence} : on regroupe les termes de même nature. \\ $5x+2x=(5+2)x=7x$ \qquad $5x-8x=(5-8)x=-3x$
+\item \textbf{Produit} : on multiplie les nombres entre eux, puis les lettres entre elles. \\ $3x\times(-4x)=3\times(-4)\times x\times x=-12x^2$
+\item \textbf{Développer} : on utilise la distributivité. \\ $3(x-5)=3x-15$ \qquad $-2(x+4)=-2x-8$
+\end{itemize}
+\end{methode}
+
+\begin{attention}
+On ne peut pas réduire $4x+3$ : un terme contient $x$, l'autre non. En particulier, $4x+3\neq7x$.
+\end{attention}
+
+\begin{exercice}
+\begin{enumerate}
+\item Calculer : \quad $A=6x+9x$ ; \quad $B=4a-11a$ ; \quad $C=(-5x)\times3x$ ; \quad $D=2a\times7b$.
+\item Développer et réduire : \; $E=5(x-2)+3x$ ; \; $F=4x-(x-6)$ ; \; $G=-3(2-x)+1$.
+\item Calculer la valeur de $E$ pour $x=-1,5$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $A=15x$ ; \qquad $B=-7a$ ; \qquad $C=-15x^2$ ; \qquad $D=14ab$.
+\item
+$\begin{aligned}[t]E&=5(x-2)+3x\\&=5x-10+3x\\&=8x-10\end{aligned}$\hfill
+$\begin{aligned}[t]F&=4x-(x-6)\\&=4x-x+6\\&=3x+6\end{aligned}$\hfill
+$\begin{aligned}[t]G&=-3(2-x)+1\\&=-6+3x+1\\&=3x-5\end{aligned}$\hfill\mbox{}
+\item On remplace $x$ par $-1,5$ :
+
+$\begin{aligned}[t]E&=8\times(-1,5)-10\\&=-12-10\\&=-22\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Traduire un énoncé par une suite de calculs, et inversement}
+
+\begin{methode}
+Le nom d'une expression est donné par la \textbf{dernière} opération à effectuer.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|}\hline
+\rowcolor{bleuf!12}\textbf{En français} & \textbf{En écriture mathématique}\\\hline
+La somme de $x$ et de $5$ & $x+5$\\\hline
+La différence entre $x$ et $5$ & $x-5$\\\hline
+Le produit de $3$ par la somme de $x$ et de $5$ & $3\times(x+5)$\\\hline
+La somme du produit de $3$ par $x$ et de $5$ & $3x+5$\\\hline
+Le quotient de $x$ par $2$ & $x\div2$\\\hline
+Le double de $x$ ; le carré de $x$ ; l'opposé de $x$ & $2x$ ; $x^2$ ; $-x$\\\hline
+\end{tabular}\end{center}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Traduire par une suite de calculs, puis calculer quand c'est possible :
+\begin{enumerate}
+\item la différence entre $12$ et le produit de $-3$ par $4$ ;
+\item le quotient de la somme de $-7$ et de $1$ par $2$ ;
+\item on retranche $5$ au double de $x$.
+\end{enumerate}
+\item Traduire par une phrase : \quad a) $(-4)\times(6-9)$ \qquad b) $x^2+7$
+\item Fatou achète $3$ cahiers à $350$ F et $2$ stylos à $150$ F. Elle paie avec $2\,000$ F. Écrire en une seule expression la monnaie rendue, puis la calculer.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item $12-(-3)\times4=12-(-12)=12+12=24$
+\item $(-7+1)\div2=(-6)\div2=-3$
+\item $2x-5$
+\end{enumerate}
+\item a) Le produit de $-4$ par la différence entre $6$ et $9$. \\ b) La somme du carré de $x$ et de $7$.
+\item
+$\begin{aligned}[t]2\,000-(3\times350+2\times150)&=2\,000-(1\,050+300)\\&=2\,000-1\,350\\&=650\end{aligned}$
+
+La monnaie rendue est $650$ F.
+\end{enumerate}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{5.2cm}X@{}}
+Valeur absolue & distance à l'origine : le nombre sans son signe\\
+Comparer deux négatifs & le plus grand a la plus petite valeur absolue\\
+Additionner & même signe : on additionne et on garde le signe ; signes contraires : on soustrait et on prend le signe de la plus grande valeur absolue\\
+Soustraire & on ajoute l'opposé\\
+Distance & $AB=\va{x_B-x_A}$\\
+Produit, quotient & même signe : $+$ ; \quad signes contraires : $-$\\
+Puissance d'un négatif & exposant pair : $+$ ; \quad exposant impair : $-$\\
+Propriétés des puissances & $a^n\times a^p=a^{n+p}$ ; \quad $(a\times b)^n=a^n\times b^n$ ; \quad $(a^n)^p=a^{n\times p}$\\
+Priorités & parenthèses, puissances, $\times$ et $\div$, puis $+$ et $-$\\
+Parenthèses & $a+(b-c)=a+b-c$ ; \quad $a-(b-c)=a-b+c$\\
+Distributivité & $k(a+b)=ka+kb$ ; \quad $k(a-b)=ka-kb$
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item $-5>-3$
+\item $\va{-4}=-4$
+\item $(-2)^4=-2^4$
+\item Le produit de trois nombres négatifs est négatif.
+\item La somme d'un nombre positif et d'un nombre négatif est toujours négative.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Faux} : $5>3$ et les nombres sont négatifs, donc $-5<-3$.
+\item \textbf{Faux} : $\va{-4}=4$. Une valeur absolue n'est jamais négative.
+\item \textbf{Faux} : $(-2)^4=16$ et $-2^4=-16$.
+\item \textbf{Vrai} : il y a un nombre impair de facteurs négatifs.
+\item \textbf{Faux} : par exemple, $(+7)+(-2)=+5$.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{les températures de la semaine}
+Dans une ville du nord de l'Europe, on a relevé, à midi :
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Jour & lundi & mardi & mercredi & jeudi & vendredi\\\hline
+Température (°C) & $-4$ & $-1,5$ & $2$ & $3,5$ & $-3$\\\hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Ranger ces températures dans l'ordre croissant.
+\item Calculer l'écart entre la température la plus haute et la plus basse.
+\item Calculer la température moyenne de ces cinq jours.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item $-4<-3<-1,5<2<3,5$.
+\item $\begin{aligned}[t]3,5-(-4)&=3,5+4\\&=7,5\end{aligned}$ \qquad L'écart est de $7,5$°C.
+\item On calcule la somme $S$ des températures, puis on divise par $5$ :
+
+$\begin{aligned}[t]S&=-4-1,5+2+3,5-3\\&=(2+3,5)-(4+1,5+3)\\&=5,5-8,5\\&=-3\end{aligned}$\qquad\qquad
+$(-3)\div5=-0,6$
+
+La température moyenne est $-0,6$°C.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{le plongeur}
+Le niveau de la mer est repéré par $0$. Un plongeur est à l'altitude $-12$ m. Il remonte de $4,5$ m, redescend de $6$ m, puis remonte de $8,5$ m.
+\begin{enumerate}
+\item Écrire une suite de calculs donnant son altitude finale, puis l'effectuer.
+\item À quelle altitude la plus basse est-il descendu ?
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]-12+4,5-6+8,5&=(4,5+8,5)-(12+6)\\&=13-18\\&=-5\end{aligned}$
+
+Son altitude finale est $-5$ m.
+\item Les altitudes successives sont : $-12$ ; \; $-12+4,5=-7,5$ ; \; $-7,5-6=-13,5$ ; \; $-13,5+8,5=-5$.
+
+L'altitude la plus basse est $-13,5$ m.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{remplacer et calculer}
+On donne $a=-2$ et $b=5$. Calculer :
+
+\smallskip
+$P=a\times b+a^3$ \hfill $Q=(a+b)^2-a\times b$ \hfill $R=a^2\times b^2$\hfill\mbox{}
+\end{synthese}
+
+\begin{correction}
+$\begin{aligned}[t]P&=(-2)\times5+(-2)^3\\&=-10+(-8)\\&=-10-8\\&=-18\end{aligned}$\hfill
+$\begin{aligned}[t]Q&=(-2+5)^2-(-2)\times5\\&=3^2-(-10)\\&=9+10\\&=19\end{aligned}$\hfill
+$\begin{aligned}[t]R&=(-2)^2\times5^2\\&=\bigl[(-2)\times5\bigr]^2\\&=(-10)^2\\&=100\end{aligned}$\hfill\mbox{}
+\end{correction}
+
+\end{document}
