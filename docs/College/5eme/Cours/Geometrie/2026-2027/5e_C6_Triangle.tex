@@ -1,0 +1,711 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Ba}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C6 : Triangle}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \circonscrit{A}{B}{C}{O} : O est le centre du cercle circonscrit au triangle ABC
+\newcommand{\circonscrit}[4]{\coordinate (m1) at ($(#1)!0.5!(#2)$);\coordinate (n1) at ($(m1)!1cm!90:(#2)$);
+\coordinate (m2) at ($(#2)!0.5!(#3)$);\coordinate (n2) at ($(m2)!1cm!90:(#3)$);
+\coordinate (#4) at (intersection of m1--n1 and m2--n2);}
+\newcommand{\cercle}[3]{\node[draw=#3,thick,circle through=(#2)] at (#1) {};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=4mm,bottom=4mm]
+{\large Chapitre 6}\\[4pt]
+{\LARGE\bfseries TRIANGLE}\\[6pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee{} \quad|\quad Durée : 12 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt,topsep=1pt]
+\item restituer la propriété de la somme des angles d'un triangle ;
+\item utiliser cette propriété pour calculer la mesure d'un angle ;
+\item restituer la définition du centre du cercle circonscrit ;
+\item restituer la définition de l'orthocentre ;
+\item restituer la propriété sur la position relative des trois médiatrices ;
+\item restituer la propriété sur la position relative des trois hauteurs ;
+\item résoudre des problèmes utilisant les médiatrices et les hauteurs d'un triangle ;
+\item restituer la propriété des angles aigus d'un triangle rectangle ;
+\item restituer la propriété du cercle circonscrit à un triangle rectangle ;
+\item restituer la propriété du milieu de l'hypoténuse ;
+\item utiliser la propriété des angles aigus pour calculer la mesure d'un angle ;
+\item utiliser la propriété du cercle circonscrit pour déterminer son centre et son rayon ;
+\item utiliser la propriété du milieu de l'hypoténuse pour calculer une longueur ;
+\item restituer les propriétés de reconnaissance d'un triangle rectangle ;
+\item reconnaître un triangle rectangle à l'aide de deux angles complémentaires ;
+\item reconnaître un triangle rectangle à l'aide d'un diamètre du cercle circonscrit ;
+\item reconnaître un triangle rectangle à l'aide du milieu d'un côté équidistant des trois sommets ;
+\item identifier l'axe de symétrie d'un triangle isocèle ;
+\item comparer les angles à la base d'un triangle isocèle ;
+\item reconnaître un triangle isocèle à l'aide de son axe de symétrie ;
+\item reconnaître un triangle isocèle à l'aide de l'égalité des angles à la base ;
+\item identifier les axes de symétrie d'un triangle équilatéral.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Médiatrice d'un segment ; droites perpendiculaires ; symétrie centrale (chapitre 2) ; angles alternes-internes (chapitre 4).
+
+\textbf{\color{vert}Matériel.} Règle graduée, équerre, compas, rapporteur, ciseaux.
+
+\Needspace{7cm}
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{vert!12}\textbf{Partie} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Somme des angles d'un triangle & 1 et 2 & 1 h 30\\\hline
+II. Médiatrices et cercle circonscrit & 3, 5 et 7 & 2 h\\\hline
+III. Hauteurs et orthocentre & 4, 6 et 7 & 1 h 30\\\hline
+IV. Propriétés du triangle rectangle & 8 à 13 & 2 h 30\\\hline
+V. Reconnaître un triangle rectangle & 14 à 17 & 1 h 30\\\hline
+VI. Triangle isocèle et triangle équilatéral & 18 à 22 & 1 h 30\\\hline
+VII. Exercices de synthèse & tous & 1 h 30\\\hline
+\end{tabular}\end{center}
+
+%==================================================
+\Needspace{10cm}
+\section{Somme des angles d'un triangle}
+
+\begin{activite}{trois coins de papier}
+\begin{enumerate}
+\item Découper un triangle $ABC$ dans une feuille et colorier ses trois angles. Déchirer les trois coins et les placer côte à côte, sommets réunis. Quel angle obtient-on ?
+\item \begin{minipage}[t]{0.52\linewidth}
+Pour expliquer ce résultat, on trace la droite $(xy)$ parallèle à $(BC)$ passant par $A$. Comparer $\widehat{xAB}$ et $\widehat{ABC}$, puis $\widehat{yAC}$ et $\widehat{ACB}$. Conclure.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{-6pt}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (B) at (0,0);\coordinate (C) at (4.2,0);\coordinate (A) at (1.5,2.2);\coordinate (x) at (-0.6,2.2);\coordinate (y) at (4,2.2);
+\ang{C}{B}{A}{orangef}{}\ang{A}{C}{B}{vert}{}\ang{B}{A}{C}{bleuf}{}\ang{x}{A}{B}{orangef}{}\ang{C}{A}{y}{vert}{}
+\draw[thick] (A)--(B)--(C)--cycle;\draw[fig] (x) node[left] {$x$}--(y) node[right] {$y$};
+\pt{A}{above}\pt{B}{below}\pt{C}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Les trois angles forment un angle plat : leur somme semble être $180$°.
+\item $(xy)$ est parallèle à $(BC)$, donc les angles alternes-internes ont la même mesure : $\widehat{xAB}=\widehat{ABC}$ et $\widehat{yAC}=\widehat{ACB}$. Or les angles $\widehat{xAB}$, $\widehat{BAC}$ et $\widehat{yAC}$ forment l'angle plat $\widehat{xAy}$. Donc $\widehat{ABC}+\widehat{BAC}+\widehat{ACB}=180$°.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 1]
+Dans un triangle, la somme des mesures des trois angles est égale à $180$° :
+\[\widehat{ABC}+\widehat{BCA}+\widehat{CAB}=180\text{°}\]
+\end{propriete}
+
+\textbf{\color{bleuf}Exemple.} Dans le triangle $ABC$, $\widehat{BAC}=72$° et $\widehat{ABC}=41$°. Calculer $\widehat{ACB}$.
+\[\begin{aligned}\widehat{ACB}&=180-(72+41)\\&=180-113\\&=67\end{aligned}\qquad\text{donc }\widehat{ACB}=67\text{°.}\]
+
+\begin{exercice}
+\begin{enumerate}
+\item Dans chaque cas, calculer la mesure du troisième angle du triangle :
+
+\smallskip
+a) $35$° et $80$° \qquad\qquad b) $110$° et $25$° \qquad\qquad c) $60$° et $60$°
+\item Peut-on construire un triangle dont les angles mesurent $90$°, $60$° et $40$° ? Justifier.
+\item Dans le triangle $EFG$, $\widehat{E}=60$° et $\widehat{F}$ est le double de $\widehat{G}$. Calculer $\widehat{G}$ et $\widehat{F}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]\text{a) }&180-(35+80)\\&=180-115\\&=65\end{aligned}$\hfill
+$\begin{aligned}[t]\text{b) }&180-(110+25)\\&=180-135\\&=45\end{aligned}$\hfill
+$\begin{aligned}[t]\text{c) }&180-(60+60)\\&=180-120\\&=60\end{aligned}$\hfill\mbox{}
+
+Les angles mesurent $65$°, $45$° et $60$°.
+\item $90+60+40=190$ et $190\neq180$ : un tel triangle n'existe pas.
+\item $\widehat{F}+\widehat{G}=180-60=120$°. Comme $\widehat{F}$ est le double de $\widehat{G}$, on a $3\times\widehat{G}=120$°.
+
+Donc $\widehat{G}=120\div3=40$° et $\widehat{F}=2\times40=80$°. \quad Vérification : $60+80+40=180$.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{10cm}
+\section{Médiatrices et cercle circonscrit}
+
+\remarque La \textbf{médiatrice} d'un segment est la droite perpendiculaire à ce segment en son milieu. C'est l'ensemble des points situés à la même distance des deux extrémités du segment.
+
+\begin{activite}{un puits pour trois villages}
+\begin{minipage}{0.6\linewidth}
+Trois villages $A$, $B$ et $C$ veulent creuser un puits commun, situé à la même distance des trois villages.
+\begin{enumerate}
+\item Où sont les points situés à la même distance de $A$ et de $B$ ? à la même distance de $B$ et de $C$ ?
+\item En déduire où il faut creuser le puits $O$.
+\item Pourquoi $O$ est-il aussi sur la médiatrice de $[AC]$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (0,0);\coordinate (B) at (4,0.4);\coordinate (C) at (1.4,3);
+\pt{A}{below}\pt{B}{below}\pt{C}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{0.56\linewidth}
+\begin{enumerate}
+\item Sur la médiatrice de $[AB]$ ; sur la médiatrice de $[BC]$.
+\item Il faut creuser le puits au point d'intersection $O$ de ces deux médiatrices.
+\item On a $OA=OB$ et $OB=OC$, donc $OA=OC$ : $O$ est à la même distance de $A$ et de $C$. Il est donc sur la médiatrice de $[AC]$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (0,0);\coordinate (B) at (4,0.4);\coordinate (C) at (1.4,3);\circonscrit{A}{B}{C}{O}
+\coordinate (I) at ($(A)!0.5!(B)$);\coordinate (J) at ($(B)!0.5!(C)$);\coordinate (K) at ($(A)!0.5!(C)$);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[ima] ($(I)!-0.8!(O)$)--($(I)!2.2!(O)$) ($(J)!-0.6!(O)$)--($(J)!1.8!(O)$) ($(K)!-0.6!(O)$)--($(K)!1.8!(O)$);
+\cercle{O}{A}{bleuf}\droit{O}{I}{B}\droit{O}{J}{C}\droit{O}{K}{A}
+\pt{A}{below left}\pt{B}{below right}\pt{C}{above}\node[font=\small] at ($(O)+(0.42,0.02)$) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Propriété 2]
+Les trois médiatrices des côtés d'un triangle se coupent en un même point : on dit qu'elles sont \textbf{concourantes}.
+\end{propriete}
+
+\begin{definition}
+Le point de concours des trois médiatrices d'un triangle est le \textbf{centre du cercle circonscrit} à ce triangle. Ce cercle passe par les trois sommets : $OA=OB=OC$.
+\end{definition}
+
+\begin{methode}[Méthode : construire le cercle circonscrit à un triangle]
+\begin{enumerate}[itemsep=1pt]
+\item On trace les médiatrices de \textbf{deux} côtés (deux suffisent, car la troisième passe par le même point).
+\item Elles se coupent en $O$.
+\item On trace le cercle de centre $O$ passant par un sommet, puis on vérifie qu'il passe par les deux autres.
+\end{enumerate}
+\end{methode}
+
+\remarque Le centre $O$ peut être à l'intérieur du triangle, à l'extérieur (si un angle est obtus) ou sur un côté (si le triangle est rectangle).
+
+\begin{exercice}
+\begin{enumerate}
+\item Construire un triangle $ABC$ tel que $AB=6$ cm, $AC=5$ cm et $BC=4$ cm, puis son cercle circonscrit de centre $O$.
+\item On trouve $OA\approx3$ cm. Donner sans mesurer une valeur approchée de $OB$ et de $OC$. Justifier.
+\item $EFG$ est un triangle. Les médiatrices de $[EF]$ et de $[FG]$ se coupent en $M$. Montrer que $M$ est sur la médiatrice de $[EG]$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (3.75,3.307);\circonscrit{A}{B}{C}{O}
+\coordinate (I) at ($(A)!0.5!(B)$);\coordinate (J) at ($(B)!0.5!(C)$);
+\draw[ima] (3,-1.2)--(3,2.2);\draw[ima] ($(J)!-0.4!(O)$)--($(J)!1.4!(O)$);
+\draw[thick] (A)--(B)--(C)--cycle;\cercle{O}{A}{bleuf}\droit{B}{I}{O}\droit{O}{J}{C}
+\pt{A}{left}\pt{B}{right}\pt{C}{above}\pt{O}{above left}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item $O$ est le centre du cercle circonscrit à $ABC$, donc $OA=OB=OC$. On a $OB\approx3$ cm et $OC\approx3$ cm.
+\item On sait que $M$ est le point d'intersection de deux médiatrices du triangle $EFG$. Or les trois médiatrices d'un triangle sont concourantes. Donc la médiatrice de $[EG]$ passe aussi par $M$.
+\end{enumerate}
+\end{minipage}
+\end{correction}
+
+%==================================================
+\Needspace{10cm}
+\section{Hauteurs et orthocentre}
+
+\remarque Dans un triangle, une \textbf{hauteur} est une droite qui passe par un sommet et qui est perpendiculaire au côté opposé.
+
+\begin{activite}{les trois hauteurs}
+\begin{enumerate}
+\item Tracer un triangle $ABC$ dont les trois angles sont aigus. Tracer ses trois hauteurs à l'équerre. Que remarque-t-on ?
+\item Recommencer avec un triangle qui a un angle obtus (prolonger les côtés), puis avec un triangle rectangle.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+Dans les trois cas, les hauteurs se coupent en un même point $H$, situé à l'intérieur du triangle si les angles sont aigus, à l'extérieur s'il y a un angle obtus, et au sommet de l'angle droit s'il est rectangle.
+\begin{center}
+\begin{tikzpicture}[scale=0.66]
+\begin{scope}
+\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (1.5,2.9);
+\pied{A}{B}{C}{P}\pied{B}{A}{C}{Q}\pied{C}{A}{B}{R}\coordinate (H) at (intersection of A--P and B--Q);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[ima] (A)--($(A)!1.12!(P)$) (B)--($(B)!1.12!(Q)$) (C)--($(C)!1.15!(R)$);
+\droit{A}{P}{C}\droit{B}{Q}{C}\droit{C}{R}{B}
+\pt{A}{left}\pt{B}{right}\pt{C}{above}\pt{H}{right=2pt}\node[font=\small] at (2,-1.6) {angles aigus};
+\end{scope}
+\begin{scope}[xshift=8cm,yshift=0.6cm]
+\coordinate (A) at (0,0);\coordinate (B) at (4.4,0);\coordinate (C) at (1.7,1.3);
+\pied{A}{B}{C}{P}\pied{B}{A}{C}{Q}\pied{C}{A}{B}{R}\coordinate (H) at (intersection of A--P and B--Q);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[aux] (C)--(P) (C)--(Q);\draw[ima] (A)--(H) (B)--(H) (R)--(H);
+\droit{A}{P}{C}\droit{B}{Q}{C}\droit{C}{R}{B}
+\pt{A}{left}\pt{B}{right}\pt{C}{below right=1pt}\pt{H}{above}\node[font=\small] at (2.2,-2.2) {un angle obtus};
+\end{scope}
+\begin{scope}[xshift=16cm]
+\coordinate (A) at (0,0);\coordinate (B) at (3.6,0);\coordinate (C) at (0,2.7);\pied{A}{B}{C}{P}
+\draw[thick] (A)--(B)--(C)--cycle;\draw[ima] (A)--(B) (A)--(C) (A)--(P);\droit{B}{A}{C}\droit{A}{P}{C}
+\pt{B}{right}\pt{C}{above}\fill (A) circle (1.5pt) node[below left] {$A=H$};\node[font=\small] at (1.6,-1.6) {rectangle en $A$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\begin{propriete}[Propriété 3]
+Les trois hauteurs d'un triangle sont \textbf{concourantes}.
+\end{propriete}
+
+\begin{definition}
+Le point de concours des trois hauteurs d'un triangle s'appelle l'\textbf{orthocentre} du triangle.
+\end{definition}
+
+\begin{attention}
+Ne pas confondre : le centre du cercle circonscrit est le point de concours des \textbf{médiatrices} ; l'orthocentre est celui des \textbf{hauteurs}.
+\end{attention}
+
+\begin{exercice}
+\begin{minipage}{0.58\linewidth}
+Dans le triangle $ABC$, la hauteur issue de $A$ et la hauteur issue de $B$ se coupent en $H$.
+\begin{enumerate}
+\item Que représente $H$ pour le triangle $ABC$ ?
+\item Montrer que les droites $(CH)$ et $(AB)$ sont perpendiculaires.
+\item Quel est l'orthocentre d'un triangle $EFG$ rectangle en $E$ ? Justifier.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (4.2,0);\coordinate (C) at (2.6,2.9);
+\pied{A}{B}{C}{P}\pied{B}{A}{C}{Q}\coordinate (H) at (intersection of A--P and B--Q);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[fig] (A)--(P) (B)--(Q);\droit{A}{P}{C}\droit{B}{Q}{C}
+\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{H}{below=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $H$ est le point d'intersection de deux hauteurs : c'est l'orthocentre du triangle $ABC$.
+\item On sait que $H$ est l'orthocentre de $ABC$. Or les trois hauteurs d'un triangle sont concourantes : la hauteur issue de $C$ passe par $H$, c'est la droite $(CH)$. Donc $(CH)$ est perpendiculaire au côté opposé, $(AB)$.
+\item $(EF)$ passe par $F$ et est perpendiculaire à $(EG)$ : c'est la hauteur issue de $F$. De même, $(EG)$ est la hauteur issue de $G$. Elles se coupent en $E$ : l'orthocentre est $E$, le sommet de l'angle droit.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{10cm}
+\section{Propriétés du triangle rectangle}
+
+\remarque Dans un triangle rectangle, le côté opposé à l'angle droit s'appelle l'\textbf{hypoténuse}. C'est le plus long côté. Deux angles sont \textbf{complémentaires} si la somme de leurs mesures est $90$°.
+
+\begin{activite}{le milieu de l'hypoténuse}
+\begin{minipage}{0.6\linewidth}
+$ABC$ est un triangle rectangle en $A$. $I$ est le milieu de $[BC]$ et $D$ est le symétrique de $A$ par rapport à $I$.
+\begin{enumerate}
+\item Calculer la somme $\widehat{ABC}+\widehat{ACB}$.
+\item Les points $B$ et $C$ sont symétriques par rapport à $I$. Expliquer pourquoi $ABDC$ est un rectangle.
+\item Que peut-on dire des diagonales d'un rectangle ? En déduire que $IA=IB=IC$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0);\coordinate (B) at (3.6,0);\coordinate (C) at (0,2.4);\coordinate (I) at ($(B)!0.5!(C)$);\sym{A}{I}{D}
+\draw[aux] (B)--(D)--(C) (A)--(D);\draw[fig] (A)--(B)--(C)--cycle;\droit{B}{A}{C}\cod{B}{I}{/}\cod{I}{C}{/}\cod{A}{I}{//}\cod{I}{D}{//}
+\pt{A}{below left}\pt{B}{below right}\pt{C}{above left}\pt{D}{above right}\pt{I}{above=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item La somme des trois angles est $180$° et $\widehat{BAC}=90$°, donc $\widehat{ABC}+\widehat{ACB}=180-90=90$°.
+\item Par la symétrie de centre $I$, les droites $(AB)$ et $(AC)$ ont pour symétriques $(DC)$ et $(DB)$, qui leur sont parallèles : $ABDC$ est un parallélogramme. Il a un angle droit en $A$ : c'est un rectangle.
+\item Les diagonales d'un rectangle ont la même longueur et se coupent en leur milieu. Donc $AD=BC$, et les moitiés sont égales : $IA=IB=IC$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriétés du triangle rectangle]
+\begin{minipage}{0.63\linewidth}
+Si un triangle $ABC$ est rectangle en $A$, alors :
+\begin{itemize}[itemsep=4pt]
+\item \textbf{Propriété 4 (angles aigus)} : ses deux angles aigus sont complémentaires, $\widehat{B}+\widehat{C}=90$°.
+\item \textbf{Propriété 5 (cercle circonscrit)} : le centre de son cercle circonscrit est le milieu de l'hypoténuse, et l'hypoténuse est un diamètre de ce cercle.
+\item \textbf{Propriété 6 (milieu de l'hypoténuse)} : le milieu $I$ de l'hypoténuse est équidistant des trois sommets, $IA=IB=IC=BC\div2$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.33\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (I) at (0,0);\coordinate (B) at (-20:2);\coordinate (C) at (160:2);\coordinate (A) at (225:2);
+\cercle{I}{A}{orangef}\draw[fig] (A)--(B)--(C)--cycle;\draw (I)--(A);\droit{B}{A}{C}
+\cod{B}{I}{/}\cod{I}{C}{/}\cod{A}{I}{/}\pt{A}{below left}\pt{B}{right}\pt{C}{left}\pt{I}{above=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\exemples
+\begin{itemize}[itemsep=2pt]
+\item $ABC$ est rectangle en $A$ et $\widehat{ABC}=32$° : $\widehat{ACB}=90-32=58$°.
+\item $EFG$ est rectangle en $E$ et $FG=10$ cm : son cercle circonscrit a pour centre le milieu de $[FG]$ et pour rayon $10\div2=5$ cm.
+\item $MNP$ est rectangle en $M$, $K$ est le milieu de $[NP]$ et $MK=3,5$ cm : $NP=2\times3,5=7$ cm.
+\end{itemize}
+
+\begin{exercice}
+\begin{enumerate}
+\item Restituer les propriétés 4, 5 et 6.
+\item $RST$ est un triangle rectangle en $R$ et $\widehat{RST}=37$°. Calculer $\widehat{RTS}$.
+\item Un triangle rectangle a ses deux angles aigus de même mesure. Combien mesurent-ils ?
+\item $EFG$ est rectangle en $E$ avec $FG=9$ cm. Déterminer le centre et le rayon de son cercle circonscrit.
+\item $MNP$ est rectangle en $M$ et $K$ est le milieu de $[NP]$. On donne $MK=3,6$ cm. Calculer $KN$ et $NP$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Dans un triangle rectangle, les angles aigus sont complémentaires ; le centre du cercle circonscrit est le milieu de l'hypoténuse, qui est un diamètre ; le milieu de l'hypoténuse est équidistant des trois sommets.
+\item Les angles aigus sont complémentaires : $\widehat{RTS}=90-37=53$°.
+\item Leur somme est $90$° et ils sont égaux : chacun mesure $90\div2=45$°.
+\item L'hypoténuse est $[FG]$. Le centre est le milieu de $[FG]$ et le rayon est $9\div2=4,5$ cm.
+\item $K$ est le milieu de l'hypoténuse $[NP]$, donc $KM=KN=KP$. On a $KN=3,6$ cm et $NP=2\times3,6=7,2$ cm.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{10cm}
+\section{Reconnaître un triangle rectangle}
+
+\begin{activite}{un point sur un cercle}
+\begin{enumerate}
+\item Tracer un cercle de centre $O$ et de diamètre $[BC]$. Placer un point $A$ sur ce cercle, distinct de $B$ et de $C$. Mesurer $\widehat{BAC}$.
+\item Recommencer avec un autre point du cercle. Que remarque-t-on ?
+\item On a $OA=OB=OC$. Soit $D$ le symétrique de $A$ par rapport à $O$. Que peut-on dire des diagonales du quadrilatère $ABDC$ ? Conclure.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\item On mesure $\widehat{BAC}=90$°.
+\item On trouve toujours un angle droit.
+\item Les diagonales $[AD]$ et $[BC]$ se coupent en leur milieu $O$ et ont la même longueur (ce sont deux diamètres). Donc $ABDC$ est un rectangle, et l'angle $\widehat{BAC}$ est droit.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (O) at (0,0);\coordinate (B) at (180:2);\coordinate (C) at (0:2);\coordinate (A) at (120:2);\sym{A}{O}{D}
+\cercle{O}{A}{bleuf}\draw[aux] (A)--(D) (B)--(D)--(C);\draw[thick] (A)--(B)--(C)--cycle;\droit{B}{A}{C}
+\pt{O}{below right}\pt{A}{above}\pt{B}{left}\pt{C}{right}\pt{D}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Propriété 7 : reconnaître un triangle rectangle]
+Un triangle est rectangle si l'une de ces conditions est vraie :
+\begin{itemize}[itemsep=4pt]
+\item \textbf{(a)} deux de ses angles sont \textbf{complémentaires} ;
+\item \textbf{(b)} l'un de ses côtés est un \textbf{diamètre} de son cercle circonscrit ;
+\item \textbf{(c)} le \textbf{milieu d'un côté} est équidistant des trois sommets.
+\end{itemize}
+Dans les cas (b) et (c), l'angle droit est \textbf{opposé} au côté cité, qui est l'hypoténuse.
+\end{propriete}
+
+\begin{methode}[Méthode : choisir la bonne propriété]
+\begin{itemize}[itemsep=1pt]
+\item L'énoncé donne des \textbf{angles} : on utilise (a).
+\item L'énoncé parle d'un \textbf{cercle} et d'un diamètre : on utilise (b).
+\item L'énoncé donne un \textbf{milieu} et des longueurs égales : on utilise (c).
+\end{itemize}
+\end{methode}
+
+\begin{exercice}
+Dans chaque cas, dire si le triangle est rectangle et préciser en quel sommet. Justifier.
+\begin{enumerate}
+\item Dans le triangle $ABC$, $\widehat{ABC}=28$° et $\widehat{ACB}=62$°.
+\item $G$ est un point du cercle de diamètre $[EF]$, distinct de $E$ et de $F$.
+\item $I$ est le milieu de $[RS]$, avec $RS=10$ cm et $IT=5$ cm. On considère le triangle $RST$.
+\item Dans le triangle $MNP$, $\widehat{MNP}=45$° et $\widehat{MPN}=50$°.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $28+62=90$ : les angles $\widehat{ABC}$ et $\widehat{ACB}$ sont complémentaires. Donc $ABC$ est rectangle en $A$.
+\item Le cercle de diamètre $[EF]$ passe par $E$, $F$ et $G$ : c'est le cercle circonscrit au triangle $EFG$, et le côté $[EF]$ en est un diamètre. Donc $EFG$ est rectangle en $G$.
+\item $I$ est le milieu de $[RS]$, donc $IR=IS=10\div2=5$ cm. Comme $IT=5$ cm, $I$ est équidistant des trois sommets. Donc $RST$ est rectangle en $T$.
+\item $\widehat{NMP}=180-(45+50)=85$°. Aucun angle ne mesure $90$° : $MNP$ n'est pas rectangle.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{10cm}
+\section{Triangle isocèle et triangle équilatéral}
+\subsection{Triangle isocèle}
+
+\begin{activite}{plier un triangle isocèle}
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item Construire et découper un triangle $ABC$ isocèle en $A$ ($AB=AC$). Le plier pour que $B$ vienne sur $C$.
+\item Que peut-on dire du pli par rapport au triangle ? par rapport au segment $[BC]$ ?
+\item Comparer les angles $\widehat{ABC}$ et $\widehat{ACB}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (B) at (0,0);\coordinate (C) at (2.6,0);\coordinate (A) at (1.3,2.6);
+\draw[fig] (A)--(B)--(C)--cycle;\cod{A}{B}{//}\cod{A}{C}{//}\pt{A}{above}\pt{B}{below left}\pt{C}{below right}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item Les deux parties du triangle se superposent : le pli est un \textbf{axe de symétrie} du triangle. Il passe par $A$ et coupe $[BC]$ perpendiculairement en son milieu : c'est la médiatrice de $[BC]$.
+\item Les deux angles se superposent : $\widehat{ABC}=\widehat{ACB}$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 8]
+\begin{minipage}{0.66\linewidth}
+Si un triangle est \textbf{isocèle}, alors :
+\begin{itemize}[itemsep=2pt]
+\item la médiatrice de sa base est un \textbf{axe de symétrie} du triangle ; elle passe par le sommet principal ;
+\item ses deux \textbf{angles à la base} ont la même mesure.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.3\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (B) at (0,0);\coordinate (C) at (2.6,0);\coordinate (A) at (1.3,2.3);\coordinate (H) at (1.3,0);
+\ang{C}{B}{A}{orangef}{}\ang{A}{C}{B}{orangef}{}
+\draw[ima,dashed] (1.3,-0.6)--(1.3,3);\draw[fig] (A)--(B)--(C)--cycle;\cod{A}{B}{//}\cod{A}{C}{//}\cod{B}{H}{/}\cod{H}{C}{/}\droit{C}{H}{A}
+\pt{A}{above left}\pt{B}{below left}\pt{C}{below right}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\begin{propriete}[Propriété 9 : reconnaître un triangle isocèle]
+\begin{itemize}[itemsep=2pt]
+\item Si un triangle a un \textbf{axe de symétrie}, alors il est isocèle.
+\item Si un triangle a \textbf{deux angles de même mesure}, alors il est isocèle.
+\end{itemize}
+\end{propriete}
+
+\Needspace{8cm}
+\subsection{Triangle équilatéral}
+
+\begin{propriete}[Propriété 10]
+\begin{minipage}{0.62\linewidth}
+Un triangle \textbf{équilatéral} est isocèle de trois façons. Donc :
+\begin{itemize}[itemsep=2pt]
+\item il a \textbf{trois axes de symétrie} : les médiatrices de ses trois côtés ;
+\item ses trois angles ont la même mesure : $180\div3=60$°.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (B) at (0,0);\coordinate (C) at (3,0);\coordinate (A) at (60:3);\coordinate (O) at ($1/3*(A)+1/3*(B)+1/3*(C)$);
+\foreach \p in {A,B,C}{\draw[ima,dashed] ($(O)!1.35!(\p)$)--($(O)!-0.85!(\p)$);}
+\draw[fig] (A)--(B)--(C)--cycle;\pt{A}{above left}\pt{B}{below=2pt}\pt{C}{below=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\begin{exercice}
+\begin{enumerate}
+\item $ABC$ est isocèle en $A$ et $\widehat{BAC}=40$°. Calculer $\widehat{ABC}$ et $\widehat{ACB}$.
+\item $EFG$ est isocèle en $E$ et $\widehat{EFG}=52$°. Calculer $\widehat{FEG}$. Quel est l'axe de symétrie de $EFG$ ?
+\item Dans le triangle $RST$, $\widehat{R}=35$° et $\widehat{S}=110$°. Montrer que $RST$ est isocèle et préciser son sommet principal.
+\item Dans le triangle $MNP$, la médiatrice de $[NP]$ passe par $M$. Montrer que $MNP$ est isocèle.
+\item Combien d'axes de symétrie a un triangle dont les angles mesurent :
+
+a) $60$°, $60$° et $60$° ? \quad b) $70$°, $70$° et $40$° ? \quad c) $50$°, $60$° et $70$° ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Les angles à la base ont la même mesure et leur somme est $180-40=140$°. Donc $\widehat{ABC}=\widehat{ACB}=140\div2=70$°.
+\item $\widehat{EGF}=\widehat{EFG}=52$°, donc :
+$\begin{aligned}[t]\widehat{FEG}&=180-(52+52)\\&=180-104\\&=76\text{°}\end{aligned}$
+
+Son axe de symétrie est la médiatrice de la base $[FG]$.
+\item $\widehat{T}=180-(35+110)=35$°. Les angles $\widehat{R}$ et $\widehat{T}$ ont la même mesure, donc $RST$ est isocèle en $S$.
+\item La médiatrice de $[NP]$ est un axe de symétrie du segment $[NP]$. Elle passe par $M$, donc $M$ est son propre symétrique, et $N$ et $P$ sont symétriques. C'est donc un axe de symétrie du triangle : $MNP$ est isocèle en $M$.
+\item a) Les trois angles sont égaux : le triangle est équilatéral, il a $3$ axes. \quad b) Deux angles sont égaux : le triangle est isocèle (non équilatéral), il a $1$ axe. \quad c) Aucun angle n'est égal à un autre : le triangle n'est pas isocèle, il n'a aucun axe.
+\end{enumerate}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{5cm}X@{}}
+Somme des angles & $180$° dans tout triangle\\
+Médiatrices & concourantes au centre du cercle circonscrit\\
+Hauteurs & concourantes à l'orthocentre\\
+Triangle rectangle & angles aigus complémentaires ; milieu de l'hypoténuse = centre du cercle circonscrit, équidistant des trois sommets\\
+Reconnaître un \mbox{triangle rectangle} & deux angles complémentaires, \textbf{ou} un côté diamètre du cercle circonscrit, \textbf{ou} milieu d'un côté équidistant des sommets\\
+Triangle isocèle & un axe de symétrie ; deux angles à la base égaux\\
+Triangle équilatéral & trois axes de symétrie ; trois angles de $60$°
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item Un triangle peut avoir deux angles obtus.
+\item L'orthocentre est le point de concours des médiatrices.
+\item Dans un triangle rectangle, l'orthocentre est le sommet de l'angle droit.
+\item Un triangle qui a deux angles de $45$° est rectangle et isocèle.
+\item Un triangle isocèle qui a un angle de $60$° est équilatéral.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Faux} : la somme de deux angles obtus dépasse déjà $180$°.
+\item \textbf{Faux} : c'est le point de concours des hauteurs.
+\item \textbf{Vrai} : deux des hauteurs sont les côtés de l'angle droit.
+\item \textbf{Vrai} : $45+45=90$, donc il est rectangle ; deux angles sont égaux, donc il est isocèle.
+\item \textbf{Vrai} : si l'angle de $60$° est au sommet principal, les deux autres mesurent $(180-60)\div2=60$°. S'il est à la base, l'autre angle à la base mesure $60$° et le dernier $180-120=60$°.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{dans un demi-cercle}
+\begin{minipage}{0.58\linewidth}
+$[AB]$ est un diamètre d'un cercle de centre $O$, avec $AB=7$ cm. $C$ est un point du cercle tel que $\widehat{ABC}=35$°.
+\begin{enumerate}
+\item Quelle est la nature du triangle $ABC$ ? Justifier.
+\item Calculer $\widehat{BAC}$.
+\item Calculer $OC$. Quelle est la nature du triangle $OBC$ ?
+\item Calculer $\widehat{OCB}$, puis $\widehat{BOC}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (O) at (0,0);\coordinate (A) at (-2,0);\coordinate (B) at (2,0);\coordinate (C) at (110:2);\sym{C}{O}{E}
+\ang{C}{B}{A}{orangef}{35°}\cercle{O}{A}{bleuf}\draw[thick] (A)--(B)--(C)--cycle (O)--(C);
+\pt{O}{below}\pt{A}{left}\pt{B}{right}\pt{C}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item Le cercle est circonscrit au triangle $ABC$ et le côté $[AB]$ en est un diamètre. Donc $ABC$ est rectangle en $C$.
+\item Les angles aigus d'un triangle rectangle sont complémentaires : $\widehat{BAC}=90-35=55$°.
+\item $O$ est le milieu de l'hypoténuse $[AB]$, donc $OC=7\div2=3,5$ cm. Comme $OB=OC$, le triangle $OBC$ est isocèle en $O$.
+\item Les angles à la base sont égaux : $\widehat{OCB}=\widehat{OBC}=35$°.
+
+$\begin{aligned}\widehat{BOC}&=180-(35+35)\\&=180-70\\&=110\text{°}\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{un cercle et des hauteurs}
+\begin{minipage}{0.58\linewidth}
+$ABC$ est un triangle dont les trois angles sont aigus. Le cercle de diamètre $[BC]$ coupe $[AC]$ en $E$ et $[AB]$ en $F$. Les droites $(BE)$ et $(CF)$ se coupent en $H$.
+\begin{enumerate}
+\item Montrer que le triangle $BEC$ est rectangle en $E$. En déduire que $(BE)$ est une hauteur du triangle $ABC$.
+\item Montrer de même que $(CF)$ est une hauteur du triangle $ABC$.
+\item Que représente $H$ ? En déduire que $(AH)$ est perpendiculaire à $(BC)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+\coordinate (B) at (0,0);\coordinate (C) at (4,0);\coordinate (A) at (1.6,3.3);\coordinate (O) at (2,0);
+\pied{B}{A}{C}{E}\pied{C}{A}{B}{F}\coordinate (H) at (intersection of B--E and C--F);
+\draw[bleuf,thick] (C) arc[start angle=0,end angle=180,radius=2];\draw[thick] (A)--(B)--(C)--cycle;\draw[ima] (B)--(E) (C)--(F);
+\pt{A}{above}\pt{B}{below}\pt{C}{below}\pt{E}{above right}\pt{F}{above left}\pt{H}{below=3pt}
+\end{tikzpicture}
+\end{minipage}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item $E$ est sur le cercle de diamètre $[BC]$, donc le triangle $BEC$ est rectangle en $E$. La droite $(BE)$ est donc perpendiculaire à $(AC)$. Elle passe par le sommet $B$ : c'est la hauteur issue de $B$ du triangle $ABC$.
+\item $F$ est sur le cercle de diamètre $[BC]$, donc le triangle $BFC$ est rectangle en $F$. La droite $(CF)$ passe par $C$ et est perpendiculaire à $(AB)$ : c'est la hauteur issue de $C$.
+\item $H$ est le point d'intersection de deux hauteurs : c'est l'orthocentre du triangle $ABC$. Or les trois hauteurs sont concourantes, donc $(AH)$ est la troisième hauteur. Donc $(AH)$ est perpendiculaire à $(BC)$.
+\end{enumerate}
+\end{correction}
+
+\end{document}
