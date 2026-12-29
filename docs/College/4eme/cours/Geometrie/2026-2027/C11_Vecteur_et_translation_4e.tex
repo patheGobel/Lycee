@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+\usetikzlibrary{calc}
+% --- Géométrie : \pg{(x,y)}{nom}{position} place un point ; \dr{sommet}{angle} code un angle droit
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+%
+\newcommand{\cc}[2]{\mathcal C(#1\,;#2)}
+
+% \mq{point}{point}{symbole} : code l'égalité de longueurs au milieu d'un segment
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\definecolor{rougec}{RGB}{200,30,30}
+\newcommand{\pa}{/\!/}
+
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\tikzset{vec/.style={->,>=stealth,very thick,orangec},im/.style={vertc,very thick}}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 11}\\[4pt]
+{\Huge\bfseries\color{vertc} Vecteur et translation}\\[6pt]
+{\classe{} \quad Durée : 12 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Parallélogramme (définition, propriétés, reconnaissance) ; milieu ; droites parallèles et perpendiculaires ; cercle ; théorème de Pythagore (chapitre 8).
+
+\textbf{\color{vertc}Matériel.} Règle graduée, équerre, compas, papier quadrillé.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.8cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Translation : image d'un point & 1 et 2 & 2 h\\
+II. Vecteur et égalité de deux vecteurs & 5 et 6 & 2 h\\
+III. Images des figures usuelles & 1 & 2 h 30\\
+IV. Propriétés de la translation & 3 et 4 & 2 h\\
+V. Utiliser l'égalité de deux vecteurs & 5, 7, 8 et 9 & 2 h\\
+VI. Exercices de synthèse & tous & 1 h 30\\
+\midrule
+\textbf{Total} & & \textbf{12 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Translation : image d'un point}
+\begin{activite}{faire glisser une figure}
+\begin{minipage}{.5\linewidth}
+On fait glisser le drapeau vert, sans le tourner, jusqu'à la position orange. Le point $A$ arrive en $B$.
+\begin{enumerate}
+\item De combien de carreaux le point $A$ s'est-il déplacé vers la droite ? vers le haut ?
+\item Les points $M$ et $N$ arrivent en $M'$ et $N'$. Quel déplacement ont-ils subi ?
+\item Quelle est la nature du quadrilatère $ABM'M$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\draw[grisc!35](0,0)grid(10,7);
+\filldraw[fill=vertc!30,draw=vertc,thick](1,3)--(3,4)--(1,5)--cycle;\draw[vertc,very thick](1,1)--(1,5);
+\filldraw[fill=orangec!30,draw=orangec,thick](6,5)--(8,6)--(6,7)--cycle;\draw[orangec,very thick](6,3)--(6,7);
+\draw[->,>=stealth,thick](1,1)--(6,3);\draw[->,>=stealth,dashed](3,4)--(8,6);\draw[->,>=stealth,dashed](1,5)--(6,7);
+\pg{(1,1)}{A}{below}\pg{(6,3)}{B}{below}\pg{(3,4)}{M}{below right}\pg{(8,6)}{M'}{below right}\pg{(1,5)}{N}{above}\pg{(6,7)}{N'}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Le point $A$ s'est déplacé de 5 carreaux vers la droite et de 2 carreaux vers le haut.
+\item $M$ et $N$ ont subi le même déplacement : 5 carreaux vers la droite et 2 vers le haut.
+\item Les segments $[AB]$ et $[MM']$ sont parallèles et de même longueur : $ABM'M$ est un parallélogramme.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{6pt}
+Soient $A$ et $B$ deux points distincts. La \textbf{translation qui transforme $A$ en $B$} est la transformation qui, à tout point $M$, associe le point $M'$ tel que \textbf{$ABM'M$ est un parallélogramme}.
+
+$M'$ s'appelle l'\textbf{image} de $M$. On note $t_{\ve{AB}}$ cette translation, ou translation de vecteur $\ve{AB}$.
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(0,0);\coordinate(B)at(3.4,.9);\coordinate(M)at(.8,2.2);\coordinate(N)at(4.2,3.1);
+\fill[vertc!12](A)--(B)--(N)--(M)--cycle;\draw[vec](A)--(B);\draw[vec,dashed](M)--(N);\draw(A)--(M)(B)--(N);
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(M)}{M}{above}\pg{(N)}{M'}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+\attention L'ordre des lettres compte : $ABM'M$, et non $ABMM'$. Si $M$ est sur la droite $(AB)$, le parallélogramme est \og aplati\fg{} : $M'$ est sur $(AB)$, avec $MM'=AB$ et le même sens de déplacement.
+
+\begin{methode}{construire l'image d'un point $M$ par la translation qui transforme $A$ en $B$}
+\begin{itemize}[label=--,itemsep=3pt]
+\item \textbf{Sur un quadrillage :} on compte le déplacement de $A$ à $B$ et on fait le même à partir de $M$.
+\item \textbf{Au compas :} on trace un arc de centre $M$ et de rayon $AB$, puis un arc de centre $B$ et de rayon $AM$. $M'$ est leur point commun tel que $ABM'M$ est un parallélogramme non croisé.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+Placer trois points $A$, $B$ et $M$ non alignés tels que $AB=5$ cm et $AM=3$ cm. Construire au compas l'image $M'$ de $M$ par la translation qui transforme $A$ en $B$, puis l'image de $A$ et celle de $B$.
+\end{application}
+\begin{correction}
+\begin{minipage}{.56\linewidth}\setlength{\parskip}{5pt}
+\textbf{Image de $M$.} On trace un arc de centre $M$ et de rayon 5 cm, puis un arc de centre $B$ et de rayon 3 cm. Ils se coupent en $M'$, et $ABM'M$ est un parallélogramme.
+
+\textbf{Image de $A$.} C'est le point $B$, par définition de la translation.
+
+\textbf{Image de $B$.} $B$ est sur $(AB)$. Son image est le point $C$ de la droite $(AB)$ tel que $BC=AB=5$ cm, avec $B$ entre $A$ et $C$.
+\end{minipage}\hfill
+\begin{minipage}{.41\linewidth}\centering
+\begin{tikzpicture}[scale=.54]
+\coordinate(A)at(0,0);\coordinate(B)at(5,0);\coordinate(M)at(110:3);\coordinate(N)at($(B)+(110:3)$);
+\draw[thick](A)--(10.6,0);\draw[vec](A)--(B);\draw(A)--(M)(B)--(N);\draw[dashed,orangec](M)--(N);
+\draw[vertc,thick]($(M)+(-12:5)$)arc(-12:12:5);\draw[vertc,thick]($(B)+(92:3)$)arc(92:128:3);
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(M)}{M}{above}\pg{(N)}{M'}{above=4pt}\pg{(10,0)}{C}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Reconnaître une translation]
+\begin{enumerate}
+\item $ABCD$ est un parallélogramme de centre $O$. Quelle est l'image de $D$ par la translation qui transforme $A$ en $B$ ? l'image de $B$ par celle qui transforme $A$ en $D$ ? l'image de $O$ par celle qui transforme $A$ en $O$ ?
+\item $ABCDEF$ est un hexagone régulier de centre $O$. Donner les images de $F$, $O$ et $E$ par la translation qui transforme $A$ en $B$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $ABCD$ est un parallélogramme : la translation qui transforme $A$ en $B$ transforme $D$ en $C$.
+
+$ADCB$ est aussi un parallélogramme : la translation qui transforme $A$ en $D$ transforme $B$ en $C$.
+
+$O$ est le milieu de $[AC]$, donc $AO=OC$ dans le même sens : la translation qui transforme $A$ en $O$ transforme $O$ en $C$.
+
+\textbf{2)} $ABOF$, $ABCO$ et $ABDE$ sont des parallélogrammes. Les images de $F$, $O$ et $E$ sont donc $O$, $C$ et $D$.
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\foreach\n/\a in{A/240,B/300,C/0,D/60,E/120,F/180}\coordinate(\n)at(\a:1.8);\coordinate(O)at(0,0);
+\draw[thick](A)--(B)--(C)--(D)--(E)--(F)--cycle;\draw[vec](A)--(B);\draw[vec](F)--(O);\draw[vec](O)--(C);\draw[vec](E)--(D);
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above}\pg{(E)}{E}{above}\pg{(F)}{F}{left}\pg{(O)}{O}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Vecteur et égalité de deux vecteurs}
+\begin{definition}[Vecteur]
+Soient $A$ et $B$ deux points distincts. Le \textbf{vecteur} $\ve{AB}$ est caractérisé par :
+\begin{itemize}[label=--]
+\item sa \textbf{direction} : celle de la droite $(AB)$ ;
+\item son \textbf{sens} : de $A$ vers $B$ ;
+\item sa \textbf{longueur} (ou norme) : la distance $AB$.
+\end{itemize}
+$A$ est l'\textbf{origine} et $B$ l'\textbf{extrémité}. On peut aussi noter un vecteur avec une seule lettre : $\ve u$.
+\end{definition}
+\begin{definition}[Vecteurs égaux, vecteur nul, vecteurs opposés]
+\begin{itemize}[label=--,itemsep=3pt]
+\item Deux vecteurs sont \textbf{égaux} s'ils ont la même direction, le même sens et la même longueur.
+\item Le vecteur $\ve{AA}$ s'appelle le \textbf{vecteur nul}. On le note $\ve0$.
+\item Les vecteurs $\ve{AB}$ et $\ve{BA}$ sont \textbf{opposés} : même direction, même longueur, sens contraires.
+\end{itemize}
+\end{definition}
+
+\begin{propriete}[Trois façons de dire la même chose]
+Les trois affirmations suivantes sont équivalentes :
+\begin{itemize}[label=--,itemsep=3pt]
+\item $\ve{AB}=\ve{CD}$ ;
+\item la translation qui transforme $A$ en $B$ transforme $C$ en $D$ ;
+\item $ABDC$ est un parallélogramme (éventuellement aplati).
+\end{itemize}
+\end{propriete}
+\attention $\ve{AB}=\ve{CD}$ donne le parallélogramme $AB\mathbf{DC}$ : on échange les deux dernières lettres.
+
+\begin{application}
+Observer la figure ci-dessous.
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\draw[grisc!35](0,0)grid(16,5);
+\foreach\a/\b/\n/\p in{{(1,1)}/{(4,3)}/u/above left,{(5,1)}/{(8,3)}/v/above left,{(12,3)}/{(9,1)}/w/above left,{(12,1)}/{(15,3)}/r/above left,{(5,4)}/{(8,4)}/s/above,{(10,4)}/{(14,4)}/t/above}{\draw[vec]\a--\b node[midway,\p,black]{$\ve{\n}$};}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Quels sont les vecteurs égaux à $\ve u$ ?
+\item Quel vecteur est opposé à $\ve u$ ?
+\item Les vecteurs $\ve s$ et $\ve t$ sont-ils égaux ? Expliquer.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $\ve u$ correspond au déplacement : 3 vers la droite, 2 vers le haut. Les vecteurs $\ve v$ et $\ve r$ correspondent au même déplacement : $\ve u=\ve v=\ve r$.
+\item $\ve w$ : même direction et même longueur que $\ve u$, mais sens contraire.
+\item Non : ils ont la même direction et le même sens, mais des longueurs différentes (3 et 4 carreaux).
+\end{enumerate}
+\end{correction}
+
+\begin{methode}{construire le point $B$ tel que $\ve{AB}=\ve u$}
+On trace, à partir de $A$, un vecteur ayant la direction, le sens et la longueur de $\ve u$ :
+\begin{itemize}[label=--]
+\item sur un quadrillage, on reproduit le déplacement ;
+\item sinon, avec $\ve u=\ve{EF}$, on construit le parallélogramme $EFBA$.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+Un vecteur $\ve u=\ve{EF}$ et un point $A$ non situé sur $(EF)$ sont donnés.
+\begin{enumerate}
+\item Construire le point $B$ tel que $\ve{AB}=\ve u$, à la règle et au compas.
+\item Combien y a-t-il de points $B$ possibles ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.57\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} On trace un arc de centre $A$ et de rayon $EF$, puis un arc de centre $F$ et de rayon $EA$. Ils se coupent en $B$, tel que $EFBA$ est un parallélogramme. Donc $\ve{EF}=\ve{AB}$.
+
+\textbf{2)} Un seul : le point $B$ est l'image de $A$ par la translation de vecteur $\ve u$.
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(E)at(0,0);\coordinate(F)at(3.6,.8);\coordinate(A)at(.6,2.1);\coordinate(B)at(4.2,2.9);
+\draw[vec](E)--(F)node[midway,below,black]{$\ve u$};\draw[vec](A)--(B);\draw[dashed](E)--(A)(F)--(B);
+\pgfmathsetmacro\ra{veclen(3.6,.8)}\pgfmathsetmacro\rb{veclen(.6,2.1)}
+\draw[vertc,thick]($(A)+(4:\ra)$)arc(4:22:\ra);\draw[vertc,thick]($(F)+(60:\rb)$)arc(60:90:\rb);
+\pg{(E)}{E}{below}\pg{(F)}{F}{below}\pg{(A)}{A}{above}\pg{(B)}{B}{above right=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Images des figures usuelles}
+\begin{activite}{glisser un segment, une droite, un cercle}
+On utilise la translation de vecteur $\ve u$ : 4 carreaux vers la droite et 1 carreau vers le haut.
+\begin{enumerate}
+\item Placer deux points $M$ et $N$, puis leurs images $M'$ et $N'$. Placer un point $P$ sur $[MN]$ et construire son image. Où se trouve-t-elle ? Comparer $MN$ et $M'N'$.
+\item Tracer un cercle de centre $O$ et de rayon 2 carreaux. Construire les images de plusieurs points du cercle. Que semblent-elles former ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item L'image de $P$ se trouve sur le segment $[M'N']$. On constate que $M'N'=MN$ et que les droites $(M'N')$ et $(MN)$ sont parallèles.
+\item Elles semblent former un cercle de même rayon, dont le centre est l'image $O'$ de $O$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Image des figures usuelles par une translation]
+\begin{center}\small\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|m{6.2cm}|m{5.6cm}|}\hline
+\textbf{Figure} & \textbf{Son image} & \textbf{Construction}\\\hline
+Segment $[MN]$ & le segment $[M'N']$, \textbf{parallèle} à $[MN]$ et de \textbf{même longueur} & images des deux extrémités\\\hline
+Droite $(MN)$ & la droite $(M'N')$, \textbf{parallèle} à $(MN)$ & images de deux points de la droite\\\hline
+Demi-droite $[MN)$ & la demi-droite $[M'N')$, parallèle à $[MN)$ et de même sens & images de l'origine et d'un autre point\\\hline
+Angle $\widehat{xOy}$ & l'angle $\widehat{x'O'y'}$, de \textbf{même mesure} & images du sommet et d'un point de chaque côté\\\hline
+Triangle $ABC$ & le triangle $A'B'C'$, aux \textbf{mêmes dimensions} & images des trois sommets\\\hline
+Cercle $\cc Or$ & le cercle $\cc{O'}r$, de \textbf{même rayon} & image du centre\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\remarque Si la droite $(MN)$ est parallèle au vecteur de la translation, elle est sa propre image.
+
+\begin{application}
+Reproduire la figure sur un quadrillage et construire l'image du triangle $ABC$ et celle du cercle par la translation de vecteur $\ve u$.
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(18,7);
+\draw[thick](1,1)--(4,2)--(2,4)--cycle;\draw[thick](11,2)circle(1.5);\draw[vec](1,6)--(6,7)node[midway,above,black]{$\ve u$};
+\pg{(1,1)}{A}{below left}\pg{(4,2)}{B}{below}\pg{(2,4)}{C}{above}\pg{(11,2)}{O}{below}
+\end{tikzpicture}
+\end{center}
+\end{application}
+\begin{correction}
+Le vecteur $\ve u$ correspond au déplacement : 5 carreaux vers la droite et 1 vers le haut. On construit les images des sommets et du centre.
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(18,7);
+\draw[thick](1,1)--(4,2)--(2,4)--cycle;\draw[thick](11,2)circle(1.5);
+\fill[vertc!20](6,2)--(9,3)--(7,5)--cycle;\draw[im](6,2)--(9,3)--(7,5)--cycle;\draw[im](16,3)circle(1.5);
+\foreach\a/\b in{{(1,1)}/{(6,2)},{(4,2)}/{(9,3)},{(2,4)}/{(7,5)},{(11,2)}/{(16,3)}}\draw[->,>=stealth,orangec,dashed]\a--\b;
+\pg{(1,1)}{A}{below left}\pg{(4,2)}{B}{below}\pg{(2,4)}{C}{above}\pg{(11,2)}{O}{below}
+\pg{(6,2)}{A'}{below}\pg{(9,3)}{B'}{below}\pg{(7,5)}{C'}{above}\pg{(16,3)}{O'}{below}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\begin{application}
+Tracer un angle $\widehat{xOy}$ de $50^\circ$ et un vecteur $\ve u$ de longueur 5 cm. Construire l'image de l'angle $\widehat{xOy}$ par la translation de vecteur $\ve u$. Donner la mesure de l'angle obtenu.
+\end{application}
+\begin{correction}
+\begin{minipage}{.5\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} On construit l'image $O'$ du sommet $O$.
+
+\textbf{2)} L'image de la demi-droite $[Ox)$ est la demi-droite d'origine $O'$, parallèle à $[Ox)$ et de même sens. On procède de même pour $[Oy)$.
+
+\textbf{3)} Une translation conserve la mesure des angles : $\widehat{x'O'y'}=50^\circ$.
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(O)at(0,0);\coordinate(P)at(4.2,.8);
+\draw[thick](O)--(3.2,0)node[below]{$x$}(O)--(50:3.2)node[left]{$y$};\draw[im](P)--++(3,0)node[below]{$x'$};\draw[im](P)--++(50:3)node[left]{$y'$};
+\draw(.8,0)arc(0:50:.8);\draw[vertc](P)++(.8,0)arc(0:50:.8);\node at(25:1.3){\small$50^\circ$};\node at($(P)+(25:1.3)$){\small$50^\circ$};
+\draw[->,>=stealth,orangec,dashed](O)--(P);\draw[vec](.6,3.2)--(4.8,4)node[midway,above,black]{$\ve u$};
+\pg{(O)}{O}{below}\pg{(P)}{O'}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Propriétés de la translation}
+\begin{propriete}[Propriété fondamentale]
+Si une translation transforme $M$ en $M'$ et $N$ en $N'$, alors $\ve{MM'}=\ve{NN'}$ \quad et \quad $\ve{MN}=\ve{M'N'}$.
+\end{propriete}
+\begin{propriete}[Ce qu'une translation conserve]
+Une translation conserve :
+\begin{itemize}[label=--,itemsep=2pt]
+\item l'\textbf{alignement} : les images de trois points alignés sont trois points alignés ;
+\item les \textbf{distances} : si $M$ et $N$ ont pour images $M'$ et $N'$, alors $M'N'=MN$ ;
+\item les \textbf{angles} : l'image d'un angle est un angle de même mesure ;
+\item le \textbf{parallélisme} et la \textbf{perpendicularité} : si $(d)\pa(d')$, leurs images sont parallèles ; si $(d)\perp(d')$, leurs images sont perpendiculaires ;
+\item le \textbf{milieu} : l'image du milieu d'un segment est le milieu de l'image de ce segment ;
+\item les \textbf{aires}.
+\end{itemize}
+De plus, une droite et son image sont \textbf{parallèles}.
+\end{propriete}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|m{5.6cm}|m{9.6cm}|}\hline
+\textbf{Pour justifier\ldots} & \textbf{on peut utiliser la propriété\ldots}\\\hline
+l'alignement de trois points & Les images de trois points alignés sont alignées.\\\hline
+une égalité de distances & Une translation conserve les distances.\\\hline
+une égalité d'angles & Une translation conserve la mesure des angles.\\\hline
+le parallélisme de deux droites & Une droite et son image par une translation sont parallèles.\\\hline
+la perpendicularité de deux droites & Les images de deux droites perpendiculaires sont perpendiculaires.\\\hline
+l'égalité de deux vecteurs & Si $M$ et $N$ ont pour images $M'$ et $N'$, alors $\ve{MN}=\ve{M'N'}$.\\\hline
+\end{tabular}
+\end{center}
+
+\begin{application}
+$ABC$ est un triangle rectangle en $A$ tel que $AB=3$ cm, $AC=4$ cm et $\widehat{ABC}=53^\circ$. $A'$, $B'$ et $C'$ sont les images de $A$, $B$ et $C$ par une translation. Répondre en citant la propriété utilisée.
+\begin{enumerate}
+\item Donner la longueur $A'B'$ et la mesure de l'angle $\widehat{A'B'C'}$.
+\item Que peut-on dire des droites $(BC)$ et $(B'C')$ ? des droites $(A'B')$ et $(A'C')$ ?
+\item Citer trois vecteurs égaux à $\ve{AA'}$ ou à $\ve{BC}$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Une translation conserve les distances : $A'B'=AB=3$ cm. Elle conserve la mesure des angles : $\widehat{A'B'C'}=\widehat{ABC}=53^\circ$.
+\item $(B'C')$ est l'image de $(BC)$. Une droite et son image sont parallèles, donc $(BC)\pa(B'C')$.
+
+$(AB)\perp(AC)$ et une translation conserve la perpendicularité, donc $(A'B')\perp(A'C')$.
+\item Par exemple $\ve{BB'}$ et $\ve{CC'}$, égaux à $\ve{AA'}$, et $\ve{B'C'}$, égal à $\ve{BC}$.
+\end{enumerate}
+\end{correction}
+
+\begin{application}[Alignement et milieu]
+$ABCD$ est un parallélogramme et $M$ est le milieu de $[AB]$. $M'$ est l'image de $M$ par la translation qui transforme $A$ en $D$.
+\begin{enumerate}
+\item Quelle est l'image de $B$ par cette translation ?
+\item Démontrer que les points $D$, $M'$ et $C$ sont alignés, puis que $M'$ est le milieu de $[DC]$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $ADCB$ est un parallélogramme, donc la translation qui transforme $A$ en $D$ transforme $B$ en $C$.
+
+\textbf{2)} \raiso{$A$, $M$ et $B$ sont alignés, et ils ont pour images $D$, $M'$ et $C$.}{une translation conserve l'alignement.}{$D$, $M'$ et $C$ sont alignés.}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.82]
+\coordinate(A)at(0,0);\coordinate(B)at(4.4,0);\coordinate(D)at(1.2,2.4);\coordinate(C)at(5.6,2.4);\coordinate(M)at(2.2,0);\coordinate(N)at(3.4,2.4);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw[vec](A)--(D);\draw[vec,dashed](M)--(N);\draw[vec](B)--(C);
+\mq{A}{M}{|}\mq{M}{B}{|}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(M)}{M}{below}\pg{(N)}{M'}{above}
+\end{tikzpicture}
+\end{minipage}
+
+De plus, $M$ est le milieu de $[AB]$, dont l'image est $[DC]$. Une translation conserve le milieu, donc $M'$ est le milieu de $[DC]$.
+\end{correction}
+
+%====================================================
+\section{Utiliser l'égalité de deux vecteurs}
+\begin{activite}{traduire une égalité de vecteurs}
+\begin{enumerate}
+\item Placer trois points $A$, $B$ et $D$ non alignés, puis construire $C$ tel que $\ve{DC}=\ve{AB}$. Quelle est la nature de $ABCD$ ?
+\item Placer deux points $E$ et $I$, puis construire $F$ tel que $\ve{IF}=\ve{EI}$. Que représente $I$ pour le segment $[EF]$ ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $[AB]$ et $[DC]$ sont parallèles, de même longueur et de même sens : $ABCD$ est un parallélogramme.
+\item $E$, $I$ et $F$ sont alignés, dans cet ordre, et $EI=IF$ : $I$ est le milieu de $[EF]$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Conséquences de l'égalité de deux vecteurs]
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|m{5.4cm}|m{8.6cm}|}\hline
+Si $\ve{AB}=\ve{DC}$, alors & $AB=DC$ \ et \ $(AB)\pa(DC)$ (ou droites confondues)\\\hline
+$\ve{AB}=\ve{DC}$ équivaut à & $ABCD$ est un \textbf{parallélogramme} ($A$, $B$ et $D$ non alignés)\\\hline
+$\ve{AI}=\ve{IB}$ équivaut à & $I$ est le \textbf{milieu} de $[AB]$ (avec $A\neq B$)\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\attention $AB=DC$ est une égalité de \textbf{longueurs} : elle ne suffit pas pour écrire $\ve{AB}=\ve{DC}$.
+
+\begin{application}[Parallélogramme]
+$ABCD$ et $ABEF$ sont deux parallélogrammes, avec $C$, $D$, $E$ et $F$ non alignés.
+\begin{enumerate}
+\item Démontrer que $\ve{DC}=\ve{FE}$.
+\item En déduire la nature du quadrilatère $DCEF$. Que peut-on dire des droites $(DF)$ et $(CE)$ ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $ABCD$ est un parallélogramme, donc $\ve{AB}=\ve{DC}$. $ABEF$ est un parallélogramme, donc $\ve{AB}=\ve{FE}$.
+
+Les vecteurs $\ve{DC}$ et $\ve{FE}$ sont égaux au même vecteur $\ve{AB}$, donc $\ve{DC}=\ve{FE}$.
+
+\textbf{2)} $\ve{DC}=\ve{FE}$, donc $DCEF$ est un parallélogramme. Ses côtés opposés sont parallèles : $(DF)\pa(CE)$.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(0,0);\coordinate(B)at(3.4,0);\coordinate(D)at(-.7,2);\coordinate(C)at(2.7,2);\coordinate(F)at(1.4,-1.6);\coordinate(E)at(4.8,-1.6);
+\draw[thick](A)--(D)(B)--(C)(A)--(F)(B)--(E);\draw[vec](A)--(B);\draw[vec](D)--(C);\draw[vec](F)--(E);\draw[vertc,dashed,thick](D)--(F)(C)--(E);
+\pg{(A)}{A}{left}\pg{(B)}{B}{right}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(E)}{E}{below}\pg{(F)}{F}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Milieu]
+$ABCD$ est un parallélogramme. $E$ est l'image de $C$ par la translation de vecteur $\ve{AB}$. Démontrer que $C$ est le milieu de $[DE]$.
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}
+\raiso{$ABCD$ est un parallélogramme, donc $\ve{AB}=\ve{DC}$. $E$ est l'image de $C$ par la translation de vecteur $\ve{AB}$, donc $\ve{AB}=\ve{CE}$. Ainsi $\ve{DC}=\ve{CE}$.}{si $\ve{DC}=\ve{CE}$, alors $C$ est le milieu de $[DE]$.}{$C$ est le milieu de $[DE]$.}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.74]
+\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(D)at(.8,2);\coordinate(C)at(3.8,2);\coordinate(E)at(6.8,2);
+\draw[thick](A)--(D)(B)--(C);\draw[vec](A)--(B);\draw[vec](D)--(C);\draw[vec](C)--(E);
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(E)}{E}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Droites parallèles]
+$ABC$ est un triangle. $D$ et $E$ sont les points tels que $\ve{AD}=\ve{BC}$ et $\ve{EA}=\ve{BC}$.
+\begin{enumerate}
+\item Démontrer que $A$ est le milieu de $[ED]$.
+\item Démontrer que $(ED)\pa(BC)$. On donne $BC=4$ cm ; calculer $ED$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $\ve{EA}=\ve{BC}$ et $\ve{AD}=\ve{BC}$, donc $\ve{EA}=\ve{AD}$. Par conséquent, $A$ est le milieu de $[ED]$.
+
+\textbf{2)} $\ve{AD}=\ve{BC}$, donc $(AD)\pa(BC)$. Le point $E$ est sur $(AD)$, donc $(ED)\pa(BC)$.
+
+L'égalité de vecteurs donne aussi $EA=AD=BC=4$ cm, donc $ED=2\times4=8$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.78]
+\coordinate(B)at(0,0);\coordinate(C)at(3.2,0);\coordinate(A)at(1.2,2);\coordinate(D)at(4.4,2);\coordinate(E)at(-2,2);
+\draw[thick](B)--(A)--(C);\draw[vec](B)--(C);\draw[vec](A)--(D);\draw[vec](E)--(A);
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(D)}{D}{above}\pg{(E)}{E}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Si $\ve{AB}=\ve{CD}$, alors $ABCD$ est un parallélogramme (points non alignés).
+\item L'image d'un cercle de rayon 3 cm par une translation est un cercle de rayon 3 cm.
+\item Si $AI=IB$, alors $\ve{AI}=\ve{IB}$.
+\item Une droite et son image par une translation sont parallèles.
+\item $\ve{AB}$ et $\ve{BA}$ sont égaux.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : c'est $ABDC$ qui est un parallélogramme.
+\item \textbf{Vrai} : une translation conserve le rayon.
+\item \textbf{Faux} : si $I$ n'est pas sur $[AB]$, les vecteurs n'ont pas la même direction (par exemple dans un triangle isocèle en $I$).
+\item \textbf{Vrai} : c'est une propriété de la translation.
+\item \textbf{Faux} : ils sont opposés, car leurs sens sont contraires.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : une démonstration}
+$ABC$ est un triangle et $I$ est le milieu de $[BC]$. $K$ est l'image de $I$ par la translation qui transforme $A$ en $I$.
+\begin{enumerate}
+\item Faire une figure et démontrer que $I$ est le milieu de $[AK]$.
+\item Démontrer que $ABKC$ est un parallélogramme.
+\item En déduire que $\ve{AB}=\ve{CK}$ et que $(AB)\pa(CK)$.
+\item $D$ est l'image de $C$ par la translation de vecteur $\ve{AB}$. Que peut-on dire des points $D$ et $K$ ?
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} La translation transforme $A$ en $I$ et $I$ en $K$, donc $\ve{AI}=\ve{IK}$ : $I$ est le milieu de $[AK]$.
+
+\textbf{2)} $I$ est le milieu de $[AK]$ et de $[BC]$. Les diagonales de $ABKC$ ont le même milieu : $ABKC$ est un parallélogramme.
+
+\textbf{3)} $ABKC$ est un parallélogramme, donc $\ve{AB}=\ve{CK}$. Il en résulte que $(AB)\pa(CK)$.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(1.2,2.6);\coordinate(B)at(0,0);\coordinate(C)at(4.6,.4);\coordinate(I)at($(B)!.5!(C)$);\coordinate(K)at($(A)!2!(I)$);
+\fill[vertc!12](A)--(B)--(K)--(C)--cycle;\draw[thick](A)--(B)--(C)--cycle;\draw[vertc,thick](B)--(K)--(C);\draw[vec](A)--(I);\draw[vec](I)--(K);
+\mq{B}{I}{|}\mq{I}{C}{|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{left}\pg{(C)}{C}{right}\pg{(I)}{I}{above right}\pg{(K)}{K}{below}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{4)} $D$ est l'image de $C$ par la translation de vecteur $\ve{AB}$, donc $\ve{CD}=\ve{AB}$. Or $\ve{CK}=\ve{AB}$. Un point a une seule image par une translation, donc $D=K$.
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Sur un plan quadrillé (1 carreau représente 1 m), un hangar démontable a la forme d'un rectangle $ABCD$ avec $AB=4$ m et $AD=3$ m. On le déplace sans le tourner : le point $A$ avance de 8 m vers la droite et de 6 m vers le haut, et arrive en $A'$.
+\begin{enumerate}
+\item Faire le plan. Construire l'image $A'B'C'D'$ du hangar. Quelle transformation a-t-on utilisée ?
+\item Sans mesurer, donner la nature, les dimensions et l'aire de $A'B'C'D'$. Justifier.
+\item Calculer la distance $AA'$ à l'aide du théorème de Pythagore.
+\item Pour le déplacement, on tend quatre câbles : $[AA']$, $[BB']$, $[CC']$ et $[DD']$. Le câble coûte 500 F le mètre. Calculer le prix des quatre câbles. Justifier.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.5\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} On a utilisé la translation qui transforme $A$ en $A'$.
+
+\textbf{2)} Une translation conserve les distances et la perpendicularité. $A'B'C'D'$ est donc un rectangle, avec $A'B'=4$ m et $A'D'=3$ m. Son aire est $4\times3=12$ m$^2$.
+
+\textbf{3)} Soit $H$ le point situé à 8 m à droite de $A$. Le triangle $AHA'$ est rectangle en $H$ :
+\[\begin{aligned}
+AA'^2&=AH^2+HA'^2\\
+&=64+36\\
+&=100
+\end{aligned}\]
+Donc $AA'=10$ m.
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\begin{tikzpicture}[scale=.56]
+\draw[grisc!35](0,0)grid(13,10);
+\filldraw[fill=grisc!20,thick](0,0)rectangle(4,3);\filldraw[fill=vertc!20,draw=vertc,very thick](8,6)rectangle(12,9);
+\draw[vec](0,0)--(8,6);\foreach\a/\b in{{(4,0)}/{(12,6)},{(4,3)}/{(12,9)},{(0,3)}/{(8,9)}}\draw[->,>=stealth,orangec,dashed]\a--\b;
+\draw[dashed,thick](4,0)--(8,0)--(8,6);
+\pg{(0,0)}{A}{below}\pg{(4,0)}{B}{below}\pg{(4,3)}{C}{below right}\pg{(0,3)}{D}{above}\pg{(8,0)}{H}{below}
+\pg{(8,6)}{A'}{below right}\pg{(12,6)}{B'}{below}\pg{(12,9)}{C'}{above}\pg{(8,9)}{D'}{above}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{4)} $B'$, $C'$ et $D'$ sont les images de $B$, $C$ et $D$ par la même translation, donc $\ve{AA'}=\ve{BB'}=\ve{CC'}=\ve{DD'}$. Les quatre câbles ont la même longueur : 10 m.
+
+$4\times10=40$ m et $40\times500=20\,000$. Les câbles coûtent $20\,000$ F.
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=4pt]
+\item \textbf{Translation de vecteur $\ve{AB}$ :} $M'$ est l'image de $M$ si $ABM'M$ est un parallélogramme, c'est-à-dire si $\ve{MM'}=\ve{AB}$.
+\item \textbf{Vecteurs égaux :} même direction, même sens, même longueur.
+\item $\ve{AB}=\ve{DC}$ : $ABCD$ est un parallélogramme (points non alignés), donc $AB=DC$ et $(AB)\pa(DC)$.
+\item $\ve{AI}=\ve{IB}$ : $I$ est le milieu de $[AB]$.
+\item Une translation \textbf{conserve} l'alignement, les distances, les angles, le parallélisme, la perpendicularité, le milieu et les aires. Une droite et son image sont parallèles.
+\end{itemize}
+\end{definition}
+\end{document}
