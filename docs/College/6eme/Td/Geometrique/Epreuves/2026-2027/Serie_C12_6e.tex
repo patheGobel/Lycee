@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C12 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C12 : Aires}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point du cours}&\textbf{Exercices}\\\hline
+1&Calculer l'aire des figures usuelles : carré, rectangle, triangle, trapèze, disque&2, 3, 4, 5, 9, 10\\\hline
+2&Calculer une dimension d'une figure connaissant son aire et éventuellement une autre dimension&6, 7, 10\\\hline
+3&Restituer la propriété sur les aires de figures superposables&1\\\hline
+4&Utiliser la propriété sur les aires de figures superposables&1, 8\\\hline
+\end{tabular}
+\end{center}
+
+\exo{La propriété\pnt{points 3, 4}}
+\begin{enumerate}
+\item Complète : « Si deux figures sont \ldots\ldots\ldots, alors elles ont la même \ldots\ldots\ldots »
+\item Une figure $\mathcal{F}$ a une aire de 27,5 cm². $\mathcal{F}'$ est sa symétrique par rapport à une droite. Quelle est l'aire de $\mathcal{F}'$ ? Justifie.
+\item Un carré de côté 6 cm et un rectangle de 9 cm sur 4 cm ont-ils la même aire ? Sont-ils superposables ?
+\end{enumerate}
+
+\exo{Carrés et rectangles\pnt{point 1}}
+Calcule l'aire :
+\begin{enumerate}
+\item d'un carré de côté 12 cm ;
+\item d'un rectangle de 15 cm sur 6,4 cm ;
+\item d'une porte rectangulaire de 2 m de haut et 80 cm de large (en m²).
+\end{enumerate}
+
+\exo{Triangles\pnt{point 1}}
+Calcule l'aire de chaque triangle (les longueurs sont en cm).
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+\begin{scope}\draw[dr,fill=vert!12] (0,0)--(5,0)--(1.8,3)--cycle;\draw[res] (1.8,0)--(1.8,3);\ad{1.8}{0}{0}\node[below] at (2.5,0){10};\node[right,orangec] at (1.8,1.1){6};\node at (2.5,-1.5){a)};\end{scope}
+\begin{scope}[xshift=8.6cm]\draw[dr,fill=vert!12] (0,0)--(4,0)--(0,3)--cycle;\ad{0}{0}{0}\node[below] at (2,0){8};\node[left] at (0,1.5){6};\node[above right] at (2,1.5){10};\node at (2,-1.5){b)};\end{scope}
+\begin{scope}[xshift=17.6cm]\draw[dr,fill=vert!12] (1.5,0)--(4.5,0)--(0,3)--cycle;\draw[dr,dashed] (0,0)--(1.5,0);\draw[res] (0,0)--(0,3);\ad{0}{0}{0}\node[below] at (3,0){7};\node[left,orangec] at (0,1.5){5};\node at (2.4,-1.5){c)};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Trapèzes\pnt{point 1}}
+\begin{enumerate}
+\item Calcule l'aire d'un trapèze de bases 13 cm et 7 cm et de hauteur 6 cm.
+\item Calcule l'aire d'un trapèze de grande base 8,5 cm, de petite base 3,5 cm et de hauteur 5 cm.
+\end{enumerate}
+
+\exo{Disques\pnt{point 1}}
+Prends $\pi\approx3,14$. Calcule une valeur approchée de l'aire :
+\begin{enumerate}
+\item d'un disque de rayon 8 cm ;
+\item d'un disque de diamètre 20 cm ;
+\item d'un quart de disque de rayon 6 cm.
+\end{enumerate}
+
+\exo{Retrouver une dimension\pnt{point 2}}
+\begin{enumerate}
+\item Un rectangle a une aire de 84 cm² et une longueur de 12 cm. Calcule sa largeur.
+\item Un carré a une aire de 81 cm². Calcule son côté.
+\item Un triangle a une aire de 45 cm² et une base de 10 cm. Calcule la hauteur correspondante.
+\item Un triangle a une aire de 14 cm² et une hauteur de 3,5 cm. Calcule la base correspondante.
+\end{enumerate}
+
+\exo{Trapèze et disque : dimension inconnue\pnt{point 2}}
+\begin{enumerate}
+\item Un trapèze a une aire de 52 cm² et des bases de 9 cm et 4 cm. Calcule sa hauteur.
+\item Un trapèze a une aire de 66 cm², une hauteur de 6 cm et une petite base de 8 cm. Calcule sa grande base.
+\item Un disque a une aire de 50,24 cm². Calcule son rayon (prends $\pi\approx3,14$).
+\end{enumerate}
+
+\exo{Le carré découpé\pnt{point 4}}
+\noindent\begin{minipage}{.6\linewidth}
+Un carré de côté 8 cm est découpé en 8 triangles superposables.
+\begin{enumerate}
+\item Calcule l'aire du carré.
+\item Calcule l'aire d'un petit triangle. Justifie.
+\item Calcule l'aire de la partie coloriée.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\fill[vert!30] (0,0)--(2,0)--(2,2)--(0,2)--cycle;\fill[vert!30] (2,2)--(4,4)--(2,4)--cycle;
+\draw[dr] (0,0) rectangle (4,4) (0,2)--(4,2) (2,0)--(2,4) (0,0)--(4,4) (0,4)--(4,0);\node[below] at (2,0){8 cm};
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Une figure composée\pnt{point 1}}
+\noindent\begin{minipage}{.58\linewidth}
+Une plaque est formée d'un rectangle de 9 cm sur 4 cm surmonté d'un triangle de même base. La hauteur totale de la plaque est 7 cm. On perce un trou rond de 1 cm de rayon dans le rectangle.
+
+Calcule l'aire de la plaque percée (prends $\pi\approx3,14$).
+\end{minipage}\hfill
+\begin{minipage}{0.39\linewidth}\centering
+\begin{tikzpicture}[scale=.45]
+\draw[dr,fill=vert!15] (0,0)--(9,0)--(9,4)--(5,7)--(0,4)--cycle;\draw[dr,dashed] (0,4)--(9,4);\draw[dr,fill=white] (3,2) circle(1);\node[below] at (4.5,0){9 cm};\node[right] at (9,2){4 cm};\draw[<->] (-.6,0)--(-.6,7);\node[left] at (-.6,3.5){7 cm};
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Le jardin maraîcher\pnt{points 1, 2}}
+Un jardin rectangulaire a une aire de 1\,200 m² et une largeur de 25 m.
+\begin{enumerate}
+\item Calcule sa longueur, puis son périmètre.
+\item On cultive des oignons sur une partie triangulaire de base 30 m et de hauteur 18 m. Quelle est l'aire de cette partie ?
+\item Quelle aire reste-t-il pour les autres cultures ?
+\end{enumerate}
+
+\end{document}

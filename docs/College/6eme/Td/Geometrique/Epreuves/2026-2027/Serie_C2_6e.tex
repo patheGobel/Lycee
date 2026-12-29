@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C2 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C2 : Introduction à la géométrie}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point du cours}&\textbf{Exercices}\\\hline
+1&Reconnaître un pavé droit, un cube, un cylindre, une sphère ; décrire une sphère&1\\\hline
+2&Nommer, noter et tracer : droite, demi-droite, segment, ligne polygonale, polygone&2, 3, 4, 5\\\hline
+3&Reconnaître des demi-droites opposées&3\\\hline
+4&Points alignés, droites sécantes&3, 4, 10\\\hline
+5&Mesurer un segment, tracer un segment de longueur donnée&6\\\hline
+6&Comparer des longueurs au compas, coder des segments de même longueur&7\\\hline
+7&Reconnaître, marquer et justifier le milieu d'un segment&8\\\hline
+8&Mesurer et calculer le périmètre d'un polygone&9\\\hline
+9&Restituer et utiliser l'inégalité triangulaire&10\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Les objets autour de nous\pnt{point 1}}
+\begin{enumerate}
+\item À quel solide te fait penser chacun de ces objets : \quad a)~un dé à jouer ; \quad b)~une boîte de lait concentré ; \quad c)~un ballon ; \quad d)~une brique ; \quad e)~un tuyau bien droit ?
+\item Une sphère de centre $O$ a un diamètre de 24 cm. Quel est son rayon ?
+\item On sait que $OA=12$ cm et $OB=10$ cm. Le point $A$ est-il sur cette sphère ? Et le point $B$ ?
+\end{enumerate}
+
+\exo{Traduire des notations\pnt{point 2}}
+\begin{enumerate}
+\item Écris en français ce que désigne chaque notation : \quad a)~$(MN)$ ; \quad b)~$[MN]$ ; \quad c)~$[MN)$ ; \quad d)~$MN$.
+\item Écris avec les bonnes notations : \quad a)~la demi-droite d'origine $R$ passant par $S$ ; \quad b)~le segment d'extrémités $R$ et $S$ ; \quad c)~le point $T$ est sur la droite passant par $R$ et $S$ ; \quad d)~le point $U$ n'est pas sur le segment d'extrémités $R$ et $S$.
+\end{enumerate}
+
+\exo{Lire une figure\pnt{points 2, 3, 4}}
+\noindent\begin{minipage}{.52\linewidth}
+\begin{enumerate}
+\item Quels sont les quatre points alignés de la figure ?
+\item Nomme deux demi-droites opposées d'origine $B$.
+\item Les demi-droites $[CA)$ et $[CB)$ sont-elles opposées ? Pourquoi ?
+\item Quel est le point d'intersection des droites sécantes $(AD)$ et $(EB)$ ?
+\item Réponds par vrai ou faux : \ $C\in[AD]$ ; \ $D\in[BC]$ ; \ $D\in[BC)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr] (-.6,0)--(6.6,0) (.86,2.28)--(2.76,-1.52);
+\px{0}{0}{A}{below}\px{2}{0}{B}{below left}\px{4}{0}{C}{below}\px{6}{0}{D}{below}\px{1.1}{1.8}{E}{left}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Suivre un programme de tracé\pnt{points 2, 4}}
+\begin{enumerate}
+\item Marque trois points $R$, $S$ et $T$ non alignés.
+\item Trace la droite $(RS)$, le segment $[ST]$ et la demi-droite $[TR)$.
+\item Marque un point $U$ sur le segment $[ST]$, puis trace la droite $(RU)$.
+\item Quels points sont alignés ? Quel est le point d'intersection de $(RU)$ et de $(ST)$ ?
+\end{enumerate}
+
+\exo{Polygone ou pas ?\pnt{point 2}}
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\begin{scope}\draw[dr] (0,0)--(1,2)--(2.2,.6)--(3.2,2);\node at (1.6,-.7){figure 1};\end{scope}
+\begin{scope}[xshift=5.2cm]\draw[dr] (0,.6)--(1,2.1)--(2.7,1.9)--(3.2,.5)--(1.4,-.1)--cycle;\nm{0,.6}{A}{left}\nm{1,2.1}{B}{above}\nm{2.7,1.9}{C}{above}\nm{3.2,.5}{D}{right}\nm{1.4,-.1}{E}{below left}\node at (2.4,-.7){figure 2};\end{scope}
+\begin{scope}[xshift=11cm]\draw[dr] (0,0)--(0,1.4) arc(180:0:1.4 and .7)--(2.8,0)--cycle;\node at (1.4,-.7){figure 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Quelle figure est un polygone ? Explique pour les deux autres.
+\item Nomme les sommets et les côtés de ce polygone.
+\end{enumerate}
+
+\exo{Tracer et calculer des longueurs\pnt{point 5}}
+\begin{enumerate}
+\item Trace un segment $[AB]$ de longueur 6,5 cm.
+\item Place le point $C$ sur $[AB]$ tel que $AC=2,8$ cm. Calcule $CB$, puis vérifie avec la règle graduée.
+\item Place le point $D$ sur la demi-droite $[AB)$ tel que $AD=9$ cm. Calcule $BD$.
+\end{enumerate}
+
+\exo{Le compas et le codage\pnt{point 6}}
+\noindent\begin{minipage}{.52\linewidth}
+\begin{enumerate}
+\item Explique comment comparer deux segments avec le compas, sans règle graduée.
+\item D'après le codage de la figure, quelles longueurs sont égales ?
+\item Trace un segment $[MN]$, puis une demi-droite $[Px)$. Avec le compas, place $Q$ sur $[Px)$ tel que $PQ=MN$. Code la figure.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,code1] (0,0)--(2.4,1);\draw[dr,code2] (2.4,1)--(5,.4);\draw[dr,code1] (5,.4)--(3.2,-1.5);\draw[dr,code2] (3.2,-1.5)--(.6,-1.6);\draw[dr] (.6,-1.6)--(0,0);
+\nm{0,0}{A}{left}\nm{2.4,1}{B}{above}\nm{5,.4}{C}{right}\nm{3.2,-1.5}{D}{below}\nm{.6,-1.6}{E}{below}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Milieu ou pas ?\pnt{point 7}}
+\begin{enumerate}
+\item $I$ est le milieu d'un segment $[EF]$ de 9 cm. Calcule $EI$. Fais la figure et code-la.
+\item $KL=3$ cm, $LM=3$ cm et les points $K$, $L$ et $M$ ne sont pas alignés. $L$ est-il le milieu de $[KM]$ ? Justifie.
+\item Les points $P$, $Q$ et $R$ sont alignés dans cet ordre, avec $PR=10$ cm et $PQ=5$ cm. $Q$ est-il le milieu de $[PR]$ ? Justifie.
+\end{enumerate}
+
+\exo{Périmètres\pnt{point 8}}
+\begin{enumerate}
+\item Calcule le périmètre d'un polygone dont les côtés mesurent 3,5 cm, 4 cm, 2,8 cm, 5,2 cm et 3,5 cm.
+\item Un triangle a trois côtés de 4,6 cm. Calcule son périmètre.
+\item Un terrain rectangulaire mesure 45 m de long et 30 m de large. On l'entoure de 3 rangées de fil de fer. Quelle longueur de fil faut-il ?
+\end{enumerate}
+
+\exo{L'inégalité triangulaire\pnt{points 4, 9}}
+\begin{enumerate}
+\item Complète avec $=$ ou $<$ : \quad a)~si $M$ est sur le segment $[AB]$, alors $AB\ldots AM+MB$ ; \quad b)~si $M$ n'est pas sur le segment $[AB]$, alors $AB\ldots AM+MB$.
+\item Peut-on construire un triangle dont les côtés mesurent : \quad a)~6 cm, 4 cm et 9 cm ? \quad b)~10 cm, 4 cm et 5 cm ? \quad c)~3 cm, 8 cm et 5 cm ? Justifie.
+\item $D$, $E$ et $F$ sont trois points tels que $DE=7$ cm, $EF=4$ cm et $DF=11$ cm. Que peut-on dire de ces points ?
+\end{enumerate}
+
+\end{document}

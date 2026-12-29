@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C16 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C16 : Géométrie dans l'espace}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point du cours}&\textbf{Exercices}\\\hline
+1&Définition de droites perpendiculaires dans l'espace&1\\\hline
+2&Représentations planes d'un parallélépipède rectangle&1, 2\\\hline
+3&Reconnaître le patron d'un parallélépipède rectangle&3\\\hline
+4&Construire le patron d'un parallélépipède rectangle&4\\\hline
+5&Aire latérale ou totale d'un pavé droit, d'un cube&4, 5\\\hline
+6&Restituer les formules du volume d'un pavé droit&6\\\hline
+7&Utiliser les formules du volume d'un pavé droit&6, 10\\\hline
+8&Aire latérale ou totale d'un cylindre droit&7\\\hline
+9&Restituer la formule du volume d'un cylindre droit&8\\\hline
+10&Utiliser la formule du volume d'un cylindre droit&8, 10\\\hline
+11&Aire d'une sphère&9\\\hline
+12&Restituer la formule du volume d'une sphère&9\\\hline
+13&Utiliser la formule du volume d'une sphère&9\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Droites perpendiculaires dans l'espace\pnt{points 1, 2}}
+\noindent\begin{minipage}{.58\linewidth}
+$ABCDEFGH$ est un pavé droit.
+\begin{enumerate}
+\item Restitue la définition de deux droites perpendiculaires dans l'espace.
+\item Nomme les deux arêtes qui partent de $F$ et qui sont perpendiculaires à $[FB]$.
+\item Les droites $(AD)$ et $(DC)$ sont-elles perpendiculaires ? Et les droites $(EH)$ et $(AB)$ ? Justifie.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.39\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\pave{3.6}{2}{1.2}{.9}\nm{A}{A}{below left}\nm{B}{B}{below right}\nm{C}{C}{right}\nm{D}{D}{above right=-1pt}\nm{E}{E}{left}\nm{F}{F}{below right=-1pt}\nm{G}{G}{above right}\nm{H}{H}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Compléter une perspective\pnt{point 2}}
+\noindent\begin{minipage}{.6\linewidth}
+On a commencé la représentation d'un pavé droit en perspective cavalière.
+\begin{enumerate}
+\item Reproduis et complète le dessin. Trace les arêtes cachées en pointillés.
+\item Combien d'arêtes sont cachées ?
+\item Représente ensuite un cube d'arête 3 cm en perspective cavalière.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]\draw[dr] (0,0) rectangle (3.6,2) (3.6,0)--(4.8,.9) (0,2)--(1.2,2.9);\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Reconnaître un patron\pnt{point 3}}
+Lesquels de ces dessins sont des patrons d'un pavé droit ? Explique pour les autres.
+\begin{center}
+\begin{tikzpicture}[scale=.42]
+\begin{scope}\draw[dr] (0,0) rectangle (3,1) rectangle (4.5,0) rectangle (7.5,1) rectangle (9,0) (4.5,1) rectangle (7.5,2.5) (0,0) rectangle (3,-1.5);\node at (4.5,-2.7){a)};\end{scope}
+\begin{scope}[xshift=11.6cm]\draw[dr] (0,0) rectangle (3,1) rectangle (4.5,0) rectangle (7.5,1) rectangle (9,0) (0,1) rectangle (3,3.5) (0,0) rectangle (3,-2.5);\node at (4.5,-3.4){b)};\end{scope}
+\begin{scope}[xshift=23.2cm]\draw[dr] (0,0) rectangle (3,1) rectangle (6,0) rectangle (7.5,1) rectangle (9,0) (0,1) rectangle (3,2.5) (0,0) rectangle (3,-1.5);\node at (4.5,-2.7){c)};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Construire un patron\pnt{points 4, 5}}
+Un pavé droit a pour longueur 5 cm, pour largeur 2 cm et pour hauteur 3 cm.
+\begin{enumerate}
+\item Construis un patron de ce pavé.
+\item Calcule son aire latérale, puis son aire totale.
+\end{enumerate}
+
+\exo{Aires d'un pavé et d'un cube\pnt{point 5}}
+\begin{enumerate}
+\item Calcule l'aire latérale et l'aire totale d'un pavé droit de 10 cm sur 6 cm sur 4 cm (hauteur : 4 cm).
+\item Calcule l'aire latérale et l'aire totale d'un cube d'arête 5 cm.
+\item Un cube a une aire totale de 24 cm². Quelle est l'aire d'une face ? Quelle est son arête ?
+\end{enumerate}
+
+\exo{Volume d'un pavé et d'un cube\pnt{points 6, 7}}
+\begin{enumerate}
+\item Écris la formule du volume d'un pavé droit, puis celle du volume d'un cube.
+\item Calcule le volume d'un pavé droit de 7 cm sur 5 cm sur 2 cm.
+\item Calcule le volume d'un cube d'arête 10 cm. Combien de litres d'eau peut-il contenir ?
+\item Un pavé droit a un volume de 144 cm³. Sa longueur est 8 cm et sa largeur est 6 cm. Calcule sa hauteur.
+\end{enumerate}
+
+\exo{Aires d'un cylindre\pnt{point 8}}
+Un cylindre droit a un rayon de 4 cm et une hauteur de 10 cm. Prends $\pi\approx3,14$.
+\begin{enumerate}
+\item On déplie sa surface latérale. Quelles sont les dimensions du rectangle obtenu ?
+\item Calcule son aire latérale, puis son aire totale.
+\end{enumerate}
+
+\exo{Volume d'un cylindre\pnt{points 9, 10}}
+Prends $\pi\approx3,14$.
+\begin{enumerate}
+\item Écris la formule du volume d'un cylindre droit de rayon $r$ et de hauteur $h$.
+\item Un seau cylindrique a un diamètre de 20 cm et une hauteur de 25 cm. Calcule son volume en cm³, puis en litres.
+\item Un cylindre a un volume de 942 cm³ et un rayon de 5 cm. Calcule sa hauteur.
+\end{enumerate}
+
+\exo{Sphères\pnt{points 11, 12, 13}}
+Prends $\pi\approx3,14$.
+\begin{enumerate}
+\item Écris la formule de l'aire d'une sphère de rayon $r$, puis celle de son volume.
+\item Calcule l'aire et le volume d'une sphère de rayon 12 cm.
+\item Calcule l'aire et le volume d'une balle de diamètre 6 cm.
+\end{enumerate}
+
+\exo{La citerne du village\pnt{points 7, 10}}
+Une citerne cylindrique a un diamètre de 2 m et une hauteur de 3 m. Prends $\pi\approx3,14$.
+\begin{enumerate}
+\item Calcule son volume en m³, puis en litres.
+\item Une famille utilise 157 L d'eau par jour. Pendant combien de jours la citerne pleine suffit-elle ?
+\item On remplace la citerne par un bassin en forme de pavé droit de 2,5 m sur 2 m sur 1,8 m. Contient-il plus d'eau que la citerne ?
+\end{enumerate}
+
+\end{document}

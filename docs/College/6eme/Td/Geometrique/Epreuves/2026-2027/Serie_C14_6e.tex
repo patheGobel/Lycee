@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C14 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C14 : Polygones}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point du cours}&\textbf{Exercices}\\\hline
+1&Identifier les sommets, les côtés, les angles d'un triangle&1\\\hline
+2&Construire un triangle connaissant ses trois côtés&2\\\hline
+3&Construire un triangle connaissant deux côtés et l'angle compris entre eux&2\\\hline
+4&Construire un triangle connaissant un côté et ses deux angles adjacents&2\\\hline
+5&Reconnaître une hauteur, une médiane, une bissectrice, une médiatrice&3\\\hline
+6&Construire une hauteur à la règle et à l'équerre&4\\\hline
+7&Construire une médiatrice à la règle et à l'équerre&4\\\hline
+8&Construire une hauteur à la règle et au compas&4\\\hline
+9&Construire une médiatrice à la règle et au compas&4\\\hline
+10&Construire une médiane&5\\\hline
+11&Construire une bissectrice&5\\\hline
+12&Construire un triangle isocèle&6\\\hline
+13&Construire un triangle équilatéral&6\\\hline
+14&Axe de symétrie d'un triangle isocèle&6\\\hline
+15&Axes de symétrie d'un triangle équilatéral&6\\\hline
+16&Vocabulaire et configuration des quadrilatères&7\\\hline
+17&Construire un parallélogramme à la règle et à l'équerre&8\\\hline
+18&Construire un trapèze à la règle et à l'équerre&8\\\hline
+19&Construire un rectangle&9\\\hline
+20&Construire un losange&10\\\hline
+21&Construire un carré&10\\\hline
+22&Axes de symétrie d'un rectangle&9\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Le vocabulaire du triangle\pnt{point 1}}
+$MNP$ est un triangle.
+\begin{enumerate}
+\item Nomme ses sommets, ses côtés et ses angles.
+\item Quel est le côté opposé au sommet $N$ ? Quel est le sommet opposé au côté $[MN]$ ?
+\item Quels sont les angles adjacents au côté $[NP]$ ?
+\end{enumerate}
+
+\exo{Trois triangles à construire\pnt{points 2, 3, 4}}
+\begin{enumerate}
+\item Construis un triangle $ABC$ tel que $AB=4,5$ cm, $BC=7$ cm et $AC=6$ cm. Calcule son périmètre.
+\item Construis un triangle $DEF$ tel que $DE=5,5$ cm, $DF=4$ cm et $\an{EDF}=65°$.
+\item Construis un triangle $GHI$ tel que $GH=6$ cm, $\an{HGI}=45°$ et $\an{GHI}=75°$. Mesure $\an{GIH}$.
+\end{enumerate}
+
+\exo{Reconnaître les droites d'un triangle\pnt{point 5}}
+Dans chaque triangle $ABC$, donne le nom exact de la ligne $(d)$ ou $[Ax)$. Justifie avec le codage.
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\begin{scope}\draw[dr] (5,0)--(1.4,3)--(0,0);\draw[dr,code1] (0,0)--(2.5,0);\draw[dr,code1] (2.5,0)--(5,0);\draw[res] (2.5,-.7)--(2.5,3.4) node[above]{$(d)$};\ad{2.5}{0}{0}\nm{0,0}{B}{below left}\nm{5,0}{C}{below right}\nm{1.4,3}{A}{above left}\node at (2.5,-1.5){a)};\end{scope}
+\begin{scope}[xshift=6.7cm]\draw[dr] (0,0)--(5,0)--(1.4,3)--cycle;\draw[res] (1.4,-.7)--(1.4,3.7) node[above]{$(d)$};\ad{1.4}{0}{0}\nm{0,0}{B}{below left}\nm{5,0}{C}{below right}\nm{1.35,3.2}{A}{left}\node at (2.5,-1.5){b)};\end{scope}
+\begin{scope}[xshift=13.4cm]\draw[dr] (0,0)--(5,0)--(1.4,3)--cycle;\draw[res] (1.4,3)--($(1.4,3)!1.25!(2.07,0)$) node[right]{$x$};\begin{scope}[shift={(1.4,3)}]\draw[bleu,thick] (244.98:.75) arc(244.98:320.19:.75) (263.8:.63)--(263.8:.87) (301.4:.63)--(301.4:.87);\end{scope}\nm{0,0}{B}{below left}\nm{5,0}{C}{below right}\nm{1.4,3}{A}{above}\node at (2.5,-1.5){c)};\end{scope}
+\begin{scope}[xshift=20.1cm]\draw[dr] (5,0)--(1.4,3)--(0,0);\draw[dr,code1] (0,0)--(2.5,0);\draw[dr,code1] (2.5,0)--(5,0);\draw[res] ($(1.4,3)!1.22!(2.5,0)$)--($(1.4,3)!-.2!(2.5,0)$) node[above]{$(d)$};\nm{0,0}{B}{below left}\nm{5,0}{C}{below right}\nm{1.5,3}{A}{right}\node at (2.5,-1.5){d)};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{À l'équerre et au compas\pnt{points 6, 7, 8, 9}}
+Construis un triangle $ABC$ tel que $BC=6$ cm, $AB=5$ cm et $AC=6,5$ cm. Construis ensuite :
+\begin{enumerate}
+\item à la règle et à l'équerre, la hauteur issue de $A$ ;
+\item à la règle graduée et à l'équerre, la médiatrice de $[BC]$ ;
+\item à la règle et au compas, la hauteur issue de $B$ ;
+\item à la règle et au compas, la médiatrice de $[AC]$.
+\end{enumerate}
+Que remarques-tu pour les droites des questions 1 et 2 ? Et pour celles des questions 3 et 4 ?
+
+\exo{Médiane et bissectrice\pnt{points 10, 11}}
+Construis un triangle $RST$ tel que $ST=7$ cm, $RS=5$ cm et $\an{RST}=70°$. Construis la médiane issue de $R$, puis la bissectrice de l'angle $\an{RST}$. Quelle est la mesure des deux angles formés par la bissectrice ?
+
+\exo{Triangle isocèle, triangle équilatéral\pnt{points 12, 13, 14, 15}}
+\begin{enumerate}
+\item Construis à la règle et au compas un triangle $EFG$ isocèle en $E$ tel que $FG=4$ cm et $EF=5,5$ cm. Donne la longueur $EG$, puis calcule le périmètre. Construis son axe de symétrie.
+\item Un triangle équilatéral $HIJ$ a un périmètre de 13,5 cm. Calcule la longueur d'un côté, puis construis ce triangle et ses axes de symétrie.
+\end{enumerate}
+
+\exo{Qui suis-je ?\pnt{point 16}}
+Donne le nom le plus précis de chaque quadrilatère :
+\begin{enumerate}
+\item J'ai quatre côtés de même longueur, mais pas d'angle droit.
+\item J'ai seulement deux côtés parallèles et mes deux autres côtés ont la même longueur.
+\item Mes côtés opposés sont parallèles deux à deux, je n'ai pas d'angle droit et mes côtés consécutifs n'ont pas la même longueur.
+\item J'ai quatre angles droits et quatre côtés de même longueur.
+\item J'ai seulement deux côtés parallèles et un côté est perpendiculaire à mes bases.
+\item J'ai quatre angles droits et mes côtés consécutifs n'ont pas la même longueur.
+\end{enumerate}
+
+\needspace{5.5cm}
+
+\exo{Parallélogramme et trapèzes\pnt{points 17, 18}}
+\begin{enumerate}
+\item Construis, à la règle et à l'équerre, un parallélogramme $ABCD$ tel que $AB=5$ cm, $AD=3,5$ cm et $\an{BAD}=110°$. Donne les longueurs $BC$ et $CD$ sans mesurer.
+\item Construis un trapèze isocèle $EFGH$ de bases $EF=6$ cm et $GH=3$ cm, avec une distance de 3 cm entre les bases.
+\item Construis un trapèze $IJKL$, rectangle en $I$ et en $L$, de bases $IJ=5$ cm et $KL=3$ cm, avec $IL=2,5$ cm.
+\end{enumerate}
+
+\exo{Le rectangle et ses axes\pnt{points 19, 22}}
+\begin{enumerate}
+\item Construis un rectangle $MNPQ$ tel que $MN=6,5$ cm et $NP=4$ cm. Calcule son périmètre.
+\item Construis ses axes de symétrie. Combien y en a-t-il ?
+\item La droite $(MP)$ est-elle un axe de symétrie du rectangle ?
+\end{enumerate}
+
+\exo{Losange et carré\pnt{points 20, 21}}
+\begin{enumerate}
+\item Construis, à la règle et au compas, un losange $RSTU$ de côté 4,5 cm tel que $\an{SRU}=60°$. Trace $[SU]$ et mesure-le. Quelle est la nature du triangle $RSU$ ?
+\item Construis un carré $ABCD$ de côté 5 cm. Calcule son périmètre.
+\end{enumerate}
+
+\end{document}

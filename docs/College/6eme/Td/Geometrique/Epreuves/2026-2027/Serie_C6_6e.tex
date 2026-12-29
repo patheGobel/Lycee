@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C6 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C6 : Droites perpendiculaires et parallèles}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point du cours}&\textbf{Exercices}\\\hline
+1&Vérifier, reconnaître et coder des droites perpendiculaires ; notation $\perp$&1, 9\\\hline
+2&Construire une perpendiculaire (équerre ; compas)&2, 3\\\hline
+3&Définition de la médiatrice ; la reconnaître sur une figure codée&4, 10\\\hline
+4&Construire une médiatrice (règle graduée et équerre ; règle et compas)&5, 10\\\hline
+5&Vérifier que deux droites sont parallèles ; notation $\pp$&1, 6\\\hline
+6&Construire une parallèle (équerre ; compas)&6, 7\\\hline
+7&Restituer et utiliser les propriétés du parallélisme&8, 9\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Lire et écrire avec les notations\pnt{points 1, 5}}
+\noindent\begin{minipage}{.52\linewidth}
+\begin{enumerate}
+\item Écris avec les notations : \ a)~les droites $(AB)$ et $(CD)$ sont perpendiculaires ; \ b)~les droites $(d)$ et $(d')$ sont parallèles.
+\item D'après le codage de la figure, complète avec $\perp$ : \ $(d_1)\ldots(d_3)$ ; \ $(d_2)\ldots(d_3)$.
+\item Quel instrument utilise-t-on pour vérifier que deux droites sont perpendiculaires ? Explique.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr] (0,0)--(4.6,0) node[right]{$(d_1)$} (0,1.7)--(4.6,1.7) node[right]{$(d_2)$} (1.6,-.7)--(1.6,2.5) node[above]{$(d_3)$} (2.4,-.7)--(4.6,2.5) node[above]{$(d_4)$};\ad{1.6}{0}{0}\ad{1.6}{1.7}{0}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Des perpendiculaires à l'équerre\pnt{point 2}}
+\begin{enumerate}
+\item Trace une droite $(d)$. Marque un point $A$ sur $(d)$ et un point $B$ à 3 cm au-dessus de $(d)$.
+\item Avec la règle et l'équerre, construis la perpendiculaire à $(d)$ passant par $A$, puis la perpendiculaire à $(d)$ passant par $B$.
+\item Code la figure.
+\end{enumerate}
+
+\exo{Des perpendiculaires au compas\pnt{point 2}}
+Trace une droite $(d)$ et marque un point $C$ qui n'est pas sur $(d)$.
+\begin{enumerate}
+\item Construis, à la règle et au compas, la perpendiculaire à $(d)$ passant par $C$.
+\item Elle coupe $(d)$ en $H$. Marque un point $K$ sur $(d)$. Construis, à la règle et au compas, la perpendiculaire à $(d)$ passant par $K$.
+\end{enumerate}
+
+\exo{Reconnaître une médiatrice\pnt{point 3}}
+\begin{enumerate}
+\item Restitue la définition de la médiatrice d'un segment.
+\item Sur quelle figure la droite $(d)$ est-elle la médiatrice du segment $[AB]$ ? Explique pour les deux autres.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}\draw[dr] (0,0)--(4,0);\draw[res] (1.3,-.8)--(1.3,1.5) node[above]{$(d)$};\ad{1.3}{0}{0}\px{0}{0}{A}{below}\px{4}{0}{B}{below}\node at (2,-1.4){figure 1};\end{scope}
+\begin{scope}[xshift=6.2cm]\draw[dr,code2] (0,0)--(2,0);\draw[dr,code2] (2,0)--(4,0);\draw[res] (1.4,-.8)--(3.1,1.5) node[above]{$(d)$};\px{0}{0}{A}{below}\px{4}{0}{B}{below}\node at (2,-1.4){figure 2};\end{scope}
+\begin{scope}[xshift=12.4cm]\draw[dr,code2] (0,0)--(2,0);\draw[dr,code2] (2,0)--(4,0);\draw[res] (2,-.8)--(2,1.5) node[above]{$(d)$};\ad{2}{0}{0}\px{0}{0}{A}{below}\px{4}{0}{B}{below}\node at (2,-1.4){figure 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Construire des médiatrices\pnt{point 4}}
+\begin{enumerate}
+\item Trace un segment $[AB]$ de 6 cm. Construis sa médiatrice avec la règle graduée et l'équerre.
+\item Trace un segment $[CD]$ de 7 cm. Construis sa médiatrice avec la règle et le compas. Elle coupe $[CD]$ en $I$. Calcule $CI$, puis vérifie avec la règle graduée.
+\end{enumerate}
+
+\exo{Vérifier et construire des parallèles à l'équerre\pnt{points 5, 6}}
+Trace une droite $(d)$ et marque un point $A$ à 2 cm de $(d)$.
+\begin{enumerate}
+\item Construis, avec la règle et l'équerre, la droite $(d')$ parallèle à $(d)$ passant par $A$.
+\item Explique comment vérifier avec la règle et l'équerre que deux droites tracées sont parallèles.
+\item Écris avec une notation que $(d)$ et $(d')$ sont parallèles.
+\end{enumerate}
+
+\exo{Une parallèle au compas\pnt{point 6}}
+Trace une droite $(d)$. Marque deux points $B$ et $C$ sur $(d)$ tels que $BC=5$ cm, et un point $A$ qui n'est pas sur $(d)$. Construis, à la règle et au compas, la parallèle à $(d)$ passant par $A$.
+
+\exo{Les trois propriétés\pnt{point 7}}
+Complète :
+\begin{enumerate}
+\item Si $(d_1)\pp(d)$ et $(d_2)\pp(d)$, alors $(d_1)\ldots(d_2)$.
+\item Si $(d_1)\perp(d)$ et $(d_2)\perp(d)$, alors $(d_1)\ldots(d_2)$.
+\item Si $(d_1)\pp(d_2)$ et $(d)\perp(d_1)$, alors $(d)\ldots(d_2)$.
+\end{enumerate}
+
+\exo{Justifier\pnt{points 1, 7}}
+\noindent\begin{minipage}{.58\linewidth}
+Sur la figure, $(AB)\pp(DC)$ et les angles droits sont codés.
+\begin{enumerate}
+\item Justifie que les droites $(AD)$ et $(BC)$ sont parallèles.
+\item Justifie que la droite $(AD)$ est perpendiculaire à la droite $(DC)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.39\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr] (-.6,0)--(4.6,0) (-.6,2)--(4.6,2) (0,-.6)--(0,2.6) (3.8,-.6)--(3.8,2.6);\ad{0}{0}{0}\ad{3.8}{0}{90}
+\nm{0,0}{A}{below left}\nm{3.8,0}{B}{below right}\nm{3.8,2}{C}{above right}\nm{0,2}{D}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Le puits du village\pnt{points 3, 4}}
+Deux cases sont représentées par les points $P$ et $Q$, avec $PQ=8$ cm. On veut creuser un puits $R$ sur la médiatrice de $[PQ]$, à 3 cm du segment $[PQ]$.
+\begin{enumerate}
+\item Fais la figure. Construis la médiatrice à la règle et au compas.
+\item Mesure $RP$ et $RQ$. Que remarques-tu ?
+\end{enumerate}
+
+\end{document}
