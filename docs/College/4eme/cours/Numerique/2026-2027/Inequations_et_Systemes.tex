@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+% --- Droites graduées : \axe{min}{max}, \sol{de}{à}, \plein{x}{nom} (inclus), \creux{x}{nom} (exclu)
+\newenvironment{droite}[1][.62]{\begin{tikzpicture}[x=#1cm,y=1cm,baseline=-3pt]}{\end{tikzpicture}}
+\newcommand{\axe}[2]{\draw[->](#1,0)--(#2,0);}
+\newcommand{\sol}[2]{\draw[vertc,line width=2.6pt](#1,0)--(#2,0);}
+\newcommand{\plein}[2]{\fill[orangec](#1,0)circle(2.6pt);\node[below=3pt]at(#1,0){\small$#2$};}
+\newcommand{\creux}[2]{\filldraw[draw=orangec,fill=white,line width=1pt](#1,0)circle(2.6pt);\node[below=3pt]at(#1,0){\small$#2$};}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 7}\\[4pt]
+{\LARGE\bfseries\color{vertc} Inéquations et systèmes de deux inéquations\\[4pt] à une inconnue}\\[6pt]
+{\classe{} \quad Durée : 8 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Comparaison des nombres rationnels ; compatibilité de l'inégalité avec l'addition et la multiplication ; équations à une inconnue ; droite graduée.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Notion d'inéquation & prépare 1 et 2 & 1 h\\
+II. Résolution d'une inéquation & prépare 3 & 2 h\\
+III. Notion de système de deux inéquations & 1 et 2 & 1 h 30\\
+IV. Résolution d'un système de deux inéquations & 3 & 1 h 30\\
+V. Résolution de problèmes & 4 & 1 h\\
+VI. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{8 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Notion d'inéquation}
+\begin{activite}{un budget à respecter}
+Ousmane dispose de 2\,000 F. Il achète un livre à 500 F et des cahiers à 300 F l'un. On note $x$ le nombre de cahiers.
+\begin{enumerate}
+\item Exprimer la dépense en fonction de $x$.
+\item Écrire l'inégalité qui traduit : « la dépense ne dépasse pas 2\,000 F ».
+\item Ousmane peut-il acheter 4 cahiers ? 5 cahiers ? 6 cahiers ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item La dépense est $300x+500$ (en francs).
+\item $300x+500\leqslant2\,000$.
+\item Pour $x=4$ : $300\times4+500=1\,700$ et $1\,700\leqslant2\,000$. Oui.
+
+Pour $x=5$ : $300\times5+500=2\,000$ et $2\,000\leqslant2\,000$. Oui.
+
+Pour $x=6$ : $300\times6+500=2\,300$ et $2\,300>2\,000$. Non.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+\begin{itemize}[label=--]
+\item Une \textbf{inéquation à une inconnue} est une inégalité dans laquelle un nombre inconnu est représenté par une lettre.
+\item Une \textbf{solution} est une valeur de l'inconnue pour laquelle l'inégalité est vraie.
+\item \textbf{Résoudre} une inéquation dans $\Q$, c'est trouver toutes ses solutions rationnelles.
+\end{itemize}
+\end{definition}
+\remarque Une équation du premier degré a en général une seule solution ; une inéquation en a en général une infinité.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|}\hline
+\textbf{Expression de l'énoncé} & \textbf{Traduction}\\\hline
+$x$ est (strictement) inférieur à $a$ ; moins de $a$ & $x<a$\\\hline
+$x$ est (strictement) supérieur à $a$ ; plus de $a$ ; $x$ dépasse $a$ & $x>a$\\\hline
+$x$ est au plus égal à $a$ ; $x$ ne dépasse pas $a$ & $x\leqslant a$\\\hline
+$x$ est au moins égal à $a$ & $x\geqslant a$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{application}
+\begin{enumerate}
+\item Les nombres $2$ ; $-3$ ; $\f12$ sont-ils solutions de l'inéquation $3x-1<5$ ?
+\item Le nombre $-1$ est-il solution de l'inéquation $2x+7\geqslant5$ ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Pour $x=2$ : $3\times2-1=5$, et $5<5$ est faux. Donc 2 n'est pas solution.
+
+Pour $x=-3$ : $3\times(-3)-1=-10$, et $-10<5$ est vrai. Donc $-3$ est solution.
+
+Pour $x=\f12$ : $3\times\f12-1=\f12$, et $\f12<5$ est vrai. Donc $\f12$ est solution.
+\item Pour $x=-1$ : $2\times(-1)+7=5$, et $5\geqslant5$ est vrai. Donc $-1$ est solution.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Résolution d'une inéquation}
+\subsection{Règles de résolution}
+\begin{propriete}[Rappel]
+On obtient une inéquation ayant les mêmes solutions :
+\begin{itemize}[label=--]
+\item en ajoutant ou en retranchant un même nombre aux deux membres, \textbf{sans changer} le sens ;
+\item en multipliant ou en divisant les deux membres par un même nombre \textbf{positif} non nul, \textbf{sans changer} le sens ;
+\item en multipliant ou en divisant les deux membres par un même nombre \textbf{négatif} non nul, \textbf{à condition de changer le sens}.
+\end{itemize}
+\end{propriete}
+
+\begin{activite}{attention au signe}
+\begin{enumerate}
+\item Résoudre l'inéquation $2x-6<0$.
+\item Résoudre l'inéquation $-2x-6<0$. Quelle précaution faut-il prendre ?
+\item Tester la valeur $x=0$ dans la seconde inéquation pour contrôler le résultat.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+2x-6<0&\eq2x<6\\
+&\eq x<3
+\end{aligned}$
+\item $\begin{aligned}[t]
+-2x-6<0&\eq-2x<6\\
+&\eq x>\f6{-2}\\
+&\eq x>-3
+\end{aligned}$
+
+On a divisé par $-2$, qui est négatif : il faut changer le sens de l'inégalité.
+\item $-2\times0-6=-6$ et $-6<0$ est vrai : 0 est solution. On a bien $0>-3$.
+\end{enumerate}
+\end{correction}
+
+\subsection{Représentation des solutions}
+On représente les solutions sur une droite graduée. La partie en \textbf{\color{vertc}vert épais} contient les solutions. Un point \textbf{plein} signifie que le nombre est solution ; un point \textbf{creux} signifie qu'il ne l'est pas.
+
+\begin{center}
+\renewcommand{\arraystretch}{2.4}
+\begin{tabular}{|c|c||c|c|}\hline
+$x<a$ & \begin{droite}\axe{-4}{4}\sol{-4}{0}\creux{0}{a}\end{droite} &
+$x>a$ & \begin{droite}\axe{-4}{4}\sol{0}{3.7}\creux{0}{a}\end{droite}\\\hline
+$x\leqslant a$ & \begin{droite}\axe{-4}{4}\sol{-4}{0}\plein{0}{a}\end{droite} &
+$x\geqslant a$ & \begin{droite}\axe{-4}{4}\sol{0}{3.7}\plein{0}{a}\end{droite}\\\hline
+\end{tabular}
+\end{center}
+
+\begin{methode}{résoudre une inéquation}
+\begin{enumerate}
+\item On supprime les parenthèses et les dénominateurs, s'il y en a.
+\item On regroupe les termes en $x$ dans un membre et les nombres dans l'autre, puis on réduit.
+\item On divise par le coefficient de $x$, en changeant le sens si ce coefficient est \textbf{négatif}.
+\item On représente les solutions sur une droite graduée et on conclut.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Résoudre dans $\Q$ et représenter les solutions :
+\[\text{a) }4x-8<0\qquad\text{b) }-3x+6\leqslant0\qquad\text{c) }5x+10>0\qquad\text{d) }-\f23x+4\geqslant0\]
+\end{application}
+\begin{correction}
+\[\text{a)}\ \begin{aligned}[t]
+4x-8<0&\eq4x<8\\
+&\eq x<2
+\end{aligned}\qquad\qquad\qquad
+\text{b)}\ \begin{aligned}[t]
+-3x+6\leqslant0&\eq-3x\leqslant-6\\
+&\eq x\geqslant2
+\end{aligned}\]
+\begin{center}
+\begin{droite}\axe{-4}{6}\sol{-4}{2}\creux{2}{2}\end{droite}\qquad\qquad
+\begin{droite}\axe{-4}{6}\sol{2}{5.7}\plein{2}{2}\end{droite}
+\end{center}
+\[\text{c)}\ \begin{aligned}[t]
+5x+10>0&\eq5x>-10\\
+&\eq x>-2
+\end{aligned}\qquad\qquad\qquad
+\text{d)}\ \begin{aligned}[t]
+-\f23x+4\geqslant0&\eq-\f23x\geqslant-4\\
+&\eq x\leqslant-4\times\left(-\f32\right)\\
+&\eq x\leqslant6
+\end{aligned}\]
+\begin{center}
+\begin{droite}\axe{-5}{5}\sol{-2}{4.7}\creux{-2}{-2}\end{droite}\qquad\qquad
+\begin{droite}\axe{0}{10}\sol{0}{6}\plein{6}{6}\end{droite}
+\end{center}
+Les solutions sont tous les nombres rationnels : a) strictement inférieurs à 2 ; b) supérieurs ou égaux à 2 ; c) strictement supérieurs à $-2$ ; d) inférieurs ou égaux à 6.
+\end{correction}
+
+\begin{propriete}[Cas particuliers]
+Si les termes en $x$ disparaissent, on obtient une inégalité entre deux nombres :
+\begin{itemize}[label=--]
+\item si elle est \textbf{fausse}, l'inéquation n'a pas de solution : $S=\varnothing$ ;
+\item si elle est \textbf{vraie}, tout nombre rationnel est solution : $S=\Q$.
+\end{itemize}
+\end{propriete}
+
+\begin{application}
+Résoudre dans $\Q$ :
+\[\text{a) }5x-2>3x+4\qquad\text{b) }2(x-1)\leqslant5x+7\qquad\text{c) }\f x2-\f13<\f x3+1\]
+\[\text{d) }2x+3<2x+1\qquad\text{e) }3x-1\leqslant3x+4\]
+\end{application}
+\begin{correction}
+\[\text{a)}\ \begin{aligned}[t]
+5x-2>3x+4&\eq5x-3x>4+2\\
+&\eq2x>6\\
+&\eq x>3
+\end{aligned}\qquad\qquad
+\text{b)}\ \begin{aligned}[t]
+2(x-1)\leqslant5x+7&\eq2x-2\leqslant5x+7\\
+&\eq2x-5x\leqslant7+2\\
+&\eq-3x\leqslant9\\
+&\eq x\geqslant-3
+\end{aligned}\]
+c) On multiplie les deux membres par 6, qui est positif :
+\[\begin{aligned}
+\f x2-\f13<\f x3+1&\eq3x-2<2x+6\\
+&\eq3x-2x<6+2\\
+&\eq x<8
+\end{aligned}\]
+\[\text{d)}\ \begin{aligned}[t]
+2x+3<2x+1&\eq2x-2x<1-3\\
+&\eq0<-2\quad\text{(faux)}
+\end{aligned}\qquad\qquad
+\text{e)}\ \begin{aligned}[t]
+3x-1\leqslant3x+4&\eq3x-3x\leqslant4+1\\
+&\eq0\leqslant5\quad\text{(vrai)}
+\end{aligned}\]
+Donc les solutions sont les rationnels tels que : a) $x>3$ ; b) $x\geqslant-3$ ; c) $x<8$. Pour d), $S=\varnothing$ ; pour e), $S=\Q$.
+\end{correction}
+
+%====================================================
+\section{Notion de système de deux inéquations}
+\begin{activite}{deux conditions à la fois}
+Un jardin rectangulaire a une longueur de 10 m. On note $x$ sa largeur en mètres. On veut que son périmètre ne dépasse pas 36 m \textbf{et} que son aire soit au moins égale à 50 m$^2$.
+\begin{enumerate}
+\item Traduire chaque condition par une inéquation.
+\item La largeur peut-elle être 4 m ? 6 m ? 9 m ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Périmètre : $2(x+10)\leqslant36$. \quad Aire : $10x\geqslant50$.
+
+Les deux conditions doivent être vraies en même temps. On écrit : $\begin{cases}2(x+10)\leqslant36\\10x\geqslant50\end{cases}$
+\item Pour $x=4$ : le périmètre est 28 m (convient), mais l'aire est 40 m$^2$ (ne convient pas). Non.
+
+Pour $x=6$ : le périmètre est 32 m et l'aire est 60 m$^2$. Les deux conditions sont vraies. Oui.
+
+Pour $x=9$ : le périmètre est 38 m (ne convient pas). Non.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+\begin{itemize}[label=--]
+\item Un \textbf{système de deux inéquations à une inconnue} est formé de deux inéquations de même inconnue qui doivent être vérifiées \textbf{en même temps}. On les réunit par une accolade.
+\item Une \textbf{solution du système} est un nombre qui est solution des \textbf{deux} inéquations.
+\end{itemize}
+\end{definition}
+
+\subsection{Mettre une situation en système}
+\begin{methode}{mettre en système d'inéquations}
+\begin{enumerate}
+\item On choisit l'inconnue et on précise ce qu'elle représente.
+\item On repère les \textbf{deux} conditions de l'énoncé.
+\item On traduit chaque condition par une inéquation, puis on les réunit par une accolade.
+\end{enumerate}
+\end{methode}
+\begin{application}
+Traduire chaque situation par un système de deux inéquations (sans le résoudre) :
+\begin{enumerate}
+\item Le triple d'un nombre dépasse 6, et ce nombre augmenté de 4 est strictement inférieur à 15.
+\item Coumba achète des cahiers à 250 F l'un. Il lui en faut au moins 3 et elle ne veut pas dépenser plus de 2\,000 F.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Soit $x$ ce nombre : $\begin{cases}3x>6\\x+4<15\end{cases}$
+\item Soit $x$ le nombre de cahiers : $\begin{cases}x\geqslant3\\250x\leqslant2\,000\end{cases}$
+\end{enumerate}
+\end{correction}
+
+\subsection{Vérifier qu'un nombre est solution d'un système}
+\begin{methode}{tester un nombre}
+On remplace l'inconnue par ce nombre dans \textbf{chaque} inéquation. Le nombre est solution du système si les \textbf{deux} inégalités sont vraies. Si une seule est fausse, il n'est pas solution.
+\end{methode}
+\begin{application}
+Parmi les nombres $1$ ; $0$ ; $4$ ; $\f12$, lesquels sont solutions du système $\begin{cases}2x-1>0\\x-4\leqslant0\end{cases}$ ?
+\end{application}
+\begin{correction}
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|c|c|c|c|}\hline
+$x$ & $2x-1>0$ & $x-4\leqslant0$ & Solution du système ?\\\hline
+$1$ & $1>0$ : vrai & $-3\leqslant0$ : vrai & \textbf{oui}\\\hline
+$0$ & $-1>0$ : faux & $-4\leqslant0$ : vrai & \textbf{non}\\\hline
+$4$ & $7>0$ : vrai & $0\leqslant0$ : vrai & \textbf{oui}\\\hline
+$\frac12$ & $0>0$ : faux & $-\frac72\leqslant0$ : vrai & \textbf{non}\\\hline
+\end{tabular}
+\end{center}
+Les nombres 1 et 4 sont solutions du système.
+\end{correction}
+
+%====================================================
+\section{Résolution d'un système de deux inéquations}
+\begin{activite}{les largeurs possibles}
+On reprend le système de l'activité 3 : $\begin{cases}2(x+10)\leqslant36\\10x\geqslant50\end{cases}$
+\begin{enumerate}
+\item Résoudre séparément chaque inéquation.
+\item Représenter les deux ensembles de solutions sur deux droites graduées placées l'une sous l'autre.
+\item Quelles sont les largeurs possibles pour le jardin ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item\mbox{}\vspace{-6pt}
+\[\begin{aligned}[t]
+2(x+10)\leqslant36&\eq x+10\leqslant18\\
+&\eq x\leqslant8
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+10x\geqslant50&\eq x\geqslant5
+\end{aligned}\]
+\item\mbox{}
+\begin{center}
+\begin{droite}[.75]
+\axe{0}{12}\sol{0}{8}\plein{8}{8}\node[left]at(-.3,0){\small$x\leqslant8$};
+\begin{scope}[yshift=-1cm]\axe{0}{12}\sol{5}{11.7}\plein{5}{5}\node[left]at(-.3,0){\small$x\geqslant5$};\end{scope}
+\begin{scope}[yshift=-2cm]\axe{0}{12}\sol{5}{8}\plein{5}{5}\plein{8}{8}\node[left]at(-.3,0){\small système};\end{scope}
+\draw[dashed,grisc](5,-1.1)--(5,.2)(5,-1.65)--(5,-1.9)(8,-.6)--(8,-1.9);
+\end{droite}
+\end{center}
+\item Les solutions communes sont les nombres $x$ tels que $5\leqslant x\leqslant8$. La largeur doit être comprise entre 5 m et 8 m, ces deux valeurs étant possibles.
+\end{enumerate}
+\end{correction}
+
+\begin{methode}{résoudre un système de deux inéquations}
+\begin{enumerate}
+\item On résout \textbf{séparément} chaque inéquation.
+\item On représente les solutions de chacune sur une droite graduée.
+\item On retient les nombres qui conviennent \textbf{aux deux} inéquations.
+\end{enumerate}
+\end{methode}
+
+\begin{propriete}[Les quatre situations possibles (avec $a<b$)]
+\begin{center}
+\renewcommand{\arraystretch}{2.6}
+\begin{tabular}{|c|c|c|}\hline
+\textbf{Système} & \textbf{Solutions communes} & \textbf{Représentation}\\\hline
+$x>a$ et $x>b$ & $x>b$ & \begin{droite}\axe{-4}{4}\sol{1.5}{3.7}\creux{-1.5}{a}\creux{1.5}{b}\end{droite}\\\hline
+$x<a$ et $x<b$ & $x<a$ & \begin{droite}\axe{-4}{4}\sol{-4}{-1.5}\creux{-1.5}{a}\creux{1.5}{b}\end{droite}\\\hline
+$x>a$ et $x<b$ & $a<x<b$ & \begin{droite}\axe{-4}{4}\sol{-1.5}{1.5}\creux{-1.5}{a}\creux{1.5}{b}\end{droite}\\\hline
+$x<a$ et $x>b$ & aucune : $S=\varnothing$ & \begin{droite}\axe{-4}{4}\creux{-1.5}{a}\creux{1.5}{b}\end{droite}\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\remarque Il est inutile d'apprendre ce tableau : la droite graduée permet de retrouver la réponse.
+
+\begin{application}
+Résoudre dans $\Q$ :
+\[\text{a)}\begin{cases}3x-6>0\\x-5<0\end{cases}\qquad
+\text{b)}\begin{cases}2x+4\geqslant0\\3x-3>0\end{cases}\qquad
+\text{c)}\begin{cases}-x+3>0\\2x-10\leqslant0\end{cases}\qquad
+\text{d)}\begin{cases}x+1<0\\2x-6\geqslant0\end{cases}\]
+\end{application}
+\begin{correction}
+\[\text{a)}\ \begin{aligned}[t]
+\begin{cases}3x-6>0\\x-5<0\end{cases}&\eq\begin{cases}3x>6\\x<5\end{cases}\\
+&\eq\begin{cases}x>2\\x<5\end{cases}
+\end{aligned}\qquad\qquad
+\text{b)}\ \begin{aligned}[t]
+\begin{cases}2x+4\geqslant0\\3x-3>0\end{cases}&\eq\begin{cases}2x\geqslant-4\\3x>3\end{cases}\\
+&\eq\begin{cases}x\geqslant-2\\x>1\end{cases}
+\end{aligned}\]
+\begin{center}
+\begin{droite}\axe{-1}{9}\sol{2}{5}\creux{2}{2}\creux{5}{5}\end{droite}\qquad\qquad
+\begin{droite}\axe{-5}{5}\sol{1}{4.7}\plein{-2}{-2}\creux{1}{1}\end{droite}
+\end{center}
+Solutions de a) : $2<x<5$. \hfill Solutions de b) : $x>1$. \hfill\mbox{}
+\[\text{c)}\ \begin{aligned}[t]
+\begin{cases}-x+3>0\\2x-10\leqslant0\end{cases}&\eq\begin{cases}-x>-3\\2x\leqslant10\end{cases}\\
+&\eq\begin{cases}x<3\\x\leqslant5\end{cases}
+\end{aligned}\qquad\qquad
+\text{d)}\ \begin{aligned}[t]
+\begin{cases}x+1<0\\2x-6\geqslant0\end{cases}&\eq\begin{cases}x<-1\\2x\geqslant6\end{cases}\\
+&\eq\begin{cases}x<-1\\x\geqslant3\end{cases}
+\end{aligned}\]
+\begin{center}
+\begin{droite}\axe{-1}{9}\sol{-1}{3}\creux{3}{3}\plein{5}{5}\end{droite}\qquad\qquad
+\begin{droite}\axe{-4}{6}\creux{-1}{-1}\plein{3}{3}\end{droite}
+\end{center}
+Solutions de c) : $x<3$. \hfill d) Aucun nombre ne convient : $S=\varnothing$. \hfill\mbox{}
+\end{correction}
+
+\begin{application}
+Résoudre dans $\Q$ :
+\[\text{a)}\begin{cases}5x-3\leqslant2x+9\\3(x+1)>x-1\end{cases}\qquad
+\text{b)}\begin{cases}\f x2+1\geqslant\f x3\\[8pt]4-2x>0\end{cases}\qquad
+\text{c) }-3<2x+1\leqslant7\]
+\end{application}
+\begin{correction}
+a) On résout chaque inéquation :
+\[\begin{aligned}[t]
+5x-3\leqslant2x+9&\eq3x\leqslant12\\
+&\eq x\leqslant4
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+3(x+1)>x-1&\eq3x+3>x-1\\
+&\eq2x>-4\\
+&\eq x>-2
+\end{aligned}\]
+Les solutions du système sont les rationnels $x$ tels que $-2<x\leqslant4$.
+\begin{center}\begin{droite}\axe{-5}{7}\sol{-2}{4}\creux{-2}{-2}\plein{4}{4}\end{droite}\end{center}
+b) On multiplie la première inéquation par 6, qui est positif :
+\[\begin{aligned}[t]
+\f x2+1\geqslant\f x3&\eq3x+6\geqslant2x\\
+&\eq x\geqslant-6
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+4-2x>0&\eq-2x>-4\\
+&\eq x<2
+\end{aligned}\]
+Les solutions du système sont les rationnels $x$ tels que $-6\leqslant x<2$.
+\begin{center}\begin{droite}\axe{-8}{4}\sol{-6}{2}\plein{-6}{-6}\creux{2}{2}\end{droite}\end{center}
+c) Cet encadrement signifie que $2x+1>-3$ \textbf{et} $2x+1\leqslant7$ :
+\[\begin{aligned}
+\begin{cases}2x+1>-3\\2x+1\leqslant7\end{cases}&\eq\begin{cases}2x>-4\\2x\leqslant6\end{cases}\\
+&\eq\begin{cases}x>-2\\x\leqslant3\end{cases}
+\end{aligned}\]
+Les solutions sont les rationnels $x$ tels que $-2<x\leqslant3$.
+\begin{center}\begin{droite}\axe{-5}{7}\sol{-2}{3}\creux{-2}{-2}\plein{3}{3}\end{droite}\end{center}
+\end{correction}
+
+%====================================================
+\section{Résolution de problèmes}
+\begin{methode}{résoudre un problème à l'aide d'un système d'inéquations}
+\begin{enumerate}
+\item \textbf{Choix de l'inconnue} : on précise ce qu'elle représente et les valeurs possibles (nombre entier, nombre positif\ldots).
+\item \textbf{Mise en système} : on traduit les deux conditions.
+\item \textbf{Résolution} du système.
+\item \textbf{Vérification} avec l'énoncé.
+\item \textbf{Conclusion} : on répond par une phrase.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Un camion vide pèse 2\,000 kg. On le charge de sacs de maïs de 50 kg. Le camion chargé ne doit pas dépasser 4\,500 kg et on veut transporter au moins 1\,800 kg de maïs. Combien de sacs peut-on charger ?
+\end{application}
+\begin{correction}
+\textbf{Inconnue.} Soit $x$ le nombre de sacs ($x$ entier naturel).
+
+\textbf{Mise en système.} $\begin{cases}2\,000+50x\leqslant4\,500\\50x\geqslant1\,800\end{cases}$
+
+\textbf{Résolution.}
+\[\begin{aligned}
+\begin{cases}2\,000+50x\leqslant4\,500\\50x\geqslant1\,800\end{cases}&\eq\begin{cases}50x\leqslant2\,500\\50x\geqslant1\,800\end{cases}\\
+&\eq\begin{cases}x\leqslant50\\x\geqslant36\end{cases}
+\end{aligned}\]
+\textbf{Vérification.} Avec 36 sacs, on transporte $1\,800$ kg de maïs. Avec 50 sacs, le camion chargé pèse $4\,500$ kg.
+
+\textbf{Conclusion.} On peut charger de 36 à 50 sacs.
+\end{correction}
+
+\begin{application}
+Moussa a obtenu 9 et 12 à ses deux premiers devoirs, notés sur 20. Quelles notes au troisième devoir lui donneraient une moyenne au moins égale à 11 et strictement inférieure à 13 ?
+\end{application}
+\begin{correction}
+\textbf{Inconnue.} Soit $x$ la troisième note ($0\leqslant x\leqslant20$).
+
+\textbf{Mise en système.} La moyenne est $\f{9+12+x}3=\f{21+x}3$, donc $\begin{cases}\f{21+x}3\geqslant11\\[8pt]\f{21+x}3<13\end{cases}$
+
+\textbf{Résolution.} On multiplie par 3, qui est positif :
+\[\begin{aligned}
+\begin{cases}\f{21+x}3\geqslant11\\[8pt]\f{21+x}3<13\end{cases}&\eq\begin{cases}21+x\geqslant33\\21+x<39\end{cases}\\
+&\eq\begin{cases}x\geqslant12\\x<18\end{cases}
+\end{aligned}\]
+\textbf{Vérification.} Avec 12, la moyenne est $\f{33}3=11$. Avec 18, elle serait $\f{39}3=13$, ce qui ne convient pas.
+
+\textbf{Conclusion.} La note doit être supérieure ou égale à 12 et strictement inférieure à 18.
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Le nombre 3 est solution de l'inéquation $x-3<0$.
+\item $-2x>6$ équivaut à $x>-3$.
+\item Le nombre 0 est solution du système $\begin{cases}x+1>0\\x-2<0\end{cases}$
+\item Le système $\begin{cases}x>5\\x<2\end{cases}$ n'a pas de solution.
+\item Les solutions du système $\begin{cases}x>1\\x>4\end{cases}$ sont les nombres $x$ tels que $x>1$.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : $3-3=0$, et $0<0$ est faux.
+\item \textbf{Faux} : on divise par $-2$, donc le sens change et on obtient $x<-3$.
+\item \textbf{Vrai} : $0+1=1>0$ et $0-2=-2<0$.
+\item \textbf{Vrai} : aucun nombre n'est à la fois supérieur à 5 et inférieur à 2.
+\item \textbf{Faux} : 2 vérifie $x>1$ mais pas $x>4$. Les solutions sont les nombres tels que $x>4$.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : résolution de systèmes}
+\begin{enumerate}
+\item Résoudre dans $\Q$ :
+\[\text{a)}\begin{cases}4x-1<2x+5\\-3x+2\leqslant8\end{cases}\qquad
+\text{b)}\begin{cases}2(x-3)\geqslant x-4\\x+7>3x-5\end{cases}\qquad
+\text{c)}\begin{cases}3x+1<x-5\\-x\leqslant1\end{cases}\]
+\item Donner les entiers solutions du système b).
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item a) $\begin{aligned}[t]
+\begin{cases}4x-1<2x+5\\-3x+2\leqslant8\end{cases}&\eq\begin{cases}2x<6\\-3x\leqslant6\end{cases}\\
+&\eq\begin{cases}x<3\\x\geqslant-2\end{cases}
+\end{aligned}$ \hfill Solutions : $-2\leqslant x<3$.\hfill\mbox{}
+
+b) $\begin{aligned}[t]
+\begin{cases}2(x-3)\geqslant x-4\\x+7>3x-5\end{cases}&\eq\begin{cases}2x-6\geqslant x-4\\-2x>-12\end{cases}\\
+&\eq\begin{cases}x\geqslant2\\x<6\end{cases}
+\end{aligned}$ \hfill Solutions : $2\leqslant x<6$.\hfill\mbox{}
+
+c) $\begin{aligned}[t]
+\begin{cases}3x+1<x-5\\-x\leqslant1\end{cases}&\eq\begin{cases}2x<-6\\x\geqslant-1\end{cases}\\
+&\eq\begin{cases}x<-3\\x\geqslant-1\end{cases}
+\end{aligned}$ \hfill Aucune solution : $S=\varnothing$.\hfill\mbox{}
+\item Les entiers $x$ tels que $2\leqslant x<6$ sont : 2 ; 3 ; 4 et 5.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Le foyer d'une école prépare des bouteilles de jus de bissap pour la fête de fin d'année. L'achat du matériel coûte 6\,000 F. La préparation d'une bouteille coûte 150 F et chaque bouteille est vendue 250 F. Le foyer ne peut pas dépenser plus de 21\,000 F et veut réaliser un bénéfice d'au moins 3\,000 F. On note $x$ le nombre de bouteilles, toutes vendues.
+\begin{enumerate}
+\item Exprimer en fonction de $x$ la dépense totale, puis montrer que le bénéfice est $100x-6\,000$.
+\item Traduire les deux conditions par un système de deux inéquations.
+\item Résoudre ce système. Combien de bouteilles le foyer peut-il préparer ?
+\item Les bouteilles sont rangées dans des caisses de 12 qui doivent être toutes pleines. Combien de caisses faut-il ? Quel est alors le bénéfice ?
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item La dépense est $6\,000+150x$ et la recette est $250x$ (en francs). Le bénéfice est :
+\[\begin{aligned}
+B&=250x-(6\,000+150x)\\
+&=250x-6\,000-150x\\
+&=100x-6\,000
+\end{aligned}\]
+\item $\begin{cases}6\,000+150x\leqslant21\,000\\100x-6\,000\geqslant3\,000\end{cases}$
+\item $\begin{aligned}[t]
+\begin{cases}6\,000+150x\leqslant21\,000\\100x-6\,000\geqslant3\,000\end{cases}&\eq\begin{cases}150x\leqslant15\,000\\100x\geqslant9\,000\end{cases}\\
+&\eq\begin{cases}x\leqslant100\\x\geqslant90\end{cases}
+\end{aligned}$
+
+Le foyer peut préparer de 90 à 100 bouteilles.
+\item Le seul multiple de 12 compris entre 90 et 100 est $96=8\times12$. Il faut 8 caisses.
+
+Le bénéfice est alors $100\times96-6\,000=3\,600$ F.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=5pt]
+\item \textbf{Inéquation :} on la résout comme une équation, mais on \textbf{change le sens} quand on multiplie ou divise par un nombre négatif.
+\item \textbf{Solution d'un système :} nombre qui vérifie les \textbf{deux} inéquations.
+\item \textbf{Résoudre un système :} on résout chaque inéquation, puis on cherche les solutions communes sur une droite graduée.
+\item \textbf{Point plein :} valeur comprise ($\leqslant$ ou $\geqslant$). \quad \textbf{Point creux :} valeur exclue ($<$ ou $>$).
+\item \textbf{Problème :} inconnue, mise en système, résolution, vérification, conclusion.
+\end{itemize}
+\end{definition}
+\end{document}
