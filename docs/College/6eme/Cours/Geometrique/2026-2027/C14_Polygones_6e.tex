@@ -1,0 +1,895 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C14 : Polygones}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+% \ad{x}{y}{rotation} : codage d'un angle droit
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+% \eq{x}{y}{rotation} : équerre (angle droit au point donné) ; \rg{x}{y}{rotation}{longueur} : règle
+\newcommand{\eq}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=yellow!45,fill opacity=.55] (0,0)--(2,0)--(0,1.5)--cycle;\draw[fill=white] (.35,.3)--(1.05,.3)--(.35,.82)--cycle;\end{scope}}
+\newcommand{\rg}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=gray!25,fill opacity=.7] (0,0) rectangle (#4,.4);\foreach \i in {1,...,8} {\draw (\i*#4/9,.4)--(\i*#4/9,.28);}\end{scope}}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}}}
+\newcommand{\pp}{\mathrel{/\!/}}
+
+% \nm{coordonnée}{nom}{position} ; \ada{coordonnée}{rotation} : angle droit ; \arcc{centre}{début}{fin}{rayon} : arc de compas
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités géométriques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 8 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C14 : POLYGONES}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}[itemsep=0pt]
+\item identifier dans un triangle les sommets, les côtés, les angles ;
+\item construire un triangle connaissant ses trois côtés, ou deux côtés et l'angle compris entre eux, ou un côté et ses deux angles adjacents ;
+\item reconnaître et construire dans un triangle une hauteur, une médiane, une bissectrice, une médiatrice ;
+\item construire à la règle et au compas un triangle isocèle, un triangle équilatéral, et construire leurs axes de symétrie ;
+\item restituer le vocabulaire et la configuration d'un trapèze (quelconque, rectangle, isocèle), d'un parallélogramme, d'un rectangle, d'un losange, d'un carré ;
+\item construire un parallélogramme, un trapèze, un rectangle, un losange, un carré ;
+\item construire les axes de symétrie d'un rectangle.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} cercle (C4) ; perpendiculaires, parallèles, médiatrice (C6) ; axe de symétrie (C8) ; angles, bissectrice (C10).\\
+\textbf{Matériel :} règle graduée, équerre, compas, rapporteur, ciseaux.
+
+\needspace{5.5cm}
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11.4cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Le triangle : vocabulaire, trois méthodes de construction&1 h 30\\\hline
+2&Hauteur, médiatrice, médiane, bissectrice dans un triangle&1 h 30\\\hline
+3&Triangle isocèle, triangle équilatéral, axes de symétrie&1 h 30\\\hline
+4&Les quadrilatères : vocabulaire et définitions&1 h\\\hline
+5&Construire un parallélogramme, un trapèze&1 h\\\hline
+6&Construire un rectangle, un losange, un carré ; axes du rectangle&1 h\\\hline
+7&Exercices d'entraînement&30 min\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{7cm}
+\section{Le triangle}
+
+\subsection*{Vocabulaire}
+
+\begin{activite}{relier trois points}
+\begin{enumerate}
+\item Marque trois points $A$, $B$ et $C$ \textbf{non alignés}. Trace les segments $[AB]$, $[BC]$ et $[AC]$.
+\item Combien de côtés la figure a-t-elle ? Combien d'angles ? Nomme-les.
+\item Quel côté ne passe pas par le point $A$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\textbf{2.} Elle a \textbf{3 côtés} : $[AB]$, $[BC]$ et $[AC]$, et \textbf{3 angles} : $\an{BAC}$, $\an{ABC}$ et $\an{ACB}$.
+
+\textbf{3.} C'est le côté $\rep{[BC]}$.
+\end{correction}
+
+\needspace{6cm}
+\begin{definition}[Polygone, triangle]
+\begin{minipage}{.62\linewidth}
+Un \textbf{polygone} est une figure fermée dont les côtés sont des segments. Un \textbf{triangle} est un polygone à \textbf{trois côtés}. Dans le triangle $ABC$ :
+\begin{itemize}
+\item les \textbf{sommets} sont $A$, $B$ et $C$ ;
+\item les \textbf{côtés} sont $[AB]$, $[BC]$ et $[AC]$ ;
+\item les \textbf{angles} sont $\an{BAC}$ ou $\an{A}$, $\an{ABC}$ ou $\an{B}$, $\an{ACB}$ ou $\an{C}$.
+\end{itemize}
+$[BC]$ est le côté \textbf{opposé} au sommet $A$. Les angles $\an{B}$ et $\an{C}$ sont les angles \textbf{adjacents au côté} $[BC]$.
+\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\coordinate(B)at(0,0);\coordinate(C)at(4.6,0);\coordinate(A)at(1.5,2.9);
+\draw[dr,fill=vert!12] (A)--(B)--(C)--cycle;\draw[res] (B)--(C);
+\draw[bleu,thick] (.6,0) arc(0:62.7:.6);\draw[bleu,thick] ($(C)+(136.9:.6)$) arc(136.9:180:.6);
+\nm{A}{A}{above}\nm{B}{B}{below left}\nm{C}{C}{below right}
+\node[orangec,below] at (2.3,-.05){\small côté opposé à $A$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{7cm}
+\subsection*{Construire un triangle}
+
+\begin{retenir}[Méthode 1 : on connaît les trois côtés]
+Construis un triangle $ABC$ tel que $BC=6$ cm, $AB=4$ cm et $AC=5$ cm.
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\begin{scope}\draw[dr] (0,0)--(6,0);\px{0}{0}{B}{below}\px{6}{0}{C}{below}\node[below] at (3,0){6 cm};\node at (3,-1.6){étape 1};\end{scope}
+\begin{scope}[xshift=8.8cm]\coordinate(B)at(0,0);\coordinate(C)at(6,0);\draw[dr] (0,0)--(6,0);\arcc{B}{35}{75}{4}\begin{scope}\draw[arc,orangec] ($(C)+(120:5)$) arc(120:158:5);\end{scope}\px{0}{0}{B}{below}\px{6}{0}{C}{below}\px{2.25}{3.307}{A}{above=3pt}\node at (3,-1.6){étape 2};\end{scope}
+\begin{scope}[xshift=17.6cm]\draw[dr] (0,0)--(6,0);\draw[res] (0,0)--(2.25,3.307)--(6,0);\node[above left] at (1.2,1.6){4 cm};\node[above right] at (4,1.7){5 cm};\node[below left] at (0,0){$B$};\node[below right] at (6,0){$C$};\node[above] at (2.25,3.307){$A$};\node[below] at (3,0){6 cm};\node at (3,-1.6){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace un côté, par exemple $[BC]$.
+\item On trace un arc de centre $B$ et de rayon 4 cm, puis un arc de centre $C$ et de rayon 5 cm. Ils se coupent en $A$.
+\item On trace $[AB]$ et $[AC]$.
+\end{enumerate}
+\end{retenir}
+
+\begin{remarque}[Attention]
+La construction est impossible quand les deux arcs ne se coupent pas. Par exemple, aucun triangle n'a pour côtés 9 cm, 4 cm et 3 cm, car $4+3<9$.
+\end{remarque}
+
+\needspace{8cm}
+\begin{retenir}[Méthode 2 : on connaît deux côtés et l'angle compris entre ces côtés]
+Construis un triangle $ABC$ tel que $AB=5$ cm, $AC=4$ cm et $\an{BAC}=50$°.
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+\begin{scope}\draw[dr] (0,0)--(5,0);\px{0}{0}{A}{below}\px{5}{0}{B}{below}\node[below] at (2.5,0){5 cm};\node at (2.5,-1.5){étape 1};\end{scope}
+\begin{scope}[xshift=7.8cm]\draw[dr] (0,0)--(5,0);\draw[dr] (0,0)--(50:5) node[right]{$x$};\draw[vert,thick] (1,0) arc(0:50:1);\node[vert] at (25:1.6){50°};\px{0}{0}{A}{below}\px{5}{0}{B}{below}\node at (2.5,-1.5){étape 2};\end{scope}
+\begin{scope}[xshift=15.6cm]\draw[dr,gray] (0,0)--(50:5) node[right]{$x$};\draw[dr] (0,0)--(5,0);\draw[res] (0,0)--(50:4)--(5,0);\px{2.571}{3.064}{C}{right=2pt}\node[left] at (1.2,1.7){4 cm};\node[below left] at (0,0){$A$};\node[below right] at (5,0){$B$};\node at (2.5,-1.5){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace le côté $[AB]$.
+\item Avec le rapporteur, on trace une demi-droite $[Ax)$ telle que $\an{BAx}=50$°.
+\item On place $C$ sur $[Ax)$ à 4 cm de $A$, puis on trace $[BC]$.
+\end{enumerate}
+\end{retenir}
+
+\needspace{8cm}
+\begin{retenir}[Méthode 3 : on connaît un côté et ses deux angles adjacents]
+Construis un triangle $ABC$ tel que $BC=6$ cm, $\an{ABC}=40$° et $\an{ACB}=60$°.
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\begin{scope}\draw[dr] (0,0)--(6,0);\px{0}{0}{B}{below}\px{6}{0}{C}{below}\node[below] at (3,0){6 cm};\node at (3,-1.6){étape 1};\end{scope}
+\begin{scope}[xshift=8.8cm]\draw[dr] (0,0)--(6,0);\draw[dr] (0,0)--(40:5) node[right]{$x$};\draw[vert,thick] (1.1,0) arc(0:40:1.1);\node[vert] at (20:1.9){40°};\px{0}{0}{B}{below}\px{6}{0}{C}{below}\node at (3,-1.6){étape 2};\end{scope}
+\begin{scope}[xshift=17.6cm]\draw[dr,gray] (0,0)--(40:6.9) node[right]{$x$} (6,0)--+(120:5.6) node[above]{$y$};\draw[dr] (0,0)--(6,0);\draw[res] (0,0)--(4.042,3.391)--(6,0);\draw[vert,thick] (1.1,0) arc(0:40:1.1) (5,0) arc(180:120:1);\node[vert] at (20:1.9){40°};\node[vert] at ($(6,0)+(150:1.6)$){60°};\node[above left=1pt] at (4.0,3.45){$A$};\node[below left] at (0,0){$B$};\node[below right] at (6,0){$C$};\node at (3,-1.6){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace le côté $[BC]$.
+\item On trace une demi-droite $[Bx)$ telle que $\an{CBx}=40$°.
+\item Du même côté de $(BC)$, on trace une demi-droite $[Cy)$ telle que $\an{BCy}=60$°. Les deux demi-droites se coupent en $A$.
+\end{enumerate}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item $RST$ est un triangle. Nomme ses sommets, ses côtés, ses angles, le côté opposé à $R$ et les deux angles adjacents au côté $[RS]$.
+\item Construis un triangle $ABC$ tel que $AB=5$ cm, $BC=7$ cm et $AC=6$ cm. Mesure $\an{BAC}$.
+\item Construis un triangle $DEF$ tel que $DE=6$ cm, $DF=4$ cm et $\an{EDF}=70$°. Mesure $EF$.
+\item Construis un triangle $GHI$ tel que $GH=5$ cm, $\an{HGI}=50$° et $\an{GHI}=60$°. Mesure $\an{GIH}$.
+\end{enumerate}
+\end{application}
+
+\needspace{8cm}
+\begin{correction}
+\begin{enumerate}
+\item Sommets : $R$, $S$, $T$. \ Côtés : $[RS]$, $[ST]$, $[RT]$. \ Angles : $\an{SRT}$, $\an{RST}$, $\an{RTS}$. Le côté opposé à $R$ est $\rep{[ST]}$. Les angles adjacents à $[RS]$ sont $\an{SRT}$ et $\an{RST}$.
+\item Méthode 1. On trouve $\an{BAC}\approx78$°.
+\item Méthode 2. On trouve $EF\approx6$ cm.
+\item Méthode 3. On trouve $\an{GIH}=70$°.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+\begin{scope}\draw[dr] (0,0)--(7,0)--(2.714,4.199)--cycle;\coordinate(B)at(0,0);\coordinate(C)at(7,0);\arcc{B}{50}{65}{5}\arcc{C}{128}{143}{6}\node[below left] at (0,0){$B$};\node[below right] at (7,0){$C$};\node[above=2pt] at (2.714,4.25){$A$};\node[below] at (3.5,0){7 cm};\node[left] at (1.3,2.2){5 cm};\node[right] at (4.9,2.3){6 cm};\end{scope}
+\begin{scope}[xshift=10cm]\draw[dr] (0,0)--(6,0)--(1.368,3.759)--cycle;\draw[vert,thick] (.9,0) arc(0:70:.9);\node[vert] at (35:1.6){70°};\node[below left] at (0,0){$D$};\node[below right] at (6,0){$E$};\node[above] at (1.368,3.759){$F$};\node[below] at (3,0){6 cm};\node[left] at (.6,2){4 cm};\end{scope}
+\begin{scope}[xshift=19cm]\draw[dr] (0,0)--(5,0)--(2.962,3.530)--cycle;\draw[vert,thick] (.9,0) arc(0:50:.9) (4.1,0) arc(180:120:.9);\node[vert] at (25:1.6){50°};\node[vert] at ($(5,0)+(150:1.55)$){60°};\node[below left] at (0,0){$G$};\node[below right] at (5,0){$H$};\node[above] at (2.962,3.530){$I$};\node[below] at (2.5,0){5 cm};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Les droites particulières d'un triangle}
+
+\begin{activite}{lire le codage}
+\begin{center}
+\begin{tikzpicture}[scale=.58]
+\begin{scope}\draw[dr] (0,0)--(5,0)--(1.4,3)--cycle;\draw[res] (1.4,-.7)--(1.4,3.7);\ad{1.4}{0}{0}\node[below left] at (0,0){$B$};\node[below right] at (5,0){$C$};\node[left] at (1.35,3.2){$A$};\node at (2.5,-1.5){figure 1};\end{scope}
+\begin{scope}[xshift=6.9cm]\draw[dr] (5,0)--(1.4,3)--(0,0);\draw[dr,code1] (0,0)--(2.5,0);\draw[dr,code1] (2.5,0)--(5,0);\draw[res] ($(1.4,3)!-.2!(2.5,0)$)--($(1.4,3)!1.2!(2.5,0)$);\node[below left] at (0,0){$B$};\node[below right] at (5,0){$C$};\node[left] at (1.35,3.2){$A$};\node at (2.5,-1.5){figure 2};\end{scope}
+\begin{scope}[xshift=13.8cm]\draw[dr] (0,0)--(5,0)--(1.4,3)--cycle;\draw[res] (1.4,3)--($(1.4,3)!1.22!(2.07,0)$);\begin{scope}[shift={(1.4,3)}]\draw[bleu,thick] (244.98:.75) arc(244.98:320.19:.75);\draw[bleu,thick] (263.8:.63)--(263.8:.87) (301.4:.63)--(301.4:.87);\end{scope}\node[below left] at (0,0){$B$};\node[below right] at (5,0){$C$};\node[left] at (1.35,3.2){$A$};\node at (2.5,-1.5){figure 3};\end{scope}
+\begin{scope}[xshift=20.7cm]\draw[dr] (5,0)--(1.4,3)--(0,0);\draw[dr,code1] (0,0)--(2.5,0);\draw[dr,code1] (2.5,0)--(5,0);\draw[res] (2.5,-.7)--(2.5,3.5);\ad{2.5}{0}{0}\node[below left] at (0,0){$B$};\node[below right] at (5,0){$C$};\node[left] at (1.35,3.2){$A$};\node at (2.5,-1.5){figure 4};\end{scope}
+\end{tikzpicture}
+\end{center}
+Pour chaque ligne orange, réponds par oui ou par non :
+\begin{enumerate}
+\item Passe-t-elle par le sommet $A$ ?
+\item Passe-t-elle par le milieu de $[BC]$ ?
+\item Est-elle perpendiculaire à $(BC)$ ?
+\item Partage-t-elle l'angle $\an{BAC}$ en deux angles de même mesure ?
+\end{enumerate}
+Quelle ligne sais-tu déjà nommer ?
+\end{activite}
+
+\needspace{6cm}
+\begin{correction}
+D'après le codage :
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|m{6.7cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|}
+\hline\rowcolor{gris!12}&\textbf{figure 1}&\textbf{figure 2}&\textbf{figure 3}&\textbf{figure 4}\\\hline
+passe par $A$&oui&oui&oui&non\\\hline
+passe par le milieu de $[BC]$&non&oui&non&oui\\\hline
+perpendiculaire à $(BC)$&oui&non&non&oui\\\hline
+partage $\an{BAC}$ en deux angles égaux&non&non&oui&non\\\hline
+\end{tabular}
+\end{center}
+On connaît déjà la \textbf{bissectrice} de l'angle $\an{BAC}$ (figure 3) et la \textbf{médiatrice} de $[BC]$ (figure 4).
+\end{correction}
+
+\needspace{6cm}
+\begin{definition}[Hauteur, médiane, bissectrice, médiatrice]
+\begin{itemize}
+\item Une \textbf{hauteur} est une droite qui passe par un \textbf{sommet} et qui est \textbf{perpendiculaire} au côté opposé.
+\item Une \textbf{médiane} est une droite qui passe par un \textbf{sommet} et par le \textbf{milieu} du côté opposé.
+\item Une \textbf{bissectrice} d'un triangle est la bissectrice de l'un de ses \textbf{angles}.
+\item Une \textbf{médiatrice} d'un triangle est la médiatrice de l'un de ses \textbf{côtés} : elle est \textbf{perpendiculaire} à ce côté et passe par son \textbf{milieu}.
+\end{itemize}
+Un triangle a 3 hauteurs, 3 médianes, 3 bissectrices et 3 médiatrices.
+\end{definition}
+
+\begin{remarque}
+La hauteur qui passe par $A$ s'appelle la \textbf{hauteur issue de $A$}. Une médiatrice ne passe pas toujours par un sommet.
+\end{remarque}
+
+\needspace{8cm}
+\begin{retenir}[Hauteur et médiatrice à la règle et à l'équerre]
+\begin{center}
+\begin{tikzpicture}[scale=.73]
+\begin{scope}\eq{1.1}{0}{0}\draw[dr] (0,0)--(3.6,0)--(1.1,1.5)--cycle;\node[below left] at (0,0){$B$};\node[below right] at (3.6,0){$C$};\node[above left] at (1.1,1.5){$A$};\end{scope}
+\begin{scope}[xshift=5.4cm]\draw[dr] (0,0)--(3.6,0)--(1.1,1.5)--cycle;\draw[res] (1.1,-.5)--(1.1,2.1);\ad{1.1}{0}{0}\node[below left] at (0,0){$B$};\node[below right] at (3.6,0){$C$};\node[left] at (1.05,1.7){$A$};\end{scope}
+\begin{scope}[xshift=11cm]\eq{1.8}{0}{0}\draw[dr] (0,0)--(3.6,0)--(1.1,1.5)--cycle;\px{1.8}{0}{I}{below}\node[below left] at (0,0){$B$};\node[below right] at (3.6,0){$C$};\node[above] at (1.1,1.5){$A$};\end{scope}
+\begin{scope}[xshift=16.4cm]\draw[dr] (3.6,0)--(1.1,1.5)--(0,0);\draw[dr,code1] (0,0)--(1.8,0);\draw[dr,code1] (1.8,0)--(3.6,0);\draw[res] (1.8,-.5)--(1.8,2.1);\ad{1.8}{0}{0}\node[below left] at (0,0){$B$};\node[below right] at (3.6,0){$C$};\node[above] at (1.1,1.5){$A$};\end{scope}
+\node at (4.5,-1.2){hauteur issue de $A$};\node at (15.5,-1.2){médiatrice de $[BC]$};
+\end{tikzpicture}
+\end{center}
+\textbf{Hauteur issue de $A$ :} on place un côté de l'angle droit de l'équerre sur $(BC)$. On fait glisser l'équerre jusqu'à ce que l'autre côté passe par $A$. On trace la droite.
+
+\textbf{Médiatrice de $[BC]$ :} avec la règle graduée, on place le milieu $I$ de $[BC]$. Avec l'équerre, on trace la perpendiculaire à $(BC)$ qui passe par $I$.
+\end{retenir}
+
+\needspace{9cm}
+\begin{retenir}[Hauteur et médiatrice à la règle et au compas]
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}\coordinate(A)at(1.4,2.4);\coordinate(E)at(.163,0);\coordinate(F)at(2.637,0);
+\draw[dr] (0,0)--(4.2,0)--(A)--cycle;\draw[dr,gray] (-.6,0)--(0,0) (4.2,0)--(4.7,0);\arcc{A}{234}{306}{2.7}\px{.163}{0}{}{below}\px{2.637}{0}{F}{below right}\node[below right=1pt] at (.2,0){$E$};\node[above] at (A){$A$};\node[above left] at (0,0){$B$};\node[above right] at (4.2,0){$C$};\node at (2,-2.1){étape 1};\end{scope}
+\begin{scope}[xshift=6.3cm]\coordinate(A)at(1.4,2.4);\coordinate(E)at(.163,0);\coordinate(F)at(2.637,0);
+\draw[dr] (0,0)--(4.2,0)--(A)--cycle;\draw[res] (1.4,3)--(1.4,-1.6);\ad{1.4}{0}{0}\arcc{E}{-58}{-28}{1.7}\arcc{F}{208}{238}{1.7}\px{.163}{0}{}{below}\px{2.637}{0}{F}{below right}\node[below=2pt] at (.2,0){$E$};\node[right=3pt] at (1.4,-1.17){$K$};\node[left] at (1.35,2.6){$A$};\node[above left] at (0,0){$B$};\node[above right] at (4.2,0){$C$};\node at (2,-2.1){étape 2};\end{scope}
+\begin{scope}[xshift=13.2cm]\coordinate(B)at(0,0);\coordinate(C)at(4.2,0);
+\draw[dr] (0,0)--(4.2,0)--(1.4,2.4)--cycle;\draw[res] (2.1,2.7)--(2.1,-1.9);\ad{2.1}{0}{0}\arcc{B}{20}{52}{2.6}\arcc{B}{-52}{-20}{2.6}\arcc{C}{128}{160}{2.6}\arcc{C}{200}{232}{2.6}\node[above] at (1.4,2.4){$A$};\node[left] at (0,0){$B$};\node[right] at (4.2,0){$C$};\node at (2.1,-2.7){médiatrice de $[BC]$};\end{scope}
+\node at (5,-2.7){hauteur issue de $A$};
+\end{tikzpicture}
+\end{center}
+\textbf{Hauteur issue de $A$ :}
+\begin{enumerate}
+\item On trace un arc de centre $A$ qui coupe la droite $(BC)$ en deux points $E$ et $F$ (on prolonge $[BC]$ si besoin).
+\item Avec un même écartement, on trace un arc de centre $E$ et un arc de centre $F$. Ils se coupent en $K$, de l'autre côté de $(BC)$. On trace la droite $(AK)$.
+\end{enumerate}
+\textbf{Médiatrice de $[BC]$ :} avec un même écartement, plus grand que la moitié de $BC$, on trace deux arcs de centre $B$ et deux arcs de centre $C$. On relie les deux points où ils se coupent.
+\end{retenir}
+
+\needspace{8cm}
+\begin{retenir}[Médiane et bissectrice]
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\begin{scope}\draw[dr] (5,0)--(1.4,3)--(0,0);\draw[dr,code1] (0,0)--(2.5,0);\draw[dr,code1] (2.5,0)--(5,0);\draw[res] ($(1.4,3)!-.15!(2.5,0)$)--($(1.4,3)!1.2!(2.5,0)$);\node[below left] at (0,0){$B$};\node[below right] at (5,0){$C$};\node[left] at (1.35,3.2){$A$};\node[below left] at (2.6,0){$M$};\node at (2.5,-1.1){médiane issue de $A$};\end{scope}
+\begin{scope}[xshift=8cm]\coordinate(A)at(1.4,3);\coordinate(E)at(.8925,1.9126);\coordinate(F)at(2.3218,2.2318);\coordinate(K)at(1.8143,1.1444);\draw[dr] (0,0)--(5,0)--(A)--cycle;\arcc{A}{236}{329}{1.2}\arcc{E}{305}{337}{1.2}\arcc{F}{228}{262}{1.2}\draw[res] (A)--($(A)!1.2!(2.07,0)$);\node[left] at (E){$E$};\node[above right] at (F){$F$};\node[right=4pt] at (K){$K$};\node[above] at (A){$A$};\node[below left] at (0,0){$B$};\node[below right] at (5,0){$C$};\node at (2.5,-1.1){bissectrice de l'angle $\an{BAC}$};\end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{Médiane issue de $A$ :} on place le milieu $M$ de $[BC]$, puis on trace la droite $(AM)$.
+
+\textbf{Bissectrice de l'angle $\an{BAC}$ :} on trace un arc de centre $A$ qui coupe les côtés $[AB]$ et $[AC]$ en $E$ et $F$. Avec un même écartement, on trace un arc de centre $E$ et un arc de centre $F$ : ils se coupent en $K$. On trace $[AK)$. On peut aussi utiliser le rapporteur (C10).
+\end{retenir}
+
+\needspace{7cm}
+\begin{application}
+\begin{enumerate}
+\item \begin{minipage}[t]{.55\linewidth}Dans le triangle $RST$ ci-contre, donne le nom de chacune des lignes $(d_1)$, $(d_2)$, $(d_3)$ et $[Sx)$. Justifie avec le codage.\end{minipage}\hfill
+\begin{minipage}[t]{.4\linewidth}\vspace{-1em}\centering
+\begin{tikzpicture}[scale=.72]
+\draw[dr] (6,0)--(1,3.2)--(0,0);\draw[dr,code1] (0,0)--(3,0);\draw[dr,code1] (3,0)--(6,0);
+\draw[res] (1,-.7)--(1,3.8) node[above]{$(d_1)$};\ad{1}{0}{0}
+\draw[res,vert] ($(1,3.2)!-.15!(3,0)$)--($(1,3.2)!1.22!(3,0)$) node[below right]{$(d_2)$};
+\draw[res,bleu] (3,-.7)--(3,3.8) node[above]{$(d_3)$};\ad{3}{0}{0}
+\draw[res,gris] (0,0)--(36.32:5.2) node[right]{$x$};
+\draw[rouge,thick] (.6,0) arc(0:72.65:.6);\foreach \a in {18.2,54.5} {\draw[rouge,thick] (\a:.5)--(\a:.7);}
+\node[left] at (.95,3.3){$R$};\node[below left] at (0,0){$S$};\node[below right] at (6,0){$T$};
+\end{tikzpicture}
+\end{minipage}
+\item Construis un triangle $ABC$ tel que $AB=6$ cm, $AC=5$ cm et $BC=7$ cm. Construis :
+
+a) à la règle et à l'équerre, la hauteur issue de $A$ ;\\
+b) à la règle et au compas, la hauteur issue de $B$ ;\\
+c) à la règle et au compas, la médiatrice de $[BC]$ ;\\
+d) la médiane issue de $C$ ; \quad e) la bissectrice de l'angle $\an{ABC}$.
+\end{enumerate}
+\end{application}
+
+\needspace{9cm}
+\begin{correction}
+\begin{enumerate}
+\item $(d_1)$ passe par $R$ et est perpendiculaire à $(ST)$ : c'est la \textbf{hauteur} issue de $R$.
+
+$(d_2)$ passe par $R$ et par le milieu de $[ST]$ : c'est la \textbf{médiane} issue de $R$.
+
+$(d_3)$ est perpendiculaire à $[ST]$ et passe par son milieu : c'est la \textbf{médiatrice} de $[ST]$.
+
+$[Sx)$ partage l'angle $\an{RST}$ en deux angles de même mesure : c'est la \textbf{bissectrice} de $\an{RST}$.
+\item On suit les méthodes du cours. On doit obtenir (figures réduites) :
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.56]
+\begin{scope}\coordinate(B)at(0,0);\coordinate(C)at(7,0);\coordinate(A)at(4.286,4.199);\coordinate(H)at($(A)!(B)!(C)$);\draw[dr] (A)--(B)--(C)--cycle;\draw[res] (4.286,-.8)--(4.286,5);\ada{4.286,0}{0}\draw[res,vert] ($(B)!-.12!(H)$)--($(B)!1.15!(H)$);\ada{H}{122.9}\nm{A}{A}{above left}\node[below] at (.1,-.2){$B$};\nm{C}{C}{below right}\node at (3.5,-1.7){a) et b)};\end{scope}
+\begin{scope}[xshift=9.6cm]\coordinate(B)at(0,0);\coordinate(C)at(7,0);\coordinate(A)at(4.286,4.199);\coordinate(N)at($(A)!.5!(B)$);\draw[dr] (A)--(C);\draw[dr,code2] (A)--(N);\draw[dr,code2] (N)--(B);\draw[dr,code1] (B)--(3.5,0);\draw[dr,code1] (3.5,0)--(C);\draw[res] (3.5,-.8)--(3.5,5);\ada{3.5,0}{0}\draw[res,vert] ($(C)!-.1!(N)$)--($(C)!1.2!(N)$);\nm{A}{A}{above}\nm{B}{B}{below left}\node[below] at (7,-.35){$C$};\node at (3.5,-1.7){c) et d)};\end{scope}
+\begin{scope}[xshift=19.2cm]\coordinate(B)at(0,0);\coordinate(C)at(7,0);\coordinate(A)at(4.286,4.199);\draw[dr] (A)--(B)--(C)--cycle;\draw[res] (B)--(22.21:7);\draw[bleu,thick] (1.2,0) arc(0:44.42:1.2);\foreach \a in {11.1,33.3} {\draw[bleu,thick] (\a:1.05)--(\a:1.35);}\nm{A}{A}{above}\nm{B}{B}{below left}\nm{C}{C}{below right}\node at (3.5,-1.7){e)};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Triangle isocèle, triangle équilatéral}
+
+\begin{activite}{construire, puis plier}
+\begin{enumerate}
+\item Trace un segment $[BC]$ de 4 cm. Trace un arc de centre $B$ et un arc de centre $C$, tous deux de rayon 6 cm. Ils se coupent en $A$. Trace le triangle $ABC$ et compare $AB$ et $AC$.
+\item Découpe le triangle et plie-le pour amener $B$ sur $C$. Par quels points passe le pli ?
+\item Recommence avec deux arcs de rayon 4 cm. Compare les trois côtés. Combien de plis différents superposent les deux moitiés du triangle ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $AB=AC=6$ cm.
+\item Le pli passe par $A$ et par le milieu de $[BC]$. Les deux moitiés se superposent : le pli est un \textbf{axe de symétrie} du triangle.
+\item Les trois côtés mesurent 4 cm. Il y a \textbf{3 plis} : un par sommet.
+\end{enumerate}
+\end{correction}
+
+\needspace{6.5cm}
+\begin{definition}[Triangle isocèle, triangle équilatéral]
+\begin{minipage}{.6\linewidth}
+\begin{itemize}
+\item Un triangle \textbf{isocèle} a \textbf{deux côtés de même longueur}. Si $AB=AC$, le triangle $ABC$ est \textbf{isocèle en $A$} : $A$ est le \textbf{sommet principal} et $[BC]$ est la \textbf{base}.
+\item Un triangle \textbf{équilatéral} a ses \textbf{trois côtés de même longueur}.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\begin{scope}\draw[dr] (0,0)--(2.2,0);\draw[dr,code1] (0,0)--(1.1,2.8);\draw[dr,code1] (2.2,0)--(1.1,2.8);\node[left] at (0,0){$B$};\node[right] at (2.2,0){$C$};\node[above] at (1.1,2.8){$A$};\node at (1.1,-.7){\small isocèle en $A$};\end{scope}
+\begin{scope}[xshift=4.2cm]\draw[dr,code2] (0,0)--(2.6,0);\draw[dr,code2] (0,0)--(60:2.6);\draw[dr,code2] (2.6,0)--(60:2.6);\node[left] at (0,0){$E$};\node[right] at (2.6,0){$F$};\node[above] at (60:2.6){$D$};\node at (1.3,-.7){\small équilatéral};\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{7.5cm}
+\begin{retenir}[Construire à la règle et au compas]
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\begin{scope}\coordinate(B)at(0,0);\coordinate(C)at(4,0);\draw[dr] (0,0)--(4,0);\draw[res] (0,0)--(2,4.583)--(4,0);\arcc{B}{54}{78}{5}\arcc{C}{102}{126}{5}\node[below left] at (0,0){$B$};\node[below right] at (4,0){$C$};\node[above=3pt] at (2,4.6){$A$};\node[left] at (.9,2.3){5 cm};\node[right] at (3.1,2.3){5 cm};\node[below] at (2,0){4 cm};\node at (2,-1.6){isocèle en $A$};\end{scope}
+\begin{scope}[xshift=11cm]\coordinate(E)at(0,0);\coordinate(F)at(4.5,0);\draw[dr] (0,0)--(4.5,0);\draw[res] (0,0)--(60:4.5)--(4.5,0);\arcc{E}{46}{74}{4.5}\arcc{F}{106}{134}{4.5}\node[below left] at (0,0){$E$};\node[below right] at (4.5,0){$F$};\node[above=3pt] at (60:4.5){$D$};\node[below] at (2.25,0){4,5 cm};\node at (2.25,-1.6){équilatéral};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace la base $[BC]$.
+\item \textbf{Isocèle :} avec un \textbf{même écartement} (ici 5 cm), on trace un arc de centre $B$ et un arc de centre $C$. Ils se coupent en $A$.
+
+\textbf{Équilatéral :} on fait de même, avec un écartement égal à la \textbf{longueur du premier côté} (ici 4,5 cm).
+\item On trace les deux autres côtés.
+\end{enumerate}
+\end{retenir}
+
+\needspace{8cm}
+\begin{retenir}[Axes de symétrie]
+\begin{minipage}{.55\linewidth}
+\begin{itemize}
+\item Un triangle \textbf{isocèle} (non équilatéral) a \textbf{un} axe de symétrie : la \textbf{médiatrice de sa base}. Elle passe par le sommet principal.
+\item Un triangle \textbf{équilatéral} a \textbf{trois} axes de symétrie : les \textbf{médiatrices de ses trois côtés}.
+\end{itemize}
+Pour construire l'axe d'un triangle isocèle, on trace la droite qui passe par le sommet principal et par le milieu de la base. Pour un triangle équilatéral, on recommence avec chaque sommet.
+
+L'axe est à la fois médiatrice de la base, hauteur, médiane et bissectrice.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.76]
+\begin{scope}\draw[dr] (0,0)--(2.2,0);\draw[dr,code1] (0,0)--(1.1,2.8);\draw[dr,code1] (2.2,0)--(1.1,2.8);\draw[res,dashed] (1.1,-.6)--(1.1,3.5);\ad{1.1}{0}{0}\node[left] at (0,0){$B$};\node[right] at (2.2,0){$C$};\node[left] at (1.1,3.1){$A$};\end{scope}
+\begin{scope}[xshift=4cm]\coordinate(E)at(0,0);\coordinate(F)at(2.8,0);\coordinate(D)at(60:2.8);\draw[dr,code2] (E)--(F);\draw[dr,code2] (E)--(D);\draw[dr,code2] (F)--(D);\draw[res,dashed] (1.4,-.5)--(1.4,3.1) (210:.5)--(30:3) ($(F)+(-30:.5)$)--($(F)+(150:3)$);\node[left] at (0,.05){$E$};\node[right] at (2.8,.05){$F$};\node[left] at (1.35,2.65){$D$};\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Le triangle $DEF$ est isocèle en $E$. On sait que $DE=4$ cm et $DF=6$ cm. Donne la longueur $EF$ et nomme la base.
+\item Construis à la règle et au compas un triangle $ABC$ isocèle en $A$ tel que $BC=4$ cm et $AB=6$ cm. Construis son axe de symétrie.
+\item Construis à la règle et au compas un triangle équilatéral $KLM$ de côté 5 cm. Construis ses axes de symétrie.
+\end{enumerate}
+\end{application}
+
+\needspace{7cm}
+\begin{correction}
+\begin{minipage}{.5\linewidth}
+\begin{enumerate}
+\item Le triangle est isocèle en $E$, donc $EF=ED=\rep{4}$ cm. La base est $\rep{[DF]}$.
+\item On trace $[BC]$, puis deux arcs de rayon 6 cm de centres $B$ et $C$. L'axe passe par $A$ et par le milieu de $[BC]$.
+\item On trace $[KL]$, puis deux arcs de rayon 5 cm de centres $K$ et $L$. Il y a \textbf{trois} axes : chacun passe par un sommet et par le milieu du côté opposé.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.5]
+\begin{scope}\coordinate(B)at(0,0);\coordinate(C)at(4,0);\draw[dr,code2] (0,0)--(2,0);\draw[dr,code2] (2,0)--(4,0);\draw[dr] (0,0)--(2,5.657)--(4,0);\arcc{B}{62}{80}{6}\arcc{C}{100}{118}{6}\draw[res,dashed] (2,-.9)--(2,6.8);\ad{2}{0}{0}\node[below left] at (0,0){$B$};\node[below right] at (4,0){$C$};\node[left=3pt] at (1.8,6.3){$A$};\end{scope}
+\begin{scope}[xshift=7.5cm]\coordinate(K)at(0,0);\coordinate(L)at(5,0);\draw[dr] (0,0)--(5,0)--(60:5)--cycle;\arcc{K}{50}{70}{5}\arcc{L}{110}{130}{5}\draw[res,dashed] (2.5,-.9)--(2.5,5.6) (210:.8)--(30:5.2) ($(L)+(-30:.8)$)--($(L)+(150:5.2)$);\node[below] at (0,-.35){$K$};\node[below] at (5,-.35){$L$};\node[left=4pt] at (2.4,4.95){$M$};\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%=====================================================
+\needspace{10cm}
+\section{Les quadrilatères}
+
+\begin{activite}{trier des quadrilatères}
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\draw[gray!40] (0,-6) grid (24,3);
+\draw[dr,fill=vert!18] (1,0)--(5,0)--(6,2)--(2,2)--cycle;\node at (3.5,1){1};
+\draw[dr,fill=vert!18] (8,0) rectangle (12,2);\node at (10,1){2};
+\draw[dr,fill=vert!18] (13,0)--(18,0)--(17,2)--(14,2)--cycle;\node at (15.5,1){3};
+\draw[dr,fill=vert!18] (19,0)--(23,0)--(21,2)--(19,2)--cycle;\node at (20.4,1){4};
+\draw[dr,fill=vert!18] (1,-3)--(4,-1)--(7,-3)--(4,-5)--cycle;\node at (4,-3){5};
+\draw[dr,fill=vert!18] (9,-5) rectangle (12,-2);\node at (10.5,-3.5){6};
+\draw[dr,fill=vert!18] (14,-5)--(20,-5)--(18,-2)--(15,-2)--cycle;\node at (16.7,-3.5){7};
+\end{tikzpicture}
+\end{center}
+En t'aidant du quadrillage, donne les numéros des figures qui ont :
+\begin{enumerate}
+\item des côtés opposés parallèles deux à deux ;
+\item \textbf{seulement} deux côtés parallèles ;
+\item quatre angles droits ;
+\item quatre côtés de même longueur.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Figures \textbf{1, 2, 5 et 6}.
+\item Figures \textbf{3, 4 et 7}.
+\item Figures \textbf{2 et 6}.
+\item Figures \textbf{5 et 6}. La figure 6 apparaît trois fois : le carré a toutes ces propriétés.
+\end{enumerate}
+\end{correction}
+
+\needspace{5.5cm}
+\begin{definition}[Quadrilatère]
+\begin{minipage}{.63\linewidth}
+Un \textbf{quadrilatère} est un polygone à \textbf{quatre côtés}. Dans le quadrilatère $ABCD$ :
+\begin{itemize}
+\item $[AB]$ et $[BC]$ sont deux côtés \textbf{consécutifs} ;
+\item $[AB]$ et $[CD]$ sont deux côtés \textbf{opposés} ;
+\item $A$ et $C$ sont deux sommets \textbf{opposés} ;
+\item $[AC]$ et $[BD]$ sont les \textbf{diagonales}.
+\end{itemize}
+On nomme les sommets \textbf{dans l'ordre} où on les rencontre en suivant le contour.
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,fill=vert!12] (0,0)--(4,.3)--(3.3,2.5)--(.7,2.1)--cycle;\draw[res,dashed] (0,0)--(3.3,2.5) (4,.3)--(.7,2.1);
+\node[below left] at (0,0){$A$};\node[below right] at (4,.3){$B$};\node[above right] at (3.3,2.5){$C$};\node[above left] at (.7,2.1){$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{16cm}
+\begin{definition}[Les quadrilatères particuliers]
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|m{3.4cm}|C{4cm}|m{6.7cm}|}
+\hline\rowcolor{vert!20}\centering\textbf{Nom}&\textbf{Figure}&\centering\arraybackslash\textbf{Définition}\\\hline
+\textbf{trapèze}&\rule{0pt}{1.6cm}\begin{tikzpicture}[scale=.6]\draw[dr] (4,0)--(2.8,1.6) (1.1,1.6)--(0,0);\draw[res] (0,0)--(4,0) (2.8,1.6)--(1.1,1.6);\end{tikzpicture}&quadrilatère qui a \textbf{deux côtés parallèles} : la grande base et la petite base\\\hline
+\textbf{trapèze rectangle}&\rule{0pt}{1.6cm}\begin{tikzpicture}[scale=.6]\draw[dr] (4,0)--(2.4,1.6) (0,1.6)--(0,0);\draw[res] (0,0)--(4,0) (2.4,1.6)--(0,1.6);\ad{0}{0}{0}\ad{0}{1.6}{-90}\end{tikzpicture}&trapèze qui a un côté \textbf{perpendiculaire} aux bases\\\hline
+\textbf{trapèze isocèle}&\rule{0pt}{1.6cm}\begin{tikzpicture}[scale=.6]\draw[dr,code1] (4,0)--(3,1.6);\draw[dr,code1] (1,1.6)--(0,0);\draw[res] (0,0)--(4,0) (3,1.6)--(1,1.6);\end{tikzpicture}&trapèze dont les deux côtés \textbf{non parallèles} ont la \textbf{même longueur}\\\hline
+\textbf{parallélogramme}&\rule{0pt}{1.6cm}\begin{tikzpicture}[scale=.6]\draw[res] (0,0)--(3.4,0) (4.4,1.6)--(1,1.6);\draw[res,vert] (3.4,0)--(4.4,1.6) (1,1.6)--(0,0);\end{tikzpicture}&quadrilatère dont les côtés opposés sont \textbf{parallèles deux à deux}\\\hline
+\textbf{rectangle}&\rule{0pt}{1.6cm}\begin{tikzpicture}[scale=.6]\draw[dr] (0,0) rectangle (3.8,1.6);\ad{0}{0}{0}\ad{3.8}{0}{90}\ad{3.8}{1.6}{180}\ad{0}{1.6}{-90}\end{tikzpicture}&quadrilatère qui a \textbf{quatre angles droits}\\\hline
+\textbf{losange}&\rule{0pt}{1.7cm}\begin{tikzpicture}[scale=.6]\draw[dr,code1] (0,0)--(2,1.1);\draw[dr,code1] (2,1.1)--(4,0);\draw[dr,code1] (4,0)--(2,-1.1);\draw[dr,code1] (2,-1.1)--(0,0);\end{tikzpicture}&quadrilatère qui a \textbf{quatre côtés de même longueur}\\\hline
+\textbf{carré}&\rule{0pt}{1.6cm}\begin{tikzpicture}[scale=.6]\draw[dr,code1] (0,0)--(1.8,0);\draw[dr,code1] (1.8,0)--(1.8,1.8);\draw[dr,code1] (1.8,1.8)--(0,1.8);\draw[dr,code1] (0,1.8)--(0,0);\ad{0}{0}{0}\ad{1.8}{0}{90}\ad{1.8}{1.8}{180}\ad{0}{1.8}{-90}\end{tikzpicture}&quadrilatère qui a \textbf{quatre angles droits} et \textbf{quatre côtés de même longueur}\\\hline
+\end{tabular}
+\end{center}
+\end{definition}
+
+\begin{remarque}
+Le rectangle, le losange et le carré sont des parallélogrammes particuliers. Un carré est à la fois un rectangle et un losange. Dans un parallélogramme, les côtés opposés ont la même longueur.
+\end{remarque}
+
+\needspace{6cm}
+\begin{application}
+\begin{enumerate}
+\item $EFGH$ est un quadrilatère. Nomme : a) deux côtés consécutifs ; \quad b) le côté opposé à $[EF]$ ; \quad c) le sommet opposé à $F$ ; \quad d) les diagonales.
+\item Donne le nom le plus précis du quadrilatère décrit :
+
+a) Il a quatre angles droits, une longueur de 5 cm et une largeur de 3 cm.\\
+b) Ses quatre côtés mesurent 4 cm et il n'a pas d'angle droit.\\
+c) Il a seulement deux côtés parallèles et deux angles droits.\\
+d) Ses quatre côtés mesurent 6 cm et il a quatre angles droits.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item a) par exemple $[EF]$ et $[FG]$ ; \quad b) $\rep{[GH]}$ ; \quad c) $\rep{H}$ ; \quad d) $\rep{[EG]}$ et $\rep{[FH]}$.
+\item a) \textbf{rectangle} ; \quad b) \textbf{losange} ; \quad c) \textbf{trapèze rectangle} ; \quad d) \textbf{carré}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{10cm}
+\section{Construire un parallélogramme, un trapèze}
+
+\begin{retenir}[Parallélogramme à la règle et à l'équerre]
+Construis un parallélogramme $ABCD$ à partir de trois points $A$, $B$ et $D$ non alignés.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}\draw[dr] (4,0)--(0,0)--(1.3,2);\px{0}{0}{A}{below}\px{4}{0}{B}{below}\px{1.3}{2}{D}{above}\node at (2.2,-1.4){étape 1};\end{scope}
+\begin{scope}[xshift=6.7cm]\rg{-.6}{-.7}{90}{4.4}\eq{-.6}{2}{0}\draw[dr,gray] (-.6,0)--(0,0);\draw[dr] (4,0)--(0,0)--(1.3,2);\draw[res] (-.6,2)--(5.4,2);\px{0}{0}{A}{below}\px{4}{0}{B}{below}\px{1.3}{2}{D}{above}\node at (2.2,-1.4){étape 2};\end{scope}
+\begin{scope}[xshift=13.8cm]\draw[dr,gray] (.6,2)--(1.3,2) (5.3,2)--(6,2) ($(4,0)!-.15!(5.3,2)$)--(4,0) (5.3,2)--($(4,0)!1.25!(5.3,2)$);\draw[dr] (4,0)--(0,0)--(1.3,2);\draw[res] (1.3,2)--(5.3,2)--(4,0);\px{0}{0}{A}{below}\px{4}{0}{B}{below right}\px{1.3}{2}{D}{above}\px{5.3}{2}{C}{above left}\node at (2.2,-1.4){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace les côtés $[AB]$ et $[AD]$.
+\item On trace la parallèle à $(AB)$ qui passe par $D$ : on aligne l'équerre sur $(AB)$, on cale la règle contre l'équerre, puis on fait glisser l'équerre jusqu'à $D$.
+\item De la même façon, on trace la parallèle à $(AD)$ qui passe par $B$. Les deux droites se coupent en $C$.
+\end{enumerate}
+\end{retenir}
+
+\needspace{7cm}
+\begin{retenir}[Trapèze à la règle et à l'équerre]
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\begin{scope}\draw[dr,gray] (0,2)--(5.2,2);\draw[dr] (0,0)--(1,2) (3.4,2)--(5,0);\draw[res] (0,0)--(5,0) (1,2)--(3.4,2);\px{0}{0}{A}{below}\px{5}{0}{B}{below}\px{1}{2}{D}{above}\px{3.4}{2}{C}{above}\node at (2.5,-1.5){trapèze};\end{scope}
+\begin{scope}[xshift=6.8cm]\draw[dr,gray] (0,2)--(4.6,2);\draw[dr] (0,0)--(0,2) (3,2)--(5,0);\draw[res] (0,0)--(5,0) (0,2)--(3,2);\ad{0}{0}{0}\ad{0}{2}{-90}\px{0}{0}{A}{below}\px{5}{0}{B}{below}\px{0}{2}{D}{above}\px{3}{2}{C}{above}\node at (2.5,-1.5){trapèze rectangle};\end{scope}
+\begin{scope}[xshift=13.6cm]\draw[dr,code1] (0,0)--(1.2,2);\draw[dr,code1] (3.8,2)--(5,0);\draw[res] (0,0)--(5,0) (1.2,2)--(3.8,2);\draw[dr,vert,dashed] (2.5,-.5)--(2.5,2.7) node[above]{$(d)$};\ad{2.5}{0}{0}\px{0}{0}{A}{below}\px{5}{0}{B}{below}\px{1.2}{2}{D}{above}\px{3.8}{2}{C}{above}\node at (2.5,-1.5){trapèze isocèle};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \textbf{Trapèze :} on trace $[AB]$ et on place $D$ hors de $(AB)$. On trace la parallèle à $(AB)$ qui passe par $D$. On place $C$ sur cette parallèle, du même côté de $(AD)$ que $B$.
+\item \textbf{Trapèze rectangle :} on fait de même, avec $D$ sur la perpendiculaire à $(AB)$ qui passe par $A$.
+\item \textbf{Trapèze isocèle :} on trace la médiatrice $(d)$ de $[AB]$. $C$ est le symétrique de $D$ par rapport à $(d)$.
+\end{itemize}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Construis un parallélogramme $ABCD$ tel que $AB=6$ cm, $AD=4$ cm et $\an{BAD}=70$°. Mesure $[BC]$ et $[CD]$.
+\item Construis un trapèze $EFGH$ rectangle en $E$ et en $H$, de bases $EF=7$ cm et $GH=4$ cm, avec $EH=3$ cm.
+\end{enumerate}
+\end{application}
+
+\needspace{6.5cm}
+\begin{correction}
+\begin{enumerate}
+\item On trace $[AB]$, l'angle de 70°, le point $D$, puis les deux parallèles. On trouve $BC=\rep{4}$ cm et $CD=\rep{6}$ cm : les côtés opposés ont la même longueur.
+\item On trace $[EF]$, puis la perpendiculaire à $(EF)$ en $E$. On place $H$ à 3 cm de $E$. On trace la parallèle à $(EF)$ qui passe par $H$ et on place $G$ à 4 cm de $H$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\begin{scope}\draw[dr] (0,0)--(6,0)--(7.368,3.759)--(1.368,3.759)--cycle;\draw[vert,thick] (.9,0) arc(0:70:.9);\node[vert] at (35:1.6){70°};\node[below left] at (0,0){$A$};\node[below right] at (6,0){$B$};\node[above right] at (7.368,3.759){$C$};\node[above left] at (1.368,3.759){$D$};\node[below] at (3,0){6 cm};\node[left] at (.6,2){4 cm};\end{scope}
+\begin{scope}[xshift=12cm]\draw[dr] (0,0)--(7,0)--(4,3)--(0,3)--cycle;\ad{0}{0}{0}\ad{0}{3}{-90}\node[below left] at (0,0){$E$};\node[below right] at (7,0){$F$};\node[above right] at (4,3){$G$};\node[above left] at (0,3){$H$};\node[below] at (3.5,0){7 cm};\node[above] at (2,3){4 cm};\node[left] at (0,1.5){3 cm};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Construire un rectangle, un losange, un carré}
+
+\begin{retenir}[Rectangle et carré à la règle graduée et à l'équerre]
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\begin{scope}\draw[dr] (0,0)--(4.4,0);\px{0}{0}{A}{below}\px{4.4}{0}{B}{below}\node at (2.2,-1.5){étape 1};\end{scope}
+\begin{scope}[xshift=7.6cm]\draw[dr] (0,0)--(4.4,0);\draw[dr] (0,0)--(0,3.2) (4.4,0)--(4.4,3.2);\ad{0}{0}{0}\ad{4.4}{0}{90}\px{0}{0}{A}{below}\px{4.4}{0}{B}{below}\node at (2.2,-1.5){étape 2};\end{scope}
+\begin{scope}[xshift=15.2cm]\draw[dr,gray] (0,2.4)--(0,3.2) (4.4,2.4)--(4.4,3.2);\draw[dr] (0,0)--(4.4,0);\draw[dr,code1] (0,0)--(0,2.4);\draw[dr,code1] (4.4,0)--(4.4,2.4);\draw[res] (0,2.4)--(4.4,2.4);\ad{0}{0}{0}\ad{4.4}{0}{90}\px{0}{0}{A}{below}\px{4.4}{0}{B}{below}\px{0}{2.4}{D}{left}\px{4.4}{2.4}{C}{right}\node at (2.2,-1.5){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace un côté $[AB]$.
+\item Avec l'équerre, on trace, du même côté de $(AB)$, la perpendiculaire en $A$ et la perpendiculaire en $B$.
+\item On place $D$ et $C$ sur ces perpendiculaires, à la même distance de $A$ et de $B$ : c'est l'autre dimension. On trace $[CD]$.
+\end{enumerate}
+\textbf{Pour un carré}, on place $D$ et $C$ à une distance \textbf{égale à $AB$}.
+\end{retenir}
+
+\needspace{7cm}
+\begin{retenir}[Losange à la règle et au compas]
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\begin{scope}\coordinate(A)at(0,0);\draw[dr,code1] (0,0)--(3.2,0);\draw[dr,code1] (0,0)--(55:3.2);\arcc{A}{-8}{63}{3.2}\px{0}{0}{A}{below}\px{3.2}{0}{B}{below right}\px{1.835}{2.621}{D}{above right}\node at (2.2,-1.5){étape 1};\end{scope}
+\begin{scope}[xshift=7.6cm]\coordinate(B)at(3.2,0);\coordinate(D)at(1.835,2.621);\draw[dr,code1] (0,0)--(3.2,0);\draw[dr,code1] (0,0)--(55:3.2);\arcc{B}{42}{68}{3.2}\arcc{D}{-13}{13}{3.2}\px{0}{0}{A}{below}\px{3.2}{0}{B}{below}\px{1.835}{2.621}{D}{above}\px{5.035}{2.621}{C}{right=4pt}\node at (2.2,-1.5){étape 2};\end{scope}
+\begin{scope}[xshift=15.2cm]\draw[dr,code1] (0,0)--(3.2,0);\draw[dr,code1] (0,0)--(55:3.2);\draw[res,code1] (3.2,0)--(5.035,2.621);\draw[res,code1] (5.035,2.621)--(1.835,2.621);\px{0}{0}{A}{below}\px{3.2}{0}{B}{below}\px{1.835}{2.621}{D}{above}\px{5.035}{2.621}{C}{above}\node at (2.2,-1.5){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace deux côtés $[AB]$ et $[AD]$ de même longueur.
+\item On garde cet écartement. On trace un arc de centre $B$ et un arc de centre $D$. Ils se coupent en $C$.
+\item On trace $[BC]$ et $[CD]$.
+\end{enumerate}
+\end{retenir}
+
+\needspace{5cm}
+\begin{activite}{plier une feuille}
+Prends une feuille rectangulaire (non carrée).
+\begin{enumerate}
+\item Plie-la en deux pour que les deux moitiés se superposent exactement. Combien de plis différents trouves-tu ?
+\item Plie-la suivant une diagonale. Les deux parties se superposent-elles par ce pliage ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On trouve \textbf{deux} plis : chacun passe par les milieux de deux côtés opposés.
+\item \textbf{Non.} La diagonale d'un rectangle non carré n'est pas un axe de symétrie.
+\end{enumerate}
+\end{correction}
+
+\needspace{5.5cm}
+\begin{retenir}[Axes de symétrie d'un rectangle]
+\begin{minipage}{.58\linewidth}
+Un rectangle (non carré) a \textbf{deux} axes de symétrie : les \textbf{médiatrices de ses côtés}.
+
+Pour les construire, on trace la médiatrice de la longueur $[AB]$ et la médiatrice de la largeur $[BC]$. On peut aussi relier les milieux des côtés opposés.
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,code1] (0,0)--(2.2,0);\draw[dr,code1] (2.2,0)--(4.4,0);\draw[dr,code2] (4.4,0)--(4.4,1.2);\draw[dr,code2] (4.4,1.2)--(4.4,2.4);\draw[dr] (4.4,2.4)--(0,2.4)--(0,0);
+\draw[res,dashed] (2.2,-.6)--(2.2,3) (-.6,1.2)--(5,1.2);\ad{2.2}{0}{0}\ad{4.4}{1.2}{90}
+\node[below left] at (0,0){$A$};\node[below right] at (4.4,0){$B$};\node[above right] at (4.4,2.4){$C$};\node[above left] at (0,2.4){$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Construis un rectangle $IJKL$ tel que $IJ=6$ cm et $JK=3,5$ cm. Construis ses axes de symétrie.
+\item Construis à la règle et au compas un losange $MNPQ$ de côté 4 cm tel que $\an{NMQ}=50$°.
+\item Construis un carré $RSTU$ de côté 4 cm.
+\end{enumerate}
+\end{application}
+
+\needspace{6cm}
+\begin{correction}
+On suit les méthodes du cours. On doit obtenir (figures réduites) :
+\begin{center}
+\begin{tikzpicture}[scale=.58]
+\begin{scope}\draw[dr] (0,0) rectangle (6,3.5);\ad{0}{0}{0}\ad{6}{0}{90}\ad{6}{3.5}{180}\ad{0}{3.5}{-90}\draw[res,dashed] (3,-.8)--(3,4.3) (-.8,1.75)--(6.8,1.75);\node[below left] at (0,0){$I$};\node[below right] at (6,0){$J$};\node[above right] at (6,3.5){$K$};\node[above left] at (0,3.5){$L$};\node[below] at (1.5,0){6 cm};\node[right] at (6,.8){3,5 cm};\end{scope}
+\begin{scope}[xshift=10.4cm]\coordinate(N)at(4,0);\coordinate(Q)at(50:4);\draw[dr] (0,0)--(4,0)--(6.571,3.064)--(2.571,3.064)--cycle;\arcc{N}{38}{62}{4}\arcc{Q}{-12}{12}{4}\draw[vert,thick] (.8,0) arc(0:50:.8);\node[vert] at (25:1.55){50°};\node[below left] at (0,0){$M$};\node[below right] at (4,0){$N$};\node[right=4pt] at (6.6,3.064){$P$};\node[above left] at (2.571,3.064){$Q$};\node[below] at (2,0){4 cm};\end{scope}
+\begin{scope}[xshift=20.5cm]\draw[dr,code1] (0,0)--(4,0);\draw[dr,code1] (4,0)--(4,4);\draw[dr,code1] (4,4)--(0,4);\draw[dr,code1] (0,4)--(0,0);\ad{0}{0}{0}\ad{4}{0}{90}\ad{4}{4}{180}\ad{0}{4}{-90}\node[below left] at (0,0){$R$};\node[below right] at (4,0){$S$};\node[above right] at (4,4){$T$};\node[above left] at (0,4){$U$};\node[below] at (2,-.1){4 cm};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Des triangles dans un triangle}
+\begin{minipage}{.6\linewidth}
+\begin{enumerate}
+\item Nomme les trois triangles de la figure.
+\item Quel est le côté opposé au sommet $A$ dans le triangle $ABD$ ?
+\item Quels sont les angles adjacents au côté $[AC]$ dans le triangle $ADC$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\draw[dr] (0,0)--(5,0)--(1.6,2.4)--cycle (1.6,2.4)--(2.6,0);
+\node[below left] at (0,0){$B$};\node[below right] at (5,0){$C$};\node[above] at (1.6,2.4){$A$};\node[below] at (2.6,0){$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Construire des triangles}
+\begin{enumerate}
+\item Construis $ABC$ tel que $AB=6$ cm, $BC=8$ cm et $AC=10$ cm. Mesure $\an{ABC}$.
+\item Construis $DEF$ tel que $EF=6$ cm, $\an{DEF}=50$° et $\an{DFE}=50$°. Mesure $DE$ et $DF$. Quelle est la nature de $DEF$ ?
+\item Peut-on construire un triangle de côtés 10 cm, 5 cm et 4 cm ? Pourquoi ?
+\end{enumerate}
+
+\exo{Une hauteur à l'extérieur}
+\begin{enumerate}
+\item Construis un triangle $ABC$ tel que $AB=4$ cm, $BC=5$ cm et $\an{ABC}=120$°.
+\item Prolonge $[BC]$, puis construis à la règle et à l'équerre la hauteur issue de $A$. Elle coupe $(BC)$ en $H$. Mesure $BH$.
+\item Construis à la règle et au compas la médiatrice de $[AC]$.
+\end{enumerate}
+
+\exo{Vrai ou faux ?}
+\begin{enumerate}
+\item Une médiane passe toujours par un sommet.
+\item Une médiatrice passe toujours par un sommet.
+\item Un triangle équilatéral a trois axes de symétrie.
+\item Un losange a toujours quatre angles droits.
+\item Un carré est un rectangle.
+\item Les diagonales d'un rectangle non carré sont des axes de symétrie.
+\end{enumerate}
+
+\exo{Calculer des longueurs}
+\begin{enumerate}
+\item Un triangle équilatéral a un périmètre de 15 cm. Calcule la longueur d'un côté.
+\item Un triangle isocèle a une base de 5 cm et un périmètre de 17 cm. Calcule la longueur des deux autres côtés.
+\item Un losange a un périmètre de 26 cm. Calcule la longueur d'un côté.
+\end{enumerate}
+
+\exo{Deux points sur un cercle}
+\begin{enumerate}
+\item Trace un cercle de centre $O$ et de rayon 4 cm. Place deux points $A$ et $B$ sur ce cercle tels que $\an{AOB}=80$°.
+\item Quelle est la nature du triangle $OAB$ ? Justifie.
+\item Construis l'axe de symétrie du triangle $OAB$.
+\end{enumerate}
+
+\exo{Du triangle au quadrilatère}
+\begin{enumerate}
+\item Construis un triangle $ABC$ isocèle en $A$ tel que $BC=4$ cm et $AB=5$ cm.
+\item Construis le point $D$, symétrique de $A$ par rapport à la droite $(BC)$.
+\item Quelle est la nature du quadrilatère $ABDC$ ? Justifie.
+\end{enumerate}
+
+\exo{Construire des quadrilatères}
+Construis :
+\begin{enumerate}
+\item un parallélogramme $ABCD$ tel que $AB=5$ cm, $AD=3$ cm et $\an{BAD}=60$° ;
+\item un trapèze isocèle $EFGH$ de bases $EF=7$ cm et $GH=3$ cm, avec une distance de 3 cm entre les bases ;
+\item un rectangle $IJKL$ de 5 cm sur 3 cm, avec ses axes de symétrie.
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item $ABC$, $ABD$ et $ADC$.
+\item C'est $\rep{[BD]}$.
+\item Ce sont $\an{DAC}$ et $\an{ACD}$.
+\end{enumerate}
+
+\cor{2}
+\begin{enumerate}
+\item On trouve $\an{ABC}=90$° : le triangle est \textbf{rectangle} en $B$.
+\item On trouve $DE=DF\approx4,7$ cm : le triangle est \textbf{isocèle} en $D$.
+\item \textbf{Non.} $5+4=9$ et $9<10$ : les deux arcs ne se coupent pas.
+\end{enumerate}
+
+\needspace{5.5cm}
+\cor{3}
+\begin{minipage}{.5\linewidth}
+La hauteur est à l'extérieur du triangle : il faut prolonger $[BC]$ au-delà de $B$.
+
+On trouve $BH=\rep{2}$ cm.
+
+En vert : la médiatrice de $[AC]$.
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\coordinate(A)at(-2,3.464);\coordinate(C)at(5,0);\coordinate(M)at($(A)!.5!(C)$);
+\draw[dr,gray] (-3,0)--(0,0);\draw[dr] (A)--(0,0)--(C);\draw[dr,code1] (A)--(M);\draw[dr,code1] (M)--(C);\draw[res] (-2,-.6)--(-2,4.4);\ad{-2}{0}{0}
+\draw[res,vert] ($(M)+(63.67:2.3)$)--($(M)+(63.67:-2.6)$);\ada{M}{63.67}
+\node[left] at (-2.1,3.6){$A$};\node[below] at (0,0){$B$};\node[below right] at (5,0){$C$};\node[below left] at (-2,0){$H$};
+\end{tikzpicture}
+\end{minipage}
+
+\cor{4}
+\begin{enumerate}
+\item \textbf{Vrai.}
+\item \textbf{Faux} : elle passe par le milieu d'un côté, mais pas toujours par un sommet.
+\item \textbf{Vrai} : ce sont les médiatrices de ses côtés.
+\item \textbf{Faux} : il a toujours quatre côtés de même longueur, mais il n'a quatre angles droits que si c'est un carré.
+\item \textbf{Vrai} : il a quatre angles droits.
+\item \textbf{Faux} : ses axes sont les médiatrices de ses côtés.
+\end{enumerate}
+
+\cor{5}
+\begin{enumerate}
+\item $15\div3=5$ : un côté mesure \textbf{5 cm}.
+\item $17-5=12$ et $12\div2=6$ : les deux autres côtés mesurent \textbf{6 cm} chacun.
+\item $26\div4=6,5$ : un côté mesure \textbf{6,5 cm}.
+\end{enumerate}
+
+\needspace{5.5cm}
+\cor{6}
+\begin{minipage}{.6\linewidth}
+\textbf{2.} $A$ et $B$ sont sur le cercle, donc $OA=OB=4$ cm. Le triangle $OAB$ est \textbf{isocèle en $O$}.
+
+\textbf{3.} L'axe est la médiatrice de la base $[AB]$. Il passe par $O$ et par le milieu de $[AB]$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.45]
+\draw[vert,thick] (0,0) circle(4);\draw[dr,code1] (0,0)--(10:4);\draw[dr,code1] (0,0)--(90:4);\draw[dr] (10:4)--(90:4);\draw[res,dashed] (50:-1.5)--(50:5);\node[right] at (10:4){$A$};\node[above] at (90:4){$B$};\node[below right] at (0,0){$O$};\fill (0,0) circle(3pt);
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{6cm}
+\cor{7}
+\begin{minipage}{.6\linewidth}
+\textbf{3.} $ABC$ est isocèle en $A$, donc $AB=AC$.
+
+La symétrie conserve les longueurs : $DB=AB$ et $DC=AC$.
+
+Donc $AB=AC=DB=DC=5$ cm. Le quadrilatère $ABDC$ a quatre côtés de même longueur : c'est un \textbf{losange}.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.48]
+\draw[dr,gray] (-1,0)--(5,0);\draw[dr] (0,0)--(4,0);\draw[dr,code1] (0,0)--(2,4.583);\draw[dr,code1] (4,0)--(2,4.583);\draw[res,code1] (0,0)--(2,-4.583);\draw[res,code1] (4,0)--(2,-4.583);\node[above left] at (0,0){$B$};\node[above right] at (4,0){$C$};\node[above] at (2,4.583){$A$};\node[below] at (2,-4.583){$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{6.5cm}
+\cor{8}
+On doit obtenir (figures réduites). Pour le trapèze, la médiatrice de $[EF]$ est aussi celle de $[GH]$ : on place $G$ et $H$ à 1,5 cm de chaque côté de cette droite.
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\begin{scope}\draw[dr] (0,0)--(5,0)--(6.5,2.598)--(1.5,2.598)--cycle;\draw[vert,thick] (.8,0) arc(0:60:.8);\node[vert] at (30:1.5){60°};\node[below left] at (0,0){$A$};\node[below right] at (5,0){$B$};\node[above right] at (6.5,2.598){$C$};\node[above left] at (1.5,2.598){$D$};\node[below] at (2.5,0){5 cm};\node[left] at (.6,1.5){3 cm};\end{scope}
+\begin{scope}[xshift=9cm]\draw[dr,code1] (0,0)--(2,3);\draw[dr,code1] (5,3)--(7,0);\draw[dr] (0,0)--(7,0) (2,3)--(5,3);\draw[res,dashed] (3.5,-.6)--(3.5,3.7);\ad{3.5}{0}{0}\node[below left] at (0,0){$E$};\node[below right] at (7,0){$F$};\node[above right] at (5,3){$G$};\node[above left] at (2,3){$H$};\node[below] at (1.75,0){7 cm};\end{scope}
+\begin{scope}[xshift=19cm]\draw[dr] (0,0) rectangle (5,3);\ad{0}{0}{0}\ad{5}{0}{90}\ad{5}{3}{180}\ad{0}{3}{-90}\draw[res,dashed] (2.5,-.6)--(2.5,3.7) (-.7,1.5)--(5.7,1.5);\node[below left] at (0,0){$I$};\node[below right] at (5,0){$J$};\node[above right] at (5,3){$K$};\node[above left] at (0,3){$L$};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\end{document}
