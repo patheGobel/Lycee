@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C4 : Cercle}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\pc}[2]{\fill (#1) circle(1.7pt);\node[#2] at (#1){};}
+\tikzset{cer/.style={thick,vert},cerb/.style={thick,orangec}}
+% \duo{r}{r'}{d} : deux petits cercles
+\newcommand{\duo}[3]{\draw[cer] (0,0) circle(#1);\draw[cerb] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\Cc}{\mathcal{C}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités géométriques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 9 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C4 : CERCLE}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}
+\item utiliser le vocabulaire : cercle, centre, rayon, diamètre, corde, arc, périmètre, disque, point à l'intérieur, à l'extérieur d'un cercle ;
+\item tracer un cercle connaissant son centre et son rayon, ou un de ses diamètres, ou son centre et un de ses points ;
+\item restituer la formule du périmètre du cercle ;
+\item utiliser cette formule pour calculer la valeur exacte (avec $\pi$) ou une valeur approchée (avec $\pi\approx3,14$) ;
+\item utiliser le vocabulaire : cercles sécants, tangents, disjoints, concentriques ;
+\item justifier que deux cercles sont sécants, tangents ou disjoints.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} segment, longueur, milieu, inégalité triangulaire (C2). \quad \textbf{Matériel :} compas, règle graduée, ficelle, objets ronds.
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Vocabulaire du cercle ; le disque&2 h\\\hline
+2&Tracer un cercle&1 h 30\\\hline
+3&Périmètre d'un cercle&2 h\\\hline
+4&Positions de deux cercles&1 h\\\hline
+5&Justifier la position de deux cercles&1 h 30\\\hline
+6&Exercices d'entraînement&1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{9cm}
+\section{Le cercle et le disque}
+
+\begin{activite}{tous à la même distance}
+\begin{enumerate}
+\item Marque un point $O$. Avec ta règle graduée, marque au moins huit points situés à 3 cm de $O$, dans toutes les directions.
+\item Sur quelle ligne ces points semblent-ils placés ? Quel instrument permet de la tracer d'un seul coup ?
+\item Trace cette ligne. Marque un point $M$ tel que $OM=2$ cm et un point $N$ tel que $ON=4$ cm. Où sont-ils placés par rapport à la ligne ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{.52\linewidth}
+\begin{enumerate}
+\item Voir la figure ci-contre (réduite).
+\item Les points sont sur un \textbf{cercle}. On le trace avec un \textbf{compas}.
+\item Le point $M$ est à l'intérieur du cercle, car $2<3$. Le point $N$ est à l'extérieur, car $4>3$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\draw[cer] (0,0) circle(3);
+\foreach \a in {15,60,105,150,195,240,285,330} \fill[orangec] (\a:3) circle(3pt);
+\px{0}{0}{O}{below}\px{-1.2}{1.6}{M}{right}\px{3.9}{.9}{N}{right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{definition}[Cercle]
+Le \textbf{cercle} de centre $O$ et de rayon $r$ est l'ensemble de \textbf{tous les points} du plan situés à la distance $r$ du point $O$. On le note $\Cc(O\,;\,r)$.
+\end{definition}
+
+\needspace{7cm}
+\begin{definition}[Vocabulaire du cercle]
+\begin{minipage}{.6\linewidth}
+\begin{itemize}
+\item $O$ est le \textbf{centre} du cercle.
+\item $[OA]$ est un \textbf{rayon} : il joint le centre à un point du cercle.
+\item $[CD]$ est une \textbf{corde} : ses extrémités sont deux points du cercle.
+\item $[EF]$ est un \textbf{diamètre} : c'est une corde qui passe par le centre.
+\item La partie du cercle comprise entre $C$ et $D$ est un \textbf{arc} de cercle, noté $\overset{\frown}{CD}$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) circle(2.1);
+\draw[line width=2.2pt,rouge] (55:2.1) arc(55:125:2.1);
+\draw[very thick,orangec] (0,0)--(-60:2.1) node[midway,right]{rayon};
+\draw[very thick,bleu] (55:2.1)--(125:2.1) node[midway,below]{corde};
+\draw[very thick,vert] (180:2.1)--(0:2.1);\node[vert,above] at (-1.05,0){diamètre};
+\node[rouge] at (90:2.4){arc};
+\foreach \a/\n/\p in {-60/A/below right,55/C/above right,125/D/above left,180/E/left,0/F/right} {\fill (\a:2.1) circle(1.7pt);\node[\p] at (\a:2.1){$\n$};}
+\fill (0,0) circle(1.7pt) node[below left]{$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{retenir}[Propriétés]
+\begin{itemize}
+\item Tous les rayons d'un cercle ont la \textbf{même longueur}.
+\item Le centre est le \textbf{milieu} de chaque diamètre : $\boxed{d=2\times r}$ \ et \ $\boxed{r=d\div2}$.
+\item Le diamètre est la plus longue corde du cercle.
+\end{itemize}
+\end{retenir}
+
+\begin{remarque}
+Les mots « rayon » et « diamètre » désignent un \textbf{segment} ou sa \textbf{longueur}. On dit « $[OA]$ est \emph{un} rayon » et « \emph{le} rayon est 2 cm ».
+\end{remarque}
+
+\needspace{5.5cm}
+\begin{definition}[Intérieur, extérieur, disque]
+\begin{minipage}{.64\linewidth}
+$M$ est un point du plan et $\Cc$ est le cercle de centre $O$ et de rayon $r$.
+\begin{itemize}
+\item Si $OM=r$, alors $M$ est \textbf{sur} le cercle.
+\item Si $OM<r$, alors $M$ est \textbf{à l'intérieur} du cercle.
+\item Si $OM>r$, alors $M$ est \textbf{à l'extérieur} du cercle.
+\end{itemize}
+Le \textbf{disque} de centre $O$ et de rayon $r$ est formé du cercle \textbf{et} de tous les points situés à l'intérieur.
+\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering
+\begin{tikzpicture}
+\draw[cer,fill=vert!18] (0,0) circle(1.6);\px{0}{0}{O}{below}
+\node[align=center] at (0,.9){disque};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{7cm}
+\begin{application}
+\begin{minipage}{.6\linewidth}
+\begin{enumerate}
+\item Sur la figure ci-contre, $O$ est le centre du cercle. Nomme : un diamètre, une corde qui n'est pas un diamètre, trois rayons.
+\item On sait que $AB=9$ cm. Calcule le rayon de ce cercle.
+\item On considère le cercle $\Cc(I\,;\,4\text{ cm})$. Donne la position des points $P$, $Q$ et $R$ sachant que $IP=3,5$ cm, $IQ=4$ cm et $IR=4,2$ cm. Lesquels sont dans le disque de centre $I$ et de rayon 4 cm ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) circle(1.8);
+\draw[thick,bleu] (200:1.8)--(20:1.8) (20:1.8)--(110:1.8) (0,0)--(-70:1.8);
+\foreach \a/\n in {200/A,20/B,110/C,-70/E} {\fill (\a:1.8) circle(1.7pt);\node at (\a:2.1){$\n$};}
+\fill (0,0) circle(1.7pt) node[below left]{$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Diamètre : $[AB]$. \quad Corde : $[BC]$. \quad Rayons : $[OA]$, $[OB]$ et $[OE]$.
+\item $9\div2=4,5$ : le rayon est \textbf{4,5 cm}.
+\item $3,5<4$ : $P$ est \textbf{à l'intérieur} du cercle. \ $IQ=4$ cm : $Q$ est \textbf{sur} le cercle. \ $4,2>4$ : $R$ est \textbf{à l'extérieur}.
+
+Les points $P$ et $Q$ sont dans le disque.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Tracer un cercle}
+
+\begin{activite}{trois consignes différentes}
+\begin{enumerate}
+\item Trace le cercle de centre $O$ et de rayon 2 cm. Quel écartement donnes-tu au compas ?
+\item Marque deux points $I$ et $A$. Trace le cercle de centre $I$ qui passe par $A$. As-tu besoin de mesurer ?
+\item Trace un segment $[EF]$ de 5 cm, puis le cercle de diamètre $[EF]$. Où places-tu la pointe du compas ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On donne au compas un écartement de 2 cm.
+\item Non : on place la pointe en $I$ et la mine sur $A$. Le rayon du cercle est la longueur $IA$.
+\item On place la pointe au \textbf{milieu} de $[EF]$, à $5\div2=2,5$ cm de $E$, et la mine en $E$.
+\end{enumerate}
+\end{correction}
+
+\needspace{9cm}
+\begin{retenir}[Méthodes : tracer un cercle]
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|C{4.7cm}|C{4.9cm}|C{4.9cm}|}
+\hline\rowcolor{vert!20}\textbf{On connaît le centre et le rayon}&\textbf{On connaît le centre et un point}&\textbf{On connaît un diamètre}\\\hline
+\rule{0pt}{3cm}\begin{tikzpicture}[scale=.8]\draw[cer] (0,0) circle(1.5);\draw[orangec,thick] (0,0)--(35:1.5) node[midway,above]{$r$};\px{0}{0}{O}{below}\end{tikzpicture}&
+\rule{0pt}{3cm}\begin{tikzpicture}[scale=.8]\draw[cer] (0,0) circle(1.5);\draw[orangec,thick,dashed] (0,0)--(1.5,0);\px{0}{0}{I}{below}\px{1.5}{0}{A}{right}\end{tikzpicture}&
+\rule{0pt}{3cm}\begin{tikzpicture}[scale=.8]\draw[cer] (0,0) circle(1.5);\draw[orangec,thick] (-1.5,0)--(1.5,0);\px{0}{0}{M}{below}\px{1.5}{0}{F}{right}\px{-1.5}{0}{E}{left}\end{tikzpicture}\\\hline
+On ouvre le compas de la longueur $r$ sur la règle graduée. On place la pointe en $O$ et on tourne.&
+On place la pointe en $I$ et la mine sur $A$. On tourne.&
+On marque le milieu $M$ de $[EF]$. On place la pointe en $M$ et la mine en $E$. On tourne.\\\hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+\begin{application}
+Trace dans ton cahier, en vraie grandeur :
+\begin{enumerate}
+\item le cercle de centre $K$ et de rayon 1,8 cm ;
+\item un segment $[AB]$ de longueur 4 cm, puis le cercle de diamètre $[AB]$ ;
+\item un segment $[GH]$ de longueur 1,5 cm, puis le cercle de centre $G$ qui passe par $H$.
+\end{enumerate}
+\end{application}
+
+\needspace{6cm}
+\begin{correction}
+\begin{center}
+\begin{tikzpicture}
+\draw[cer] (0,0) circle(1.8);\draw[orangec,thick] (0,0)--(40:1.8) node[midway,above,sloped,font=\small]{1,8 cm};\px{0}{0}{K}{below}
+\begin{scope}[xshift=5.5cm]\draw[cer] (0,0) circle(2);\draw[orangec,thick] (-2,0)--(2,0);\px{-2}{0}{A}{left}\px{2}{0}{B}{right}\px{0}{0}{M}{below}\node[above,font=\small] at (1,0){2 cm};\end{scope}
+\begin{scope}[xshift=11.4cm]\draw[cer] (0,0) circle(1.5);\draw[orangec,thick] (0,0)--(1.5,0) node[midway,above,font=\small]{1,5 cm};\px{0}{0}{G}{below}\px{1.5}{0}{H}{right}\end{scope}
+\end{tikzpicture}
+\end{center}
+Pour le cercle de diamètre $[AB]$, le centre est le milieu $M$ de $[AB]$ et le rayon est $4\div2=2$, soit 2~cm.
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Périmètre d'un cercle}
+
+\begin{activite}{avec une ficelle}
+On entoure des objets ronds avec une ficelle, puis on mesure la ficelle. Voici les résultats :
+\begin{center}
+\begin{tabular}{|C{4.6cm}|C{2.6cm}|C{2.6cm}|C{2.6cm}|}
+\hline\rowcolor{bleu!15}\textbf{Objet}&une boîte&un couvercle&une assiette\\\hline
+Diamètre $d$ (en cm)&5&10&20\\\hline
+Longueur du tour $\mathcal{P}$ (en cm)&15,7&31,4&62,8\\\hline
+$\mathcal{P}\div d$&\ldots&\ldots&\ldots\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Complète le tableau. Que remarques-tu ?
+\item Comment peut-on calculer la longueur du tour quand on connaît le diamètre ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $15,7\div5=3,14$ ; \quad $31,4\div10=3,14$ ; \quad $62,8\div20=3,14$. Les quotients sont égaux.
+\item On multiplie le diamètre par 3,14 (environ).
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Le nombre $\pi$]
+Pour tous les cercles, le quotient du périmètre par le diamètre est le même nombre. On le note $\pi$ et on lit « pi ».
+
+$\pi$ n'est pas un nombre décimal : son écriture ne s'arrête jamais. On utilise souvent la valeur approchée $\boxed{\pi\approx3,14}$.
+\end{definition}
+
+\needspace{4.5cm}
+\begin{retenir}[Formule du périmètre d'un cercle]
+Le \textbf{périmètre} d'un cercle est la longueur de ce cercle. Si $r$ est le rayon et $d$ le diamètre :
+\[\boxed{\mathcal{P}=2\times\pi\times r}\qquad\text{ou}\qquad\boxed{\mathcal{P}=\pi\times d}\]
+\end{retenir}
+
+\begin{retenir}[Valeur exacte, valeur approchée]
+\begin{itemize}
+\item La \textbf{valeur exacte} contient le nombre $\pi$. On utilise le signe $=$.
+\item Pour une \textbf{valeur approchée}, on remplace $\pi$ par 3,14. On utilise le signe $\approx$.
+\end{itemize}
+\end{retenir}
+
+\needspace{5cm}
+\begin{exemple}
+Un cercle a pour rayon 5 cm. \hfill Un cercle a pour diamètre 7 cm. \hspace*{2.5cm}
+
+\begin{minipage}[t]{.47\linewidth}
+$\begin{aligned}[t]\mathcal{P}&=2\times\pi\times5\\&=10\times\pi&&\text{(valeur exacte)}\\&\approx10\times3,14\\&\approx31,4&&\text{(valeur approchée)}\end{aligned}$
+
+Le périmètre est $10\pi$ cm, environ 31,4 cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{.47\linewidth}
+$\begin{aligned}[t]\mathcal{P}&=\pi\times7\\&=7\times\pi&&\text{(valeur exacte)}\\&\approx7\times3,14\\&\approx21,98&&\text{(valeur approchée)}\end{aligned}$
+
+Le périmètre est $7\pi$ cm, environ 21,98 cm.
+\end{minipage}
+\end{exemple}
+
+\begin{remarque}
+On écrit $10\pi$ au lieu de $10\times\pi$.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Calcule la valeur exacte, puis une valeur approchée du périmètre : \quad a) d'un cercle de rayon 3 cm ; \quad b) d'un cercle de diamètre 8,5 cm.
+\item Une roue de vélo a un diamètre de 60 cm. Quelle distance parcourt le vélo quand la roue fait un tour ? cent tours ? Donne les réponses en mètres (prends $\pi\approx3,14$).
+\item Le périmètre d'un cercle est $14\pi$ cm. Quel est son diamètre ? son rayon ?
+\end{enumerate}
+\end{application}
+
+\needspace{4cm}
+\begin{correction}
+\begin{enumerate}
+\item a) $\begin{aligned}[t]\mathcal{P}&=2\times\pi\times3\\&=\rep{6\pi}\\&\approx6\times3,14\\&\approx\rep{18,84}\end{aligned}$ \quad (en cm)
+\hspace{2cm} b) $\begin{aligned}[t]\mathcal{P}&=\pi\times8,5\\&=\rep{8,5\pi}\\&\approx8,5\times3,14\\&\approx\rep{26,69}\end{aligned}$ \quad (en cm)
+\item Un tour : $\mathcal{P}=60\pi\approx60\times3,14$, soit environ 188,4 cm, c'est-à-dire \textbf{1,884 m}.
+
+Cent tours : $100\times1,884=188,4$, soit environ \textbf{188,4 m}.
+\item $\mathcal{P}=\pi\times d$, donc le diamètre est \textbf{14 cm} et le rayon est $14\div2=7$, soit \textbf{7 cm}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Positions de deux cercles}
+
+\begin{activite}{compter les points communs}
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+\begin{scope}\duo{1.3}{.8}{2.7}\node at (1,-1.9){figure 1};\end{scope}
+\begin{scope}[xshift=5.6cm]\duo{1.3}{.8}{2.1}\node at (.7,-1.9){figure 2};\end{scope}
+\begin{scope}[xshift=10.6cm]\duo{1.3}{.8}{1.4}\node at (.5,-1.9){figure 3};\end{scope}
+\begin{scope}[xshift=14.9cm]\duo{1.3}{.8}{.5}\node at (0,-1.9){figure 4};\end{scope}
+\begin{scope}[xshift=18.6cm]\duo{1.3}{.6}{.3}\node at (0,-1.9){figure 5};\end{scope}
+\end{tikzpicture}
+\end{center}
+Pour chaque figure, compte le nombre de points communs aux deux cercles.
+\end{activite}
+
+\begin{correction}
+Figure 1 : 0 point commun. \quad Figure 2 : 1 point commun. \quad Figure 3 : 2 points communs.
+
+Figure 4 : 1 point commun. \quad Figure 5 : 0 point commun.
+\end{correction}
+
+\needspace{11cm}
+\begin{definition}[Cercles sécants, tangents, disjoints, concentriques]
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|C{2.8cm}|C{3.1cm}|C{8.4cm}|}
+\hline\rowcolor{vert!20}\textbf{Les cercles sont}&\textbf{Points communs}&\textbf{Figures}\\\hline
+\textbf{sécants}&deux&\rule{0pt}{1.75cm}\begin{tikzpicture}[scale=.6]\duo{1.3}{.8}{1.4}\fill[rouge] (1.0857,.715) circle(3pt) (1.0857,-.715) circle(3pt);\end{tikzpicture}\\\hline
+\textbf{tangents}&un seul&\rule{0pt}{1.75cm}\begin{tikzpicture}[scale=.6]\duo{1.3}{.8}{2.1}\fill[rouge] (1.3,0) circle(3pt);\begin{scope}[xshift=6cm]\duo{1.3}{.8}{.5}\fill[rouge] (1.3,0) circle(3pt);\end{scope}\end{tikzpicture}
+
+\small extérieurement \hspace{1.6cm} intérieurement\\\hline
+\textbf{disjoints}&aucun&\rule{0pt}{1.75cm}\begin{tikzpicture}[scale=.6]\duo{1.3}{.8}{2.6}\begin{scope}[xshift=6.3cm]\duo{1.3}{.6}{.3}\end{scope}\end{tikzpicture}
+
+\small extérieurs \hspace{.9cm} l'un à l'intérieur de l'autre\\\hline
+\end{tabular}
+\end{center}
+\begin{minipage}{.72\linewidth}
+Deux cercles sont \textbf{concentriques} quand ils ont le \textbf{même centre}. Deux cercles concentriques de rayons différents sont disjoints.
+\end{minipage}\hfill
+\begin{minipage}{.25\linewidth}\centering
+\begin{tikzpicture}[scale=.6]\duo{1.3}{.7}{0}\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{6cm}
+\begin{application}
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}\duo{1.2}{1.2}{1.5}\node at (.75,-1.7){a)};\end{scope}
+\begin{scope}[xshift=5.4cm]\duo{1.4}{.9}{0}\node at (0,-1.7){b)};\end{scope}
+\begin{scope}[xshift=9cm]\duo{1.2}{.7}{1.9}\node at (.9,-1.7){c)};\end{scope}
+\begin{scope}[xshift=14.2cm]\duo{1}{.8}{2.2}\node at (1.1,-1.7){d)};\end{scope}
+\end{tikzpicture}
+\end{center}
+Pour chaque figure, donne la position des deux cercles.
+\end{application}
+
+\begin{correction}
+a) Cercles \textbf{sécants}. \quad b) Cercles \textbf{concentriques}, donc disjoints. \quad c) Cercles \textbf{tangents} extérieurement. \quad d) Cercles \textbf{disjoints} extérieurs.
+\end{correction}
+
+%=====================================================
+\needspace{10cm}
+\section{Justifier la position de deux cercles}
+
+\begin{activite}{comparer des longueurs}
+$\Cc$ est un cercle de centre $O$ et de rayon 3 cm ; $\Cc'$ est un cercle de centre $O'$ et de rayon 2 cm.
+\begin{enumerate}
+\item Calcule la somme et la différence des deux rayons.
+\item Trace les deux cercles dans chacun des cas, puis complète le tableau :
+\begin{center}
+\begin{tabular}{|C{3.6cm}|C{1.9cm}|C{1.9cm}|C{1.9cm}|C{1.9cm}|C{1.9cm}|}
+\hline\rowcolor{bleu!15}$OO'$ (en cm)&6&5&4&1&0,5\\\hline
+Points communs&&&&&\\\hline
+Position&&&&&\\\hline
+\end{tabular}
+\end{center}
+\item Compare chaque longueur $OO'$ avec la somme et avec la différence des rayons.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Somme : $3+2=5$. \quad Différence : $3-2=1$.
+\item On obtient :
+\begin{center}
+\begin{tabular}{|C{2.8cm}|C{2cm}|C{2cm}|C{2cm}|C{2cm}|C{2cm}|}
+\hline\rowcolor{gray!15}$OO'$ (en cm)&6&5&4&1&0,5\\\hline
+Points communs&0&1&2&1&0\\\hline
+Position&disjoints&tangents&sécants&tangents&disjoints\\\hline
+\end{tabular}
+\end{center}
+\item $6>5$ ; \quad $5=5$ ; \quad $1<4<5$ ; \quad $1=1$ ; \quad $0,5<1$.
+\end{enumerate}
+\end{correction}
+
+\needspace{9.5cm}
+\begin{retenir}[Règle]
+Les cercles ont pour centres $O$ et $O'$ et pour rayons $r$ et $r'$, avec $r>r'$. On compare $OO'$ avec la somme $r+r'$ et avec la différence $r-r'$.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|C{5cm}|m{8.6cm}|}
+\hline\rowcolor{vert!20}\textbf{Si}&\centering\arraybackslash\textbf{alors les cercles sont}\\\hline
+$OO'>r+r'$&\textbf{disjoints}, extérieurs l'un à l'autre\\\hline
+$OO'=r+r'$&\textbf{tangents extérieurement}\\\hline
+$r-r'<OO'<r+r'$&\textbf{sécants}\\\hline
+$OO'=r-r'$&\textbf{tangents intérieurement}\\\hline
+$OO'<r-r'$&\textbf{disjoints}, l'un à l'intérieur de l'autre\\\hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+\begin{retenir}[Méthode : rédiger une justification]
+\begin{enumerate}
+\item Je calcule la somme $r+r'$ et la différence $r-r'$.
+\item Je compare $OO'$ avec ces deux nombres.
+\item Je conclus avec la règle.
+\end{enumerate}
+\end{retenir}
+
+\begin{exemple}
+$r=5$ cm, $r'=3$ cm et $OO'=7$ cm. \quad $r+r'=5+3=8$ \ et \ $r-r'=5-3=2$.
+
+$2<7<8$, c'est-à-dire $r-r'<OO'<r+r'$. Donc les cercles sont \textbf{sécants}.
+\end{exemple}
+
+\begin{remarque}
+Si les deux rayons sont égaux ($r=r'$) et si les centres sont différents, il n'y a que trois cas : disjoints ($OO'>2r$), tangents ($OO'=2r$) ou sécants ($OO'<2r$).
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item $\Cc$ a pour centre $O$ et pour rayon 4 cm ; $\Cc'$ a pour centre $O'$ et pour rayon 2,5 cm. Donne, en justifiant, la position des deux cercles quand : \quad a) $OO'=7$ cm ; \quad b) $OO'=5$ cm ; \quad c) $OO'=1,5$ cm ; \quad d) $OO'=6,5$ cm ; \quad e) $OO'=1$ cm.
+\item Deux radios émettent autour de deux villes $A$ et $B$ distantes de 50 km. La première porte à 30 km et la deuxième à 25 km. Existe-t-il des endroits où l'on capte les deux radios ? Justifie.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Somme : $4+2,5=6,5$. \quad Différence : $4-2,5=1,5$.
+\begin{itemize}
+\item a) $7>6,5$ : les cercles sont \textbf{disjoints}, extérieurs l'un à l'autre.
+\item b) $1,5<5<6,5$ : les cercles sont \textbf{sécants}.
+\item c) $OO'=1,5$, c'est la différence des rayons : les cercles sont \textbf{tangents intérieurement}.
+\item d) $OO'=6,5$, c'est la somme des rayons : les cercles sont \textbf{tangents extérieurement}.
+\item e) $1<1,5$ : les cercles sont \textbf{disjoints}, l'un à l'intérieur de l'autre.
+\end{itemize}
+\item $30+25=55$ et $30-25=5$. \ $5<50<55$ : les deux cercles sont sécants, donc les deux disques ont une partie commune. \textbf{Oui}, on capte les deux radios dans cette partie.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Le bon mot}
+Complète avec : \emph{centre, corde, diamètre, disque, rayon}.
+\begin{enumerate}
+\item Un segment qui joint deux points d'un cercle est une \ldots{} Si elle passe par le \ldots, c'est un \ldots
+\item Un segment qui joint le centre à un point du cercle est un \ldots
+\item Le cercle et les points situés à l'intérieur forment un \ldots
+\end{enumerate}
+
+\exo{Lire une figure}
+\begin{minipage}{.6\linewidth}
+$O$ est le centre du cercle ci-contre.
+\begin{enumerate}
+\item Nomme deux diamètres et quatre rayons.
+\item Nomme deux cordes qui ne sont pas des diamètres.
+\item Mesure le rayon, puis calcule le diamètre.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick] (0,0) circle(2);
+\draw[thick,bleu] (0:2)--(180:2) (70:2)--(250:2) (0:2)--(70:2) (180:2)--(250:2);
+\foreach \a/\n in {0/A,180/C,70/B,250/D} {\fill (\a:2) circle(1.7pt);\node at (\a:2.3){$\n$};}
+\fill (0,0) circle(1.7pt) node[below right]{$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Position d'un point}
+On considère le cercle de centre $O$ et de diamètre 7 cm. Donne la position des points $A$, $B$ et $C$ sachant que $OA=3,5$ cm, $OB=5$ cm et $OC=2,9$ cm.
+
+\exo{Une construction}
+\begin{enumerate}
+\item Trace un segment $[AB]$ de longueur 4 cm. Trace le cercle de centre $A$ qui passe par $B$, puis le cercle de centre $B$ qui passe par $A$.
+\item Les deux cercles se coupent en $C$ et $D$. Donne la longueur de $[AC]$ et de $[BC]$ sans mesurer. Justifie.
+\item Que peut-on dire des trois côtés du triangle $ABC$ ? Calcule son périmètre.
+\end{enumerate}
+
+\exo{Calculer des périmètres}
+Donne la valeur exacte, puis une valeur approchée du périmètre d'un cercle : \quad a) de rayon 4,5 cm ; \quad b) de diamètre 11 m.
+
+\exo{Positions de deux cercles}
+Deux cercles de centres $O$ et $O'$ ont pour rayons 5 cm et 3 cm. Donne leur position en justifiant quand : \quad a) $OO'=8$ cm ; \quad b) $OO'=6$ cm ; \quad c) $OO'=1$ cm ; \quad d) $OO'=9$ cm ; \quad e) $OO'=2$ cm.
+
+\exo{La piste}
+Une piste a la forme d'un cercle de 40 m de diamètre. Awa fait 3 tours. Quelle distance parcourt-elle ? Donne la valeur exacte, puis une valeur approchée.
+
+\exo{Le jardin rond}
+Un parterre de fleurs est un disque de centre $O$ et de rayon 3 m. Une allée l'entoure ; son bord extérieur est le cercle de centre $O$ et de rayon 5 m.
+\begin{enumerate}
+\item Comment appelle-t-on ces deux cercles ?
+\item On pose une bordure le long des deux cercles. Calcule la longueur totale de bordure (valeur exacte, puis valeur approchée).
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item C'est une \textbf{corde}. Si elle passe par le \textbf{centre}, c'est un \textbf{diamètre}.
+\item C'est un \textbf{rayon}.
+\item Ils forment un \textbf{disque}.
+\end{enumerate}
+
+\cor{2}
+\begin{enumerate}
+\item Diamètres : $[AC]$ et $[BD]$. \quad Rayons : $[OA]$, $[OB]$, $[OC]$ et $[OD]$.
+\item Cordes : $[AB]$ et $[CD]$.
+\item Le rayon mesure 2 cm. $2\times2=4$ : le diamètre est \textbf{4 cm}.
+\end{enumerate}
+
+\cor{3}
+Le rayon est $7\div2=3,5$, soit 3,5 cm. \quad $OA=3,5$ cm : $A$ est \textbf{sur} le cercle.
+
+$5>3,5$ : $B$ est \textbf{à l'extérieur} du cercle. \quad $2,9<3,5$ : $C$ est \textbf{à l'intérieur} du cercle.
+
+\needspace{6cm}
+\cor{4}
+\begin{minipage}{.58\linewidth}
+\begin{enumerate}
+\item La figure (réduite) est ci-contre.
+\item $C$ est sur le cercle de centre $A$ et de rayon 4 cm, donc $AC=\rep{4}$ cm. $C$ est aussi sur le cercle de centre $B$ et de rayon 4 cm, donc $BC=\rep{4}$ cm.
+\item Les trois côtés ont la même longueur. Le périmètre est $3\times4=12$, soit \textbf{12 cm}.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[scale=.36]
+\draw[cer] (0,0) circle(4);\draw[cerb] (4,0) circle(4);
+\draw[very thick,bleu] (0,0)--(4,0)--(2,3.4641)--cycle;
+\fill (0,0) circle(4pt) node[left]{$A$} (4,0) circle(4pt) node[right]{$B$} (2,3.4641) circle(4pt) node[above=2pt]{$C$} (2,-3.4641) circle(4pt) node[below=2pt]{$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\cor{5}
+a) $\begin{aligned}[t]\mathcal{P}&=2\times\pi\times4,5\\&=\rep{9\pi}\\&\approx9\times3,14\\&\approx\rep{28,26}\end{aligned}$ \quad (en cm) \hspace{2cm}
+b) $\begin{aligned}[t]\mathcal{P}&=\pi\times11\\&=\rep{11\pi}\\&\approx11\times3,14\\&\approx\rep{34,54}\end{aligned}$ \quad (en m)
+
+\cor{6}
+Somme : $5+3=8$. \quad Différence : $5-3=2$.
+\begin{itemize}
+\item a) $OO'=8$, la somme des rayons : cercles \textbf{tangents extérieurement}.
+\item b) $2<6<8$ : cercles \textbf{sécants}.
+\item c) $1<2$ : cercles \textbf{disjoints}, l'un à l'intérieur de l'autre.
+\item d) $9>8$ : cercles \textbf{disjoints}, extérieurs l'un à l'autre.
+\item e) $OO'=2$, la différence des rayons : cercles \textbf{tangents intérieurement}.
+\end{itemize}
+
+\cor{7}
+Un tour : $\mathcal{P}=\pi\times40=40\pi$ (en m). \quad Trois tours : $3\times40\pi=\rep{120\pi}$, et $120\times3,14=376,8$.
+
+Awa parcourt $\boldsymbol{120\pi}$ \textbf{m}, soit environ \textbf{376,8 m}.
+
+\cor{8}
+\begin{enumerate}
+\item Ils ont le même centre : ce sont des cercles \textbf{concentriques}.
+\item Petit cercle : $2\times\pi\times3=6\pi$. \quad Grand cercle : $2\times\pi\times5=10\pi$.
+
+Longueur totale : $6\pi+10\pi=\rep{16\pi}$, et $16\times3,14=50,24$. Il faut $\boldsymbol{16\pi}$ \textbf{m} de bordure, soit environ \textbf{50,24 m}.
+\end{enumerate}
+
+\end{document}
