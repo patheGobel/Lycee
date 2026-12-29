@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+\usetikzlibrary{calc}
+% --- Géométrie : \pg{(x,y)}{nom}{position} place un point ; \dr{sommet}{angle} code un angle droit
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+%
+\newcommand{\cc}[2]{\mathcal C(#1\,;#2)}
+
+% \mq{point}{point}{symbole} : code l'égalité de longueurs au milieu d'un segment
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\definecolor{rougec}{RGB}{200,30,30}
+\newcommand{\pa}{/\!/}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 8}\\[4pt]
+{\Huge\bfseries\color{vertc} Triangle rectangle}\\[6pt]
+{\classe{} \quad Durée : 9 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Aire du triangle, du carré et du rectangle ; somme des angles d'un triangle ; carré d'un nombre ; égalité $(a+b)^2=a^2+2ab+b^2$ (chapitre 3) ; équations (chapitre 5) ; hauteur d'un triangle (chapitre 6).
+
+\textbf{\color{vertc}Matériel.} Règle graduée, équerre, compas.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Rappels : vocabulaire, aire et carrés & prépare 1 à 4 & 1 h\\
+II. Théorème de Pythagore & 1 & 2 h\\
+III. Calculs de longueurs et d'aires avec Pythagore & 2 & 2 h 30\\
+IV. La relation $AB\times AC=AH\times BC$ & 3 et 4 & 2 h\\
+V. Exercices de synthèse & tous & 1 h 30\\
+\midrule
+\textbf{Total} & & \textbf{9 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Rappels : vocabulaire, aire et carrés}
+\begin{definition}[Vocabulaire et aire]
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{6pt}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+Un \textbf{triangle rectangle} est un triangle qui a un angle droit.
+
+Le côté opposé à l'angle droit s'appelle l'\textbf{hypoténuse}. C'est le plus long des trois côtés.
+
+Si $ABC$ est rectangle en $A$, l'hypoténuse est $[BC]$ et son aire est :\quad $\mathcal A=\f{AB\times AC}2$.
+\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\draw[thick](0,0)--(4,0)(0,0)--(0,2.6);\draw[orangec,very thick](4,0)--(0,2.6)node[midway,above,sloped]{\small hypoténuse};\dr{(0,0)}{0}
+\pg{(0,0)}{A}{below left}\pg{(4,0)}{B}{below}\pg{(0,2.6)}{C}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{activite}{retrouver un nombre à partir de son carré}
+\begin{enumerate}
+\item Compléter le tableau :
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$n$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 15\\\hline
+$n^2$ &\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}&\hspace{.45cm}\\\hline
+\end{tabular}
+\end{center}
+\item Une longueur $x$ vérifie $x^2=81$. Combien vaut $x$ ?
+\item Une longueur $y$ vérifie $y^2=41$. Entre quels nombres entiers est-elle comprise ? Entre quels nombres ayant un chiffre après la virgule ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Les carrés sont : 9 ; 16 ; 25 ; 36 ; 49 ; 64 ; 81 ; 100 ; 121 ; 144 ; 169 et 225.
+\item $9^2=81$ et une longueur est positive, donc $x=9$.
+\item $36<41<49$, donc $6<y<7$. De plus, $6,4^2=40,96$ et $6,5^2=42,25$, donc $6,4<y<6,5$.
+\end{enumerate}
+\end{correction}
+\remarque Avec une calculatrice, la touche $\sqrt{\phantom{x}}$ donne directement le nombre positif dont on connaît le carré. Son étude se fera en classe de 3\ieme.
+
+\begin{application}
+\begin{enumerate}
+\item $EFG$ est rectangle en $F$ et $RST$ est rectangle en $T$. Nommer l'hypoténuse de chaque triangle.
+\item $ABC$ est rectangle en $A$ avec $AB=6$ cm et $AC=8$ cm. Calculer son aire.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item L'hypoténuse est le côté opposé à l'angle droit : $[EG]$ pour $EFG$ et $[RS]$ pour $RST$.
+\item $\begin{aligned}[t]
+\mathcal A&=\f{AB\times AC}2\\
+&=\f{6\times8}2\\
+&=24\text{ cm}^2
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Théorème de Pythagore}
+\begin{activite}{mesurer et comparer}
+\begin{enumerate}
+\item Construire trois triangles $ABC$ rectangles en $A$ tels que : a) $AB=4$ cm et $AC=3$ cm ; \ b) $AB=8$ cm et $AC=6$ cm ; \ c) $AB=12$ cm et $AC=5$ cm. Mesurer $BC$ dans chaque cas.
+\item Calculer $AB^2+AC^2$ et $BC^2$. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+& $AB$ & $AC$ & $BC$ (mesuré) & $AB^2+AC^2$ & $BC^2$\\\hline
+a) & 4 & 3 & 5 & $16+9=25$ & 25\\\hline
+b) & 8 & 6 & 10 & $64+36=100$ & 100\\\hline
+c) & 12 & 5 & 13 & $144+25=169$ & 169\\\hline
+\end{tabular}
+\end{center}
+Dans les trois cas, $BC^2=AB^2+AC^2$.
+\end{correction}
+
+\begin{propriete}[Théorème de Pythagore]
+\begin{minipage}{.55\linewidth}\setlength{\parskip}{8pt}
+Dans un triangle rectangle, le \textbf{carré de l'hypoténuse} est égal à la \textbf{somme des carrés des deux autres côtés}.
+
+Si $ABC$ est rectangle en $A$, alors :
+\[BC^2=AB^2+AC^2\]
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.5]
+\filldraw[fill=vertc!20,draw=vertc](0,0)rectangle(4,-4);\filldraw[fill=orangec!25,draw=orangec](0,0)rectangle(-3,3);
+\filldraw[fill=grisc!15,draw=grisc](4,0)--(7,4)--(3,7)--(0,3)--cycle;
+\draw[very thick](0,0)--(4,0)--(0,3)--cycle;\dr{(0,0)}{0}
+\node at(2,-2){$AB^2$};\node at(-1.5,1.5){$AC^2$};\node at(3.5,3.5){$BC^2$};
+\node[below left]at(0,0){$A$};\node[right]at(4,-.1){$B$};\node[above left]at(0,3){$C$};
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\textbf{Démonstration.} On note $BC=a$, $AC=b$ et $AB=c$.\par
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+On assemble quatre triangles identiques à $ABC$ dans un carré de côté $b+c$.
+
+\textbf{Étape 1.} Le quadrilatère central a quatre côtés de longueur $a$. Les deux angles aigus du triangle ont pour somme $90^\circ$, donc chacun de ses angles mesure $180^\circ-90^\circ=90^\circ$. C'est un carré, d'aire $a^2$.
+
+\textbf{Étape 2.} L'aire du grand carré s'écrit de deux façons :
+\[(b+c)^2=a^2+4\times\f{bc}2\]
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.98]
+\fill[vertc!15](0,0)rectangle(4.2,4.2);\filldraw[fill=white,thick](1.6,0)--(4.2,1.6)--(2.6,4.2)--(0,2.6)--cycle;
+\draw[thick](0,0)rectangle(4.2,4.2);
+\foreach\p/\r in{(0,0)/0,(4.2,0)/90,(4.2,4.2)/180,(0,4.2)/270}{\dr{\p}{\r}}
+\node at(2.1,2.1){$a^2$};
+\node[below]at(.8,0){$b$};\node[below]at(2.9,0){$c$};\node[right]at(4.2,.8){$b$};\node[right]at(4.2,2.9){$c$};
+\node[above]at(3.4,4.2){$b$};\node[above]at(1.3,4.2){$c$};\node[left]at(0,3.4){$b$};\node[left]at(0,1.3){$c$};
+\node at(2.75,.98){$a$};\node at(3.2,2.7){$a$};\node at(1.4,3.2){$a$};\node at(1,1.5){$a$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Conclusion.} On développe le premier membre :
+\[\begin{aligned}
+(b+c)^2=a^2+2bc&\eq b^2+2bc+c^2=a^2+2bc\\
+&\eq b^2+c^2=a^2
+\end{aligned}\]
+c'est-à-dire $BC^2=AB^2+AC^2$.
+
+\begin{application}
+\begin{enumerate}
+\item Écrire l'égalité de Pythagore dans chacun des triangles : $EFG$ rectangle en $F$ ; $MNP$ rectangle en $M$.
+\item $ABC$ est un triangle et $H$ est le pied de la hauteur issue de $A$, avec $H$ sur $[BC]$. Nommer deux triangles rectangles de la figure et écrire l'égalité de Pythagore dans chacun d'eux.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Dans $EFG$ rectangle en $F$, l'hypoténuse est $[EG]$ : $EG^2=EF^2+FG^2$.
+
+Dans $MNP$ rectangle en $M$, l'hypoténuse est $[NP]$ : $NP^2=MN^2+MP^2$.
+\item $(AH)\perp(BC)$, donc les triangles $ABH$ et $ACH$ sont rectangles en $H$ : $AB^2=AH^2+BH^2$ et $AC^2=AH^2+CH^2$.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Calculs de longueurs et d'aires avec Pythagore}
+\begin{methode}{calculer une longueur dans un triangle rectangle}
+\begin{enumerate}
+\item On cite le triangle et son angle droit, puis on écrit l'égalité de Pythagore.
+\item On remplace les longueurs connues.
+\item Si l'on cherche l'\textbf{hypoténuse}, on \textbf{additionne} les carrés. Si l'on cherche un \textbf{côté de l'angle droit}, on les \textbf{soustrait}.
+\item On trouve le nombre positif qui a ce carré.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle rectangle en $A$.
+\begin{enumerate}
+\item On donne $AB=6$ cm et $AC=8$ cm. Calculer $BC$.
+\item On donne $BC=17$ cm et $AB=8$ cm. Calculer $AC$.
+\item On donne $AB=4$ cm et $AC=5$ cm. Encadrer $BC$ par deux nombres ayant un chiffre après la virgule.
+\end{enumerate}
+\end{application}
+\begin{correction}
+Le triangle $ABC$ est rectangle en $A$. D'après le théorème de Pythagore, $BC^2=AB^2+AC^2$.
+\[\text{1)}\ \begin{aligned}[t]
+BC^2&=6^2+8^2\\
+&=36+64\\
+&=100
+\end{aligned}\qquad\qquad
+\text{2)}\ \begin{aligned}[t]
+17^2=8^2+AC^2&\eq AC^2=289-64\\
+&\eq AC^2=225
+\end{aligned}\qquad\qquad
+\text{3)}\ \begin{aligned}[t]
+BC^2&=4^2+5^2\\
+&=16+25\\
+&=41
+\end{aligned}\]
+1) $10^2=100$, donc $BC=10$ cm. \qquad 2) $15^2=225$, donc $AC=15$ cm.
+
+3) $6,4^2=40,96$ et $6,5^2=42,25$, donc $6,4<BC<6,5$ (en cm).
+\end{correction}
+
+\begin{application}[Triangle isocèle]
+$ABC$ est un triangle isocèle en $A$ tel que $AB=AC=13$ cm et $BC=10$ cm. $H$ est le pied de la hauteur issue de $A$.
+\begin{enumerate}
+\item Expliquer pourquoi $BH=5$ cm.
+\item Calculer $AH$, puis l'aire du triangle $ABC$.
+\end{enumerate}
+\end{application}
+\newpage
+\begin{correction}
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{5pt}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\textbf{1)} Le triangle est isocèle en $A$, donc la hauteur issue de $A$ est aussi la médiane issue de $A$. $H$ est le milieu de $[BC]$ et $BH=\f{10}2=5$ cm.
+
+\textbf{2)} Le triangle $ABH$ est rectangle en $H$. D'après le théorème de Pythagore :
+\[\begin{aligned}
+AB^2=AH^2+BH^2&\eq169=AH^2+25\\
+&\eq AH^2=144
+\end{aligned}\]
+$12^2=144$, donc $AH=12$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[scale=.36]
+\draw[thick](0,0)--(10,0)--(5,12)--cycle;\draw[vertc,thick](5,12)--(5,0);
+\draw[orangec](5.6,0)--(5.6,.6)--(5,.6);
+\coordinate(B)at(0,0);\coordinate(C)at(10,0);\coordinate(A)at(5,12);\coordinate(H)at(5,0);\mq{B}{H}{|}\mq{H}{C}{|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(H)}{H}{below}
+\node[left]at(2.4,6.2){13};\node[right]at(7.6,6.2){13};
+\end{tikzpicture}
+\end{minipage}
+
+L'aire est : \quad $\begin{aligned}[t]
+\mathcal A&=\f{BC\times AH}2\\
+&=\f{10\times12}2\\
+&=60\text{ cm}^2
+\end{aligned}$
+\end{correction}
+
+\begin{application}[Rectangle]
+Un champ rectangulaire $ABCD$ a pour longueur $AB=16$ m et pour diagonale $AC=20$ m. Calculer sa largeur $BC$, puis son périmètre et son aire.
+\end{application}
+\begin{correction}
+$ABCD$ est un rectangle, donc le triangle $ABC$ est rectangle en $B$, d'hypoténuse $[AC]$. D'après le théorème de Pythagore :
+\[\begin{aligned}
+AC^2=AB^2+BC^2&\eq400=256+BC^2\\
+&\eq BC^2=144
+\end{aligned}\]
+$12^2=144$, donc la largeur est $BC=12$ m.
+
+Périmètre : $2\times(16+12)=56$ m. \qquad Aire : $16\times12=192$ m$^2$.
+\end{correction}
+
+\begin{application}[L'échelle]
+Une échelle de 5 m est appuyée contre un mur vertical. Son pied est à $1,4$ m du mur. À quelle hauteur touche-t-elle le mur ?
+\end{application}
+\newpage
+\begin{correction}
+\begin{minipage}{.7\linewidth}\setlength{\parskip}{5pt}
+Le mur est perpendiculaire au sol. On note $A$ le pied du mur, $B$ le pied de l'échelle et $C$ son sommet : le triangle $ABC$ est rectangle en $A$. D'après le théorème de Pythagore :
+\[\begin{aligned}
+BC^2=AB^2+AC^2&\eq25=1,96+AC^2\\
+&\eq AC^2=23,04
+\end{aligned}\]
+$4,8^2=23,04$, donc $AC=4,8$ m. L'échelle touche le mur à $4,8$ m de hauteur.
+\end{minipage}\hfill
+\begin{minipage}{.26\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\fill[grisc!35](-.4,0)rectangle(0,5.2);\draw[thick](0,0)--(0,5.2)(-.6,0)--(2.3,0);\draw[orangec,line width=2pt](1.4,0)--(0,4.8);\dr{(0,0)}{0}
+\pg{(0,0)}{A}{below left}\pg{(1.4,0)}{B}{below}\pg{(0,4.8)}{C}{right=2pt}\node[right]at(.75,2.5){5 m};\node[below]at(.7,-.4){$1,4$ m};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{La relation $AB\times AC=AH\times BC$}
+\begin{activite}{une aire, deux calculs}
+\begin{minipage}{.6\linewidth}
+$ABC$ est un triangle rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$.
+\begin{enumerate}
+\item Écrire l'aire du triangle $ABC$ en utilisant les côtés de l'angle droit.
+\item Écrire cette aire en utilisant la base $[BC]$ et la hauteur $[AH]$.
+\item Quelle égalité obtient-on ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\draw[thick](0,0)--(4,0)--(0,3)--cycle;\draw[vertc,very thick](0,0)--(1.44,1.92);\dr{(0,0)}{0}\dr{(1.44,1.92)}{-126.87}
+\pg{(0,0)}{A}{below left}\pg{(4,0)}{B}{below}\pg{(0,3)}{C}{above}\pg{(1.44,1.92)}{H}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $\mathcal A=\f{AB\times AC}2$
+\item $\mathcal A=\f{BC\times AH}2$
+\item Les deux expressions donnent la même aire, donc $\f{AB\times AC}2=\f{BC\times AH}2$.
+
+En multipliant les deux membres par 2 : $AB\times AC=AH\times BC$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Relation dans le triangle rectangle]
+Si $ABC$ est un triangle \textbf{rectangle en $A$} et si $H$ est le pied de la \textbf{hauteur issue de $A$}, alors :
+\[AB\times AC=AH\times BC\]
+Le produit des côtés de l'angle droit est égal au produit de l'hypoténuse par la hauteur relative à l'hypoténuse.
+\end{propriete}
+\remarque Chacun de ces produits est égal au \textbf{double} de l'aire du triangle.
+
+\begin{methode}{utiliser la relation}
+La relation contient quatre longueurs. Si l'on en connaît trois, on calcule la quatrième en résolvant une équation. On commence souvent par calculer une longueur avec le théorème de Pythagore.
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$. On donne $AB=6$ cm et $AC=8$ cm. Calculer $BC$, puis $AH$.
+\end{application}
+\begin{correction}
+D'après l'exercice d'application 3, $BC=10$ cm (théorème de Pythagore).
+
+Le triangle $ABC$ est rectangle en $A$ et $[AH]$ est la hauteur issue de $A$, donc $AB\times AC=AH\times BC$ :
+\[\begin{aligned}
+6\times8=AH\times10&\eq AH=\f{48}{10}\\
+&\eq AH=4,8
+\end{aligned}\]
+Donc $AH=4,8$ cm.
+\end{correction}
+
+\begin{application}
+$ABC$ est un triangle rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$. On donne $AB=15$ cm, $BC=25$ cm et $AH=12$ cm.
+\begin{enumerate}
+\item Calculer $AC$ à l'aide de la relation, puis vérifier le résultat avec le théorème de Pythagore.
+\item Calculer $BH$, puis $HC$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $ABC$ est rectangle en $A$ et $[AH]$ est la hauteur issue de $A$, donc $AB\times AC=AH\times BC$ :
+\[\begin{aligned}
+15\times AC=12\times25&\eq AC=\f{300}{15}\\
+&\eq AC=20
+\end{aligned}\]
+Donc $AC=20$ cm. Vérification : $15^2+20^2=225+400=625$ et $25^2=625$.
+\item Le triangle $ABH$ est rectangle en $H$. D'après le théorème de Pythagore :
+\[\begin{aligned}
+AB^2=AH^2+BH^2&\eq225=144+BH^2\\
+&\eq BH^2=81
+\end{aligned}\]
+Donc $BH=9$ cm et $HC=25-9=16$ cm.
+\end{enumerate}
+\end{correction}
+
+\begin{application}[Aire et distance à une droite]
+\begin{enumerate}
+\item $ABC$ est rectangle en $A$ et $[AH]$ est la hauteur issue de $A$. On donne $AH=6$ cm et $BC=13$ cm. Calculer l'aire du triangle, puis le produit $AB\times AC$.
+\item $ABCD$ est un rectangle tel que $AB=12$ cm et $AD=9$ cm. Calculer $BD$, puis la distance du point $A$ à la droite $(BD)$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $\mathcal A=\f{BC\times AH}2=\f{13\times6}2=39$ cm$^2$. \quad Et $AB\times AC=AH\times BC=6\times13=78$.
+\item Le triangle $ABD$ est rectangle en $A$. D'après le théorème de Pythagore :
+\[\begin{aligned}
+BD^2&=AB^2+AD^2\\
+&=144+81\\
+&=225
+\end{aligned}\]
+Donc $BD=15$ cm. La distance de $A$ à $(BD)$ est $AH$, où $H$ est le pied de la hauteur issue de $A$ dans le triangle $ABD$ :
+\[\begin{aligned}
+AB\times AD=AH\times BD&\eq12\times9=AH\times15\\
+&\eq AH=\f{108}{15}\\
+&\eq AH=7,2
+\end{aligned}\]
+La distance de $A$ à $(BD)$ est $7,2$ cm.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Dans un triangle rectangle, l'hypoténuse est le plus long côté.
+\item Si $ABC$ est rectangle en $B$, alors $BC^2=AB^2+AC^2$.
+\item Un triangle rectangle dont les côtés de l'angle droit mesurent 9 cm et 12 cm a une hypoténuse de 15 cm.
+\item Si $ABC$ est rectangle en $A$ et si $[AH]$ est une hauteur, alors $AH\times BC$ est l'aire de $ABC$.
+\item Un triangle rectangle a une hypoténuse de 10 cm et un côté de 6 cm. Le troisième côté mesure 4 cm.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Vrai} : son carré est la somme des carrés des deux autres côtés.
+\item \textbf{Faux} : l'hypoténuse est $[AC]$, donc $AC^2=AB^2+BC^2$.
+\item \textbf{Vrai} : $9^2+12^2=81+144=225$ et $15^2=225$.
+\item \textbf{Faux} : ce produit est le double de l'aire.
+\item \textbf{Faux} : on soustrait les carrés, et non les longueurs. $10^2-6^2=64$ et $8^2=64$ : il mesure 8 cm.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : enchaîner les calculs}
+$ABC$ est un triangle rectangle en $A$ tel que $AB=12$ cm et $BC=20$ cm. $H$ est le pied de la hauteur issue de $A$.
+\begin{enumerate}
+\item Calculer $AC$, puis l'aire du triangle $ABC$.
+\item Calculer $AH$.
+\item Calculer $BH$, puis $HC$.
+\item Calculer les aires des triangles $ABH$ et $ACH$. Contrôler le résultat avec la question 1.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item $ABC$ est rectangle en $A$. D'après le théorème de Pythagore :
+\[\begin{aligned}
+BC^2=AB^2+AC^2&\eq400=144+AC^2\\
+&\eq AC^2=256
+\end{aligned}\]
+$16^2=256$, donc $AC=16$ cm. L'aire est $\f{12\times16}2=96$ cm$^2$.
+\item $AB\times AC=AH\times BC$, donc : $\begin{aligned}[t]
+12\times16=AH\times20&\eq AH=\f{192}{20}\\
+&\eq AH=9,6\text{ cm}
+\end{aligned}$
+\item Dans le triangle $ABH$ rectangle en $H$ : $\begin{aligned}[t]
+BH^2&=AB^2-AH^2\\
+&=144-92,16\\
+&=51,84
+\end{aligned}$
+
+$7,2^2=51,84$, donc $BH=7,2$ cm et $HC=20-7,2=12,8$ cm.
+\item Aire de $ABH$ : $\f{7,2\times9,6}2=34,56$ cm$^2$. \quad Aire de $ACH$ : $\f{12,8\times9,6}2=61,44$ cm$^2$.
+
+Contrôle : $34,56+61,44=96$ cm$^2$.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+\begin{minipage}{.62\linewidth}
+Un champ a la forme d'un triangle $ABC$ rectangle en $A$, avec $AB=60$ m et $AC=80$ m. Un puits se trouve au point $A$.
+\begin{enumerate}
+\item Calculer la longueur du côté $[BC]$.
+\item On entoure le champ d'une clôture à 750 F le mètre. Calculer le prix de la clôture.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\centering
+\begin{tikzpicture}[scale=.052]
+\fill[vertc!15](0,0)--(80,0)--(0,60)--cycle;
+\draw[thick](0,0)--(80,0)--(0,60)--cycle;\draw[blue,very thick](0,0)--(28.8,38.4);
+\draw[orangec](5,0)--(5,5)--(0,5);\draw[orangec,shift={(28.8,38.4)},rotate=-126.87](5,0)--(5,5)--(0,5);
+\foreach\p/\n/\a in{{(0,0)}/A/below left,{(80,0)}/C/below,{(0,60)}/B/above,{(28.8,38.4)}/H/above right}{\fill\p circle(28pt);\node[\a]at\p{$\n$};}
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[start=3]
+\item On creuse un canal rectiligne, le plus court possible, du puits $A$ jusqu'au côté $[BC]$. Calculer sa longueur.
+\item On sème 5 g de graines par mètre carré. Calculer l'aire du champ, puis la masse de graines, en kilogrammes.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item $ABC$ est rectangle en $A$. D'après le théorème de Pythagore : $\begin{aligned}[t]
+BC^2&=60^2+80^2\\
+&=3\,600+6\,400\\
+&=10\,000
+\end{aligned}$
+
+$100^2=10\,000$, donc $BC=100$ m.
+\item Le périmètre est $60+80+100=240$ m et $240\times750=180\,000$. La clôture coûte $180\,000$ F.
+\item Le plus court chemin de $A$ à $(BC)$ est la hauteur $[AH]$ (chapitre 2). $AB\times AC=AH\times BC$, donc : $\begin{aligned}[t]
+60\times80=AH\times100&\eq AH=\f{4\,800}{100}\\
+&\eq AH=48
+\end{aligned}$
+
+Le canal mesure 48 m.
+\item $\mathcal A=\f{60\times80}2=2\,400$ m$^2$ et $2\,400\times5=12\,000$ g. Il faut 12 kg de graines.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[À retenir]
+$ABC$ est un triangle \textbf{rectangle en $A$} et $H$ est le pied de la hauteur issue de $A$.
+\begin{itemize}[label=--,itemsep=4pt]
+\item \textbf{Hypoténuse :} $[BC]$, le côté opposé à l'angle droit.
+\item \textbf{Théorème de Pythagore :} $BC^2=AB^2+AC^2$, donc $AB^2=BC^2-AC^2$ et $AC^2=BC^2-AB^2$.
+\item \textbf{Relation :} $AB\times AC=AH\times BC$, donc $AH=\f{AB\times AC}{BC}$.
+\item \textbf{Aire :} $\mathcal A=\f{AB\times AC}2=\f{AH\times BC}2$.
+\end{itemize}
+\end{definition}
+\end{document}
