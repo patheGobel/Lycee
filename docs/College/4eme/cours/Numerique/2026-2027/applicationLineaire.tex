@@ -1,0 +1,739 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+% --- Repère quadrillé : \quadr{xmin}{xmax}{ymin}{ymax}
+\newcommand{\quadr}[4]{\draw[grisc!30](#1,#3)grid(#2,#4);
+  \draw[->,thick](#1,0)--(#2+.4,0)node[right]{\small$x$};\draw[->,thick](0,#3)--(0,#4+.4)node[above]{\small$y$};
+  \node[below left=-1pt]at(0,0){\footnotesize$O$};\node[below]at(1,0){\footnotesize$1$};\node[left]at(0,1){\footnotesize$1$};}
+\newcommand{\pt}[3]{\node[circle,fill=#3,inner sep=0pt,minimum size=5pt]at(#1,#2){};}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 10}\\[4pt]
+{\Huge\bfseries\color{vertc} Application linéaire}\\[6pt]
+{\classe{} \quad Durée : 8 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Calcul sur les nombres rationnels ; produits en croix ; équations du type $ax=b$ ; pourcentages ; repérage d'un point dans le plan.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Tableau de proportionnalité & 2 & 1 h\\
+II. Application linéaire & 1 et 6 & 2 h\\
+III. Propriétés de linéarité & 4 & 1 h 30\\
+IV. Représentation graphique & 5 & 1 h 30\\
+V. Problèmes de proportionnalité & 3 & 1 h\\
+VI. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{8 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Tableau de proportionnalité}
+\begin{activite}{à la boutique}
+Le premier tableau donne le prix du riz selon la masse achetée. Le second donne la taille d'un enfant selon son âge.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|}\hline
+Masse (kg) & 2 & 3 & 5 & 8\\\hline
+Prix (F) & 900 & 1\,350 & 2\,250 & 3\,600\\\hline
+\end{tabular}\qquad
+\begin{tabular}{|l|c|c|c|}\hline
+Âge (ans) & 2 & 4 & 10\\\hline
+Taille (cm) & 85 & 100 & 135\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Dans chaque tableau, diviser chaque nombre de la seconde ligne par le nombre situé au-dessus.
+\item Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Riz : $\f{900}2=450$ ; \quad $\f{1\,350}3=450$ ; \quad $\f{2\,250}5=450$ ; \quad $\f{3\,600}8=450$.
+
+Taille : $\f{85}2=42,5$ ; \quad $\f{100}4=25$ ; \quad $\f{135}{10}=13,5$.
+\item Pour le riz, les quotients sont tous égaux à 450 : le prix est \textbf{proportionnel} à la masse. Pour la taille, les quotients sont différents : la taille n'est pas proportionnelle à l'âge.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Un tableau est un \textbf{tableau de proportionnalité} si l'on obtient chaque nombre de la seconde ligne en multipliant le nombre correspondant de la première ligne par un même nombre $a$.
+
+Ce nombre $a$ est le \textbf{coefficient de proportionnalité}.
+\end{definition}
+\begin{center}\tb
+\begin{tikzpicture}
+\node(t)at(0,0){\begin{tabular}{|c|c|c|}\hline $x_1$ & $x_2$ & $x_3$\\\hline $y_1$ & $y_2$ & $y_3$\\\hline\end{tabular}};
+\draw[->,thick,orangec]([yshift=8pt]t.east)to[out=0,in=0,looseness=2]node[right]{$\times a$}([yshift=-8pt]t.east);
+\node[right]at(3.3,0){$\dfrac{y_1}{x_1}=\dfrac{y_2}{x_2}=\dfrac{y_3}{x_3}=a$};
+\end{tikzpicture}
+\end{center}
+
+\begin{methode}{établir un tableau de proportionnalité}
+\begin{enumerate}
+\item On écrit les deux grandeurs, avec leurs unités.
+\item On calcule le coefficient $a$ (par exemple la valeur pour une unité).
+\item On \textbf{multiplie} par $a$ pour passer de la première à la seconde ligne ; on \textbf{divise} par $a$ pour faire l'inverse.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Ces tableaux sont-ils des tableaux de proportionnalité ?
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|}\hline
+\multirow{2}{*}{Tableau 1}& 4 & 6 & 10\\\cline{2-4}
+ & 6 & 9 & 15\\\hline
+\end{tabular}\qquad\qquad
+\begin{tabular}{|l|c|c|c|}\hline
+\multirow{2}{*}{Tableau 2} & 3 & 5 & 7\\\cline{2-4}
+ & 12 & 20 & 30\\\hline
+\end{tabular}
+\end{center}
+\item Une photocopie coûte 25 F. Établir un tableau donnant le prix de 4, 10 et 30 photocopies, puis le nombre de photocopies que l'on peut faire avec 1\,200 F.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Tableau 1 : $\f64=\f96=\f{15}{10}=1,5$. C'est un tableau de proportionnalité, de coefficient $1,5$.
+
+Tableau 2 : $\f{12}3=4$ et $\f{30}7\neq4$. Ce n'est pas un tableau de proportionnalité.
+\item Le coefficient est 25. On multiplie 4, 10 et 30 par 25 ; on divise 1\,200 par 25.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|}\hline
+Nombre de photocopies & 4 & 10 & 30 & \textbf{48}\\\hline
+Prix (F) & \textbf{100} & \textbf{250} & \textbf{750} & 1\,200\\\hline
+\end{tabular}
+\end{center}
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\newpage
+\section{Application linéaire}
+\subsection{Définition}
+\begin{activite}{une formule pour le prix}
+On reprend le prix du riz de l'activité 1.
+\begin{enumerate}
+\item Quel est le prix de $x$ kg de riz ?
+\item On note $f(x)$ ce prix. Calculer $f(4)$ et $f(10)$.
+\item Quelle masse de riz peut-on acheter avec 3\,150 F ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Le coefficient de proportionnalité est 450, donc le prix est $450x$ (en francs).
+\item $f(4)=450\times4=1\,800$ et $f(10)=450\times10=4\,500$.
+\item $\begin{aligned}[t]
+450x=3\,150&\eq x=\f{3\,150}{450}\\
+&\eq x=7
+\end{aligned}$
+
+On peut acheter 7 kg de riz.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Soit $a$ un nombre rationnel donné. L'\textbf{application linéaire de coefficient $a$} est l'application qui, à tout nombre rationnel $x$, associe le nombre $ax$. On la note :
+\[f:x\longmapsto ax\qquad\text{ou}\qquad f(x)=ax.\]
+\begin{itemize}[label=--]
+\item $f(x)$ se lit « $f$ de $x$ » : c'est l'\textbf{image} de $x$ par $f$.
+\item Si $f(x)=y$, alors $x$ est un \textbf{antécédent} de $y$ par $f$.
+\end{itemize}
+\end{definition}
+\remarque Pour toute application linéaire $f$ de coefficient $a$ : \quad $f(0)=0$ \quad et \quad $f(1)=a$.
+
+\exemples $x\longmapsto5x$ et $x\longmapsto-\f x4$ sont linéaires, de coefficients $5$ et $-\f14$. En revanche, $x\longmapsto x+2$ et $x\longmapsto x^2$ ne sont pas linéaires.
+
+\begin{application}
+Soit $f$ l'application linéaire définie par $f(x)=-3x$.
+\begin{enumerate}
+\item Donner le coefficient de $f$.
+\item Calculer les images de $2$ ; de $0$ et de $-\f13$.
+\item Déterminer l'antécédent de $12$, puis celui de $5$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Le coefficient de $f$ est $-3$.
+\item On obtient :
+\[\begin{aligned}[t]
+f(2)&=-3\times2\\
+&=-6
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+f(0)&=-3\times0\\
+&=0
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+f\left(-\f13\right)&=-3\times\left(-\f13\right)\\
+&=1
+\end{aligned}\]
+\item On résout $f(x)=12$, puis $f(x)=5$ :
+\[\begin{aligned}[t]
+-3x=12&\eq x=\f{12}{-3}\\
+&\eq x=-4
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+-3x=5&\eq x=\f5{-3}\\
+&\eq x=-\f53
+\end{aligned}\]
+L'antécédent de $12$ est $-4$ et celui de $5$ est $-\f53$.
+\end{enumerate}
+\end{correction}
+
+\subsection{Du tableau à l'expression littérale}
+\begin{propriete}
+Un tableau de proportionnalité de coefficient $a$ est un tableau de valeurs de l'application linéaire $f(x)=ax$ :
+\begin{center}\tb
+\begin{tabular}{|c|c|c|c|}\hline
+$x$ & $x_1$ & $x_2$ & $x_3$\\\hline
+$f(x)$ & $ax_1$ & $ax_2$ & $ax_3$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\begin{methode}{déterminer l'expression littérale d'une application linéaire}
+\begin{enumerate}
+\item On vérifie que le tableau est un tableau de proportionnalité.
+\item On choisit une colonne où $x\neq0$ et on calcule le coefficient : $a=\f{f(x)}x$.
+\item On écrit $f(x)=ax$ en remplaçant $a$ par sa valeur.
+\end{enumerate}
+Une seule image $f(x_1)$, avec $x_1\neq0$, suffit pour connaître l'application linéaire.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Vérifier que ce tableau est un tableau de proportionnalité, puis déterminer l'expression littérale de l'application linéaire $f$ associée.
+\begin{center}\tb
+\begin{tabular}{|c|c|c|c|}\hline
+$x$ & $-2$ & $3$ & $6$\\\hline
+$f(x)$ & $-5$ & $7,5$ & $15$\\\hline
+\end{tabular}
+\end{center}
+\item $g$ est l'application linéaire telle que $g(4)=-6$. Déterminer $g(x)$, puis calculer $g(10)$ et l'antécédent de $9$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $\f{-5}{-2}=2,5$ ; \quad $\f{7,5}3=2,5$ ; \quad $\f{15}6=2,5$. Les quotients sont égaux : c'est un tableau de proportionnalité de coefficient $2,5$.
+
+Donc $f(x)=2,5x$, ou encore $f(x)=\f52x$.
+\item On pose $g(x)=ax$ :
+\[\begin{aligned}[t]
+g(4)=-6&\eq4a=-6\\
+&\eq a=-\f64\\
+&\eq a=-\f32
+\end{aligned}\qquad\text{donc }\ g(x)=-\f32x.\]
+\[\begin{aligned}[t]
+g(10)&=-\f32\times10\\
+&=-15
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+g(x)=9&\eq-\f32x=9\\
+&\eq x=9\times\left(-\f23\right)\\
+&\eq x=-6
+\end{aligned}\]
+L'antécédent de $9$ est $-6$.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Propriétés de linéarité}
+\begin{activite}{compléter sans le coefficient}
+Une voiture consomme du carburant proportionnellement à la distance parcourue :
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|}\hline
+Distance (km) & 50 & 150 & 200 & 600\\\hline
+Carburant (L) & 4 & 12 & \ldots & \ldots\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item On remarque que $200=50+150$. En déduire la consommation pour 200 km.
+\item On remarque que $600=4\times150$. En déduire la consommation pour 600 km.
+\item Vérifier les résultats avec le coefficient de proportionnalité.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Pour 200 km : $4+12=16$ litres.
+\item Pour 600 km : $4\times12=48$ litres.
+\item Le coefficient est $\f4{50}=0,08$. On a bien $200\times0,08=16$ et $600\times0,08=48$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriétés de linéarité]
+Soit $f$ une application linéaire. Pour tous nombres rationnels $x$, $x'$ et $k$ :
+\begin{itemize}[label=--]
+\item $f(x+x')=f(x)+f(x')$ \quad (image d'une somme) ;
+\item $f(k\times x)=k\times f(x)$ \quad (image d'un produit par un nombre).
+\end{itemize}
+\end{propriete}
+\textbf{Justification.} On pose $f(x)=ax$ :
+\[\begin{aligned}[t]
+f(x+x')&=a(x+x')\\
+&=ax+ax'\\
+&=f(x)+f(x')
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+f(k\times x)&=a\times k\times x\\
+&=k\times ax\\
+&=k\times f(x)
+\end{aligned}\]
+\remarque On a aussi $f(x-x')=f(x)-f(x')$. Dans un tableau de proportionnalité, on peut donc ajouter ou soustraire deux colonnes, et multiplier une colonne par un nombre.
+
+\begin{application}
+Compléter ce tableau de proportionnalité \textbf{sans calculer le coefficient}, en indiquant la propriété utilisée :
+\begin{center}\tb
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+$x$ & 3 & 5 & 8 & 15 & 2\\\hline
+$f(x)$ & 4\,200 & 7\,000 & \ldots & \ldots & \ldots\\\hline
+\end{tabular}
+\end{center}
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+f(8)&=f(3+5)\\
+&=f(3)+f(5)\\
+&=4\,200+7\,000\\
+&=11\,200
+\end{aligned}\qquad\quad
+\begin{aligned}[t]
+f(15)&=f(5\times3)\\
+&=5\times f(3)\\
+&=5\times4\,200\\
+&=21\,000
+\end{aligned}\qquad\quad
+\begin{aligned}[t]
+f(2)&=f(5-3)\\
+&=f(5)-f(3)\\
+&=7\,000-4\,200\\
+&=2\,800
+\end{aligned}\]
+\begin{center}\tb
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+$x$ & 3 & 5 & 8 & 15 & 2\\\hline
+$f(x)$ & 4\,200 & 7\,000 & \textbf{11\,200} & \textbf{21\,000} & \textbf{2\,800}\\\hline
+\end{tabular}
+\end{center}
+\end{correction}
+
+\begin{application}
+$f$ est une application linéaire telle que $f(6)=-4$ et $f(9)=-6$.
+\begin{enumerate}
+\item Calculer $f(15)$, $f(3)$ et $f(-6)$ à l'aide des propriétés de linéarité.
+\item Déterminer l'expression littérale de $f$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item On obtient :
+\[\begin{aligned}[t]
+f(15)&=f(6+9)\\
+&=f(6)+f(9)\\
+&=-4+(-6)\\
+&=-10
+\end{aligned}\qquad\quad
+\begin{aligned}[t]
+f(3)&=f(9-6)\\
+&=f(9)-f(6)\\
+&=-6-(-4)\\
+&=-2
+\end{aligned}\qquad\quad
+\begin{aligned}[t]
+f(-6)&=f(-1\times6)\\
+&=-1\times f(6)\\
+&=4
+\end{aligned}\]
+\item Le coefficient est $a=\f{f(6)}6=\f{-4}6=-\f23$, donc $f(x)=-\f23x$.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Représentation graphique}
+\begin{activite}{des points alignés}
+Soit $f$ l'application linéaire définie par $f(x)=2x$.
+\begin{enumerate}
+\item Compléter le tableau :
+\begin{center}\tb
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $-2$ & $-1$ & $0$ & $2$\\\hline
+$f(x)$ & \ldots & \ldots & \ldots & \ldots\\\hline
+\end{tabular}
+\end{center}
+\item Dans un repère orthonormé d'origine $O$, placer les points de coordonnées $(x\,;f(x))$.
+\item Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{minipage}{.52\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} \tb\begin{tabular}[t]{|c|c|c|c|c|}\hline
+$x$ & $-2$ & $-1$ & $0$ & $2$\\\hline
+$f(x)$ & $-4$ & $-2$ & $0$ & $4$\\\hline
+\end{tabular}
+
+\textbf{2)} On place $(-2\,;-4)$, $(-1\,;-2)$, $(0\,;0)$ et $(2\,;4)$.
+
+\textbf{3)} Les points sont alignés sur une droite qui passe par l'origine $O$ du repère.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.55]
+\quadr{-3}{3}{-5}{5}
+\draw[thick,vertc](-2.5,-5)--(2.5,5);
+\pt{-2}{-4}{orangec}\pt{-1}{-2}{orangec}\pt{0}{0}{orangec}\pt{2}{4}{orangec}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}
+Dans un repère d'origine $O$, la représentation graphique de l'application linéaire $f(x)=ax$ est la \textbf{droite} passant par l'origine $O(0\,;0)$ et par le point $A(1\,;a)$.
+
+Un point $M(x\,;y)$ appartient à cette droite si et seulement si $y=ax$.
+\end{propriete}
+\remarque De gauche à droite, la droite monte si $a>0$ et descend si $a<0$.
+
+\begin{methode}{représenter une application linéaire}
+\begin{enumerate}
+\item On choisit une valeur $x_1\neq0$, si possible telle que $x_1$ et $f(x_1)$ soient entiers.
+\item On calcule $f(x_1)$ et on place le point $A(x_1\,;f(x_1))$.
+\item On trace la droite $(OA)$.
+\end{enumerate}
+On peut calculer les coordonnées d'un troisième point pour contrôler le tracé.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Dans un même repère orthonormé, représenter $f(x)=\f32x$ ; \quad $g(x)=-2x$ ; \quad $h(x)=\f13x$.
+\item Les points $M(4\,;6)$ et $N(-2\,;-4)$ appartiennent-ils à la représentation de $f$ ?
+\end{enumerate}
+\end{application}
+\newpage
+\begin{correction}
+\begin{minipage}{.5\linewidth}\setlength{\parskip}{6pt}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\textbf{1)} Toutes ces droites passent par $O$. On calcule un second point pour chacune :
+
+$f(2)=\f32\times2=3$ : \quad $A(2\,;3)$ ;
+
+$g(1)=-2\times1=-2$ : \quad $B(1\,;-2)$ ;
+
+$h(3)=\f13\times3=1$ : \quad $C(3\,;1)$.
+
+\textbf{2)} $f(4)=\f32\times4=6$, donc $M$ appartient à la représentation de $f$.
+
+$f(-2)=\f32\times(-2)=-3$ et $-3\neq-4$, donc $N$ ne lui appartient pas.
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\quadr{-4}{4}{-4}{4}
+\draw[thick,vertc](-2.667,-4)--(2.667,4)node[above right=-2pt]{\small$f$};
+\draw[thick,orangec](-2,4)node[above]{\small$g$}--(2,-4);
+\draw[thick,grisc](-4,-1.333)--(4,1.333)node[right]{\small$h$};
+\pt{2}{3}{vertc}\node[right]at(2,2.85){\small$A$};
+\pt{1}{-2}{orangec}\node[right]at(1,-2){\small$B$};
+\pt{3}{1}{grisc}\node[above]at(3,1){\small$C$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}
+Les droites $(d_1)$ et $(d_2)$ représentent deux applications linéaires $f$ et $g$. Déterminer par lecture graphique $f(x)$ et $g(x)$.
+\begin{center}
+\begin{tikzpicture}[scale=.5]
+\quadr{-4}{4}{-3}{5}
+\draw[thick,vertc](-1.2,-3)--(2,5)node[right]{\small$(d_1)$};
+\draw[thick,orangec](-4,2.667)node[left]{\small$(d_2)$}--(4,-2.667);
+\pt{2}{5}{vertc}\pt{3}{-2}{orangec}
+\draw[dashed,grisc](2,0)--(2,5)--(0,5)(3,0)--(3,-2)--(0,-2);
+\node[below]at(2,0){\footnotesize$2$};\node[above]at(3,0){\footnotesize$3$};
+\node[left]at(0,4.8){\footnotesize$5$};\node[left]at(0,-2){\footnotesize$-2$};
+\end{tikzpicture}
+\end{center}
+\end{application}
+\begin{correction}
+$(d_1)$ passe par le point $(2\,;5)$, donc $f(2)=5$. Le coefficient de $f$ est $\f52$ et $f(x)=\f52x$.
+
+$(d_2)$ passe par le point $(3\,;-2)$, donc $g(3)=-2$. Le coefficient de $g$ est $-\f23$ et $g(x)=-\f23x$.
+\end{correction}
+
+%====================================================
+\section{Problèmes de proportionnalité}
+\begin{methode}{résoudre un problème de proportionnalité}
+\begin{enumerate}
+\item On s'assure que les deux grandeurs sont proportionnelles et on précise les unités.
+\item On détermine le coefficient $a$ et on écrit $f(x)=ax$.
+\item On calcule une \textbf{image}, ou on résout une équation pour trouver un \textbf{antécédent}.
+\item On répond par une phrase.
+\end{enumerate}
+\end{methode}
+
+\begin{application}[Vitesse]
+Une moto roule à la vitesse constante de 45 km/h. On note $d(t)$ la distance parcourue, en km, en $t$ heures.
+\begin{enumerate}
+\item Exprimer $d(t)$ en fonction de $t$.
+\item Quelle distance la moto parcourt-elle en 2 h ? en 1 h 20 min ?
+\item Combien de temps met-elle pour parcourir 150 km ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $d(t)=45t$ : c'est une application linéaire de coefficient 45.
+\item $d(2)=45\times2=90$ : la moto parcourt 90 km en 2 h.
+
+20 min représentent $\f{20}{60}=\f13$ d'heure, donc 1 h 20 min $=1+\f13=\f43$ h.
+\[\begin{aligned}
+d\left(\f43\right)&=45\times\f43\\
+&=60
+\end{aligned}\]
+La moto parcourt 60 km en 1 h 20 min.
+\item $\begin{aligned}[t]
+45t=150&\eq t=\f{150}{45}\\
+&\eq t=\f{10}3
+\end{aligned}$
+
+$\f{10}3=3+\f13$ : la moto met 3 h 20 min.
+\end{enumerate}
+\end{correction}
+
+\begin{application}[Pourcentage]
+Un commerçant accorde une remise de 15\,\% sur tous ses articles. On note $x$ le prix de départ et $p(x)$ le prix à payer, en francs.
+\begin{enumerate}
+\item Montrer que $p(x)=0,85x$.
+\item Quel est le prix à payer pour un sac affiché à 8\,000 F ?
+\item Coumba a payé 5\,100 F pour une robe. Quel était le prix de départ ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+p(x)&=x-\f{15}{100}x\\
+&=(1-0,15)x\\
+&=0,85x
+\end{aligned}$
+\item $p(8\,000)=0,85\times8\,000=6\,800$ : le prix à payer est 6\,800 F.
+\item $\begin{aligned}[t]
+0,85x=5\,100&\eq x=\f{5\,100}{0,85}\\
+&\eq x=6\,000
+\end{aligned}$
+
+Le prix de départ était 6\,000 F.
+\end{enumerate}
+\end{correction}
+\remarque Augmenter un prix de $t\,\%$, c'est le multiplier par $1+\f t{100}$ ; le diminuer de $t\,\%$, c'est le multiplier par $1-\f t{100}$.
+
+\begin{application}[Échelle]
+Sur une carte, 1 cm représente 5 km. On note $D(x)$ la distance réelle, en km, qui correspond à $x$ cm sur la carte.
+\begin{enumerate}
+\item Exprimer $D(x)$ en fonction de $x$.
+\item Deux villages sont distants de $7,4$ cm sur la carte. Quelle est la distance réelle ?
+\item Deux villes sont distantes de 62 km. Quelle est leur distance sur la carte ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $D(x)=5x$.
+\item $D(7,4)=5\times7,4=37$ : la distance réelle est 37 km.
+\item $\begin{aligned}[t]
+5x=62&\eq x=\f{62}5\\
+&\eq x=12,4
+\end{aligned}$
+
+La distance sur la carte est $12,4$ cm.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item L'application $x\longmapsto x+3$ est linéaire.
+\item Si $f$ est une application linéaire, alors $f(0)=0$.
+\item La représentation graphique de $f(x)=-4x$ passe par le point $A(1\,;-4)$.
+\item Si $f$ est linéaire et $f(2)=6$, alors $f(10)=30$.
+\item Augmenter un prix de 20\,\%, c'est le multiplier par $0,2$.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : l'image de 0 est 3, alors que l'image de 0 par une application linéaire est 0.
+\item \textbf{Vrai} : $f(0)=a\times0=0$.
+\item \textbf{Vrai} : $f(1)=-4\times1=-4$.
+\item \textbf{Vrai} : $f(10)=f(5\times2)=5\times f(2)=30$.
+\item \textbf{Faux} : c'est le multiplier par $1+0,2=1,2$.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : du tableau à la droite}
+$f$ est une application linéaire dont voici un tableau de valeurs :
+\begin{center}\tb
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $-4$ & $2$ & \ldots & $10$\\\hline
+$f(x)$ & $6$ & \ldots & $-12$ & \ldots\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Déterminer le coefficient de $f$, puis son expression littérale.
+\item Recopier et compléter le tableau.
+\item Représenter $f$ dans un repère orthonormé.
+\item Le point $B(-2\,;3)$ appartient-il à cette représentation ?
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.55\linewidth}\setlength{\parskip}{6pt}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\textbf{1)} $a=\f{f(-4)}{-4}=\f6{-4}=-\f32$, donc $f(x)=-\f32x$.
+
+\textbf{2)} $f(2)=-\f32\times2=-3$ ; \quad $f(10)=-\f32\times10=-15$.
+
+$\begin{aligned}[t]
+-\f32x=-12&\eq x=-12\times\left(-\f23\right)\\
+&\eq x=8
+\end{aligned}$
+
+\tb\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $-4$ & $2$ & $\mathbf8$ & $10$\\\hline
+$f(x)$ & $6$ & $\mathbf{-3}$ & $-12$ & $\mathbf{-15}$\\\hline
+\end{tabular}
+
+\textbf{3)} On trace la droite passant par $O$ et $A(2\,;-3)$.
+
+\textbf{4)} $f(-2)=-\f32\times(-2)=3$, donc $B$ appartient à la représentation de $f$.
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\quadr{-4}{4}{-4}{4}
+\draw[thick,vertc](-2.667,4)--(2.667,-4);
+\pt{2}{-3}{orangec}\node[right]at(2,-2.9){\small$A$};
+\pt{-2}{3}{orangec}\node[left]at(-2,2.9){\small$B$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Au forage d'un village, on a mesuré la quantité d'eau fournie par le robinet :
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|}\hline
+Durée (min) & 5 & 8 & 15\\\hline
+Quantité d'eau (L) & 120 & 192 & 360\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Montrer que la quantité d'eau est proportionnelle à la durée.
+\item On note $q(t)$ la quantité d'eau, en litres, fournie en $t$ minutes. Donner l'expression littérale de $q(t)$.
+\item Quelle quantité d'eau obtient-on en 25 minutes ? Combien de temps faut-il pour remplir une citerne de 900 litres ?
+\item Représenter $q$ pour $0\leqslant t\leqslant40$ (1 cm pour 5 min en abscisse, 1 cm pour 200 L en ordonnée). Retrouver les résultats de la question 3 sur le graphique.
+\item L'eau est vendue 10 F les 20 litres. Exprimer le prix $p(x)$ de $x$ litres d'eau, puis calculer le prix de 900 litres.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item $\f{120}5=24$ ; \quad $\f{192}8=24$ ; \quad $\f{360}{15}=24$. Les quotients sont égaux : la quantité d'eau est proportionnelle à la durée. Le robinet fournit 24 litres par minute.
+\item $q(t)=24t$.
+\item $q(25)=24\times25=600$ : on obtient 600 litres en 25 minutes.
+
+$\begin{aligned}[t]
+24t=900&\eq t=\f{900}{24}\\
+&\eq t=37,5
+\end{aligned}$
+
+Il faut $37,5$ minutes, soit 37 min 30 s, pour remplir la citerne.
+\item $q(0)=0$ et $q(40)=960$ : on trace le segment d'extrémités $O$ et $E(40\,;960)$.
+\begin{center}
+\begin{tikzpicture}
+\draw[grisc!30](0,0)grid(8,5);
+\draw[->,thick](0,0)--(8.5,0)node[right]{\small$t$ (min)};\draw[->,thick](0,0)--(0,5.4)node[above]{\small$q(t)$ (L)};
+\foreach \k in {5,10,...,40}\node[below]at(\k/5,0){\footnotesize$\k$};
+\foreach \k in {200,400,600,800,1000}\node[left]at(0,\k/200){\footnotesize$\k$};
+\node[below left]at(0,0){\footnotesize$O$};
+\draw[thick,vertc](0,0)--(8,4.8)node[above]{\small$E$};\pt{8}{4.8}{vertc}
+\draw[dashed,orangec,thick](5,0)--(5,3)--(0,3);\pt{5}{3}{orangec}
+\draw[dashed,orangec,thick](0,4.5)--(7.5,4.5)--(7.5,0);\pt{7.5}{4.5}{orangec}
+\end{tikzpicture}
+\end{center}
+On lit bien 600 L pour 25 min, et environ 37 min pour 900 L.
+\item 20 litres coûtent 10 F, donc un litre coûte $\f{10}{20}=0,5$ F et $p(x)=0,5x$.
+
+$p(900)=0,5\times900=450$ : les 900 litres coûtent 450 F.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=5pt]
+\item \textbf{Tableau de proportionnalité :} les quotients $\f yx$ sont tous égaux au coefficient $a$.
+\item \textbf{Application linéaire :} $f(x)=ax$, avec $a=\f{f(x_1)}{x_1}$ pour $x_1\neq0$.
+\item \textbf{Linéarité :} $f(x+x')=f(x)+f(x')$ \quad et \quad $f(kx)=kf(x)$.
+\item \textbf{Représentation graphique :} la droite passant par $O(0\,;0)$ et $A(1\,;a)$.
+\item \textbf{Pourcentages :} augmenter de $t\,\%$, c'est multiplier par $1+\f t{100}$ ; diminuer de $t\,\%$, c'est multiplier par $1-\f t{100}$.
+\end{itemize}
+\end{definition}
+\end{document}
