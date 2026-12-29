@@ -1,0 +1,766 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+% \reserve{h} : saut de page s'il reste moins de h sur la page
+\newcommand{\reserve}[1]{\par\vskip 0pt plus #1\penalty-250\vskip 0pt plus -#1\relax}
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 3}\\[4pt]
+{\Huge\bfseries\color{vertc} Calcul algébrique}\\[6pt]
+{\classe{} \quad Durée : 13 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Opérations sur les nombres rationnels ; puissances ; priorités opératoires ; périmètre et aire du carré et du rectangle.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Expression littérale et valeur numérique & 6 & 2 h\\
+II. Réduction d'une expression littérale & 2 & 2 h 30\\
+III. Développement par distributivité & 3 et 4 & 3 h\\
+IV. Égalités usuelles & 1 et 4 & 2 h 30\\
+V. Factorisation & 5 & 2 h\\
+VI. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{13 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Expression littérale et valeur numérique}
+
+\begin{activite}{à la boutique}
+Awa achète 3 kg de riz et 2 savons à 250 F l'un. Le prix d'un kilogramme de riz change d'une semaine à l'autre : on le note $x$ (en francs).
+\begin{enumerate}
+\item Exprimer la dépense d'Awa en fonction de $x$.
+\item Calculer cette dépense si le riz coûte 400 F le kg, puis 450 F le kg.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Le riz coûte $3\times x$ et les savons $2\times250=500$. La dépense, en francs, est $3\times x+500$.
+\item Pour $x=400$ : $3\times400+500=1700$. Awa dépense 1700 F.
+
+Pour $x=450$ : $3\times450+500=1850$. Awa dépense 1850 F.
+\end{enumerate}
+\end{correction}
+
+\subsection{Expression littérale}
+\begin{definition}
+Une \textbf{expression littérale} est une expression dans laquelle un ou plusieurs nombres sont représentés par des lettres.
+\end{definition}
+\exemples $3x+500$ ; \quad $2(a+b)$ ; \quad $x^2-5x+1$.
+
+\begin{propriete}[Conventions d'écriture]
+On peut supprimer le signe $\times$ :
+\begin{itemize}[label=--]
+\item entre un nombre et une lettre : $3\times x=3x$ (le nombre s'écrit devant la lettre) ;
+\item entre deux lettres : $a\times b=ab$ ;
+\item devant une parenthèse : $2\times(a+b)=2(a+b)$.
+\end{itemize}
+De plus : $1\times x=x$ ; \quad $(-1)\times x=-x$ ; \quad $0\times x=0$ ; \quad $x\times x=x^2$.
+\end{propriete}
+\attention On ne supprime jamais le signe $\times$ entre deux nombres : $3\times5\neq35$.
+
+\subsection{Valeur numérique}
+\begin{definition}
+Calculer la \textbf{valeur numérique} d'une expression littérale, c'est remplacer chaque lettre par un nombre donné, puis effectuer les calculs.
+\end{definition}
+\begin{methode}{calculer une valeur numérique}
+\begin{enumerate}
+\item On remet les signes $\times$ sous-entendus.
+\item On remplace chaque lettre par sa valeur, entre parenthèses si le nombre est négatif ou fractionnaire.
+\item On calcule en respectant les priorités : puissances, puis multiplications, puis additions et soustractions.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Écrire plus simplement : $5\times a$ ; \quad $x\times3\times y$ ; \quad $a\times a\times4$ ; \quad $2\times(x+1)$.
+\item Calculer $A=2x^2-3x+1$ pour $x=2$, pour $x=-1$, puis pour $x=\f12$.
+\item Calculer $B=3ab-b^2$ pour $a=-2$ et $b=3$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $5a$ ; \quad $3xy$ ; \quad $4a^2$ ; \quad $2(x+1)$.
+\item On obtient :
+\[\begin{aligned}[t]
+\text{Pour }&x=2 :\\
+A&=2\times2^2-3\times2+1\\
+&=8-6+1\\
+&=3
+\end{aligned}\qquad
+\begin{aligned}[t]
+\text{Pour }&x=-1 :\\
+A&=2\times(-1)^2-3\times(-1)+1\\
+&=2+3+1\\
+&=6
+\end{aligned}\]
+\[\begin{aligned}[t]
+\text{Pour }&x=\tfrac12 :\\
+A&=2\times\left(\f12\right)^2-3\times\f12+1\\
+&=\f12-\f32+1\\
+&=0
+\end{aligned}\]
+\item $\begin{aligned}[t]
+B&=3\times(-2)\times3-3^2\\
+&=-18-9\\
+&=-27
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Réduction d'une expression littérale}
+\subsection{Réduire une somme}
+\begin{activite}{la récolte}
+Un sac contient $x$ kg d'arachide et un panier contient $y$ kg de mangues. Lundi, Moussa transporte 3 sacs et 2 paniers. Mardi, il transporte 2 sacs et 4 paniers.
+\begin{enumerate}
+\item Écrire la masse transportée chaque jour.
+\item Combien de sacs et de paniers a-t-il transportés en tout ? En déduire une écriture simple de la masse totale.
+\item Un élève affirme que $3x+4=7x$. Tester cette égalité pour $x=2$. Que peut-on conclure ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Lundi : $3x+2y$ (en kg). Mardi : $2x+4y$ (en kg).
+\item En tout, 5 sacs et 6 paniers : la masse totale est $5x+6y$ (en kg).
+\item Pour $x=2$ : $3x+4=10$ mais $7x=14$. L'affirmation est fausse : $3x$ et $4$ ne s'ajoutent pas.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+\begin{itemize}[label=--]
+\item Des \textbf{termes semblables} sont des termes qui ont la même partie littérale.
+\item \textbf{Réduire} une somme, c'est regrouper les termes semblables pour l'écrire avec le moins de termes possible.
+\end{itemize}
+\end{definition}
+\exemples $5x$ et $-2x$ sont semblables ; $4x^2$ et $7x^2$ aussi. En revanche, $5x$ et $5x^2$ ne sont pas semblables.
+\begin{propriete}
+Pour tous nombres rationnels $a$, $b$ et $x$ : \quad $ax+bx=(a+b)x$ \quad et \quad $ax-bx=(a-b)x$.
+\end{propriete}
+
+\begin{application}
+Réduire les expressions suivantes :
+\[A=7x-3x+x\qquad B=4x^2-3x+5-x^2+8x-9\]
+\[C=\f23a+\f12a\qquad D=5ab-2a+3ab+6a\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+A&=(7-3+1)x\\
+&=5x
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+B&=4x^2-x^2-3x+8x+5-9\\
+&=(4-1)x^2+(-3+8)x+(5-9)\\
+&=3x^2+5x-4
+\end{aligned}\]
+\[\begin{aligned}[t]
+C&=\left(\f23+\f12\right)a\\
+&=\left(\f46+\f36\right)a\\
+&=\f76a
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+D&=5ab+3ab-2a+6a\\
+&=(5+3)ab+(-2+6)a\\
+&=8ab+4a
+\end{aligned}\]
+\end{correction}
+
+\subsection{Réduire un produit}
+\begin{methode}{réduire un produit}
+On multiplie les nombres entre eux, puis les lettres entre elles.
+
+\textbf{Exemple.}
+\[\begin{aligned}
+3x\times4x&=3\times4\times x\times x\\
+&=12x^2
+\end{aligned}\]
+\end{methode}
+\attention Ne pas confondre $3x+4x=7x$ et $3x\times4x=12x^2$, ni $(3x)^2=9x^2$ et $3x^2$.
+
+\begin{application}
+Réduire : \quad $A=-2a\times5b$ ; \quad $B=(5x)^2$ ; \quad $C=-4x\times(-2x^2)$ ; \quad $D=\f23x\times\f94x$.
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+A&=-2\times5\times a\times b\\
+&=-10ab
+\end{aligned}\qquad
+\begin{aligned}[t]
+B&=5x\times5x\\
+&=25x^2
+\end{aligned}\qquad
+\begin{aligned}[t]
+C&=-4\times(-2)\times x\times x^2\\
+&=8x^3
+\end{aligned}\qquad
+\begin{aligned}[t]
+D&=\f{2\times9}{3\times4}\times x\times x\\
+&=\f32x^2
+\end{aligned}\]
+\end{correction}
+
+\subsection{Supprimer des parenthèses}
+\begin{propriete}
+\begin{itemize}[label=--]
+\item Précédées du signe $+$ : on supprime les parenthèses \textbf{sans changer} les signes des termes.
+\item Précédées du signe $-$ : on supprime les parenthèses en \textbf{changeant tous} les signes des termes.
+\end{itemize}
+\[a+(b-c)=a+b-c\qquad\qquad a-(b-c)=a-b+c\]
+\end{propriete}
+
+\begin{application}
+Supprimer les parenthèses, puis réduire :
+\[A=(3x-5)+(2x+7)\qquad B=(4x+1)-(6x-3)\qquad C=2x^2-(x^2-5x+2)+(3x-4)\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+A&=3x-5+2x+7\\
+&=5x+2
+\end{aligned}\qquad\quad
+\begin{aligned}[t]
+B&=4x+1-6x+3\\
+&=-2x+4
+\end{aligned}\qquad\quad
+\begin{aligned}[t]
+C&=2x^2-x^2+5x-2+3x-4\\
+&=x^2+8x-6
+\end{aligned}\]
+\end{correction}
+
+%====================================================
+\section{Développement par distributivité}
+\begin{definition}
+\textbf{Développer} un produit, c'est l'écrire sous la forme d'une somme ou d'une différence.
+\end{definition}
+\subsection{Distributivité simple}
+\begin{activite}{l'aire de deux façons}
+Un champ rectangulaire de largeur $k$ est formé de deux parcelles de longueurs $a$ et $b$.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\fill[vertc!15](0,0)rectangle(4,1.8);\fill[orangec!25](4,0)rectangle(6.5,1.8);
+\draw[thick](0,0)rectangle(6.5,1.8)(4,0)--(4,1.8);
+\node[above]at(2,1.8){$a$};\node[above]at(5.25,1.8){$b$};\node[left]at(0,.9){$k$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Exprimer l'aire du champ à l'aide de sa longueur totale.
+\item Exprimer l'aire du champ comme somme des aires des deux parcelles.
+\item Quelle égalité obtient-on ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item La longueur totale est $a+b$, donc l'aire est $k(a+b)$.
+\item Les parcelles ont pour aires $ka$ et $kb$, donc l'aire est $ka+kb$.
+\item C'est la même aire, donc $k(a+b)=ka+kb$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Distributivité de la multiplication]
+Pour tous nombres rationnels $k$, $a$ et $b$ :
+\begin{itemize}[label=--]
+\item par rapport à l'addition : \quad $k(a+b)=ka+kb$ ;
+\item par rapport à la soustraction : \quad $k(a-b)=ka-kb$.
+\end{itemize}
+\end{propriete}
+
+\begin{application}
+\begin{enumerate}
+\item Développer, puis réduire si possible :
+\[A=5(x+3)\qquad B=-2(3x-4)\qquad C=3x(2x-5)\qquad D=3(2x+1)-4(x-2)\]
+\item Calculer astucieusement $25\times102$ et $35\times99$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item On obtient :
+\[\begin{aligned}[t]
+A&=5\times x+5\times3\\
+&=5x+15
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+B&=-2\times3x-(-2)\times4\\
+&=-6x+8
+\end{aligned}\]
+\[\begin{aligned}[t]
+C&=3x\times2x-3x\times5\\
+&=6x^2-15x
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+D&=(6x+3)-(4x-8)\\
+&=6x+3-4x+8\\
+&=2x+11
+\end{aligned}\]
+\item On obtient :
+\[\begin{aligned}[t]
+25\times102&=25\times(100+2)\\
+&=2500+50\\
+&=2550
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+35\times99&=35\times(100-1)\\
+&=3500-35\\
+&=3465
+\end{aligned}\]
+\end{enumerate}
+\end{correction}
+
+\subsection{Double distributivité}
+\begin{activite}{quatre parcelles}
+Un champ rectangulaire a pour dimensions $a+b$ et $c+d$. On le partage en quatre parcelles.
+\begin{enumerate}
+\item Faire une figure et donner l'aire de chaque parcelle.
+\item En déduire une autre écriture de $(a+b)(c+d)$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\fill[vertc!15](0,1.2)rectangle(3.5,3);\fill[orangec!25](3.5,1.2)rectangle(6,3);
+\fill[orangec!12](0,0)rectangle(3.5,1.2);\fill[vertc!28](3.5,0)rectangle(6,1.2);
+\draw[thick](0,0)rectangle(6,3)(3.5,0)--(3.5,3)(0,1.2)--(6,1.2);
+\node[above]at(1.75,3){$a$};\node[above]at(4.75,3){$b$};
+\node[left]at(0,2.1){$c$};\node[left]at(0,.6){$d$};
+\node at(1.75,2.1){$ac$};\node at(4.75,2.1){$bc$};\node at(1.75,.6){$ad$};\node at(4.75,.6){$bd$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Les quatre aires sont $ac$, $ad$, $bc$ et $bd$.
+\item L'aire totale est leur somme : $(a+b)(c+d)=ac+ad+bc+bd$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Double distributivité]
+Pour tous nombres rationnels $a$, $b$, $c$ et $d$ :
+\[(a+b)(c+d)=ac+ad+bc+bd.\]
+\end{propriete}
+\remarque Chaque terme de la première parenthèse multiplie chaque terme de la seconde. S'il y a des signes $-$, on applique la règle des signes à chaque produit.
+
+\begin{application}
+Développer et réduire :
+\[A=(x+2)(x+5)\qquad B=(2x-3)(x+4)\]
+\[C=(3x-1)(2x-5)\qquad D=(x+1)(x+3)-(x-2)(x+4)\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+A&=x\times x+x\times5+2\times x+2\times5\\
+&=x^2+5x+2x+10\\
+&=x^2+7x+10
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+B&=2x\times x+2x\times4-3\times x-3\times4\\
+&=2x^2+8x-3x-12\\
+&=2x^2+5x-12
+\end{aligned}\]
+\[\begin{aligned}[t]
+C&=3x\times2x-3x\times5-1\times2x+1\times5\\
+&=6x^2-15x-2x+5\\
+&=6x^2-17x+5
+\end{aligned}\]
+Pour $D$, on garde les parenthèses après le signe $-$ :
+\[\begin{aligned}
+D&=(x^2+3x+x+3)-(x^2+4x-2x-8)\\
+&=(x^2+4x+3)-(x^2+2x-8)\\
+&=x^2+4x+3-x^2-2x+8\\
+&=2x+11
+\end{aligned}\]
+\end{correction}
+
+%====================================================
+\section{Égalités usuelles}
+\begin{activite}{le carré d'une somme}
+\begin{enumerate}
+\item Un carré a pour côté $a+b$. Le partager en deux carrés et deux rectangles, puis exprimer son aire de deux façons.
+\item À l'aide de la double distributivité, développer $(a+b)^2$, $(a-b)^2$ et $(a+b)(a-b)$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\fill[vertc!18](0,1.2)rectangle(2.3,3.5);\fill[orangec!20](2.3,1.2)rectangle(3.5,3.5);
+\fill[orangec!20](0,0)rectangle(2.3,1.2);\fill[vertc!32](2.3,0)rectangle(3.5,1.2);
+\draw[thick](0,0)rectangle(3.5,3.5)(2.3,0)--(2.3,3.5)(0,1.2)--(3.5,1.2);
+\node[above]at(1.15,3.5){$a$};\node[above]at(2.9,3.5){$b$};
+\node[left]at(0,2.35){$a$};\node[left]at(0,.6){$b$};
+\node at(1.15,2.35){$a^2$};\node at(2.9,2.35){$ab$};\node at(1.15,.6){$ab$};\node at(2.9,.6){$b^2$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item L'aire est $(a+b)^2$ ; c'est aussi $a^2+ab+ab+b^2=a^2+2ab+b^2$.
+\item On obtient :
+\[\begin{aligned}[t]
+(a+b)^2&=(a+b)(a+b)\\
+&=a^2+ab+ba+b^2\\
+&=a^2+2ab+b^2
+\end{aligned}\quad\
+\begin{aligned}[t]
+(a-b)^2&=(a-b)(a-b)\\
+&=a^2-ab-ba+b^2\\
+&=a^2-2ab+b^2
+\end{aligned}\]
+\[\begin{aligned}[t]
+(a+b)(a-b)&=a^2-ab+ba-b^2\\
+&=a^2-b^2
+\end{aligned}\]
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Égalités usuelles (identités remarquables)]
+Pour tous nombres rationnels $a$ et $b$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}
+Carré d'une somme : & $(a+b)^2=a^2+2ab+b^2$\\
+Carré d'une différence : & $(a-b)^2=a^2-2ab+b^2$\\
+Produit d'une somme par une différence : & $(a+b)(a-b)=a^2-b^2$
+\end{tabular}
+\end{center}
+\end{propriete}
+\attention En général, $(a+b)^2\neq a^2+b^2$. Par exemple $(3+4)^2=49$, mais $3^2+4^2=25$. Il ne faut pas oublier le \textbf{double produit} $2ab$.
+
+\begin{methode}{développer avec une égalité usuelle}
+On reconnaît la forme, on repère $a$ et $b$, puis on applique la formule.
+
+\textbf{Exemple.} Dans $(3x+2)^2$, on a $a=3x$ et $b=2$ :
+\[\begin{aligned}
+(3x+2)^2&=(3x)^2+2\times3x\times2+2^2\\
+&=9x^2+12x+4
+\end{aligned}\]
+\end{methode}
+
+\begin{application}
+Développer et réduire :
+\[A=(x+3)^2\qquad B=(2x-5)^2\qquad C=(3x+4)(3x-4)\]
+\[D=\left(x+\f12\right)^2\qquad E=(x+4)^2-(x-1)(x+1)\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+A&=x^2+2\times x\times3+3^2\\
+&=x^2+6x+9
+\end{aligned}\qquad
+\begin{aligned}[t]
+B&=(2x)^2-2\times2x\times5+5^2\\
+&=4x^2-20x+25
+\end{aligned}\qquad
+\begin{aligned}[t]
+C&=(3x)^2-4^2\\
+&=9x^2-16
+\end{aligned}\]
+\[\begin{aligned}[t]
+D&=x^2+2\times x\times\f12+\left(\f12\right)^2\\
+&=x^2+x+\f14
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+E&=(x^2+8x+16)-(x^2-1)\\
+&=x^2+8x+16-x^2+1\\
+&=8x+17
+\end{aligned}\]
+\end{correction}
+
+\begin{application}
+Calculer sans calculatrice, à l'aide d'une égalité usuelle : \quad $101^2$ ; \quad $99^2$ ; \quad $52\times48$.
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+101^2&=(100+1)^2\\
+&=10\,000+200+1\\
+&=10\,201
+\end{aligned}\qquad\quad
+\begin{aligned}[t]
+99^2&=(100-1)^2\\
+&=10\,000-200+1\\
+&=9\,801
+\end{aligned}\qquad\quad
+\begin{aligned}[t]
+52\times48&=(50+2)(50-2)\\
+&=2\,500-4\\
+&=2\,496
+\end{aligned}\]
+\end{correction}
+
+%====================================================
+\section{Factorisation}
+\begin{definition}
+\textbf{Factoriser} une somme ou une différence, c'est l'écrire sous la forme d'un produit. C'est l'opération inverse du développement.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}
+\node[draw=vertc,thick,fill=vertc!8,minimum height=.9cm,minimum width=3cm](p)at(0,0){$k(a+b)$};
+\node[draw=orangec,thick,fill=orangec!8,minimum height=.9cm,minimum width=3cm](s)at(7,0){$ka+kb$};
+\draw[->,thick,orangec]([yshift=5pt]p.east)--([yshift=5pt]s.west)node[midway,above]{développer};
+\draw[->,thick,vertc]([yshift=-5pt]s.west)--([yshift=-5pt]p.east)node[midway,below]{factoriser};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Factoriser avec un facteur commun}
+\begin{activite}{un calcul rapide}
+\begin{enumerate}
+\item Calculer mentalement $37\times14+37\times6$.
+\item Quel nombre apparaît dans les deux produits ?
+\item Écrire de la même façon $6x+18$ sous la forme d'un produit.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+37\times14+37\times6&=37\times(14+6)\\
+&=37\times20\\
+&=740
+\end{aligned}$
+\item Le nombre 37 : c'est le \textbf{facteur commun}.
+\item $\begin{aligned}[t]
+6x+18&=6\times x+6\times3\\
+&=6(x+3)
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}
+Pour tous nombres rationnels $k$, $a$ et $b$ : \quad $ka+kb=k(a+b)$ \quad et \quad $ka-kb=k(a-b)$.
+\end{propriete}
+\begin{methode}{factoriser avec un facteur commun}
+\begin{enumerate}
+\item On repère le facteur commun à tous les termes : un nombre, une lettre ou une parenthèse.
+\item On l'écrit devant une parenthèse, dans laquelle on place ce qui reste de chaque terme.
+\item On vérifie en développant.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Factoriser :
+\[A=5x^2-15x\qquad B=12ab-8a\]
+\[C=(x+2)(x+5)+(x+2)(2x-1)\qquad D=(2x-1)(x+3)-(2x-1)\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+A&=5x\times x-5x\times3\\
+&=5x(x-3)
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+B&=4a\times3b-4a\times2\\
+&=4a(3b-2)
+\end{aligned}\]
+\[\begin{aligned}[t]
+C&=(x+2)\left[(x+5)+(2x-1)\right]\\
+&=(x+2)(x+5+2x-1)\\
+&=(x+2)(3x+4)
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+D&=(2x-1)(x+3)-(2x-1)\times1\\
+&=(2x-1)\left[(x+3)-1\right]\\
+&=(2x-1)(x+2)
+\end{aligned}\]
+\end{correction}
+\attention Dans $D$, le second terme $(2x-1)$ s'écrit $(2x-1)\times1$ : il reste 1, et non 0.
+
+\subsection{Factoriser avec une égalité usuelle}
+\begin{propriete}
+Pour tous nombres rationnels $a$ et $b$ :
+\[a^2+2ab+b^2=(a+b)^2\qquad a^2-2ab+b^2=(a-b)^2\qquad a^2-b^2=(a+b)(a-b)\]
+\end{propriete}
+\begin{methode}{reconnaître la bonne égalité}
+\begin{itemize}[label=--]
+\item \textbf{Trois termes, dont deux carrés précédés du signe $+$ :} on vérifie que le terme restant est bien le double produit $2ab$ ou $-2ab$.
+\item \textbf{Différence de deux carrés :} on utilise $a^2-b^2=(a+b)(a-b)$.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+Factoriser :
+\[A=x^2+10x+25\qquad B=9x^2-12x+4\qquad C=4x^2-25\]
+\[D=(x+3)^2-16\qquad E=(x^2-9)+(x-3)(2x+1)\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}[t]
+A&=x^2+2\times x\times5+5^2\\
+&=(x+5)^2
+\end{aligned}\qquad
+\begin{aligned}[t]
+B&=(3x)^2-2\times3x\times2+2^2\\
+&=(3x-2)^2
+\end{aligned}\qquad
+\begin{aligned}[t]
+C&=(2x)^2-5^2\\
+&=(2x+5)(2x-5)
+\end{aligned}\]
+\[\begin{aligned}[t]
+D&=(x+3)^2-4^2\\
+&=\left[(x+3)+4\right]\left[(x+3)-4\right]\\
+&=(x+7)(x-1)
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+E&=(x-3)(x+3)+(x-3)(2x+1)\\
+&=(x-3)\left[(x+3)+(2x+1)\right]\\
+&=(x-3)(3x+4)
+\end{aligned}\]
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+Les égalités suivantes sont-elles vraies pour tout nombre rationnel $x$ ?
+\begin{enumerate}
+\item $5x+2=7x$
+\item $(x-4)^2=x^2-16$
+\item $-(2x-3)=-2x+3$
+\item $(-3x)^2=9x^2$
+\item $4x^2-1=(2x-1)(2x+1)$
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : pour $x=0$, on a $5x+2=2$ et $7x=0$.
+\item \textbf{Faux} : $(x-4)^2=x^2-8x+16$. Pour $x=0$, on trouve $16$ et non $-16$.
+\item \textbf{Vrai} : le signe $-$ devant la parenthèse change tous les signes.
+\item \textbf{Vrai} : $(-3x)\times(-3x)=9x^2$.
+\item \textbf{Vrai} : $4x^2-1=(2x)^2-1^2=(2x-1)(2x+1)$.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : développer, factoriser, calculer}
+On donne $E=(2x+3)^2-(2x+3)(x-1)$.
+\begin{enumerate}
+\item Développer et réduire $E$.
+\item Factoriser $E$.
+\item Calculer $E$ pour $x=0$, puis pour $x=-4$, en choisissant l'écriture la plus pratique.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+E&=(4x^2+12x+9)-(2x^2-2x+3x-3)\\
+&=(4x^2+12x+9)-(2x^2+x-3)\\
+&=4x^2+12x+9-2x^2-x+3\\
+&=2x^2+11x+12
+\end{aligned}$
+\item $\begin{aligned}[t]
+E&=(2x+3)\left[(2x+3)-(x-1)\right]\\
+&=(2x+3)(2x+3-x+1)\\
+&=(2x+3)(x+4)
+\end{aligned}$
+\item Pour $x=0$, la forme développée donne directement $E=12$.
+
+Pour $x=-4$, on utilise la forme factorisée :
+$\begin{aligned}[t]
+E&=(2\times(-4)+3)\times(-4+4)\\
+&=-5\times0\\
+&=0
+\end{aligned}$
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Le jardin d'une école est un carré de côté $x$ mètres ($x>6$). Dans un coin, on construit un bassin carré de 6 m de côté. Le reste du jardin est cultivé.
+\begin{enumerate}
+\item Exprimer l'aire cultivée $\mathcal A$ en fonction de $x$.
+\item Factoriser $\mathcal A$.
+\item L'école veut remplacer ce jardin par un terrain rectangulaire de même aire $\mathcal A$ et de largeur $x-6$. Quelle sera sa longueur ?
+\item Exprimer le périmètre du terrain rectangulaire en fonction de $x$ et réduire. Que remarque-t-on ?
+\item On donne $x=20$. Calculer l'aire du terrain, puis le prix de la clôture à 1\,500 F le mètre.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item L'aire du jardin est $x^2$ et celle du bassin est $6^2=36$, donc $\mathcal A=x^2-36$ (en m$^2$).
+\item $\begin{aligned}[t]
+\mathcal A&=x^2-6^2\\
+&=(x-6)(x+6)
+\end{aligned}$
+\item L'aire est le produit de la largeur par la longueur. Comme $\mathcal A=(x-6)(x+6)$, la longueur est $x+6$ mètres.
+\item $\begin{aligned}[t]
+P&=2\left[(x-6)+(x+6)\right]\\
+&=2\times2x\\
+&=4x
+\end{aligned}$
+
+C'est aussi le périmètre du jardin carré de départ.
+\item Pour $x=20$ : $\mathcal A=(20-6)(20+6)=14\times26=364$. L'aire est de 364 m$^2$.
+
+Le périmètre est $4\times20=80$ m, et $80\times1\,500=120\,000$. La clôture coûte 120\,000 F.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=5pt]
+\item \textbf{Réduire :} on regroupe seulement les termes semblables.
+\item \textbf{Développer :} transformer un produit en somme. \quad \textbf{Factoriser :} transformer une somme en produit.
+\item \textbf{Distributivité :} $k(a+b)=ka+kb$ \quad et \quad $(a+b)(c+d)=ac+ad+bc+bd$.
+\item \textbf{Égalités usuelles :}
+\[(a+b)^2=a^2+2ab+b^2\qquad(a-b)^2=a^2-2ab+b^2\qquad(a+b)(a-b)=a^2-b^2\]
+\item \textbf{Valeur numérique :} on remplace la lettre par le nombre, entre parenthèses s'il est négatif.
+\end{itemize}
+\end{definition}
+\end{document}
