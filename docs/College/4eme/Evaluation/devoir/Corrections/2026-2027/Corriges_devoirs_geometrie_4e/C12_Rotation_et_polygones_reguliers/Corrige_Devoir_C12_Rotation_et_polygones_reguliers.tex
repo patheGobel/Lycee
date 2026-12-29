@@ -1,0 +1,231 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees,babel,patterns}
+\usepackage{tkz-tab}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\usepackage{icomma}
+% --- Raccourcis : \rep{n} ligne de réponse de n cm ; \trav{n} n lignes de travail
+\setlength{\parindent}{0pt}
+\newcommand{\f}{\dfrac}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\rep}[1]{\underline{\hspace{#1cm}}}
+\newcommand{\trav}[1]{\par\foreach \n in {1,...,#1}{\vspace{0.33cm}\noindent\hbox to \linewidth{\dotfill}\par}}
+\newcommand{\bareme}[1]{\textbf{(#1~pt)}}
+\newcommand{\exercice}[2]{\refstepcounter{question}\fbox{\textbf{Exercice \thequestion{} : #1}} \textbf{(#2 points)}}
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+\newcommand{\redac}{\par\vspace{.2cm}\textbf{On sait que} \dotfill\par\vspace{.25cm}\hbox to\linewidth{\dotfill}\par\vspace{.25cm}\textbf{Or} \dotfill\par\vspace{.25cm}\hbox to\linewidth{\dotfill}\par\vspace{.25cm}\textbf{Donc} \dotfill\par}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+\AtBeginDocument{\raggedright}
+\begin{document}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand{\arrayrulewidth}{1.2pt}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} p{6cm} p{5cm} @{}}
+        Lycée Dindéfélo & \centering Corrigé du devoir : chapitre 12 & Barème : 20 points \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Rotation et polygones réguliers} \\[0.2cm]
+    \textbf{\large Professeur : M. BA}  \qquad
+    \textbf{Classe : 4\ieme{}} \\[0.2cm]
+    \textbf{\small Corrigé et objectifs évalués}
+\end{center}
+
+\exercice{Angle au centre et arc de cercle}{4}\par\vspace{0.12cm}
+
+\begin{enumerate}[itemsep=5pt]
+\item[\textbf{1)}] $\widehat{ROS}$ et $\widehat{SOT}$ : leur sommet est le centre $O$ du cercle.
+\item[\textbf{2)}] $\widehat{ROS}$ intercepte $\arcc{RS}$ et $\widehat{SOT}$ intercepte $\arcc{ST}$.
+\item[\textbf{3)}] $\begin{aligned}[t]
+L&=\f{\pi\times15\times72}{180}\\
+&=6\pi
+\end{aligned}$ \quad $6\times3,14=18,84$, donc $L\approx18,84$~cm.
+\item[\textbf{4)}] $\begin{aligned}[t]
+\f{\pi\times10\times\alpha}{180}=5\pi&\eq 10\alpha=900\\
+&\eq \alpha=90
+\end{aligned}$ \quad L'angle mesure $90^\circ$.
+\end{enumerate}
+
+\vspace{0.35cm}
+
+\exercice{Parallélisme, orthogonalité, angles et aires}{5}\par\vspace{0.12cm}
+
+\begin{enumerate}[itemsep=5pt]
+\item[\textbf{1)}] \mbox{}\vspace{-0.6cm}
+\begin{enumerate}[itemsep=4pt]
+    \item[a)] \ldots{} \textbf{parallèles}.
+    \item[b)] \ldots{} \textbf{perpendiculaires}.
+    \item[c)] \ldots{} \textbf{perpendiculaires}.
+    \item[d)] \ldots{} \textbf{parallèles} (ou confondues).
+\end{enumerate}
+\item[\textbf{2)}] \mbox{}\vspace{-0.6cm}
+\begin{enumerate}[itemsep=4pt]
+    \item[a)] $(d)\pa(BC)$, et leurs images sont $(d')$ et $(FG)$. Les images de deux droites parallèles par une rotation sont parallèles, donc $(d')\pa(FG)$.
+    \item[b)] $(AB)\perp(AC)$, et leurs images sont $(EF)$ et $(EG)$. Les images de deux droites perpendiculaires par une rotation sont perpendiculaires, donc $(EF)\perp(EG)$.
+    \item[c)] Une rotation conserve les angles et les aires : $\widehat{FEG}=\widehat{BAC}=90^\circ$, et l'aire de $EFG$ est celle de $ABC$ : $\f{6\times8}2=24$~cm$^2$.
+\end{enumerate}
+\end{enumerate}
+
+\vspace{0.35cm}
+
+\exercice{Deux carrés}{5}\par\vspace{0.12cm}
+
+\begin{enumerate}[itemsep=5pt]
+\item[\textbf{1)}] $AB=AD$ et $\widehat{BAD}=90^\circ$ : l'image de $B$ est $D$. $AE=AG$ et $\widehat{EAG}=90^\circ$ : l'image de $E$ est $G$.
+\item[\textbf{2)}] $[BE]$ a pour image $[DG]$. Une rotation conserve les distances, donc $BE=DG$.
+\item[\textbf{3)}] $(DG)$ est l'image de $(BE)$ par une rotation d'angle $90^\circ$. Une droite et son image par une telle rotation sont perpendiculaires, donc $(BE)\perp(DG)$.
+\item[\textbf{4)}] $B$, $M$ et $E$ sont alignés, et ils ont pour images $D$, $M'$ et $G$. Une rotation conserve l'alignement, donc $D$, $M'$ et $G$ sont alignés. Une rotation conserve aussi le milieu : $M'$ est le milieu de $[DG]$.
+\end{enumerate}
+
+\vspace{0.35cm}
+
+\exercice{Un octogone régulier}{6}\par\vspace{0.12cm}
+\begin{gauche}[.62]
+\textbf{1)} $360^\circ\div8=45^\circ$
+
+\textbf{2)} On place $A$ sur le cercle, puis $B$ sur le cercle tel que $\widehat{AOB}=45^\circ$. On reporte la longueur $AB$ au compas sur le cercle pour obtenir les autres sommets.
+
+\textbf{3)} $B$ est l'image de $A$ par la rotation de centre $O$ et d'angle $45^\circ$ ; $C$ est l'image de $B$, et ainsi de suite jusqu'à $H$.
+\end{gauche}
+\begin{droite}[.35]
+\begin{tikzpicture}[scale=.85]\coordinate(O)at(0,0);\foreach\n/\a in{A/0,B/45,C/90,D/135,E/180,F/225,G/270,H/315}{\coordinate(\n)at(\a:2.3);\node at(\a:2.65){$\n$};}\draw(O)circle(2.3);\draw[im](A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;\draw(A)--(O)--(B);\draw[orangec,thick](0:.7)arc(0:45:.7);\node[orangec]at(22:1.15){\scriptsize$45^\circ$};\pg{(O)}{O}{below left}\end{tikzpicture}
+\end{droite}
+\vspace{.2cm}
+\begin{enumerate}[itemsep=5pt]
+\item[\textbf{4)}] Le cercle circonscrit a pour centre $O$ et pour rayon 4~cm : c'est le cercle tracé. Le cercle inscrit a aussi pour centre $O$ ; il est tangent aux côtés en leurs milieux.
+\item[\textbf{5)}] Il a 8 axes de symétrie. 8 est pair : $O$ est son centre de symétrie. Un polygone régulier à 9 côtés a 9 axes de symétrie, mais pas de centre de symétrie, car 9 est impair.
+\end{enumerate}
+
+\vspace{0.35cm}
+
+\begin{minipage}{\linewidth}
+\textbf{Objectifs du chapitre évalués par ce devoir}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|c|p{13cm}|c|}\hline
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\hline
+1 & Reconnaître un angle au centre & 1\\\hline
+2 & Reconnaître l'arc intercepté par un angle au centre & 1\\\hline
+3 & Trouver la longueur d'un arc de cercle connaissant le rayon et la mesure de l'angle au centre qui l'intercepte & 1\\\hline
+4 & Utiliser les propriétés de la rotation pour comparer des longueurs, démontrer l'alignement de trois points & 3\\\hline
+5 & Utiliser les propriétés de la rotation pour démontrer le parallélisme de deux droites & 2\\\hline
+6 & Utiliser les propriétés de la rotation pour comparer des longueurs & 3\\\hline
+7 & Utiliser les propriétés de la rotation pour démontrer l'orthogonalité de deux droites & 2, 3\\\hline
+8 & Utiliser les propriétés de la rotation pour comparer des angles, des aires & 2\\\hline
+9 & Utiliser les propriétés de la rotation pour démontrer l'alignement de 3 points & 3\\\hline
+10 & Restituer les propriétés de la rotation pour démontrer le parallélisme et l'orthogonalité de droites & 2\\\hline
+11 & Utiliser les propriétés de la rotation pour démontrer le parallélisme et l'orthogonalité de droites & 2, 3\\\hline
+12 & Construire un polygone régulier avec un rapporteur et un compas & 4\\\hline
+13 & Utiliser une rotation de centre $O$ et d'angle $\frac{360^\circ}{n}$ pour construire un polygone régulier de centre $O$ à $n$ côtés & 4\\\hline
+14 & Caractériser le cercle inscrit dans un polygone régulier & 4\\\hline
+15 & Caractériser le cercle circonscrit à un polygone régulier & 4\\\hline
+16 & Restituer les éléments de symétrie d'un polygone régulier & 4\\\hline
+\end{tabular}\end{center}
+\end{minipage}
+
+\end{document}

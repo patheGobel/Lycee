@@ -1,0 +1,230 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees,babel,patterns}
+\usepackage{tkz-tab}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\usepackage{icomma}
+% --- Raccourcis : \rep{n} ligne de réponse de n cm ; \trav{n} n lignes de travail
+\setlength{\parindent}{0pt}
+\newcommand{\f}{\dfrac}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\rep}[1]{\underline{\hspace{#1cm}}}
+\newcommand{\trav}[1]{\par\foreach \n in {1,...,#1}{\vspace{0.33cm}\noindent\hbox to \linewidth{\dotfill}\par}}
+\newcommand{\bareme}[1]{\textbf{(#1~pt)}}
+\newcommand{\exercice}[2]{\refstepcounter{question}\fbox{\textbf{Exercice \thequestion{} : #1}} \textbf{(#2 points)}}
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+\newcommand{\redac}{\par\vspace{.2cm}\textbf{On sait que} \dotfill\par\vspace{.25cm}\hbox to\linewidth{\dotfill}\par\vspace{.25cm}\textbf{Or} \dotfill\par\vspace{.25cm}\hbox to\linewidth{\dotfill}\par\vspace{.25cm}\textbf{Donc} \dotfill\par}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+\AtBeginDocument{\raggedright}
+\begin{document}
+\renewcommand{\arraystretch}{1.5}
+\renewcommand{\arrayrulewidth}{1.2pt}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} p{6cm} p{5cm} @{}}
+        Lycée Dindéfélo & \centering Corrigé du devoir : chapitre 8 & Barème : 20 points \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Triangle rectangle} \\[0.2cm]
+    \textbf{\large Professeur : M. BA}  \qquad
+    \textbf{Classe : 4\ieme{}} \\[0.2cm]
+    \textbf{\small Corrigé et objectifs évalués}
+\end{center}
+
+\exercice{Questions de cours}{4}\par\vspace{0.12cm}
+
+\begin{enumerate}[itemsep=5pt]
+\item[\textbf{1)}] Dans un triangle rectangle, le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés. L'hypoténuse de $IJK$ est $[IK]$ : $IK^2=JI^2+JK^2$.
+\item[\textbf{2)}] $AB\times AC=AH\times BC$
+\item[\textbf{3)}] Avec les côtés de l'angle droit, l'aire est $\f{AB\times AC}2$. Avec la base $[BC]$ et la hauteur $[AH]$, elle est $\f{BC\times AH}2$. Donc $\f{AB\times AC}2=\f{BC\times AH}2$, c'est-à-dire $AB\times AC=AH\times BC$.
+\end{enumerate}
+
+\vspace{0.35cm}
+
+\exercice{Calculs de longueurs}{5}\par\vspace{0.12cm}
+$ABC$ est rectangle en $A$. D'après le théorème de Pythagore, $BC^2=AB^2+AC^2$.
+\par{\centering\lineskip=8pt\lineskiplimit=8pt
+1)~$\begin{aligned}[t]
+BC^2&=7^2+24^2\\
+&=49+576\\
+&=625
+\end{aligned}$\hspace{2.4em}
+2)~$\begin{aligned}[t]
+AC^2&=BC^2-AB^2\\
+&=676-100\\
+&=576
+\end{aligned}$\hspace{2.4em}
+3)~$\begin{aligned}[t]
+BC^2&=3^2+5^2\\
+&=9+25\\
+&=34
+\end{aligned}$\par}\medskip
+1) $25^2=625$, donc $BC=25$~cm. \qquad 2) $24^2=576$, donc $AC=24$~cm.
+
+3) $25<34<36$, donc $5<BC<6$.
+
+\vspace{0.35cm}
+
+\exercice{Hauteur et aire}{5}\par\vspace{0.12cm}
+
+\begin{enumerate}[itemsep=5pt]
+\item[\textbf{1)}] $\begin{aligned}[t]
+BC^2&=AB^2+AC^2\\
+&=144+256\\
+&=400
+\end{aligned}$ \quad $20^2=400$, donc $BC=20$~cm.
+\item[\textbf{2)}] L'aire est $\f{AB\times AC}2=\f{12\times16}2=96$~cm$^2$.
+\item[\textbf{3)}] $ABC$ est rectangle en $A$, donc $AH\times BC=AB\times AC$ : \quad $\begin{aligned}[t]
+AH\times20=12\times16&\eq AH=\f{192}{20}\\
+&\eq AH=9,6
+\end{aligned}$ \quad $AH=9,6$~cm.
+\item[\textbf{4)}] $ABH$ est rectangle en $H$ : \quad $\begin{aligned}[t]
+BH^2&=AB^2-AH^2\\
+&=144-92,16\\
+&=51,84
+\end{aligned}$ \quad Donc $BH=7,2$~cm.
+\end{enumerate}
+
+\vspace{0.35cm}
+
+\newpage
+\exercice{Le toit de la case}{6}\par\vspace{0.12cm}
+
+\begin{enumerate}[itemsep=5pt]
+\item[\textbf{1)}] Dans un triangle isocèle en $A$, la médiane issue de $A$ est aussi une hauteur, donc $(AH)\perp(BC)$. $BH=6$~m et $ABH$ est rectangle en $H$ :
+
+$\begin{aligned}[t]
+AH^2&=AB^2-BH^2\\
+&=42,25-36\\
+&=6,25
+\end{aligned}$ \quad $2,5^2=6,25$, donc $AH=2,5$~m.
+\item[\textbf{2)}] L'aire est $\f{BC\times AH}2=\f{12\times2,5}2=15$~m$^2$.
+\item[\textbf{3)}] $AHB$ est rectangle en $H$ et $[HK]$ est la hauteur issue de $H$, donc $HK\times AB=HA\times HB$ :
+
+$\begin{aligned}[t]
+HK\times6,5=2,5\times6&\eq HK=\f{15}{6,5}
+\end{aligned}$ \quad $HK\approx2,3$~m.
+\item[\textbf{4)}] L'aire du toit est $2\times6,5\times10=130$~m$^2$. Le prix est $130\times4\,000=520\,000$~F.
+\end{enumerate}
+
+\vspace{0.35cm}
+
+\begin{minipage}{\linewidth}
+\textbf{Objectifs du chapitre évalués par ce devoir}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}\begin{tabular}{|c|p{13cm}|c|}\hline
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\hline
+1 & Restituer le théorème de Pythagore & 1, 4\\\hline
+2 & Utiliser le théorème de Pythagore pour des calculs de longueurs ou d'aires & 2, 3, 4\\\hline
+3 & Restituer la relation $AB\times AC=AH\times BC$ & 1\\\hline
+4 & Utiliser la relation $AB\times AC=AH\times BC$ pour des calculs de longueurs ou d'aires & 3, 4\\\hline
+\end{tabular}\end{center}
+\end{minipage}
+
+\end{document}
