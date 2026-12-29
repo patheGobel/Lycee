@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+% --- Repère quadrillé : \quadr{xmin}{xmax}{ymin}{ymax}
+\newcommand{\quadr}[4]{\draw[grisc!30](#1,#3)grid(#2,#4);
+  \draw[->,thick](#1,0)--(#2+.4,0)node[right]{\small$x$};\draw[->,thick](0,#3)--(0,#4+.4)node[above]{\small$y$};
+  \node[below left=-1pt]at(0,0){\footnotesize$O$};\node[below]at(1,0){\footnotesize$1$};\node[left]at(0,1){\footnotesize$1$};}
+\newcommand{\pt}[3]{\node[circle,fill=#3,inner sep=0pt,minimum size=5pt]at(#1,#2){};}
+
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 10 : Application linéaire}\\[4pt]
+{\LARGE\bfseries\color{vertc} Corrigé de la série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\section{Tableaux de proportionnalité}
+
+\begin{corr}[colle]{Reconnaître un tableau de proportionnalité}
+a) $\f85=\f{16}{10}=\f{24}{15}=1,6$ : oui, de coefficient $1,6$.
+
+b) $\f72=3,5$ mais $\f{20}6\neq3,5$ : non.
+
+c) $\f6{-2}=\f{-9}3=\f{-12}4=-3$ : oui, de coefficient $-3$.
+\end{corr}
+
+\begin{corr}{Établir un tableau}
+Le débit est $\f{18}3=6$ litres par minute. On multiplie la durée par 6 ; on divise 150 par 6.
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|c|}\hline
+Durée (min) & 3 & 1 & 5 & 10 & \textbf{25}\\\hline
+Quantité d'eau (L) & 18 & \textbf{6} & \textbf{30} & \textbf{60} & 150\\\hline
+\end{tabular}\end{center}
+\end{corr}
+
+\section{Application linéaire}
+
+\begin{corr}[colle]{Reconnaître une application linéaire}
+$f$ est linéaire de coefficient $-7$. \quad $h$ est linéaire de coefficient $\f13$, car $h(x)=\f13x$.
+
+$p$ est linéaire de coefficient 2, car $p(x)=2x+2-2=2x$.
+
+$g$ n'est pas linéaire, car $g(0)=1\neq0$. \quad $k$ n'est pas linéaire : $k(1)=3$ et $k(2)=12$, alors qu'une application linéaire donnerait $k(2)=2\times3=6$.
+\end{corr}
+
+\begin{corr}{Images et antécédents}
+\begin{enumerate}
+\item On obtient :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+f(8)&=\f54\times8\\
+&=10
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+f(-4)&=\f54\times(-4)\\
+&=-5
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+f\left(\f25\right)&=\f54\times\f25\\
+&=\f12
+\end{aligned}$\par}\medskip
+\item On résout $f(x)=15$, puis $f(x)=-1$ :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+\f54x=15&\eq x=15\times\f45\\
+&\eq x=12
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+\f54x=-1&\eq x=-1\times\f45\\
+&\eq x=-\f45
+\end{aligned}$\par}\medskip
+L'antécédent de 15 est 12 et celui de $-1$ est $-\f45$.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Du tableau à l'expression}
+\begin{enumerate}
+\item $\f{12}{-3}=\f{-8}2=\f{-20}5=-4$ : le coefficient est $-4$ et $f(x)=-4x$.
+
+$\f34=\f{4,5}6=\f{7,5}{10}=0,75$ : le coefficient est $\f34$ et $g(x)=\f34x$.
+\item Le coefficient est $\begin{aligned}[t]
+a&=\f{h(-6)}{-6}\\
+&=\f4{-6}\\
+&=-\f23
+\end{aligned}$ \quad donc $h(x)=-\f23x$.
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+h(9)&=-\f23\times9\\
+&=-6
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+-\f23x=10&\eq x=10\times\left(-\f32\right)\\
+&\eq x=-15
+\end{aligned}$\par}\medskip
+L'antécédent de 10 est $-15$.
+\end{enumerate}
+\end{corr}
+
+\section{Propriétés de linéarité}
+
+\begin{corr}[colle]{Compléter sans le coefficient}
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+f(11)&=f(4+7)\\
+&=f(4)+f(7)\\
+&=10+17,5\\
+&=27,5
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+f(28)&=f(7\times4)\\
+&=7\times f(4)\\
+&=7\times10\\
+&=70
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+f(3)&=f(7-4)\\
+&=f(7)-f(4)\\
+&=17,5-10\\
+&=7,5
+\end{aligned}$\par}\medskip
+\begin{center}\tb\begin{tabular}{|c|c|c|c|c|c|}\hline $x$ & $4$ & $7$ & $11$ & $28$ & $3$\\\hline $f(x)$ & $10$ & $17,5$ & $\mathbf{27,5}$ & $\mathbf{70}$ & $\mathbf{7,5}$\\\hline\end{tabular}\end{center}
+\end{corr}
+
+\begin{corr}{Utiliser la linéarité}
+\begin{enumerate}
+\item On obtient :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+f(7)&=f(2)+f(5)\\
+&=-3+(-7,5)\\
+&=-10,5
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+f(20)&=10\times f(2)\\
+&=10\times(-3)\\
+&=-30
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+f(-5)&=-1\times f(5)\\
+&=7,5
+\end{aligned}$\par}\medskip
+\item $a=\f{f(2)}2=-\f32$, donc $f(x)=-\f32x$. Contrôle : $f(20)=-\f32\times20=-30$.
+\end{enumerate}
+\end{corr}
+
+\section{Représentation graphique}
+
+\begin{corr}[colle]{Tracer des droites}
+\begin{enumerate}
+\item Les trois droites passent par l'origine $O$. On calcule un second point pour chacune :
+
+$f(1)=3$ : $A(1\,;3)$ ; \qquad $g(2)=-1$ : $B(2\,;-1)$ ; \qquad $h(3)=4$ : $C(3\,;4)$.
+\begin{center}\begin{tikzpicture}[scale=.72]
+\quadr{-4}{4}{-4}{4}
+\draw[thick,vertc](-1.333,-4)--(1.333,4)node[above]{\small$f$};
+\draw[thick,orangec](-4,2)node[left]{\small$g$}--(4,-2);
+\draw[thick,grisc](-3,-4)--(3,4)node[above]{\small$h$};
+\pt{1}{3}{vertc}\node[right]at(1,2.85){\small$A$};\pt{2}{-1}{orangec}\node[below]at(2,-1){\small$B$};\pt{3}{4}{grisc}\node[right]at(3,3.8){\small$C$};
+\end{tikzpicture}\end{center}
+\item $f(-1)=-3$, donc $M$ appartient à la représentation de $f$.
+
+$g(-4)=-\f12\times(-4)=2$ et $2\neq-2$, donc $N$ n'appartient pas à la représentation de $g$.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Lire un graphique}
+\begin{enumerate}
+\item La droite passe par le point $(4\,;-3)$, donc $f(4)=-3$. Le coefficient est $a=\f{-3}4$ et $f(x)=-\f34x$.
+\item On multiplie chaque valeur de $x$ par $-\f34$ :
+\begin{center}\tb\begin{tabular}{|c|c|c|c|}\hline $x$ & $-4$ & $2$ & $12$\\\hline $f(x)$ & $3$ & $-1,5$ & $-9$\\\hline\end{tabular}\end{center}
+\end{enumerate}
+\end{corr}
+
+\section{Problèmes de proportionnalité}
+
+\begin{corr}[colle]{Une augmentation}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+p(x)&=x+\f{12}{100}x\\
+&=(1+0,12)x\\
+&=1,12x
+\end{aligned}$
+\item $p(5\,000)=1,12\times5\,000=5\,600$ : le nouveau prix est 5\,600 F.
+\item $\begin{aligned}[t]
+1,12x=8\,960&\eq x=\f{8\,960}{1,12}\\
+&\eq x=8\,000
+\end{aligned}$ \quad L'ancien prix était 8\,000 F.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Le trajet du car}
+\begin{enumerate}
+\item 1 h 30 min $=1,5$ h et $\f{72}{1,5}=48$. La vitesse est 48 km/h et $d(t)=48t$.
+\item 2 h 15 min $=2,25$ h et $d(2,25)=48\times2,25=108$. Il parcourt 108 km.
+\item $\begin{aligned}[t]
+48t=120&\eq t=\f{120}{48}\\
+&\eq t=2,5
+\end{aligned}$ \quad Il met 2 h 30 min.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Le plan de la maison}
+\begin{enumerate}
+\item $L(x)=2x$.
+\item $L(6,5)=2\times6,5=13$ : la façade mesure 13 m.
+\item $\begin{aligned}[t]
+2x=18&\eq x=9
+\end{aligned}$ \quad La cour mesure 9 cm sur le plan.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}[breakable]{Le repas de fête}
+\begin{enumerate}
+\item Le coefficient est $\f{600}4=150$ : il faut 150 g par personne.
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|}\hline Nombre de personnes & 2 & 4 & 7 & 10\\\hline Riz (g) & \textbf{300} & 600 & \textbf{1\,050} & \textbf{1\,500}\\\hline\end{tabular}\end{center}
+\item $r(x)=150x$.
+\item 3 kg $=3\,000$ g. \quad $\begin{aligned}[t]
+150x=3\,000&\eq x=\f{3\,000}{150}\\
+&\eq x=20
+\end{aligned}$ \quad On peut cuisiner pour 20 personnes.
+\item On trace le segment d'extrémités $O$ et $E(10\,;1\,500)$.
+\begin{center}\begin{tikzpicture}
+\draw[grisc!30](0,0)grid(10,5);
+\draw[->,thick](0,0)--(10.4,0)node[right]{\small$x$};\draw[->,thick](0,0)--(0,5.4)node[above]{\small$r(x)$ (g)};
+\foreach \k in {1,...,10}\node[below]at(\k,0){\footnotesize$\k$};
+\foreach \k in {300,600,900,1200,1500}\node[left]at(0,\k/300){\footnotesize$\k$};
+\node[below left]at(0,0){\footnotesize$O$};
+\draw[thick,vertc](0,0)--(10,5)node[above]{\small$E$};\pt{10}{5}{vertc}
+\draw[dashed,orangec,thick](6,0)--(6,3)--(0,3);\pt{6}{3}{orangec}
+\end{tikzpicture}\end{center}
+On lit 900 g pour 6 personnes, ce que confirme le calcul : $150\times6=900$.
+\end{enumerate}
+\end{corr}
+
+\end{document}

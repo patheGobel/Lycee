@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+% --- Diagrammes
+\definecolor{cun}{RGB}{20,110,70}\definecolor{cdeux}{RGB}{225,135,55}
+\definecolor{ctrois}{RGB}{140,190,160}\definecolor{cquatre}{RGB}{245,210,165}\definecolor{ccinq}{RGB}{150,150,150}
+% \secteur{angle début}{angle fin}{couleur}{étiquette} (rayon 1.9 cm)
+\newcommand{\secteur}[4]{\filldraw[draw=white,line width=1pt,fill=#3](0,0)--(#1:1.9)arc(#1:#2:1.9)--cycle;
+  \node[align=center,font=\footnotesize]at({(#1+#2)/2}:2.65){#4};}
+% \repere{largeur}{hauteur max}{pas}{nom axe x}{nom axe y} : l'unité y se règle dans l'environnement
+\newcommand{\repere}[5]{\foreach \k in {#3}{\draw[grisc!35](0,\k)--(#1,\k);\node[left,font=\footnotesize]at(0,\k){$\k$};}
+  \draw[->](0,0)--(#1+.3,0)node[right,font=\footnotesize]{#4};\draw[->](0,0)--(0,#2)node[above,font=\footnotesize]{#5};}
+\newcommand{\baton}[3]{\draw[vertc,line width=3pt](#1,0)--(#1,#2);\node[below,font=\footnotesize]at(#1,0){#3};}
+\newcommand{\bande}[4]{\fill[#4](#1-.35,0)rectangle(#1+.35,#2);\node[below,font=\footnotesize]at(#1,0){\strut #3};}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 9 : Statistique}\\[4pt]
+{\LARGE\bfseries\color{vertc} Corrigé de la série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\section{Vocabulaire}
+
+\begin{corr}[colle]{Compléter les définitions}
+\begin{enumerate}
+\item population ; individu
+\item échantillon
+\item variable ; modalité
+\item quantitatif ; qualitatif
+\item effectif ; mode
+\item fréquence ; pourcentage
+\item moyenne
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Qualitatif ou quantitatif ?}
+\textbf{Quantitatifs :} le nombre d'enfants, la distance entre la maison et l'école, la masse d'un nouveau-né.
+
+\textbf{Qualitatifs :} la langue maternelle, la couleur d'un vélo, le mois de naissance.
+\end{corr}
+
+\begin{corr}{Analyser une étude}
+\begin{enumerate}
+\item Population : les 2\,400 ménages de la commune. Individu : un ménage. Échantillon : les 150 ménages interrogés. Caractère : la principale langue parlée à la maison ; il est qualitatif. Modalités : langue A, langue B, langue C, langue D.
+\item L'effectif de la langue C est 18. Le mode est la langue A, qui a le plus grand effectif (75).
+\item Pour la langue A : $\begin{aligned}[t]
+f&=\f{75}{150}\\
+&=0,5
+\end{aligned}$ \quad soit 50\,\%. On calcule de même les autres.
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|c|}\hline
+Langue & A & B & C & D & \textbf{Total}\\\hline
+Effectif & 75 & 45 & 18 & 12 & \textbf{150}\\\hline
+Fréquence & 0,5 & 0,3 & 0,12 & 0,08 & \textbf{1}\\\hline
+Pourcentage & 50 & 30 & 12 & 8 & \textbf{100}\\\hline
+\end{tabular}\end{center}
+\end{enumerate}
+\end{corr}
+
+\section{Effectifs, mode, fréquence et moyenne}
+
+\begin{corr}[colle]{Les livres lus}
+\begin{enumerate}
+\item 0 -- 0 -- 0 -- 1 -- 1 -- 1 -- 1 -- 1 -- 1 -- 2 -- 2 -- 2 -- 2 -- 2 -- 2 -- 2 -- 2 -- 3 -- 3 -- 3 -- 3 -- 4 -- 4 -- 5
+\item Tableau des effectifs :
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|c|c|c|}\hline
+Nombre de livres & 0 & 1 & 2 & 3 & 4 & 5 & \textbf{Total}\\\hline
+Effectif & 3 & 6 & 8 & 4 & 2 & 1 & \textbf{24}\\\hline
+\end{tabular}\end{center}
+\item Le plus grand effectif est 8, pour la valeur 2. Le mode est 2 livres.
+\item $4+2+1=7$ : 7 élèves ont lu au moins 3 livres.
+\item $\begin{aligned}[t]
+m&=\f{0\times3+1\times6+2\times8+3\times4+4\times2+5\times1}{24}\\
+&=\f{47}{24}
+\end{aligned}$
+
+$47\div24=1,958\ldots$ : la moyenne est environ $1,95$ livre par élève (par défaut).
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Fréquences et pourcentages}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+f&=\f{18}{45}\\
+&=0,4
+\end{aligned}$ \quad soit 40\,\% d'internes.
+\item $\begin{aligned}[t]
+n&=\f{35}{100}\times240\\
+&=84
+\end{aligned}$ \quad 84 élèves habitent à plus de 2 km.
+\item 4\ieme{} A : $\f{21}{35}=0,6$, soit 60\,\%. \quad 4\ieme{} B : $\f{22}{40}=0,55$, soit 55\,\%. La proportion est plus grande en 4\ieme{} A, même s'il y a moins d'élèves concernés.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Calculs de moyennes}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+m&=\f{11+8+15+10+13+9}6\\
+&=\f{66}6\\
+&=11
+\end{aligned}$
+\item La masse totale des garçons est $12\times48=576$ kg et celle des filles $18\times43=774$ kg.
+
+$\begin{aligned}[t]
+m&=\f{576+774}{30}\\
+&=\f{1\,350}{30}\\
+&=45
+\end{aligned}$ \quad La masse moyenne est 45 kg.
+\item Ce caractère est qualitatif : ses valeurs ne sont pas des nombres, on ne peut pas les additionner.
+\end{enumerate}
+\end{corr}
+
+\section{Représenter une série}
+
+\begin{corr}[colle]{Diagramme en bâtons}
+\begin{center}\begin{tikzpicture}[y=.5cm,x=1cm]
+\repere{7}{9.2}{0,2,4,6,8}{livres}{effectif}
+\baton{1}{3}{0}\baton{2}{6}{1}\baton{3}{8}{2}\baton{4}{4}{3}\baton{5}{2}{4}\baton{6}{1}{5}
+\end{tikzpicture}\end{center}
+\end{corr}
+
+\begin{corr}{Diagramme à bandes}
+Les hauteurs des bandes sont $\f{75}{15}=5$ cm ; $\f{45}{15}=3$ cm ; $\f{18}{15}=1,2$ cm et $\f{12}{15}=0,8$ cm.
+\begin{center}\begin{tikzpicture}[y=.0667cm,x=1.6cm]
+\repere{5}{82}{0,15,30,45,60,75}{}{effectif}
+\bande{1}{75}{langue A}{cun}\bande{2}{45}{langue B}{cdeux}\bande{3}{18}{langue C}{ctrois}\bande{4}{12}{langue D}{cquatre}
+\end{tikzpicture}\end{center}
+\end{corr}
+
+\begin{corr}[breakable]{Diagrammes circulaire et semi-circulaire}
+\begin{enumerate}
+\item Pour les maths : $\f{28}{80}\times100=35$ ; \quad $\f{28}{80}\times360^\circ=126^\circ$ ; \quad $\f{28}{80}\times180^\circ=63^\circ$.
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|c|}\hline
+Matière & Maths & Français & SVT & EPS & \textbf{Total}\\\hline
+Effectif & 28 & 20 & 16 & 16 & \textbf{80}\\\hline
+Pourcentage & 35 & 25 & 20 & 20 & \textbf{100}\\\hline
+Angle (circulaire) & $126^\circ$ & $90^\circ$ & $72^\circ$ & $72^\circ$ & $\mathbf{360^\circ}$\\\hline
+Angle (semi-circulaire) & $63^\circ$ & $45^\circ$ & $36^\circ$ & $36^\circ$ & $\mathbf{180^\circ}$\\\hline
+\end{tabular}\end{center}
+\item Diagrammes :
+\begin{center}\begin{tikzpicture}[baseline=0]
+\secteur{0}{126}{cun}{Maths\\$126^\circ$}\secteur{126}{216}{cdeux}{Français\\$90^\circ$}\secteur{216}{288}{ctrois}{SVT\\$72^\circ$}\secteur{288}{360}{cquatre}{EPS\\$72^\circ$}
+\end{tikzpicture}\quad\begin{tikzpicture}[baseline=0]
+\secteur{0}{36}{cquatre}{EPS\\$36^\circ$}\secteur{36}{72}{ctrois}{SVT\\$36^\circ$}\secteur{72}{117}{cdeux}{Français\\$45^\circ$}\secteur{117}{180}{cun}{Maths\\$63^\circ$}
+\end{tikzpicture}\end{center}
+\end{enumerate}
+\end{corr}
+
+\section{Lire et interpréter}
+
+\begin{corr}[colle]{Lire un diagramme en bâtons}
+\begin{enumerate}
+\item Les valeurs du caractère sont 6 ; 8 ; 10 ; 12 et 14.
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Note & 6 & 8 & 10 & 12 & 14 & \textbf{Total}\\\hline
+Effectif & 2 & 4 & 7 & 5 & 2 & \textbf{20}\\\hline
+\end{tabular}\end{center}
+\item 20 élèves ont fait le devoir. Le mode est la note 10.
+\item $\begin{aligned}[t]
+m&=\f{6\times2+8\times4+10\times7+12\times5+14\times2}{20}\\
+&=\f{202}{20}\\
+&=10,1
+\end{aligned}$
+\item $\f{7+5+2}{20}\times100=70$ : 70\,\% des élèves ont obtenu au moins 10.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Lire un diagramme semi-circulaire}
+\begin{enumerate}
+\item Les modalités sont : football, musique, lecture et danse. Le mode est le football, qui a le plus grand secteur.
+\item Pour le football : $\begin{aligned}[t]
+n&=\f{81}{180}\times120\\
+&=0,45\times120\\
+&=54
+\end{aligned}$ \quad soit 45\,\%.
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|c|}\hline
+Loisir & football & musique & lecture & danse & \textbf{Total}\\\hline
+Effectif & 54 & 30 & 24 & 12 & \textbf{120}\\\hline
+Pourcentage & 45 & 25 & 20 & 10 & \textbf{100}\\\hline
+\end{tabular}\end{center}
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Comparer deux séries}
+\begin{enumerate}
+\item On obtient :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+m_A&=\f{20+22+21+19+18}5\\
+&=\f{100}5\\
+&=20
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+m_B&=\f{5+40+10+35+10}5\\
+&=\f{100}5\\
+&=20
+\end{aligned}$\par}\medskip
+\item Les moyennes sont égales, mais les situations sont différentes. Les valeurs de A sont toutes proches de 20, celles de B vont de 5 à 40. Le boulanger A est plus régulier : s'il prépare environ 20 pains de moins, il n'aura presque plus d'invendus. La moyenne ne suffit pas pour décrire une série.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Problème : la commande de tee-shirts}
+\begin{enumerate}
+\item Le caractère est la taille du tee-shirt. Il est qualitatif : ses valeurs S, M, L, XL ne sont pas des nombres. Le mode est la taille M.
+\item Pour S : $\f8{50}\times100=16$. On calcule de même les autres.
+\item Pour S : $\f{16}{100}\times200=32$. On calcule de même les autres.
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|c|}\hline
+Taille & S & M & L & XL & \textbf{Total}\\\hline
+Ventes & 8 & 20 & 15 & 7 & \textbf{50}\\\hline
+Pourcentage & 16 & 40 & 30 & 14 & \textbf{100}\\\hline
+Commande & 32 & 80 & 60 & 28 & \textbf{200}\\\hline
+\end{tabular}\end{center}
+\end{enumerate}
+\end{corr}
+
+\end{document}
