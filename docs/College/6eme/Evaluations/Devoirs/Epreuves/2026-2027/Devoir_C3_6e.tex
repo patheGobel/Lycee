@@ -1,0 +1,204 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+%--------- Ajouts pour les devoirs de 6e ---------
+\usepackage{icomma,needspace}
+\definecolor{vert}{RGB}{0,115,70}\definecolor{orangec}{RGB}{205,95,0}\definecolor{gris}{RGB}{90,90,90}
+\newcommand{\N}{\mathbb{N}}\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{red}#1}}\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\bareme}[1]{\mbox{\small\itshape(#1)}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\renewcommand{\arraystretch}{1.25}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{6cm} p{5cm} p{6cm} @{}}
+        Lycée Dindéfélo & \centering Devoir de mathématiques & \raggedleft\arraybackslash Année scolaire 2026 -- 2027 \\
+        Classe : 6\ieme{} & \centering Chapitre C3 & \raggedleft\arraybackslash Durée : 1 heure \\
+    \end{tabular}
+    \\[0.1cm]
+    \hrule
+\end{center}
+\begin{center}
+    {\Large\bfseries Rangement des Nombres Décimaux Arithmétiques\par}\vspace{0.1cm}
+    \textbf{\large Professeur : M. BA}
+\end{center}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 1}} \textbf{Vocabulaire et symboles} (4 points)
+
+\begin{enumerate}
+\item Écrire en toutes lettres comment se lisent : \quad $5,2\geq5,2$ ; \quad $3,8\neq8,3$.~\bareme{1 pt}
+\item Écrire avec un symbole :~\bareme{2 pts}
+  \begin{enumerate}
+  \item 14 est strictement supérieur à 13,9 ;
+  \item 0,5 est égal à 0,50 ;
+  \item 6 est inférieur ou égal à 10 ;
+  \item 2,1 est strictement inférieur à 2,11.
+  \end{enumerate}
+\item Répondre par vrai ou faux : \quad $7<7$ ; \quad $7\leq7$.~\bareme{1 pt}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 2}} \textbf{Comparer} (4 points)
+
+\begin{enumerate}
+\item Recopier et compléter par $=$, $<$ ou $>$ :~\bareme{3 pts}
+\[35,2\ldots35,19\qquad 0,6\ldots0,60\qquad 9,07\ldots9,7\]
+\[128\ldots127,9\qquad 4,303\ldots4,33\qquad 1\ldots0,999\]
+\item Écrire tous les entiers naturels $n$ tels que $8\leq n<11$.~\bareme{1 pt}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 3}} \textbf{Demi-droite graduée} (4 points)
+
+\begin{center}
+\begin{tikzpicture}[x=5cm]
+\axeg{0}{3}{10}
+\pt{0.5}{A}\pt{1.3}{B}\pt{2.4}{C}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Lire l'abscisse des points $A$, $B$ et $C$.~\bareme{1,5 pt}
+\item Reproduire la figure en prenant 5 cm pour unité, puis placer les points $D(1,8)$ et $E(0,9)$.~\bareme{1 pt}
+\item À l'aide de la figure, ranger les cinq abscisses dans l'ordre croissant.~\bareme{1,5 pt}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 4}} \textbf{Ranger} (4 points)
+
+\begin{enumerate}
+\item Ranger dans l'ordre croissant : \quad 12,3 ; \ 12,03 ; \ 13,2 ; \ 12,33 ; \ 1,23.~\bareme{2 pts}
+\item Un éleveur a pesé quatre cabris : Noiraud 8,4 kg ; Tacheté 8,04 kg ; Blanchet 8,45 kg ; Roux 9,1 kg. Ranger ces masses dans l'ordre décroissant et dire quel cabri est le plus lourd.~\bareme{2 pts}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 5}} \textbf{Encadrer} (4 points)
+
+\begin{enumerate}
+\item Encadrer 15,637 à une unité près, à 0,1 près, puis à 0,01 près.~\bareme{1,5 pt}
+\item Même question pour 0,208.~\bareme{1,5 pt}
+\item Donner un nombre décimal compris entre 6,4 et 6,5.~\bareme{1 pt}
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\end{document}
