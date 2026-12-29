@@ -1,0 +1,684 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+\usetikzlibrary{calc}
+% --- Géométrie : \pg{(x,y)}{nom}{position} place un point ; \dr{sommet}{angle} code un angle droit
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+%
+\newcommand{\cc}[2]{\mathcal C(#1\,;#2)}
+
+% \mq{point}{point}{symbole} : code l'égalité de longueurs au milieu d'un segment
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\definecolor{rougec}{RGB}{200,30,30}
+\newcommand{\pa}{/\!/}
+
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\tikzset{im/.style={vertc,very thick},proj/.style={orangec,dashed,thick}}
+% \rep{xmin}{ymin}{xmax}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 13}\\[4pt]
+{\Huge\bfseries\color{vertc} Projection orthogonale dans le plan}\\[6pt]
+{\classe{} \quad Durée : 8 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Droites perpendiculaires, distance d'un point à une droite (chapitre 2) ; droites parallèles équidistantes (chapitre 4) ; théorème de Pythagore (chapitre 8) ; repérage d'un point dans le plan ; nombres relatifs.
+
+\textbf{\color{vertc}Matériel.} Règle graduée, équerre, compas, papier quadrillé.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.8cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Projeté orthogonal d'un point & 1 & 1 h 30\\
+II. Image d'un segment & 2 & 1 h\\
+III. Conservation du milieu & 3 & 1 h 30\\
+IV. Coordonnées du milieu d'un segment & 4 & 1 h 30\\
+V. Distance dans un repère orthonormal & 5 et 6 & 1 h 30\\
+VI. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{8 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Projeté orthogonal d'un point}
+\begin{activite}{le plus court chemin}
+\begin{minipage}{.6\linewidth}
+Une piste est représentée par la droite $(D)$ et une case par le point $M$. On veut rejoindre la piste en marchant le moins possible.
+\begin{enumerate}
+\item Mesurer les distances de $M$ aux points $P$, $Q$, $R$ et $S$. Laquelle est la plus petite ?
+\item Que peut-on dire de la droite $(MQ)$ et de la droite $(D)$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\draw[thick](-2,0)--(4,0)node[above]{$(D)$};\foreach\x in{-1.3,1,2.2,3.2}\draw(1,2.3)--(\x,0);\draw[proj](1,2.3)--(1,0);\dr{(1,0)}{0}
+\pg{(1,2.3)}{M}{above}\pg{(-1.3,0)}{P}{below}\pg{(1,0)}{Q}{below}\pg{(2.2,0)}{R}{below}\pg{(3.2,0)}{S}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item La plus petite distance est $MQ$.
+\item $(MQ)$ est perpendiculaire à $(D)$. Le plus court chemin de $M$ à la piste est perpendiculaire à la piste.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Projeté orthogonal d'un point]
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+Soient $(D)$ une droite et $M$ un point du plan. Le \textbf{projeté orthogonal} de $M$ sur $(D)$ est le point $M'$, intersection de $(D)$ et de la \textbf{perpendiculaire à $(D)$ passant par $M$}.
+
+La transformation qui à tout point $M$ associe $M'$ s'appelle la \textbf{projection orthogonale sur $(D)$}. $M'$ est l'\textbf{image} de $M$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.85,rotate=12]
+\draw[thick](-.5,0)--(5,0)node[below]{$(D)$};\draw[proj](1.2,2)--(1.2,0)(2.8,-1.2)--(2.8,0);\dr{(1.2,0)}{12}\dr{(2.8,0)}{282}
+\pg{(1.2,2)}{M}{above}\pg{(1.2,0)}{M'}{below}\pg{(2.8,-1.2)}{N}{below}\pg{(2.8,0)}{N'}{above}\pg{(4.1,0)}{P=P'}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+\remarque Si $P$ est un point de $(D)$, il est sa propre image : $P'=P$. La longueur $MM'$ est la distance du point $M$ à la droite $(D)$.
+
+\begin{methode}{construire le projeté orthogonal de $M$ sur $(D)$}
+\begin{itemize}[label=--,itemsep=3pt]
+\item \textbf{À l'équerre :} placer un côté de l'angle droit sur $(D)$, faire glisser l'équerre jusqu'à $M$, tracer la perpendiculaire. Elle coupe $(D)$ en $M'$. Coder l'angle droit.
+\item \textbf{Au compas :} tracer un arc de centre $M$ qui coupe $(D)$ en $E$ et $F$, puis la médiatrice de $[EF]$. Elle passe par $M$ et coupe $(D)$ en $M'$.
+\end{itemize}
+\end{methode}
+
+\begin{application}[Construire]
+Tracer une droite $(D)$ non horizontale. Placer un point $A$ d'un côté de $(D)$, un point $B$ de l'autre côté et un point $C$ sur $(D)$. Construire les projetés orthogonaux $A'$, $B'$ et $C'$ de ces points sur $(D)$.
+\end{application}
+\begin{correction}
+\begin{minipage}{.57\linewidth}\setlength{\parskip}{5pt}
+On trace à l'équerre la perpendiculaire à $(D)$ passant par $A$. Elle coupe $(D)$ en $A'$.
+
+On fait de même pour $B$ : on obtient $B'$.
+
+$C$ appartient à $(D)$, donc $C'=C$.
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.8,rotate=25]
+\draw[thick](-.3,0)--(5.4,0)node[right]{$(D)$};\draw[proj](.9,1.7)--(.9,0)(2.6,-1.5)--(2.6,0);\dr{(.9,0)}{25}\dr{(2.6,0)}{295}
+\pg{(.9,1.7)}{A}{above}\pg{(.9,0)}{A'}{below right}\pg{(2.6,-1.5)}{B}{below}\pg{(2.6,0)}{B'}{above left}\pg{(4.3,0)}{C=C'}{above left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Reconnaître]
+$ABCD$ est un rectangle de centre $O$. $H$ est le pied de la hauteur issue de $B$ dans le triangle $ABC$.
+\begin{enumerate}
+\item Donner les projetés orthogonaux de $D$, de $C$ et de $A$ sur la droite $(AB)$.
+\item Donner les projetés orthogonaux de $B$ et de $O$ sur la droite $(AC)$.
+\end{enumerate}
+\end{application}
+\newpage
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $(DA)\perp(AB)$, donc le projeté de $D$ est $A$. $(CB)\perp(AB)$, donc le projeté de $C$ est $B$. $A$ est sur $(AB)$ : son projeté est $A$.
+
+\textbf{2)} $(BH)\perp(AC)$ et $H$ est sur $(AC)$ : le projeté de $B$ est $H$. $O$ est sur $(AC)$ : son projeté est $O$.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\coordinate(A)at(0,0);\coordinate(B)at(4,0);\coordinate(C)at(4,2.4);\coordinate(D)at(0,2.4);\coordinate(O)at(2,1.2);\coordinate(H)at($(A)!(B)!(C)$);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw(A)--(C);\draw[proj](B)--(H);\dr{(H)}{211}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(O)}{O}{above left}\pg{(H)}{H}{above left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Image d'un segment}
+\begin{activite}{l'ombre d'un bâton}
+On suppose que les rayons du soleil sont perpendiculaires au sol. On tient un bâton de 1 m dans trois positions : penché, parallèle au sol, puis vertical. Quelle est la forme de son ombre dans chaque cas ? Que peut-on dire de sa longueur ?
+\end{activite}
+\begin{correction}
+\begin{itemize}[label=--]
+\item Bâton penché : l'ombre est un segment plus court que le bâton.
+\item Bâton parallèle au sol : l'ombre est un segment de même longueur que le bâton.
+\item Bâton vertical : l'ombre se réduit à un point.
+\end{itemize}
+\end{correction}
+
+\begin{propriete}[Image d'un segment]
+Soient $A'$ et $B'$ les projetés orthogonaux de $A$ et $B$ sur une droite $(D)$.
+\begin{itemize}[label=--,itemsep=3pt]
+\item Si $(AB)$ n'est pas perpendiculaire à $(D)$, l'image du segment $[AB]$ est le \textbf{segment $[A'B']$}.
+\item Si $(AB)$ est perpendiculaire à $(D)$, l'image du segment $[AB]$ est un \textbf{point}.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[thick](0,0)--(15.6,0)node[above]{$(D)$};
+\draw[very thick](1,1)--(4,2.4);\draw[proj](1,1)--(1,0)(4,2.4)--(4,0);\draw[im](1,0)--(4,0);\dr{(1,0)}{0}\dr{(4,0)}{0}
+\pg{(1,1)}{A}{above}\pg{(4,2.4)}{B}{above}\pg{(1,0)}{A'}{below}\pg{(4,0)}{B'}{below}\node at(2.5,-1.1){\small $A'B'<AB$};
+\draw[very thick](6.5,1.7)--(9.5,1.7);\draw[proj](6.5,1.7)--(6.5,0)(9.5,1.7)--(9.5,0);\draw[im](6.5,0)--(9.5,0);\dr{(6.5,0)}{0}\dr{(9.5,0)}{0}
+\pg{(6.5,1.7)}{A}{above}\pg{(9.5,1.7)}{B}{above}\pg{(6.5,0)}{A'}{below}\pg{(9.5,0)}{B'}{below}\node at(8,-1.1){\small $(AB)\pa(D)$ : $A'B'=AB$};
+\draw[very thick](13,.8)--(13,2.4);\draw[proj](13,.8)--(13,0);\dr{(13,0)}{0}
+\pg{(13,2.4)}{A}{right}\pg{(13,.8)}{B}{right}\pg{(13,0)}{A'=B'}{below}\node at(13,-1.1){\small $(AB)\perp(D)$};
+\end{tikzpicture}
+\end{center}
+\end{propriete}
+\attention La projection orthogonale \textbf{ne conserve pas les distances}. On a toujours $A'B'\leq AB$.
+
+\begin{methode}{construire l'image d'un segment $[AB]$}
+Construire les projetés $A'$ et $B'$ des deux extrémités, puis tracer le segment $[A'B']$.
+\end{methode}
+
+\begin{application}[Construire]
+Reproduire la figure et construire l'image des segments $[AB]$, $[CE]$ et $[FG]$ par la projection orthogonale sur $(D)$. Un carreau représente 1 cm. Donner la longueur de chaque image.
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\draw[grisc!35](0,0)grid(17,7);\draw[thick](0,2)--(17,2)node[right]{$(D)$};
+\draw[very thick](1,4)--(5,6)(7,5)--(10,0)(14,3)--(14,6);
+\pg{(1,4)}{A}{above}\pg{(5,6)}{B}{above}\pg{(7,5)}{C}{above}\pg{(10,0)}{E}{right}\pg{(14,3)}{F}{right}\pg{(14,6)}{G}{right}
+\end{tikzpicture}
+\end{center}
+\end{application}
+\begin{correction}
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\draw[grisc!35](0,0)grid(17,7);\draw[thick](0,2)--(17,2)node[right]{$(D)$};
+\draw[very thick](1,4)--(5,6)(7,5)--(10,0)(14,3)--(14,6);\draw[proj](1,4)--(1,2)(5,6)--(5,2)(7,5)--(7,2)(10,0)--(10,2)(14,3)--(14,2);\draw[im,line width=2pt](1,2)--(5,2)(7,2)--(10,2);
+\pg{(1,4)}{A}{above}\pg{(5,6)}{B}{above}\pg{(7,5)}{C}{above}\pg{(10,0)}{E}{right}\pg{(14,3)}{F}{right}\pg{(14,6)}{G}{right}
+\pg{(1,2)}{A'}{below}\pg{(5,2)}{B'}{below}\pg{(7,2)}{C'}{below}\pg{(10,2)}{E'}{above}\pg{(14,2)}{F'=G'}{below}
+\end{tikzpicture}
+\end{center}
+L'image de $[AB]$ est $[A'B']$, avec $A'B'=4$ cm. L'image de $[CE]$ est $[C'E']$, avec $C'E'=3$ cm. $(FG)\perp(D)$, donc l'image de $[FG]$ est un point.
+\end{correction}
+
+\begin{application}[Calculer une longueur]
+\begin{minipage}{.6\linewidth}
+$A'$ et $B'$ sont les projetés orthogonaux de $A$ et $B$ sur $(D)$. On donne $AA'=2$ cm, $BB'=5$ cm et $A'B'=4$ cm. $A$ et $B$ sont du même côté de $(D)$. Soit $K$ le projeté orthogonal de $A$ sur $(BB')$.
+\begin{enumerate}
+\item Quelle est la nature de $AA'B'K$ ?
+\item Calculer $AK$ et $BK$, puis $AB$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\draw[thick](-.7,0)--(5.2,0)node[above]{$(D)$};\draw[very thick](0,2)--(4,5);\draw[proj](0,2)--(0,0)(4,5)--(4,0);\draw[vertc,thick](0,2)--(4,2);\dr{(0,0)}{0}\dr{(4,0)}{90}\dr{(4,2)}{90}
+\pg{(0,2)}{A}{left}\pg{(4,5)}{B}{right}\pg{(0,0)}{A'}{below}\pg{(4,0)}{B'}{below}\pg{(4,2)}{K}{right}
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+\newpage
+\begin{correction}
+\textbf{1)} Les angles en $A'$, $B'$ et $K$ sont droits. $AA'B'K$ a trois angles droits : c'est un rectangle.
+
+\begin{minipage}[t]{.5\linewidth}
+\textbf{2)} $AK=A'B'=4$ cm et $KB'=AA'=2$ cm.
+
+$BK=5-2=3$ cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{.45\linewidth}
+Le triangle $AKB$ est rectangle en $K$ :
+\[\begin{aligned}
+AB^2&=AK^2+BK^2\\
+&=16+9\\
+&=25
+\end{aligned}\]
+Donc $AB=5$ cm. On a bien $A'B'<AB$.
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Conservation du milieu}
+\begin{activite}{projeter un milieu}
+\begin{minipage}{.6\linewidth}
+$I$ est le milieu de $[AB]$. $A'$, $I'$ et $B'$ sont les projetés orthogonaux de $A$, $I$ et $B$ sur $(D)$.
+\begin{enumerate}
+\item Mesurer $A'I'$ et $I'B'$. Que constate-t-on ?
+\item Que peut-on dire des droites $(AA')$, $(II')$ et $(BB')$ ? Justifier.
+\item Démontrer la conjecture, à l'aide d'un théorème du chapitre 4.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(0,1.1);\coordinate(B)at(5,3.1);\coordinate(I)at(2.5,2.1);
+\draw[thick](-.6,0)--(5.9,0)node[above]{$(D)$};\draw[very thick](A)--(B);\draw[proj](A)--(0,0)(I)--(2.5,0)(B)--(5,0);\mq{A}{I}{|}\mq{I}{B}{|}\dr{(0,0)}{0}\dr{(2.5,0)}{0}\dr{(5,0)}{90}
+\pg{(A)}{A}{above}\pg{(I)}{I}{above}\pg{(B)}{B}{above}\pg{(0,0)}{A'}{below}\pg{(2.5,0)}{I'}{below}\pg{(5,0)}{B'}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item On constate que $A'I'=I'B'$ : $I'$ semble être le milieu de $[A'B']$.
+\item Elles sont perpendiculaires à la même droite $(D)$, donc elles sont parallèles.
+\item Les trois droites parallèles $(AA')$, $(II')$ et $(BB')$ découpent sur $(AB)$ des segments de même longueur : $AI=IB$. Elles découpent donc aussi des segments de même longueur sur $(D)$ : $A'I'=I'B'$. Comme $I'$ est sur $[A'B']$, $I'$ est le milieu de $[A'B']$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Conservation du milieu]
+Si $I$ est le milieu de $[AB]$, et si $A'$, $B'$ et $I'$ sont les projetés orthogonaux de $A$, $B$ et $I$ sur une droite $(D)$ non perpendiculaire à $(AB)$, alors \textbf{$I'$ est le milieu de $[A'B']$}.
+
+On dit que la projection orthogonale \textbf{conserve le milieu}.
+\end{propriete}
+
+\begin{methode}{démontrer qu'un point est un milieu avec une projection}
+\begin{enumerate}
+\item Repérer un segment et son milieu $I$, puis la droite sur laquelle on projette.
+\item Donner les projetés orthogonaux des extrémités et du milieu, en justifiant.
+\item Conclure avec la propriété de conservation du milieu.
+\end{enumerate}
+\end{methode}
+
+\begin{application}[Dans un triangle]
+$ABC$ est un triangle dont les angles $\widehat B$ et $\widehat C$ sont aigus. $H$ est le pied de la hauteur issue de $A$ et $I$ est le milieu de $[AB]$. La perpendiculaire à $(BC)$ passant par $I$ coupe $(BC)$ en $K$.
+\begin{enumerate}
+\item Démontrer que $K$ est le milieu de $[BH]$.
+\item On donne $BH=6$ cm. Calculer $BK$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} \raiso{$I$ est le milieu de $[AB]$. Sur la droite $(BC)$, les projetés orthogonaux de $A$, $B$ et $I$ sont $H$, $B$ et $K$.}{la projection orthogonale conserve le milieu.}{$K$ est le milieu de $[BH]$.}
+
+\textbf{2)} $BK=BH\div2=6\div2=3$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\coordinate(B)at(0,0);\coordinate(C)at(5.2,0);\coordinate(A)at(3.2,3);\coordinate(I)at(1.6,1.5);
+\draw[very thick](A)--(B)--(C)--cycle;\draw[proj](A)--(3.2,0)(I)--(1.6,0);\mq{B}{I}{|}\mq{I}{A}{|}\dr{(3.2,0)}{0}\dr{(1.6,0)}{0}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{above left}\pg{(3.2,0)}{H}{below}\pg{(1.6,0)}{K}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Dans un parallélogramme]
+$ABCD$ est un parallélogramme de centre $O$, situé d'un même côté d'une droite $(L)$. $A'$, $B'$, $C'$, $D'$ et $O'$ sont les projetés orthogonaux de $A$, $B$, $C$, $D$ et $O$ sur $(L)$, tous distincts. Démontrer que les segments $[A'C']$ et $[B'D']$ ont le même milieu.
+\end{application}
+\begin{correction}
+\begin{minipage}{.55\linewidth}
+\raiso{les diagonales d'un parallélogramme se coupent en leur milieu : $O$ est le milieu de $[AC]$ et de $[BD]$.}{la projection orthogonale conserve le milieu.}{$O'$ est le milieu de $[A'C']$ et de $[B'D']$.}
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\coordinate(A)at(0,1.6);\coordinate(B)at(4,.9);\coordinate(C)at(5.6,2.7);\coordinate(D)at(1.6,3.4);\coordinate(O)at(2.8,2.15);
+\draw[thick](-.5,0)--(6.4,0)node[above]{$(L)$};\draw[very thick](A)--(B)--(C)--(D)--cycle;\draw(A)--(C)(B)--(D);
+\foreach\p/\x in{A/0,B/4,C/5.6,D/1.6,O/2.8}{\draw[proj,thin](\p)--(\x,0);\pg{(\x,0)}{\p'}{below}}
+\pg{(A)}{A}{left}\pg{(B)}{B}{right=2pt,yshift=-3pt}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(O)}{O}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Coordonnées du milieu d'un segment}
+\begin{definition}[Repère orthonormal]
+\begin{minipage}{.63\linewidth}\setlength{\parskip}{5pt}
+Un repère est \textbf{orthonormal} si ses deux axes sont \textbf{perpendiculaires} et gradués avec la \textbf{même unité}.
+
+Un point $M$ y est repéré par ses \textbf{coordonnées} $\co{x_M}{y_M}$ : $x_M$ est l'\textbf{abscisse} et $y_M$ est l'\textbf{ordonnée}.
+
+Le projeté orthogonal de $M$ sur l'axe des abscisses est le point $\co{x_M}{0}$ ; sur l'axe des ordonnées, c'est le point $\co{0}{y_M}$.
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\repere{-1}{-1}{4}{4}\draw[proj](3,2)--(3,0)(3,2)--(0,2);\pg{(3,2)}{M}{above right}\pg{(3,0)}{x_M}{below}\pg{(0,2)}{y_M}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{activite}{lire les coordonnées d'un milieu}
+Dans un repère orthonormal, placer $A\co15$ et $B\co71$, puis le milieu $I$ de $[AB]$.
+\begin{enumerate}
+\item Projeter $A$, $B$ et $I$ sur l'axe des abscisses. Que peut-on dire du projeté de $I$ ? En déduire l'abscisse de $I$.
+\item Projeter sur l'axe des ordonnées et en déduire l'ordonnée de $I$.
+\item Comparer l'abscisse de $I$ et $\f{x_A+x_B}{2}$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} La projection conserve le milieu : le projeté de $I$ est le milieu du segment d'extrémités $\co10$ et $\co70$. C'est le point $\co40$, donc $x_I=4$.
+
+\textbf{2)} De même, le milieu du segment d'extrémités $\co05$ et $\co01$ est $\co03$, donc $y_I=3$.
+
+\textbf{3)} $\f{x_A+x_B}{2}=\f{1+7}{2}=4=x_I$. L'abscisse du milieu est la moyenne des abscisses.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.58]
+\repere{0}{0}{8}{6}\draw[proj](1,5)--(1,0)(7,1)--(7,0)(4,3)--(4,0)(1,5)--(0,5)(7,1)--(0,1)(4,3)--(0,3);\draw[im](1,5)--(7,1);
+\pg{(1,5)}{A}{above right}\pg{(7,1)}{B}{above right}\pg{(4,3)}{I}{above right}\node[below]at(4,0){\small$4$};\node[below]at(7,0){\small$7$};\node[left]at(0,3){\small$3$};\node[left]at(0,5){\small$5$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Coordonnées du milieu]
+Dans un repère, si $A\co{x_A}{y_A}$ et $B\co{x_B}{y_B}$, le milieu $I$ de $[AB]$ a pour coordonnées :
+\[x_I=\f{x_A+x_B}{2}\qquad\text{et}\qquad y_I=\f{y_A+y_B}{2}\]
+\end{propriete}
+
+\begin{application}[Calculer les coordonnées d'un milieu]
+\begin{enumerate}
+\item $A\co23$ et $B\co61$. Calculer les coordonnées du milieu $I$ de $[AB]$.
+\item $C\co{-3}4$ et $D\co1{-7}$. Calculer les coordonnées du milieu $J$ de $[CD]$.
+\item $K\co21$ est le milieu de $[EF]$ et $E\co{-1}4$. Calculer les coordonnées de $F$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}[t]{.25\linewidth}
+\textbf{1)}
+\[\begin{aligned}x_I&=\f{2+6}{2}=4\\[4pt]y_I&=\f{3+1}{2}=2\end{aligned}\]
+$I\co42$
+\end{minipage}\hfill
+\begin{minipage}[t]{.33\linewidth}
+\textbf{2)}
+\[\begin{aligned}x_J&=\f{-3+1}{2}=-1\\[4pt]y_J&=\f{4+(-7)}{2}=-1,5\end{aligned}\]
+$J\co{-1}{-1,5}$
+\end{minipage}\hfill
+\begin{minipage}[t]{.37\linewidth}
+\textbf{3)}
+\[\begin{aligned}
+\f{-1+x_F}{2}=2\ &\eq\ -1+x_F=4\\&\eq\ x_F=5\\
+\f{4+y_F}{2}=1\ &\eq\ 4+y_F=2\\&\eq\ y_F=-2
+\end{aligned}\]
+$F\co5{-2}$
+\end{minipage}
+\end{correction}
+
+\begin{application}[Reconnaître un parallélogramme]
+On donne $A\co{-1}1$, $B\co30$, $C\co43$ et $D\co04$. Calculer les coordonnées des milieux de $[AC]$ et de $[BD]$. En déduire la nature du quadrilatère $ABCD$.
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{6pt}
+Milieu de $[AC]$ : $\f{-1+4}{2}=1,5$ et $\f{1+3}{2}=2$.
+
+Milieu de $[BD]$ : $\f{3+0}{2}=1,5$ et $\f{0+4}{2}=2$.
+
+Les diagonales $[AC]$ et $[BD]$ ont le même milieu, de coordonnées $\co{1,5}2$. Donc $ABCD$ est un parallélogramme.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\repere{-2}{-1}{5}{5}\draw[im](-1,1)--(3,0)--(4,3)--(0,4)--cycle;\draw[proj](-1,1)--(4,3)(3,0)--(0,4);
+\pg{(-1,1)}{A}{left}\pg{(3,0)}{B}{below}\pg{(4,3)}{C}{right}\pg{(0,4)}{D}{above left}\fill(1.5,2)circle(1.6pt);
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Distance dans un repère orthonormal}
+\begin{activite}{retrouver une formule}
+Dans un repère orthonormal, placer $A\co11$ et $B\co54$, puis le point $K\co51$.
+\begin{enumerate}
+\item Quelle est la nature du triangle $AKB$ ?
+\item Lire les longueurs $AK$ et $KB$. Les exprimer à l'aide des coordonnées de $A$ et $B$.
+\item Calculer $AB^2$, puis $AB$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $(AK)$ et $(KB)$ sont parallèles aux axes, qui sont perpendiculaires. $AKB$ est rectangle en $K$.
+
+\textbf{2)} $AK=5-1=x_B-x_A=4$ et $KB=4-1=y_B-y_A=3$.
+
+\textbf{3)} D'après le théorème de Pythagore :
+\[\begin{aligned}
+AB^2&=AK^2+KB^2\\
+&=(x_B-x_A)^2+(y_B-y_A)^2\\
+&=16+9\\
+&=25
+\end{aligned}\]
+Donc $AB=5$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\repere{0}{0}{6}{5}\draw[im](1,1)--(5,4);\draw[proj](1,1)--(5,1)node[midway,below]{\small$x_B-x_A$}(5,1)--(5,4);\node[orangec,rotate=90]at(5.45,2.5){\small$y_B-y_A$};\dr{(5,1)}{90}
+\pg{(1,1)}{A}{above left}\pg{(5,4)}{B}{above}\pg{(5,1)}{K}{below right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Distance de deux points]
+Dans un repère \textbf{orthonormal}, si $A\co{x_A}{y_A}$ et $B\co{x_B}{y_B}$, alors :
+\[AB^2=(x_B-x_A)^2+(y_B-y_A)^2\]
+\end{propriete}
+\attention Le carré d'un nombre négatif est positif : $(-3)^2=9$. On met entre parenthèses les coordonnées négatives.
+
+\begin{application}[Carrés de longueurs et longueurs]
+L'unité est le centimètre.
+\begin{enumerate}
+\item $A\co12$ et $B\co46$. Calculer $AB^2$, puis $AB$.
+\item $C\co{-2}3$ et $D\co3{-9}$. Calculer $CD^2$, puis $CD$.
+\item $E\co{-1}{-1}$ et $F\co12$. Calculer $EF^2$. Encadrer $EF$ par deux entiers consécutifs.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}[t]{.29\linewidth}
+\textbf{1)}
+\[\begin{aligned}AB^2&=(4-1)^2+(6-2)^2\\&=3^2+4^2\\&=9+16\\&=25\end{aligned}\]
+$AB=5$ cm
+\end{minipage}\hfill
+\begin{minipage}[t]{.33\linewidth}
+\textbf{2)}
+\[\begin{aligned}CD^2&=(3+2)^2+(-9-3)^2\\&=5^2+(-12)^2\\&=25+144\\&=169\end{aligned}\]
+$CD=13$ cm, car $13^2=169$
+\end{minipage}\hfill
+\begin{minipage}[t]{.34\linewidth}
+\textbf{3)}
+\[\begin{aligned}EF^2&=(1+1)^2+(2+1)^2\\&=2^2+3^2\\&=4+9\\&=13\end{aligned}\]
+$9<13<16$, donc $3<EF<4$
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Réciproque du théorème de Pythagore (admise)]
+Dans un triangle $ABC$, si \textbf{$BC^2=AB^2+AC^2$}, alors le triangle est \textbf{rectangle en $A$}.
+\end{propriete}
+
+\begin{methode}{démontrer qu'un triangle est rectangle dans un repère orthonormal}
+\begin{enumerate}
+\item Calculer les carrés des longueurs des trois côtés.
+\item Repérer le plus grand des trois carrés, puis calculer la somme des deux autres.
+\item Comparer. S'il y a égalité, le triangle est rectangle, d'après la réciproque du théorème de Pythagore. Sinon, il n'est pas rectangle, d'après le théorème de Pythagore.
+\end{enumerate}
+\end{methode}
+
+\begin{application}[Triangle rectangle]
+Démontrer que le triangle $ABC$ est rectangle, avec $A\co11$, $B\co53$ et $C\co{-1}5$. Que peut-on dire de plus ?
+\end{application}
+\begin{correction}
+\begin{minipage}{.64\linewidth}\setlength{\parskip}{5pt}
+$AB^2=(5-1)^2+(3-1)^2=16+4=20$
+
+$AC^2=(-1-1)^2+(5-1)^2=4+16=20$
+
+$BC^2=(-1-5)^2+(5-3)^2=36+4=40$
+
+Le plus grand carré est $BC^2$. On compare :
+\[AB^2+AC^2=20+20=40=BC^2\]
+D'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $A$.
+
+De plus $AB^2=AC^2$, donc $AB=AC$ : le triangle est aussi isocèle en $A$.
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[scale=.58]
+\repere{-2}{0}{6}{6}\draw[im](1,1)--(5,3)--(-1,5)--cycle;\dr{(1,1)}{26.6}\pg{(1,1)}{A}{below right}\pg{(5,3)}{B}{right}\pg{(-1,5)}{C}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Rectangle ou non ?]
+Le triangle $EFG$ est-il rectangle, avec $E\co00$, $F\co41$ et $G\co15$ ?
+\end{application}
+\begin{correction}
+$EF^2=4^2+1^2=17$ \qquad $EG^2=1^2+5^2=26$ \qquad $FG^2=(1-4)^2+(5-1)^2=9+16=25$
+
+Le plus grand carré est $EG^2=26$. Or $EF^2+FG^2=17+25=42$.
+
+$EG^2\neq EF^2+FG^2$ : si le triangle était rectangle, il y aurait égalité, d'après le théorème de Pythagore. Donc $EFG$ n'est pas rectangle.
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Le projeté orthogonal d'un point de $(D)$ sur $(D)$ est ce point lui-même.
+\item La projection orthogonale conserve les distances.
+\item L'image d'un segment par une projection orthogonale est toujours un segment de longueur non nulle.
+\item Si $A\co{-4}2$ et $B\co46$, le milieu de $[AB]$ est sur l'axe des ordonnées.
+\item Si $A\co00$ et $B\co34$, alors $AB=7$.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Vrai}, par définition de la projection.
+\item \textbf{Faux} : l'image d'un segment peut être plus courte que ce segment.
+\item \textbf{Faux} : si le segment est perpendiculaire à $(D)$, son image est un point.
+\item \textbf{Vrai} : l'abscisse du milieu est $\f{-4+4}{2}=0$.
+\item \textbf{Faux} : $AB^2=9+16=25$, donc $AB=5$.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : une démonstration dans un repère}
+Dans un repère orthonormal, on donne $A\co{-2}1$, $B\co23$ et $C\co4{-1}$.
+\begin{enumerate}
+\item Placer les points. Démontrer que le triangle $ABC$ est rectangle et isocèle en $B$.
+\item Calculer les coordonnées du milieu $I$ de $[AC]$.
+\item $D$ est le point tel que $I$ est le milieu de $[BD]$. Calculer les coordonnées de $D$.
+\item Démontrer que $ABCD$ est un carré.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} $AB^2=(2+2)^2+(3-1)^2=16+4=20$
+
+$BC^2=(4-2)^2+(-1-3)^2=4+16=20$
+
+$AC^2=(4+2)^2+(-1-1)^2=36+4=40$
+
+$AB^2+BC^2=40=AC^2$ : d'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $B$. De plus $AB=BC$ : il est isocèle en $B$.
+
+\textbf{2)} $x_I=\f{-2+4}{2}=1$ et $y_I=\f{1+(-1)}{2}=0$, donc $I\co10$.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.66]
+\repere{-3}{-4}{5}{4}\fill[vertc!12](-2,1)--(2,3)--(4,-1)--(0,-3)--cycle;\draw[im](-2,1)--(2,3)--(4,-1)--(0,-3)--cycle;\draw[proj](-2,1)--(4,-1)(2,3)--(0,-3);\dr{(2,3)}{206.6}
+\pg{(-2,1)}{A}{left}\pg{(2,3)}{B}{above}\pg{(4,-1)}{C}{right}\pg{(0,-3)}{D}{below left}\pg{(1,0)}{I}{above right}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{3)} $\f{2+x_D}{2}=1$ donne $x_D=0$, et $\f{3+y_D}{2}=0$ donne $y_D=-3$. Donc $D\co0{-3}$.
+
+\textbf{4)} $I$ est le milieu de $[AC]$ et de $[BD]$ : $ABCD$ est un parallélogramme. Il a un angle droit en $B$ : c'est un rectangle. Il a deux côtés consécutifs de même longueur ($AB=BC$) : c'est un carré.
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Sur une carte munie d'un repère orthonormal d'unité 1 km, une route goudronnée est représentée par l'axe des abscisses. Deux villages sont situés en $A\co14$ et $B\co7{12}$, et un poste de santé en $C\co51$.
+\begin{enumerate}
+\item Chaque village veut rejoindre la route par la piste la plus courte. En quels points $A'$ et $B'$ ces pistes arrivent-elles ? Donner leurs longueurs.
+\item Un forage est creusé au milieu $I$ de $[AB]$. Calculer les coordonnées de $I$. Sans calcul supplémentaire, que peut-on dire du projeté orthogonal $I'$ de $I$ sur la route ?
+\item On relie le forage à la route par la conduite la plus courte. Elle coûte 2\,000\,000 F le kilomètre. Calculer son prix.
+\item Calculer les distances $AB$ et $AC$.
+\item Démontrer que les chemins $[AB]$ et $[AC]$ sont perpendiculaires.
+\end{enumerate}
+\end{exercice}
+\newpage
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} Le plus court chemin est perpendiculaire à la route. $A'\co10$ et $B'\co70$ sont les projetés orthogonaux de $A$ et $B$. Les pistes mesurent 4 km et 12 km.
+
+\textbf{2)} $x_I=\f{1+7}{2}=4$ et $y_I=\f{4+12}{2}=8$, donc $I\co48$. La projection orthogonale conserve le milieu : $I'$ est le milieu de $[A'B']$. C'est le point $\co40$.
+
+\textbf{3)} $II'=8$ km et $8\times2\,000\,000=16\,000\,000$. La conduite coûte $16\,000\,000$ F.
+
+\textbf{4)} $AB^2=(7-1)^2+(12-4)^2=36+64=100$, donc $AB=10$ km.
+
+$AC^2=(5-1)^2+(1-4)^2=16+9=25$, donc $AC=5$ km.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.58]
+\repere{0}{0}{8}{13}\draw[line width=2pt,grisc](0,0)--(8,0);\draw[proj](1,4)--(1,0)(7,12)--(7,0)(4,8)--(4,0);\draw[im](7,12)--(1,4)--(5,1);\draw[im,dashed,thick](5,1)--(7,12);\dr{(1,4)}{-36.9}
+\pg{(1,4)}{A}{above left}\pg{(7,12)}{B}{above}\pg{(4,8)}{I}{above left}\pg{(5,1)}{C}{right}\pg{(4,0)}{I'}{below}\pg{(7,0)}{B'}{below}\fill(1,0)circle(1.6pt);\node[below]at(1,-.55){$A'$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{5)} $BC^2=(5-7)^2+(1-12)^2=4+121=125$ et $AB^2+AC^2=100+25=125$.
+
+$BC^2=AB^2+AC^2$ : d'après la réciproque du théorème de Pythagore, le triangle $ABC$ est rectangle en $A$. Donc $(AB)\perp(AC)$.
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=4pt]
+\item \textbf{Projeté orthogonal de $M$ sur $(D)$ :} le point $M'$ de $(D)$ tel que $(MM')\perp(D)$. Si $M$ est sur $(D)$, $M'=M$.
+\item \textbf{Image de $[AB]$ :} le segment $[A'B']$, ou un point si $(AB)\perp(D)$. Les distances ne sont pas conservées.
+\item La projection orthogonale \textbf{conserve le milieu}.
+\item \textbf{Milieu de $[AB]$ :} $x_I=\f{x_A+x_B}{2}$ et $y_I=\f{y_A+y_B}{2}$.
+\item \textbf{Repère orthonormal :} $AB^2=(x_B-x_A)^2+(y_B-y_A)^2$.
+\item \textbf{Triangle rectangle :} on calcule les trois carrés, puis on compare le plus grand à la somme des deux autres.
+\end{itemize}
+\end{definition}
+\end{document}
