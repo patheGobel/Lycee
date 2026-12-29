@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+% --- Diagrammes
+\definecolor{cun}{RGB}{20,110,70}\definecolor{cdeux}{RGB}{225,135,55}
+\definecolor{ctrois}{RGB}{140,190,160}\definecolor{cquatre}{RGB}{245,210,165}\definecolor{ccinq}{RGB}{150,150,150}
+% \secteur{angle début}{angle fin}{couleur}{étiquette} (rayon 1.9 cm)
+\newcommand{\secteur}[4]{\filldraw[draw=white,line width=1pt,fill=#3](0,0)--(#1:1.9)arc(#1:#2:1.9)--cycle;
+  \node[align=center,font=\footnotesize]at({(#1+#2)/2}:2.65){#4};}
+% \repere{largeur}{hauteur max}{pas}{nom axe x}{nom axe y} : l'unité y se règle dans l'environnement
+\newcommand{\repere}[5]{\foreach \k in {#3}{\draw[grisc!35](0,\k)--(#1,\k);\node[left,font=\footnotesize]at(0,\k){$\k$};}
+  \draw[->](0,0)--(#1+.3,0)node[right,font=\footnotesize]{#4};\draw[->](0,0)--(0,#2)node[above,font=\footnotesize]{#5};}
+\newcommand{\baton}[3]{\draw[vertc,line width=3pt](#1,0)--(#1,#2);\node[below,font=\footnotesize]at(#1,0){#3};}
+\newcommand{\bande}[4]{\fill[#4](#1-.35,0)rectangle(#1+.35,#2);\node[below,font=\footnotesize]at(#1,0){\strut #3};}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 9 : Statistique}\\[4pt]
+{\LARGE\bfseries\color{vertc} Série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+{\bfseries\color{vertc}Objectifs du chapitre et exercices correspondants}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cp{12.2cm}l@{}}\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\midrule
+1 & Restituer les définitions : population, individu, échantillon, caractère qualitatif ou quantitatif, variable, modalité, effectif, mode & 1, 2, 13\\
+2 & Identifier ces éléments dans une étude statistique & 2, 3, 13\\
+3 & Restituer les définitions : moyenne, fréquence, pourcentage & 1, 5, 6\\
+4 & Ordonner une série statistique & 4\\
+5 & Établir le tableau des effectifs & 4\\
+6 & Déterminer le mode d'une série statistique & 3, 4, 10, 11, 13\\
+7 & Calculer la fréquence et le pourcentage d'une valeur du caractère & 3, 5, 9, 10, 11, 13\\
+8 & Calculer la moyenne d'une série statistique & 4, 6, 10, 12\\
+9 & Représenter une série par un diagramme (bâtons, bandes, circulaire, semi-circulaire) & 7, 8, 9\\
+10 & Déterminer les valeurs d'un caractère à l'aide d'un diagramme & 10, 11\\
+11 & Déterminer les effectifs à l'aide d'un diagramme & 10, 11\\
+12 & Interpréter des données statistiques & 12, 13\\
+\bottomrule\end{tabular}\end{center}
+\section{Vocabulaire}
+
+\begin{exo}[colle]{Compléter les définitions}{1, 3}
+Recopier et compléter avec les mots : \emph{échantillon, effectif, fréquence, individu, mode, modalité, moyenne, population, pourcentage, qualitatif, quantitatif, variable}.
+\begin{enumerate}
+\item L'ensemble étudié s'appelle la \ldots ; chacun de ses éléments est un \ldots
+\item La partie de cet ensemble que l'on observe réellement est un \ldots
+\item La propriété étudiée est le caractère, ou \ldots ; chaque réponse possible est une \ldots
+\item Un caractère dont les valeurs sont des nombres issus d'une mesure ou d'un comptage est \ldots ; sinon, il est \ldots
+\item Le nombre de fois où une valeur apparaît est son \ldots ; la valeur qui apparaît le plus souvent est le \ldots
+\item Le quotient de l'effectif d'une valeur par l'effectif total est sa \ldots ; multiplié par 100, il donne le \ldots
+\item Le quotient de la somme de toutes les valeurs par l'effectif total est la \ldots
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Qualitatif ou quantitatif ?}{1, 2}
+Donner le type de chacun des caractères suivants : le nombre d'enfants d'une famille ; la langue maternelle ; la distance entre la maison et l'école ; la couleur d'un vélo ; la masse d'un nouveau-né ; le mois de naissance.
+\end{exo}
+
+\begin{exo}{Analyser une étude}{2, 6, 7}
+Une commune compte 2\,400 ménages. On a demandé à 150 ménages la principale langue parlée à la maison. Résultats : langue A, 75 ménages ; langue B, 45 ; langue C, 18 ; langue D, 12.
+\begin{enumerate}
+\item Préciser la population, l'individu, l'échantillon, le caractère, son type et ses modalités.
+\item Quel est l'effectif de la langue C ? Quel est le mode ?
+\item Calculer la fréquence et le pourcentage de chaque modalité.
+\end{enumerate}
+\end{exo}
+
+\section{Effectifs, mode, fréquence et moyenne}
+
+\begin{exo}[colle]{Les livres lus}{4, 5, 6, 8}
+On a demandé à 24 élèves le nombre de livres lus pendant le trimestre :
+\begin{center}2 -- 0 -- 1 -- 3 -- 2 -- 1 -- 4 -- 2 -- 0 -- 1 -- 2 -- 3\\1 -- 2 -- 5 -- 2 -- 0 -- 3 -- 1 -- 2 -- 4 -- 1 -- 3 -- 2\end{center}
+\begin{enumerate}
+\item Ordonner cette série dans l'ordre croissant.
+\item Établir le tableau des effectifs.
+\item Déterminer le mode.
+\item Combien d'élèves ont lu au moins 3 livres ?
+\item Calculer la moyenne ; en donner une approximation au centième par défaut.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Fréquences et pourcentages}{3, 7}
+\begin{enumerate}
+\item Dans une classe de 45 élèves, 18 sont internes. Calculer la fréquence et le pourcentage des internes.
+\item Dans un collège de 240 élèves, 35\,\% des élèves habitent à plus de 2 km. Combien sont-ils ?
+\item En 4\ieme{} A, 21 élèves sur 35 ont la moyenne. En 4\ieme{} B, 22 élèves sur 40 ont la moyenne. Dans quelle classe la proportion est-elle la plus grande ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Calculs de moyennes}{3, 8}
+\begin{enumerate}
+\item Calculer la moyenne des notes : 11 ; 8 ; 15 ; 10 ; 13 ; 9.
+\item Dans une classe, les 12 garçons ont une masse moyenne de 48 kg et les 18 filles une masse moyenne de 43 kg. Calculer la masse moyenne des 30 élèves.
+\item Pourquoi ne peut-on pas calculer de moyenne pour le caractère «~couleur préférée~» ?
+\end{enumerate}
+\end{exo}
+
+\section{Représenter une série}
+
+\begin{exo}[colle]{Diagramme en bâtons}{9}
+Représenter par un diagramme en bâtons la série des livres lus de l'exercice 4 (1 cm pour 1 livre en abscisse ; 1 cm pour 2 élèves en ordonnée).
+\end{exo}
+
+\begin{exo}{Diagramme à bandes}{9}
+Représenter par un diagramme à bandes les langues parlées de l'exercice 3 (1 cm pour 15 ménages en ordonnée).
+\end{exo}
+
+\begin{exo}{Diagrammes circulaire et semi-circulaire}{7, 9}
+Voici la matière préférée de 80 élèves :
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|}\hline
+Matière & Maths & Français & SVT & EPS\\\hline
+Effectif & 28 & 20 & 16 & 16\\\hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Calculer le pourcentage de chaque matière, puis les angles pour un diagramme circulaire et pour un diagramme semi-circulaire.
+\item Construire les deux diagrammes.
+\end{enumerate}
+\end{exo}
+
+\section{Lire et interpréter}
+
+\begin{exo}[colle]{Lire un diagramme en bâtons}{6, 7, 8, 10, 11}
+Le diagramme donne les notes sur 20 obtenues à un devoir.
+\begin{center}\begin{tikzpicture}[y=.45cm,x=1.2cm]
+\repere{6}{8.2}{0,1,2,3,4,5,6,7}{note}{effectif}
+\baton{1}{2}{6}\baton{2}{4}{8}\baton{3}{7}{10}\baton{4}{5}{12}\baton{5}{2}{14}
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Quelles sont les valeurs du caractère ? Établir le tableau des effectifs.
+\item Combien d'élèves ont fait ce devoir ? Quel est le mode ?
+\item Calculer la moyenne de la classe.
+\item Quel pourcentage des élèves a obtenu au moins 10 ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Lire un diagramme semi-circulaire}{6, 7, 10, 11}
+Le diagramme donne le loisir préféré de 120 élèves.
+\begin{center}\begin{tikzpicture}
+\secteur{0}{18}{cquatre}{danse\\$18^\circ$}\secteur{18}{54}{ctrois}{lecture\\$36^\circ$}\secteur{54}{99}{cdeux}{musique\\$45^\circ$}\secteur{99}{180}{cun}{football\\$81^\circ$}
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Quelles sont les modalités du caractère ? Quel est le mode ?
+\item Calculer l'effectif et le pourcentage de chaque modalité.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Comparer deux séries}{8, 12}
+Deux boulangers notent le nombre de pains invendus pendant cinq jours :
+\begin{center}Boulanger A : 20 -- 22 -- 21 -- 19 -- 18 \qquad\qquad Boulanger B : 5 -- 40 -- 10 -- 35 -- 10\end{center}
+\begin{enumerate}
+\item Calculer le nombre moyen d'invendus de chaque boulanger.
+\item Les deux situations sont-elles semblables ? Lequel peut le mieux prévoir sa production ? Expliquer.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Problème : la commande de tee-shirts}{1, 2, 6, 7, 12}
+Une commerçante a vendu 50 tee-shirts : 8 de taille S, 20 de taille M, 15 de taille L et 7 de taille XL.
+\begin{enumerate}
+\item Quel est le caractère étudié ? Est-il qualitatif ou quantitatif ? Quel est son mode ?
+\item Calculer le pourcentage des ventes de chaque taille.
+\item Elle veut commander 200 tee-shirts en gardant les mêmes proportions. Combien doit-elle en commander de chaque taille ?
+\end{enumerate}
+\end{exo}
+
+\end{document}

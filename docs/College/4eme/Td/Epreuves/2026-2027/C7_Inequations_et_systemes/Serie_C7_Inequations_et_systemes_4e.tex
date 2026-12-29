@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+% --- Droites graduées : \axe{min}{max}, \sol{de}{à}, \plein{x}{nom} (inclus), \creux{x}{nom} (exclu)
+\newenvironment{droite}[1][.62]{\begin{tikzpicture}[x=#1cm,y=1cm,baseline=-3pt]}{\end{tikzpicture}}
+\newcommand{\axe}[2]{\draw[->](#1,0)--(#2,0);}
+\newcommand{\sol}[2]{\draw[vertc,line width=2.6pt](#1,0)--(#2,0);}
+\newcommand{\plein}[2]{\fill[orangec](#1,0)circle(2.6pt);\node[below=3pt]at(#1,0){\small$#2$};}
+\newcommand{\creux}[2]{\filldraw[draw=orangec,fill=white,line width=1pt](#1,0)circle(2.6pt);\node[below=3pt]at(#1,0){\small$#2$};}
+
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 7 : Inéquations et systèmes de deux inéquations}\\[4pt]
+{\LARGE\bfseries\color{vertc} Série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+{\bfseries\color{vertc}Objectifs du chapitre et exercices correspondants}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cp{12.2cm}l@{}}\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\midrule
+1 & Mettre en système d'inéquations une situation simple & 1, 5, 10, 11, 12\\
+2 & Vérifier qu'un nombre rationnel est solution d'un système d'inéquations à une inconnue & 2, 6, 9, 12\\
+3 & Résoudre dans $\Q$ les systèmes d'inéquations à une inconnue & 3, 4, 7, 8, 9\\
+4 & Résoudre des problèmes faisant appel à des systèmes de deux inéquations & 10, 11, 12\\
+\bottomrule\end{tabular}\end{center}
+\section{Inéquations à une inconnue (préparation)}
+
+\begin{exo}[colle]{Traduire par une inéquation}{1}
+Traduire chaque phrase par une inéquation d'inconnue $x$ :
+\begin{enumerate}
+\item Un nombre $x$ est au moins égal à 5.
+\item Un nombre $x$ ne dépasse pas 12.
+\item Un nombre $x$ est strictement inférieur à $-3$.
+\item La somme du double de $x$ et de 4 dépasse 10.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Tester des nombres dans une inéquation}{2}
+\begin{enumerate}
+\item Parmi $-1$ ; $0$ ; $\f32$ ; $2$, lesquels sont solutions de $4x-3\leqslant3$ ?
+\item Les nombres $-2$ et $-3$ sont-ils solutions de $-2x+1>5$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Résoudre et représenter}{3}
+Résoudre dans $\Q$ et représenter les solutions sur une droite graduée :
+\[\text{a) }3x+9>0\qquad\text{b) }-4x+8\geqslant0\qquad\text{c) }5x-2<3x+6\qquad\text{d) }2(x+1)\geqslant5x-7\]
+\end{exo}
+
+\begin{exo}{Fractions et cas particuliers}{3}
+Résoudre dans $\Q$ :
+\[\text{a) }\f x4-1>\f x2+\f12\qquad\text{b) }3(x-2)<3x-7\qquad\text{c) }4x+1>4x-3\]
+\end{exo}
+
+\section{Systèmes de deux inéquations}
+
+\begin{exo}[colle]{Mettre en système}{1}
+Traduire chaque situation par un système de deux inéquations, sans le résoudre :
+\begin{enumerate}
+\item Le double d'un nombre dépasse 3 et l'opposé de ce nombre est strictement supérieur à $-8$.
+\item Un champ rectangulaire a une longueur de 12 m. Son périmètre est strictement compris entre 30 m et 40 m.
+\item Fatou achète des mangues à 100 F l'une. Il lui en faut au moins 10 et elle ne peut pas dépenser plus de 1\,500 F.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Tester des nombres dans un système}{2}
+Parmi les nombres $-3$ ; $-2$ ; $0$ ; $\f72$ ; $4$, lesquels sont solutions du système $\begin{cases}3x+1\geqslant-5\\2x-7<1\end{cases}$ ?
+\end{exo}
+
+\begin{exo}{Résoudre des systèmes simples}{3}
+Résoudre dans $\Q$ et représenter les solutions :
+\[\text{a)}\begin{cases}x-1>0\\2x-8<0\end{cases}\qquad\text{b)}\begin{cases}3x+6\geqslant0\\x-2\geqslant0\end{cases}\qquad\text{c)}\begin{cases}-x-1\geqslant0\\4x-12<0\end{cases}\qquad\text{d)}\begin{cases}2x+10<0\\5x\geqslant5\end{cases}\]
+\end{exo}
+
+\begin{exo}{Résoudre des systèmes plus complexes}{3}
+Résoudre dans $\Q$ :
+\[\text{a)}\begin{cases}4x-5\leqslant x+7\\2x+3>-x-6\end{cases}\qquad\text{b)}\begin{cases}2(x+1)<3x+5\\[2pt]\f x2\leqslant\f x3+1\end{cases}\]
+\[\text{c) }-5\leqslant3x+1<10\qquad\text{d)}\begin{cases}7-2x>1\\3(x-4)\geqslant x-2\end{cases}\]
+\end{exo}
+
+\begin{exo}{Solutions entières}{2, 3}
+\begin{enumerate}
+\item Résoudre dans $\Q$ le système $\begin{cases}5x-4>2x+2\\3x-1\leqslant2x+6\end{cases}$
+\item Donner tous les entiers solutions de ce système. Combien y en a-t-il ?
+\end{enumerate}
+\end{exo}
+
+\section{Problèmes}
+
+\begin{exo}[colle]{Au cybercafé}{1, 4}
+Un cybercafé propose deux tarifs : le tarif A à 200 F l'heure ; le tarif B avec un abonnement de 1\,000 F, puis 100 F l'heure. Ibrahima dispose de 2\,500 F. Pour quelles durées le tarif B est-il moins cher que le tarif A, sans dépasser son budget ?
+\end{exo}
+
+\begin{exo}{La note de composition}{1, 4}
+Awa a obtenu 8 et 13 aux devoirs. La note de composition compte double. La moyenne est donc la somme des deux devoirs et du double de la composition, divisée par 4. Quelles notes de composition, sur 20, lui donnent une moyenne au moins égale à 10 et strictement inférieure à 14 ?
+\end{exo}
+
+\begin{exo}{L'enclos}{1, 2, 4}
+Un éleveur veut construire un enclos rectangulaire dont la longueur dépasse la largeur de 10 m. Il doit utiliser au moins 60 m et au plus 100 m de grillage. On note $x$ la largeur en mètres.
+\begin{enumerate}
+\item Montrer que le périmètre est $4x+20$, puis écrire un système d'inéquations.
+\item La largeur peut-elle être 8 m ? 12 m ?
+\item Trouver toutes les largeurs possibles.
+\item L'éleveur choisit une largeur de 15 m. Calculer la longueur et l'aire de l'enclos.
+\end{enumerate}
+\end{exo}
+
+\end{document}
