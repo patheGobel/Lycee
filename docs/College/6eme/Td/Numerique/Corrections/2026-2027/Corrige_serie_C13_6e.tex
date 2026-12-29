@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C13 : corrigé de la série}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries CORRIGÉ DE LA SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C13 : Proportionnalité}
+\end{tcolorbox}
+
+\exo{Reconnaître un tableau\pnt{point 1}}
+a)~$9\div2=4,5$ ; \ $22,5\div5=4,5$ ; \ $36\div8=4,5$. \textbf{Oui}, le coefficient est \textbf{4,5}.
+
+b)~$12\div3=4$ ; \ $24\div6=4$ ; \ $35\div10=3,5$. \textbf{Non}, car $4\neq3,5$.
+
+\exo{Reconnaître une situation\pnt{point 1}}
+\begin{enumerate}
+\item \textbf{Oui} : on multiplie toujours le nombre de tickets par 250.
+\item 1 heure coûte $300+100=400$, soit 400 F ; 2 heures coûtent $300+2\times100=500$, soit 500 F. La durée est multipliée par 2, mais pas le prix ($2\times400=800$). \textbf{Non}.
+\item \textbf{Non} : quand l'âge est multiplié par 2, la taille n'est pas multipliée par 2.
+\end{enumerate}
+
+\exo{Le nombre qui manque\pnt{point 4}}
+a)~$18\div4=4,5$, donc $4\times\rep{4,5}=18$. \hfill b)~$9\div12=0,75$, donc $12\times\rep{0,75}=9$.
+
+c)~$4,2\div0,6=42\div6=7$, donc $0,6\times\rep{7}=4,2$. \hfill d)~$6\div1,5=60\div15=4$, donc $1,5\times\rep{4}=6$.
+
+\exo{Avec le coefficient\pnt{points 3, 4}}
+Coefficient : $5\div2=2,5$. \quad $6\times2,5=15$ ; \quad $9\times2,5=22,5$ ; \quad $40\div2,5=400\div25=16$.
+\begin{center}
+\begin{tabular}{|C{1.6cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|}\hline2&6&9&$\rep{16}$\\\hline5&$\rep{15}$&$\rep{22,5}$&40\\\hline\end{tabular}\fleche{\times2,5}
+\end{center}
+
+\exo{Avec les colonnes\pnt{points 2, 3}}
+$8=3+5$, donc on additionne les prix : $2\,100+3\,500=5\,600$. 8 kg coûtent \textbf{5\,600 F}.
+
+$6=2\times3$, donc on multiplie le prix de 3 kg par 2 : $2\times2\,100=4\,200$. 6 kg coûtent \textbf{4\,200 F}.
+
+\exo{La consommation d'une voiture\pnt{point 2}}
+Pour 1 km, elle consomme $8\div100=0,08$, soit 0,08 litre.
+\begin{enumerate}
+\item $250\times0,08=20$. Elle consomme \textbf{20 litres}.
+\item $36\div0,08=3\,600\div8=450$. Elle peut parcourir \textbf{450 km}.
+\end{enumerate}
+
+\exo{Appliquer un pourcentage\pnt{point 5}}
+a)~$\begin{aligned}[t]
+200\times 15\div 100&=3\,000\div 100\\
+&=\rep{30}
+\end{aligned}$ \hspace{3cm} b)~$\begin{aligned}[t]
+45\times 60\div 100&=2\,700\div 100\\
+&=\rep{27}
+\end{aligned}$
+
+\medskip
+c)~$\begin{aligned}[t]
+1\,800\times 3\div 100&=5\,400\div 100\\
+&=\rep{54}
+\end{aligned}$ \hspace{2.8cm} d)~$\begin{aligned}[t]
+80\times 7,5\div 100&=600\div 100\\
+&=\rep{6}
+\end{aligned}$
+
+\exo{Baisse et hausse de prix\pnt{point 6}}
+\begin{enumerate}
+\item Réduction : $18\,000\times10\div100=1\,800$. \quad Nouveau prix : $18\,000-1\,800=16\,200$, soit \textbf{16\,200 F}.
+\item Augmentation : $5\,500\times6\div100=330$. \quad Nouveau prix : $5\,500+330=5\,830$, soit \textbf{5\,830 F}.
+\end{enumerate}
+
+\exo{Trouver un pourcentage\pnt{points 2, 6}}
+$28\div80=0,35$ et $100\times0,35=35$. Il y a \textbf{35 \%} de manguiers.
+
+\exo{La meilleure offre\pnt{points 5, 6}}
+Boutique A : $9\,000\times20\div100=1\,800$, puis $9\,000-1\,800=7\,200$, soit 7\,200 F.
+
+Boutique B : $8\,500\times15\div100=1\,275$, puis $8\,500-1\,275=7\,225$, soit 7\,225 F.
+
+$7\,200<7\,225$ : le sac est le moins cher dans la \textbf{boutique A}.
+
+\end{document}
