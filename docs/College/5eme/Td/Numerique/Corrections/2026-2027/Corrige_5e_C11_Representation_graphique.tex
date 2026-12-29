@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=1.6cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usetikzlibrary{babel}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. BA}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small Corrigé de la série : Représentation graphique d'un tableau}\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textbf{\arabic*.},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\textbf{\alph*)},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newcounter{exo}
+\newcommand{\exo}[2]{\Needspace{3.5cm}\medskip\refstepcounter{exo}%
+{\large\bfseries\color{orangef}Exercice \theexo{} : #1}\hfill{\small\itshape\color{black!60}#2}\par
+{\color{orangef}\hrule height 0.6pt}\nopagebreak\medskip}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+% \para{A}{B}{C}{D} : D est le quatrième sommet du parallélogramme ABCD
+\newcommand{\para}[4]{\coordinate (#4) at ($(#1)+(#3)-(#2)$);}
+
+% --- Repères ---
+\newcommand{\co}[2]{(#1\,;\,#2)}
+% \repere{xmin}{xmax}{ymin}{ymax} : quadrillage, axes gradués de 1 en 1, origine O
+\newcommand{\repere}[4]{%
+  \draw[black!18,thin] (#1,#3) grid (#2,#4);
+  \draw[->,thick] (#1,0)--(#2+0.5,0);\draw[->,thick] (0,#3)--(0,#4+0.5);
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,0.08)--(\i,-0.08) node[below,font=\scriptsize,inner sep=2pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (0.08,\i)--(-0.08,\i) node[left,font=\scriptsize,inner sep=2pt]{$\i$};\fi}
+  \node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};}
+% \graphe{nb x}{pas x}{nb y}{pas y}{titre x}{titre y} : premier quadrant, coordonnées en valeurs réelles
+\newcommand{\graphe}[6]{%
+  \foreach \i in {1,...,#1}{\pgfmathtruncatemacro{\v}{\i*#2}\draw[black!18,thin] (\v,0)--(\v,#3*#4);\node[below,font=\scriptsize] at (\v,0) {$\v$};}
+  \foreach \i in {1,...,#3}{\pgfmathtruncatemacro{\v}{\i*#4}\draw[black!18,thin] (0,\v)--(#1*#2,\v);\node[left,font=\scriptsize] at (0,\v) {$\v$};}
+  \draw[->,thick] (0,0)--(#1*#2+0.6*#2,0) node[right,font=\small]{#5};\draw[->,thick] (0,0)--(0,#3*#4+0.6*#4) node[above,font=\small]{#6};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};}
+\newcommand{\croix}[1]{\node[orangef,font=\bfseries,inner sep=0pt] at (#1) {$\boldsymbol{\times}$};}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=orangef,colframe=orangef,coltext=white,arc=3mm,halign=center,top=3mm,bottom=3mm]
+{\Large\bfseries Corrigé de la série : Représentation graphique d'un tableau}\\[4pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee
+\end{tcolorbox}
+
+\exo{Vocabulaire}{Objectifs 1, 2}
+\begin{items}
+\item perpendiculaires
+\item abscisses ; ordonnées
+\item abscisse $5$ ; ordonnée $-2$
+\item $O\co{0}{0}$
+\end{items}
+
+\exo{Lire des coordonnées}{Objectif 2}
+\begin{questions}
+\item $A\co{4}{1}$, $B\co{-2}{4}$, $C\co{-4}{-2}$, $D\co{1}{-3}$, $E\co{3}{0}$, $F\co{0}{2}$ et $G\co{2,5}{4}$.
+\item $B$ et $G$ : leur ordonnée est $4$.
+\item Le point $C$.
+\end{questions}
+
+\exo{Placer des points}{Objectif 1}
+\begin{minipage}{0.55\linewidth}
+\begin{questions}
+\item Voir la figure.
+
+\item Les coordonnées de $A$ et $C$ sont opposées, celles de $B$ et $D$ aussi. $A$ et $C$ sont symétriques par rapport à $O$, ainsi que $B$ et $D$ : $O$ est le milieu de $[AC]$ et de $[BD]$.
+
+\item Ses diagonales ont le même milieu : $ABCD$ est un \textbf{parallélogramme}. (Avec les instruments, on constate que c'est même un carré.)
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]\repere{-4}{4}{-4}{4}\coordinate (A) at (-3,1);\coordinate (B) at (1,3);\coordinate (C) at (3,-1);\coordinate (D) at (-1,-3);\draw[aux] (A)--(C) (B)--(D);\draw[fig] (A)--(B)--(C)--(D)--cycle;\pt{A}{left}\pt{B}{above}\pt{C}{right}\pt{D}{below}\end{tikzpicture}
+\end{minipage}
+
+\exo{Sans faire de figure}{Objectifs 1, 2}
+\begin{questions}
+\item $S$ est sur l'axe des abscisses, car son ordonnée est $0$. $R$ et $U$ sont sur l'axe des ordonnées, car leur abscisse est $0$.
+\item $S$ et $V$ : ils ont la même abscisse, $-3$.
+\end{questions}
+
+\exo{Coordonnées et symétries}{Objectifs 1, 2}
+\begin{minipage}{0.55\linewidth}
+\begin{questions}
+\item Voir la figure.
+
+\item Par rapport à $O$ : $P_1\co{-2}{-3}$.
+
+Par rapport à l'axe des abscisses : $P_2\co{2}{-3}$.
+
+Par rapport à l'axe des ordonnées : $P_3\co{-2}{3}$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.55]\repere{-3}{3}{-4}{4}\coordinate (P) at (2,3);\coordinate (P_1) at (-2,-3);\coordinate (P_2) at (2,-3);\coordinate (P_3) at (-2,3);\draw[aux] (P)--(P_1) (P)--(P_2) (P)--(P_3);\pt{P}{right}\pt{P_1}{left}\pt{P_2}{right}\pt{P_3}{left}\end{tikzpicture}
+\end{minipage}
+
+\exo{Représenter un tableau}{Objectif 3}
+\begin{minipage}{0.47\linewidth}
+\begin{questions}
+\item On place $\co{1}{9}$, $\co{2}{12}$, $\co{4}{16}$, $\co{6}{20}$ et $\co{8}{25}$.
+
+\item On lit environ $18$ kg.
+
+\item Non : les points ne sont pas alignés avec l'origine. On vérifie : $9\div1=9$, mais $12\div2=6$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.51\linewidth}\centering
+\begin{tikzpicture}[x=0.68cm,y=0.15cm]\graphe{8}{1}{5}{5}{}{masse (kg)}\draw[fig] (1,9)--(2,12)--(4,16)--(6,20)--(8,25);\draw[ima,dashed,->] (5,0)--(5,18);\draw[ima,dashed,->] (5,18)--(0,18);\foreach \p in {{1,9},{2,12},{4,16},{6,20},{8,25}}{\croix{\p}}\node[font=\small] at (7,-4.5) {âge (années)};\end{tikzpicture}
+\end{minipage}
+
+\exo{Deux tableaux à comparer}{Objectif 3}
+\begin{minipage}{0.58\linewidth}
+\begin{questions}
+\item Tableau 1 en bleu, tableau 2 en orange.
+
+\item Les points sont alignés dans les deux cas. Seuls ceux du tableau 1 sont alignés avec l'origine.
+
+\item C'est le \textbf{tableau 1}. On vérifie : $1,5\div1=1,5$ ; $3\div2=1,5$ ; $6\div4=1,5$.
+
+Pour le tableau 2 : $3\div1=3$, mais $4\div2=2$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[x=0.8cm,y=0.6cm]\graphe{5}{1}{7}{1}{$x$}{$y$}\draw[fig] (0,0)--(4.4,6.6);\draw[ima] (0,2)--(4.6,6.6);\foreach \p in {{1,1.5},{2,3},{4,6}}{\fill[bleuf] (\p) circle (2.2pt);}\foreach \p in {{1,3},{2,4}}{\fill[orangef] (\p) circle (2.2pt);}\end{tikzpicture}
+\end{minipage}
+
+\exo{Du graphique au tableau}{Objectifs 2, 3}
+\begin{questions}
+\item \mbox{}
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|c|c|c|c|c|}\hline
+Mois&$6$&$7$&$8$&$9$&$10$\\\hline
+Pluie (mm)&$150$&$250$&$350$&$300$&$100$\\\hline
+\end{tabular}\end{center}
+\item Le mois $8$ : août, avec $350$ mm.
+\item En juillet, en août et en septembre.
+\item $150+250+350+300+100=1\,150$ mm.
+\end{questions}
+
+\exo{Avec des nombres négatifs}{Objectifs 1, 3}
+\begin{minipage}{0.55\linewidth}
+\begin{questions}
+\item On place $\co{-2}{4}$, $\co{-1}{1}$, $\co{0}{0}$, $\co{1}{1}$ et $\co{2}{4}$.
+
+\item Non.
+
+\item L'axe des ordonnées.
+
+\item On multiplie $x$ par lui-même : $y=x^2$. Par exemple, $(-2)\times(-2)=4$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.65]\repere{-3}{3}{-1}{5}\foreach \p in {{-2,4},{-1,1},{0,0},{1,1},{2,4}}{\croix{\p}}\end{tikzpicture}
+\end{minipage}
+
+\end{document}

@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=1.6cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usetikzlibrary{babel}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. BA}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small Corrigé de la série : Triangles}\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textbf{\arabic*.},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\textbf{\alph*)},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newcounter{exo}
+\newcommand{\exo}[2]{\Needspace{3.5cm}\medskip\refstepcounter{exo}%
+{\large\bfseries\color{orangef}Exercice \theexo{} : #1}\hfill{\small\itshape\color{black!60}#2}\par
+{\color{orangef}\hrule height 0.6pt}\nopagebreak\medskip}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \circonscrit{A}{B}{C}{O} : O est le centre du cercle circonscrit au triangle ABC
+\newcommand{\circonscrit}[4]{\coordinate (m1) at ($(#1)!0.5!(#2)$);\coordinate (n1) at ($(m1)!1cm!90:(#2)$);
+\coordinate (m2) at ($(#2)!0.5!(#3)$);\coordinate (n2) at ($(m2)!1cm!90:(#3)$);
+\coordinate (#4) at (intersection of m1--n1 and m2--n2);}
+\newcommand{\cercle}[3]{\node[draw=#3,thick,circle through=(#2)] at (#1) {};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=orangef,colframe=orangef,coltext=white,arc=3mm,halign=center,top=3mm,bottom=3mm]
+{\Large\bfseries Corrigé de la série : Triangles}\\[4pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee
+\end{tcolorbox}
+
+\exo{Restituer : droites et angles du triangle}{Objectifs 1, 3, 4, 5, 6}
+\begin{items}
+\item $180$°
+\item concourantes (elles se coupent en un même point)
+\item le centre du cercle circonscrit au triangle
+\item concourantes
+\item l'orthocentre du triangle
+\end{items}
+
+\exo{Restituer : le triangle rectangle}{Objectifs 8, 9, 10, 14}
+\begin{questions}
+\item \mbox{}
+\begin{items}
+\item $\an{ABC}+\an{ACB}=90$° (angles complémentaires)
+\item Le centre est $I$ et le diamètre est l'hypoténuse $[BC]$.
+\item $IA=IB=IC$
+\end{items}
+\item Un triangle est rectangle si : deux de ses angles sont complémentaires ; ou l'un de ses côtés est un diamètre de son cercle circonscrit ; ou le milieu d'un de ses côtés est équidistant des trois sommets.
+\end{questions}
+
+\exo{Calculer des angles}{Objectifs 2, 11, 19}
+\begin{items}
+\item $\begin{aligned}[t]\an{C}&=180-(47+68)\\&=180-115\\&=65\text{°}\end{aligned}$
+\item Les angles aigus sont complémentaires : \quad $\begin{aligned}[t]\an{F}&=90-34\\&=56\text{°}\end{aligned}$
+\item Les angles à la base sont égaux : \quad $\begin{aligned}[t]\an{H}=\an{K}&=(180-40)\div2\\&=140\div2\\&=70\text{°}\end{aligned}$
+\item $\an{N}=\an{M}=35$° (angles à la base). \quad $\begin{aligned}[t]\an{L}&=180-(35+35)\\&=110\text{°}\end{aligned}$
+\end{items}
+
+\exo{Des angles à partager}{Objectifs 2, 15}
+\begin{questions}
+\item La somme des trois angles contient $1+2+3=6$ fois l'angle $\an{A}$ :
+
+$\begin{aligned}[t]\an{A}&=180\div6=30\text{°}\\\an{B}&=2\times30=60\text{°}\\\an{C}&=3\times30=90\text{°}\end{aligned}$
+\item $\an{A}+\an{B}=30+60=90$° : ces deux angles sont complémentaires, donc $ABC$ est \textbf{rectangle en $C$}.
+\end{questions}
+
+\exo{Cercle circonscrit}{Objectifs 3, 5, 7, 12}
+\begin{questions}
+\item Il suffit de tracer \textbf{deux} médiatrices : les trois médiatrices sont concourantes, donc la troisième passe par le même point $O$. On trace le cercle de centre $O$ et de rayon $OA$.
+\begin{center}
+\begin{tikzpicture}[scale=0.6]\coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (C) at (2.25,3.307);\circonscrit{A}{B}{C}{O}\cercle{O}{A}{orangef}\draw[fig] (A)--(B)--(C)--cycle;\draw[aux] ($(A)!0.5!(B)$)--++(0,2.2) ($(B)!0.5!(C)$)--($(B)!0.5!(C)!1.8!(O)$);\cod{A}{$(A)!0.5!(B)$}{/}\cod{$(A)!0.5!(B)$}{B}{/}\cod{B}{$(B)!0.5!(C)$}{//}\cod{$(B)!0.5!(C)$}{C}{//}\pt{A}{left}\pt{B}{right}\pt{C}{above left}\pt{O}{left=2pt}\end{tikzpicture}
+\end{center}
+\item Le triangle est rectangle en $D$ : le centre est le milieu de l'hypoténuse $[EF]$ et le rayon est $7\div2=3,5$ cm.
+\end{questions}
+
+\exo{L'orthocentre}{Objectifs 4, 6, 7}
+\begin{questions}
+\item $H$ est le point d'intersection de deux hauteurs : c'est l'\textbf{orthocentre} de $ABC$.
+\item Les trois hauteurs d'un triangle sont concourantes. Donc la troisième hauteur, issue de $A$, passe par $H$ : c'est la droite $(AH)$. Elle est perpendiculaire au côté opposé $[BC]$.
+\item C'est le sommet de l'angle droit, car les deux côtés de l'angle droit sont portés par des hauteurs.
+\end{questions}
+
+\exo{Le milieu de l'hypoténuse}{Objectifs 10, 13}
+\begin{questions}
+\item Le milieu de l'hypoténuse est équidistant des trois sommets : $IB=IC=IA=4,5$ cm. Donc $BC=2\times4,5=9$ cm.
+\item $\begin{aligned}[t]MJ&=NP\div2\\&=11\div2\\&=5,5\text{ cm}\end{aligned}$
+\end{questions}
+
+\exo{Rectangle ou non ?}{Objectifs 14, 15, 16, 17}
+\begin{items}
+\item $52+38=90$ : deux angles sont complémentaires, donc $ABC$ est \textbf{rectangle en $C$}.
+\item $47+44=91$, donc $\an{F}=180-91=89$°. Aucun angle ne mesure $90$° : $DEF$ n'est \textbf{pas rectangle}.
+\item Le côté $[HK]$ est un diamètre du cercle circonscrit : $GHK$ est \textbf{rectangle en $G$}.
+\item $I$ est le milieu de $[RS]$, donc $IR=IS$, et $IR=IT$ : $I$ est équidistant des trois sommets. $RST$ est \textbf{rectangle en $T$}.
+\end{items}
+
+\exo{Triangles isocèles}{Objectifs 18, 20, 21}
+\begin{questions}
+\item $\an{C}=180-(50+65)=65$°. Les angles $\an{B}$ et $\an{C}$ ont la même mesure, donc $ABC$ est \textbf{isocèle en $A$}.
+\item C'est la médiatrice de la base $[EF]$. Elle passe par le sommet $D$.
+\item Un triangle qui a un axe de symétrie est isocèle. L'axe passe par le sommet principal, donc $RST$ est \textbf{isocèle en $R$} : $RS=RT$.
+\end{questions}
+
+\exo{Le triangle équilatéral}{Objectifs 19, 21, 22}
+\begin{questions}
+\item Il y a \textbf{trois} axes de symétrie : les médiatrices des trois côtés.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (2,3.464);\draw[fig] (A)--(B)--(C)--cycle;\foreach \p/\q/\r in {A/B/C,B/C/A,C/A/B}{\draw[ima,dashed] ($(\p)!0.5!(\q)!-0.25!(\r)$)--($(\p)!0.5!(\q)!1.25!(\r)$);}\pt{A}{left=4pt}\pt{B}{right=4pt}\pt{C}{right=4pt}\end{tikzpicture}
+\end{center}
+\item Un triangle équilatéral est isocèle de trois façons, donc ses trois angles sont égaux : $180\div3=60$°.
+\item L'autre angle à la base mesure aussi $60$°. Le troisième mesure $180-(60+60)=60$°.
+
+Les trois angles sont égaux : le triangle est isocèle en chacun de ses sommets, donc ses trois côtés sont égaux. Il est équilatéral.
+\end{questions}
+
+\exo{Un point sur un cercle}{Objectifs 11, 13, 16, 21}
+\begin{center}
+\begin{tikzpicture}[scale=0.42]\coordinate (O) at (0,0);\coordinate (A) at (-5,0);\coordinate (B) at (5,0);\coordinate (C) at (60:5);\draw[thick,orangef] (O) circle (5);\ang{B}{A}{C}{orangef}{}\droit{A}{C}{B}\draw[fig] (A)--(B)--(C)--cycle;\draw[aux] (O)--(C);\pt{A}{left}\pt{B}{right}\pt{C}{above right}\pt{O}{below}\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item Le côté $[AB]$ est un diamètre du cercle circonscrit à $ABC$ : ce triangle est \textbf{rectangle en $C$}.
+\item Les angles aigus sont complémentaires : $\an{ABC}=90-30=60$°.
+\item $O$ est le milieu de l'hypoténuse $[AB]$ : $OC=OA=OB=10\div2=5$ cm.
+
+$OB=OC$, donc $OBC$ est isocèle en $O$, et un angle à la base, $\an{OBC}$, mesure $60$°. L'autre mesure aussi $60$°, et le troisième $180-120=60$°. Ses trois angles sont égaux : $OBC$ est \textbf{équilatéral}.
+
+Donc $BC=OB=5$ cm.
+\end{questions}
+
+\end{document}
