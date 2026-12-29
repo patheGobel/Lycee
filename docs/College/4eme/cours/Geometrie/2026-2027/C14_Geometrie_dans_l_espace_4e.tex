@@ -1,0 +1,667 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+\usetikzlibrary{calc}
+% --- Géométrie : \pg{(x,y)}{nom}{position} place un point ; \dr{sommet}{angle} code un angle droit
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+%
+\newcommand{\cc}[2]{\mathcal C(#1\,;#2)}
+
+% \mq{point}{point}{symbole} : code l'égalité de longueurs au milieu d'un segment
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\definecolor{rougec}{RGB}{200,30,30}
+\newcommand{\pa}{/\!/}
+
+\tikzset{im/.style={vertc,very thick},cach/.style={dashed,thick}}
+% \pave{largeur}{profondeur}{hauteur} : pavé ABCDEFGH en perspective cavalière (E au-dessus de A)
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\begin{document}
+% (définie ici car « ! » est un caractère actif avec babel french)
+% \dre{sommet}{point}{point} : code un angle droit en perspective
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 14}\\[4pt]
+{\Huge\bfseries\color{vertc} Géométrie dans l'espace}\\[6pt]
+{\classe{} \quad Durée : 12 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Pavé droit, cube, prisme droit, cylindre, pyramide, cône ; droites perpendiculaires et parallèles dans le plan ; théorème de Pythagore (chapitre 8) ; cercle et disque.
+
+\textbf{\color{vertc}Matériel.} Règle, équerre, compas, papier quadrillé ; boîtes de craie ou d'allumettes, ballon, tiges de bambou.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.8cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Représenter l'espace : solides, droites et plans & préparation & 2 h\\
+II. Angle droit et droites orthogonales & 1 et 2 & 2 h 30\\
+III. Droite perpendiculaire à un plan & 3 & 2 h 30\\
+IV. Représenter une droite perpendiculaire à un plan & 4 & 1 h 30\\
+V. Sphère et plan & 5 & 2 h\\
+VI. Exercices de synthèse & tous & 1 h 30\\
+\midrule
+\textbf{Total} & & \textbf{12 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Représenter l'espace : solides, droites et plans}
+\begin{activite}{observer une boîte}
+\begin{minipage}{.6\linewidth}
+Une boîte de craie a la forme d'un pavé droit $ABCDEFGH$. On la pose sur la table et on la dessine.
+\begin{enumerate}
+\item Combien a-t-elle de faces, d'arêtes et de sommets ?
+\item Quelle est la forme réelle de la face $BCGF$ ? Quelle est sa forme sur le dessin ?
+\item Pourquoi certaines arêtes sont-elles en pointillés ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.9]\pave{3.4}{2.4}{2}\pavl\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item 6 faces, 12 arêtes et 8 sommets.
+\item En réalité, c'est un rectangle. Sur le dessin, c'est un parallélogramme.
+\item Ce sont les arêtes cachées, que l'on ne voit pas de l'endroit où l'on se place.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Règles de la perspective cavalière]
+\begin{itemize}[label=--,itemsep=2pt]
+\item Les faces de devant et de derrière sont dessinées en vraie grandeur (ou à l'échelle).
+\item Deux droites parallèles dans la réalité sont parallèles sur le dessin.
+\item Les points alignés restent alignés, et le milieu d'un segment reste le milieu.
+\item Les arêtes cachées sont dessinées en \textbf{pointillés}.
+\item Les longueurs et les angles des autres faces \textbf{ne sont pas conservés}.
+\end{itemize}
+\end{propriete}
+
+\begin{definition}[Plan]
+Un \textbf{plan} est une surface plate et illimitée. On le représente par un parallélogramme. Trois points non alignés $A$, $B$ et $C$ déterminent un seul plan, noté $(ABC)$.
+\end{definition}
+
+\begin{propriete}[Positions relatives]
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|m{3.1cm}|m{5.4cm}|m{5.6cm}|}\hline
+\textbf{Objets} & \textbf{Positions possibles} & \textbf{Exemples dans le pavé}\\\hline
+Deux droites & sécantes & $(AB)$ et $(AE)$ en $A$\\
+ & parallèles & $(AB)$ et $(HG)$\\
+ & \textbf{non situées dans un même plan} & $(AB)$ et $(CG)$\\\hline
+Une droite et un plan & la droite est contenue dans le plan & $(AB)$ et $(ABC)$\\
+ & sécants en un point & $(AE)$ et $(ABC)$ en $A$\\
+ & parallèles & $(EF)$ et $(ABC)$\\\hline
+Deux plans & sécants selon une droite & $(ABC)$ et $(ABF)$ selon $(AB)$\\
+ & parallèles & $(ABC)$ et $(EFG)$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\attention Dans l'espace, deux droites qui n'ont aucun point commun ne sont pas forcément parallèles. Sur un dessin, deux droites peuvent se couper sans être sécantes en réalité.
+
+\begin{application}[Lire une figure de l'espace]
+$ABCDEFGH$ est le pavé droit de l'activité 1.
+\begin{enumerate}
+\item Citer les arêtes parallèles à $(AE)$.
+\item Donner la position relative des droites $(BC)$ et $(CG)$, puis $(BF)$ et $(DC)$.
+\item Donner l'intersection des plans $(ABF)$ et $(BCG)$. Citer un plan parallèle à $(ADH)$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $(BF)$, $(CG)$ et $(DH)$.
+\item $(BC)$ et $(CG)$ sont sécantes en $C$. $(BF)$ et $(DC)$ ne sont pas situées dans un même plan.
+\item Les deux plans se coupent selon la droite $(BF)$. Le plan $(BCG)$ est parallèle à $(ADH)$.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Angle droit et droites orthogonales}
+\begin{activite}{un angle droit qui n'en a pas l'air}
+On reprend la boîte de craie $ABCDEFGH$ et son dessin.
+\begin{enumerate}
+\item Sur la boîte, vérifier à l'équerre que l'angle $\widehat{BAD}$ est droit. Le mesurer sur le dessin.
+\item Même question pour l'angle $\widehat{BAE}$.
+\item Pourquoi faut-il coder les angles droits sur un dessin de l'espace ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item L'angle $\widehat{BAD}$ est droit en réalité, car $ABCD$ est un rectangle. Sur le dessin, il mesure moins de $90^\circ$.
+\item $\widehat{BAE}$ est droit en réalité et sur le dessin, car la face $ABFE$ est de face.
+\item Parce que le dessin peut tromper : on ne reconnaît pas toujours un angle droit à l'œil.
+\end{enumerate}
+\end{correction}
+
+\begin{methode}{coder un angle droit dans l'espace}
+\begin{minipage}{.6\linewidth}
+On dessine un petit \textbf{parallélogramme} au sommet de l'angle, avec des côtés \textbf{parallèles aux côtés de l'angle} sur le dessin.
+\begin{itemize}[label=--]
+\item Sur une face vue de face, c'est un petit carré.
+\item Sur une face fuyante, c'est un petit parallélogramme.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.9]\pave{3.2}{2.4}{2}\dre{A}{B}{E}\dre{A}{B}{D}\dre{F}{B}{G}\pavl\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{application}[Coder]
+\begin{enumerate}
+\item Dessiner un cube $ABCDEFGH$ en perspective cavalière. Coder les angles droits $\widehat{EFG}$, $\widehat{BCG}$, $\widehat{ADC}$ et $\widehat{ABF}$.
+\item Donner la mesure réelle de l'angle $\widehat{ABC}$, puis celle de l'angle $\widehat{BAC}$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} On trace à chaque sommet un petit parallélogramme dont les côtés suivent les arêtes.
+
+\textbf{2)} $ABCD$ est un carré : $\widehat{ABC}=90^\circ$. Le triangle $ABC$ est rectangle et isocèle en $B$, donc $\widehat{BAC}=45^\circ$, même si le dessin montre d'autres mesures.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.95]\pave{2.5}{2.5}{2.5}\dre{F}{E}{G}\dre{C}{B}{G}\dre{D}{A}{C}\dre{B}{A}{F}\pavl\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{definition}[Droites orthogonales]
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+Deux droites de l'espace sont \textbf{orthogonales} si leurs parallèles passant par un même point sont perpendiculaires.
+
+On note $(d)\perp(d')$.
+
+Deux droites orthogonales \textbf{et sécantes} sont \textbf{perpendiculaires}.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.9]\pave{3}{2.2}{1.9}\draw[im](A)--(B);\draw[orangec,very thick](C)--(G);\draw[orangec,very thick](B)--(F);\dre{B}{A}{F}\pavl\end{tikzpicture}
+
+{\small $(CG)\pa(BF)$ et $(BF)\perp(AB)$ :\\ $(AB)$ et $(CG)$ sont orthogonales.}
+\end{minipage}
+\end{definition}
+\begin{propriete}
+Si deux droites sont parallèles, toute droite orthogonale à l'une est orthogonale à l'autre.
+\end{propriete}
+\attention Deux droites orthogonales ne se coupent pas forcément. Dans l'espace, deux droites orthogonales à une même droite ne sont pas forcément parallèles : dans le pavé, $(AB)$ et $(AD)$ sont orthogonales à $(AE)$, mais elles sont sécantes.
+
+\begin{methode}{reconnaître deux droites orthogonales $(d)$ et $(d')$}
+\begin{enumerate}
+\item Chercher sur le solide une droite $(\Delta)$ parallèle à $(d')$ et qui coupe $(d)$.
+\item Vérifier que $(\Delta)$ et $(d)$ sont perpendiculaires, dans une face ou dans une figure connue (rectangle, carré, losange).
+\item Conclure : $(d)\perp(d')$.
+\end{enumerate}
+\end{methode}
+
+\begin{application}[Reconnaître des droites orthogonales]
+$ABCDEFGH$ est un cube. Dire si les droites sont orthogonales, et si elles sont perpendiculaires. Justifier.
+\begin{multicols}{2}
+\begin{enumerate}
+\item $(AB)$ et $(BC)$
+\item $(AB)$ et $(DH)$
+\item $(AC)$ et $(FH)$
+\item $(AC)$ et $(EH)$
+\end{enumerate}
+\end{multicols}
+\end{application}
+\begin{correction}
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $ABCD$ est un carré : elles sont orthogonales et sécantes en $B$, donc perpendiculaires.
+
+\textbf{2)} $(DH)\pa(AE)$ et $(AE)\perp(AB)$ : elles sont orthogonales. Elles ne se coupent pas, donc elles ne sont pas perpendiculaires.
+
+\textbf{3)} $(FH)\pa(BD)$, et $(BD)\perp(AC)$ car les diagonales d'un carré sont perpendiculaires. Elles sont orthogonales, non sécantes.
+
+\textbf{4)} $(EH)\pa(AD)$ et $\widehat{CAD}=45^\circ$. Elles ne sont pas orthogonales.
+\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\centering
+\begin{tikzpicture}[scale=.98]\pave{2.6}{2.6}{2.6}\draw[im](A)--(C);\draw[orangec,very thick](F)--(H);\draw[orangec,very thick,dashed](B)--(D);\coordinate(O)at($(A)!.5!(C)$);\dre{O}{C}{D}\pavl\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Droite perpendiculaire à un plan}
+\begin{activite}{planter un piquet bien droit}
+On plante un piquet dans un sol plat et on veut vérifier qu'il est bien droit.
+\begin{enumerate}
+\item Poser une équerre contre le piquet et le sol, dans une seule direction. L'angle est droit. Le piquet peut-il encore pencher ?
+\item Poser l'équerre dans deux directions différentes. L'angle est droit les deux fois. Le piquet peut-il encore pencher ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Oui : il peut pencher de côté tout en restant perpendiculaire à la première direction.
+\item Non : deux directions différentes suffisent. Le piquet est alors perpendiculaire à toutes les droites du sol qui passent par son pied.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Reconnaître une droite perpendiculaire à un plan]
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{5pt}
+Une droite est \textbf{perpendiculaire à un plan} si elle est orthogonale à \textbf{deux droites sécantes} de ce plan.
+
+On note $(\Delta)\perp(P)$.
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[thick,fill=vertc!12](0,0)--(4,0)--(5.4,1.9)--(1.4,1.9)--cycle;\coordinate(I)at(2.7,.95);\coordinate(U)at(1.2,.95);\coordinate(V)at(2.1,.3);\coordinate(T)at(2.7,3);\coordinate(W)at(3.9,.95);
+\draw(1.2,.95)--(4.2,.95)node[right=-2pt]{\small$(d)$};\draw(2.1,.2)--(3.3,1.7)node[right=-2pt]{\small$(d')$};\draw[im](I)--(T)node[right]{$(\Delta)$};\draw[im,dashed](I)--(2.7,0);\draw[im](2.7,0)--(2.7,-.6);
+\dre{I}{W}{T}\dre{I}{V}{T}\node at(.75,.25){\small$(P)$};\pg{(I)}{I}{below right=-1pt}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+\begin{propriete}[Conséquence]
+Si une droite est perpendiculaire à un plan, alors elle est orthogonale à \textbf{toutes les droites} de ce plan.
+\end{propriete}
+\attention Une seule droite du plan ne suffit pas. Les deux droites du plan doivent être sécantes.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|m{4.4cm}|m{10.6cm}|}\hline
+\textbf{Solide} & \textbf{Droites perpendiculaires à un plan}\\\hline
+Pavé droit et cube & Chaque arête est perpendiculaire aux deux faces qu'elle joint.\\\hline
+Prisme droit & Les arêtes latérales sont perpendiculaires aux deux bases.\\\hline
+Cylindre de révolution & La droite qui joint les centres des bases est perpendiculaire aux bases.\\\hline
+Pyramide, cône de révolution & La hauteur est perpendiculaire à la base.\\\hline
+\end{tabular}
+\end{center}
+
+\begin{application}[Sur des solides simples]
+Pour chaque solide, citer une droite perpendiculaire au plan indiqué.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\begin{scope}\pave{2.2}{1.8}{2}\pavl\node at(1.5,-1){\small\shortstack{Pavé droit :\\ plan $(ABC)$}};\end{scope}
+\begin{scope}[shift={(4.6,0)}]\coordinate(A)at(0,.5);\coordinate(B)at(1.7,0);\coordinate(C)at(2.4,.9);\foreach\p/\q in{A/A',B/B',C/C'}\coordinate(\q)at($(\p)+(0,2)$);
+\draw[thick](A)--(B)--(C)--(C')--(A')--cycle(A')--(B')--(C')(B)--(B');\draw[cach](A)--(C);
+\pg{(A)}{A}{left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(A')}{A'}{left}\pg{(B')}{B'}{below right}\pg{(C')}{C'}{right}\node at(1.3,-1){\small\shortstack{Prisme droit :\\ plan $(ABC)$}};\end{scope}
+\begin{scope}[shift={(10,.3)}]\draw[thick](-1,0)arc(180:360:1 and .3)--(1,2)(-1,0)--(-1,2);\draw[cach](1,0)arc(0:180:1 and .3);\draw[thick](0,2)ellipse(1 and .3);\draw[dashed](0,0)--(0,2);\pg{(0,0)}{I}{right}\pg{(0,2)}{J}{right}\node at(0,-1.3){\small\shortstack{Cylindre :\\ plan de la base}};\end{scope}
+\begin{scope}[shift={(13.6,0)}]\coordinate(A)at(0,0);\coordinate(B)at(2.2,0);\coordinate(C)at(3.1,.8);\coordinate(D)at(.9,.8);\coordinate(O)at(1.55,.4);\coordinate(S)at(1.55,2.7);
+\draw[thick](A)--(B)--(C)--(S)--cycle(S)--(B);\draw[cach](A)--(D)--(C)(D)--(S);\draw[dashed](A)--(C)(B)--(D)(S)--(O);\pg{(A)}{A}{left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{left}\pg{(S)}{S}{above}\pg{(O)}{O}{below}\node at(1.4,-1){\small\shortstack{Pyramide :\\ plan $(ABC)$}};\end{scope}
+\end{tikzpicture}
+
+{\small Dans la pyramide $SABCD$, $[SO]$ est la hauteur.}
+\end{center}
+\end{application}
+\begin{correction}
+\begin{itemize}[label=--]
+\item Pavé droit : $(AE)$, ou $(BF)$, $(CG)$, $(DH)$.
+\item Prisme droit : $(AA')$, ou $(BB')$, $(CC')$.
+\item Cylindre : la droite $(IJ)$ qui joint les centres des bases.
+\item Pyramide : la droite $(SO)$. Les arêtes $(SA)$, $(SB)$, $(SC)$ et $(SD)$ ne conviennent pas.
+\end{itemize}
+\end{correction}
+
+\begin{application}[Justifier]
+$ABCA'B'C'$ est un prisme droit dont la base $ABC$ est un triangle rectangle en $A$. Les faces latérales sont des rectangles.
+\begin{enumerate}
+\item Démontrer que $(AA')$ est perpendiculaire au plan $(ABC)$.
+\item Démontrer que $(AB)$ est perpendiculaire au plan $(ACC')$.
+\item En déduire que $(AB)$ et $(CC')$ sont orthogonales, puis la nature du triangle $BAC'$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.63\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} \raiso{$ABB'A'$ et $ACC'A'$ sont des rectangles : $(AA')\perp(AB)$ et $(AA')\perp(AC)$. $(AB)$ et $(AC)$ sont deux droites sécantes du plan $(ABC)$.}{une droite orthogonale à deux droites sécantes d'un plan est perpendiculaire à ce plan.}{$(AA')\perp(ABC)$.}
+
+\textbf{2)} $(AB)\perp(AC)$ car $ABC$ est rectangle en $A$, et $(AB)\perp(AA')$. $(AC)$ et $(AA')$ sont deux droites sécantes du plan $(ACC')$, donc $(AB)\perp(ACC')$.
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[scale=1]\coordinate(A)at(0,0);\coordinate(B)at(2.8,0);\coordinate(C)at(1.1,.9);\foreach\p/\q in{A/A',B/B',C/C'}\coordinate(\q)at($(\p)+(0,2.4)$);
+\draw[thick](A)--(B)--(B')--(A')--cycle(A')--(C')--(B');\draw[cach](A)--(C)--(B)(C)--(C');\draw[im,dashed](A)--(C')--(B);
+\dre{A}{B}{A'}\dre{A}{B}{C}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{below right}\pg{(A')}{A'}{left}\pg{(B')}{B'}{right}\pg{(C')}{C'}{above}\end{tikzpicture}
+\end{minipage}
+
+\textbf{3)} $(AB)$ est perpendiculaire au plan $(ACC')$, donc elle est orthogonale à toutes les droites de ce plan, en particulier à $(CC')$ et à $(AC')$. Comme $(AB)$ et $(AC')$ se coupent en $A$, le triangle $BAC'$ est rectangle en $A$.
+\end{correction}
+
+\begin{application}[Calculer une longueur dans l'espace]
+$ABCDEFGH$ est un pavé droit avec $AB=4$ cm, $BC=3$ cm et $CG=12$ cm.
+\begin{enumerate}
+\item Calculer $AC$.
+\item Justifier que le triangle $ACG$ est rectangle en $C$. Calculer la longueur de la diagonale $[AG]$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.66\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $ABC$ est rectangle en $B$, d'après le théorème de Pythagore :
+\[\begin{aligned}AC^2&=AB^2+BC^2\\&=16+9\\&=25\end{aligned}\]
+Donc $AC=5$ cm.
+
+\textbf{2)} $(CG)$ est perpendiculaire au plan $(ABC)$, donc orthogonale à toutes les droites de ce plan, en particulier à $(AC)$. $ACG$ est rectangle en $C$ :
+\[\begin{aligned}AG^2&=AC^2+CG^2\\&=25+144\\&=169\end{aligned}\]
+Donc $AG=13$ cm, car $13^2=169$.
+\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering
+\begin{tikzpicture}[scale=.8]\pave{2.8}{2}{4.6}\fill[vertc!15,opacity=.6](A)--(C)--(G)--cycle;\draw[im,dashed](A)--(C)(A)--(G);\dre{C}{A}{G}\dre{B}{A}{C}\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{below right=-1pt}\pg{(E)}{E}{left}\pg{(F)}{F}{above left=-1pt}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Représenter une droite perpendiculaire à un plan}
+\begin{methode}{représenter une droite perpendiculaire à un plan}
+\begin{minipage}{.5\linewidth}
+\textbf{Plan horizontal :}
+\begin{enumerate}
+\item dessiner le plan $(P)$ par un parallélogramme ;
+\item placer un point $A$ dans le plan ;
+\item tracer par $A$ un trait \textbf{vertical} ; mettre en pointillés la partie cachée par le plan ;
+\item tracer dans le plan deux droites sécantes en $A$ et \textbf{coder les deux angles droits}.
+\end{enumerate}
+\textbf{Plan vertical vu de côté :} la droite est tracée horizontalement.
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\draw[thick,fill=vertc!12](0,0)--(4,0)--(5.4,1.9)--(1.4,1.9)--cycle;\coordinate(I)at(2.7,.95);\coordinate(T)at(2.7,3.4);\coordinate(W)at(4,.95);\coordinate(V)at(2.2,.3);
+\draw(1.3,.95)--(4.1,.95)(2.15,.2)--(3.3,1.75);\draw[im](I)--(T)node[right]{$(\Delta)$};\draw[im,dashed](I)--(2.7,0);\draw[im](2.7,0)--(2.7,-.8);\dre{I}{W}{T}\dre{I}{V}{T}\node at(.75,.28){\small$(P)$};\pg{(I)}{A}{below right=-1pt}
+\begin{scope}[shift={(7,-.4)}]\draw[thick,fill=vertc!12](0,0)--(1.5,1.2)--(1.5,4)--(0,2.8)--cycle;\coordinate(I)at(.75,2);\coordinate(T)at(3.6,2);\coordinate(W)at(.75,3);\coordinate(V)at(.2,1.56);
+\draw(.75,1)--(.75,3.1)(.15,1.52)--(1.35,2.48);\draw[im](I)--(T)node[below]{$(\Delta)$};\draw[im,dashed](I)--(0,2);\draw[im](0,2)--(-.8,2);\dre{I}{W}{T}\dre{I}{V}{T}\node at(2.05,3.6){\small$(Q)$};\pg{(I)}{B}{below right=-1pt}\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{application}[Un mât et ses câbles]
+Un mât $[AS]$ est perpendiculaire au sol, représenté par un plan horizontal $(P)$. $A$ est sur le sol. Deux câbles relient le sommet $S$ à deux points $B$ et $C$ du sol.
+\begin{enumerate}
+\item Représenter la situation et coder les angles droits utiles.
+\item On donne $AS=8$ m et $AB=6$ m. Calculer la longueur du câble $[SB]$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} Voir la figure. $(AS)$ est perpendiculaire à $(P)$, donc à $(AB)$ et à $(AC)$.
+
+\textbf{2)} Le triangle $SAB$ est rectangle en $A$ :
+\[\begin{aligned}SB^2&=AS^2+AB^2\\&=64+36\\&=100\end{aligned}\]
+Donc $SB=10$ m.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.88]
+\draw[thick,fill=vertc!12](0,0)--(4.2,0)--(5.6,1.9)--(1.4,1.9)--cycle;\coordinate(A)at(2.6,1.1);\coordinate(S)at(2.6,4);\coordinate(B)at(4.5,1.1);\coordinate(C)at(1.7,.35);
+\draw(C)--(A)--(B);\draw[im](A)--(S);\draw[orangec,thick](B)--(S)--(C);\dre{A}{B}{S}\dre{A}{C}{S}\node at(.7,.22){\small$(P)$};
+\pg{(A)}{A}{below right}\pg{(S)}{S}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Hauteur d'une pyramide]
+$SABCD$ est une pyramide dont la base $ABCD$ est un rectangle de centre $O$. $(SO)$ est perpendiculaire au plan $(ABC)$. On donne $AC=6$ cm et $SO=4$ cm.
+\begin{enumerate}
+\item Dessiner cette pyramide en perspective et coder deux angles droits en $O$.
+\item Calculer $SA$. Que peut-on dire de $SA$, $SB$, $SC$ et $SD$ ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} On dessine d'abord la base (un parallélogramme), puis ses diagonales qui donnent $O$, puis la hauteur $[SO]$ verticale.
+
+\textbf{2)} $OA=AC\div2=3$ cm. $(SO)\perp(ABC)$, donc $SOA$ est rectangle en $O$ :
+\[\begin{aligned}SA^2&=SO^2+OA^2\\&=16+9\\&=25\end{aligned}\]
+Donc $SA=5$ cm. Les diagonales d'un rectangle ont même longueur et même milieu : $OA=OB=OC=OD$. Le même calcul donne $SA=SB=SC=SD=5$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(4.2,1);\coordinate(D)at(1.2,1);\coordinate(O)at(2.1,.5);\coordinate(S)at(2.1,3.6);
+\draw[thick](A)--(B)--(C)--(S)--cycle(S)--(B);\draw[cach](A)--(D)--(C)(D)--(S);\draw[dashed](A)--(C)(B)--(D);\draw[im,dashed](S)--(O);\dre{O}{C}{S}\dre{O}{A}{S}
+\pg{(A)}{A}{left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(S)}{S}{above}\pg{(O)}{O}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Sphère et plan}
+\begin{definition}[Sphère]
+La \textbf{sphère} de centre $O$ et de rayon $R$ est l'ensemble des points $M$ de l'espace tels que $OM=R$.
+
+La \textbf{boule} de centre $O$ et de rayon $R$ est l'ensemble des points $M$ tels que $OM\leq R$ : c'est le solide plein.
+\end{definition}
+
+\begin{activite}{couper une orange}
+On coupe une orange, supposée sphérique, avec un couteau bien droit.
+\begin{enumerate}
+\item Quelle est la forme du contour de la coupe ?
+\item Où faut-il couper pour obtenir la plus grande coupe possible ?
+\item Que se passe-t-il quand le couteau s'éloigne du centre ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Le contour est un cercle.
+\item Il faut couper en passant par le centre.
+\item Le cercle devient de plus en plus petit, puis se réduit à un point. Ensuite, le couteau ne touche plus l'orange.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Intersection d'une sphère et d'un plan]
+Soient une sphère de centre $O$ et de rayon $R$, et un plan $(P)$. La perpendiculaire à $(P)$ passant par $O$ coupe $(P)$ en $H$. La distance de $O$ au plan $(P)$ est $d=OH$.
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+\newcommand{\sphere}{\draw[thick](0,0)circle(2);\draw[grisc!70](-2,0)arc(180:360:2 and .5);\draw[grisc!70,dashed](2,0)arc(0:180:2 and .5);}
+\begin{scope}\draw[thick,fill=vertc!10](-3.1,.55)--(2.3,.55)--(3.3,1.85)--(-2.1,1.85)--cycle;\draw[thick,fill=white,fill opacity=.6](0,0)circle(2);\draw[im](-1.6,1.2)arc(180:360:1.6 and .42);\draw[im,dashed](1.6,1.2)arc(0:180:1.6 and .42);\draw(0,0)--(0,1.2);\pg{(0,0)}{O}{below}\pg{(0,1.2)}{H}{above left=-1pt}\node at(0,-2.6){\small $d<R$ : un \textbf{cercle}};\end{scope}
+\begin{scope}[shift={(7.2,0)}]\draw[thick,fill=vertc!10](-3.1,1.5)--(2.3,1.5)--(3.1,2.5)--(-2.3,2.5)--cycle;\sphere\draw(0,0)--(0,2);\pg{(0,0)}{O}{below}\pg{(0,2)}{H}{above}\node at(0,-2.6){\small $d=R$ : un \textbf{seul point}, $H$};\end{scope}
+\begin{scope}[shift={(14.2,0)}]\draw[thick,fill=vertc!10](-3,2.2)--(2.2,2.2)--(3,3.2)--(-2.2,3.2)--cycle;\sphere\draw(0,0)--(0,2);\draw[dashed](0,2)--(0,2.7);\pg{(0,0)}{O}{below}\pg{(0,2.7)}{H}{right}\node at(0,-2.6){\small $d>R$ : \textbf{aucun point}};\end{scope}
+\end{tikzpicture}
+\end{center}
+Si $d=R$, on dit que le plan est \textbf{tangent} à la sphère en $H$.
+\end{propriete}
+
+\begin{propriete}[Rayon du cercle d'intersection]
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+Si $d<R$, l'intersection est le cercle de centre $H$ et de rayon $r$ tel que :
+\[r^2=R^2-d^2\]
+Si le plan passe par $O$ ($d=0$), alors $r=R$ : on obtient un \textbf{grand cercle}.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\draw[thick](0,0)circle(2);\coordinate(O)at(0,0);\coordinate(H)at(0,1.2);\coordinate(M)at(1.6,1.2);\draw[im](-1.6,1.2)arc(180:360:1.6 and .42);\draw[im,dashed](1.6,1.2)arc(0:180:1.6 and .42);
+\draw[thick](O)--(H)node[midway,left]{$d$};\draw[thick](H)--(M)node[midway,above=-1pt]{$r$};\draw[thick](O)--(M)node[midway,below right=-2pt]{$R$};\dre{H}{O}{M}\pg{(O)}{O}{below}\pg{(H)}{H}{left}\pg{(M)}{M}{right=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+\textbf{Démonstration.} Soit $M$ un point du cercle d'intersection. $M$ est sur la sphère, donc $OM=R$. $(OH)$ est perpendiculaire au plan $(P)$, donc orthogonale à $(HM)$ : le triangle $OHM$ est rectangle en $H$. D'après le théorème de Pythagore, $OM^2=OH^2+HM^2$, c'est-à-dire $R^2=d^2+r^2$. Donc $r^2=R^2-d^2$.
+
+\begin{methode}{calculer le rayon du cercle d'intersection}
+\begin{enumerate}
+\item Comparer $d$ et $R$ pour savoir si l'intersection est un cercle.
+\item Dessiner le triangle $OHM$ rectangle en $H$, avec $OH=d$, $OM=R$ et $HM=r$.
+\item Appliquer le théorème de Pythagore : $r^2=R^2-d^2$, puis trouver $r$.
+\end{enumerate}
+\end{methode}
+
+\begin{application}[Calculer un rayon]
+\begin{enumerate}
+\item Une sphère de centre $O$ et de rayon 5 cm est coupée par un plan situé à 3 cm de $O$. Calculer le rayon du cercle d'intersection.
+\item Même question avec $R=13$ cm et $d=5$ cm.
+\item Une sphère de rayon 10 cm est coupée par un plan selon un cercle de rayon 8 cm. Calculer la distance du centre au plan.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}[t]{.31\linewidth}
+\textbf{1)} $3<5$ : c'est un cercle.
+\[\begin{aligned}r^2&=R^2-d^2\\&=5^2-3^2\\&=25-9\\&=16\end{aligned}\]
+Donc $r=4$ cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+\textbf{2)} $5<13$ : c'est un cercle.
+\[\begin{aligned}r^2&=13^2-5^2\\&=169-25\\&=144\end{aligned}\]
+Donc $r=12$ cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+\textbf{3)} $R^2=d^2+r^2$, donc :
+\[\begin{aligned}d^2&=R^2-r^2\\&=10^2-8^2\\&=100-64\\&=36\end{aligned}\]
+Donc $d=6$ cm.
+\end{minipage}
+\end{correction}
+
+\begin{application}[Reconnaître l'intersection]
+Une sphère a pour centre $O$ et pour rayon 4 cm. Donner la nature de son intersection avec un plan situé à la distance $d$ de $O$, dans chaque cas : \textbf{1)} $d=6$ cm ; \textbf{2)} $d=4$ cm ; \textbf{3)} $d=0$ cm ; \textbf{4)} $d=3$ cm. Dans les cas 3 et 4, calculer $r$ ou $r^2$.
+\end{application}
+\begin{correction}
+\textbf{1)} $6>4$ : le plan ne coupe pas la sphère.
+
+\textbf{2)} $d=R$ : le plan est tangent à la sphère ; l'intersection est un point.
+
+\textbf{3)} Le plan passe par le centre : l'intersection est un grand cercle, de rayon $r=4$ cm.
+
+\textbf{4)} $3<4$ : l'intersection est un cercle. $r^2=4^2-3^2=16-9=7$. Comme $4<7<9$, on a $2<r<3$.
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Dans l'espace, deux droites qui ne se coupent pas sont parallèles.
+\item Deux droites orthogonales sont toujours sécantes.
+\item Une droite orthogonale à une droite d'un plan est perpendiculaire à ce plan.
+\item Dans un cube, chaque arête est perpendiculaire à deux faces.
+\item Si un plan passe par le centre d'une sphère de rayon 6 cm, il la coupe selon un cercle de rayon 6 cm.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : dans un cube, $(AB)$ et $(CG)$ ne se coupent pas et ne sont pas parallèles.
+\item \textbf{Faux} : $(AB)$ et $(CG)$ sont orthogonales et non sécantes.
+\item \textbf{Faux} : il faut deux droites sécantes du plan.
+\item \textbf{Vrai} : par exemple, $(AE)$ est perpendiculaire aux faces $ABCD$ et $EFGH$.
+\item \textbf{Vrai} : $d=0$, donc $r=R=6$ cm.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : une démonstration dans un cube}
+$ABCDEFGH$ est un cube. $O$ est le centre du carré $ABCD$.
+\begin{enumerate}
+\item Dessiner le cube en perspective et placer $O$.
+\item Démontrer que $(AE)$ est perpendiculaire au plan $(ABC)$. En déduire que $(AE)$ et $(BD)$ sont orthogonales.
+\item Démontrer que $(BD)$ est perpendiculaire au plan $(ACE)$.
+\item En déduire que $(BD)\perp(EO)$. Coder cet angle droit.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} Voir la figure.
+
+\textbf{2)} Les faces du cube sont des carrés : $(AE)\perp(AB)$ et $(AE)\perp(AD)$. $(AB)$ et $(AD)$ sont deux droites sécantes du plan $(ABC)$, donc $(AE)\perp(ABC)$.
+
+$(AE)$ est alors orthogonale à toutes les droites du plan $(ABC)$, donc à $(BD)$.
+
+\textbf{3)} $(BD)\perp(AE)$ d'après la question 2, et $(BD)\perp(AC)$ car les diagonales d'un carré sont perpendiculaires. $(AE)$ et $(AC)$ sont deux droites sécantes du plan $(ACE)$, donc $(BD)\perp(ACE)$.
+\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\centering
+\begin{tikzpicture}[scale=1.05]\pave{2.8}{1.5}{2.8}\coordinate(O)at($(A)!.5!(C)$);\draw[dashed](A)--(C);\draw[orangec,thick,dashed](B)--(D);\draw[im,dashed](E)--(O);\dre{O}{B}{E}\pavl\pg{(O)}{O}{below}\end{tikzpicture}
+\end{minipage}
+
+\textbf{4)} $E$ et $O$ sont dans le plan $(ACE)$, car $O$ est sur $(AC)$. $(BD)$ est perpendiculaire à ce plan, donc $(BD)\perp(EO)$.
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Le village construit un réservoir d'eau sphérique de centre $O$ et de rayon 2,5 m. Il est posé à côté d'un pylône $[AS]$ de 8 m de haut, perpendiculaire au sol horizontal. On prendra $\pi\approx3,14$.
+\begin{enumerate}
+\item Le pylône est tenu par trois câbles identiques, tendus du sommet $S$ à trois points $B$, $C$ et $D$ du sol, situés à 6 m du pied $A$. Représenter le pylône, le sol et les câbles. Coder les angles droits.
+\item Calculer la longueur d'un câble, puis le prix des trois câbles à 800 F le mètre.
+\item Dans le réservoir, la surface de l'eau est un disque horizontal situé 1,5 m en dessous du centre $O$. Calculer le rayon $r$ de ce disque, puis son aire.
+\item Quelle est la hauteur de l'eau dans le réservoir ?
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.52\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} Voir la figure de gauche ci-contre.
+
+\textbf{2)} Le pylône est perpendiculaire au sol, donc à $(AB)$. $SAB$ est rectangle en $A$ :
+\[\begin{aligned}SB^2&=AS^2+AB^2\\&=64+36\\&=100\end{aligned}\]
+Donc $SB=10$ m. Prix : $3\times10\times800=24\,000$ F.
+
+\textbf{3)} $d=1,5$ m et $R=2,5$ m :
+\[\begin{aligned}r^2&=2,5^2-1,5^2\\&=6,25-2,25\\&=4\end{aligned}\]
+Donc $r=2$ m. L'aire est $\pi r^2\approx3,14\times4=12,56$ m$^2$.
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.64]
+\draw[thick,fill=vertc!12](0,0)--(4.4,0)--(5.8,2)--(1.4,2)--cycle;\coordinate(A)at(2.7,1.1);\coordinate(S)at(2.7,4.6);\coordinate(B)at(4.7,1.1);\coordinate(C)at(1.7,.3);\coordinate(D)at(1.8,1.75);
+\draw(C)--(A)--(B)(A)--(D);\draw[im](A)--(S);\draw[orangec,thick](B)--(S)--(C)(S)--(D);\dre{A}{B}{S}\dre{A}{C}{S}\dre{A}{D}{S}
+\pg{(A)}{A}{below right}\pg{(S)}{S}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{left}
+\begin{scope}[shift={(8.4,2)}]\begin{scope}\clip(0,0)circle(2.2);\fill[vertc!25](-2.3,-1.32)rectangle(2.3,-2.3);\end{scope}\draw[thick](0,0)circle(2.2);\draw[im,fill=vertc!15](0,-1.32)ellipse(1.76 and .35);\coordinate(O)at(0,0);\coordinate(H)at(0,-1.32);\coordinate(M)at(1.76,-1.32);\draw[thick](O)--(H)node[midway,left]{\small$1,5$};\draw[thick](H)--(M)node[midway,below=-1pt]{\small$r$};\draw[thick](O)--(M)node[midway,above right=-2pt]{\small$2,5$};\dre{H}{O}{M}\pg{(O)}{O}{above}\pg{(H)}{H}{left}\pg{(M)}{M}{right=2pt}\end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{4)} Le point le plus bas du réservoir est à 2,5 m sous $O$, et la surface de l'eau à 1,5 m sous $O$. La hauteur de l'eau est $2,5-1,5=1$ m.
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=4pt]
+\item \textbf{Coder un angle droit :} un petit parallélogramme, de côtés parallèles à ceux de l'angle.
+\item \textbf{Droites orthogonales :} leurs parallèles passant par un même point sont perpendiculaires. Elles ne sont pas toujours sécantes.
+\item \textbf{Droite perpendiculaire à un plan :} orthogonale à \textbf{deux droites sécantes} du plan. Elle est alors orthogonale à toutes les droites du plan.
+\item \textbf{Représenter :} plan horizontal par un parallélogramme, droite verticale, deux angles droits codés.
+\item \textbf{Sphère et plan ($d=OH$) :} si $d<R$, un cercle de rayon $r$ avec $r^2=R^2-d^2$ ; si $d=R$, un point ; si $d>R$, rien.
+\end{itemize}
+\end{definition}
+\end{document}
