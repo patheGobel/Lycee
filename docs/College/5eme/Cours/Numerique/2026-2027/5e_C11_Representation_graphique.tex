@@ -1,0 +1,536 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Ba}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C11 : Représentation graphique}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+% \para{A}{B}{C}{D} : D est le quatrième sommet du parallélogramme ABCD
+\newcommand{\para}[4]{\coordinate (#4) at ($(#1)+(#3)-(#2)$);}
+
+% --- Repères ---
+\newcommand{\co}[2]{(#1\,;\,#2)}
+% \repere{xmin}{xmax}{ymin}{ymax} : quadrillage, axes gradués de 1 en 1, origine O
+\newcommand{\repere}[4]{%
+  \draw[black!18,thin] (#1,#3) grid (#2,#4);
+  \draw[->,thick] (#1,0)--(#2+0.5,0);\draw[->,thick] (0,#3)--(0,#4+0.5);
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,0.08)--(\i,-0.08) node[below,font=\scriptsize,inner sep=2pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (0.08,\i)--(-0.08,\i) node[left,font=\scriptsize,inner sep=2pt]{$\i$};\fi}
+  \node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};}
+% \graphe{nb x}{pas x}{nb y}{pas y}{titre x}{titre y} : premier quadrant, coordonnées en valeurs réelles
+\newcommand{\graphe}[6]{%
+  \foreach \i in {1,...,#1}{\pgfmathtruncatemacro{\v}{\i*#2}\draw[black!18,thin] (\v,0)--(\v,#3*#4);\node[below,font=\scriptsize] at (\v,0) {$\v$};}
+  \foreach \i in {1,...,#3}{\pgfmathtruncatemacro{\v}{\i*#4}\draw[black!18,thin] (0,\v)--(#1*#2,\v);\node[left,font=\scriptsize] at (0,\v) {$\v$};}
+  \draw[->,thick] (0,0)--(#1*#2+0.6*#2,0) node[right,font=\small]{#5};\draw[->,thick] (0,0)--(0,#3*#4+0.6*#4) node[above,font=\small]{#6};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};}
+\newcommand{\croix}[1]{\node[orangef,font=\bfseries,inner sep=0pt] at (#1) {$\boldsymbol{\times}$};}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,arc=3mm,halign=center,coltext=white]
+{\large Chapitre 11}\\[4pt]
+{\Large\bfseries REPRÉSENTATION GRAPHIQUE\\D'UN TABLEAU DE CORRESPONDANCE}\\[4pt]
+\etablissement\quad|\quad Classe de \classe\quad|\quad\professeur\quad|\quad\annee\quad|\quad Durée : 4 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}
+\item placer un point dans le plan muni d'un repère orthogonal connaissant ses coordonnées ;
+\item lire les coordonnées d'un point donné dans un repère d'axes perpendiculaires ;
+\item représenter graphiquement un tableau de correspondance.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Repérage sur une droite graduée et nombres décimaux relatifs (chapitre 7) ; proportionnalité (chapitre 9).
+
+\textbf{\color{vert}Matériel.} Règle graduée, équerre, papier quadrillé ou millimétré.
+
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}
+\hline
+\rowcolor{vert!12}\textbf{Partie}&\textbf{Objectifs}&\textbf{Durée}\\\hline
+I. Se repérer dans le plan&1 et 2&1 h 30\\\hline
+II. Représenter un tableau de correspondance&3&1 h 30\\\hline
+III. Exercices de synthèse&tous&1 h\\\hline
+\end{tabular}
+\end{center}
+
+\newpage
+%==================================================
+\section{Se repérer dans le plan}
+
+\begin{activite}{le plan du village}
+\begin{minipage}{0.5\linewidth}
+Sur ce plan, la place du village est en $O$. On se déplace le long des lignes du quadrillage : d'abord horizontalement, puis verticalement.
+\begin{enumerate}
+\item Pour aller de la place au puits $P$, on avance de $3$ vers la droite, puis de $2$ vers le haut. On note $\co{3}{2}$. Comment aller de la place au marché $M$ ?
+\item Vers la gauche ou vers le bas, on utilise des nombres négatifs. Quel couple de nombres repère l'école $E$ ? le marché $M$ ? la case de santé $S$ ?
+\item Quel couple repère le baobab $B$ ?
+\item Les couples $\co{3}{2}$ et $\co{2}{3}$ repèrent-ils le même endroit ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{-4}{4}{-3}{4}
+\coordinate (P) at (3,2);\coordinate (E) at (-4,1);\coordinate (M) at (2,-3);\coordinate (S) at (-2,-2);\coordinate (B) at (0,3);
+\draw[ima,->] (0,0)--(3,0);\draw[ima,->] (3,0)--(3,1.9);
+\foreach \n/\q in {P/above right,E/above right,M/above right,S/above left,B/above right}{\fill[bleuf] (\n) circle (2.2pt) node[\q] {$\n$};}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On avance de $2$ vers la droite, puis de $3$ vers le bas.
+\item $E$ : $\co{-4}{1}$. \quad $M$ : $\co{2}{-3}$. \quad $S$ : $\co{-2}{-2}$.
+\item $B$ : $\co{0}{3}$, car on ne se déplace pas horizontalement.
+\item Non : $\co{3}{2}$ est le puits ; pour $\co{2}{3}$, on avance de $2$ vers la droite puis de $3$ vers le haut. L'\textbf{ordre} des nombres compte.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Définition et vocabulaire]
+\begin{minipage}{0.55\linewidth}
+Un \textbf{repère orthogonal} du plan est formé de deux droites graduées \textbf{perpendiculaires}, de même origine $O$ :
+\begin{itemize}
+\item l'axe horizontal est l'\textbf{axe des abscisses} ;
+\item l'axe vertical est l'\textbf{axe des ordonnées}.
+\end{itemize}
+Tout point $M$ du plan est repéré par deux nombres relatifs, ses \textbf{coordonnées} : l'\textbf{abscisse} $x$, puis l'\textbf{ordonnée} $y$. On note $M\co{x}{y}$.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{-2}{4}{-1}{4}
+\coordinate (M) at (3,2);
+\draw[dashed,thick,orangef] (3,0)--(M)--(0,2);
+\fill[bleuf] (M) circle (2.2pt) node[above right] {$M\co{3}{2}$};
+\node[font=\scriptsize,orangef] at (3,-0.75) {abscisse};\node[font=\scriptsize,orangef,rotate=90] at (-0.75,2) {ordonnée};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{attention}
+\begin{itemize}
+\item On écrit \textbf{toujours l'abscisse en premier}.
+\item L'origine a pour coordonnées $O\co{0}{0}$.
+\item Un point de l'axe des abscisses a pour ordonnée $0$. Un point de l'axe des ordonnées a pour abscisse $0$.
+\end{itemize}
+\end{attention}
+
+\begin{methode}[Méthode : lire les coordonnées d'un point]
+\begin{enumerate}
+\item On trace la perpendiculaire à l'axe des \textbf{abscisses} passant par le point : on lit l'abscisse.
+\item On trace la perpendiculaire à l'axe des \textbf{ordonnées} passant par le point : on lit l'ordonnée.
+\item On écrit les coordonnées dans l'ordre : (abscisse ; ordonnée).
+\end{enumerate}
+\end{methode}
+
+\begin{methode}[Méthode : placer un point connaissant ses coordonnées]
+\begin{minipage}{0.55\linewidth}
+\textbf{\color{bleuf}Exemple.} Placer $A\co{-3}{2}$.
+\begin{enumerate}
+\item On repère l'abscisse $-3$ sur l'axe horizontal et on trace en pointillés la perpendiculaire à cet axe.
+\item On repère l'ordonnée $2$ sur l'axe vertical et on trace en pointillés la perpendiculaire à cet axe.
+\item Le point $A$ est à l'\textbf{intersection} des deux pointillés.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{-4}{2}{-1}{3}
+\draw[dashed,thick,orangef] (-3,0)--(-3,2.6) (0,2)--(-3.6,2);
+\fill[bleuf] (-3,2) circle (2.2pt) node[above left] {$A$};
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{minipage}{0.45\linewidth}
+\begin{enumerate}
+\item Lire les coordonnées des points $A$, $B$, $C$, $D$, $E$, $F$ et $G$.
+\item Quel point a pour abscisse $-3$ ? pour ordonnée $-2$ ?
+\item Quels points sont sur un axe ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.52\linewidth}\centering
+\begin{tikzpicture}[scale=0.7]
+\repere{-5}{5}{-3}{4}
+\foreach \n/\x/\y/\q in {A/2/3/above right,B/-3/1/above left,C/-2/-3/below left,D/4/-2/above right,E/0/-1/right,F/-4/0/above,G/-1.5/3/above}{\fill[bleuf] (\x,\y) circle (2.2pt) node[\q] {$\n$};}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $A\co{2}{3}$, $B\co{-3}{1}$, $C\co{-2}{-3}$, $D\co{4}{-2}$, $E\co{0}{-1}$, $F\co{-4}{0}$ et $G\co{-1{,}5}{3}$.
+\item Le point d'abscisse $-3$ est $B$. Le point d'ordonnée $-2$ est $D$.
+\item $E$ est sur l'axe des ordonnées (abscisse $0$) et $F$ est sur l'axe des abscisses (ordonnée $0$).
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}
+Tracer un repère orthogonal d'origine $O$, avec $1$ cm pour une unité sur chaque axe.
+\begin{enumerate}
+\item Placer les points $A\co{-2}{-1}$, $B\co{3}{-1}$, $C\co{4}{2}$ et $D\co{-1}{2}$.
+\item Tracer $ABCD$. Quelle est la nature de ce quadrilatère ? Justifier.
+\item Placer le point $I$, intersection des diagonales. Lire ses coordonnées.
+\item Placer le point $A'$, symétrique de $A$ par rapport à $O$. Lire ses coordonnées.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\medskip
+\begin{minipage}{0.5\linewidth}
+\begin{enumerate}
+\item Voir la figure.
+\item $[AB]$ et $[DC]$ suivent les lignes horizontales : ils sont parallèles. Ils mesurent tous les deux $5$ cm. $ABCD$, non croisé, a deux côtés opposés parallèles et de même longueur : c'est un \textbf{parallélogramme}.
+\item $I\co{1}{0{,}5}$.
+\item $A'\co{2}{1}$ : les coordonnées de $A$ et de $A'$ sont opposées.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\repere{-3}{5}{-2}{3}
+\coordinate (A) at (-2,-1);\coordinate (B) at (3,-1);\coordinate (C) at (4,2);\coordinate (D) at (-1,2);\coordinate (I) at (1,0.5);\coordinate (J) at (2,1);
+\draw[fig] (A)--(B)--(C)--(D)--cycle;\draw[aux] (A)--(C) (B)--(D);
+\pt{A}{below left}\pt{B}{below right}\pt{C}{above right}\pt{D}{above left}\pt{I}{above=2pt}
+\fill[orangef] (J) circle (2pt) node[right=2pt] {$A'$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Représenter un tableau de correspondance}
+
+\begin{activite}{la température au fil de la journée}
+Un élève a relevé la température à différentes heures de la journée. Il obtient ce \textbf{tableau de correspondance} : à chaque heure correspond une température.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|c|c|}
+\hline
+Heure (h)&$6$&$8$&$10$&$12$&$14$&$16$&$18$\\\hline
+Température (°C)&$18$&$20$&$26$&$31$&$34$&$33$&$28$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item La première colonne donne le point $\co{6}{18}$. Que signifie-t-il ? Écrire les coordonnées des six autres points.
+\item Dans un repère orthogonal, on met l'heure en abscisse ($1$ cm pour $2$ h) et la température en ordonnée ($1$ cm pour $5$ °C). À quelle hauteur, en centimètres, place-t-on $34$ °C ?
+\item Placer les sept points, puis les relier par des segments.
+\item À quelle heure a-t-on relevé la température la plus élevée ? Entre quelles heures baisse-t-elle ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\medskip
+\begin{minipage}{0.47\linewidth}
+\begin{enumerate}
+\item À $6$ h, il fait $18$ °C. Les autres points sont $\co{8}{20}$, $\co{10}{26}$, $\co{12}{31}$, $\co{14}{34}$, $\co{16}{33}$ et $\co{18}{28}$.
+\item $34\div5=6{,}8$ : à $6{,}8$ cm. On gradue l'axe jusqu'à $35$ °C ($7$ cm).
+\item Voir le graphique.
+\item À $14$ h : c'est le point le plus haut. Les relevés baissent de $14$ h à $18$ h.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.51\linewidth}\centering
+\begin{tikzpicture}[x=0.32cm,y=0.128cm]
+\graphe{9}{2}{7}{5}{}{température (°C)}
+\draw[fig] (6,18)--(8,20)--(10,26)--(12,31)--(14,34)--(16,33)--(18,28);
+\foreach \p in {{6,18},{8,20},{10,26},{12,31},{14,34},{16,33},{18,28}}{\croix{\p}}
+\node[font=\small] at (15.5,-5) {heure (h)};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{definition}[Définition]
+\textbf{Représenter graphiquement} un tableau de correspondance, c'est placer dans un repère tous les points donnés par ses colonnes :
+\begin{itemize}
+\item le nombre de la \textbf{première ligne} est l'\textbf{abscisse} ;
+\item le nombre de la \textbf{deuxième ligne} est l'\textbf{ordonnée}.
+\end{itemize}
+\end{definition}
+
+\begin{methode}[Méthode : représenter graphiquement un tableau]
+\begin{enumerate}
+\item On trace deux axes perpendiculaires de même origine et on écrit sur chacun la \textbf{grandeur} et son \textbf{unité}.
+\item On choisit une \textbf{échelle} sur chaque axe : la plus grande valeur du tableau doit tenir sur la feuille. On gradue \textbf{régulièrement}.
+\item On place un point par colonne.
+\item On relie les points dans l'ordre si les valeurs intermédiaires ont un sens (température, taille, masse…).
+\end{enumerate}
+\end{methode}
+
+\remarque Les deux axes n'ont pas forcément la même échelle : le repère reste \textbf{orthogonal}, car les axes sont perpendiculaires.
+
+\begin{attention}
+On ne gradue pas un axe en recopiant les nombres du tableau à intervalles égaux. Par exemple, pour $1$ ; $2$ ; $3$ ; $5$, il faut laisser la place du $4$.
+\end{attention}
+
+\begin{exercice}
+Au marché, le prix du riz dépend de la masse achetée.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Masse (kg)&$1$&$2$&$3$&$5$\\\hline
+Prix (F)&$400$&$800$&$1200$&$2000$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Représenter ce tableau : $1$ cm pour $1$ kg en abscisse, $1$ cm pour $400$ F en ordonnée.
+\item Les points sont-ils alignés ? La droite passe-t-elle par l'origine ?
+\item Lire sur le graphique le prix de $4$ kg de riz. Vérifier par un calcul.
+\item Est-ce un tableau de proportionnalité ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\medskip
+\begin{minipage}{0.5\linewidth}
+\begin{enumerate}
+\item On place $\co{1}{400}$, $\co{2}{800}$, $\co{3}{1200}$ et $\co{5}{2000}$.
+\item Oui, ils sont alignés, et la droite passe par l'origine.
+\item On part de $4$ sur l'axe des abscisses, on monte jusqu'à la droite, puis on lit l'ordonnée : $1600$ F. Calcul : $4\times400=1600$ F.
+\item Oui : on passe de la masse au prix en multipliant toujours par $400$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[x=0.8cm,y=0.002cm]
+\graphe{5}{1}{5}{400}{}{prix (F)}
+\draw[fig] (0,0)--(5,2000);
+\draw[ima,dashed,->] (4,0)--(4,1600);\draw[ima,dashed,->] (4,1600)--(0,1600);
+\foreach \p in {{1,400},{2,800},{3,1200},{5,2000}}{\croix{\p}}
+\node[font=\small] at (4.2,-420) {masse (kg)};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[À savoir : proportionnalité et graphique]
+Les points qui représentent un tableau de \textbf{proportionnalité} sont \textbf{alignés avec l'origine} du repère.
+\end{propriete}
+
+\begin{exercice}
+\begin{enumerate}
+\item Représenter ce tableau dans un repère orthogonal ($1$ cm pour une unité sur chaque axe).
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$&$-3$&$-2$&$0$&$1$&$3$\\\hline
+$y$&$2$&$1$&$-1$&$-2$&$-4$\\\hline
+\end{tabular}
+\end{center}
+\item Les points sont-ils alignés ? Sont-ils alignés avec l'origine ?
+\item Est-ce un tableau de proportionnalité ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\medskip
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+\item On place $\co{-3}{2}$, $\co{-2}{1}$, $\co{0}{-1}$, $\co{1}{-2}$ et $\co{3}{-4}$.
+\item Les points sont alignés, mais la droite ne passe pas par l'origine $O$.
+\item Non : au nombre $0$ correspond $-1$. Dans un tableau de proportionnalité, à $0$ correspond toujours $0$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.68]
+\repere{-4}{4}{-4}{3}
+\draw[aux] (-3.7,2.7)--(3.2,-4.2);
+\foreach \p in {{-3,2},{-2,1},{0,-1},{1,-2},{3,-4}}{\croix{\p}}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{4cm}X@{}}
+Repère orthogonal & deux axes gradués perpendiculaires de même origine $O$\\
+Coordonnées & $M\co{x}{y}$ : l'abscisse $x$ (horizontal) d'abord, l'ordonnée $y$ (vertical) ensuite\\
+Tableau et graphique & une colonne du tableau donne un point : (1\textsuperscript{re} ligne ; 2\textsuperscript{e} ligne)\\
+Échelle & graduations régulières, grandeur et unité écrites sur chaque axe
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item Les points $A\co{2}{5}$ et $B\co{5}{2}$ sont confondus.
+\item Le point $C\co{0}{-4}$ est sur l'axe des ordonnées.
+\item Le point $D\co{-3}{7}$ a pour ordonnée $-3$.
+\item Les points $E\co{-1}{6}$ et $F\co{4}{6}$ sont sur une droite parallèle à l'axe des abscisses.
+\item Dans un repère orthogonal, les deux axes ont toujours la même échelle.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Faux} : l'ordre des coordonnées compte.
+\item \textbf{Vrai} : son abscisse est $0$.
+\item \textbf{Faux} : $-3$ est son abscisse, son ordonnée est $7$.
+\item \textbf{Vrai} : ils ont la même ordonnée, $6$.
+\item \textbf{Faux} : les axes sont perpendiculaires, mais leurs échelles peuvent être différentes.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{un rectangle dans un repère}
+On se place dans un repère orthogonal d'origine $O$, avec $1$ cm pour une unité sur chaque axe.
+\begin{enumerate}
+\item Placer les points $A\co{-3}{2}$, $B\co{3}{2}$ et $C\co{3}{-2}$.
+\item Placer le point $D$ tel que $ABCD$ soit un rectangle. Lire ses coordonnées.
+\item Calculer le périmètre et l'aire de $ABCD$.
+\item Quel est le symétrique de $A$ par rapport à $O$ ? par rapport à l'axe des abscisses ?
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\medskip
+\begin{minipage}{0.53\linewidth}
+\begin{enumerate}
+\item Voir la figure.
+\item $D\co{-3}{-2}$.
+\item $AB=6$ cm et $BC=4$ cm.
+
+Périmètre : $2\times(6+4)=20$ cm.
+
+Aire : $6\times4=24$ cm$^2$.
+\item Le symétrique de $A$ par rapport à $O$ est $C$ ; son symétrique par rapport à l'axe des abscisses est $D$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{-4}{4}{-3}{3}
+\coordinate (A) at (-3,2);\coordinate (B) at (3,2);\coordinate (C) at (3,-2);\coordinate (D) at (-3,-2);
+\draw[fig] (A)--(B)--(C)--(D)--cycle;\pt{A}{above left}\pt{B}{above right}\pt{C}{below right}\pt{D}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{synthese}{la croissance d'un plant de maïs}
+\begin{minipage}{0.46\linewidth}
+Le graphique donne la taille d'un plant de maïs, mesurée chaque semaine.
+\begin{enumerate}
+\item Quelle grandeur lit-on en abscisse ? en ordonnée ?
+\item Recopier et compléter le tableau de correspondance.
+\item Entre quelles semaines consécutives le plant a-t-il le plus grandi ?
+\item Est-ce un tableau de proportionnalité ? Justifier avec le graphique, puis avec le tableau.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.52\linewidth}\centering
+\begin{tikzpicture}[x=0.88cm,y=0.068cm]
+\graphe{6}{1}{7}{10}{}{taille (cm)}
+\draw[fig] (1,5)--(2,15)--(3,30)--(4,50)--(5,60)--(6,65);
+\foreach \p in {{1,5},{2,15},{3,30},{4,50},{5,60},{6,65}}{\croix{\p}}
+\node[font=\small] at (5.2,-11) {temps (semaines)};
+\end{tikzpicture}
+\end{minipage}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Temps (semaines)&$1$&$2$&$3$&$4$&$5$&$6$\\\hline
+Taille (cm)&\phantom{00}&\phantom{00}&\phantom{00}&\phantom{00}&\phantom{00}&\phantom{00}\\\hline
+\end{tabular}
+\end{center}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item En abscisse, le temps en semaines ; en ordonnée, la taille en centimètres.
+\item On lit l'ordonnée de chaque point. Un point à mi-hauteur entre $0$ et $10$ a pour ordonnée $5$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Temps (semaines)&$1$&$2$&$3$&$4$&$5$&$6$\\\hline
+Taille (cm)&$5$&$15$&$30$&$50$&$60$&$65$\\\hline
+\end{tabular}
+\end{center}
+\item Le plant grandit de $10$, $15$, $20$, $10$, puis $5$ cm. Il a le plus grandi entre la semaine $3$ et la semaine $4$ ($50-30=20$ cm).
+\item Non. Sur le graphique, les points ne sont pas alignés avec l'origine. Dans le tableau : $5\div1=5$ mais $15\div2=7{,}5$.
+\end{enumerate}
+\end{correction}
+
+\end{document}
