@@ -1,0 +1,654 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C16 : Géométrie dans l'espace}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+% \ad{x}{y}{rotation} : codage d'un angle droit
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+% \eq{x}{y}{rotation} : équerre (angle droit au point donné) ; \rg{x}{y}{rotation}{longueur} : règle
+\newcommand{\eq}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=yellow!45,fill opacity=.55] (0,0)--(2,0)--(0,1.5)--cycle;\draw[fill=white] (.35,.3)--(1.05,.3)--(.35,.82)--cycle;\end{scope}}
+\newcommand{\rg}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=gray!25,fill opacity=.7] (0,0) rectangle (#4,.4);\foreach \i in {1,...,8} {\draw (\i*#4/9,.4)--(\i*#4/9,.28);}\end{scope}}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}}}
+\newcommand{\pp}{\mathrel{/\!/}}
+
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\mc}{\text{ m}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+% \pave{longueur}{hauteur}{dx}{dy} : pavé ABCDEFGH en perspective cavalière (D caché)
+\newcommand{\pavec}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);}
+\newcommand{\pave}[4]{\pavec{#1}{#2}{#3}{#4}\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\pavn}{\nm{A}{A}{below left}\nm{B}{B}{below right}\nm{C}{C}{right}\nm{D}{D}{above right=-1pt}\nm{E}{E}{left}\nm{F}{F}{below right=-1pt}\nm{G}{G}{above right}\nm{H}{H}{above left}}
+% \cyl{rayon}{hauteur} : cylindre droit
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+% \sph{rayon} : sphère
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités géométriques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 6 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C16 : GÉOMÉTRIE DANS L'ESPACE}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}[itemsep=0pt]
+\item restituer la définition de droites perpendiculaires dans l'espace ;
+\item restituer les représentations planes d'un parallélépipède rectangle ;
+\item reconnaître et construire le patron d'un parallélépipède rectangle ;
+\item calculer l'aire latérale ou totale d'un pavé droit, d'un cube, d'un cylindre droit ;
+\item restituer et utiliser les formules du volume d'un pavé droit, d'un cylindre droit ;
+\item calculer l'aire d'une sphère ; restituer et utiliser la formule du volume.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} perpendiculaires (C6) ; périmètre du cercle (C4) ; aires (C12) ; rectangle et carré (C14).\\
+\textbf{Matériel :} boîte en carton, boîte de conserve, orange, règle, équerre, ciseaux.
+
+\needspace{5cm}
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11.4cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Le pavé droit : vocabulaire, droites perpendiculaires, perspective&1 h 15\\\hline
+2&Patron d'un pavé droit&1 h\\\hline
+3&Aires et volume du pavé droit et du cube&1 h 15\\\hline
+4&Aires et volume du cylindre droit&1 h\\\hline
+5&Aire de la sphère, volume de la boule&45 min\\\hline
+6&Exercices d'entraînement&45 min\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{7cm}
+\section{Le pavé droit}
+
+\begin{activite}{observer une boîte}
+Prends une boîte en carton fermée, avec des coins bien droits.
+\begin{enumerate}
+\item Combien a-t-elle de faces ? Quelle est la forme de chaque face ?
+\item Compte ses arêtes (les bords) et ses sommets (les coins).
+\item Choisis un sommet. Combien d'arêtes partent de ce sommet ? Place l'équerre entre deux de ces arêtes. Que constates-tu ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Elle a \textbf{6 faces}. Chaque face est un \textbf{rectangle} (parfois un carré).
+\item Elle a \textbf{12 arêtes} et \textbf{8 sommets}.
+\item \textbf{3 arêtes} partent de chaque sommet. Deux de ces arêtes forment toujours un \textbf{angle droit}.
+\end{enumerate}
+\end{correction}
+
+\needspace{6.5cm}
+\begin{definition}[Parallélépipède rectangle, cube]
+\begin{minipage}{.58\linewidth}
+Un \textbf{parallélépipède rectangle} (ou \textbf{pavé droit}) est un solide dont les \textbf{6 faces} sont des \textbf{rectangles}. Il a 12 arêtes et 8 sommets.
+\begin{itemize}
+\item Ses trois dimensions sont la \textbf{longueur} $L$, la \textbf{largeur} $\ell$ et la \textbf{hauteur} $h$.
+\item Deux faces \textbf{opposées} sont superposables.
+\item Un \textbf{cube} est un pavé droit dont les 6 faces sont des \textbf{carrés}.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}\centering
+\begin{tikzpicture}[scale=.9]
+\pave{3.8}{2}{1.2}{.9}\pavn
+\node[orangec,below] at (1.9,0){$L$};\node[orangec,below right] at (4.35,.5){$\ell$};\node[orangec,right] at (5,1.9){$h$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{6cm}
+\begin{definition}[Droites perpendiculaires dans l'espace]
+Dans l'espace, deux droites sont \textbf{perpendiculaires} quand elles sont \textbf{dans un même plan} et qu'elles \textbf{se coupent en formant un angle droit}.
+\end{definition}
+
+\begin{exemple}
+Dans le pavé droit $ABCDEFGH$ ci-dessus :
+\begin{itemize}
+\item $(AB)$ et $(AE)$ sont perpendiculaires : ce sont les droites qui portent deux côtés consécutifs du rectangle $ABFE$ ;
+\item $(AB)$ et $(BC)$ sont perpendiculaires, car $ABCD$ est un rectangle, \textbf{même si l'angle droit ne se voit pas sur le dessin} ;
+\item $(AB)$ et $(CG)$ ne sont pas perpendiculaires : elles ne se coupent pas.
+\end{itemize}
+\end{exemple}
+
+\needspace{8.5cm}
+\begin{retenir}[Représenter un pavé droit en perspective cavalière]
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+\begin{scope}\pavec{3.6}{2}{1.3}{1}\draw[dr] (A)--(B)--(F)--(E)--cycle;\node at (2.2,-1){étape 1};\end{scope}
+\begin{scope}[xshift=7.6cm]\pavec{3.6}{2}{1.3}{1}\draw[dr] (A)--(B)--(F)--(E)--cycle;\draw[res] (B)--(C) (F)--(G) (E)--(H);\draw[res,dashed] (A)--(D);\node at (2.2,-1){étape 2};\end{scope}
+\begin{scope}[xshift=15.2cm]\pavec{3.6}{2}{1.3}{1}\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C) (F)--(G) (E)--(H);\draw[dr,dashed] (A)--(D);\draw[res] (C)--(G)--(H);\draw[res,dashed] (C)--(D)--(H);\node at (2.2,-1){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On dessine la face avant : c'est un \textbf{rectangle}.
+\item De chaque sommet, on trace un segment oblique (arête fuyante). Ces segments sont \textbf{parallèles} et de \textbf{même longueur}.
+\item On relie les extrémités pour obtenir la face arrière.
+\end{enumerate}
+Les arêtes cachées sont tracées en \textbf{pointillés}. Les arêtes parallèles dans la réalité restent parallèles sur le dessin. Les faces de côté sont dessinées comme des parallélogrammes, mais ce sont des rectangles.
+\end{retenir}
+
+\needspace{5.5cm}
+\begin{application}
+\begin{minipage}{.6\linewidth}
+\begin{enumerate}
+\item Restitue la définition de deux droites perpendiculaires dans l'espace.
+\item $IJKLMNOP$ est un pavé droit. Nomme la face opposée à $IJNM$ et les arêtes cachées.
+\item Les droites $(IJ)$ et $(IL)$ sont-elles perpendiculaires ? Et les droites $(IM)$ et $(JK)$ ? Justifie.
+\item Représente un cube en perspective cavalière.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\pave{3.6}{2.2}{1.2}{.9}\nm{A}{I}{below left}\nm{B}{J}{below right}\nm{C}{K}{right}\nm{D}{L}{above right=-1pt}\nm{E}{M}{left}\nm{F}{N}{below right=-1pt}\nm{G}{O}{above right}\nm{H}{P}{above left}
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+
+\needspace{5.5cm}
+\begin{correction}
+\begin{minipage}{.66\linewidth}
+\begin{enumerate}
+\item Deux droites de l'espace sont perpendiculaires quand elles sont dans un même plan et se coupent en formant un angle droit.
+\item La face opposée à $IJNM$ est $\rep{LKOP}$. Les arêtes cachées sont $\rep{[LI]}$, $\rep{[LK]}$ et $\rep{[LP]}$.
+\item $(IJ)$ et $(IL)$ sont \textbf{perpendiculaires} : $IJKL$ est un rectangle. $(IM)$ et $(JK)$ \textbf{ne sont pas perpendiculaires} : elles ne se coupent pas.
+\item Voir la figure : la face avant est un carré.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.31\linewidth}\centering
+\begin{tikzpicture}[scale=.8]\pave{2.4}{2.4}{1}{.8}\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Patron d'un pavé droit}
+
+\begin{activite}{déplier une boîte}
+\begin{enumerate}
+\item Découpe une boîte le long de quelques arêtes pour la mettre à plat, \textbf{sans détacher} de face (enlève les languettes de collage).
+\item Combien de rectangles obtiens-tu ? Lesquels sont superposables ?
+\item Peux-tu reconstituer la boîte en pliant ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item On obtient \textbf{6 rectangles}, superposables deux à deux : ce sont les faces opposées.
+\item \textbf{Oui}, en pliant le long des arêtes. Le dessin obtenu à plat est un \textbf{patron}.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Patron]
+Un \textbf{patron} d'un solide est une figure plane, \textbf{d'un seul tenant}, qui permet de fabriquer le solide par \textbf{pliage}, sans que deux faces se recouvrent.
+\end{definition}
+
+\needspace{9.5cm}
+\begin{retenir}[Construire le patron d'un pavé droit]
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+\draw[dr,fill=vert!15] (0,0) rectangle (4,1.5) (6,0) rectangle (10,1.5);\draw[dr,fill=bleu!10] (4,0) rectangle (6,1.5) (10,0) rectangle (12,1.5);\draw[dr,fill=orangec!15] (0,1.5) rectangle (4,3.5) (0,0) rectangle (4,-2);
+\node at (2,.75){avant};\node at (5,.75){droite};\node at (8,.75){arrière};\node at (11,.75){gauche};\node at (2,2.5){dessus};\node at (2,-1){dessous};
+\node[orangec,above] at (2,3.5){$L$};\node[orangec,left] at (0,2.5){$\ell$};\node[orangec,left] at (0,.75){$h$};\node[orangec,above] at (5,1.5){$\ell$};\node[orangec,above] at (8,1.5){$L$};\node[orangec,above] at (11,1.5){$\ell$};\node[orangec,left] at (0,-1){$\ell$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace côte à côte les 4 faces latérales : elles ont toutes la même hauteur $h$, et leurs largeurs sont $L$, $\ell$, $L$, $\ell$.
+\item On ajoute les deux bases, de dimensions $L$ et $\ell$ : l'une \textbf{au-dessus}, l'autre \textbf{au-dessous} de la bande.
+\end{enumerate}
+\textbf{Vérification :} il y a 6 rectangles, superposables deux à deux, et les côtés qui se rejoignent au pliage ont la même longueur.
+\end{retenir}
+
+\begin{remarque}
+Un pavé droit a plusieurs patrons. Le patron d'un \textbf{cube} est formé de 6 carrés superposables.
+\end{remarque}
+
+\needspace{6.5cm}
+\begin{application}
+\begin{enumerate}
+\item Parmi ces dessins, lesquels sont des patrons d'un pavé droit ? Explique pour les autres.
+\begin{center}
+\begin{tikzpicture}[scale=.39]
+\begin{scope}\draw[dr] (0,0) rectangle (3,1) rectangle (4.5,0) rectangle (7.5,1) rectangle (9,0);\draw[dr] (0,1) rectangle (3,2.5) (0,0) rectangle (3,-1.5);\node at (4.5,-2.7){a)};\end{scope}
+\begin{scope}[xshift=10.2cm]\draw[dr] (0,0) rectangle (3,1) rectangle (4.5,0) rectangle (7.5,1) rectangle (9,0);\draw[dr] (0,1) rectangle (3,2.5) (4.5,1) rectangle (7.5,2.5);\node at (4.5,-2.7){b)};\end{scope}
+\begin{scope}[xshift=20.4cm]\draw[dr] (0,0) rectangle (3,1) rectangle (4.5,0) rectangle (7.5,1) rectangle (9,0);\draw[dr] (0,1) rectangle (3,2.5) (4.5,0) rectangle (7.5,-1.5);\node at (4.5,-2.7){c)};\end{scope}
+\begin{scope}[xshift=30.6cm]\draw[dr] (0,0) rectangle (3,1) rectangle (4.5,0) rectangle (7.5,1) rectangle (9,0);\draw[dr] (0,1) rectangle (3,2.5);\node at (4.5,-2.7){d)};\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Construis un patron d'un pavé droit de longueur 5 cm, de largeur 3 cm et de hauteur 2 cm.
+\item Construis un patron d'un cube d'arête 2 cm.
+\end{enumerate}
+\end{application}
+
+\needspace{8cm}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{a)} et \textbf{c)} sont des patrons. \ \textbf{b)} n'en est pas un : au pliage, les deux bases se recouvrent et il manque le dessous. \ \textbf{d)} n'en est pas un : il n'a que 5 faces.
+\item et \textbf{3.} On doit obtenir, par exemple (figures réduites) :
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.5]
+\draw[dr,fill=vert!12] (0,0) rectangle (5,2) (5,0) rectangle (8,2) (8,0) rectangle (13,2) (13,0) rectangle (16,2) (0,2) rectangle (5,5) (0,0) rectangle (5,-3);
+\node[above] at (2.5,5){5 cm};\node[left] at (0,3.5){3 cm};\node[left] at (0,1){2 cm};\node[above] at (6.5,2){3 cm};\node[above] at (10.5,2){5 cm};\node[above] at (14.5,2){3 cm};\node[left] at (0,-1.5){3 cm};
+\begin{scope}[xshift=20cm]\draw[dr,fill=vert!12] (0,0) rectangle (2,2) (2,0) rectangle (4,2) (4,0) rectangle (6,2) (6,0) rectangle (8,2) (2,2) rectangle (4,4) (2,0) rectangle (4,-2);\node[left] at (0,1){2 cm};\node[above] at (3,4){2 cm};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Aires et volume du pavé droit et du cube}
+
+\begin{activite}{empiler et emballer}
+\begin{minipage}{.6\linewidth}
+On empile des petits cubes d'arête 1 cm pour former ce pavé droit de longueur 4 cm, de largeur 3 cm et de hauteur 2 cm.
+\begin{enumerate}
+\item Combien y a-t-il de petits cubes dans une couche ? Et en tout ?
+\item On déplie les 4 faces latérales : on obtient un seul grand rectangle de hauteur 2 cm. Quelle est sa longueur ? Son aire ?
+\item Calcule l'aire totale des 6 faces.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\foreach \i in {0,...,4} {\draw[dr] (\i,0)--(\i,2)--(\i+1.35,2.99);}
+\foreach \j in {0,1,2} {\draw[dr] (0,\j)--(4,\j)--(5.35,\j+.99);}
+\foreach \k in {1,2,3} {\draw[dr] (4+.45*\k,.33*\k)--(4+.45*\k,2+.33*\k)--(.45*\k,2+.33*\k);}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Une couche : $4\times3=12$ cubes. Il y a 2 couches : $12\times2=24$ cubes. Le volume est \textbf{24 cm³}.
+\item La longueur est le périmètre de la base : $2\times(4+3)=14$, soit 14 cm. Son aire : $14\times2=28$, soit \textbf{28 cm²}.
+\item Une base : $4\times3=12$, soit 12 cm². Aire totale : $28+2\times12=52$, soit \textbf{52 cm²}.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Aire latérale, aire totale, volume]
+\begin{itemize}
+\item L'\textbf{aire latérale} est la somme des aires des faces latérales (sans les deux bases).
+\item L'\textbf{aire totale} est l'aire de toutes les faces : aire latérale $+$ $2\times$ aire d'une base.
+\item Le \textbf{volume} est la mesure de l'espace occupé par le solide. On l'exprime en m³, dm³, cm³\ldots
+\end{itemize}
+\end{definition}
+
+\needspace{6.5cm}
+\begin{retenir}[Formules]
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|C{2.6cm}|C{6.2cm}|C{4.4cm}|}
+\hline\rowcolor{vert!20}&\textbf{Pavé droit}&\textbf{Cube d'arête $c$}\\\hline
+\textbf{Aire latérale}&$\mathcal{A}_{\text{lat}}=2\times(L+\ell)\times h$&$\mathcal{A}_{\text{lat}}=4\times c\times c$\\\hline
+\textbf{Aire totale}&$\mathcal{A}_{\text{tot}}=\mathcal{A}_{\text{lat}}+2\times L\times\ell$&$\mathcal{A}_{\text{tot}}=6\times c\times c$\\\hline
+\textbf{Volume}&$\boxed{\mathcal{V}=L\times\ell\times h}$&$\boxed{\mathcal{V}=c\times c\times c}$\\\hline
+\end{tabular}
+\end{center}
+Autrement dit, pour le pavé droit : $\mathcal{A}_{\text{lat}}=$ périmètre de la base $\times$ hauteur ; \ $\mathcal{V}=$ aire de la base $\times$ hauteur.
+\end{retenir}
+
+\begin{remarque}[Les unités]
+Toutes les longueurs doivent être dans la \textbf{même unité} : en cm, on obtient une aire en cm² et un volume en cm³.
+
+1 m³ = 1\,000 dm³ \quad 1 dm³ = 1\,000 cm³ \quad \textbf{1 dm³ = 1 L} \quad 1 m³ = 1\,000 L.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Un pavé droit a pour dimensions $L=8$ cm, $\ell=5$ cm et $h=3$ cm. Calcule son aire latérale, son aire totale et son volume.
+\item Un cube a une arête de 4 cm. Calcule son aire latérale, son aire totale et son volume.
+\item Un réservoir a la forme d'un pavé droit de 2 m de longueur, 1,5 m de largeur et 1,2 m de hauteur. Quel est son volume en m³ ? Combien de litres d'eau peut-il contenir ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $\mathcal{A}_{\text{lat}}=2\times(8+5)\times3=26\times3=\rep{78}\cc$.
+
+$\mathcal{A}_{\text{tot}}=78+2\times8\times5=78+80=\rep{158}\cc$.
+
+$\mathcal{V}=8\times5\times3=\rep{120}\cccc$.
+\item $\mathcal{A}_{\text{lat}}=4\times4\times4=\rep{64}\cc$ ; \quad $\mathcal{A}_{\text{tot}}=6\times4\times4=\rep{96}\cc$ ; \quad $\mathcal{V}=4\times4\times4=\rep{64}\cccc$.
+\item $\mathcal{V}=2\times1,5\times1,2=\rep{3,6}\text{ m}^3$. \quad $3,6\times1\,000=3\,600$ : il peut contenir \textbf{3\,600 L}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Aires et volume du cylindre droit}
+\enlargethispage{.7cm}
+
+\begin{activite}{l'étiquette de la boîte}
+\begin{minipage}{.6\linewidth}
+Une boîte de conserve a un rayon de 3 cm et une hauteur de 10 cm. Une étiquette recouvre exactement son côté.
+\begin{enumerate}
+\item On décolle l'étiquette et on la met à plat. Quelle est sa forme ?
+\item Sa largeur est la hauteur de la boîte. À quoi correspond sa longueur ? Calcule-la (prends $\pi\approx3,14$).
+\item Calcule l'aire de l'étiquette.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.58]
+\cyl{.9}{3}\draw[->,thick,vert] (1.3,1.5)--(2.1,1.5);\draw[dr,fill=orangec!15] (2.6,0) rectangle (8.25,3);\node at (5.4,1.5){étiquette};\node[below] at (5.4,0){?};\node[left] at (-.9,1.5){10};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item C'est un \textbf{rectangle}.
+\item Sa longueur est le \textbf{périmètre du cercle} de base : $2\times3,14\times3=18,84$, soit environ \textbf{18,84 cm}.
+\item $18,84\times10=188,4$ : l'aire est environ \textbf{188,4 cm²}.
+\end{enumerate}
+\end{correction}
+
+\needspace{6cm}
+\begin{definition}[Cylindre droit]
+\begin{minipage}{.66\linewidth}
+Un \textbf{cylindre droit} est un solide formé de deux \textbf{bases}, qui sont des \textbf{disques} superposables et parallèles, et d'une \textbf{surface latérale} qui, mise à plat, est un rectangle.
+\begin{itemize}
+\item Son \textbf{rayon} $r$ est le rayon de ses bases.
+\item Sa \textbf{hauteur} $h$ est la distance entre les centres des deux bases.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\cyl{1.2}{2.5}\draw[res] (0,2.5)--(1.2,2.5);\draw[res,dashed] (0,0)--(0,2.5);\fill (0,0) circle(1.5pt) (0,2.5) circle(1.5pt);\node[orangec,above] at (.6,2.8){$r$};\node[orangec,left] at (0,1.2){$h$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{retenir}[Formules]
+Un cylindre droit de rayon $r$ et de hauteur $h$ a pour :
+\begin{itemize}[itemsep=5pt]
+\item \textbf{aire latérale :} $\mathcal{A}_{\text{lat}}=2\times\pi\times r\times h$ \quad (périmètre de la base $\times$ hauteur) ;
+\item \textbf{aire totale :} $\mathcal{A}_{\text{tot}}=\mathcal{A}_{\text{lat}}+2\times\pi\times r\times r$ \quad (aire latérale $+$ 2 bases) ;
+\item \textbf{volume :} $\boxed{\mathcal{V}=\pi\times r\times r\times h}$ \quad (aire de la base $\times$ hauteur).
+\end{itemize}
+\end{retenir}
+
+\begin{application}
+Prends $\pi\approx3,14$.
+\begin{enumerate}[itemsep=1pt]
+\item Un cylindre droit a un rayon de 5 cm et une hauteur de 8 cm. Calcule son aire latérale, son aire totale et son volume.
+\item Un fût cylindrique a un diamètre de 60 cm et une hauteur de 90 cm. Calcule son volume en litres.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $\mathcal{A}_{\text{lat}}\approx2\times3,14\times5\times8$, donc $\mathcal{A}_{\text{lat}}\approx\rep{251,2}\cc$.
+
+Une base : $3,14\times5\times5=78,5$. \ $\mathcal{A}_{\text{tot}}\approx251,2+2\times78,5$, donc $\mathcal{A}_{\text{tot}}\approx\rep{408,2}\cc$.
+
+$\mathcal{V}\approx78,5\times8$, donc $\mathcal{V}\approx\rep{628}\cccc$.
+\item $r=60\div2=30$ cm. \ $\mathcal{V}\approx3,14\times30\times30\times90$, donc $\mathcal{V}\approx\rep{254\,340}\cccc$.
+
+1 L = 1\,000 cm³ et $254\,340\div1\,000=254,34$ : le fût contient environ \textbf{254 L}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Sphère et boule}
+\enlargethispage{1.2cm}
+
+\begin{activite}{éplucher une orange}
+\begin{enumerate}
+\item Coupe une orange bien ronde en deux moitiés égales. Pose une moitié à plat sur une feuille et trace son contour. Recommence pour avoir \textbf{cinq disques} identiques.
+\item Épluche toute l'orange. Avec les morceaux de peau, posés côte à côte, recouvre les disques. Combien de disques peux-tu recouvrir ?
+\item Quelle formule peux-tu proposer pour l'aire de la peau d'une orange de rayon $r$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item On recouvre environ \textbf{4 disques}.
+\item L'aire d'un disque de rayon $r$ est $\pi\times r\times r$. L'aire de la peau est donc environ $4\times\pi\times r\times r$. On admet que cette formule est exacte pour la sphère.
+\end{enumerate}
+\end{correction}
+
+\needspace{5.5cm}
+\begin{definition}[Sphère, boule]
+\begin{minipage}{.66\linewidth}
+\begin{itemize}
+\item La \textbf{sphère} de centre $O$ et de rayon $r$ est l'ensemble des points de l'espace situés à la distance $r$ du point $O$. C'est une \textbf{surface}, comme la peau de l'orange.
+\item La \textbf{boule} est la sphère avec tout son \textbf{intérieur}, comme l'orange entière.
+\end{itemize}
+Le « volume d'une sphère » est le volume de la boule correspondante.
+\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering
+\begin{tikzpicture}\sph{1.4}\draw[res] (0,0)--(40:1.4);\node[orangec] at (62:.72){$r$};\node[left] at (0,.05){$O$};\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{4cm}
+\begin{retenir}[Formules]
+Pour une sphère de rayon $r$ :
+\[\text{aire : }\boxed{\mathcal{A}=4\times\pi\times r\times r}\qquad\qquad\text{volume : }\boxed{\mathcal{V}=4\times\pi\times r\times r\times r\div3}\]
+\end{retenir}
+
+\begin{remarque}
+Si on donne le \textbf{diamètre}, on calcule d'abord le rayon : $r=d\div2$.
+\end{remarque}
+
+\begin{application}
+Prends $\pi\approx3,14$.
+\begin{enumerate}[itemsep=1pt]
+\item Calcule l'aire et le volume d'une sphère de rayon 6 cm.
+\item Un ballon a un diamètre de 30 cm. Calcule son aire et son volume.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $\mathcal{A}\approx4\times3,14\times6\times6$, donc $\mathcal{A}\approx\rep{452,16}\cc$.
+
+$\mathcal{V}\approx4\times3,14\times6\times6\times6\div3=2\,712,96\div3$, donc $\mathcal{V}\approx\rep{904,32}\cccc$.
+\item $r=30\div2=15$ cm. \ $\mathcal{A}\approx4\times3,14\times15\times15$, donc $\mathcal{A}\approx\rep{2\,826}\cc$.
+
+$\mathcal{V}\approx4\times3,14\times15\times15\times15\div3=42\,390\div3$, donc $\mathcal{V}\approx\rep{14\,130}\cccc$.
+\end{enumerate}
+\end{correction}
+
+\needspace{6cm}
+\begin{retenir}[Bilan des formules]
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|C{2.4cm}|C{3.7cm}|C{4.2cm}|C{4.1cm}|}
+\hline\rowcolor{vert!20}\textbf{Solide}&\textbf{Aire latérale}&\textbf{Aire totale}&\textbf{Volume}\\\hline
+pavé droit&$2\times(L+\ell)\times h$&$\mathcal{A}_{\text{lat}}+2\times L\times\ell$&$L\times\ell\times h$\\\hline
+cube&$4\times c\times c$&$6\times c\times c$&$c\times c\times c$\\\hline
+cylindre droit&$2\times\pi\times r\times h$&$\mathcal{A}_{\text{lat}}+2\times\pi\times r\times r$&$\pi\times r\times r\times h$\\\hline
+sphère&---&$4\times\pi\times r\times r$&$4\times\pi\times r\times r\times r\div3$\\\hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+Dans tous les exercices, prends $\pi\approx3,14$.
+
+\exo{Lire une perspective}
+\begin{minipage}{.6\linewidth}
+$ABCDEFGH$ est un pavé droit.
+\begin{enumerate}
+\item Nomme la face opposée à $ABCD$ et les trois arêtes cachées.
+\item Nomme deux droites perpendiculaires à $(AB)$ qui passent par $B$.
+\item $(EF)$ et $(FG)$ sont-elles perpendiculaires ? Et $(AE)$ et $(BC)$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.78]\pave{3.8}{1.8}{1.2}{.9}\pavn\end{tikzpicture}
+\end{minipage}
+
+\exo{Un patron}
+Un pavé droit a pour longueur 4 cm, pour largeur 3 cm et pour hauteur 2 cm.
+\begin{enumerate}
+\item Représente-le en perspective cavalière.
+\item Construis un patron en vraie grandeur.
+\item Calcule l'aire latérale et l'aire totale de ce pavé.
+\end{enumerate}
+
+\exo{Retrouver une dimension}
+\begin{enumerate}
+\item Un pavé droit a un volume de 60 cm³, une longueur de 5 cm et une largeur de 4 cm. Calcule sa hauteur.
+\item Un cube a un volume de 27 cm³. Calcule son arête, puis son aire totale.
+\end{enumerate}
+
+\exo{Peindre la classe}
+Une salle de classe a la forme d'un pavé droit : 8 m de long, 6 m de large et 3 m de haut.
+\begin{enumerate}
+\item Calcule l'aire des quatre murs.
+\item La porte et les fenêtres occupent 9 m². Quelle aire faut-il peindre ?
+\item On utilise 1 kg de peinture pour 5 m². Quelle masse de peinture faut-il prévoir ?
+\end{enumerate}
+
+\exo{La boîte de tomate}
+Une boîte cylindrique a un diamètre de 8 cm et une hauteur de 11 cm.
+\begin{enumerate}
+\item Calcule son aire latérale, puis son aire totale.
+\item Calcule son volume.
+\end{enumerate}
+
+\exo{La calebasse}
+Une calebasse a la forme d'une demi-boule de rayon 9 cm.
+\begin{enumerate}
+\item Calcule le volume de la boule entière, puis celui de la calebasse, en cm³.
+\item Combien de litres peut-elle contenir, environ ?
+\end{enumerate}
+
+\exo{Le ballon dans sa boîte}
+Un ballon de rayon 10 cm est rangé dans une boîte cubique. Il touche les six faces de la boîte.
+\begin{enumerate}
+\item Quelle est l'arête du cube ? Calcule le volume de la boîte.
+\item Calcule le volume du ballon, arrondi à l'unité, puis le volume qui reste vide.
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item La face opposée est $\rep{EFGH}$. Les arêtes cachées sont $[DA]$, $[DC]$ et $[DH]$.
+\item $(BC)$ et $(BF)$.
+\item $(EF)$ et $(FG)$ sont \textbf{perpendiculaires}, car $EFGH$ est un rectangle. $(AE)$ et $(BC)$ \textbf{ne le sont pas} : elles ne se coupent pas.
+\end{enumerate}
+
+\needspace{6cm}
+\cor{2}
+\textbf{1. et 2.} On doit obtenir, par exemple (figures réduites) :
+\begin{center}
+\begin{tikzpicture}[scale=.5]
+\begin{scope}[yshift=.3cm]\pave{4}{2}{1.4}{1}\node[below] at (2,0){4 cm};\node[left] at (0,1){2 cm};\end{scope}
+\begin{scope}[xshift=11cm]\draw[dr,fill=vert!12] (0,0) rectangle (4,2) (4,0) rectangle (7,2) (7,0) rectangle (11,2) (11,0) rectangle (14,2) (0,2) rectangle (4,5) (0,0) rectangle (4,-3);\node[above] at (2,5){4 cm};\node[left] at (0,3.5){3 cm};\node[left] at (0,1){2 cm};\node[above] at (5.5,2){3 cm};\node[above] at (9,2){4 cm};\node[above] at (12.5,2){3 cm};\end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{3.} $\mathcal{A}_{\text{lat}}=2\times(4+3)\times2=14\times2=\rep{28}\cc$ ; \quad $\mathcal{A}_{\text{tot}}=28+2\times4\times3=28+24=\rep{52}\cc$.
+
+\cor{3}
+\begin{enumerate}
+\item $\mathcal{V}=L\times\ell\times h$ et $5\times4=20$, donc $h=60\div20=\rep{3}$ cm. \quad Vérification : $5\times4\times3=60$.
+\item $3\times3\times3=27$, donc $c=\rep{3}$ cm. \quad $\mathcal{A}_{\text{tot}}=6\times3\times3=\rep{54}\cc$.
+\end{enumerate}
+
+\cor{4}
+\begin{enumerate}
+\item $\mathcal{A}_{\text{lat}}=2\times(8+6)\times3=28\times3=\rep{84}\mc$.
+\item $84-9=75$ : il faut peindre \textbf{75 m²}.
+\item $75\div5=15$ : il faut prévoir \textbf{15 kg} de peinture.
+\end{enumerate}
+
+\cor{5}
+\begin{enumerate}
+\item $r=8\div2=4$ cm. \ $\mathcal{A}_{\text{lat}}\approx2\times3,14\times4\times11$, donc $\mathcal{A}_{\text{lat}}\approx\rep{276,32}\cc$.
+
+Une base : $3,14\times4\times4=50,24$. \ $\mathcal{A}_{\text{tot}}\approx276,32+2\times50,24$, donc $\mathcal{A}_{\text{tot}}\approx\rep{376,8}\cc$.
+\item $\mathcal{V}\approx50,24\times11$, donc $\mathcal{V}\approx\rep{552,64}\cccc$.
+\end{enumerate}
+
+\cor{6}
+\begin{enumerate}
+\item Boule : $4\times3,14\times9\times9\times9\div3=9\,156,24\div3=3\,052,08$, soit environ 3\,052,08 cm³.
+
+Calebasse : $3\,052,08\div2=1\,526,04$, soit environ \textbf{1\,526,04 cm³}.
+\item 1 L = 1\,000 cm³ et $1\,526,04\div1\,000=1,52604$ : elle contient environ \textbf{1,5 L}.
+\end{enumerate}
+
+\cor{7}
+\begin{enumerate}
+\item L'arête est égale au diamètre du ballon : $2\times10=20$, soit \textbf{20 cm}. \ $\mathcal{V}=20\times20\times20=\rep{8\,000}\cccc$.
+\item Ballon : $4\times3,14\times10\times10\times10\div3=12\,560\div3\approx4\,187$, soit environ \textbf{4\,187 cm³}.
+
+Vide : $8\,000-4\,187=3\,813$, soit environ \textbf{3\,813 cm³}.
+\end{enumerate}
+
+\end{document}
