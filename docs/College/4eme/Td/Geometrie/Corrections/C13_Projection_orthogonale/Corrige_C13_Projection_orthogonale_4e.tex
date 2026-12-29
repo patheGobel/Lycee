@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 13 : Projection orthogonale dans le plan}\\[4pt]
+{\LARGE\bfseries\color{vertc} Corrigé de la série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\section{Projeté d'un point, image d'un segment}
+
+\begin{corr}[colle]{Construire des projetés}
+On trace à l'équerre la perpendiculaire à $(D)$ passant par chaque point. $C$ est sur $(D)$, donc $C'=C$.
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(16,7);\coordinate(U)at(0,1);\coordinate(V)at(16,5);\draw[thick](U)--(V)node[right]{$(D)$};
+\coordinate(A)at(3,6);\coordinate(B)at(13,0);\coordinate(E)at(7,7);\foreach\p in{A,B,E}{\coordinate(\p')at($(U)!(\p)!(V)$);\draw[proj](\p)--(\p');}
+\dr{(A')}{14.04}\dr{(E')}{14.04}\dr{(B')}{-75.96}
+\pg{(A)}{A}{above}\pg{(0,1)}{C=C'}{left}\pg{(E)}{E}{above}\pg{(B)}{B}{right}\pg{(A')}{A'}{below}\pg{(E')}{E'}{below}\pg{(B')}{B'}{above}
+\end{tikzpicture}\end{center}
+\end{corr}
+
+\begin{corr}{Reconnaître des projetés}
+\begin{gauche}
+\textbf{1)} $(CA)\perp(AB)$ : le projeté de $C$ sur $(AB)$ est $A$. De même, le projeté de $B$ sur $(AC)$ est $A$.
+
+$(AH)\perp(BC)$ : le projeté de $A$ sur $(BC)$ est $H$.
+
+\textbf{2)} Les angles en $A$, $E$ et $F$ sont droits. $AEHF$ a trois angles droits : c'est un rectangle. Ses diagonales ont la même longueur, donc $EF=AH$.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.9]
+\coordinate(A)at(0,0);\coordinate(B)at(4.2,0);\coordinate(C)at(0,3.2);\coordinate(H)at($(B)!(A)!(C)$);\coordinate(E)at($(A)!(H)!(B)$);\coordinate(F)at($(A)!(H)!(C)$);
+\draw[thick](A)--(B)--(C)--cycle;\draw[im](A)--(H);\draw[proj](E)--(H)--(F);\draw[orangec](E)--(F);\dr{(A)}{0}\dr{(E)}{0}\dr{(F)}{0}\dr{(H)}{142.7}
+\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(H)}{H}{above right}\pg{(E)}{E}{below}\pg{(F)}{F}{left}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Images de segments}
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(18,7);\draw[thick](0,1)--(18,1)node[right]{$(D)$};
+\draw[very thick](1,3)--(4,7)(6,5)--(10,5)(12,2)--(12,6)(14,1)--(17,5);\draw[proj](1,3)--(1,1)(4,7)--(4,1)(6,5)--(6,1)(10,5)--(10,1)(12,2)--(12,1)(17,5)--(17,1);\draw[im,line width=2pt](1,1)--(4,1)(6,1)--(10,1)(14,1)--(17,1);
+\pg{(1,3)}{A}{left}\pg{(4,7)}{B}{right}\pg{(6,5)}{E}{above}\pg{(10,5)}{F}{above}\pg{(12,2)}{G}{right}\pg{(12,6)}{K}{right}\pg{(17,5)}{N}{right}
+\pg{(1,1)}{A'}{below}\pg{(4,1)}{B'}{below}\pg{(6,1)}{E'}{below}\pg{(10,1)}{F'}{below}\pg{(12,1)}{G'=K'}{below}\pg{(14,1)}{M}{below right}\pg{(17,1)}{N'}{below}
+\end{tikzpicture}\end{center}
+$A'B'=3$~cm. D'après le théorème de Pythagore, $AB^2=3^2+4^2=25$, donc $AB=5$~cm et $A'B'<AB$.
+
+$(EF)\pa(D)$ : $E'F'=EF=4$~cm.
+
+$(GK)\perp(D)$ : l'image de $[GK]$ est un point.
+
+$M$ est sur $(D)$, donc $M'=M$. $MN'=3$~cm et $MN^2=3^2+4^2=25$, donc $MN=5$~cm et $MN'<MN$.
+\end{corr}
+
+\begin{corr}{Calculer une longueur}
+On note $K$ le projeté orthogonal de $A$ sur $(BB')$. $AA'B'K$ a trois angles droits : c'est un rectangle. Donc $AK=A'B'=8$~cm et $KB'=AA'=1$~cm, puis $BK=7-1=6$~cm.
+
+Le triangle $AKB$ est rectangle en $K$ : \quad $\begin{aligned}[t]
+AB^2&=AK^2+BK^2\\
+&=64+36\\
+&=100
+\end{aligned}$
+
+Donc $AB=10$~cm.
+\end{corr}
+
+\section{Conservation du milieu}
+
+\begin{corr}[colle]{Dans un trapèze rectangle}
+\begin{gauche}
+\textbf{1)} $(BA)\perp(AD)$ : le projeté de $B$ est $A$. $(CD)\perp(AD)$ : le projeté de $C$ est $D$. $(IJ)\perp(AD)$ : le projeté de $I$ est $J$.
+
+\textbf{2)} \raiso{$I$ est le milieu de $[BC]$, et $B$, $C$ et $I$ ont pour projetés $A$, $D$ et $J$.}{la projection orthogonale conserve le milieu.}{$J$ est le milieu de $[AD]$ et $AJ=9\div2=4,5$~cm.}
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.85]
+\coordinate(A)at(0,0);\coordinate(D)at(5,0);\coordinate(B)at(0,3.4);\coordinate(C)at(5,1.8);\coordinate(I)at(2.5,2.6);\coordinate(J)at(2.5,0);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw[proj](I)--(J);\dr{(A)}{0}\dr{(D)}{90}\dr{(J)}{0}\mq{B}{I}{|}\mq{I}{C}{|}
+\pg{(A)}{A}{below}\pg{(B)}{B}{above}\pg{(C)}{C}{above}\pg{(D)}{D}{below}\pg{(I)}{I}{above}\pg{(J)}{J}{below}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Projeter un parallélogramme}
+\begin{enumerate}
+\item \raiso{$O$ est le milieu des diagonales $[AC]$ et $[BD]$ du parallélogramme.}{la projection orthogonale conserve le milieu.}{$O'$ est le milieu de $[A'C']$ et de $[B'D']$.}
+\item $A'O'=10\div2=5$~cm et $B'D'=2\times O'B'=6$~cm.
+\end{enumerate}
+\end{corr}
+
+\section{Coordonnées du milieu}
+
+\begin{corr}[colle]{Calculer les coordonnées d'un milieu}
+a) $\f{3+7}2=5$ et $\f{5+(-1)}2=2$ : le milieu de $[AB]$ est $I\co52$.
+
+b) $\f{-4+1}2=-1,5$ et $\f{-2+6}2=2$ : le milieu de $[CD]$ est $J\co{-1,5}2$.
+
+c) $\f{0+(-6)}2=-3$ et $\f{-3+3}2=0$ : le milieu de $[EF]$ est $K\co{-3}0$.
+\end{corr}
+
+\begin{corr}{Trouver un point}
+\begin{enumerate}
+\item On écrit que $K$ est le milieu de $[AB]$ :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+\f{4+x_B}2=1&\eq 4+x_B=2\\
+&\eq x_B=-2
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+\f{3+y_B}2=-2&\eq 3+y_B=-4\\
+&\eq y_B=-7
+\end{aligned}$\par}\medskip
+Donc $B\co{-2}{-7}$.
+\item Dans un parallélogramme, les diagonales $[EG]$ et $[FH]$ ont le même milieu.
+
+Milieu de $[EG]$ : $\f{-2+4}2=1$ et $\f{1+(-2)}2=-0,5$. On cherche $H$ tel que $[FH]$ ait ce milieu :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+\f{3+x_H}2=1&\eq 3+x_H=2\\
+&\eq x_H=-1
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+\f{2+y_H}2=-0,5&\eq 2+y_H=-1\\
+&\eq y_H=-3
+\end{aligned}$\par}\medskip
+Donc $H\co{-1}{-3}$.
+\end{enumerate}
+\end{corr}
+
+\section{Distances dans un repère orthonormal}
+
+\begin{corr}[colle]{Carrés de longueurs et longueurs}
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \text{1)}\ \begin{aligned}[t]
+AB^2&=(5+3)^2+(7-1)^2\\
+&=64+36\\
+&=100
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \text{2)}\ \begin{aligned}[t]
+CD^2&=(-6-2)^2+(14+1)^2\\
+&=64+225\\
+&=289
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \text{3)}\ \begin{aligned}[t]
+EF^2&=(1+2)^2+(-1-4)^2\\
+&=9+25\\
+&=34
+\end{aligned}$\par}\medskip
+1) $AB=10$. \qquad 2) $17^2=289$, donc $CD=17$. \qquad 3) $25<34<36$, donc $5<EF<6$.
+\end{corr}
+
+\begin{corr}{Points d'un cercle}
+\begin{enumerate}
+\item Un point $M$ appartient à $\mathcal C$ si $IM=5$, c'est-à-dire si $IM^2=25$.
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+IA^2&=(4-1)^2+(6-2)^2\\
+&=9+16\\
+&=25
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+IB^2&=(-4-1)^2+(2-2)^2\\
+&=25+0\\
+&=25
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+IC^2&=(5-1)^2+(-2-2)^2\\
+&=16+16\\
+&=32
+\end{aligned}$\par}\medskip
+$A$ et $B$ appartiennent au cercle ; $C$ n'appartient pas au cercle.
+\item $I$ est le milieu de $[AD]$ :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+\f{4+x_D}2=1&\eq x_D=-2
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+\f{6+y_D}2=2&\eq y_D=-2
+\end{aligned}$\par}\medskip
+Donc $D\co{-2}{-2}$.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Triangle rectangle ou non ?}
+\begin{enumerate}
+\item On calcule les trois carrés :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+AB^2&=(2+2)^2+(1+1)^2\\
+&=16+4\\
+&=20
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+BC^2&=(-1-2)^2+(7-1)^2\\
+&=9+36\\
+&=45
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+AC^2&=(-1+2)^2+(7+1)^2\\
+&=1+64\\
+&=65
+\end{aligned}$\par}\medskip
+Le plus grand est $AC^2=65$, et $AB^2+BC^2=20+45=65$. $AC^2=AB^2+BC^2$ : d'après la réciproque du théorème de Pythagore, $ABC$ est rectangle en $B$.
+\item On calcule de même :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+EF^2&=5^2+1^2\\
+&=26
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+EG^2&=2^2+4^2\\
+&=20
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+FG^2&=(2-5)^2+(4-1)^2\\
+&=18
+\end{aligned}$\par}\medskip
+Le plus grand est $EF^2=26$, et $EG^2+FG^2=20+18=38$. $26\neq38$ : d'après le théorème de Pythagore, $EFG$ n'est pas rectangle.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Nature et aire d'un triangle}
+\begin{gauche}
+\textbf{1)} $AB^2=(-2-1)^2+(1-5)^2=9+16=25$
+
+$AC^2=(4-1)^2+(1-5)^2=9+16=25$
+
+Donc $AB=AC=5$~cm : $ABC$ est isocèle en $A$.
+
+\textbf{2)} $\f{-2+4}2=1$ et $\f{1+1}2=1$, donc $H\co11$.
+
+$AH^2=(1-1)^2+(1-5)^2=16$, donc $AH=4$~cm.
+
+\textbf{3)} $(AH)$ est la médiane et la hauteur issues de $A$. $BC^2=(4+2)^2+0^2=36$, donc $BC=6$~cm. L'aire est $\f{6\times4}2=12$~cm$^2$.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.68]
+\repere{-3}{-1}{5}{6}\draw[im](1,5)--(-2,1)--(4,1)--cycle;\draw[proj](1,5)--(1,1);\dr{(1,1)}{0}\pg{(1,5)}{A}{above right}\pg{(-2,1)}{B}{left}\pg{(4,1)}{C}{right}\pg{(1,1)}{H}{below right}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Problème de synthèse}
+
+\begin{corr}[colle]{L'école, le puits et le marché}
+\begin{enumerate}
+\item $E'\co{-3}0$ et $P'\co50$. $EE'=2$ unités, soit 200~m, et $PP'=8$ unités, soit 800~m.
+\item $\f{-3+5}2=1$ et $\f{2+8}2=5$, donc $F\co15$. La projection orthogonale conserve le milieu : $F'\co10$ est le milieu de $[E'P']$.
+\item On calcule :
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+EP^2&=(5+3)^2+(8-2)^2\\
+&=64+36\\
+&=100
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+EM^2&=(0+3)^2+(-2-2)^2\\
+&=9+16\\
+&=25
+\end{aligned}$\par}\medskip
+$EP=10$ unités, soit $1\,000$~m. $EM=5$ unités, soit 500~m.
+\item $\begin{aligned}[t]
+PM^2&=(0-5)^2+(-2-8)^2\\
+&=25+100\\
+&=125
+\end{aligned}$ \quad et $EP^2+EM^2=100+25=125$.
+
+$PM^2=EP^2+EM^2$ : d'après la réciproque du théorème de Pythagore, $EPM$ est rectangle en $E$.
+
+Son aire est $\f{1\,000\times500}2=250\,000$~m$^2$.
+\end{enumerate}
+\end{corr}
+
+\end{document}

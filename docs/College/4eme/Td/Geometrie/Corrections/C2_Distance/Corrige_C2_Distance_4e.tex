@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 2 : Distance}\\[4pt]
+{\LARGE\bfseries\color{vertc} Corrigé de la série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\section{Positions relatives de deux cercles}
+
+\begin{corr}[colle]{Compléter le cours}
+\begin{center}\small\tb\begin{tabular}{|l|c|c|}\hline
+\textbf{Position} & \textbf{Nombre de points communs} & \textbf{Condition}\\\hline
+Disjoints extérieurement & 0 & $OO'>r+r'$\\\hline
+Tangents extérieurement & 1 & $OO'=r+r'$\\\hline
+Sécants & 2 & $r-r'<OO'<r+r'$\\\hline
+Tangents intérieurement & 1 & $OO'=r-r'$\\\hline
+Disjoints intérieurement & 0 & $OO'<r-r'$\\\hline
+\end{tabular}\end{center}
+\end{corr}
+
+\begin{corr}{Reconnaître la position de deux cercles}
+On calcule $r+r'$ et $r-r'$, puis on compare avec $OO'$.
+
+a) $r+r'=10$ et $12>10$ : les cercles sont disjoints extérieurement.
+
+b) $r-r'=4$ et $OO'=4$ : les cercles sont tangents intérieurement.
+
+c) $r+r'=9$ et $OO'=9$ : les cercles sont tangents extérieurement.
+
+d) $r-r'=3$, $r+r'=13$ et $3<6<13$ : les cercles sont sécants.
+
+e) $r-r'=7$ et $5<7$ : les cercles sont disjoints intérieurement.
+\end{corr}
+
+\begin{corr}{Trouver une distance ou un rayon}
+\begin{enumerate}
+\item Tangents extérieurement : $OO'=5+3=8$~cm. Tangents intérieurement : $OO'=5-3=2$~cm.
+
+Sécants : $2<OO'<8$ (en cm).
+\item $\begin{aligned}[t]
+5+r'=9&\eq r'=9-5\\
+&\eq r'=4
+\end{aligned}$ \quad Le rayon doit être 4~cm.
+\end{enumerate}
+\end{corr}
+
+\section{Existence d'un triangle}
+
+\begin{corr}[colle]{Le triangle existe-t-il ?}
+\begin{enumerate}
+\item \ldots{} si le plus grand est \textbf{strictement inférieur} à la somme des deux autres.
+\item a) $4+5=9$ et $7<9$ : oui.
+
+b) $6+4=10$ : non. Les trois points sont alignés, le triangle est \og aplati\fg.
+
+c) $5+6=11$ et $12>11$ : non.
+
+d) $3,5+5=8,5$ et $8<8,5$ : oui.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Encadrer un côté}
+\begin{enumerate}
+\item $BC<AB+AC$, donc $BC<11$. De plus $AB<AC+BC$, donc $7<4+BC$ et $BC>3$. Ainsi $3<BC<11$.
+\item $BC$ peut valoir 4, 5, 6, 7, 8, 9 ou 10~cm.
+\item $BC=4$~cm : le périmètre est $7+4+4=15$~cm. \quad $BC=7$~cm : le périmètre est $7+4+7=18$~cm.
+\end{enumerate}
+\end{corr}
+
+\section{Médiatrice et régionnement du plan}
+
+\begin{corr}[colle]{De quel côté ?}
+\begin{gauche}
+\textbf{1)} Si $MA=MB$, alors $M$ est sur $(\Delta)$.
+
+Si $MA<MB$, alors $M$ est dans le demi-plan de bord $(\Delta)$ contenant $A$.
+
+Si $MA>MB$, alors $M$ est dans le demi-plan de bord $(\Delta)$ contenant $B$.
+
+\textbf{2)} $MA<MB$ : $M$ est du côté de $A$.
+
+$NA=NB$ : $N$ est sur $(\Delta)$.
+
+$PA>PB$ : $P$ est du côté de $B$.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(0,0);\coordinate(B)at(6,0);\coordinate(M)at(2.25,3.307);\coordinate(N)at(3,4);\coordinate(P)at(5.25,2.905);
+\draw[thick](A)--(B);\draw[orangec,thick](3,-.8)--(3,4.8)node[right]{$(\Delta)$};\draw[grisc,thin](A)--(M)--(B)(A)--(P)--(B)(A)--(N)--(B);\dr{(3,0)}{0}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(M)}{M}{above left}\pg{(N)}{N}{above left}\pg{(P)}{P}{above right}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Trois forages}
+\begin{gauche}
+\textbf{1)} Voir la figure.
+
+\textbf{2)} Un habitant $M$ va en $A$ si $MA<MB$ et $MA<MC$. $M$ est donc du côté de $A$ par rapport à la médiatrice de $[AB]$, et du côté de $A$ par rapport à celle de $[AC]$. C'est la partie commune aux deux demi-plans, coloriée sur la figure.
+
+\textbf{3)} Si $MA=MB$ et $MA=MC$, $M$ est sur les deux médiatrices. La personne habite à leur point d'intersection $O$, centre du cercle circonscrit au triangle $ABC$.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.68]
+\coordinate(A)at(0,0);\coordinate(B)at(6,0);\coordinate(C)at(2,5.123);\coordinate(O)at(3,1.779);
+\fill[vertc!20](-1.5,-1.2)--(3,-1.2)--(O)--(-1.5,3.536)--cycle;
+\draw(A)--(B)--(C)--cycle;\draw[orangec,thick](3,-1.2)--(3,5.6);\draw[orangec,thick](-1.5,3.536)--(6.5,.4125);
+\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(O)}{O}{above right}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Distance d'un point à une droite}
+
+\begin{corr}[colle]{Définition et lecture}
+\begin{enumerate}
+\item \ldots{} où $H$ est le point d'intersection de $(d)$ et de la perpendiculaire à $(d)$ passant par $A$ (le projeté orthogonal de $A$ sur $(d)$).
+\item $(DA)\perp(AB)$ : la distance de $D$ à $(AB)$ est $DA=BC=5$~cm.
+
+$(BA)\perp(AD)$ : la distance de $B$ à $(AD)$ est $BA=8$~cm.
+
+$A$ est sur $(AB)$ : sa distance à $(AB)$ est 0.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Avec une aire}
+On note $H$ le pied de la hauteur issue de $A$ et $K$ celui de la hauteur issue de $B$. Les distances cherchées sont $AH$ et $BK$.
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \text{1)}\ \begin{aligned}[t]
+\f{BC\times AH}2=24&\eq 8\times AH=48\\
+&\eq AH=6
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \text{2)}\ \begin{aligned}[t]
+\f{AC\times BK}2=24&\eq 7,5\times BK=48\\
+&\eq BK=6,4
+\end{aligned}$\par}\medskip
+La distance de $A$ à $(BC)$ est 6~cm ; celle de $B$ à $(AC)$ est $6,4$~cm.
+\end{corr}
+
+\begin{corr}{Raccorder une maison}
+\begin{enumerate}
+\item Le plus court chemin de $M$ à $(d)$ est $[MH]$, où $H$ est le projeté orthogonal de $M$ sur $(d)$. On raccorde en $H$, avec $MH=120$~m.
+
+Le prix est $120\times2\,500=300\,000$~F.
+\item Non : pour tout point $N$ de $(d)$, $MN\geqslant MH$, donc $MN\geqslant120$~m. Or $115<120$.
+\end{enumerate}
+\end{corr}
+
+\section{Bissectrice}
+
+\begin{corr}[colle]{Reconnaître la bissectrice}
+\begin{enumerate}
+\item \ldots{} s'il est à égale distance des deux côtés de l'angle ; réciproquement, tout point de la bissectrice est à égale distance des deux côtés.
+\item $M$ est sur la bissectrice, donc il est à égale distance des côtés : $MK=MH=4$~cm.
+\item $N$ est à égale distance des côtés de l'angle, donc $N$ appartient à la bissectrice. Ainsi $\widehat{xON}=70^\circ\div2=35^\circ$.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Deux bissectrices dans un triangle}
+\begin{gauche}
+\textbf{1)} $I$ est sur la bissectrice de $\widehat{ABC}$, donc il est à égale distance de $(BC)$ et de $(AB)$ : $ID=IF$.
+
+$I$ est sur la bissectrice de $\widehat{ACB}$, donc il est à égale distance de $(BC)$ et de $(AC)$ : $ID=IE$.
+
+\textbf{2)} On en déduit $IE=IF$. $I$ est intérieur à l'angle $\widehat{BAC}$ et à égale distance de ses côtés, donc il appartient à sa bissectrice.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.78]
+\coordinate(B)at(0,0);\coordinate(C)at(6,0);\coordinate(A)at(2,4);\coordinate(I)at(2.392,1.478);
+\coordinate(D)at($(B)!(I)!(C)$);\coordinate(E)at($(A)!(I)!(C)$);\coordinate(F)at($(A)!(I)!(B)$);
+\draw[thick](A)--(B)--(C)--cycle;\draw[orangec,dashed](B)--(I)--(C);\draw[vertc,thick](I)--(D)(I)--(E)(I)--(F);\dr{(D)}{0}\dr{(E)}{135}\dr{(F)}{-116.6}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{above}\pg{(D)}{D}{below}\pg{(E)}{E}{above right}\pg{(F)}{F}{left}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Droite et cercle}
+
+\begin{corr}[colle]{Droite et cercle : le cours}
+\begin{center}\tb\begin{tabular}{|c|c|c|c|c|}\hline
+$r$ (cm) & $d$ (cm) & Comparaison & Points communs & Position de $(D)$\\\hline
+5 & 7 & $d>r$ & 0 & disjointe du cercle\\\hline
+4 & 4 & $d=r$ & 1 & tangente au cercle\\\hline
+6 & 2,5 & $d<r$ & 2 & sécante au cercle\\\hline
+\end{tabular}\end{center}
+\end{corr}
+
+\begin{corr}{Démontrer la position d'une droite}
+\begin{enumerate}
+\item La distance de $A$ à $(BC)$ est $AH=4$~cm.
+
+a) $4>3$ : $(BC)$ est disjointe du cercle. \quad b) $4=4$ : $(BC)$ est tangente au cercle. \quad c) $4<5$ : $(BC)$ est sécante au cercle.
+\item \raiso{$(GE)\perp(EF)$, donc la distance de $G$ à $(EF)$ est $GE$. Le cercle de centre $G$ passant par $E$ a pour rayon $GE$.}{si la distance du centre à une droite est égale au rayon, la droite est tangente au cercle.}{$(EF)$ est tangente à ce cercle, en $E$.}
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Construire des tangentes}
+\begin{gauche}[.54]
+\textbf{1) et 2)} On construit le milieu $I$ de $[OM]$. On trace le cercle de centre $I$ et de rayon $IO=3$~cm. Il coupe le cercle donné en $T$ et $T'$. Les tangentes sont $(MT)$ et $(MT')$.
+
+\textbf{3)} $(MT)$ est tangente au cercle en $T$, donc $(MT)\perp(OT)$. Le triangle $OTM$ est rectangle en $T$.
+\end{gauche}
+\begin{droite}[.43]
+\begin{tikzpicture}[scale=.68]
+\coordinate(O)at(0,0);\coordinate(M)at(6,0);\coordinate(T)at(65.376:2.5);\coordinate(S)at(-65.376:2.5);
+\draw[vertc,thick](O)circle(2.5);\draw[orangec,dashed](3,0)circle(3);\draw(O)--(M)(T)--(O)--(S);
+\draw[very thick]($(M)!1.3!(T)$)--($(M)!-.1!(T)$);\draw[very thick]($(M)!1.3!(S)$)--($(M)!-.1!(S)$);\dr{(T)}{-114.624}\dr{(S)}{24.624}
+\pg{(O)}{O}{left}\pg{(M)}{M}{right=6pt}\pg{(3,0)}{I}{below}\pg{(T)}{T}{above=2pt}\pg{(S)}{T'}{below=2pt}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Problème de synthèse}
+
+\begin{corr}[colle]{Deux émetteurs radio}
+\begin{enumerate}
+\item $7-5=2$, $7+5=12$ et $2<10<12$ : les deux cercles sont sécants. Il existe donc des lieux qui captent les deux émetteurs.
+\item La plus grande longueur est 10, et $8+3=11>10$ : le triangle existe.
+
+$VA=8>7$ : $V$ ne capte pas $A$. \quad $VB=3<5$ : $V$ capte $B$.
+
+$VB<VA$ : $V$ est du côté de $B$ par rapport à la médiatrice de $[AB]$.
+\item $6<7$ : la route est sécante au cercle de centre $A$. \quad $5=5$ : la route est tangente au cercle de centre $B$.
+
+Un seul point de la route capte $B$ : le projeté orthogonal de $B$ sur $(d)$. Tous les autres sont à plus de 5~km de $B$.
+\end{enumerate}
+\end{corr}
+
+\end{document}

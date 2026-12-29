@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 12 : Rotation et polygones réguliers}\\[4pt]
+{\LARGE\bfseries\color{vertc} Corrigé de la série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\section{Angle au centre et arc de cercle}
+
+\begin{corr}[colle]{Reconnaître angles et arcs}
+\begin{enumerate}
+\item $\widehat{EOF}$ et $\widehat{FOH}$ : leur sommet est le centre $O$. Les sommets de $\widehat{EGF}$ et de $\widehat{OEF}$ sont $G$ et $E$ : ce ne sont pas des angles au centre.
+\item $\widehat{EOF}$ intercepte l'arc $\arcc{EF}$ ; $\widehat{FOH}$ intercepte l'arc $\arcc{FH}$.
+\item $\f{80}{360}=\f29$ : l'arc représente $\f29$ du cercle.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Longueurs d'arcs}
+On utilise la formule $L=\f{\pi R\alpha}{180}$.
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \text{a)}\ \begin{aligned}[t]
+L&=\f{\pi\times6\times90}{180}\\
+&=3\pi
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \text{b)}\ \begin{aligned}[t]
+L&=\f{\pi\times10\times36}{180}\\
+&=2\pi
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \text{c)}\ \begin{aligned}[t]
+L&=\f{\pi\times9\times40}{180}\\
+&=2\pi
+\end{aligned}$\par}\medskip
+a) $L\approx9,42$~cm. \quad b) et c) $L\approx6,28$~cm.
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \text{2)}\ \begin{aligned}[t]
+\f{\pi\times12\times\alpha}{180}=3\pi&\eq 12\alpha=540\\
+&\eq \alpha=45
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \text{3)}\ \begin{aligned}[t]
+\f{\pi\times R\times120}{180}=4\pi&\eq 120R=720\\
+&\eq R=6
+\end{aligned}$\par}\medskip
+L'angle mesure $45^\circ$. Le rayon mesure 6~cm.
+\end{corr}
+
+\section{Rotation et propriétés}
+
+\begin{corr}[colle]{Construire l'image d'un triangle}
+\begin{gauche}[.57]
+\textbf{1)} $A$ est le centre : c'est sa propre image. On construit $B'$ tel que $AB'=5$~cm et $\widehat{BAB'}=90^\circ$, puis $C'$ tel que $AC'=3$~cm et $\widehat{CAC'}=90^\circ$, en tournant dans le sens contraire des aiguilles d'une montre.
+
+\textbf{2)} Une rotation conserve les distances : $AB'=AB=5$~cm, $AC'=AC=3$~cm et $B'C'=BC=4,5$~cm.
+\end{gauche}
+\begin{droite}[.4]
+\begin{tikzpicture}[scale=.68]
+\coordinate(A)at(0,0);\coordinate(B)at(5,0);\coordinate(C)at(1.375,2.666);\coordinate(P)at(0,5);\coordinate(Q)at(-2.666,1.375);
+\draw[thick](A)--(B)--(C)--cycle;\fill[vertc!15](A)--(P)--(Q)--cycle;\draw[im](A)--(P)--(Q)--cycle;\draw[thick](A)--(C);\dr{(A)}{0}\draw[rot](1.3,0)arc(0:90:1.3);
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(P)}{B'}{above}\pg{(Q)}{C'}{left}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Comparer des longueurs}
+\begin{enumerate}
+\item $OAB$ est équilatéral : $OA=OB$ et $\widehat{AOB}=60^\circ$, donc l'image de $A$ est $B$. De même, l'image de $C$ est $D$.
+\item \raiso{la rotation de centre $O$ et d'angle $60^\circ$ transforme $A$ en $B$ et $C$ en $D$.}{une rotation conserve les distances.}{$AC=BD$.}
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Restituer les propriétés}
+\begin{enumerate}
+\item \ldots{} \textbf{parallèles}.
+\item \ldots{} \textbf{perpendiculaires}.
+\item \ldots{} \textbf{perpendiculaires}.
+\item \ldots{} \textbf{parallèles} (ou confondues).
+\item \ldots{} \textbf{symétrie centrale} de centre $O$.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Alignement et droites perpendiculaires}
+\begin{enumerate}
+\item $A$, $M$ et $B$ sont alignés. Une rotation conserve l'alignement, donc $A'$, $M'$ et $B'$ sont alignés.
+\item $(A'B')$ est l'image de $(AB)$ par une rotation d'angle $90^\circ$. Une droite et son image par une telle rotation sont perpendiculaires, donc $(AB)\perp(A'B')$.
+\item $AM=8\div2=4$~cm et une rotation conserve les distances, donc $A'M'=AM=4$~cm.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Parallélisme et orthogonalité}
+\begin{enumerate}
+\item $(AB)\pa(DC)$. Les images de deux droites parallèles par une rotation sont parallèles, donc $(A'B')\pa(D'C')$.
+
+$(AB)\perp(BC)$. Les images de deux droites perpendiculaires par une rotation sont perpendiculaires, donc $(A'B')\perp(B'C')$.
+
+De même, les autres angles de $A'B'C'D'$ sont droits : c'est un rectangle.
+\item Par une rotation d'angle $180^\circ$, une droite et son image sont parallèles (ou confondues) : $(EF)\pa(AB)$. Or $(AB)\pa(DC)$. Deux droites parallèles à une même droite sont parallèles, donc $(EF)\pa(DC)$.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Tourner autour d'un sommet}
+\begin{gauche}
+\textbf{1)} $AB=AD$ et $\widehat{BAD}=90^\circ$ : l'image de $B$ est $D$.
+
+\textbf{2)} L'image de $(BC)$ passe par $D$, image de $B$. Par une rotation d'angle $90^\circ$, une droite et son image sont perpendiculaires. L'image est donc la perpendiculaire à $(BC)$ passant par $D$ : c'est $(DC)$.
+
+$E$ est sur $(BC)$, donc son image $F$ est sur $(DC)$ : $F$, $D$ et $C$ sont alignés.
+
+\textbf{3)} $[BE]$ a pour image $[DF]$ et une rotation conserve les distances, donc $DF=BE$.
+
+$AE=AF$ et $\widehat{EAF}=90^\circ$ : $AEF$ est rectangle et isocèle en $A$.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.92]
+\coordinate(A)at(0,0);\coordinate(B)at(3.5,0);\coordinate(C)at(3.5,3.5);\coordinate(D)at(0,3.5);\coordinate(E)at(3.5,1.4);\coordinate(F)at(-1.4,3.5);
+\fill[vertc!15](A)--(E)--(F)--cycle;\draw[thick](A)--(B)--(C)--(D)--cycle;\draw[im](A)--(E)--(F)--cycle;\draw[dashed](D)--(F);\mq{B}{E}{\|}\mq{D}{F}{\|}\dr{(A)}{21.8}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(E)}{E}{right}\pg{(F)}{F}{above}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Angles et aires dans un carré}
+\begin{gauche}
+\textbf{1)} $O$, $A$ et $M$ ont pour images $O$, $B$ et $N$ : l'image de $OAM$ est $OBN$.
+
+Une rotation conserve les angles et les aires, donc $\widehat{AOM}=\widehat{BON}$, et les deux triangles ont la même aire.
+
+\textbf{2)} L'aire de $OMBN$ est la somme des aires de $OMB$ et $OBN$, donc de $OMB$ et $OAM$. C'est l'aire de $OAB$.
+
+$OAB$ est le quart du carré : son aire est $64\div4=16$~cm$^2$.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.92]
+\coordinate(A)at(0,0);\coordinate(B)at(4,0);\coordinate(C)at(4,4);\coordinate(D)at(0,4);\coordinate(O)at(2,2);\coordinate(M)at(1.3,0);\coordinate(N)at(4,1.3);
+\fill[vertc!18](O)--(M)--(B)--(N)--cycle;\draw[thick](A)--(B)--(C)--(D)--cycle;\draw(A)--(O)--(B);\draw[im](M)--(O)--(N);\mq{A}{M}{\|}\mq{B}{N}{\|}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(O)}{O}{above}\pg{(M)}{M}{below}\pg{(N)}{N}{right}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Construire des polygones réguliers}
+
+\begin{corr}[colle]{Avec un rapporteur et un compas}
+\begin{gauche}
+\textbf{1)} L'angle au centre mesure $360^\circ\div9=40^\circ$. On trace le cercle, on place $A$, puis $B$ sur le cercle tel que $\widehat{AOB}=40^\circ$ (rapporteur). On reporte la longueur $AB$ au compas sur le cercle pour obtenir les autres sommets.
+
+\textbf{2)} $OA=OB$ : le triangle $OAB$ est isocèle en $O$.
+
+$\begin{aligned}[t]
+\widehat{OAB}&=(180^\circ-40^\circ)\div2\\
+&=70^\circ
+\end{aligned}$
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.82]
+\coordinate(O)at(0,0);\draw[grisc](O)circle(2.4);\draw[im](0:2.4)\foreach\k in{1,...,8}{--(40*\k:2.4)}--cycle;\draw(0:2.4)--(O)--(40:2.4);\draw[orangec,thick](0:.7)arc(0:40:.7);\node[orangec]at(20:1.15){\small$40^\circ$};
+\foreach\k in{2,...,8}{\fill(40*\k:2.4)circle(1.6pt);}
+\pg{(O)}{O}{left}\pg{(0:2.4)}{A}{right}\pg{(40:2.4)}{B}{right}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Avec des rotations}
+\begin{gauche}
+\textbf{1)} 12 côtés : $360^\circ\div12=30^\circ$. \quad 5 côtés : $360^\circ\div5=72^\circ$.
+
+\textbf{2)} $360\div24=15$ : le polygone a 15 côtés.
+
+\textbf{3)} L'angle est $360^\circ\div6=60^\circ$. On construit $B$, image de $A$ par la rotation de centre $O$ et d'angle $60^\circ$, puis $C$, image de $B$, et ainsi de suite jusqu'à $F$.
+
+$OA=OB$ et $\widehat{AOB}=60^\circ$ : $OAB$ est équilatéral, donc $AB=3$~cm.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.78]
+\coordinate(O)at(0,0);\foreach\n/\a in{A/0,B/60,C/120,D/180,E/240,F/300}{\coordinate(\n)at(\a:2.2);\node at(\a:2.6){$\n$};\draw[grisc!60](O)--(\a:2.2);}
+\draw[im](A)--(B)--(C)--(D)--(E)--(F)--cycle;\draw[rot](0:1)arc(0:60:1);\node[orangec]at(30:1.45){\small$60^\circ$};\pg{(O)}{O}{below left}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Cercles et symétries}
+
+\begin{corr}[colle]{Cercle inscrit et cercle circonscrit}
+\begin{gauche}
+\textbf{1)} Le cercle circonscrit a pour centre $O$ et passe par \textbf{tous les sommets}. Le cercle inscrit a pour centre $O$ et est tangent \textbf{à tous les côtés, en leurs milieux}.
+
+\textbf{2)} $OA=OB$ et $\widehat{AOB}=60^\circ$ : $OAB$ est équilatéral. Le rayon est $OA=AB=4$~cm.
+
+\textbf{3)} $OA=OB$ et $HA=HB$ : $(OH)$ est la médiatrice de $[AB]$, donc $(OH)\perp(AB)$. $OHA$ est rectangle en $H$ et $AH=2$~cm.
+
+$\begin{aligned}[t]
+OH^2&=OA^2-AH^2\\
+&=16-4\\
+&=12
+\end{aligned}$
+
+$9<12<16$, donc $3<OH<4$ (en cm).
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=1]
+\coordinate(O)at(0,0);\foreach\n/\a in{A/240,B/300,C/0,D/60,E/120,F/180}{\coordinate(\n)at(\a:2.1);\node at(\a:2.4){$\n$};}
+\coordinate(H)at($(A)!.5!(B)$);\draw[orangec,thick](O)circle(2.1);\draw[vertc,thick](O)circle(1.8187);\draw[very thick](A)--(B)--(C)--(D)--(E)--(F)--cycle;\draw(A)--(O)--(H);\dr{(H)}{0}
+\pg{(O)}{O}{above}\pg{(H)}{H}{below}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Éléments de symétrie}
+\begin{enumerate}
+\item On obtient :
+\begin{center}\tb\begin{tabular}{|l|c|c|c|c|c|}\hline
+Nombre de côtés & 3 & 4 & 5 & 6 & 10\\\hline
+Nombre d'axes de symétrie & 3 & 4 & 5 & 6 & 10\\\hline
+Centre de symétrie & non & oui & non & oui & oui\\\hline
+\end{tabular}\end{center}
+\item Chaque axe passe par un sommet, par le centre $O$ et par le milieu du côté opposé.
+\begin{center}\begin{tikzpicture}[scale=.75]
+\foreach\k in{0,...,4}{\draw[orangec,dashed,thick]({90+72*\k}:2.4)--({270+72*\k}:2.2);}
+\draw[im](90:2)--(162:2)--(234:2)--(306:2)--(18:2)--cycle;\pg{(0,0)}{O}{right=5pt}
+\end{tikzpicture}\end{center}
+\end{enumerate}
+\end{corr}
+
+\section{Problème de synthèse}
+
+\begin{corr}[colle]{Le rond-point}
+\begin{enumerate}
+\item $\widehat{AOB}=360^\circ\div8=45^\circ$. C'est la rotation de centre $O$ et d'angle $45^\circ$.
+\item On trace un cercle de rayon $10\div4=2,5$~cm et on place les sommets tous les $45^\circ$.
+\item $\begin{aligned}[t]
+L&=\f{\pi\times10\times45}{180}\\
+&=2,5\pi
+\end{aligned}$ \quad L'arc mesure environ $2,5\times3,14=7,85$~m.
+
+Le cercle mesure $8\times7,85=62,8$~m. Le câble coûte $62,8\times1\,000=62\,800$~F.
+\item L'octogone régulier a 8 axes de symétrie. 8 est pair, donc $O$ est centre de symétrie.
+\item C'est le cercle inscrit : son centre est $O$ et il touche chaque côté en son milieu.
+\end{enumerate}
+\end{corr}
+
+\end{document}

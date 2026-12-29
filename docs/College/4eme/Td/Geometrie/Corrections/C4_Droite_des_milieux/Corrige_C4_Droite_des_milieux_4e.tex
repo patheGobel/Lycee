@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 4 : Droites des milieux}\\[4pt]
+{\LARGE\bfseries\color{vertc} Corrigé de la série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\section{Connaître les théorèmes}
+
+\begin{corr}[colle]{Compléter les énoncés}
+\begin{enumerate}
+\item \ldots{} est \textbf{parallèle} au troisième côté.
+\item \ldots{} mesure \textbf{la moitié} du troisième côté.
+\item \ldots{} coupe le troisième côté en \textbf{son milieu}.
+\item \ldots{} \textbf{deux segments consécutifs de même longueur}.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Associer une figure et un théorème}
+\textbf{Figure 1 :} $I$ et $J$ sont les milieux de deux côtés du triangle $ABC$. Les théorèmes 1 et 2 donnent $(IJ)\pa(BC)$ et $IJ=\f12BC$.
+
+\textbf{Figure 2 :} $M$ est le milieu de $[EF]$ et $(MN)\pa(FG)$. Le théorème 3 permet de conclure : $N$ est le milieu de $[EG]$.
+
+\textbf{Figure 3 :} trois droites parallèles découpent $PQ=QR$. Le théorème 4 permet de conclure : $P'Q'=Q'R'$.
+\end{corr}
+
+\section{Démontrer que des droites sont parallèles}
+
+\begin{corr}[colle]{Les trois milieux}
+\begin{gauche}
+\textbf{1)} \raiso{$I$ est le milieu de $[AB]$ et $J$ est le milieu de $[AC]$.}{dans un triangle, la droite qui passe par les milieux de deux côtés est parallèle au troisième côté.}{$(IJ)\pa(BC)$.}
+
+De même, $J$ et $K$ sont les milieux de $[AC]$ et $[BC]$, donc $(JK)\pa(AB)$.
+
+\textbf{2)} $(IJ)\pa(BK)$ et $(JK)\pa(IB)$. $IJKB$ a ses côtés opposés parallèles : c'est un parallélogramme.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.9]
+\coordinate(B)at(0,0);\coordinate(C)at(5,0);\coordinate(A)at(1.5,3.2);\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(A)!.5!(C)$);\coordinate(K)at($(B)!.5!(C)$);
+\fill[vertc!15](I)--(J)--(K)--(B)--cycle;\draw[thick](A)--(B)--(C)--cycle;\draw[im](I)--(J)--(K);\mq{A}{I}{|}\mq{I}{B}{|}\mq{A}{J}{\|}\mq{J}{C}{\|}\mq{B}{K}{\times}\mq{K}{C}{\times}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{left}\pg{(J)}{J}{right}\pg{(K)}{K}{below}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Dans un quadrilatère quelconque}
+\begin{gauche}
+\textbf{1)} Dans le triangle $ABC$, $I$ et $J$ sont les milieux de $[AB]$ et $[BC]$, donc $(IJ)\pa(AC)$ et $IJ=\f12AC$.
+
+Dans le triangle $ADC$, $L$ et $K$ sont les milieux de $[AD]$ et $[DC]$, donc $(LK)\pa(AC)$ et $LK=\f12AC$.
+
+\textbf{2)} $IJ=LK$ et $(IJ)\pa(LK)$, car elles sont parallèles à $(AC)$. $IJKL$ a deux côtés opposés parallèles et de même longueur : c'est un parallélogramme.
+
+\textbf{3)} $IJ=LK=9\div2=4,5$~cm. De même, dans les triangles $BCD$ et $BAD$ : $JK=IL=7\div2=3,5$~cm.
+
+Le périmètre est $2\times(4,5+3,5)=16$~cm.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.85]
+\coordinate(A)at(0,0);\coordinate(B)at(4.8,-.6);\coordinate(C)at(5.2,2.8);\coordinate(D)at(1.2,3.8);
+\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(B)!.5!(C)$);\coordinate(K)at($(C)!.5!(D)$);\coordinate(L)at($(D)!.5!(A)$);
+\fill[vertc!15](I)--(J)--(K)--(L)--cycle;\draw[thick](A)--(B)--(C)--(D)--cycle;\draw[im](I)--(J)--(K)--(L)--cycle;\draw[orangec,dashed](A)--(C);
+\pg{(A)}{A}{left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above}\pg{(I)}{I}{below}\pg{(J)}{J}{right}\pg{(K)}{K}{above}\pg{(L)}{L}{left}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Calculer des longueurs}
+
+\begin{corr}[colle]{Le triangle des milieux}
+Dans un triangle, le segment qui joint les milieux de deux côtés mesure la moitié du troisième côté.
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \text{1)}\ \begin{aligned}[t]
+IJ&=\f12BC\\
+&=5\text{ cm}
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+JK&=\f12AB\\
+&=3,5\text{ cm}
+\end{aligned}$\hspace{2.6em}
+$\displaystyle \begin{aligned}[t]
+IK&=\f12AC\\
+&=4,5\text{ cm}
+\end{aligned}$\par}\medskip
+2) Le périmètre de $ABC$ est $7+9+10=26$~cm et celui de $IJK$ est $5+3,5+4,5=13$~cm. Le périmètre de $IJK$ est la moitié de celui de $ABC$.
+\end{corr}
+
+\begin{corr}{Avec une équation}
+D'après le théorème 2, $BC=2\times IJ$.
+\par{\centering\lineskip=9pt\lineskiplimit=9pt
+$\displaystyle \begin{aligned}[t]
+2x+6=2(2x-1)&\eq 2x+6=4x-2\\
+&\eq 6+2=4x-2x\\
+&\eq 8=2x\\
+&\eq x=4
+\end{aligned}$\par}\medskip
+Donc $BC=2\times4+6=14$~cm et $IJ=2\times4-1=7$~cm. On vérifie : $14=2\times7$.
+\end{corr}
+
+\begin{corr}{Dans un cercle}
+\begin{gauche}
+\textbf{1)} \raiso{dans le triangle $ABC$, $O$ est le milieu du diamètre $[AB]$ et $I$ est le milieu de $[AC]$.}{la droite qui passe par les milieux de deux côtés d'un triangle est parallèle au troisième côté.}{$(OI)\pa(BC)$.}
+
+\textbf{2)} $OI=\f12BC=\f12\times6=3$~cm.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.85]
+\coordinate(O)at(0,0);\coordinate(A)at(-2,0);\coordinate(B)at(2,0);\coordinate(C)at(70:2);\coordinate(I)at($(A)!.5!(C)$);
+\draw(O)circle(2);\draw[thick](A)--(B)--(C)--cycle;\draw[im](O)--(I);\mq{A}{I}{|}\mq{I}{C}{|}\mq{A}{O}{\|}\mq{O}{B}{\|}
+\pg{(A)}{A}{left}\pg{(B)}{B}{right}\pg{(C)}{C}{above}\pg{(O)}{O}{below}\pg{(I)}{I}{above left}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Démontrer qu'un point est un milieu}
+
+\begin{corr}[colle]{Une parallèle par un milieu}
+\begin{enumerate}
+\item \raiso{dans le triangle $ABC$, $I$ est le milieu de $[AB]$ et $(IJ)\pa(BC)$.}{la droite qui passe par le milieu d'un côté d'un triangle et qui est parallèle à un deuxième côté coupe le troisième côté en son milieu.}{$J$ est le milieu de $[AC]$.}
+\item $AJ=11\div2=5,5$~cm.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Dans un parallélogramme}
+\begin{gauche}
+\raiso{$O$ est le centre du parallélogramme, donc $O$ est le milieu de $[AC]$. Dans le triangle $ABC$, la droite $(OM)$ passe par $O$ et est parallèle à $(AB)$.}{la droite qui passe par le milieu d'un côté d'un triangle et qui est parallèle à un deuxième côté coupe le troisième côté en son milieu.}{$M$ est le milieu de $[BC]$.}
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.85]
+\coordinate(A)at(0,0);\coordinate(B)at(4,0);\coordinate(C)at(5.2,2.4);\coordinate(D)at(1.2,2.4);\coordinate(O)at(2.6,1.2);\coordinate(M)at(4.6,1.2);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw(A)--(C)(B)--(D);\draw[im](O)--(M);\mq{A}{O}{|}\mq{O}{C}{|}
+\pg{(A)}{A}{left}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(O)}{O}{above}\pg{(M)}{M}{right}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\begin{corr}{Un côté partagé en trois}
+\begin{gauche}
+\textbf{1)} Dans le triangle $AMK$, $I$ est le milieu de $[AM]$ et $(IJ)\pa(MK)$. D'après le théorème 3, $J$ est le milieu de $[AK]$.
+
+\textbf{2)} Dans le triangle $BCJ$, $M$ est le milieu de $[BC]$ et $(MK)\pa(BJ)$. D'après le théorème 3, $K$ est le milieu de $[JC]$.
+
+\textbf{3)} $AJ=JK$ et $JK=KC$, donc $AC=3\times AJ$ et $AJ=12\div3=4$~cm.
+\end{gauche}
+\begin{droite}
+\begin{tikzpicture}[scale=.9]
+\coordinate(B)at(0,0);\coordinate(C)at(5,0);\coordinate(A)at(1.4,3.6);\coordinate(M)at(2.5,0);\coordinate(I)at($(A)!.5!(M)$);\coordinate(J)at($(A)!.33333!(C)$);\coordinate(K)at($(A)!.66667!(C)$);
+\draw[thick](A)--(B)--(C)--cycle;\draw(A)--(M);\draw[im](B)--(J);\draw[im,orangec](M)--(K);\mq{B}{M}{\times}\mq{M}{C}{\times}\mq{A}{I}{|}\mq{I}{M}{|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(M)}{M}{below}\pg{(I)}{I}{above left}\pg{(J)}{J}{right}\pg{(K)}{K}{right}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Parallèles et segments de même longueur}
+
+\begin{corr}[colle]{Les barreaux de l'échelle}
+\begin{enumerate}
+\item Les droites $(AA')$, $(BB')$ et $(CC')$ sont parallèles et $AB=BC$. D'après le théorème 4, $A'B'=B'C'$.
+
+Les droites $(BB')$, $(CC')$ et $(DD')$ sont parallèles et $BC=CD$. D'après le théorème 4, $B'C'=C'D'$.
+
+Donc $A'B'=B'C'=C'D'$.
+\item $A'D'=3\times A'B'=3\times4=12$~cm.
+\end{enumerate}
+\end{corr}
+
+\begin{corr}{Partager un segment}
+\begin{gauche}[.52]
+On trace une demi-droite $[Ax)$. Au compas, on y reporte 5 fois la même longueur : on obtient $C_1$, $C_2$, $C_3$, $C_4$ et $C_5$.
+
+On trace $(C_5B)$, puis ses parallèles passant par $C_4$, $C_3$, $C_2$ et $C_1$. Elles coupent $[AB]$ en quatre points.
+
+Ces droites, avec la parallèle passant par $A$, sont parallèles et découpent des segments de même longueur sur $[Ax)$. D'après le théorème 4, elles font de même sur $[AB]$.
+
+Chaque segment mesure $7\div5=1,4$~cm.
+\end{gauche}
+\begin{droite}[.45]
+\begin{tikzpicture}[scale=.92]
+\coordinate(A)at(0,0);\coordinate(B)at(7,0);\draw[thick](A)--(B);\draw(A)--(30:6.2)node[right]{$x$};
+\foreach\k in{1,...,5}{\draw[orangec](30:1.1*\k)--(1.4*\k,0);\fill(30:1.1*\k)circle(1.5pt);\fill[vertc](1.4*\k,0)circle(2pt);\node[above left=-2pt]at(30:1.1*\k){\small$C_\k$};}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}
+\end{tikzpicture}
+\end{droite}
+\end{corr}
+
+\section{Problème de synthèse}
+
+\begin{corr}[colle]{Le champ de mil}
+\begin{enumerate}
+\item $I$ et $J$ sont les milieux de $[AB]$ et $[AC]$. D'après les théorèmes 1 et 2, $(IJ)\pa(BC)$ et $IJ=\f12BC=50$~m.
+\item Dans le triangle $ABC$, $J$ est le milieu de $[AC]$ et $(JK)\pa(AB)$. D'après le théorème 3, $K$ est le milieu de $[BC]$. $J$ et $K$ sont des milieux, donc $JK=\f12AB=40$~m.
+\item $BK=100\div2=50$~m et $IB=80\div2=40$~m. Le périmètre de $IJKB$ est $50+40+50+40=180$~m.
+
+$180\times1\,200=216\,000$ : la dépense est 216\,000~F.
+\end{enumerate}
+\end{corr}
+
+\end{document}
