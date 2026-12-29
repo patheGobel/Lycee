@@ -1,0 +1,930 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C2 : Introduction à la géométrie}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \px{x}{y}{nom}{position} : point marqué par une croix
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.09,#2-.09)--(#1+.09,#2+.09) (#1-.09,#2+.09)--(#1+.09,#2-.09);\node[#4,inner sep=6pt] at (#1,#2){$#3$};}
+\tikzset{seg/.style={thick,orangec},tick/.style={bleu,thick},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,0) circle(.09);}}}}
+\newcommand{\pave}[4]{% x y largeur hauteur
+\begin{scope}[shift={(#1,#2)}]\fill[vert!15] (0,0) rectangle (#3,#4);\fill[vert!28] (0,#4)--(.7,#4+.5)--(#3+.7,#4+.5)--(#3,#4)--cycle;
+\fill[vert!42] (#3,0)--(#3+.7,.5)--(#3+.7,#4+.5)--(#3,#4)--cycle;
+\draw[thick] (0,0) rectangle (#3,#4) (0,#4)--(.7,#4+.5)--(#3+.7,#4+.5)--(#3,#4) (#3,0)--(#3+.7,.5)--(#3+.7,#4+.5);
+\draw[dashed] (0,0)--(.7,.5)--(#3+.7,.5) (.7,.5)--(.7,#4+.5);\end{scope}}
+\newcommand{\cylindre}[2]{\begin{scope}[shift={(#1,#2)}]\fill[orangec!18] (-.7,0)--(-.7,1.7)--(.7,1.7)--(.7,0) arc(0:-180:.7 and .22)--cycle;
+\draw[thick] (-.7,1.7)--(-.7,0) arc(180:360:.7 and .22)--(.7,1.7);\draw[dashed] (-.7,0) arc(180:0:.7 and .22);
+\draw[thick,fill=orangec!32] (0,1.7) ellipse(.7 and .22);\end{scope}}
+\newcommand{\boule}[3]{\begin{scope}[shift={(#1,#2)}]\shade[ball color=bleu!25] (0,0) circle(#3);\draw[thick] (0,0) circle(#3);
+\draw[thick] (-#3,0) arc(180:360:#3 and .28*#3);\draw[dashed] (-#3,0) arc(180:0:#3 and .28*#3);\end{scope}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités géométriques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 15 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C2 : INTRODUCTION À LA GÉOMÉTRIE}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}[itemsep=0pt]
+\item reconnaître un parallélépipède rectangle, un cube, un cylindre, une sphère ; décrire une sphère par son centre et son rayon, ou son diamètre ;
+\item reconnaître, nommer, noter et tracer : point, droite, demi-droite, segment, ligne polygonale, polygone ;
+\item reconnaître sur une droite des demi-droites opposées ;
+\item vérifier que des points sont alignés, que des droites sont sécantes ; marquer des points alignés ou non alignés ;
+\item utiliser la règle graduée pour mesurer un segment ou tracer un segment de longueur donnée ;
+\item utiliser le compas pour comparer des longueurs ; coder des segments de même longueur ;
+\item reconnaître, marquer et justifier le milieu d'un segment ;
+\item mesurer et calculer le périmètre d'un polygone ;
+\item restituer et utiliser les propriétés de l'inégalité triangulaire.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Matériel :} règle graduée, compas, crayon bien taillé, gomme ; quelques objets (boîte, dé, boîte de conserve, ballon).
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11.4cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Partie}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+I&Reconnaître des solides ; la sphère&2 h\\\hline
+II&Point, droite, demi-droite, segment&3 h\\\hline
+III&Points alignés, droites sécantes&2 h\\\hline
+IV&Ligne polygonale et polygone&1 h 30\\\hline
+V&Longueur d'un segment : règle graduée, compas, codage&2 h\\\hline
+VI&Milieu d'un segment&1 h 30\\\hline
+VII&Périmètre d'un polygone&1 h\\\hline
+VIII&Inégalité triangulaire&1 h\\\hline
+&Exercices d'entraînement&1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{9cm}
+\section{Des solides autour de nous}
+
+\begin{activite}{trier des objets}
+Voici une boîte de craies, un dé, une boîte de conserve et un ballon :
+\begin{center}
+\begin{tikzpicture}
+\pave{0}{0}{2.6}{1.2}\pave{4.6}{0}{1.4}{1.4}\cylindre{9}{.1}\boule{12.3}{.95}{.95}
+\node at (1.6,-.6){objet 1};\node at (5.6,-.6){objet 2};\node at (9,-.6){objet 3};\node at (12.3,-.6){objet 4};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Quels objets ont seulement des faces plates ? Quelle est la forme de leurs faces ?
+\item Quels objets peuvent rouler ?
+\item Quel objet n'a aucune face plate ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Les objets 1 et 2. Les faces de l'objet 1 sont des rectangles ; celles de l'objet 2 sont des carrés.
+\item Les objets 3 et 4 peuvent rouler.
+\item L'objet 4, le ballon.
+\end{enumerate}
+\end{correction}
+
+\needspace{6cm}
+\begin{retenir}[Reconnaître un solide]
+\begin{center}
+\begin{tabular}{|>{\raggedright\arraybackslash}m{4.6cm}|>{\raggedright\arraybackslash}m{6.2cm}|>{\raggedright\arraybackslash}m{3.8cm}|}
+\hline\rowcolor{vert!20}\centering\arraybackslash\textbf{Solide}&\centering\arraybackslash\textbf{Description}&\centering\arraybackslash\textbf{Exemples}\\\hline
+\textbf{Parallélépipède rectangle} (ou pavé droit)&6 faces rectangulaires, 12 arêtes, 8 sommets&une brique, une armoire\\\hline
+\textbf{Cube}&6 faces carrées de mêmes dimensions, 12 arêtes de même longueur, 8 sommets&un dé\\\hline
+\textbf{Cylindre}&2 bases en forme de disque et une surface courbe&une boîte de conserve\\\hline
+\textbf{Sphère}&aucune face plate ; la même forme de tous les côtés&la surface d'un ballon\\\hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+\needspace{6.5cm}
+\begin{definition}[La sphère]
+\begin{minipage}{.6\linewidth}
+La \textbf{sphère} de centre $O$ et de rayon $r$ est formée de \textbf{tous les points} de l'espace situés à la distance $r$ du point $O$.
+\begin{itemize}
+\item $O$ est le \textbf{centre} de la sphère.
+\item La distance $OA$ est le \textbf{rayon}.
+\item La distance $BC$ est le \textbf{diamètre} : $B$ et $C$ sont sur la sphère et $O$ est entre $B$ et $C$ sur le segment $[BC]$.
+\end{itemize}
+\[\boxed{\text{diamètre}=2\times\text{rayon}}\qquad\boxed{\text{rayon}=\text{diamètre}\div2}\]
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick,fill=bleu!6] (0,0) circle(1.9);\draw (-1.9,0) arc(180:360:1.9 and .5);\draw[dashed] (-1.9,0) arc(180:0:1.9 and .5);
+\draw[orangec,very thick] (0,0)--(60:1.9) node[midway,left]{$r$};
+\draw[vert,very thick] (-1.9,0)--(1.9,0);
+\fill (0,0) circle(1.6pt) node[below]{$O$};\fill (60:1.9) circle(1.6pt) node[above right]{$A$};
+\fill (-1.9,0) circle(1.6pt) node[left]{$B$};\fill (1.9,0) circle(1.6pt) node[right]{$C$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{exemple}
+« La sphère de centre $O$ et de rayon 5 cm » et « la sphère de centre $O$ et de diamètre 10 cm » désignent la même sphère.
+\end{exemple}
+
+\begin{application}
+\begin{enumerate}
+\item À quel solide ressemble chaque objet : une brique, un dé, un tuyau coupé droit et bouché aux deux bouts, une bille ?
+\item Une sphère a pour rayon 4 cm. Quel est son diamètre ? Une autre a pour diamètre 15 cm. Quel est son rayon ?
+\item On considère la sphère de centre $O$ et de rayon 4 cm. On sait que $OA=4$ cm et $OB=3$ cm. Les points $A$ et $B$ sont-ils sur cette sphère ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Brique : parallélépipède rectangle ; \ dé : cube ; \ tuyau : cylindre ; \ bille : sphère.
+\item $2\times4=8$ : le diamètre est \textbf{8 cm}. \quad $15\div2=7,5$ : le rayon est \textbf{7,5 cm}.
+\item $OA=4$ cm, donc $A$ \textbf{est} sur la sphère. $OB=3$ cm est différent de 4 cm, donc $B$ \textbf{n'est pas} sur la sphère (il est à l'intérieur).
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Point, droite, demi-droite, segment}
+
+\begin{activite}{prolonger ou s'arrêter}
+\begin{enumerate}
+\item Marque deux points $A$ et $B$ sur ton cahier, puis trace le trait qui va de $A$ à $B$ et qui s'arrête en $A$ et en $B$.
+\item Prolonge ce trait au-delà de $B$. Peut-on continuer aussi loin que l'on veut ?
+\item Prolonge aussi au-delà de $A$. Peut-on tracer une autre ligne droite qui passe par $A$ et par $B$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On obtient un trait limité des deux côtés : c'est un \textbf{segment}.
+\item Oui, si la feuille était assez grande. La ligne est limitée seulement en $A$ : c'est une \textbf{demi-droite}.
+\item La ligne n'est plus limitée : c'est une \textbf{droite}. Il n'y en a pas d'autre qui passe par $A$ et par $B$.
+\end{enumerate}
+\end{correction}
+
+\needspace{11cm}
+\begin{definition}[Vocabulaire et notations]
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|m{2.1cm}|C{4.9cm}|m{5.1cm}|C{2.4cm}|}
+\hline\rowcolor{vert!20}\centering\arraybackslash\textbf{Nom}&\textbf{Figure}&\centering\arraybackslash\textbf{Description}&\textbf{Notation}\\\hline
+\textbf{Point}&\rule{0pt}{.9cm}\begin{tikzpicture}\px{0}{0}{A}{right}\end{tikzpicture}&Il est marqué par une croix et nommé par une lettre majuscule.&$A$\\\hline
+\textbf{Droite}&\rule{0pt}{1cm}\begin{tikzpicture}[scale=.85]\draw[seg] (-.7,0)--(3.8,0);\px{.6}{0}{A}{above}\px{2.4}{0}{B}{above}\node[below] at (-.6,0){$x$};\node[below] at (3.7,0){$y$};\end{tikzpicture}&Elle n'est limitée d'aucun côté.&$(AB)$ ou $(xy)$\\\hline
+\textbf{Droite}&\rule{0pt}{.9cm}\begin{tikzpicture}[scale=.85]\draw[seg] (-.7,0)--(3.8,.3);\node[above] at (3.5,.3){$(D)$};\end{tikzpicture}&On peut la nommer par une seule lettre.&$(D)$ ou $(d)$\\\hline
+\textbf{Demi-droite}&\rule{0pt}{1cm}\begin{tikzpicture}[scale=.85]\draw[seg] (0,0)--(3.8,0);\px{0}{0}{A}{above}\px{2}{0}{B}{above}\node[below] at (3.7,0){$x$};\end{tikzpicture}&Elle est limitée d'un seul côté par le point $A$, son \textbf{origine}.&$[AB)$ ou $[Ax)$\\\hline
+\textbf{Segment}&\rule{0pt}{1cm}\begin{tikzpicture}[scale=.85]\draw[seg] (0,0)--(3,0);\px{0}{0}{A}{above}\px{3}{0}{B}{above}\end{tikzpicture}&Il est limité par les points $A$ et $B$, ses \textbf{extrémités}.&$[AB]$\\\hline
+\end{tabular}
+\end{center}
+\end{definition}
+
+\begin{retenir}[Propriété]
+Par deux points distincts passe \textbf{une seule} droite.
+\end{retenir}
+
+\begin{remarque}[Pour ne pas se tromper de notation]
+\begin{itemize}
+\item Le \textbf{crochet} veut dire « on s'arrête ici ». La \textbf{parenthèse} veut dire « on continue ».
+\item $[AB)$ et $[BA)$ sont deux demi-droites différentes : l'origine est toujours la première lettre.
+\item $(AB)$ et $(BA)$ désignent la même droite ; $[AB]$ et $[BA]$ désignent le même segment.
+\end{itemize}
+\end{remarque}
+
+\needspace{4.5cm}
+\begin{definition}[Demi-droites opposées]
+Deux demi-droites sont \textbf{opposées} quand elles ont la \textbf{même origine} et qu'elles forment ensemble une \textbf{droite}.
+\begin{center}
+\begin{tikzpicture}
+\draw[thick,vert] (0,0)--(-4,0);\draw[thick,orangec] (0,0)--(4,0);
+\px{0}{0}{O}{above}\node[below] at (-3.8,0){$x$};\node[below] at (3.8,0){$y$};
+\end{tikzpicture}
+\end{center}
+$[Ox)$ et $[Oy)$ sont deux demi-droites opposées.
+\end{definition}
+
+\needspace{6cm}
+\begin{application}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (-1.5,0)--(8.5,0);
+\px{0}{0}{A}{above}\px{3}{0}{B}{above}\px{6.5}{0}{C}{above}
+\node[below] at (-1.3,0){$x$};\node[below] at (8.3,0){$y$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Donne trois noms différents de la droite tracée.
+\item Nomme tous les segments de la figure dont les extrémités sont $A$, $B$ ou $C$.
+\item Nomme les deux demi-droites opposées d'origine $B$.
+\item Complète par $\in$ ou $\notin$ : \quad $A\ldots[BC]$ ; \quad $B\ldots[AC]$ ; \quad $C\ldots[AB)$ ; \quad $A\ldots(BC)$.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Par exemple : $(xy)$, $(AB)$ et $(BC)$. On peut aussi écrire $(AC)$.
+\item $[AB]$, $[BC]$ et $[AC]$.
+\item $[Bx)$ et $[By)$. On peut aussi écrire $[BA)$ et $[BC)$.
+\item $A\repr{\notin}[BC]$ ; \quad $B\repr{\in}[AC]$ ; \quad $C\repr{\in}[AB)$ ; \quad $A\repr{\in}(BC)$.
+\end{enumerate}
+\end{correction}
+
+\begin{application}
+Marque trois points $E$, $F$ et $G$ comme sur la figure. Trace le segment $[EF]$, la droite $(FG)$ et la demi-droite $[GE)$.
+\begin{center}
+\begin{tikzpicture}
+\px{0}{0}{E}{below left}\px{4}{.6}{F}{below right}\px{1.8}{2}{G}{above}
+\end{tikzpicture}
+\end{center}
+\end{application}
+
+\needspace{5cm}
+\begin{correction}
+\begin{minipage}{.5\linewidth}
+\begin{itemize}
+\item $[EF]$ s'arrête en $E$ et en $F$.
+\item $(FG)$ dépasse des deux côtés.
+\item $[GE)$ part de $G$, passe par $E$ et continue.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\draw[seg] (0,0)--(4,.6);
+\draw[thick,vert] ($(4,.6)!-.25!(1.8,2)$)--($(4,.6)!1.5!(1.8,2)$);
+\draw[thick,bleu] (1.8,2)--($(1.8,2)!1.4!(0,0)$);
+\px{0}{0}{E}{left}\px{4}{.6}{F}{below}\px{1.8}{2}{G}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Points alignés et droites sécantes}
+
+\begin{activite}{avec la règle}
+\begin{center}
+\begin{tikzpicture}
+\px{0}{0}{A}{above left}\px{2}{.8}{B}{above left}\px{5}{2}{C}{above left}\px{3.5}{.4}{D}{below right}
+\begin{scope}[xshift=8cm]
+\draw[thick] (0,2)--(3,1.4) node[right]{$(d)$};\draw[thick] (0,0)--(3,.6) node[right]{$(d')$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Place ta règle sur les points $A$ et $B$. Le point $C$ est-il sur la droite $(AB)$ ? Et le point $D$ ?
+\item Prolonge les droites $(d)$ et $(d')$ avec la règle. Que se passe-t-il ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Le point $C$ est sur la droite $(AB)$. Le point $D$ n'est pas sur la droite $(AB)$.
+\item Les droites $(d)$ et $(d')$ se rencontrent en un point, à droite de la figure.
+\end{enumerate}
+\end{correction}
+
+\needspace{5.5cm}
+\begin{definition}[Points alignés]
+Des points sont \textbf{alignés} quand ils sont sur une \textbf{même droite}.
+\begin{center}
+\begin{tikzpicture}
+\draw[gray] (-.7,-.28)--(5.7,2.28);
+\px{0}{0}{A}{above left}\px{2}{.8}{B}{above left}\px{5}{2}{C}{above left}\px{3.5}{.4}{D}{below right}
+\end{tikzpicture}
+\end{center}
+$A$, $B$ et $C$ sont alignés. \quad $A$, $B$ et $D$ ne sont pas alignés.
+\end{definition}
+
+\begin{retenir}[Méthodes]
+\begin{itemize}
+\item \textbf{Vérifier} que trois points sont alignés : on place la règle sur deux des points et on regarde si le bord passe par le troisième.
+\item \textbf{Marquer} des points alignés : on trace d'abord une droite au crayon, puis on marque les points sur cette droite.
+\end{itemize}
+Deux points sont toujours alignés : il faut au moins trois points pour que la question se pose.
+\end{retenir}
+
+\needspace{6cm}
+\begin{definition}[Droites sécantes]
+\begin{minipage}{.58\linewidth}
+Deux droites sont \textbf{sécantes} quand elles ont \textbf{un seul point commun}. Ce point est leur \textbf{point d'intersection}.
+
+Sur la figure, $(d)$ et $(d')$ sont sécantes en $I$. On écrit :
+\[(d)\cap(d')=\{I\}\]
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick,vert] (0,2)--(4.4,.2) node[right]{$(d)$};\draw[thick,orangec] (0,0)--(4.4,1.9) node[right]{$(d')$};
+\px{2.378}{1.027}{I}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{remarque}[Attention]
+Si deux droites ne se coupent pas sur la feuille, il faut les \textbf{prolonger} avant de répondre, car une droite n'est pas limitée.
+\end{remarque}
+
+\needspace{6.5cm}
+\begin{application}
+\begin{center}
+\begin{tikzpicture}
+\px{0}{0}{E}{above left}\px{2}{1}{F}{above left}\px{4}{2}{G}{above left}\px{4.6}{1.2}{H}{right}
+\begin{scope}[xshift=8cm]
+\draw[thick] (0,1.9)--(2.6,1.2) node[right]{$(d_1)$};\draw[thick] (0,0)--(3.4,.6) node[right]{$(d_2)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Avec la règle, vérifie si $E$, $F$, $G$ sont alignés, puis si $E$, $F$, $H$ sont alignés.
+\item Les droites $(d_1)$ et $(d_2)$ sont-elles sécantes ?
+\item Marque trois points alignés $R$, $S$, $T$, puis un point $U$ qui n'est pas aligné avec eux.
+\end{enumerate}
+\end{application}
+
+\needspace{5cm}
+\begin{correction}
+\begin{enumerate}
+\item $E$, $F$ et $G$ sont alignés. \quad $E$, $F$ et $H$ ne sont pas alignés.
+\item Oui : si on les prolonge vers la droite, elles se coupent en un point.
+\item On trace une droite, on marque $R$, $S$, $T$ sur cette droite et $U$ en dehors. Par exemple :
+\begin{center}
+\begin{tikzpicture}
+\draw[gray] (-.6,0)--(6,0);
+\px{0}{0}{R}{above}\px{2}{0}{S}{above}\px{5}{0}{T}{above}\px{3.4}{.8}{U}{right}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Ligne polygonale et polygone}
+
+\begin{activite}{ouverte ou fermée ?}
+\begin{center}
+\begin{tikzpicture}
+\draw[seg] (0,0)--(1.4,1.6)--(2.8,.4)--(4.2,1.7)--(5,.2);
+\px{0}{0}{A}{below}\px{1.4}{1.6}{B}{above}\px{2.8}{.4}{C}{below}\px{4.2}{1.7}{D}{above}\px{5}{.2}{E}{below}
+\node at (2.5,-.9){figure 1};
+\begin{scope}[xshift=8cm]
+\draw[seg] (0,.3)--(.6,1.8)--(2.8,2)--(3.6,.7)--(1.8,-.2)--cycle;
+\px{0}{.3}{F}{left}\px{.6}{1.8}{G}{above}\px{2.8}{2}{H}{above}\px{3.6}{.7}{K}{right}\px{1.8}{-.2}{L}{below}
+\node at (1.8,-.9){figure 2};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Nomme tous les segments de la figure 1, puis ceux de la figure 2.
+\item On suit chaque ligne avec le doigt, sans revenir en arrière. Dans quelle figure revient-on au point de départ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Figure 1 : $[AB]$, $[BC]$, $[CD]$, $[DE]$. \quad Figure 2 : $[FG]$, $[GH]$, $[HK]$, $[KL]$, $[LF]$.
+\item On revient au point de départ dans la figure 2 : la ligne est fermée.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Ligne polygonale, polygone]
+\begin{itemize}
+\item Une \textbf{ligne polygonale} est formée de segments mis bout à bout. On la nomme en suivant ses points dans l'ordre : la figure 1 est la ligne polygonale $ABCDE$.
+\item Un \textbf{polygone} est une ligne polygonale \textbf{fermée}. Ses segments sont les \textbf{côtés} et leurs extrémités sont les \textbf{sommets}.
+\end{itemize}
+La figure 2 est le polygone $FGHKL$ : il a 5 sommets et 5 côtés.
+\end{definition}
+
+\begin{remarque}[Nommer un polygone]
+\begin{itemize}
+\item On écrit les sommets en \textbf{tournant autour} du polygone, à partir de n'importe quel sommet : $FGHKL$, $HKLFG$ et $LKHGF$ désignent le même polygone, mais on ne peut pas écrire $FHGKL$.
+\item 3 côtés : \textbf{triangle} ; \ 4 côtés : \textbf{quadrilatère} ; \ 5 côtés : \textbf{pentagone} ; \ 6 côtés : \textbf{hexagone}.
+\end{itemize}
+\end{remarque}
+
+\needspace{5.5cm}
+\begin{application}
+\begin{minipage}{.56\linewidth}
+\begin{enumerate}
+\item Nomme les sommets et les côtés du polygone ci-contre. Quel est son nom particulier ?
+\item Peut-on le nommer $NPQM$ ? $MPNQ$ ?
+\item Trace une ligne polygonale $RSTU$, puis un triangle $ABC$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}
+\draw[seg] (0,0)--(.5,1.7)--(3,2)--(3.8,.3)--cycle;
+\px{0}{0}{M}{below left}\px{.5}{1.7}{N}{above left}\px{3}{2}{P}{above}\px{3.8}{.3}{Q}{right}
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Sommets : $M$, $N$, $P$, $Q$. \quad Côtés : $[MN]$, $[NP]$, $[PQ]$, $[QM]$. \quad C'est un \textbf{quadrilatère}.
+\item $NPQM$ : \textbf{oui}, on tourne autour du polygone. \quad $MPNQ$ : \textbf{non}, car $[MP]$ n'est pas un côté.
+\item Par exemple :
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[seg] (0,0)--(1.5,1.2)--(3,.1)--(4.4,1.1);
+\px{0}{0}{R}{below}\px{1.5}{1.2}{S}{above}\px{3}{.1}{T}{below}\px{4.4}{1.1}{U}{above}
+\begin{scope}[xshift=7.5cm]\draw[seg] (0,0)--(3.2,0)--(1.1,1.4)--cycle;\px{0}{0}{A}{left}\px{3.2}{0}{B}{right}\px{1.1}{1.4}{C}{above}\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Longueur d'un segment}
+
+\begin{activite}{comparer sans mesurer}
+\begin{center}
+\begin{tikzpicture}
+\draw[seg] (0,0)--(4.5,0);\px{0}{0}{A}{above}\px{4.5}{0}{B}{above}
+\draw[seg] (6.3,-.3)--++(20:3.8) coordinate(d);\px{6.3}{-.3}{C}{below}\path (d) node[above]{$D$};\draw[bleu,very thick] ($(d)+(-.09,-.09)$)--($(d)+(.09,.09)$) ($(d)+(-.09,.09)$)--($(d)+(.09,-.09)$);
+\draw[seg] (11.3,1.2)--++(-25:4.5) coordinate(f);\px{11.3}{1.2}{E}{above}\path (f) node[below]{$F$};\draw[bleu,very thick] ($(f)+(-.09,-.09)$)--($(f)+(.09,.09)$) ($(f)+(-.09,.09)$)--($(f)+(.09,-.09)$);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Sans règle graduée, avec ton compas, compare les longueurs des segments $[AB]$, $[CD]$ et $[EF]$. Explique comment tu fais.
+\item Vérifie avec ta règle graduée.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On écarte le compas pour que la pointe soit en $A$ et la mine en $B$. On garde cet écartement et on place la pointe en $C$ : la mine va plus loin que $D$, donc $[CD]$ est plus court. On place la pointe en $E$ : la mine tombe exactement sur $F$, donc $[EF]$ a la même longueur que $[AB]$.
+\item On mesure $AB=4,5$ cm ; \ $CD=3,8$ cm ; \ $EF=4,5$ cm.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Longueur d'un segment]
+La \textbf{longueur} du segment $[AB]$ est la distance entre $A$ et $B$. On la note $AB$, \textbf{sans crochets}.
+
+$[AB]$ désigne le segment (une figure) ; $AB$ désigne sa longueur (un nombre avec une unité).
+\end{definition}
+
+\needspace{7cm}
+\begin{retenir}[Méthodes avec la règle graduée]
+\textbf{Mesurer un segment :} on place le \textbf{zéro} de la règle sur une extrémité et on lit la graduation en face de l'autre extrémité.
+\begin{center}
+\begin{tikzpicture}
+\draw[fill=yellow!15] (-.3,-.9) rectangle (7.4,0);
+\foreach \i in {0,...,70} \draw (\i/10,0)--(\i/10,-.13);
+\foreach \i in {0,...,14} \draw (\i/2,0)--(\i/2,-.2);
+\foreach \n in {0,...,7} \draw[thick] (\n,0)--(\n,-.3) node[below,font=\scriptsize]{\n};
+\draw[seg,very thick] (0,.12)--(4.5,.12);
+\node[above] at (0,.12){$A$};\node[above] at (4.5,.12){$B$};\node[right] at (5.2,.35){$AB=4,5$ cm};
+\end{tikzpicture}
+\end{center}
+\textbf{Tracer un segment de longueur donnée :} on marque un point $A$, on place le zéro sur $A$, on marque $B$ en face de la longueur voulue, puis on trace.
+\end{retenir}
+
+\needspace{5cm}
+\begin{retenir}[Coder des segments de même longueur]
+On met le \textbf{même signe} sur les segments qui ont la même longueur.
+\begin{center}
+\begin{tikzpicture}
+\draw[seg,code2] (0,0)--(3,0);\px{0}{0}{A}{above}\px{3}{0}{B}{above}
+\draw[seg,code2] (5,0)--(8,0);\px{5}{0}{C}{above}\px{8}{0}{D}{above}
+\draw[seg,code1] (10,0)--(12,0);\px{10}{0}{E}{above}\px{12}{0}{F}{above}
+\end{tikzpicture}
+\end{center}
+Le codage indique que $AB=CD$. Le segment $[EF]$ n'a pas le même signe.
+\end{retenir}
+
+\needspace{5.5cm}
+\begin{application}
+\begin{center}
+\begin{tikzpicture}
+\draw[seg] (0,0)--(5.2,0);\px{0}{0}{G}{above}\px{5.2}{0}{H}{above}
+\draw[seg] (7,0)--(10.6,0);\px{7}{0}{K}{above}\px{10.6}{0}{L}{above}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Mesure les segments $[GH]$ et $[KL]$.
+\item Trace un segment $[RS]$ de longueur 6,4 cm.
+\item On donne $MN=3$ cm, $PQ=4$ cm, $UV=3$ cm et $XY=4$ cm. Quels segments doit-on coder avec le même signe ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $GH=\rep{5,2}$ cm \ et \ $KL=\rep{3,6}$ cm.
+\item
+\begin{tikzpicture}[baseline=0]
+\draw[seg] (0,0)--(6.4,0);\px{0}{0}{R}{above}\px{6.4}{0}{S}{above}\node[below] at (3.2,0){6,4 cm};
+\end{tikzpicture}
+\item $MN=UV$ : on code $[MN]$ et $[UV]$ avec le même signe. $PQ=XY$ : on code $[PQ]$ et $[XY]$ avec un autre signe.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8.5cm}
+\section{Milieu d'un segment}
+
+\begin{activite}{au milieu ou pas ?}
+\begin{center}
+\begin{tikzpicture}
+\draw[seg] (0,0)--(6,0);\px{0}{0}{A}{below}\px{6}{0}{B}{below}\px{3}{0}{I}{below}\px{4.2}{0}{K}{below}\px{3}{1.4}{J}{above}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Avec le compas, compare $IA$ et $IB$, puis $KA$ et $KB$, puis $JA$ et $JB$.
+\item Lequel des points $I$, $K$, $J$ partage le segment $[AB]$ en deux segments de même longueur ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $IA=IB$ ; \quad $KA\neq KB$ ; \quad $JA=JB$.
+\item C'est le point $I$. Le point $K$ ne partage pas le segment en deux parties égales et le point $J$ n'est pas sur le segment.
+\end{enumerate}
+\end{correction}
+
+\needspace{4.5cm}
+\begin{definition}[Milieu d'un segment]
+Le \textbf{milieu} d'un segment $[AB]$ est le point $I$ de ce segment tel que $IA=IB$.
+\begin{center}
+\begin{tikzpicture}
+\draw[seg,code2] (0,0)--(3,0);\draw[seg,code2] (3,0)--(6,0);\px{0}{0}{A}{above}\px{6}{0}{B}{above}\px{3}{0}{I}{above}
+\end{tikzpicture}
+\end{center}
+Si $I$ est le milieu de $[AB]$, alors $\boxed{IA=IB=AB\div2}$.
+\end{definition}
+
+\begin{remarque}[Attention : deux conditions]
+Pour que $I$ soit le milieu de $[AB]$, il faut que $I\in[AB]$ \textbf{et} que $IA=IB$. L'égalité ne suffit pas : dans l'activité 6, $JA=JB$, mais $J$ n'est pas le milieu.
+\end{remarque}
+
+\begin{retenir}[Méthodes]
+\begin{itemize}
+\item \textbf{Marquer le milieu avec la règle graduée :} on mesure $AB$, on divise par 2, puis on marque le point de $[AB]$ situé à cette distance de $A$.
+\item \textbf{Justifier avec le compas :} on vérifie que $I$ est sur $[AB]$ ; on place la pointe en $I$ et la mine en $A$ ; on garde l'écartement et on tourne : la mine doit passer par $B$.
+\item \textbf{Sur une figure codée :} on cherche un point du segment qui le partage en deux segments portant le \textbf{même signe}.
+\end{itemize}
+\end{retenir}
+
+\needspace{7cm}
+\begin{application}
+\begin{enumerate}
+\item Trace un segment $[EF]$ de longueur 7 cm, puis marque son milieu $M$.
+\item Observe cette figure codée. Les points $R$, $S$, $T$ et $U$ sont alignés.
+\begin{center}
+\begin{tikzpicture}
+\draw[seg,code2] (0,0)--(3,0);\draw[seg,code2] (3,0)--(6,0);\draw[seg,code1] (6,0)--(8.2,0);
+\draw[seg,code2] (3,0)--(4.5,2.598);
+\px{0}{0}{R}{below}\px{3}{0}{S}{below}\px{6}{0}{T}{below}\px{8.2}{0}{U}{below}\px{4.5}{2.598}{V}{above}
+\end{tikzpicture}
+\end{center}
+  \begin{enumerate}
+  \item De quel segment le point $S$ est-il le milieu ? Justifie.
+  \item Le point $T$ est-il le milieu de $[SU]$ ?
+  \item $S$ est-il le milieu de $[RV]$ ?
+  \end{enumerate}
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $7\div2=3,5$ : on marque $M$ sur $[EF]$ à 3,5 cm de $E$.
+\begin{center}
+\begin{tikzpicture}
+\draw[seg,code1] (0,0)--(3.5,0);\draw[seg,code1] (3.5,0)--(7,0);\px{0}{0}{E}{above}\px{7}{0}{F}{above}\px{3.5}{0}{M}{above}
+\end{tikzpicture}
+\end{center}
+\item \begin{enumerate}
+  \item $S$ est le milieu de $\rep{[RT]}$, car $S\in[RT]$ et le codage indique que $SR=ST$.
+  \item Non : les segments $[ST]$ et $[TU]$ n'ont pas le même signe.
+  \item Non : $SR=SV$, mais $S$ n'est pas sur le segment $[RV]$.
+  \end{enumerate}
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9.5cm}
+\section{Périmètre d'un polygone}
+
+\begin{activite}{dérouler un triangle}
+\begin{minipage}{.5\linewidth}
+\begin{enumerate}
+\item Trace une demi-droite $[Ox)$. Avec le compas, reporte dessus, bout à bout, les trois côtés du triangle $ABC$, à partir de $O$. On obtient un point $P$.
+\item Mesure $OP$ avec la règle graduée.
+\item Mesure les trois côtés du triangle et calcule leur somme. Que remarques-tu ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}
+\draw[seg] (0,0)--(4,0)--(1.65625,1.87266)--cycle;
+\px{0}{0}{A}{left}\px{4}{0}{B}{right}\px{1.65625}{1.87266}{C}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On reporte $AB$, puis $BC$, puis $CA$ :
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (0,0)--(11,0) node[below]{$x$};
+\draw[very thick,orangec] (0,0)--(4,0);\draw[very thick,vert] (4,0)--(7,0);\draw[very thick,bleu] (7,0)--(9.5,0);
+\foreach \x in {4,7} \draw[thick] (\x,-.13)--(\x,.13);
+\node[above,orangec] at (2,0){$AB$};\node[above,vert] at (5.5,0){$BC$};\node[above,bleu] at (8.25,0){$CA$};
+\px{0}{0}{O}{below}\px{9.5}{0}{P}{below}
+\end{tikzpicture}
+\end{center}
+\item On mesure $OP=9,5$ cm.
+\item $AB=4$ cm, $BC=3$ cm et $CA=2,5$ cm. \ $4+3+2,5=9,5$ : la somme est égale à $OP$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Périmètre]
+Le \textbf{périmètre} d'un polygone est la \textbf{somme des longueurs de ses côtés}.
+\end{definition}
+
+\begin{retenir}[Méthodes]
+\begin{itemize}
+\item \textbf{Avec le compas :} on reporte les côtés bout à bout sur une demi-droite, puis on mesure la longueur obtenue.
+\item \textbf{Par le calcul :} on additionne les longueurs de tous les côtés, exprimées dans la \textbf{même unité}.
+\end{itemize}
+\end{retenir}
+
+\needspace{6.5cm}
+\begin{application}
+\begin{enumerate}
+\item Calcule le périmètre d'un quadrilatère dont les côtés mesurent 5 cm ; 3,5 cm ; 4 cm et 28 mm.
+\item En utilisant le codage, calcule le périmètre de chaque figure (les figures ne sont pas en vraie grandeur) :
+\begin{center}
+\begin{tikzpicture}
+\draw[seg,code1] (0,0)--(3,0);\draw[seg,code1] (3,0)--(1.5,2.598);\draw[seg,code1] (1.5,2.598)--(0,0);\node[below] at (1.5,-.15){4,2 cm};
+\begin{scope}[xshift=6.5cm]\draw[seg,code2] (0,0)--(2.4,0);\draw[seg,code2] (2.4,0)--(2.4,2.4);\draw[seg,code2] (2.4,2.4)--(0,2.4);\draw[seg,code2] (0,2.4)--(0,0);\node[below] at (1.2,-.15){3,5 cm};\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Un champ a cinq côtés de 12,5 m ; 8 m ; 10,4 m ; 7,6 m et 9 m. On l'entoure d'un grillage à 1\,200~F le mètre. Calcule la longueur du grillage et son prix.
+\end{enumerate}
+\end{application}
+
+\needspace{4.5cm}
+\begin{correction}
+\begin{enumerate}
+\item On convertit : 28 mm $=2,8$ cm. \ $5+3,5+4+2,8=15,3$. Le périmètre est \textbf{15,3 cm}.
+\item Les trois côtés du triangle ont la même longueur : $3\times4,2=12,6$, soit \textbf{12,6 cm}.
+
+Les quatre côtés du quadrilatère ont la même longueur : $4\times3,5=14$, soit \textbf{14 cm}.
+\item $12,5+8+10,4+7,6+9=47,5$ : il faut \textbf{47,5 m} de grillage. \ $47,5\times1\,200=57\,000$ : il coûte \textbf{57\,000 F}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Inégalité triangulaire}
+
+\begin{activite}{le chemin le plus court}
+\begin{center}
+\begin{tikzpicture}
+\draw[seg] (0,0)--(4,0);\draw[thick,vert] (0,0)--(1.65625,1.87266)--(4,0);
+\px{0}{0}{A}{left}\px{4}{0}{B}{right}\px{1.65625}{1.87266}{C}{above}\px{1.5}{0}{D}{below}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Mesure $AB$, $AC$ et $CB$. Compare $AB$ et $AC+CB$. Quel est le chemin le plus court pour aller de $A$ à $B$ ?
+\item Le point $D$ est sur le segment $[AB]$. Mesure $AD$ et $DB$, puis compare $AB$ et $AD+DB$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $AB=4$ cm, $AC=2,5$ cm et $CB=3$ cm. \ $AC+CB=2,5+3=5,5$, donc $AB<AC+CB$. Le chemin le plus court est le segment $[AB]$.
+\item $AD=1,5$ cm et $DB=2,5$ cm. \ $AD+DB=1,5+2,5=4$, donc $AB=AD+DB$.
+\end{enumerate}
+\end{correction}
+
+\needspace{7cm}
+\begin{retenir}[Propriétés de l'inégalité triangulaire]
+$A$, $B$ et $M$ sont trois points du plan.
+\begin{itemize}[itemsep=5pt]
+\item Dans tous les cas : \hfill $\boxed{AB\leq AM+MB}$
+\item Si $M$ \textbf{appartient} au segment $[AB]$, alors \hfill $\boxed{AB=AM+MB}$
+
+Réciproquement, si $AB=AM+MB$, alors $M$ appartient au segment $[AB]$.
+\item Si $M$ \textbf{n'appartient pas} au segment $[AB]$, alors \hfill $\boxed{AB<AM+MB}$
+\end{itemize}
+Dans un \textbf{triangle}, la longueur de chaque côté est donc plus petite que la somme des longueurs des deux autres côtés.
+\end{retenir}
+
+\begin{retenir}[Méthode : peut-on construire un triangle ?]
+On compare la \textbf{plus grande} longueur avec la \textbf{somme des deux autres}.
+\begin{itemize}
+\item Plus grande longueur $<$ somme des deux autres : on \textbf{peut} construire le triangle.
+\item Plus grande longueur $=$ somme des deux autres : les trois points sont \textbf{alignés}, il n'y a pas de vrai triangle.
+\item Plus grande longueur $>$ somme des deux autres : la construction est \textbf{impossible}.
+\end{itemize}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Peut-on construire un triangle dont les côtés mesurent : \quad a) 5 cm, 3 cm et 4 cm ? \quad b) 8 cm, 3 cm et 4 cm ? \quad c) 7 cm, 3 cm et 4 cm ?
+\item On sait que $MN=6$ cm, $MP=3,5$ cm et $PN=2,5$ cm. Que peut-on dire du point $P$ ?
+\item On sait que $EF=7$ cm, $EG=4$ cm et $GF=5$ cm. Le point $G$ est-il sur le segment $[EF]$ ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item a) La plus grande longueur est 5 et $3+4=7$. \ $5<7$ : \textbf{oui}.
+
+b) La plus grande longueur est 8 et $3+4=7$. \ $8>7$ : \textbf{non}.
+
+c) La plus grande longueur est 7 et $3+4=7$. \ $7=7$ : \textbf{non}, les trois points sont alignés.
+\item $MP+PN=3,5+2,5=6=MN$. Donc $P$ appartient au segment $[MN]$.
+\item $EG+GF=4+5=9$ et $EF=7$. \ $7<9$, donc $G$ \textbf{n'est pas} sur le segment $[EF]$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Les solides}
+\begin{enumerate}
+\item Quel solide a 6 faces carrées ? Quel solide a deux bases en forme de disque ?
+\item Décris par son centre et son rayon la sphère de centre $K$ et de diamètre 9 cm.
+\end{enumerate}
+
+\exo{Avec les bonnes notations}
+Écris avec une notation mathématique : \quad a) le segment d'extrémités $E$ et $F$ ; \quad b) la droite qui passe par $E$ et $F$ ; \quad c) la demi-droite d'origine $F$ qui passe par $E$ ; \quad d) la longueur du segment d'extrémités $E$ et $F$.
+
+\exo{Sur une droite}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (-1.2,0)--(9,0);
+\px{0}{0}{R}{above}\px{2.5}{0}{S}{above}\px{5}{0}{T}{above}\px{8}{0}{U}{above}\node[below] at (-1,0){$z$};\node[below] at (8.8,0){$t$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Nomme deux demi-droites opposées d'origine $T$.
+\item Vrai ou faux ? \quad a) $S\in[TU]$ ; \quad b) $S\in[UT)$ ; \quad c) $U\in[RS)$ ; \quad d) $R\in(TU)$.
+\item Avec le compas, vérifie que $S$ est le milieu de $[RT]$. $T$ est-il le milieu de $[SU]$ ?
+\end{enumerate}
+
+\exo{Suivre un programme de tracé}
+\begin{enumerate}
+\item Marque trois points $A$, $B$, $C$ non alignés.
+\item Trace la droite $(AB)$, la demi-droite $[CA)$ et le segment $[BC]$.
+\item Marque un point $D$ aligné avec $A$ et $B$, qui n'appartient pas au segment $[AB]$.
+\item Nomme le point d'intersection des droites $(AB)$ et $(CA)$.
+\end{enumerate}
+
+\exo{Un polygone}
+\begin{minipage}{.56\linewidth}
+\begin{enumerate}
+\item Donne un nom à ce polygone et nomme ses côtés.
+\item Quel est son nom particulier ?
+\item Mesure ses côtés $[AB]$ et $[BC]$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}
+\draw[seg] (0,0)--(4,0)--(4,2.4)--(2.2,3.1)--(-.4,1.8)--cycle;
+\px{0}{0}{A}{below left}\px{4}{0}{B}{below right}\px{4}{2.4}{C}{right}\px{2.2}{3.1}{D}{above}\px{-.4}{1.8}{E}{left}
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Milieux}
+Trace un segment $[AB]$ de longueur 8 cm. Marque le milieu $I$ de $[AB]$, puis le milieu $J$ de $[AI]$. Code la figure et calcule $JB$.
+
+\exo{Périmètres}
+\begin{enumerate}
+\item Calcule le périmètre d'un triangle dont les côtés mesurent 6,5 cm ; 48 mm et 5,7 cm.
+\item Un hexagone a six côtés de même longueur. Son périmètre est 21 cm. Calcule la longueur d'un côté.
+\end{enumerate}
+
+\exo{Triangle ou pas ?}
+\begin{enumerate}
+\item Peut-on construire un triangle avec : \quad a) 9 cm, 5 cm et 6 cm ; \quad b) 10 cm, 4 cm et 5,5 cm ?
+\item Trois villages $A$, $B$ et $C$ sont tels que $AB=12$ km, $BC=7$ km et $AC=5$ km. Montre que le village $C$ est sur la route droite qui va de $A$ à $B$.
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item Le \textbf{cube} a 6 faces carrées. Le \textbf{cylindre} a deux bases en forme de disque.
+\item $9\div2=4,5$ : c'est la sphère de centre $K$ et de rayon \textbf{4,5 cm}.
+\end{enumerate}
+
+\cor{2}
+a) $\rep{[EF]}$ ; \qquad b) $\rep{(EF)}$ ; \qquad c) $\rep{[FE)}$ ; \qquad d) $\rep{EF}$.
+
+\cor{3}
+\begin{enumerate}
+\item $[Tz)$ et $[Tt)$. On peut aussi écrire $[TS)$ et $[TU)$.
+\item a) \textbf{Faux}. \quad b) \textbf{Vrai} : $[UT)$ part de $U$, passe par $T$ et continue vers $S$.
+
+c) \textbf{Vrai} : $[RS)$ part de $R$, passe par $S$ et continue vers $U$. \quad d) \textbf{Vrai} : tous les points sont sur la même droite.
+\item $S$ est sur $[RT]$. On place la pointe du compas en $S$ et la mine en $R$ : en tournant, la mine passe par $T$. Donc $SR=ST$ et $S$ est le milieu de $[RT]$.
+
+Avec le même compas, on voit que $TS\neq TU$ : $T$ n'est pas le milieu de $[SU]$.
+\end{enumerate}
+
+\needspace{5.5cm}
+\cor{4}
+\begin{minipage}{.5\linewidth}
+La figure ci-contre est un exemple.
+
+\textbf{4.} Le point $A$ appartient aux deux droites : le point d'intersection de $(AB)$ et $(CA)$ est $\rep{A}$.
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\draw[thick,vert] (-.9,0)--(6,0);\draw[seg] (3,0)--(1.4,2);\draw[thick,bleu] (1.4,2)--($(1.4,2)!1.4!(0,0)$);
+\px{0}{0}{A}{above left}\px{3}{0}{B}{below}\px{1.4}{2}{C}{above}\px{5}{0}{D}{below}
+\end{tikzpicture}
+\end{minipage}
+
+\cor{5}
+\begin{enumerate}
+\item Par exemple $ABCDE$. Ses côtés sont $[AB]$, $[BC]$, $[CD]$, $[DE]$ et $[EA]$.
+\item Il a 5 côtés : c'est un \textbf{pentagone}.
+\item $AB=\rep{4}$ cm \ et \ $BC=\rep{2,4}$ cm.
+\end{enumerate}
+
+\cor{6}
+$AI=8\div2=4$ cm \ et \ $AJ=4\div2=2$ cm.
+\begin{center}
+\begin{tikzpicture}
+\draw[seg,code1] (0,0)--(2,0);\draw[seg,code1] (2,0)--(4,0);\draw[seg] (4,0)--(8,0);
+\px{0}{0}{A}{above}\px{2}{0}{J}{above}\px{4}{0}{I}{above}\px{8}{0}{B}{above}
+\draw[<->,vert] (0,-.45)--(4,-.45) node[midway]{$/\!/$};\draw[<->,vert] (4,-.45)--(8,-.45) node[midway]{$/\!/$};
+\end{tikzpicture}
+\end{center}
+$JB=AB-AJ=8-2=6$. Donc $JB=\rep{6}$ cm.
+
+\cor{7}
+\begin{enumerate}
+\item 48 mm $=4,8$ cm. \ $6,5+4,8+5,7=17$. Le périmètre est \textbf{17 cm}.
+\item $21\div6=3,5$. Un côté mesure \textbf{3,5 cm}.
+\end{enumerate}
+
+\cor{8}
+\begin{enumerate}
+\item a) $5+6=11$ et $9<11$ : \textbf{oui}. \quad b) $4+5,5=9,5$ et $10>9,5$ : \textbf{non}.
+\item $AC+CB=5+7=12=AB$. Donc $C$ appartient au segment $[AB]$ : le village $C$ est sur la route droite de $A$ à $B$.
+\end{enumerate}
+
+\end{document}
