@@ -1,0 +1,566 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C12 : Aires}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+% \ad{x}{y}{rotation} : codage d'un angle droit
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+% \eq{x}{y}{rotation} : équerre (angle droit au point donné) ; \rg{x}{y}{rotation}{longueur} : règle
+\newcommand{\eq}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=yellow!45,fill opacity=.55] (0,0)--(2,0)--(0,1.5)--cycle;\draw[fill=white] (.35,.3)--(1.05,.3)--(.35,.82)--cycle;\end{scope}}
+\newcommand{\rg}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=gray!25,fill opacity=.7] (0,0) rectangle (#4,.4);\foreach \i in {1,...,8} {\draw (\i*#4/9,.4)--(\i*#4/9,.28);}\end{scope}}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}}}
+\newcommand{\pp}{\mathrel{/\!/}}
+
+
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\mc}{\text{ m}^2}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités géométriques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 5 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C12 : AIRES}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}[itemsep=0pt]
+\item calculer l'aire des figures usuelles : carré, rectangle, triangle, trapèze, disque ;
+\item calculer une dimension d'une figure connaissant son aire et éventuellement une autre dimension ;
+\item restituer la propriété sur les aires de figures superposables ;
+\item utiliser la propriété sur les aires de figures superposables.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} opérations sur les décimaux (C5, C7) ; disque (C4) ; perpendiculaires et parallèles (C6) ; symétrie orthogonale (C8).\\
+\textbf{Matériel :} feuille quadrillée, ciseaux, règle, équerre, compas.
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11.4cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Aires de figures superposables ; aire du carré et du rectangle&1 h\\\hline
+2&Aire du triangle, aire du trapèze&1 h 30\\\hline
+3&Aire du disque&45 min\\\hline
+4&Calculer une dimension connaissant l'aire&1 h\\\hline
+5&Exercices d'entraînement&45 min\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{7cm}
+\section{Aires de figures superposables}
+
+\begin{activite}{découper et superposer}
+\begin{enumerate}
+\item Sur une feuille quadrillée, trace un rectangle $ABCD$ de 6 carreaux sur 4 carreaux, puis découpe-le. Combien de carreaux contient-il ?
+\item Coupe-le suivant la diagonale $[AC]$. Place un triangle sur l'autre. Que remarques-tu ?
+\item Quelle est l'aire de chaque triangle, en carreaux ?
+\end{enumerate}
+\end{activite}
+
+\needspace{4.5cm}
+\begin{correction}
+\begin{minipage}{.6\linewidth}
+\textbf{1.} $6\times4=24$ : il contient \textbf{24 carreaux}.
+
+\textbf{2.} Les deux triangles se recouvrent exactement : ils sont \textbf{superposables}.
+
+\textbf{3.} Ils ont la même aire, et ils forment à eux deux le rectangle. $24\div2=12$ : chaque triangle a une aire de \textbf{12 carreaux}.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.6]
+\fill[vert!20] (0,0)--(6,0)--(6,4)--cycle;\fill[orangec!18] (0,0)--(0,4)--(6,4)--cycle;
+\draw[gray!50] (0,0) grid (6,4);\draw[dr] (0,0) rectangle (6,4) (0,0)--(6,4);
+\node[below left] at (0,0){$A$};\node[below right] at (6,0){$B$};\node[above right] at (6,4){$C$};\node[above left] at (0,4){$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{definition}[Aire, figures superposables]
+\begin{itemize}
+\item L'\textbf{aire} d'une figure est la mesure de sa surface. On l'exprime en m², dm², cm²\ldots
+\item Deux figures sont \textbf{superposables} quand on peut placer l'une sur l'autre de façon qu'elles se recouvrent \textbf{exactement}.
+\end{itemize}
+\end{definition}
+
+\begin{retenir}[Propriété]
+\centering Si deux figures sont \textbf{superposables}, alors elles ont la \textbf{même aire}.
+\end{retenir}
+
+\needspace{5.5cm}
+\begin{remarque}[Attention : la phrase inverse est fausse]
+\begin{minipage}{.55\linewidth}
+Deux figures peuvent avoir la même aire \textbf{sans} être superposables. Ces deux rectangles ont une aire de 12 carreaux : $6\times2=12$ et $4\times3=12$. On ne peut pourtant pas les superposer.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.5]
+\fill[vert!20] (0,0) rectangle (6,2);\draw[gray!50] (0,0) grid (6,2);\draw[dr] (0,0) rectangle (6,2);
+\fill[orangec!18] (7.5,0) rectangle (11.5,3);\draw[gray!50,xshift=.5cm] (7,0) grid (11,3);\draw[dr] (7.5,0) rectangle (11.5,3);
+\end{tikzpicture}
+\end{minipage}
+\end{remarque}
+
+\begin{exemple}
+Une figure et sa symétrique par rapport à une droite sont superposables (C8). Elles ont donc la même aire.
+\end{exemple}
+
+\begin{application}
+\begin{enumerate}
+\item Restitue la propriété sur les aires de figures superposables.
+\item Un triangle $ABC$ a une aire de 15 cm². Le triangle $A'B'C'$ est son symétrique par rapport à une droite $(d)$. Quelle est l'aire de $A'B'C'$ ? Justifie.
+\item On coupe un rectangle d'aire 36 cm² suivant une diagonale. Quelle est l'aire de chaque triangle obtenu ? Justifie.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Si deux figures sont superposables, alors elles ont la même aire.
+\item $ABC$ et son symétrique $A'B'C'$ sont superposables, donc ils ont la même aire : \textbf{15 cm²}.
+\item Les deux triangles sont superposables, donc ils ont la même aire. \ $36\div2=18$ : chacun a une aire de \textbf{18 cm²}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Calculer l'aire d'une figure usuelle}
+
+\subsection*{Carré et rectangle}
+
+\begin{retenir}[Aire du rectangle, aire du carré]
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,fill=vert!15] (0,0) rectangle (3.6,1.8);\ad{0}{0}{0}\node[below] at (1.8,0){$L$};\node[right] at (3.6,.9){$\ell$};
+\end{tikzpicture}
+
+$\boxed{\mathcal{A}=L\times\ell}$
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,fill=vert!15] (0,0) rectangle (1.8,1.8);\ad{0}{0}{0}\node[below] at (.9,0){$c$};\node[right] at (1.8,.9){$c$};
+\end{tikzpicture}
+
+$\boxed{\mathcal{A}=c\times c}$
+\end{minipage}
+\end{retenir}
+
+\begin{remarque}[Les unités]
+Toutes les longueurs doivent être dans la \textbf{même unité} avant le calcul. Si elles sont en cm, l'aire est en cm².
+
+1 m² = 100 dm² \quad 1 dm² = 100 cm² \quad 1 m² = 10\,000 cm² \quad 1 a = 100 m² \quad 1 ha = 10\,000 m².
+\end{remarque}
+
+\begin{application}
+Calcule l'aire :
+\begin{enumerate}
+\item d'un carré de côté 7 cm ;
+\item d'un rectangle de longueur 8,5 cm et de largeur 4 cm ;
+\item d'une table rectangulaire de longueur 1,2 m et de largeur 50 cm. Donne le résultat en cm², puis en m².
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $\mathcal{A}=c\times c=7\times7=\rep{49}\cc$.
+\item $\mathcal{A}=L\times\ell=8,5\times4=\rep{34}\cc$.
+\item $1,2$ m $=120$ cm. \ $\mathcal{A}=120\times50=\rep{6\,000}\cc$. \quad $6\,000\div10\,000=0,6$, donc $\mathcal{A}=\rep{0,6}\mc$.
+\end{enumerate}
+\end{correction}
+
+%-----------------------------------------------------
+\needspace{9cm}
+\subsection*{Triangle et trapèze}
+
+\begin{activite}{du rectangle au triangle, du triangle au trapèze}
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\begin{scope}
+\fill[vert!20] (0,0)--(7,0)--(3,4)--cycle;\draw[gray!45] (0,0) grid (7,4);
+\draw[dr] (0,0) rectangle (7,4) (0,0)--(3,4)--(7,0);\draw[dr,dashed] (3,0)--(3,4);\ad{3}{0}{0}
+\node[below left] at (0,0){$B$};\node[below right] at (7,0){$C$};\node[above] at (3,4){$A$};\node[below] at (3,0){$H$};\node[above right] at (7,4){$D$};\node[above left] at (0,4){$E$};
+\node at (3.5,-1.4){figure 1};
+\end{scope}
+\begin{scope}[xshift=11.5cm]
+\fill[vert!20] (0,0)--(8,0)--(1,4)--cycle;\fill[orangec!18] (8,0)--(6,4)--(1,4)--cycle;\draw[gray!45] (0,0) grid (8,4);
+\draw[dr] (0,0)--(8,0)--(6,4)--(1,4)--cycle (8,0)--(1,4);
+\node[below left] at (0,0){$M$};\node[below right] at (8,0){$N$};\node[above] at (6,4){$P$};\node[above] at (1,4){$Q$};
+\node at (4,-1.4){figure 2};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Chaque carreau a pour côté 1 cm.
+\begin{enumerate}
+\item \textbf{Figure 1.} Calcule l'aire du rectangle $BCDE$. Le segment $[AH]$ le partage en deux rectangles, et chacun est coupé suivant une diagonale. Quelle part du rectangle $BCDE$ le triangle $ABC$ occupe-t-il ? Calcule l'aire de $ABC$.
+\item \textbf{Figure 2.} Calcule l'aire des triangles $MNQ$ et $NPQ$, puis celle du quadrilatère $MNPQ$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Aire de $BCDE$ : $7\times4=28$, soit 28 cm². Chaque diagonale donne deux triangles superposables, donc de même aire : $ABC$ occupe la \textbf{moitié} du rectangle. \ $28\div2=14$ : l'aire de $ABC$ est \textbf{14 cm²}.
+\item $MNQ$ : $8\times4\div2=16$, soit 16 cm². \quad $NPQ$ : $5\times4\div2=10$, soit 10 cm².
+
+$16+10=26$ : l'aire de $MNPQ$ est \textbf{26 cm²}. \ On remarque que $(8+5)\times4\div2=26$.
+\end{enumerate}
+\end{correction}
+
+\needspace{8cm}
+\begin{definition}[Hauteur d'un triangle, trapèze]
+\begin{minipage}{.6\linewidth}
+\begin{itemize}
+\item Une \textbf{hauteur} d'un triangle part d'un sommet et est \textbf{perpendiculaire} au côté opposé. Ce côté est la \textbf{base}. La hauteur peut être à l'extérieur du triangle.
+\item Un \textbf{trapèze} est un quadrilatère qui a deux côtés parallèles : la \textbf{grande base} et la \textbf{petite base}. Sa \textbf{hauteur} est la distance entre les deux bases.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\draw[dr,fill=vert!15] (1.4,0)--(3.8,0)--(0,2)--cycle;\draw[dr,dashed] (0,0)--(1.4,0);\draw[res] (0,0)--(0,2);\ad{0}{0}{0}
+\node[left,orangec] at (0,1){$h$};\node[below] at (2.6,0){base $b$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{6cm}
+\begin{retenir}[Aire du triangle, aire du trapèze]
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,fill=vert!15] (0,0)--(4,0)--(1.5,2)--cycle;\draw[res] (1.5,0)--(1.5,2);\ad{1.5}{0}{0}\node[right,orangec] at (1.5,.85){$h$};\node[below] at (2,0){$b$};
+\end{tikzpicture}
+
+$\boxed{\mathcal{A}=b\times h\div2}$
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,fill=vert!15] (0,0)--(4.4,0)--(3.4,2)--(1,2)--cycle;\draw[res] (1.8,0)--(1.8,2);\ad{1.8}{0}{0}\node[right,orangec] at (1.8,1){$h$};\node[below] at (2.2,0){$B$};\node[above] at (2.2,2){$b$};
+\end{tikzpicture}
+
+$\boxed{\mathcal{A}=(B+b)\times h\div2}$
+\end{minipage}
+
+\medskip
+Dans un \textbf{triangle rectangle}, les deux côtés de l'angle droit servent de base et de hauteur.
+\end{retenir}
+
+\begin{application}
+Calcule l'aire :
+\begin{enumerate}
+\item d'un triangle de base 9 cm et de hauteur 6 cm ;
+\item d'un triangle rectangle dont les côtés mesurent 5 cm, 12 cm et 13 cm (l'angle droit est formé par les côtés de 5 cm et 12 cm) ;
+\item d'un trapèze de bases 10 cm et 6 cm et de hauteur 4,5 cm.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $\mathcal{A}=b\times h\div2=9\times6\div2=54\div2=\rep{27}\cc$.
+\item $\mathcal{A}=12\times5\div2=60\div2=\rep{30}\cc$. \ Le côté de 13 cm ne sert pas.
+\item $\mathcal{A}=(B+b)\times h\div2=(10+6)\times4,5\div2=16\times4,5\div2=72\div2=\rep{36}\cc$.
+\end{enumerate}
+\end{correction}
+
+%-----------------------------------------------------
+\needspace{9cm}
+\subsection*{Disque}
+
+\begin{activite}{encadrer l'aire d'un disque}
+\begin{minipage}{.6\linewidth}
+Le disque a un rayon de 4 cm. Chaque carreau a pour côté 1 cm.
+\begin{enumerate}
+\item Calcule l'aire du grand carré.
+\item Le carré incliné est formé de 4 triangles rectangles superposables. Calcule l'aire d'un triangle, puis celle du carré incliné.
+\item Entre quels nombres se trouve l'aire du disque ?
+\item Compare ces deux nombres à $4\times4$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.55]
+\fill[vert!15] (0,0) circle(4);\fill[orangec!18] (4,0)--(0,4)--(-4,0)--(0,-4)--cycle;\draw[gray!45] (-4,-4) grid (4,4);
+\draw[dr] (-4,-4) rectangle (4,4) (4,0)--(0,4)--(-4,0)--(0,-4)--cycle;\draw[vert,thick] (0,0) circle(4);\draw[dr,dashed] (-4,0)--(4,0) (0,-4)--(0,4);\fill (0,0) circle(3pt);
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Son côté mesure 8 cm : $8\times8=64$, soit \textbf{64 cm²}.
+\item Un triangle : $4\times4\div2=8$, soit 8 cm². Carré incliné : $4\times8=32$, soit \textbf{32 cm²}.
+\item L'aire du disque est comprise entre \textbf{32 cm² et 64 cm²}.
+\item $4\times4=16$ ; $32=2\times16$ et $64=4\times16$. L'aire du disque est donc comprise entre 2 fois et 4 fois $r\times r$. On admet qu'elle vaut $\pi$ fois $r\times r$, avec $\pi\approx3,14$.
+\end{enumerate}
+\end{correction}
+
+\needspace{4.5cm}
+\begin{retenir}[Aire du disque]
+\begin{minipage}{.6\linewidth}
+Un disque de rayon $r$ a pour aire :
+\[\boxed{\mathcal{A}=\pi\times r\times r}\qquad\text{avec }\pi\approx3,14\]
+Si on donne le \textbf{diamètre}, on calcule d'abord le \textbf{rayon} : $r=d\div2$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,fill=vert!15] (0,0) circle(1.3);\draw[res] (0,0)--(25:1.3);\fill (0,0) circle(1.5pt);\node[orangec] at (50:.65){$r$};\node[below] at (0,0){$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\begin{application}
+Calcule une valeur approchée de l'aire (prends $\pi\approx3,14$) :
+\begin{enumerate}
+\item d'un disque de rayon 5 cm ;
+\item d'un disque de diamètre 12 cm ;
+\item d'un demi-disque de rayon 10 cm.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $\mathcal{A}\approx3,14\times5\times5$, donc $\mathcal{A}\approx\rep{78,5}\cc$.
+\item $r=12\div2=6$ cm. \ $\mathcal{A}\approx3,14\times6\times6$, donc $\mathcal{A}\approx\rep{113,04}\cc$.
+\item Disque entier : $3,14\times10\times10=314$. \ Demi-disque : $314\div2=157$, donc $\mathcal{A}\approx\rep{157}\cc$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{7cm}
+\section{Calculer une dimension connaissant l'aire}
+
+\begin{activite}{retrouver une longueur}
+\begin{enumerate}
+\item Un champ rectangulaire a une aire de 600 m² et une longueur de 30 m. Complète $30\times\ldots=600$, puis donne sa largeur.
+\item Un triangle a une aire de 20 cm² et une base de 8 cm. Quelle est l'aire du rectangle de même base et de même hauteur ? Calcule la hauteur.
+\item Un carré a une aire de 36 cm². Quel est son côté ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $600\div30=20$, donc $30\times20=600$. La largeur est \textbf{20 m}.
+\item Le rectangle a une aire double : $2\times20=40$, soit 40 cm². \ $40\div8=5$ : la hauteur est \textbf{5 cm}.
+\item On cherche le nombre qui, multiplié par lui-même, donne 36. \ $6\times6=36$ : le côté est \textbf{6 cm}.
+\end{enumerate}
+\end{correction}
+
+\needspace{9cm}
+\begin{retenir}[Méthode : retrouver une dimension]
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|C{2.6cm}|m{4.6cm}|m{7cm}|}
+\hline\rowcolor{vert!20}\textbf{Figure}&\centering\textbf{On cherche}&\centering\arraybackslash\textbf{Calcul}\\\hline
+rectangle&la longueur ou la largeur&$L=\mathcal{A}\div\ell$ \quad ou \quad $\ell=\mathcal{A}\div L$\\\hline
+triangle&la base ou la hauteur&$b=2\times\mathcal{A}\div h$ \quad ou \quad $h=2\times\mathcal{A}\div b$\\\hline
+trapèze&la hauteur&$h=2\times\mathcal{A}\div(B+b)$\\\hline
+trapèze&une base&$B+b=2\times\mathcal{A}\div h$, puis on soustrait la base connue\\\hline
+carré&le côté&on cherche $c$ tel que $c\times c=\mathcal{A}$\\\hline
+disque&le rayon&$r\times r=\mathcal{A}\div3,14$, puis on cherche $r$\\\hline
+\end{tabular}
+\end{center}
+On vérifie toujours en recalculant l'aire avec la dimension trouvée.
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Un rectangle a une aire de 54 cm² et une largeur de 6 cm. Calcule sa longueur.
+\item Un carré a une aire de 49 cm². Calcule son côté.
+\item Un triangle a une aire de 24 cm² et une hauteur de 6 cm. Calcule la base correspondante.
+\item Un trapèze a une aire de 45 cm² et des bases de 11 cm et 7 cm. Calcule sa hauteur.
+\item Un disque a une aire de 28,26 cm². Calcule son rayon (prends $\pi\approx3,14$).
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $L=\mathcal{A}\div\ell=54\div6=\rep{9}$ cm. \quad Vérification : $9\times6=54$.
+\item $7\times7=49$, donc $c=\rep{7}$ cm.
+\item $b=2\times24\div6=48\div6=\rep{8}$ cm. \quad Vérification : $8\times6\div2=24$.
+\item $h=2\times45\div(11+7)=90\div18=\rep{5}$ cm. \quad Vérification : $18\times5\div2=45$.
+\item $r\times r=28,26\div3,14=9$ et $3\times3=9$, donc $r=\rep{3}$ cm.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\enlargethispage{1.2cm}Dans tous les exercices, prends $\pi\approx3,14$.
+
+\exo{Calculer des aires}
+Calcule l'aire de chaque figure : \quad a)~un carré de côté 9~cm ; \quad b)~un rectangle de 12~cm sur 7,5~cm ; \quad c)~un triangle de base 14~cm et de hauteur 5~cm ; \quad d)~un trapèze de bases 9~cm et 5~cm et de hauteur 6~cm ; \quad e)~un disque de diamètre 4~cm.
+
+\exo{Figures superposables}
+\begin{enumerate}
+\item Complète : « Si deux figures sont superposables, alors \ldots\ldots\ldots »
+\item $ABCD$ est un carré de côté 8 cm. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[CD]$. Les rectangles $AIJD$ et $IBCJ$ sont superposables. Sans calculer $AI$, trouve l'aire de chacun.
+\item Moussa dit : « Deux figures de même aire sont toujours superposables. » A-t-il raison ? Donne un exemple.
+\end{enumerate}
+
+\exo{Retrouver une dimension}
+\begin{enumerate}[itemsep=0pt]
+\item Un rectangle a une aire de 91 cm² et une longueur de 13 cm. Calcule sa largeur.
+\item Un carré a une aire de 144 cm². Calcule son côté.
+\item Un triangle a une aire de 31,5 cm² et une base de 9 cm. Calcule la hauteur correspondante.
+\item Un trapèze a une aire de 40 cm², une hauteur de 5 cm et une grande base de 10 cm. Calcule sa petite base.
+\item Un disque a une aire de 200,96 cm². Calcule son rayon.
+\end{enumerate}
+
+\exo{Le champ de mil}
+Un champ a la forme d'un trapèze. Ses bases mesurent 120 m et 80 m, et sa hauteur mesure 50 m.
+\begin{enumerate}
+\item Calcule l'aire du champ en m², puis en hectares.
+\item On récolte 900 kg de mil par hectare. Quelle masse de mil récolte-t-on dans ce champ ?
+\end{enumerate}
+
+\exo{Une figure composée}
+\begin{minipage}{.6\linewidth}
+La figure ci-contre est formée d'un rectangle de 10 cm sur 6 cm et d'un demi-disque.
+\begin{enumerate}
+\item Quel est le rayon du demi-disque ?
+\item Calcule l'aire du rectangle, l'aire du demi-disque, puis l'aire totale de la figure.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.3]
+\draw[dr,fill=vert!15] (0,0)--(10,0) arc(-90:90:3)--(0,6)--cycle;\draw[dr,dashed] (10,0)--(10,6);
+\node[below] at (5,0){10 cm};\node[left] at (0,3){6 cm};
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Le bassin}
+Une cour rectangulaire mesure 20 m sur 15 m. On y construit un bassin circulaire de 2 m de rayon. Calcule l'aire de la partie de la cour qui reste libre.
+
+\exo{Même aire, mais\ldots}
+\begin{minipage}{.6\linewidth}
+$ABC$ est un triangle tel que $BC=12$ cm. $M$ est le milieu de $[BC]$ et la hauteur $[AH]$ mesure 5 cm.
+\begin{enumerate}
+\item Calcule l'aire du triangle $ABM$ et celle du triangle $AMC$.
+\item Ces deux triangles ont-ils la même aire ? Sur la figure, sont-ils superposables ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.36]
+\draw[dr] (0,0)--(12,0)--(3,5)--cycle (3,5)--(6,0);\draw[dr,dashed] (3,5)--(3,0);\ad{3}{0}{0}
+\node[below left] at (0,0){$B$};\node[below right] at (12,0){$C$};\node[above] at (3,5){$A$};\node[below] at (3,0){$H$};\node[below] at (6,0){$M$};
+\end{tikzpicture}
+\end{minipage}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}[label=\alph*)]
+\item $\mathcal{A}=9\times9=\rep{81}\cc$.
+\item $\mathcal{A}=12\times7,5=\rep{90}\cc$.
+\item $\mathcal{A}=14\times5\div2=70\div2=\rep{35}\cc$.
+\item $\mathcal{A}=(9+5)\times6\div2=14\times6\div2=84\div2=\rep{42}\cc$.
+\item $r=4\div2=2$ cm. \ $\mathcal{A}\approx3,14\times2\times2$, donc $\mathcal{A}\approx\rep{12,56}\cc$.
+\end{enumerate}
+
+\cor{2}
+\begin{enumerate}
+\item Si deux figures sont superposables, alors \textbf{elles ont la même aire}.
+\item Aire du carré : $8\times8=64$, soit 64 cm². Les deux rectangles sont superposables, donc ils ont la même aire. \ $64\div2=32$ : chacun a une aire de \textbf{32 cm²}.
+\item \textbf{Non.} Un rectangle de 6 cm sur 2 cm et un rectangle de 4 cm sur 3 cm ont la même aire, 12 cm², mais ils ne sont pas superposables.
+\end{enumerate}
+
+\cor{3}
+\begin{enumerate}
+\item $\ell=91\div13=\rep{7}$ cm.
+\item $12\times12=144$, donc $c=\rep{12}$ cm.
+\item $h=2\times31,5\div9=63\div9=\rep{7}$ cm.
+\item $B+b=2\times40\div5=80\div5=16$. \ $b=16-10=\rep{6}$ cm.
+\item $r\times r=200,96\div3,14=64$ et $8\times8=64$, donc $r=\rep{8}$ cm.
+\end{enumerate}
+
+\cor{4}
+\begin{enumerate}
+\item $\mathcal{A}=(120+80)\times50\div2=200\times50\div2=10\,000\div2=\rep{5\,000}\mc$.
+
+1 ha = 10\,000 m² et $5\,000\div10\,000=0,5$ : l'aire du champ est \textbf{0,5 ha}.
+\item $900\times0,5=450$ : on récolte \textbf{450 kg} de mil.
+\end{enumerate}
+
+\cor{5}
+\begin{enumerate}
+\item Le diamètre du demi-disque est la largeur du rectangle : $6\div2=3$, donc $r=\rep{3}$ cm.
+\item Rectangle : $10\times6=60$, soit 60 cm².
+
+Demi-disque : $3,14\times3\times3=28,26$ et $28,26\div2=14,13$, soit environ 14,13 cm².
+
+Total : $60+14,13=74,13$. L'aire de la figure est environ \textbf{74,13 cm²}.
+\end{enumerate}
+
+\cor{6}
+Cour : $20\times15=300$, soit 300 m². \quad Bassin : $3,14\times2\times2=12,56$, soit environ 12,56 m².
+
+$300-12,56=287,44$ : il reste environ \textbf{287,44 m²}.
+
+\cor{7}
+\begin{enumerate}
+\item $M$ est le milieu de $[BC]$ : $12\div2=6$, donc $BM=MC=6$ cm. La hauteur issue de $A$ est $[AH]$ pour les deux triangles.
+
+Aire de $ABM$ : $6\times5\div2=15$, soit \textbf{15 cm²}. \quad Aire de $AMC$ : $6\times5\div2=15$, soit \textbf{15 cm²}.
+\item Ils ont la \textbf{même aire}, mais ils ne sont \textbf{pas superposables} : le côté $[AC]$ est plus long que tous les côtés du triangle $ABM$.
+\end{enumerate}
+
+\end{document}
