@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=1.6cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usetikzlibrary{babel}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. BA}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small Série d'exercices : Angles}\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textbf{\arabic*.},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\textbf{\alph*)},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newcounter{exo}
+\newcommand{\exo}[2]{\Needspace{3.5cm}\medskip\refstepcounter{exo}%
+{\large\bfseries\color{vert}Exercice \theexo{} : #1}\hfill{\small\itshape\color{black!60}#2}\par
+{\color{vert}\hrule height 0.6pt}\nopagebreak\medskip}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\usetikzlibrary{calc,intersections}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \secteur{A}{début}{fin}{couleur} : colorie un angle de sommet A (angles en degrés)
+\newcommand{\secteur}[4]{\fill[#4!35] (#1)--++(#2:0.5) arc[start angle=#2,end angle=#3,radius=0.5]--cycle;
+\draw[#4] ($(#1)+(#2:0.5)$) arc[start angle=#2,end angle=#3,radius=0.5];}
+% \mes{A}{direction}{texte} : écrit un texte près de A
+\newcommand{\mes}[3]{\node[font=\small] at ($(#1)+({#2}:1)$) {#3};}
+% \config{t}{a}{b} : sécante inclinée de t degrés, coupant en A et B deux droites inclinées de a et b degrés
+\newcommand{\config}[3]{\coordinate (A) at (#1:1.4);\coordinate (B) at (#1:-1.4);
+\draw[fig] ($(A)+(#2:-2.3)$)--($(A)+(#2:2.3)$) node[right,font=\small] {$(d)$};
+\draw[fig] ($(B)+(#3:-2.3)$)--($(B)+(#3:2.3)$) node[right,font=\small] {$(d')$};
+\draw[thick] (#1:-2.7)--(#1:2.7) node[above,font=\small] {$(\Delta)$};}
+% \huit{t}{a}{b} : numérote les 8 angles de \config{t}{a}{b}
+\newcommand{\huit}[3]{\mes{A}{(#1+180+#2)/2}{1}\mes{A}{(#1+#2)/2}{2}\mes{A}{(#1+540+#2)/2}{3}\mes{A}{(#1+360+#2)/2}{4}
+\mes{B}{(#1+180+#3)/2}{5}\mes{B}{(#1+#3)/2}{6}\mes{B}{(#1+540+#3)/2}{7}\mes{B}{(#1+360+#3)/2}{8}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=3mm,bottom=3mm]
+{\Large\bfseries Série d'exercices : Angles}\\[4pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee
+\end{tcolorbox}
+
+\exo{Opposés par le sommet ?}{Objectif 1}
+Dans quels cas les deux angles coloriés sont-ils opposés par le sommet ? Justifier.
+\begin{center}\begin{tabular}{@{}c@{\hspace{1.5cm}}c@{\hspace{1.5cm}}c@{}}
+\begin{tikzpicture}\coordinate (O) at (0,0);\secteur{O}{20}{140}{orangef}\secteur{O}{200}{320}{bleuf}\draw[thick] (200:1.3)--(20:1.3) (140:1.3)--(320:1.3);\pt{O}{right=6pt}\end{tikzpicture}&
+\begin{tikzpicture}\coordinate (O) at (0,0);\secteur{O}{20}{140}{orangef}\secteur{O}{140}{200}{bleuf}\draw[thick] (200:1.3)--(20:1.3) (140:1.3)--(320:1.3);\pt{O}{below=4pt}\end{tikzpicture}&
+\begin{tikzpicture}\coordinate (O) at (0,0);\secteur{O}{10}{80}{orangef}\secteur{O}{190}{300}{bleuf}\draw[thick] (0,0)--(10:1.3) (0,0)--(80:1.3) (0,0)--(190:1.3) (0,0)--(300:1.3);\pt{O}{above left}\end{tikzpicture}\\
+Figure 1&Figure 2&Figure 3
+\end{tabular}\end{center}
+
+\exo{Deux droites sécantes}{Objectifs 1, 2}
+\begin{minipage}{0.6\linewidth}
+Les droites $(xy)$ et $(zt)$ se coupent en $O$ et $\an{xOz}=48$°.
+\begin{questions}
+\item Nommer deux paires d'angles opposés par le sommet.
+
+\item Calculer $\an{yOt}$, $\an{zOy}$ et $\an{xOt}$ en justifiant.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}\coordinate (O) at (0,0);\secteur{O}{132}{180}{orangef}\draw[fig] (-2,0) node[left] {$x$}--(2,0) node[right] {$y$} (132:1.7) node[above] {$z$}--(312:1.7) node[below] {$t$};\mes{O}{156}{$48$°}\pt{O}{above right}\end{tikzpicture}
+\end{minipage}
+
+\exo{Nommer les paires d'angles}{Objectifs 3, 4, 5}
+\begin{minipage}{0.6\linewidth}
+La sécante $(\Delta)$ coupe $(d)$ en $A$ et $(d')$ en $B$. Donner :
+\begin{questions}
+\item les deux paires d'angles alternes-internes ;
+
+\item les deux paires d'angles alternes-externes ;
+
+\item les quatre paires d'angles correspondants.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]\config{60}{8}{-6}\huit{60}{8}{-6}\end{tikzpicture}
+\end{minipage}
+
+\exo{Huit angles d'un coup}{Objectifs 2, 6}
+\begin{minipage}{0.6\linewidth}
+Sur cette figure, les droites $(d)$ et $(d')$ sont \textbf{parallèles} et l'angle $2$ mesure $65$°.
+
+Calculer les mesures des sept autres angles, en citant à chaque fois la propriété utilisée.
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]\config{65}{0}{0}\huit{65}{0}{0}\end{tikzpicture}
+\end{minipage}
+
+\exo{Droites parallèles ou non ?}{Objectif 6}
+On garde les numéros des angles de l'exercice 3. Dans chaque cas, les droites $(d)$ et $(d')$ sont-elles parallèles ? Justifier.
+\begin{multicols}{2}\begin{items}
+\item l'angle $4$ et l'angle $6$ mesurent $72$°
+\item l'angle $2$ mesure $58$° et l'angle $6$ mesure $59$°
+\item l'angle $1$ et l'angle $7$ mesurent $110$°
+\item l'angle $3$ mesure $100$° et l'angle $6$ mesure $80$°
+\end{items}\end{multicols}
+
+\exo{Construire une parallèle}{Objectif 6}
+Tracer une droite $(d)$ et un point $A$ à environ $3$ cm de $(d)$. Avec une règle et un rapporteur, construire la parallèle à $(d)$ passant par $A$. Expliquer et justifier.
+
+\exo{Une parallèle dans un triangle}{Objectifs 3, 6}
+\begin{minipage}{0.58\linewidth}
+$ABC$ est un triangle tel que $\an{ABC}=55$° et $\an{ACB}=70$°. La droite $(DE)$ passe par $A$ et elle est parallèle à $(BC)$.
+\begin{questions}
+\item Calculer $\an{DAB}$ et $\an{EAC}$ en justifiant.
+
+\item En déduire $\an{BAC}$.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.65]\coordinate (B) at (0,0);\coordinate (C) at (4,0);\coordinate (A) at (2.632,3.759);\coordinate (D) at (0.2,3.759);\coordinate (E) at (5,3.759);\secteur{B}{0}{55}{orangef}\secteur{C}{110}{180}{bleuf}\draw[fig] (A)--(B)--(C)--cycle;\draw[ima] (-0.2,3.759)--(5.4,3.759);\mes{B}{27}{$55$°}\mes{C}{145}{$70$°}\pt{A}{above}\pt{B}{left}\pt{C}{right}\pt{D}{above}\pt{E}{above}\end{tikzpicture}
+\end{minipage}
+
+\exo{Le zigzag}{Objectifs 3, 6}
+\begin{minipage}{0.6\linewidth}
+Les droites $(d)$ et $(d')$ sont parallèles. Calculer l'angle $\an{AMB}$.
+
+\textbf{Aide :} tracer la parallèle à $(d)$ passant par $M$.
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}\coordinate (M) at (0,0);\coordinate (A) at (140:2);\coordinate (B) at (215:2);\secteur{A}{-40}{0}{orangef}\secteur{B}{0}{35}{orangef}\draw[fig] ($(A)+(-0.7,0)$)--($(A)+(3,0)$) node[right] {$(d)$};\draw[fig] ($(B)+(-0.7,0)$)--($(B)+(3,0)$) node[right] {$(d')$};\draw[thick] (A)--(M)--(B);\mes{A}{-20}{$40$°}\mes{B}{17}{$35$°}\pt{A}{above}\pt{B}{below}\pt{M}{right}\end{tikzpicture}
+\end{minipage}
+
+\exo{Vrai ou faux}{Objectifs 1 à 6}
+Répondre par vrai ou faux, en justifiant.
+\begin{items}
+\item Deux angles qui ont le même sommet sont opposés par le sommet.
+\item Deux angles opposés par le sommet peuvent mesurer $50$° et $130$°.
+\item Deux angles alternes-internes ont toujours la même mesure.
+\item Si deux droites forment avec une sécante deux angles correspondants de même mesure, alors elles sont parallèles.
+\end{items}
+
+\exo{Les deux rues}{Objectifs 2, 5, 6}
+Deux rues parallèles sont coupées par une avenue droite. À un croisement, l'avenue forme avec la première rue un angle de $125$°.
+\begin{questions}
+\item Combien mesurent les trois autres angles à ce croisement ?
+\item Un panneau triangulaire doit être placé dans un angle aigu du second croisement. Combien mesure cet angle ? Justifier.
+\end{questions}
+
+\end{document}

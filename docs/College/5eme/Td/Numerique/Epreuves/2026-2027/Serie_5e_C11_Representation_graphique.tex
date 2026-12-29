@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=1.6cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usetikzlibrary{babel}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. BA}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small Série d'exercices : Représentation graphique d'un tableau}\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textbf{\arabic*.},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\textbf{\alph*)},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newcounter{exo}
+\newcommand{\exo}[2]{\Needspace{3.5cm}\medskip\refstepcounter{exo}%
+{\large\bfseries\color{vert}Exercice \theexo{} : #1}\hfill{\small\itshape\color{black!60}#2}\par
+{\color{vert}\hrule height 0.6pt}\nopagebreak\medskip}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+% \para{A}{B}{C}{D} : D est le quatrième sommet du parallélogramme ABCD
+\newcommand{\para}[4]{\coordinate (#4) at ($(#1)+(#3)-(#2)$);}
+
+% --- Repères ---
+\newcommand{\co}[2]{(#1\,;\,#2)}
+% \repere{xmin}{xmax}{ymin}{ymax} : quadrillage, axes gradués de 1 en 1, origine O
+\newcommand{\repere}[4]{%
+  \draw[black!18,thin] (#1,#3) grid (#2,#4);
+  \draw[->,thick] (#1,0)--(#2+0.5,0);\draw[->,thick] (0,#3)--(0,#4+0.5);
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,0.08)--(\i,-0.08) node[below,font=\scriptsize,inner sep=2pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (0.08,\i)--(-0.08,\i) node[left,font=\scriptsize,inner sep=2pt]{$\i$};\fi}
+  \node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};}
+% \graphe{nb x}{pas x}{nb y}{pas y}{titre x}{titre y} : premier quadrant, coordonnées en valeurs réelles
+\newcommand{\graphe}[6]{%
+  \foreach \i in {1,...,#1}{\pgfmathtruncatemacro{\v}{\i*#2}\draw[black!18,thin] (\v,0)--(\v,#3*#4);\node[below,font=\scriptsize] at (\v,0) {$\v$};}
+  \foreach \i in {1,...,#3}{\pgfmathtruncatemacro{\v}{\i*#4}\draw[black!18,thin] (0,\v)--(#1*#2,\v);\node[left,font=\scriptsize] at (0,\v) {$\v$};}
+  \draw[->,thick] (0,0)--(#1*#2+0.6*#2,0) node[right,font=\small]{#5};\draw[->,thick] (0,0)--(0,#3*#4+0.6*#4) node[above,font=\small]{#6};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};}
+\newcommand{\croix}[1]{\node[orangef,font=\bfseries,inner sep=0pt] at (#1) {$\boldsymbol{\times}$};}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=3mm,bottom=3mm]
+{\Large\bfseries Série d'exercices : Représentation graphique d'un tableau}\\[4pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee
+\end{tcolorbox}
+
+\exo{Vocabulaire}{Objectifs 1, 2}
+Compléter :
+\begin{items}
+\item Un repère orthogonal est formé de deux axes gradués $\ldots$ de même origine.
+\item L'axe horizontal est l'axe des $\ldots$ et l'axe vertical est l'axe des $\ldots$
+\item Le point $M\co{5}{-2}$ a pour abscisse $\ldots$ et pour ordonnée $\ldots$
+\item L'origine du repère a pour coordonnées $\ldots$
+\end{items}
+
+\exo{Lire des coordonnées}{Objectif 2}
+\begin{minipage}{0.46\linewidth}
+\begin{questions}
+\item Lire les coordonnées des points $A$, $B$, $C$, $D$, $E$, $F$ et $G$.
+
+\item Quels points ont la même ordonnée ?
+
+\item Quel point a une abscisse et une ordonnée négatives ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.52\linewidth}\centering
+\begin{tikzpicture}[scale=0.7]\repere{-5}{5}{-3}{4}\foreach \n/\x/\y/\q in {A/4/1/above right,B/-2/4/above left,C/-4/-2/below left,D/1/-3/right,E/3/0/above right,F/0/2/above right,G/2.5/4/above}{\fill[bleuf] (\x,\y) circle (2.2pt) node[\q] {$\n$};}\end{tikzpicture}
+\end{minipage}
+
+\exo{Placer des points}{Objectif 1}
+Tracer un repère orthogonal d'origine $O$, avec $1$ cm pour une unité sur chaque axe.
+\begin{questions}
+\item Placer les points $A\co{-3}{1}$, $B\co{1}{3}$, $C\co{3}{-1}$ et $D\co{-1}{-3}$, puis tracer $ABCD$.
+\item Comparer les coordonnées de $A$ et $C$, puis celles de $B$ et $D$. Que représente $O$ pour $[AC]$ et $[BD]$ ?
+\item Que peut-on en déduire pour le quadrilatère $ABCD$ ?
+\end{questions}
+
+\exo{Sans faire de figure}{Objectifs 1, 2}
+On donne $R\co{0}{4}$, $S\co{-3}{0}$, $T\co{2}{2}$, $U\co{0}{-1,5}$ et $V\co{-3}{5}$.
+\begin{questions}
+\item Quels points sont sur l'axe des abscisses ? sur l'axe des ordonnées ?
+\item Quels sont les deux points situés sur une même parallèle à l'axe des ordonnées, en dehors de cet axe ?
+\end{questions}
+
+\exo{Coordonnées et symétries}{Objectifs 1, 2}
+\begin{questions}
+\item Dans un repère orthogonal (même unité sur les deux axes), placer $P\co{2}{3}$.
+\item Construire et lire les coordonnées du symétrique de $P$ par rapport à l'origine $O$, par rapport à l'axe des abscisses, puis par rapport à l'axe des ordonnées.
+\end{questions}
+
+\exo{Représenter un tableau}{Objectif 3}
+Voici la masse d'un enfant à différents âges.
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|c|c|c|c|c|}\hline
+Âge (années)&$1$&$2$&$4$&$6$&$8$\\\hline
+Masse (kg)&$9$&$12$&$16$&$20$&$25$\\\hline
+\end{tabular}\end{center}
+\begin{questions}
+\item Représenter ce tableau dans un repère orthogonal : $1$ cm pour $1$ an en abscisse, $1$ cm pour $5$ kg en ordonnée. Relier les points par des segments.
+\item Lire sur le graphique la masse de l'enfant à $5$ ans environ.
+\item Est-ce un tableau de proportionnalité ? Justifier.
+\end{questions}
+
+\exo{Deux tableaux à comparer}{Objectif 3}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+Tableau 1 : \begin{tabular}{|c|c|c|c|}\hline $x$&$1$&$2$&$4$\\\hline $y$&$1,5$&$3$&$6$\\\hline\end{tabular}\qquad\qquad Tableau 2 : \begin{tabular}{|c|c|c|c|}\hline $x$&$1$&$2$&$4$\\\hline $y$&$3$&$4$&$6$\\\hline\end{tabular}
+\end{center}
+\begin{questions}
+\item Représenter les deux tableaux dans un même repère orthogonal, avec deux couleurs.
+\item Dans chaque cas, les points sont-ils alignés ? alignés avec l'origine ?
+\item Quel est le tableau de proportionnalité ? Vérifier par le calcul.
+\end{questions}
+
+\exo{Du graphique au tableau}{Objectifs 2, 3}
+\begin{minipage}{0.45\linewidth}
+Le graphique donne la hauteur de pluie tombée dans un village, de juin (mois $6$) à octobre (mois $10$).
+\begin{questions}
+\item Faire le tableau de correspondance.
+
+\item Quel est le mois le plus pluvieux ?
+
+\item Pendant quels mois est-il tombé plus de $200$ mm ?
+
+\item Calculer la hauteur totale de pluie.
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.53\linewidth}\centering
+\begin{tikzpicture}[x=0.58cm,y=0.011cm]\graphe{10}{1}{7}{50}{}{pluie (mm)}\draw[aux] (6,150)--(7,250)--(8,350)--(9,300)--(10,100);\foreach \p in {{6,150},{7,250},{8,350},{9,300},{10,100}}{\croix{\p}}\node[font=\small] at (9.5,-65) {mois};\end{tikzpicture}
+\end{minipage}
+
+\exo{Avec des nombres négatifs}{Objectifs 1, 3}
+\begin{center}\renewcommand{\arraystretch}{1.25}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$x$&$-2$&$-1$&$0$&$1$&$2$\\\hline
+$y$&$4$&$1$&$0$&$1$&$4$\\\hline
+\end{tabular}\end{center}
+\begin{questions}
+\item Représenter ce tableau dans un repère orthogonal ($1$ cm pour une unité sur chaque axe).
+\item Les points sont-ils alignés ?
+\item Quel axe de symétrie l'ensemble de ces points possède-t-il ?
+\item Quel calcul permet de passer de $x$ à $y$ ?
+\end{questions}
+
+\end{document}

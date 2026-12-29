@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=1.6cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usetikzlibrary{babel}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. BA}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small Série d'exercices : Géométrie dans l'espace}\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textbf{\arabic*.},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\textbf{\alph*)},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newcounter{exo}
+\newcommand{\exo}[2]{\Needspace{3.5cm}\medskip\refstepcounter{exo}%
+{\large\bfseries\color{vert}Exercice \theexo{} : #1}\hfill{\small\itshape\color{black!60}#2}\par
+{\color{vert}\hrule height 0.6pt}\nopagebreak\medskip}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% --- Perspective cavalière : fuyantes à 45°, coefficient 0,5 ---
+% coordonnées (x,y,z) : x vers la droite, y vers l'arrière, z vers le haut
+\tikzset{esp/.style={x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)}},cache/.style={thick,dashed,bleuf!75}}
+% \pave{AB}{BC}{AE} : pavé droit ABCDEFGH
+\newcommand{\pave}[3]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#2,0);\coordinate (D) at (0,#2,0);
+  \coordinate (E) at (0,0,#3);\coordinate (F) at (#1,0,#3);\coordinate (G) at (#1,#2,#3);\coordinate (H) at (0,#2,#3);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[fig] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\nompave}{\pt{A}{below left}\pt{B}{below right}\pt{C}{right}\pt{D}{above right}\pt{E}{left}\pt{F}{below left}\pt{G}{right}\pt{H}{above}}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+% \para{A}{B}{C}{D} : D est le quatrième sommet du parallélogramme ABCD
+\newcommand{\para}[4]{\coordinate (#4) at ($(#1)+(#3)-(#2)$);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=3mm,bottom=3mm]
+{\Large\bfseries Série d'exercices : Géométrie dans l'espace}\\[4pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee
+\end{tcolorbox}
+
+\exo{Prisme droit ou non ?}{Objectif 1}
+Parmi ces objets, lesquels ont la forme d'un prisme droit ? Justifier.
+\begin{multicols}{2}\begin{items}
+\item une boîte de conserve cylindrique
+\item une boîte d'allumettes
+\item un dé à jouer (cube)
+\item une pyramide
+\item une tente à deux pans dont les entrées sont des triangles superposables
+\item un ballon
+\end{items}\end{multicols}
+
+\exo{Compter faces, sommets et arêtes}{Objectif 2}
+Compléter le tableau pour des prismes droits.
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|c|}\hline
+Nombre de côtés de la base & $3$ & $4$ & $6$ & \\\hline
+Nombre de faces & & & & \\\hline
+Nombre de sommets & & & & $16$\\\hline
+Nombre d'arêtes & & & & \\\hline
+\end{tabular}\end{center}
+
+\exo{Lire une représentation plane}{Objectifs 2, 4}
+\begin{minipage}{0.6\linewidth}
+$ABCDEF$ est un prisme droit représenté en perspective cavalière (fuyantes à $45$°, tracées deux fois plus petites).
+\begin{questions}
+\item Nommer ses bases, ses faces latérales et ses arêtes latérales.
+
+\item Quelles sont les arêtes cachées ?
+
+\item Quelle est la nature de la face $BCFE$ ? Quelle forme a-t-elle sur le dessin ?
+
+\item Sur un dessin en vraie grandeur, $[BE]$ mesure $2,5$ cm. Quelle est la hauteur du prisme ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[scale=0.8,esp]\coordinate (A) at (0,0,0);\coordinate (B) at (3,0,0);\coordinate (C) at (1.2,0,2.2);\coordinate (D) at (0,5,0);\coordinate (E) at (3,5,0);\coordinate (F) at (1.2,5,2.2);\draw[cache] (A)--(D)--(E) (D)--(F);\draw[fig] (A)--(B)--(C)--cycle (B)--(E)--(F)--(C);\pt{A}{below}\pt{B}{below}\pt{C}{above left}\pt{D}{below right}\pt{E}{right}\pt{F}{above}\end{tikzpicture}
+\end{minipage}
+
+\exo{Représenter un prisme droit}{Objectif 3}
+Représenter en perspective cavalière un prisme droit $ABCDEF$ de hauteur $6$ cm. Sa base avant $ABC$ est un triangle rectangle en $A$, avec $AB=4$ cm et $AC=3$ cm.
+
+\exo{Patron ou non ?}{Objectif 5}
+Lesquelles de ces figures sont des patrons d'un prisme droit ? Justifier.
+\begin{center}\begin{tabular}{@{}c@{\hspace{1.2cm}}c@{\hspace{1.2cm}}c@{}}
+\begin{tikzpicture}[scale=0.75]\draw[fig] (0,0) rectangle (1,1.8) (1,0) rectangle (2.5,1.8) (2.5,0) rectangle (3.5,1.8) (3.5,0) rectangle (5,1.8) (1,1.8) rectangle (2.5,2.8) (1,0) rectangle (2.5,-1);\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.75]\path (0,-1)--(0,2.8);\draw[fig] (0,0) rectangle (1.2,1.8) (1.2,0) rectangle (2.4,1.8) (1.2,1.8)--(1.8,2.839)--(2.4,1.8) (1.2,0)--(1.8,-1.039)--(2.4,0);\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.75]\path (0,-1)--(0,2.8);\draw[fig] (0,0) rectangle (1.2,1.8) (1.2,0) rectangle (2.4,1.8) (2.4,0) rectangle (3.6,1.8) (2.4,1.8)--(3,2.839)--(3.6,1.8) (0,0)--(0.6,-1.039)--(1.2,0);\end{tikzpicture}\\
+Figure 1&Figure 2&Figure 3
+\end{tabular}\end{center}
+
+\exo{Construire un patron}{Objectif 6}
+Construire en vraie grandeur un patron du prisme droit de hauteur $4$ cm dont la base est un triangle équilatéral de côté $3$ cm.
+
+\exo{Droites et plans dans un cube}{Objectifs 7, 8}
+\begin{minipage}{0.6\linewidth}
+$ABCDEFGH$ est un cube.
+\begin{questions}
+\item Nommer le plan parallèle au plan $(ABC)$, puis celui qui est parallèle au plan $(ABF)$.
+
+\item Nommer les droites parallèles à $(AE)$ qui portent une arête.
+
+\item Nommer les arêtes perpendiculaires à $[AB]$.
+
+\item Nommer deux plans perpendiculaires à la droite $(AE)$.
+
+\item Les plans $(ABF)$ et $(ABC)$ sont-ils perpendiculaires ? Justifier.
+
+\item Les droites $(EF)$ et $(CG)$ sont-elles parallèles ? sécantes ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[scale=0.95,esp]\pave{3}{3}{3}\nompave\end{tikzpicture}
+\end{minipage}
+
+\exo{Calculer des aires et des volumes}{Objectifs 9, 10}
+Calculer l'aire latérale, l'aire totale et le volume de chaque prisme droit :
+\begin{items}
+\item base : triangle rectangle de côtés $6$ cm, $8$ cm et $10$ cm (l'hypoténuse) ; hauteur $15$ cm ;
+\item base : rectangle de $5$ cm sur $4$ cm ; hauteur $3$ cm ;
+\item base : polygone de périmètre $30$ cm et d'aire $52$ cm$^2$ ; hauteur $1,5$ dm.
+\end{items}
+
+\exo{Retrouver la hauteur}{Objectifs 9, 10}
+\begin{questions}
+\item Un prisme droit a un volume de $150$ cm$^3$ et une base d'aire $25$ cm$^2$. Calculer sa hauteur.
+\item Un prisme droit a une aire latérale de $96$ cm$^2$ et une base de périmètre $16$ cm. Calculer sa hauteur.
+\end{questions}
+
+\exo{L'abreuvoir}{Objectifs 1, 10}
+\begin{minipage}{0.58\linewidth}
+Un abreuvoir a la forme d'un prisme droit de longueur $1,5$ m. Ses bases sont des triangles isocèles de base $40$ cm et de hauteur $30$ cm.
+\begin{questions}
+\item Quelle est la hauteur du prisme, en centimètres ?
+
+\item Calculer l'aire d'une base.
+
+\item Combien de litres d'eau peut-il contenir ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.9,esp]\coordinate (A) at (0,0,0);\coordinate (B) at (1.6,0,0);\coordinate (S) at (0.8,0,-1.2);\coordinate (A2) at (0,5,0);\coordinate (B2) at (1.6,5,0);\coordinate (S2) at (0.8,5,-1.2);\draw[cache] (S2)--(A2);\draw[fig] (A)--(B)--(S)--cycle (A)--(A2)--(B2)--(B) (S)--(S2)--(B2);\draw[<->,orangef] (0,5,0.18)--(1.6,5,0.18) node[midway,above,font=\small] {$40$ cm};\end{tikzpicture}
+\end{minipage}
+
+\end{document}

@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=1.6cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usetikzlibrary{babel}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. BA}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small Série d'exercices : Triangles}\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textbf{\arabic*.},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\textbf{\alph*)},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newcounter{exo}
+\newcommand{\exo}[2]{\Needspace{3.5cm}\medskip\refstepcounter{exo}%
+{\large\bfseries\color{vert}Exercice \theexo{} : #1}\hfill{\small\itshape\color{black!60}#2}\par
+{\color{vert}\hrule height 0.6pt}\nopagebreak\medskip}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \circonscrit{A}{B}{C}{O} : O est le centre du cercle circonscrit au triangle ABC
+\newcommand{\circonscrit}[4]{\coordinate (m1) at ($(#1)!0.5!(#2)$);\coordinate (n1) at ($(m1)!1cm!90:(#2)$);
+\coordinate (m2) at ($(#2)!0.5!(#3)$);\coordinate (n2) at ($(m2)!1cm!90:(#3)$);
+\coordinate (#4) at (intersection of m1--n1 and m2--n2);}
+\newcommand{\cercle}[3]{\node[draw=#3,thick,circle through=(#2)] at (#1) {};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=3mm,bottom=3mm]
+{\Large\bfseries Série d'exercices : Triangles}\\[4pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee
+\end{tcolorbox}
+
+\exo{Restituer : droites et angles du triangle}{Objectifs 1, 3, 4, 5, 6}
+Compléter :
+\begin{items}
+\item La somme des mesures des angles d'un triangle est égale à \dotfill
+\item Les trois médiatrices d'un triangle sont \dotfill
+\item Leur point de concours est \dotfill
+\item Les trois hauteurs d'un triangle sont \dotfill
+\item Leur point de concours s'appelle \dotfill
+\end{items}
+
+\exo{Restituer : le triangle rectangle}{Objectifs 8, 9, 10, 14}
+\begin{questions}
+\item $ABC$ est un triangle rectangle en $A$ et $I$ est le milieu de $[BC]$. Compléter :
+\begin{items}
+\item $\an{ABC}+\an{ACB}=\ldots$
+\item Le centre du cercle circonscrit à $ABC$ est $\ldots$ et son diamètre est $\ldots$
+\item $IA=\ldots=\ldots$
+\end{items}
+\item Citer les trois conditions qui permettent de reconnaître un triangle rectangle.
+\end{questions}
+
+\exo{Calculer des angles}{Objectifs 2, 11, 19}
+Calculer la mesure demandée :
+\begin{items}
+\item $ABC$ avec $\an{A}=47$° et $\an{B}=68$° ; calculer $\an{C}$.
+\item $DEF$ rectangle en $D$ avec $\an{E}=34$° ; calculer $\an{F}$.
+\item $GHK$ isocèle en $G$ avec $\an{G}=40$° ; calculer $\an{H}$ et $\an{K}$.
+\item $LMN$ isocèle en $L$ avec $\an{M}=35$° ; calculer $\an{N}$ et $\an{L}$.
+\end{items}
+
+\exo{Des angles à partager}{Objectifs 2, 15}
+Dans un triangle $ABC$, l'angle $\an{B}$ est le double de l'angle $\an{A}$ et l'angle $\an{C}$ est le triple de l'angle $\an{A}$.
+\begin{questions}
+\item Calculer les trois angles.
+\item Quelle est la nature du triangle $ABC$ ? Justifier avec deux angles complémentaires.
+\end{questions}
+
+\exo{Cercle circonscrit}{Objectifs 3, 5, 7, 12}
+\begin{questions}
+\item Construire un triangle $ABC$ tel que $AB=6$ cm, $BC=5$ cm et $AC=4$ cm, puis son cercle circonscrit. Combien de médiatrices suffit-il de tracer ? Pourquoi ?
+\item $DEF$ est un triangle rectangle en $D$ avec $EF=7$ cm. Sans tracer de médiatrice, donner le centre et le rayon de son cercle circonscrit.
+\end{questions}
+
+\exo{L'orthocentre}{Objectifs 4, 6, 7}
+\begin{minipage}{0.6\linewidth}
+Dans le triangle $ABC$, les hauteurs $(BK)$ et $(CL)$ se coupent en $H$.
+\begin{questions}
+\item Que représente le point $H$ pour le triangle $ABC$ ?
+
+\item Démontrer que les droites $(AH)$ et $(BC)$ sont perpendiculaires.
+
+\item Où se trouve l'orthocentre d'un triangle rectangle ?
+\end{questions}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]\coordinate (A) at (1.6,3);\coordinate (B) at (0,0);\coordinate (C) at (4.4,0);\pied{B}{A}{C}{K}\pied{C}{A}{B}{L}\coordinate (H) at (intersection of B--K and C--L);\droit{B}{K}{A}\droit{A}{L}{C}\draw[fig] (A)--(B)--(C)--cycle;\draw[ima] (B)--(K) (C)--(L);\pt{A}{above}\pt{B}{left}\pt{C}{right}\pt{K}{above right}\pt{L}{left}\pt{H}{below=2pt}\end{tikzpicture}
+\end{minipage}
+
+\exo{Le milieu de l'hypoténuse}{Objectifs 10, 13}
+\begin{questions}
+\item $ABC$ est rectangle en $A$ et $I$ est le milieu de $[BC]$. On donne $AI=4,5$ cm. Calculer $IB$ et $BC$.
+\item $MNP$ est rectangle en $M$, avec $NP=11$ cm, et $J$ est le milieu de $[NP]$. Calculer $MJ$.
+\end{questions}
+
+\exo{Rectangle ou non ?}{Objectifs 14, 15, 16, 17}
+Dans chaque cas, dire si le triangle est rectangle et préciser en quel sommet. Justifier.
+\begin{items}
+\item $ABC$, avec $\an{A}=52$° et $\an{B}=38$°.
+\item $DEF$, avec $\an{D}=47$° et $\an{E}=44$°.
+\item $GHK$, dont les sommets sont sur un cercle de diamètre $[HK]$.
+\item $RST$, où $I$ est le milieu de $[RS]$ et $IR=IT=3$ cm.
+\end{items}
+
+\exo{Triangles isocèles}{Objectifs 18, 20, 21}
+\begin{questions}
+\item $ABC$ est un triangle avec $\an{A}=50$° et $\an{B}=65$°. Montrer qu'il est isocèle et préciser son sommet principal.
+\item $DEF$ est isocèle en $D$. Quel est son axe de symétrie ?
+\item La droite $(d)$ est un axe de symétrie du triangle $RST$ et passe par $R$. Que peut-on dire de ce triangle ?
+\end{questions}
+
+\exo{Le triangle équilatéral}{Objectifs 19, 21, 22}
+\begin{questions}
+\item Tracer un triangle équilatéral de côté $4$ cm et tous ses axes de symétrie. Combien y en a-t-il ?
+\item Combien mesure chacun de ses angles ? Justifier.
+\item Un triangle isocèle a un angle à la base de $60$°. Montrer qu'il est équilatéral.
+\end{questions}
+
+\exo{Un point sur un cercle}{Objectifs 11, 13, 16, 21}
+$[AB]$ est un diamètre d'un cercle de centre $O$, avec $AB=10$ cm. $C$ est un point du cercle tel que $\an{BAC}=30$°.
+\begin{questions}
+\item Faire une figure. Quelle est la nature du triangle $ABC$ ? Justifier.
+\item Calculer $\an{ABC}$.
+\item Calculer $OC$, puis montrer que le triangle $OBC$ est équilatéral. En déduire $BC$.
+\end{questions}
+
+\end{document}

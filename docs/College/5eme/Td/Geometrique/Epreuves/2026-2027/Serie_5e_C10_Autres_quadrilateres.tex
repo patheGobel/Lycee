@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=1.6cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usetikzlibrary{babel}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. BA}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small Série d'exercices : Autres quadrilatères}\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\textbf{\arabic*.},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\textbf{\alph*)},itemsep=2pt,topsep=1pt,leftmargin=*}
+\newcounter{exo}
+\newcommand{\exo}[2]{\Needspace{3.5cm}\medskip\refstepcounter{exo}%
+{\large\bfseries\color{vert}Exercice \theexo{} : #1}\hfill{\small\itshape\color{black!60}#2}\par
+{\color{vert}\hrule height 0.6pt}\nopagebreak\medskip}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+% \para{A}{B}{C}{D} : D est le quatrième sommet du parallélogramme ABCD
+\newcommand{\para}[4]{\coordinate (#4) at ($(#1)+(#3)-(#2)$);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=3mm,bottom=3mm]
+{\Large\bfseries Série d'exercices : Autres quadrilatères}\\[4pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee
+\end{tcolorbox}
+
+\exo{Restituer les propriétés}{Objectifs 5, 10, 15}
+Recopier le tableau et mettre une croix quand la propriété est toujours vraie.
+\begin{center}\renewcommand{\arraystretch}{1.3}\begin{tabular}{|l|c|c|c|}\hline
+Propriété & Rectangle & Losange & Carré\\\hline
+Ses côtés opposés sont parallèles & & & \\\hline
+Il a quatre angles droits & & & \\\hline
+Ses quatre côtés ont la même longueur & & & \\\hline
+Ses diagonales ont le même milieu & & & \\\hline
+Ses diagonales ont la même longueur & & & \\\hline
+Ses diagonales sont perpendiculaires & & & \\\hline
+\end{tabular}\end{center}
+
+\exo{Identifier un quadrilatère}{Objectif 1}
+Donner la nature la plus précise de chaque quadrilatère :
+\begin{items}
+\item $ABCD$ a quatre angles droits, avec $AB=5$ cm et $BC=3$ cm.
+\item $EFGH$ a quatre côtés de $6$ cm et $\an{E}=50$°.
+\item $IJKL$ a quatre angles droits et quatre côtés de $4$ cm.
+\item Dans $RSTU$, $(RS)$ est parallèle à $(UT)$, avec $RS=8$ cm et $UT=5$ cm.
+\end{items}
+
+\exo{Reconnaître un trapèze}{Objectifs 3, 4}
+Dans chaque cas, montrer que le quadrilatère est un trapèze et nommer ses bases.
+\begin{center}\begin{tabular}{@{}c@{\hspace{1.2cm}}c@{\hspace{1.2cm}}c@{}}
+\begin{tikzpicture}[scale=0.75]\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (D) at (1.4,2.18);\coordinate (C) at (3.2,2.18);\ang{D}{B}{A}{orangef}{}\ang{B}{D}{C}{orangef}{}\draw[thick] (B)--(D);\draw[fig] (A)--(B)--(C)--(D)--cycle;\node[font=\small] at (2.6,0.3) {$40$°};\node[font=\small] at (2.6,1.85) {$40$°};\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{D}{above}\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.75]\coordinate (E) at (0,0);\coordinate (F) at (3,0);\coordinate (H) at (70:2.6);\coordinate (G) at ($(F)+(70:1.7)$);\coordinate (X) at (4.6,0);\ang{F}{E}{H}{orangef}{}\ang{X}{F}{G}{orangef}{}\draw[thick] (F)--(X) node[right] {$x$};\draw[fig] (E)--(F)--(G)--(H)--cycle;\node[font=\small] at (1,0.45) {$70$°};\node[font=\small] at (4.1,0.45) {$70$°};\pt{E}{below}\pt{F}{below}\pt{G}{above}\pt{H}{above}\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.75]\coordinate (I) at (0,0);\coordinate (J) at (3.6,0);\coordinate (K) at (2.2,2.2);\coordinate (L) at (0,2.2);\droit{J}{I}{L}\droit{I}{L}{K}\draw[fig] (I)--(J)--(K)--(L)--cycle;\pt{I}{below}\pt{J}{below}\pt{K}{above}\pt{L}{above}\end{tikzpicture}\\
+Figure 1&Figure 2 ($F\in[Ex)$)&Figure 3
+\end{tabular}\end{center}
+
+\exo{Construire un trapèze}{Objectif 2}
+Construire à la règle, au compas et au rapporteur un trapèze $ABCD$ de bases $[AB]$ et $[DC]$ tel que $AB=7$ cm, $AD=4$ cm, $\an{DAB}=70$° et $DC=3$ cm.
+
+\exo{Construire un rectangle}{Objectifs 2, 6}
+Construire à la règle et au compas :
+\begin{items}
+\item un rectangle $ABCD$ tel que $AB=6$ cm et $AD=4$ cm ;
+\item un rectangle $EFGH$ dont les diagonales mesurent $7$ cm.
+\end{items}
+
+\exo{Rectangle ou non ?}{Objectifs 7, 8, 9}
+Dans chaque cas, le quadrilatère est-il un rectangle ? Justifier.
+\begin{items}
+\item $ABCD$ est un quadrilatère avec $\an{A}=\an{B}=\an{C}=90$°.
+\item $EFGH$ est un parallélogramme avec $\an{F}=90$°.
+\item $IJKL$ est un parallélogramme avec $IK=JL=8$ cm.
+\item $MNPQ$ est un quadrilatère avec $MP=NQ$.
+\end{items}
+
+\exo{Construire un losange}{Objectifs 2, 11}
+\begin{questions}
+\item Construire à la règle et au compas un losange $ABCD$ de côté $5$ cm tel que $AC=8$ cm.
+\item Construire à la règle et au compas un losange $EFGH$ tel que $EG=6$ cm et $FH=3$ cm.
+\end{questions}
+
+\exo{Losange ou non ?}{Objectifs 12, 13, 14}
+Dans chaque cas, le quadrilatère est-il un losange ? Justifier.
+\begin{items}
+\item $ABCD$ est un quadrilatère avec $AB=BC=CD=DA$.
+\item $EFGH$ est un parallélogramme et $(EG)$ est perpendiculaire à $(FH)$.
+\item $IJKL$ est un parallélogramme avec $IJ=JK=5$ cm.
+\item $MNPQ$ est un parallélogramme avec $MN=PQ=4$ cm.
+\end{items}
+
+\exo{Calculer dans un rectangle et un losange}{Objectifs 5, 10}
+\begin{questions}
+\item $ABCD$ est un rectangle de centre $O$, avec $AB=12$ cm, $BC=5$ cm, $AC=13$ cm et $\an{OAB}=23$°. Calculer $BD$, $OB$ et $\an{AOB}$.
+\item $EFGH$ est un losange avec $EF=6$ cm et $\an{FEG}=32$°. Calculer son périmètre, puis $\an{FEH}$ et $\an{EFG}$.
+\end{questions}
+
+\exo{Le carré}{Objectifs 2, 15, 16}
+\begin{questions}
+\item Dans chaque cas, montrer que le quadrilatère est un carré.
+\begin{items}
+\item $ABCD$ est un rectangle dont les diagonales sont perpendiculaires.
+\item $EFGH$ est un losange et $\an{E}=90$°.
+\item $IJKL$ est un quadrilatère qui a trois angles droits, avec $IJ=JK$.
+\end{items}
+\item Construire à la règle et au compas un carré dont les diagonales mesurent $5$ cm.
+\item Combien d'axes de symétrie un carré a-t-il ? Lesquels ?
+\end{questions}
+
+\exo{Du triangle au rectangle}{Objectifs 5, 8, 14, 16}
+$ABC$ est un triangle rectangle en $A$. $I$ est le milieu de $[BC]$ et $D$ est le symétrique de $A$ par rapport à $I$.
+\begin{questions}
+\item Montrer que $ABDC$ est un parallélogramme, puis un rectangle.
+\item On donne $BC=9$ cm. En déduire $AD$ et $AI$.
+\item Quelle condition faut-il ajouter sur $AB$ et $AC$ pour que $ABDC$ soit un carré ?
+\end{questions}
+
+\end{document}
