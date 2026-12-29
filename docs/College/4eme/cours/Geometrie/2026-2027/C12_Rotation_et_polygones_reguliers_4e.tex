@@ -1,0 +1,743 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+\usetikzlibrary{calc}
+% --- Géométrie : \pg{(x,y)}{nom}{position} place un point ; \dr{sommet}{angle} code un angle droit
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+%
+\newcommand{\cc}[2]{\mathcal C(#1\,;#2)}
+
+% \mq{point}{point}{symbole} : code l'égalité de longueurs au milieu d'un segment
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\definecolor{rougec}{RGB}{200,30,30}
+\newcommand{\pa}{/\!/}
+
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\tikzset{im/.style={vertc,very thick},rot/.style={->,>=stealth,orangec,thick,dashed}}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 12}\\[4pt]
+{\Huge\bfseries\color{vertc} Rotation et polygones réguliers}\\[6pt]
+{\classe{} \quad Durée : 10 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Cercle (rayon, corde, périmètre) ; angles et rapporteur ; triangles isocèle et équilatéral ; symétries axiale et centrale ; médiatrice ; tangente à un cercle.
+
+\textbf{\color{vertc}Matériel.} Règle graduée, équerre, compas, rapporteur, papier calque.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.8cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Angle au centre et arc de cercle & 1, 2 et 3 & 1 h 30\\
+II. Rotation : image d'un point, d'une figure & préparation de 4 à 13 & 1 h 30\\
+III. Propriétés de la rotation & 4 à 11 & 3 h\\
+IV. Construire un polygone régulier & 12 et 13 & 1 h 30\\
+V. Cercles et symétries d'un polygone régulier & 14, 15 et 16 & 1 h 30\\
+VI. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{10 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Angle au centre et arc de cercle}
+\begin{activite}{partager un disque}
+On partage un disque de centre $O$ et de rayon 6 cm en parts égales, comme une galette.
+\begin{enumerate}
+\item Calculer le périmètre du cercle en fonction de $\pi$.
+\item On fait 4 parts égales. Quelle est la mesure de l'angle de chaque part, au point $O$ ? Quelle est la longueur de l'arc qui la borde ?
+\item Mêmes questions avec 6 parts, puis avec 12 parts.
+\item Compléter : si l'angle est divisé par 3, la longueur de l'arc est \ldots
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Le périmètre est $2\times\pi\times6=12\pi$ cm.
+\item L'angle mesure $360^\circ\div4=90^\circ$ et l'arc mesure $12\pi\div4=3\pi$ cm.
+\item Avec 6 parts : $60^\circ$ et $2\pi$ cm. Avec 12 parts : $30^\circ$ et $\pi$ cm.
+\item \ldots{} divisée par 3. La longueur de l'arc est proportionnelle à la mesure de l'angle.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Angle au centre, arc intercepté]
+\begin{minipage}{.64\linewidth}\setlength{\parskip}{5pt}
+Un \textbf{angle au centre} d'un cercle est un angle dont le \textbf{sommet est le centre} du cercle.
+
+Si $A$ et $B$ sont deux points du cercle, la partie du cercle située à l'intérieur de l'angle $\widehat{AOB}$ s'appelle l'\textbf{arc intercepté} par cet angle. On le note $\arcc{AB}$.
+\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(O)at(0,0);\coordinate(A)at(10:1.8);\coordinate(B)at(80:1.8);
+\fill[vertc!15](O)--(A)arc(10:80:1.8)--cycle;\draw(O)circle(1.8);\draw[thick](A)--(O)--(B);\draw[orangec,line width=2pt](A)arc(10:80:1.8);\draw[vertc](10:.5)arc(10:80:.5);
+\pg{(O)}{O}{below left}\pg{(A)}{A}{right}\pg{(B)}{B}{above}\node[orangec]at(45:2.45){$\arcc{AB}$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{application}[Reconnaître]
+\begin{minipage}{.62\linewidth}
+$A$, $B$, $C$ et $D$ sont des points du cercle de centre $O$. $I$ est un point intérieur au cercle, différent de $O$.
+\begin{enumerate}
+\item Parmi les angles $\widehat{AOB}$, $\widehat{ACB}$, $\widehat{BOD}$ et $\widehat{AIB}$, lesquels sont des angles au centre ?
+\item Nommer l'arc intercepté par chacun de ces angles au centre.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[scale=1.05]
+\coordinate(O)at(0,0);\coordinate(A)at(-40:1.8);\coordinate(B)at(40:1.8);\coordinate(C)at(200:1.8);\coordinate(D)at(115:1.8);\coordinate(I)at(.95,-.1);
+\draw(O)circle(1.8);\draw[thick](A)--(O)--(B)(O)--(D);\draw[vertc](A)--(C)--(B);\draw[orangec](A)--(I)--(B);
+\pg{(O)}{O}{left=3pt}\pg{(A)}{A}{below right}\pg{(B)}{B}{above right}\pg{(C)}{C}{left}\pg{(D)}{D}{above}\pg{(I)}{I}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $\widehat{AOB}$ et $\widehat{BOD}$ : leur sommet est le centre $O$. Les angles $\widehat{ACB}$ et $\widehat{AIB}$ n'ont pas $O$ pour sommet : ce ne sont pas des angles au centre.
+\item $\widehat{AOB}$ intercepte l'arc $\arcc{AB}$ ; $\widehat{BOD}$ intercepte l'arc $\arcc{BD}$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Longueur d'un arc de cercle]
+Dans un cercle, la longueur d'un arc est \textbf{proportionnelle} à la mesure de l'angle au centre qui l'intercepte.
+
+Si le cercle a pour rayon $R$ et si l'angle au centre mesure $\alpha^\circ$, la longueur $L$ de l'arc est :
+\[L=2\pi R\times\f{\alpha}{360}=\f{\pi R\alpha}{180}\]
+\end{propriete}
+
+\begin{application}[Longueur d'un arc]
+On prendra $\pi\approx3,14$.
+\begin{enumerate}
+\item Calculer la longueur d'un arc intercepté par un angle au centre de $60^\circ$ dans un cercle de rayon 9 cm.
+\item Dans un cercle de rayon 5 cm, un arc a pour longueur $2\pi$ cm. Calculer la mesure de l'angle au centre qui l'intercepte.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}[t]{.46\linewidth}
+\textbf{1)}
+\[\begin{aligned}
+L&=\f{\pi\times9\times60}{180}\\
+&=3\pi\\
+&\approx9,42
+\end{aligned}\]
+L'arc mesure environ 9,42 cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\textbf{2)}
+\[\begin{aligned}
+\f{\pi\times5\times\alpha}{180}=2\pi\ &\eq\ 5\alpha=360\\
+&\eq\ \alpha=72
+\end{aligned}\]
+L'angle au centre mesure $72^\circ$.
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Rotation : image d'un point, d'une figure}
+\begin{activite}{tourner un calque}
+\begin{minipage}{.6\linewidth}
+On décalque le drapeau vert, puis on fait tourner le calque autour du point $O$, de $90^\circ$, dans le sens contraire des aiguilles d'une montre. On obtient le drapeau orange.
+\begin{enumerate}
+\item Comparer $OA$ et $OA'$, puis $OB$ et $OB'$.
+\item Donner la mesure des angles $\widehat{AOA'}$ et $\widehat{BOB'}$.
+\item Les deux drapeaux sont-ils superposables ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(O)at(0,0);
+\foreach\an/\co in{0/vertc,90/orangec}{\begin{scope}[rotate=\an]\filldraw[fill=\co!30,draw=\co,thick](2.4,1.1)--(3.2,1.45)--(2.4,1.8)--cycle;\draw[\co,very thick](2.4,.4)--(2.4,1.8);\end{scope}}
+\coordinate(A)at(2.4,.4);\coordinate(A')at(-.4,2.4);\coordinate(B)at(2.4,1.8);\coordinate(B')at(-1.8,2.4);
+\draw[dashed](O)--(A)(O)--(A');\draw[dashed,grisc](O)--(B)(O)--(B');\draw[rot](9.5:1.5)arc(9.5:99.5:1.5);
+\pg{(O)}{O}{below}\pg{(A)}{A}{below}\pg{(A')}{A'}{right}\pg{(B)}{B}{above}\pg{(B')}{B'}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $OA=OA'$ et $OB=OB'$.
+\item Les deux angles mesurent $90^\circ$ : tous les points tournent du même angle.
+\item Oui : la figure a tourné sans se déformer.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Rotation]
+\begin{minipage}{.66\linewidth}\setlength{\parskip}{5pt}
+Soient $O$ un point et $\alpha$ une mesure d'angle. La \textbf{rotation de centre $O$ et d'angle $\alpha$}, dans un sens donné, est la transformation qui :
+\begin{itemize}[label=--]
+\item laisse le point $O$ à sa place ;
+\item à tout point $M$ différent de $O$ associe le point $M'$ tel que \textbf{$OM'=OM$} et \textbf{$\widehat{MOM'}=\alpha$}, en tournant de $M$ vers $M'$ dans le sens donné.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.31\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\coordinate(O)at(0,0);\coordinate(M)at(5:2.4);\coordinate(N)at(70:2.4);
+\draw[thick](M)--(O)--(N);\draw[rot](M)arc(5:70:2.4);\draw[vertc](5:.6)arc(5:70:.6);\node[vertc]at(37:.9){$\alpha$};\mq{O}{M}{|}\mq{O}{N}{|}
+\pg{(O)}{O}{below}\pg{(M)}{M}{below}\pg{(N)}{M'}{above}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Sens positif (ou direct) :} sens contraire des aiguilles d'une montre. \textbf{Sens négatif (ou indirect) :} sens des aiguilles d'une montre.
+\end{definition}
+\remarque La rotation de centre $O$ et d'angle $180^\circ$ est la \textbf{symétrie centrale} de centre $O$.
+
+\begin{methode}{image d'un point $M$ par une rotation de centre $O$ et d'angle $\alpha$}
+\begin{enumerate}
+\item Tracer la demi-droite $[OM)$.
+\item Avec le rapporteur, tracer la demi-droite d'origine $O$ qui fait un angle $\alpha$ avec $[OM)$, dans le sens indiqué.
+\item Avec le compas, reporter la longueur $OM$ sur cette demi-droite : on obtient $M'$.
+\end{enumerate}
+\textbf{Image d'une figure :} segment, droite ou triangle : images de deux points ou des sommets. Cercle : image du centre, même rayon.
+\end{methode}
+
+\begin{application}
+Tracer un triangle $OAB$ tel que $OA=4$ cm, $OB=3$ cm et $\widehat{AOB}=40^\circ$. Construire l'image $OA'B'$ de ce triangle par la rotation de centre $O$, d'angle $100^\circ$, dans le sens positif. Quelle est la mesure de $\widehat{A'OB'}$ ?
+\end{application}
+\begin{correction}
+\begin{minipage}{.55\linewidth}\setlength{\parskip}{5pt}
+$O$ est le centre : il est sa propre image.
+
+On construit $A'$ tel que $OA'=4$ cm et $\widehat{AOA'}=100^\circ$, puis $B'$ tel que $OB'=3$ cm et $\widehat{BOB'}=100^\circ$, en tournant dans le sens positif.
+
+Les triangles $OAB$ et $OA'B'$ sont superposables, donc $\widehat{A'OB'}=\widehat{AOB}=40^\circ$.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\coordinate(O)at(0,0);\coordinate(A)at(0:4);\coordinate(B)at(40:3);\coordinate(A')at(100:4);\coordinate(B')at(140:3);
+\draw[thick](O)--(A)--(B)--cycle;\fill[vertc!15](O)--(A')--(B')--cycle;\draw[im](O)--(A')--(B')--cycle;\draw[rot](0:1.3)arc(0:100:1.3);\node[orangec]at(65:1.75){\small$100^\circ$};
+\pg{(O)}{O}{below}\pg{(A)}{A}{below}\pg{(B)}{B}{above}\pg{(A')}{A'}{above}\pg{(B')}{B'}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Reconnaître une rotation]
+\begin{enumerate}
+\item $ABCD$ est un carré de centre $O$, nommé dans le sens positif. Donner les images de $A$, $B$ et $D$ par la rotation de centre $O$, d'angle $90^\circ$, dans le sens positif.
+\item $ABC$ est un triangle équilatéral nommé dans le sens positif. Quelle est l'image de $B$ par la rotation de centre $A$, d'angle $60^\circ$, dans le sens positif ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} Dans un carré, les diagonales sont perpendiculaires et $OA=OB=OC=OD$. Donc $OA=OB$ et $\widehat{AOB}=90^\circ$ : l'image de $A$ est $B$. De même, l'image de $B$ est $C$ et celle de $D$ est $A$.
+
+\textbf{2)} $AB=AC$ et $\widehat{BAC}=60^\circ$ : l'image de $B$ est $C$.
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\coordinate(A)at(0,0);\coordinate(B)at(2.6,0);\coordinate(C)at(2.6,2.6);\coordinate(D)at(0,2.6);\coordinate(O)at(1.3,1.3);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw[dashed](A)--(C)(B)--(D);\dr{(O)}{225}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(O)}{O}{right=2pt}
+\begin{scope}[shift={(3.9,0)}]\coordinate(P)at(0,0);\coordinate(Q)at(2.6,0);\coordinate(R)at(60:2.6);\draw[thick](P)--(Q)--(R)--cycle;\draw[rot](0:.9)arc(0:60:.9);
+\pg{(P)}{A}{below}\pg{(Q)}{B}{below}\pg{(R)}{C}{above}\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Propriétés de la rotation}
+\begin{propriete}[Ce qu'une rotation conserve]
+Une rotation conserve :
+\begin{itemize}[label=--,itemsep=2pt]
+\item les \textbf{distances} : si $M$ et $N$ ont pour images $M'$ et $N'$, alors $M'N'=MN$ ;
+\item l'\textbf{alignement} et le \textbf{milieu} ;
+\item la \textbf{mesure des angles} et les \textbf{aires} ;
+\item le \textbf{parallélisme} : les images de deux droites parallèles sont parallèles ;
+\item l'\textbf{orthogonalité} : les images de deux droites perpendiculaires sont perpendiculaires.
+\end{itemize}
+\end{propriete}
+\begin{propriete}[Une droite et son image]
+\begin{itemize}[label=--,itemsep=2pt]
+\item Par une rotation d'angle $90^\circ$, une droite et son image sont \textbf{perpendiculaires}.
+\item Par une rotation d'angle $180^\circ$, une droite et son image sont \textbf{parallèles} (ou confondues).
+\end{itemize}
+\end{propriete}
+\attention En général, une droite et son image par une rotation ne sont pas parallèles. C'est une différence avec la translation.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|m{5.2cm}|m{9.6cm}|}\hline
+\textbf{Pour démontrer\ldots} & \textbf{on peut utiliser la propriété\ldots}\\\hline
+que deux longueurs sont égales & Une rotation conserve les distances.\\\hline
+que trois points sont alignés & Les images de trois points alignés sont alignées.\\\hline
+que deux angles ou deux aires sont égaux & Une rotation conserve la mesure des angles et les aires.\\\hline
+que deux droites sont parallèles & Les images de deux droites parallèles sont parallèles ; ou : rotation d'angle $180^\circ$.\\\hline
+que deux droites sont perpendiculaires & Les images de deux droites perpendiculaires sont perpendiculaires ; ou : rotation d'angle $90^\circ$.\\\hline
+\end{tabular}
+\end{center}
+
+\begin{methode}{démontrer avec une rotation}
+\begin{enumerate}
+\item Choisir la rotation : son centre, son angle, son sens. Un carré suggère $90^\circ$ ; un triangle équilatéral suggère $60^\circ$ ou $120^\circ$.
+\item Chercher les images des points de la figure, en justifiant.
+\item Citer la propriété de la rotation qui permet de conclure.
+\end{enumerate}
+\end{methode}
+
+\begin{application}[Alignement et longueurs]
+$A$, $M$ et $B$ sont trois points alignés et $O$ est un point non situé sur $(AB)$. On construit les triangles équilatéraux $OAA'$, $OMM'$ et $OBB'$, tous nommés dans le sens positif.
+\begin{enumerate}
+\item Quelle rotation transforme $A$ en $A'$, $M$ en $M'$ et $B$ en $B'$ ?
+\item Démontrer que $A'$, $M'$ et $B'$ sont alignés.
+\item On donne $AB=7$ cm. Calculer $A'B'$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $OA=OA'$ et $\widehat{AOA'}=60^\circ$, et de même pour $M$ et $B$. C'est la rotation de centre $O$, d'angle $60^\circ$, dans le sens positif.
+
+\textbf{2)} \raiso{$A$, $M$ et $B$ sont alignés, et ils ont pour images $A'$, $M'$ et $B'$ par cette rotation.}{une rotation conserve l'alignement.}{$A'$, $M'$ et $B'$ sont alignés.}
+
+\textbf{3)} Une rotation conserve les distances, donc $A'B'=AB=7$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\coordinate(O)at(0,0);\coordinate(A)at(-82:3.423);\coordinate(M)at(-37:2.208);\coordinate(B)at(3:2.686);
+\foreach\p in{A,M,B}{\coordinate(\p')at($(O)!1!60:(\p)$);}
+\draw[grisc!60](O)--(A)--(A')--cycle(O)--(M)--(M')--cycle(O)--(B)--(B')--cycle;
+\draw[very thick](A)--(B);\draw[im](A')--(B');
+\pg{(O)}{O}{left}\pg{(A)}{A}{below}\pg{(M)}{M}{below right}\pg{(B)}{B}{right}\pg{(A')}{A'}{right}\pg{(M')}{M'}{above right}\pg{(B')}{B'}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Parallélisme et orthogonalité]
+$ABCD$ est un rectangle et $O$ est un point extérieur à ce rectangle. $A'$, $B'$, $C'$ et $D'$ sont les images de $A$, $B$, $C$ et $D$ par la rotation de centre $O$, d'angle $70^\circ$, dans le sens positif. Démontrer que :
+\begin{enumerate}
+\item les droites $(A'B')$ et $(D'C')$ sont parallèles ;
+\item les droites $(A'B')$ et $(A'D')$ sont perpendiculaires.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.58\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} \raiso{$ABCD$ est un rectangle, donc $(AB)\pa(DC)$. Les images de $(AB)$ et $(DC)$ sont $(A'B')$ et $(D'C')$.}{les images de deux droites parallèles par une rotation sont parallèles.}{$(A'B')\pa(D'C')$.}
+
+\textbf{2)} \raiso{$(AB)\perp(AD)$. Leurs images sont $(A'B')$ et $(A'D')$.}{les images de deux droites perpendiculaires par une rotation sont perpendiculaires.}{$(A'B')\perp(A'D')$.}
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}\centering
+\begin{tikzpicture}[scale=.7]
+\coordinate(O)at(0,0);\coordinate(A)at(2,-.4);\coordinate(B)at(4.8,-.4);\coordinate(C)at(4.8,1.2);\coordinate(D)at(2,1.2);
+\foreach\p in{A,B,C,D}{\coordinate(\p')at($(O)!1!70:(\p)$);}
+\draw[thick](A)--(B)--(C)--(D)--cycle;\fill[vertc!15](A')--(B')--(C')--(D')--cycle;\draw[im](A')--(B')--(C')--(D')--cycle;
+\draw[dashed,grisc](A)--(O)--(A');\draw[rot](-11.3:1.1)arc(-11.3:58.7:1.1);\node[orangec]at(20:1.5){\scriptsize$70^\circ$};
+\pg{(O)}{O}{left}\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above right}\pg{(A')}{A'}{right}\pg{(B')}{B'}{right}\pg{(C')}{C'}{above}\pg{(D')}{D'}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Longueurs et orthogonalité dans un carré]
+$ABCD$ est un carré de centre $O$, nommé dans le sens positif. $M$ est un point de $[AB]$ et $N$ est le point de $[BC]$ tel que $BN=AM$. On utilise la rotation $r$ de centre $O$, d'angle $90^\circ$, dans le sens positif.
+\begin{enumerate}
+\item Donner les images de $A$, $B$ et $D$ par $r$. Démontrer que l'image de $M$ est $N$.
+\item Démontrer que $DM=AN$ et que $(DM)\perp(AN)$.
+\item Quelle est la nature du triangle $MON$ ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.63\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} $A$, $B$ et $D$ ont pour images $B$, $C$ et $A$ (exercice d'application 4).
+
+Le segment $[AB]$ a donc pour image $[BC]$. $M$ est sur $[AB]$ ; son image est le point de $[BC]$ situé à la distance $AM$ de $B$, car une rotation conserve les distances. C'est le point $N$.
+
+\textbf{2)} $D$ a pour image $A$ et $M$ a pour image $N$. Une rotation conserve les distances, donc $DM=AN$.
+
+La droite $(DM)$ a pour image $(AN)$. Par une rotation d'angle $90^\circ$, une droite et son image sont perpendiculaires, donc $(DM)\perp(AN)$.
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[scale=.98]
+\coordinate(A)at(0,0);\coordinate(B)at(4,0);\coordinate(C)at(4,4);\coordinate(D)at(0,4);\coordinate(O)at(2,2);\coordinate(M)at(1.3,0);\coordinate(N)at(4,1.3);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw[im](D)--(M);\draw[im,orangec](A)--(N);\draw[dashed](M)--(O)--(N);
+\mq{A}{M}{||}\mq{B}{N}{||}\coordinate(H)at(intersection of D--M and A--N);\dr{(H)}{18}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(D)}{D}{above}\pg{(O)}{O}{above}\pg{(M)}{M}{below}\pg{(N)}{N}{right}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{3)} $N$ est l'image de $M$ par $r$, donc $OM=ON$ et $\widehat{MON}=90^\circ$ : le triangle $MON$ est rectangle et isocèle en $O$.
+\end{correction}
+
+\begin{application}[Angles et aires]
+$ABC$ est un triangle nommé dans le sens positif. On construit, à l'extérieur de ce triangle, les triangles équilatéraux $ABD$ et $ACE$.
+\begin{enumerate}
+\item Quelles sont les images de $D$ et de $C$ par la rotation de centre $A$, d'angle $60^\circ$, dans le sens positif ?
+\item Comparer les longueurs $DC$ et $BE$, puis les angles $\widehat{ADC}$ et $\widehat{ABE}$.
+\item Comparer les aires des triangles $ADC$ et $ABE$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} $ABD$ est équilatéral : $AD=AB$ et $\widehat{DAB}=60^\circ$. L'image de $D$ est $B$.
+
+$ACE$ est équilatéral : $AC=AE$ et $\widehat{CAE}=60^\circ$. L'image de $C$ est $E$.
+
+\textbf{2)} $A$, $D$ et $C$ ont pour images $A$, $B$ et $E$. Une rotation conserve les distances et la mesure des angles, donc $DC=BE$ et $\widehat{ADC}=\widehat{ABE}$.
+
+\textbf{3)} Le triangle $ADC$ a pour image $ABE$. Une rotation conserve les aires, donc ces deux triangles ont la même aire.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\coordinate(A)at(0,0);\coordinate(B)at(3,0);\coordinate(C)at(65:2.6);\coordinate(D)at(-60:3);\coordinate(E)at(125:2.6);
+\fill[orangec!15](A)--(D)--(C)--cycle;\fill[vertc!20,opacity=.7](A)--(B)--(E)--cycle;
+\draw[very thick](A)--(B)--(C)--cycle;\draw(A)--(D)--(B)(A)--(E)--(C);\draw[orangec,thick](D)--(C);\draw[vertc,thick](B)--(E);
+\pg{(A)}{A}{left}\pg{(B)}{B}{right}\pg{(C)}{C}{above}\pg{(D)}{D}{below}\pg{(E)}{E}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Construire un polygone régulier}
+\begin{activite}{l'étoile du décorateur}
+Un décorateur veut placer 5 points à égale distance les uns des autres sur un cercle de centre $O$ et de rayon 4 cm.
+\begin{enumerate}
+\item Combien mesure chacun des 5 angles au centre ? Placer les points $A$, $B$, $C$, $D$ et $E$.
+\item Mesurer les côtés et les angles du polygone $ABCDE$. Que constate-t-on ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Chaque angle au centre mesure $360^\circ\div5=72^\circ$.
+\item Les cinq côtés ont la même longueur (environ 4,7 cm) et les cinq angles ont la même mesure ($108^\circ$).
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Polygone régulier]
+Un \textbf{polygone régulier} est un polygone convexe dont tous les côtés ont la \textbf{même longueur} et tous les angles la \textbf{même mesure}.
+\end{definition}
+\exemples Le triangle équilatéral (3 côtés), le carré (4), le pentagone régulier (5), l'hexagone régulier (6), l'octogone régulier (8).
+
+\attention Un losange a quatre côtés de même longueur, mais il n'est pas toujours régulier. Un rectangle a quatre angles égaux, mais il n'est pas toujours régulier.
+
+\begin{propriete}[Centre et angle au centre]
+Un polygone régulier à $n$ côtés a un \textbf{centre} $O$, équidistant de tous ses sommets. L'angle au centre qui intercepte un côté mesure $\f{360^\circ}{n}$.
+
+La rotation de centre $O$ et d'angle $\f{360^\circ}{n}$ transforme chaque sommet en le sommet suivant.
+\end{propriete}
+
+\begin{methode}{construire un polygone régulier de centre $O$ à $n$ côtés}
+\begin{enumerate}
+\item Calculer l'angle au centre $\f{360^\circ}{n}$.
+\item Tracer un cercle de centre $O$ et placer un premier sommet $A$ sur ce cercle.
+\item Avec le rapporteur, construire l'image $B$ de $A$ par la rotation de centre $O$ et d'angle $\f{360^\circ}{n}$.
+\item Construire de même l'image de $B$, et ainsi de suite. On peut aussi reporter la longueur $AB$ au compas sur le cercle.
+\item Relier les sommets dans l'ordre.
+\end{enumerate}
+\end{methode}
+
+\newpage
+\begin{application}[Rapporteur et compas]
+Construire un pentagone régulier $ABCDE$ inscrit dans un cercle de centre $O$ et de rayon 3 cm. Calculer la mesure de l'angle $\widehat{OAB}$, puis celle de l'angle $\widehat{EAB}$ du pentagone.
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{6pt}
+$360^\circ\div5=72^\circ$. On trace le cercle, on place $A$, puis $B$ tel que $\widehat{AOB}=72^\circ$. On reporte ensuite la longueur $AB$ au compas sur le cercle pour obtenir $C$, $D$ et $E$.
+
+Le triangle $OAB$ est isocèle en $O$ :
+\[\begin{aligned}
+\widehat{OAB}&=(180^\circ-72^\circ)\div2\\
+&=54^\circ
+\end{aligned}\]
+De même, $\widehat{OAE}=54^\circ$. Donc $\widehat{EAB}=2\times54^\circ=108^\circ$.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\coordinate(O)at(0,0);\foreach\n/\a in{A/-90,B/-18,C/54,D/126,E/198}\coordinate(\n)at(\a:2.4);
+\draw[grisc](O)circle(2.4);\draw[im](A)--(B)--(C)--(D)--(E)--cycle;\draw(A)--(O)--(B)(O)--(E);\draw[orangec,thick](-90:.6)arc(-90:-18:.6);\node[orangec]at(-54:1){\small$72^\circ$};
+\pg{(O)}{O}{above}\pg{(A)}{A}{below}\pg{(B)}{B}{right}\pg{(C)}{C}{above right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Rotations successives]
+\begin{enumerate}
+\item Compléter le tableau.
+\begin{center}\tb
+\begin{tabular}{|l|*{6}{>{\centering\arraybackslash}m{1.25cm}|}}\hline
+Nombre $n$ de côtés & 3 & 4 & 6 & 8 & 9 & \\\hline
+Angle $\frac{360^\circ}{n}$ & & & & & & $36^\circ$\\\hline
+\end{tabular}
+\end{center}
+\item Construire un octogone régulier de centre $O$ à l'aide de rotations de centre $O$, à partir d'un point $A$ tel que $OA=3$ cm.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\textbf{1)}
+\begin{center}\tb
+\begin{tabular}{|l|*{6}{>{\centering\arraybackslash}m{1.25cm}|}}\hline
+Nombre $n$ de côtés & 3 & 4 & 6 & 8 & 9 & \textbf{10}\\\hline
+Angle $\frac{360^\circ}{n}$ & $\mathbf{120^\circ}$ & $\mathbf{90^\circ}$ & $\mathbf{60^\circ}$ & $\mathbf{45^\circ}$ & $\mathbf{40^\circ}$ & $36^\circ$\\\hline
+\end{tabular}
+\end{center}
+\begin{minipage}{.6\linewidth}
+\textbf{2)} L'angle de la rotation est $360^\circ\div8=45^\circ$. On construit $B$, image de $A$ par la rotation de centre $O$, d'angle $45^\circ$, dans le sens positif ; puis $C$, image de $B$ ; et ainsi de suite jusqu'à $H$. L'image de $H$ est $A$ : on a fait un tour complet, car $8\times45^\circ=360^\circ$.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(O)at(0,0);\foreach\n/\a in{A/0,B/45,C/90,D/135,E/180,F/225,G/270,H/315}{\coordinate(\n)at(\a:2.2);\draw[grisc!60](O)--(\n);\node at(\a:2.55){$\n$};}
+\draw[im](A)--(B)--(C)--(D)--(E)--(F)--(G)--(H)--cycle;\draw[rot](0:1.1)arc(0:45:1.1);\node[orangec]at(22:1.5){\scriptsize$45^\circ$};
+\pg{(O)}{O}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Cercles et symétries d'un polygone régulier}
+\begin{propriete}[Cercle circonscrit et cercle inscrit]
+\begin{minipage}{.64\linewidth}\setlength{\parskip}{5pt}
+Soit un polygone régulier de centre $O$.
+\begin{itemize}[label=--,itemsep=4pt]
+\item Le \textbf{cercle circonscrit} a pour centre $O$ et \textbf{passe par tous les sommets}. Son rayon est la distance de $O$ à un sommet.
+\item Le \textbf{cercle inscrit} a pour centre $O$ et est \textbf{tangent à tous les côtés}, en leurs \textbf{milieux}. Son rayon est la distance de $O$ à un côté.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[scale=.9]
+\coordinate(O)at(0,0);\foreach\n/\a in{A/240,B/300,C/0,D/60,E/120,F/180}\coordinate(\n)at(\a:2);
+\coordinate(H)at($(A)!.5!(B)$);\draw[orangec,thick](O)circle(2);\draw[vertc,thick](O)circle(1.732);\draw[very thick](A)--(B)--(C)--(D)--(E)--(F)--cycle;
+\draw(O)--(H);\draw(O)--(B);\dr{(H)}{0}\mq{A}{H}{|}\mq{H}{B}{|}
+\pg{(O)}{O}{above}\pg{(H)}{H}{below}\pg{(A)}{A}{below left}\pg{(B)}{B}{below right}
+\end{tikzpicture}
+
+{\small\color{orangec}cercle circonscrit}\\{\small\color{vertc}cercle inscrit}
+\end{minipage}
+\end{propriete}
+
+\begin{application}[Caractériser les deux cercles]
+$[AB]$ est un côté d'un polygone régulier de centre $O$, et $H$ est le milieu de $[AB]$.
+\begin{enumerate}
+\item Démontrer que $(OH)\perp(AB)$.
+\item Pourquoi la distance $OH$ est-elle la même pour tous les côtés du polygone ? En déduire le centre et le rayon du cercle inscrit.
+\item Pour un carré de côté 6 cm, donner le rayon du cercle inscrit. Construire le cercle inscrit et le cercle circonscrit.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.63\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} $OA=OB$ et $HA=HB$ : $O$ et $H$ sont équidistants de $A$ et $B$. $(OH)$ est donc la médiatrice de $[AB]$, et $(OH)\perp(AB)$.
+
+\textbf{2)} La rotation de centre $O$ et d'angle $\f{360^\circ}{n}$ transforme chaque côté en le côté suivant, et son milieu en le milieu du côté suivant. Une rotation conserve les distances : $O$ est à la même distance de tous les milieux.
+
+Le cercle inscrit a donc pour centre $O$ et pour rayon $OH$. Il est tangent à chaque côté en son milieu.
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\coordinate(A)at(-3,-3);\coordinate(B)at(3,-3);\coordinate(O)at(0,0);\coordinate(H)at(0,-3);
+\draw[orangec,thick](O)circle(4.243);\draw[vertc,thick](O)circle(3);\draw[very thick](A)rectangle(3,3);\draw(A)--(O)--(B)(O)--(H);\dr{(H)}{0}
+\pg{(O)}{O}{above}\pg{(A)}{A}{below left}\pg{(B)}{B}{below right}\pg{(H)}{H}{below}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{3)} Dans le carré, $OH$ est la moitié du côté : le rayon du cercle inscrit est 3 cm. Le centre $O$ est le point d'intersection des diagonales. On trace le cercle de centre $O$ et de rayon 3 cm, puis le cercle de centre $O$ passant par $A$.
+\end{correction}
+
+\begin{activite}{plier un polygone régulier}
+Découper un pentagone régulier et un hexagone régulier. Par pliage, chercher tous les axes de symétrie de chacun. Lequel des deux a un centre de symétrie ?
+\end{activite}
+\begin{correction}
+Le pentagone a 5 axes de symétrie et l'hexagone en a 6. Seul l'hexagone a un centre de symétrie : un demi-tour autour de $O$ le ramène sur lui-même.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\foreach\k in{0,...,4}\draw[orangec,dashed,thick]({90+72*\k}:2.4)--({270+72*\k}:2.2);
+\draw[im](90:2)--(162:2)--(234:2)--(306:2)--(18:2)--cycle;\pg{(0,0)}{O}{right=4pt}\node at(0,-2.7){\small 5 axes, pas de centre de symétrie};
+\begin{scope}[shift={(8,0)}]\foreach\k in{0,60,120}\draw[orangec,dashed,thick](\k:2.4)--(\k+180:2.4);\foreach\k in{30,90,150}\draw[vertc,dashed,thick](\k:2.2)--(\k+180:2.2);
+\draw[im](0:2)--(60:2)--(120:2)--(180:2)--(240:2)--(300:2)--cycle;\pg{(0,0)}{O}{right=6pt,yshift=5pt}\node at(0,-2.7){\small 6 axes, centre de symétrie $O$};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+\begin{propriete}[Éléments de symétrie d'un polygone régulier]
+Un polygone régulier à $n$ côtés a \textbf{$n$ axes de symétrie}, qui passent tous par son centre $O$.
+\begin{itemize}[label=--,itemsep=3pt]
+\item \textbf{Si $n$ est impair :} chaque axe passe par un sommet et par le milieu du côté opposé. Il n'y a \textbf{pas} de centre de symétrie.
+\item \textbf{Si $n$ est pair :} les axes passent par deux sommets opposés ou par les milieux de deux côtés opposés. Le point $O$ est \textbf{centre de symétrie}.
+\end{itemize}
+\end{propriete}
+
+\begin{application}[Éléments de symétrie]
+Donner le nombre d'axes de symétrie et dire s'il y a un centre de symétrie pour : un triangle équilatéral, un carré, un octogone régulier et un polygone régulier à 9 côtés.
+\end{application}
+\begin{correction}
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|}\hline
+Polygone régulier & triangle équilatéral & carré & octogone & 9 côtés\\\hline
+Nombre d'axes de symétrie & 3 & 4 & 8 & 9\\\hline
+Centre de symétrie & non & oui & oui & non\\\hline
+\end{tabular}
+\end{center}
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Un angle dont le sommet est sur le cercle est un angle au centre.
+\item Dans un même cercle, si l'angle au centre double, la longueur de l'arc double.
+\item L'image d'une droite par une rotation est toujours une droite parallèle.
+\item Tout losange est un polygone régulier.
+\item Un hexagone régulier a exactement 3 axes de symétrie.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : le sommet d'un angle au centre est le centre du cercle.
+\item \textbf{Vrai} : la longueur de l'arc est proportionnelle à la mesure de l'angle au centre.
+\item \textbf{Faux} : par une rotation d'angle $90^\circ$, la droite et son image sont perpendiculaires.
+\item \textbf{Faux} : ses angles n'ont pas toujours la même mesure.
+\item \textbf{Faux} : il en a 6, autant que de côtés.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : une démonstration}
+$ABC$ est un triangle équilatéral de centre $O$, nommé dans le sens positif. $M$, $N$ et $P$ sont des points de $[AB]$, $[BC]$ et $[CA]$ tels que $AM=BN=CP$. On utilise la rotation $r$ de centre $O$, d'angle $120^\circ$, dans le sens positif.
+\begin{enumerate}
+\item Donner les images de $A$, $B$ et $C$ par $r$. Justifier.
+\item Démontrer que l'image de $M$ est $N$. Donner de même les images de $N$ et de $P$.
+\item Démontrer que le triangle $MNP$ est équilatéral.
+\item Démontrer que les triangles $AMP$ et $BNM$ ont la même aire.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} $ABC$ est un polygone régulier à 3 côtés et $360^\circ\div3=120^\circ$. La rotation $r$ transforme chaque sommet en le suivant : $A$, $B$ et $C$ ont pour images $B$, $C$ et $A$.
+
+\textbf{2)} $[AB]$ a pour image $[BC]$. L'image de $M$ est donc le point de $[BC]$ situé à la distance $AM$ de $B$. Comme $BN=AM$, c'est le point $N$. De même, $N$ a pour image $P$, et $P$ a pour image $M$.
+
+\textbf{3)} Une rotation conserve les distances. $[MN]$ a pour image $[NP]$ et $[NP]$ a pour image $[PM]$, donc $MN=NP=PM$. Le triangle $MNP$ est équilatéral.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=1.1]
+\coordinate(A)at(0,0);\coordinate(B)at(4.2,0);\coordinate(C)at(60:4.2);\coordinate(O)at(2.1,1.212);
+\coordinate(M)at($(A)!.3!(B)$);\coordinate(N)at($(B)!.3!(C)$);\coordinate(P)at($(C)!.3!(A)$);
+\fill[orangec!20](A)--(M)--(P)--cycle;\fill[orangec!20](B)--(N)--(M)--cycle;\draw[thick](A)--(B)--(C)--cycle;\draw[im](M)--(N)--(P)--cycle;
+\mq{A}{M}{|}\mq{B}{N}{|}\mq{C}{P}{|}
+\pg{(A)}{A}{below}\pg{(B)}{B}{below}\pg{(C)}{C}{above}\pg{(O)}{O}{above}\pg{(M)}{M}{below}\pg{(N)}{N}{right}\pg{(P)}{P}{left}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{4)} $A$, $M$ et $P$ ont pour images $B$, $N$ et $M$ : le triangle $AMP$ a pour image $BNM$. Une rotation conserve les aires, donc ces deux triangles ont la même aire.
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Pour embellir la cour du lycée, le club environnement trace un cercle de centre $O$ et de rayon 6 m. À l'intérieur, il veut un massif de fleurs en forme d'hexagone régulier $ABCDEF$ inscrit dans ce cercle. On prendra $\pi\approx3,14$.
+\begin{enumerate}
+\item Faire un plan à l'échelle 1 cm pour 2 m. Expliquer la construction.
+\item Démontrer que le triangle $OAB$ est équilatéral. En déduire le périmètre du massif.
+\item On entoure le massif d'un grillage à 1\,500 F le mètre. Calculer le prix du grillage.
+\item On pose des briques le long de l'arc $\arcc{AB}$. Calculer la longueur de cet arc.
+\item On veut planter un arbre au centre de symétrie du massif et tracer une allée le long de chaque axe de symétrie. Où planter l'arbre ? Combien d'allées faut-il tracer ?
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.62\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} 6 m sont représentés par 3 cm. On trace un cercle de centre $O$ et de rayon 3 cm. $360^\circ\div6=60^\circ$ : à partir d'un point $A$ du cercle, on construit les autres sommets par des rotations successives de centre $O$ et d'angle $60^\circ$.
+
+\textbf{2)} $OA=OB$ et $\widehat{AOB}=60^\circ$. Un triangle isocèle qui a un angle de $60^\circ$ est équilatéral, donc $OAB$ est équilatéral et $AB=OA=6$ m.
+
+Le périmètre est $6\times6=36$ m.
+
+\textbf{3)} $36\times1\,500=54\,000$. Le grillage coûte $54\,000$ F.
+\end{minipage}\hfill
+\begin{minipage}{.35\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\coordinate(O)at(0,0);\foreach\n/\a in{A/0,B/60,C/120,D/180,E/240,F/300}{\coordinate(\n)at(\a:3);\node at(\a:3.4){$\n$};}
+\draw[grisc](O)circle(3);\fill[vertc!15](A)--(B)--(C)--(D)--(E)--(F)--cycle;\fill[vertc!30](O)--(A)--(B)--cycle;\draw[im](A)--(B)--(C)--(D)--(E)--(F)--cycle;\draw[thick](A)--(O)--(B);\draw[orangec,line width=2pt](A)arc(0:60:3);
+\draw(.6,0)arc(0:60:.6);\node at(30:1.05){\small$60^\circ$};\node[below]at(1.5,0){\small 6 m};\pg{(O)}{O}{below left}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.36\linewidth}
+\textbf{4)}
+\[\begin{aligned}
+L&=\f{\pi\times6\times60}{180}\\
+&=2\pi\\
+&\approx6,28
+\end{aligned}\]
+L'arc $\arcc{AB}$ mesure environ 6,28 m.
+\end{minipage}\hfill
+\begin{minipage}[t]{.58\linewidth}\setlength{\parskip}{6pt}
+\textbf{5)} L'hexagone régulier a un nombre pair de côtés : son centre de symétrie est $O$. On plante l'arbre en $O$.
+
+L'hexagone a 6 axes de symétrie : il faut tracer 6 allées.
+\end{minipage}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=4pt]
+\item \textbf{Angle au centre :} son sommet est le centre du cercle. \textbf{Longueur de l'arc :} $L=\f{\pi R\alpha}{180}$.
+\item \textbf{Rotation de centre $O$ et d'angle $\alpha$ :} $OM'=OM$ et $\widehat{MOM'}=\alpha$, dans le sens donné.
+\item Une rotation \textbf{conserve} les distances, l'alignement, les angles, les aires, le parallélisme et l'orthogonalité.
+\item Rotation d'angle $90^\circ$ : une droite et son image sont \textbf{perpendiculaires}.
+\item \textbf{Polygone régulier à $n$ côtés :} la rotation de centre $O$ et d'angle $\f{360^\circ}{n}$ donne le sommet suivant.
+\item \textbf{Cercle circonscrit :} passe par les sommets. \textbf{Cercle inscrit :} tangent aux côtés en leurs milieux.
+\item \textbf{Symétries :} $n$ axes ; un centre de symétrie seulement si $n$ est pair.
+\end{itemize}
+\end{definition}
+\end{document}
