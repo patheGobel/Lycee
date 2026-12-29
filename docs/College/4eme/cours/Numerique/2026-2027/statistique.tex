@@ -1,0 +1,739 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+% --- Diagrammes
+\definecolor{cun}{RGB}{20,110,70}\definecolor{cdeux}{RGB}{225,135,55}
+\definecolor{ctrois}{RGB}{140,190,160}\definecolor{cquatre}{RGB}{245,210,165}\definecolor{ccinq}{RGB}{150,150,150}
+% \secteur{angle début}{angle fin}{couleur}{étiquette} (rayon 1.9 cm)
+\newcommand{\secteur}[4]{\filldraw[draw=white,line width=1pt,fill=#3](0,0)--(#1:1.9)arc(#1:#2:1.9)--cycle;
+  \node[align=center,font=\footnotesize]at({(#1+#2)/2}:2.65){#4};}
+% \repere{largeur}{hauteur max}{pas}{nom axe x}{nom axe y} : l'unité y se règle dans l'environnement
+\newcommand{\repere}[5]{\foreach \k in {#3}{\draw[grisc!35](0,\k)--(#1,\k);\node[left,font=\footnotesize]at(0,\k){$\k$};}
+  \draw[->](0,0)--(#1+.3,0)node[right,font=\footnotesize]{#4};\draw[->](0,0)--(0,#2)node[above,font=\footnotesize]{#5};}
+\newcommand{\baton}[3]{\draw[vertc,line width=3pt](#1,0)--(#1,#2);\node[below,font=\footnotesize]at(#1,0){#3};}
+\newcommand{\bande}[4]{\fill[#4](#1-.35,0)rectangle(#1+.35,#2);\node[below,font=\footnotesize]at(#1,0){\strut #3};}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 9}\\[4pt]
+{\Huge\bfseries\color{vertc} Statistique}\\[6pt]
+{\classe{} \quad Durée : 10 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Comparaison et opérations sur les nombres décimaux ; proportionnalité et pourcentages ; repérage sur un axe gradué ; mesure et construction d'angles au rapporteur.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Vocabulaire de la statistique & 1 et 2 & 2 h\\
+II. Tableau des effectifs et mode & 1, 4, 5 et 6 & 1 h 30\\
+III. Fréquence et pourcentage & 3 et 7 & 1 h 30\\
+IV. Moyenne & 3 et 8 & 1 h\\
+V. Représentations par un diagramme & 9 & 2 h\\
+VI. Lecture et interprétation & 10, 11 et 12 & 1 h\\
+VII. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{10 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Vocabulaire de la statistique}
+\begin{activite}{une enquête au collège}
+Un collège compte 400 élèves. Pour savoir comment les élèves viennent en classe, on interroge 40 d'entre eux. Les réponses possibles sont : à pied, à vélo, à moto, en car.
+\begin{enumerate}
+\item Sur quel ensemble porte l'étude ? Combien d'élèves a-t-on réellement interrogés ?
+\item Qu'étudie-t-on chez chaque élève ? Les réponses sont-elles des nombres ?
+\item On demande maintenant à chaque élève son nombre de frères et sœurs. Les réponses sont-elles des nombres ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item L'étude porte sur les 400 élèves du collège : c'est la \textbf{population}. On en a interrogé 40 : c'est un \textbf{échantillon}.
+\item On étudie le moyen de transport : c'est le \textbf{caractère}. Les réponses ne sont pas des nombres : le caractère est \textbf{qualitatif}.
+\item Oui, les réponses sont des nombres : le caractère « nombre de frères et sœurs » est \textbf{quantitatif}.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Définitions]
+\begin{itemize}[label=--,itemsep=3pt]
+\item \textbf{Population :} ensemble sur lequel porte l'étude statistique.
+\item \textbf{Individu :} chaque élément de la population (une personne, un animal, un objet\ldots).
+\item \textbf{Échantillon :} partie de la population que l'on observe réellement.
+\item \textbf{Caractère} (ou \textbf{variable}) : propriété étudiée sur chaque individu.
+\item \textbf{Valeur du caractère} (ou \textbf{modalité}) : chacune des réponses possibles.
+\end{itemize}
+\end{definition}
+\begin{definition}[Types de caractères]
+\begin{itemize}[label=--,itemsep=3pt]
+\item Un caractère est \textbf{quantitatif} lorsque ses valeurs sont des nombres issus d'une mesure ou d'un comptage.
+\item Un caractère est \textbf{qualitatif} lorsque ses valeurs ne sont pas de tels nombres.
+\end{itemize}
+\end{definition}
+\exemples La taille, l'âge, une note sont des caractères quantitatifs. La couleur préférée, la langue parlée, la matière préférée sont des caractères qualitatifs.
+
+\attention Un numéro de téléphone est écrit avec des chiffres, mais il ne mesure rien et ne compte rien : c'est un caractère qualitatif.
+
+\begin{application}
+Dire si le caractère est qualitatif ou quantitatif : la masse d'un sac ; la région de naissance ; le nombre de pièces d'une maison ; le sport préféré ; la température à midi.
+\end{application}
+\begin{correction}
+\textbf{Quantitatifs :} la masse d'un sac, le nombre de pièces d'une maison, la température à midi.
+
+\textbf{Qualitatifs :} la région de naissance, le sport préféré.
+\end{correction}
+
+\begin{application}
+Pour chaque étude, préciser la population, l'individu, l'échantillon, le caractère et son type.
+\begin{enumerate}
+\item Une usine a rempli 1\,500 sacs de riz. On pèse 50 de ces sacs pour contrôler leur masse.
+\item Une commune compte 900 ménages. On demande à 80 d'entre eux leur principale source d'eau : robinet, puits ou forage.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{center}\tb
+\begin{tabular}{|l|c|c|}\hline
+& \textbf{Étude 1} & \textbf{Étude 2}\\\hline
+Population & les 1\,500 sacs remplis & les 900 ménages de la commune\\\hline
+Individu & un sac de riz & un ménage\\\hline
+Échantillon & les 50 sacs pesés & les 80 ménages interrogés\\\hline
+Caractère & la masse du sac & la principale source d'eau\\\hline
+Type & quantitatif & qualitatif\\\hline
+\end{tabular}
+\end{center}
+Dans l'étude 2, les modalités sont : robinet, puits, forage.
+\end{correction}
+
+%====================================================
+\section{Tableau des effectifs et mode}
+\begin{activite}{les âges d'une classe}
+Voici les âges, en années, de 20 élèves :
+\begin{center}
+13 -- 14 -- 15 -- 14 -- 13 -- 16 -- 14 -- 15 -- 14 -- 13\\
+15 -- 14 -- 14 -- 16 -- 15 -- 13 -- 14 -- 15 -- 14 -- 14
+\end{center}
+\begin{enumerate}
+\item Ranger ces âges dans l'ordre croissant.
+\item Combien de fois chaque âge apparaît-il ? Présenter les résultats dans un tableau.
+\item Quel est l'âge le plus fréquent ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item 13 -- 13 -- 13 -- 13 -- 14 -- 14 -- 14 -- 14 -- 14 -- 14 -- 14 -- 14 -- 14 -- 15 -- 15 -- 15 -- 15 -- 15 -- 16 -- 16
+\item Tableau des effectifs :
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Âge (en années) & 13 & 14 & 15 & 16 & \textbf{Total}\\\hline
+Nombre d'élèves & 4 & 9 & 5 & 2 & \textbf{20}\\\hline
+\end{tabular}
+\end{center}
+\item L'âge le plus fréquent est 14 ans : il apparaît 9 fois.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Définitions]
+\begin{itemize}[label=--,itemsep=3pt]
+\item Une \textbf{série statistique} est la liste des valeurs relevées. \textbf{Ordonner} une série, c'est ranger ses valeurs dans l'ordre croissant ou décroissant.
+\item L'\textbf{effectif} d'une valeur est le nombre de fois où cette valeur apparaît.
+\item L'\textbf{effectif total} est la somme de tous les effectifs. On le note souvent $N$.
+\item Le \textbf{mode} est la valeur du caractère qui a le plus grand effectif.
+\end{itemize}
+\end{definition}
+\remarque Une série peut avoir plusieurs modes, si plusieurs valeurs ont le même plus grand effectif.
+
+\attention Le mode est une \textbf{valeur du caractère}, et non un effectif. Dans l'activité, le mode est 14 ans, et non 9.
+
+\begin{methode}{établir un tableau des effectifs}
+\begin{enumerate}
+\item On ordonne la série (si le caractère est quantitatif).
+\item On écrit chaque valeur une seule fois sur la première ligne.
+\item On compte l'effectif de chaque valeur.
+\item On vérifie que la somme des effectifs est égale au nombre de données.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Voici les notes sur 10 obtenues par 25 élèves à une interrogation :
+\begin{center}
+5 -- 7 -- 4 -- 6 -- 8 -- 5 -- 6 -- 9 -- 6 -- 7 -- 5 -- 4 -- 6\\
+7 -- 8 -- 6 -- 5 -- 10 -- 7 -- 6 -- 4 -- 8 -- 6 -- 5 -- 7
+\end{center}
+\begin{enumerate}
+\item Ordonner cette série, puis établir le tableau des effectifs.
+\item Déterminer le mode.
+\item Combien d'élèves ont une note au moins égale à 7 ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Série ordonnée :
+
+4 -- 4 -- 4 -- 5 -- 5 -- 5 -- 5 -- 5 -- 6 -- 6 -- 6 -- 6 -- 6 -- 6 -- 6 -- 7 -- 7 -- 7 -- 7 -- 7 -- 8 -- 8 -- 8 -- 9 -- 10
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}\hline
+Note & 4 & 5 & 6 & 7 & 8 & 9 & 10 & \textbf{Total}\\\hline
+Effectif & 3 & 5 & 7 & 5 & 3 & 1 & 1 & \textbf{25}\\\hline
+\end{tabular}
+\end{center}
+\item Le plus grand effectif est 7 ; il correspond à la note 6. Le mode est 6.
+\item $5+3+1+1=10$ : 10 élèves ont une note au moins égale à 7.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Fréquence et pourcentage}
+\begin{activite}{comparer deux classes}
+En 4\ieme{} A, 12 élèves sur 30 viennent à pied. En 4\ieme{} B, 14 élèves sur 40 viennent à pied.
+\begin{enumerate}
+\item Dans quelle classe y a-t-il le plus d'élèves qui viennent à pied ?
+\item Calculer dans chaque classe le quotient du nombre d'élèves venant à pied par l'effectif total. Dans quelle classe la \emph{part} de ces élèves est-elle la plus grande ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item En 4\ieme{} B : 14 élèves contre 12.
+\item 4\ieme{} A : $\f{12}{30}=0,4$. \quad 4\ieme{} B : $\f{14}{40}=0,35$. La part est plus grande en 4\ieme{} A.
+
+Pour comparer deux groupes d'effectifs différents, on compare les \textbf{fréquences}.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Fréquence et pourcentage]
+Soit $n$ l'effectif d'une valeur et $N$ l'effectif total.
+\begin{itemize}[label=--,itemsep=4pt]
+\item La \textbf{fréquence} de cette valeur est le quotient de son effectif par l'effectif total : \quad $f=\f nN$.
+\item Le \textbf{pourcentage} de cette valeur est sa fréquence multipliée par 100 : \quad $p=\f nN\times100$.
+\end{itemize}
+\end{definition}
+\begin{propriete}
+\begin{itemize}[label=--]
+\item Une fréquence est toujours comprise entre 0 et 1.
+\item La somme des fréquences est égale à 1 ; la somme des pourcentages est égale à 100.
+\end{itemize}
+\end{propriete}
+\textbf{\color{vertc}Exemple.} Dans l'activité 2, l'âge 13 ans a pour effectif 4 sur un total de 20 :
+\[\begin{aligned}
+f&=\f4{20}\\
+&=0,2
+\end{aligned}\qquad\text{donc le pourcentage est }\ \begin{aligned}
+p&=0,2\times100\\
+&=20
+\end{aligned}\]
+20\,\% des élèves ont 13 ans.
+
+\begin{application}
+On a demandé à 40 élèves leur moyen de transport :
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Moyen de transport & à pied & vélo & moto & car & \textbf{Total}\\\hline
+Effectif & 22 & 10 & 6 & 2 & \textbf{40}\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Calculer la fréquence et le pourcentage de chaque modalité.
+\item Quel pourcentage des élèves interrogés ne viennent pas à pied ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Pour « à pied » : $\begin{aligned}[t]
+f&=\f{22}{40}\\
+&=0,55
+\end{aligned}$ \quad soit 55\,\%. On calcule de même les autres fréquences.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Moyen de transport & à pied & vélo & moto & car & \textbf{Total}\\\hline
+Effectif & 22 & 10 & 6 & 2 & \textbf{40}\\\hline
+Fréquence & 0,55 & 0,25 & 0,15 & 0,05 & \textbf{1}\\\hline
+Pourcentage & 55 & 25 & 15 & 5 & \textbf{100}\\\hline
+\end{tabular}
+\end{center}
+\item $100-55=45$ : 45\,\% des élèves interrogés ne viennent pas à pied.
+\end{enumerate}
+\end{correction}
+
+\begin{application}
+Dans un collège de 250 élèves, 30\,\% des élèves sont internes. Combien y a-t-il d'élèves internes ?
+\end{application}
+\begin{correction}
+\[\begin{aligned}
+n&=\f{30}{100}\times250\\
+&=0,3\times250\\
+&=75
+\end{aligned}\]
+Il y a 75 élèves internes.
+\end{correction}
+
+%====================================================
+\section{Moyenne}
+\begin{activite}{partager équitablement}
+Trois amis ont ramassé 7, 12 et 8 mangues. Ils les mettent en commun et les partagent équitablement.
+\begin{enumerate}
+\item Combien de mangues chacun reçoit-il ?
+\item Les âges de 20 élèves sont donnés par le tableau de l'activité 2. Calculer la somme des 20 âges en utilisant les effectifs, puis l'âge moyen.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+\f{7+12+8}3&=\f{27}3\\
+&=9
+\end{aligned}$
+
+Chacun reçoit 9 mangues : 9 est la \textbf{moyenne} de 7, 12 et 8.
+\item 13 apparaît 4 fois, 14 apparaît 9 fois, 15 apparaît 5 fois et 16 apparaît 2 fois. L'âge moyen est :
+\[\begin{aligned}
+m&=\f{13\times4+14\times9+15\times5+16\times2}{20}\\
+&=\f{52+126+75+32}{20}\\
+&=\f{285}{20}\\
+&=14,25
+\end{aligned}\]
+L'âge moyen est $14,25$ ans.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Moyenne]
+La \textbf{moyenne} d'une série statistique quantitative est le quotient de la somme de toutes ses valeurs par l'effectif total.
+
+Si les valeurs $x_1$, $x_2$, \ldots, $x_p$ ont pour effectifs $n_1$, $n_2$, \ldots, $n_p$ et si $N$ est l'effectif total :
+\[m=\f{n_1\times x_1+n_2\times x_2+\cdots+n_p\times x_p}{N}\]
+\end{definition}
+\remarque La moyenne n'est pas forcément une valeur de la série. Elle est toujours comprise entre la plus petite et la plus grande valeur.
+
+\attention On ne calcule pas de moyenne pour un caractère qualitatif. Par contre, on peut toujours donner son mode.
+
+\begin{application}
+\begin{enumerate}
+\item Calculer la moyenne des notes de l'exercice d'application 3.
+\item Aïssatou a obtenu 12 ; 9 ; 14 et 11 à ses quatre premiers devoirs. Quelle note doit-elle obtenir au cinquième pour avoir 12 de moyenne ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item On utilise le tableau des effectifs :
+\[\begin{aligned}
+m&=\f{4\times3+5\times5+6\times7+7\times5+8\times3+9\times1+10\times1}{25}\\
+&=\f{12+25+42+35+24+9+10}{25}\\
+&=\f{157}{25}\\
+&=6,28
+\end{aligned}\]
+La moyenne est $6,28$ sur 10.
+\item Soit $x$ la cinquième note :
+\[\begin{aligned}
+\f{12+9+14+11+x}5=12&\eq46+x=60\\
+&\eq x=14
+\end{aligned}\]
+Elle doit obtenir 14.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Représentations par un diagramme}
+\subsection{Diagramme en bâtons}
+\begin{definition}
+Dans un \textbf{diagramme en bâtons}, chaque valeur est représentée par un segment vertical dont la hauteur est proportionnelle à l'effectif (ou à la fréquence).
+\end{definition}
+On l'utilise surtout pour un caractère \textbf{quantitatif}.
+
+\begin{minipage}{\linewidth}
+\textbf{\color{vertc}Exemple.} Âges des 20 élèves de l'activité 2 :
+\begin{center}
+\begin{tikzpicture}[y=.36cm,x=1.5cm]
+\repere{5}{10.6}{0,2,4,6,8,10}{âge}{effectif}
+\baton{1}{4}{13}\baton{2}{9}{14}\baton{3}{5}{15}\baton{4}{2}{16}
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\subsection{Diagramme à bandes}
+\begin{definition}
+Dans un \textbf{diagramme à bandes}, chaque valeur est représentée par un rectangle. Les rectangles ont \textbf{tous la même largeur} et leur hauteur est proportionnelle à l'effectif (ou à la fréquence).
+\end{definition}
+On l'utilise surtout pour un caractère \textbf{qualitatif}.
+
+\textbf{\color{vertc}Exemple.} Moyens de transport des 40 élèves de l'exercice d'application 4 :
+\begin{center}
+\begin{tikzpicture}[y=.16cm,x=1.5cm]
+\repere{5}{26}{0,5,10,15,20,25}{}{effectif}
+\bande{1}{22}{à pied}{cun}\bande{2}{10}{vélo}{cdeux}\bande{3}{6}{moto}{ctrois}\bande{4}{2}{car}{cquatre}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Diagrammes circulaire et semi-circulaire}
+\begin{definition}
+\begin{itemize}[label=--,itemsep=3pt]
+\item Un \textbf{diagramme circulaire} est un disque partagé en secteurs. L'angle de chaque secteur est proportionnel à l'effectif. L'effectif total correspond à $360^\circ$.
+\item Un \textbf{diagramme semi-circulaire} est un demi-disque partagé de la même façon. L'effectif total correspond à $180^\circ$.
+\end{itemize}
+\[\text{angle (circulaire)}=\f nN\times360^\circ\qquad\qquad\text{angle (semi-circulaire)}=\f nN\times180^\circ\]
+\end{definition}
+\begin{methode}{construire un diagramme circulaire ou semi-circulaire}
+\begin{enumerate}
+\item On calcule l'angle de chaque secteur dans un tableau.
+\item On vérifie que la somme des angles est $360^\circ$ (ou $180^\circ$).
+\item On trace le cercle (ou le demi-cercle), puis les secteurs au rapporteur, l'un après l'autre.
+\item On indique le nom de chaque secteur, ou on ajoute une légende, et on donne un titre.
+\end{enumerate}
+\end{methode}
+\textbf{\color{vertc}Exemple.} Moyens de transport. Pour « à pied » : $\f{22}{40}\times360^\circ=198^\circ$ et $\f{22}{40}\times180^\circ=99^\circ$.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Moyen de transport & à pied & vélo & moto & car & \textbf{Total}\\\hline
+Effectif & 22 & 10 & 6 & 2 & \textbf{40}\\\hline
+Angle (circulaire) & $198^\circ$ & $90^\circ$ & $54^\circ$ & $18^\circ$ & $\mathbf{360^\circ}$\\\hline
+Angle (semi-circulaire) & $99^\circ$ & $45^\circ$ & $27^\circ$ & $9^\circ$ & $\mathbf{180^\circ}$\\\hline
+\end{tabular}
+
+\medskip
+\begin{tikzpicture}[baseline=0]
+\secteur{0}{198}{cun}{à pied\\$198^\circ$}\secteur{198}{288}{cdeux}{vélo\\$90^\circ$}
+\secteur{288}{342}{ctrois}{moto\\$54^\circ$}\secteur{342}{360}{cquatre}{car\\$18^\circ$}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[baseline=0]
+\secteur{0}{9}{cquatre}{car\\$9^\circ$}\secteur{9}{36}{ctrois}{moto\\$27^\circ$}
+\secteur{36}{81}{cdeux}{vélo\\$45^\circ$}\secteur{81}{180}{cun}{à pied\\$99^\circ$}
+\end{tikzpicture}
+\end{center}
+
+\begin{application}
+On a demandé à 60 agriculteurs leur culture principale :
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|}\hline
+Culture & maïs & arachide & riz & fonio\\\hline
+Effectif & 24 & 15 & 12 & 9\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Quel est le type du caractère étudié ? Quel est son mode ?
+\item Représenter cette série par un diagramme à bandes.
+\item Représenter cette série par un diagramme circulaire, puis par un diagramme semi-circulaire.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Le caractère « culture principale » est qualitatif. Son mode est le maïs, qui a le plus grand effectif (24).
+\item Diagramme à bandes des cultures principales :
+\begin{center}
+\begin{tikzpicture}[y=.15cm,x=1.6cm]
+\repere{5}{26}{0,5,10,15,20,25}{}{effectif}
+\bande{1}{24}{maïs}{cun}\bande{2}{15}{arachide}{cdeux}\bande{3}{12}{riz}{ctrois}\bande{4}{9}{fonio}{cquatre}
+\end{tikzpicture}
+\end{center}
+\item Pour le maïs : $\f{24}{60}\times360^\circ=144^\circ$ et $\f{24}{60}\times180^\circ=72^\circ$. On calcule de même les autres angles.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Culture & maïs & arachide & riz & fonio & \textbf{Total}\\\hline
+Effectif & 24 & 15 & 12 & 9 & \textbf{60}\\\hline
+Angle (circulaire) & $144^\circ$ & $90^\circ$ & $72^\circ$ & $54^\circ$ & $\mathbf{360^\circ}$\\\hline
+Angle (semi-circulaire) & $72^\circ$ & $45^\circ$ & $36^\circ$ & $27^\circ$ & $\mathbf{180^\circ}$\\\hline
+\end{tabular}
+
+\medskip
+\begin{tikzpicture}[baseline=0]
+\secteur{0}{144}{cun}{maïs\\$144^\circ$}\secteur{144}{234}{cdeux}{arachide\\$90^\circ$}
+\secteur{234}{306}{ctrois}{riz\\$72^\circ$}\secteur{306}{360}{cquatre}{fonio\\$54^\circ$}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[baseline=0]
+\secteur{0}{27}{cquatre}{fonio\\$27^\circ$}\secteur{27}{63}{ctrois}{riz\\$36^\circ$}
+\secteur{63}{108}{cdeux}{arachide\\$45^\circ$}\secteur{108}{180}{cun}{maïs\\$72^\circ$}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Lecture et interprétation}
+\begin{methode}{lire un diagramme}
+\begin{itemize}[label=--,itemsep=3pt]
+\item \textbf{Bâtons ou bandes :} les valeurs du caractère se lisent sur l'axe horizontal, les effectifs sur l'axe vertical.
+\item \textbf{Circulaire :} l'effectif d'un secteur est $\f{\text{angle}}{360}\times N$. \quad \textbf{Semi-circulaire :} $\f{\text{angle}}{180}\times N$.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+Le diagramme donne le nombre de frères et sœurs des élèves d'une classe.
+\begin{center}
+\begin{tikzpicture}[y=.38cm,x=1.3cm]
+\repere{7}{9.2}{0,1,2,3,4,5,6,7,8}{frères et sœurs}{effectif}
+\baton{1}{2}{0}\baton{2}{5}{1}\baton{3}{8}{2}\baton{4}{6}{3}\baton{5}{3}{4}\baton{6}{1}{5}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Quelles sont les valeurs du caractère ? Établir le tableau des effectifs.
+\item Quel est l'effectif de la classe ? Quel est le mode ?
+\item Calculer la moyenne et interpréter le résultat.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Les valeurs du caractère sont 0 ; 1 ; 2 ; 3 ; 4 et 5.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|c|c|}\hline
+Nombre de frères et sœurs & 0 & 1 & 2 & 3 & 4 & 5 & \textbf{Total}\\\hline
+Effectif & 2 & 5 & 8 & 6 & 3 & 1 & \textbf{25}\\\hline
+\end{tabular}
+\end{center}
+\item La classe compte 25 élèves. Le mode est 2 : le plus souvent, un élève a 2 frères et sœurs.
+\item $\begin{aligned}[t]
+m&=\f{0\times2+1\times5+2\times8+3\times6+4\times3+5\times1}{25}\\
+&=\f{56}{25}\\
+&=2,24
+\end{aligned}$
+
+En moyenne, un élève de cette classe a un peu plus de 2 frères et sœurs.
+\end{enumerate}
+\end{correction}
+
+\begin{application}
+Le diagramme circulaire donne le sport préféré de 200 élèves. Déterminer l'effectif et le pourcentage de chaque sport.
+\begin{center}
+\begin{tikzpicture}
+\secteur{0}{162}{cun}{football\\$162^\circ$}\secteur{162}{252}{cdeux}{course\\$90^\circ$}
+\secteur{252}{324}{ctrois}{basket\\$72^\circ$}\secteur{324}{360}{cquatre}{lutte\\$36^\circ$}
+\end{tikzpicture}
+\end{center}
+\end{application}
+\begin{correction}
+Pour le football : $\begin{aligned}[t]
+n&=\f{162}{360}\times200\\
+&=0,45\times200\\
+&=90
+\end{aligned}$ \quad soit 45\,\%. On calcule de même les autres effectifs.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Sport & football & course & basket & lutte & \textbf{Total}\\\hline
+Effectif & 90 & 50 & 40 & 20 & \textbf{200}\\\hline
+Pourcentage & 45 & 25 & 20 & 10 & \textbf{100}\\\hline
+\end{tabular}
+\end{center}
+\end{correction}
+
+\begin{application}
+Deux groupes de 10 élèves ont fait le même devoir, noté sur 20 :
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|}\hline
+\multicolumn{4}{|c|}{\textbf{Groupe A}}\\\hline
+Note & 8 & 10 & 12\\\hline
+Effectif & 2 & 6 & 2\\\hline
+\end{tabular}\qquad\qquad
+\begin{tabular}{|l|c|c|c|}\hline
+\multicolumn{4}{|c|}{\textbf{Groupe B}}\\\hline
+Note & 4 & 10 & 16\\\hline
+Effectif & 3 & 4 & 3\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Calculer la moyenne de chaque groupe.
+\item Quel pourcentage des élèves de chaque groupe a obtenu au moins 10 ?
+\item Peut-on dire que les deux groupes ont le même niveau ? Expliquer.
+\end{enumerate}
+\end{application}
+\pagebreak[4]
+\begin{correction}
+\begin{enumerate}
+\item On obtient :
+\[\begin{aligned}[t]
+m_A&=\f{8\times2+10\times6+12\times2}{10}\\
+&=\f{100}{10}\\
+&=10
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+m_B&=\f{4\times3+10\times4+16\times3}{10}\\
+&=\f{100}{10}\\
+&=10
+\end{aligned}\]
+\item Groupe A : $\f{6+2}{10}=0,8$, soit 80\,\%. \quad Groupe B : $\f{4+3}{10}=0,7$, soit 70\,\%.
+\item Les moyennes sont égales, mais les résultats sont différents. Dans le groupe A, les notes sont toutes proches de 10. Dans le groupe B, il y a trois élèves en grande difficulté et trois très bons élèves. La moyenne seule ne suffit pas pour décrire une série.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item La couleur préférée est un caractère quantitatif.
+\item Le mode est le plus grand effectif de la série.
+\item La somme des fréquences d'une série est égale à 1.
+\item La moyenne est toujours l'une des valeurs de la série.
+\item Dans un diagramme circulaire, un secteur de $90^\circ$ représente 25\,\% de l'effectif total.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : ses valeurs ne sont pas des nombres. Elle est qualitative.
+\item \textbf{Faux} : le mode est la \emph{valeur} qui a le plus grand effectif.
+\item \textbf{Vrai} : la somme des effectifs est $N$, et $\f NN=1$.
+\item \textbf{Faux} : la moyenne de 1 et 2 est $1,5$.
+\item \textbf{Vrai} : $\f{90}{360}=0,25$, soit 25\,\%.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : un tableau à compléter}
+Un marchand a noté les pointures des 50 paires de chaussures vendues dans la semaine.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Pointure & 36 & 37 & 38 & 39 & 40 & \textbf{Total}\\\hline
+Effectif & 6 & \ldots & 18 & \ldots & 4 & \textbf{50}\\\hline
+Fréquence & \ldots & 0,24 & \ldots & \ldots & \ldots & \ldots\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Recopier et compléter ce tableau.
+\item Déterminer le mode. Quel est son intérêt pour le marchand ?
+\item Calculer la pointure moyenne. Est-elle utile au marchand ?
+\item Représenter la série des effectifs par un diagramme en bâtons.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item Pointure 37 : $0,24\times50=12$ paires. \quad Pointure 39 : $50-(6+12+18+4)=10$ paires.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Pointure & 36 & 37 & 38 & 39 & 40 & \textbf{Total}\\\hline
+Effectif & 6 & 12 & 18 & 10 & 4 & \textbf{50}\\\hline
+Fréquence & 0,12 & 0,24 & 0,36 & 0,20 & 0,08 & \textbf{1}\\\hline
+\end{tabular}
+\end{center}
+\item Le mode est 38 : c'est la pointure la plus vendue. Le marchand doit en commander davantage.
+\item $\begin{aligned}[t]
+m&=\f{36\times6+37\times12+38\times18+39\times10+40\times4}{50}\\
+&=\f{216+444+684+390+160}{50}\\
+&=\f{1894}{50}\\
+&=37,88
+\end{aligned}$
+
+Cette pointure n'existe pas : ici, la moyenne est peu utile au marchand. Le mode est plus intéressant.
+\item Diagramme en bâtons des pointures vendues :
+\begin{center}
+\begin{tikzpicture}[y=.17cm,x=1.4cm]
+\repere{6}{21.5}{0,5,10,15,20}{pointure}{effectif}
+\baton{1}{6}{36}\baton{2}{12}{37}\baton{3}{18}{38}\baton{4}{10}{39}\baton{5}{4}{40}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+L'infirmier d'un poste de santé a relevé le nombre de consultations pendant une semaine :
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+Jour & lundi & mardi & mercredi & jeudi & vendredi\\\hline
+Consultations & 30 & 18 & 24 & 12 & 36\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item L'étude porte sur les consultations de la semaine. Préciser la population, l'individu, le caractère et son type.
+\item Quel est l'effectif total ? Quel est le mode ?
+\item Calculer le pourcentage des consultations pour chaque jour.
+\item Calculer le nombre moyen de consultations par jour.
+\item Représenter la série par un diagramme semi-circulaire.
+\item Une aide-soignante peut venir deux jours par semaine. Quels jours conseiller ? Justifier par un pourcentage.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item Population : les consultations de la semaine. Individu : une consultation. Caractère : le jour de la consultation. Il est qualitatif.
+\item $30+18+24+12+36=120$ : l'effectif total est 120. Le mode est le vendredi.
+\item Pour lundi : $\f{30}{120}\times100=25$. On calcule de même les autres pourcentages et les angles, par exemple $\f{30}{120}\times180^\circ=45^\circ$.
+\begin{center}\tb
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+Jour & lundi & mardi & mercredi & jeudi & vendredi & \textbf{Total}\\\hline
+Effectif & 30 & 18 & 24 & 12 & 36 & \textbf{120}\\\hline
+Pourcentage & 25 & 15 & 20 & 10 & 30 & \textbf{100}\\\hline
+Angle & $45^\circ$ & $27^\circ$ & $36^\circ$ & $18^\circ$ & $54^\circ$ & $\mathbf{180^\circ}$\\\hline
+\end{tabular}
+\end{center}
+\item $\f{120}5=24$ : il y a en moyenne 24 consultations par jour.
+\item Diagramme semi-circulaire des consultations :
+\begin{center}
+\begin{tikzpicture}
+\secteur{0}{54}{cun}{vendredi\\$54^\circ$}\secteur{54}{72}{ccinq}{jeudi\\$18^\circ$}\secteur{72}{108}{ctrois}{mercredi\\$36^\circ$}
+\secteur{108}{135}{cquatre}{mardi\\$27^\circ$}\secteur{135}{180}{cdeux}{lundi\\$45^\circ$}
+\end{tikzpicture}
+\end{center}
+\item Il faut conseiller le lundi et le vendredi, les deux jours les plus chargés : ils regroupent $25+30=55$, soit 55\,\% des consultations de la semaine.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=5pt]
+\item \textbf{Caractère quantitatif :} ses valeurs sont des nombres qui mesurent ou comptent. \textbf{Qualitatif} sinon.
+\item \textbf{Effectif :} nombre de fois où une valeur apparaît. \quad \textbf{Mode :} valeur de plus grand effectif.
+\item \textbf{Fréquence :} $f=\f nN$. \quad \textbf{Pourcentage :} $f\times100$.
+\item \textbf{Moyenne :} somme de toutes les valeurs (en tenant compte des effectifs) divisée par $N$.
+\item \textbf{Angles :} $f\times360^\circ$ pour un diagramme circulaire ; $f\times180^\circ$ pour un semi-circulaire.
+\end{itemize}
+\end{definition}
+\end{document}
