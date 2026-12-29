@@ -1,0 +1,779 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Ba}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C12 : Géométrie dans l'espace}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% --- Perspective cavalière : fuyantes à 45°, coefficient 0,5 ---
+% coordonnées (x,y,z) : x vers la droite, y vers l'arrière, z vers le haut
+\tikzset{esp/.style={x={(1cm,0cm)},y={(0.354cm,0.354cm)},z={(0cm,1cm)}},cache/.style={thick,dashed,bleuf!75}}
+% \pave{AB}{BC}{AE} : pavé droit ABCDEFGH
+\newcommand{\pave}[3]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#2,0);\coordinate (D) at (0,#2,0);
+  \coordinate (E) at (0,0,#3);\coordinate (F) at (#1,0,#3);\coordinate (G) at (#1,#2,#3);\coordinate (H) at (0,#2,#3);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[fig] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\nompave}{\pt{A}{below left}\pt{B}{below right}\pt{C}{right}\pt{D}{above right}\pt{E}{left}\pt{F}{below left}\pt{G}{right}\pt{H}{above}}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+% \para{A}{B}{C}{D} : D est le quatrième sommet du parallélogramme ABCD
+\newcommand{\para}[4]{\coordinate (#4) at ($(#1)+(#3)-(#2)$);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,arc=3mm,halign=center,coltext=white]
+{\large Chapitre 12}\\[4pt]
+{\Large\bfseries GÉOMÉTRIE DANS L'ESPACE}\\[4pt]
+\etablissement\quad|\quad Classe de \classe\quad|\quad\professeur\quad|\quad\annee\quad|\quad Durée : 7 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=1pt]
+\item identifier un prisme droit ;
+\item décrire un prisme droit ;
+\item faire la représentation plane d'un prisme droit ;
+\item lire la représentation plane d'un prisme droit ;
+\item reconnaître un patron d'un prisme droit ;
+\item construire le patron d'un prisme droit ;
+\item identifier des plans ou des droites parallèles ;
+\item identifier des plans et des droites perpendiculaires ;
+\item calculer les aires latérale et totale d'un prisme droit ;
+\item calculer le volume d'un prisme droit.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Cube et pavé droit ; aires du rectangle et du triangle ; construction de triangles (chapitre 6).
+
+\textbf{\color{vert}Matériel.} Règle graduée, compas, équerre, papier quadrillé, papier cartonné, ciseaux ; quelques boîtes d'emballage.
+
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}
+\hline
+\rowcolor{vert!12}\textbf{Partie}&\textbf{Objectifs}&\textbf{Durée}\\\hline
+I. Identifier et décrire un prisme droit&1 et 2&1 h\\\hline
+II. Représentation plane&3 et 4&1 h 30\\\hline
+III. Patron&5 et 6&1 h 30\\\hline
+IV. Droites et plans parallèles ou perpendiculaires&7 et 8&1 h\\\hline
+V. Aires et volume&9 et 10&1 h\\\hline
+VI. Exercices de synthèse&tous&1 h\\\hline
+\end{tabular}
+\end{center}
+
+\newpage
+%==================================================
+\section{Identifier et décrire un prisme droit}
+
+\begin{activite}{trier des solides}
+Voici six solides. Les traits en pointillés sont les arêtes cachées.
+
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{1.3cm}}c@{\hspace{1.3cm}}c@{}}
+\begin{tikzpicture}[scale=0.75,esp]\pave{2.6}{2}{1.5}\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.75,esp]
+\coordinate (S) at (1.1,1.1,2);
+\draw[cache] (0,0,0)--(0,2.2,0)--(2.2,2.2,0) (0,2.2,0)--(S);
+\draw[fig] (S)--(0,0,0)--(2.2,0,0)--(2.2,2.2,0)--(S)--(2.2,0,0);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.75,esp]
+\draw[cache] (0,0,0)--(0.8,2,0)--(2.4,0,0) (0.8,2,0)--(0.8,2,1.6);
+\draw[fig] (0,0,0)--(2.4,0,0)--(2.4,0,1.6)--(0,0,1.6)--cycle (0,0,1.6)--(0.8,2,1.6)--(2.4,0,1.6);
+\end{tikzpicture}\\
+Solide 1&Solide 2&Solide 3\\[4mm]
+\begin{tikzpicture}[scale=0.75]
+\draw[fig] (-0.9,0)--(-0.9,1.7) (0.9,0)--(0.9,1.7) (0,1.7) ellipse (0.9 and 0.3);
+\draw[fig] (-0.9,0) arc (180:360:0.9 and 0.3);\draw[cache] (0.9,0) arc (0:180:0.9 and 0.3);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.75,esp]
+\draw[cache] (0,0,0)--(0,3,0)--(2.4,3,0) (0,3,0)--(0.6,3,1.4);
+\draw[fig] (0,0,0)--(2.4,0,0)--(1.8,0,1.4)--(0.6,0,1.4)--cycle (2.4,0,0)--(2.4,3,0)--(1.8,3,1.4)--(1.8,0,1.4) (1.8,3,1.4)--(0.6,3,1.4)--(0.6,0,1.4);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.75,esp]
+\draw[cache] (2.2,1.6,0)--(1,2.6,0)--(0,1.6,0)--(0.3,0,0) (1,2.6,0)--(1,2.6,1.5) (0,1.6,0)--(0,1.6,1.5);
+\draw[fig] (0.3,0,0)--(1.7,0,0)--(2.2,1.6,0)--(2.2,1.6,1.5)--(1,2.6,1.5)--(0,1.6,1.5)--(0.3,0,1.5)--cycle (0.3,0,1.5)--(1.7,0,1.5)--(2.2,1.6,1.5) (1.7,0,0)--(1.7,0,1.5);
+\end{tikzpicture}\\
+Solide 4&Solide 5&Solide 6
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Quel solide a une face qui n'est pas un polygone ?
+\item Quels solides ont deux faces parallèles et superposables, et toutes les autres faces rectangulaires ?
+\item Pour chacun de ces solides, quelle est la forme des deux faces parallèles et superposables ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Le solide 4 : c'est un cylindre, deux de ses faces sont des disques.
+\item Les solides 1, 3, 5 et 6. (Le solide 2 est une pyramide : ses faces latérales sont des triangles.)
+\item Solide 1 : rectangles. Solide 3 : triangles. Solide 5 : trapèzes. Solide 6 : pentagones (5 côtés).
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Définition et vocabulaire]
+\begin{minipage}{0.62\linewidth}
+Un \textbf{prisme droit} est un solide qui a :
+\begin{itemize}
+\item deux faces parallèles et superposables, qui sont des polygones : les \textbf{bases} ;
+\item toutes les autres faces rectangulaires : les \textbf{faces latérales}.
+\end{itemize}
+Les arêtes qui joignent les deux bases sont les \textbf{arêtes latérales}. Elles ont toutes la même longueur : c'est la \textbf{hauteur} du prisme.
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.95,esp]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3,0,0);\coordinate (C) at (0.8,2.6,0);
+\coordinate (D) at (0,0,2.4);\coordinate (E) at (3,0,2.4);\coordinate (F) at (0.8,2.6,2.4);
+\fill[orangef!25] (D)--(E)--(F)--cycle;\fill[orangef!15] (A)--(B)--(C)--cycle;
+\draw[cache] (A)--(C)--(B) (C)--(F);\draw[fig] (A)--(B)--(E)--(D)--cycle (D)--(F)--(E);
+\pt{A}{below left}\pt{B}{below right}\pt{C}{above right}\pt{D}{left}\pt{E}{above right}\pt{F}{above}
+\draw[<->,orangef,thick] (3.5,0,0)--(3.5,0,2.4) node[midway,right] {\small hauteur};
+\end{tikzpicture}
+
+{\small bases : $ABC$ et $DEF$}
+\end{minipage}
+\end{definition}
+
+\remarque Le pavé droit et le cube sont des prismes droits particuliers : leurs bases sont des rectangles ou des carrés.
+
+\begin{propriete}[Propriété : décrire un prisme droit]
+Si la base d'un prisme droit a $n$ côtés, alors le prisme a :
+\begin{center}
+$n$ faces latérales, donc $n+2$ faces \qquad $2\times n$ sommets \qquad $3\times n$ arêtes
+\end{center}
+\end{propriete}
+
+\exemples Base triangulaire ($n=3$) : $5$ faces, $6$ sommets, $9$ arêtes. Pavé droit ($n=4$) : $6$ faces, $8$ sommets, $12$ arêtes.
+
+\begin{exercice}
+\begin{enumerate}
+\item Décrire le prisme $ABCDEF$ de la définition : nommer ses bases, ses faces latérales et ses arêtes latérales.
+\item La base d'un prisme droit est un hexagone (6 côtés). Donner le nombre de ses faces, de ses sommets et de ses arêtes.
+\item Un prisme droit a $10$ sommets. Quelle est la forme de sa base ? Combien a-t-il d'arêtes ?
+\item Un prisme droit peut-il avoir $16$ arêtes ? Justifier.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Bases : $ABC$ et $DEF$. Faces latérales : $ABED$, $BCFE$ et $ACFD$. Arêtes latérales : $[AD]$, $[BE]$ et $[CF]$.
+\item $n=6$ : $6+2=8$ faces, $2\times6=12$ sommets et $3\times6=18$ arêtes.
+\item $2\times n=10$, donc $n=5$ : la base est un pentagone. Il a $3\times5=15$ arêtes.
+\item Non : le nombre d'arêtes est $3\times n$, un multiple de $3$, et $16$ n'est pas un multiple de $3$.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Représentation plane d'un prisme droit}
+
+\begin{activite}{ce que le dessin montre, ce qu'il déforme}
+\begin{minipage}{0.56\linewidth}
+On a représenté un pavé droit $ABCDEFGH$ avec $AB=5$ cm, $BC=4$ cm et $AE=3$ cm.
+\begin{enumerate}
+\item Quelles arêtes sont en pointillés ? Pourquoi ?
+\item Dans la réalité, quelle est la nature de la face $BCGF$ ? Quelle forme a-t-elle sur le dessin ?
+\item Les arêtes $[AD]$, $[BC]$, $[FG]$ et $[EH]$ sont parallèles dans la réalité. Le sont-elles sur le dessin ?
+\item Quelle face est dessinée avec sa vraie forme ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.41\linewidth}\centering
+\begin{tikzpicture}[scale=0.8,esp]\pave{5}{4}{3}\nompave\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $[AD]$, $[DC]$ et $[DH]$ : elles sont cachées par les faces qui sont devant.
+\item En réalité, c'est un rectangle. Sur le dessin, c'est un parallélogramme.
+\item Oui, elles sont aussi parallèles sur le dessin.
+\item La face avant $ABFE$ (et la face arrière $DCGH$) : un rectangle de $5$ sur $3$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Règles de la perspective cavalière]
+Pour représenter un solide sur une feuille, on utilise la \textbf{perspective cavalière} :
+\begin{itemize}
+\item la face avant (et la face arrière) est dessinée \textbf{en vraie grandeur}, ou à l'échelle ;
+\item les arêtes parallèles dans la réalité restent \textbf{parallèles} sur le dessin ;
+\item les arêtes cachées sont en \textbf{pointillés} ;
+\item les arêtes qui partent vers l'arrière, les \textbf{fuyantes}, sont obliques et \textbf{raccourcies} (dans ce cours : inclinées de $45$° et tracées deux fois plus petites).
+\end{itemize}
+\end{definition}
+
+\begin{attention}
+Sur les fuyantes, le dessin ne montre pas les vraies longueurs. Sur les faces de côté, de dessus et de dessous, il ne montre pas les vrais angles : un angle droit peut paraître aigu ou obtus.
+\end{attention}
+
+\begin{methode}[Méthode : représenter un prisme droit]
+\textbf{\color{bleuf}Exemple.} Prisme $ABCDEF$ de hauteur $4$ cm ; la base $ABC$ est rectangle en $A$, $AB=3$ cm et $AC=2$ cm.
+
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{0.9cm}}c@{\hspace{0.9cm}}c@{}}
+\begin{tikzpicture}[scale=0.9,esp]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3,0,0);\coordinate (C) at (0,0,2);
+\droit{B}{A}{C}\draw[fig] (A)--(B)--(C)--cycle;\pt{A}{below}\pt{B}{below}\pt{C}{left}
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.9,esp]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3,0,0);\coordinate (C) at (0,0,2);
+\coordinate (D) at (0,4,0);\coordinate (E) at (3,4,0);\coordinate (F) at (0,4,2);
+\draw[fig] (A)--(B)--(C)--cycle;\draw[cache,orangef] (A)--(D);\draw[ima] (B)--(E) (C)--(F);\pt{A}{below}\pt{B}{below}\pt{C}{left}\pt{D}{right}\pt{E}{right}\pt{F}{above}
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.9,esp]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3,0,0);\coordinate (C) at (0,0,2);
+\coordinate (D) at (0,4,0);\coordinate (E) at (3,4,0);\coordinate (F) at (0,4,2);
+\draw[cache] (A)--(D)--(E) (D)--(F);
+\draw[fig] (A)--(B)--(C)--cycle (B)--(E)--(F)--(C);\pt{A}{below}\pt{B}{below}\pt{C}{left}\pt{D}{above right}\pt{E}{right}\pt{F}{above}
+\end{tikzpicture}\\
+Étape 1&Étape 2&Étape 3
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item On trace la base avant $ABC$ en vraie grandeur.
+\item De chaque sommet, on trace une fuyante : elles sont toutes \textbf{parallèles} et de \textbf{même longueur} (ici $4\div2=2$ cm).
+\item On joint les extrémités : on obtient l'autre base $DEF$. On met en \textbf{pointillés} les arêtes cachées, celles qui partent de $D$.
+\end{enumerate}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item \begin{minipage}[t]{0.55\linewidth}
+\textbf{Lire.} Le solide ci-contre est un prisme droit représenté en perspective cavalière.
+\begin{enumerate}
+\item Nommer ses bases. Quelle est leur nature ?
+\item Nommer les arêtes cachées.
+\item Quelle est la nature de la face $BCGF$ ?
+\item Sur le dessin en vraie grandeur, la fuyante $[BF]$ mesure $1{,}5$ cm. Quelle est la hauteur du prisme ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.85,esp]
+\coordinate (A) at (0,0,0);\coordinate (B) at (4,0,0);\coordinate (C) at (3,0,2);\coordinate (D) at (1,0,2);
+\coordinate (E) at (0,3,0);\coordinate (F) at (4,3,0);\coordinate (G) at (3,3,2);\coordinate (H) at (1,3,2);
+\draw[cache] (A)--(E)--(F) (E)--(H);
+\draw[fig] (A)--(B)--(C)--(D)--cycle (B)--(F)--(G)--(C) (G)--(H)--(D);
+\pt{A}{below}\pt{B}{below}\pt{C}{below left}\pt{D}{left}\pt{E}{below right}\pt{F}{right}\pt{G}{right}\pt{H}{above}
+\end{tikzpicture}
+\end{minipage}
+\item \textbf{Faire.} Représenter en perspective cavalière un prisme droit $MNPQRS$ de hauteur $6$ cm. Sa base avant $MNP$ est un triangle isocèle en $P$, avec $MN=4$ cm et une hauteur issue de $P$ de $3$ cm.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item \begin{enumerate}
+\item Les bases sont $ABCD$ et $EFGH$ : ce sont des trapèzes.
+\item $[AE]$, $[EF]$ et $[EH]$.
+\item C'est une face latérale : c'est un rectangle, même si le dessin montre un parallélogramme.
+\item La fuyante est deux fois plus petite que la vraie longueur : la hauteur est $2\times1{,}5=3$ cm.
+\end{enumerate}
+\item \begin{minipage}[t]{0.55\linewidth}
+On trace le triangle $MNP$ en vraie grandeur. Les fuyantes $[MQ]$, $[NR]$ et $[PS]$ sont parallèles et mesurent $6\div2=3$ cm. Les arêtes cachées sont $[MQ]$, $[QR]$ et $[QS]$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.62,esp]
+\coordinate (M) at (0,0,0);\coordinate (N) at (4,0,0);\coordinate (P) at (2,0,3);
+\coordinate (Q) at (0,6,0);\coordinate (R) at (4,6,0);\coordinate (S) at (2,6,3);
+\draw[cache] (M)--(Q)--(R) (Q)--(S);\draw[fig] (M)--(N)--(P)--cycle (N)--(R)--(S)--(P);
+\pt{M}{below}\pt{N}{below}\pt{P}{above left}\pt{Q}{below right}\pt{R}{right}\pt{S}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Patron d'un prisme droit}
+
+\begin{activite}{déplier une boîte}
+\begin{minipage}{0.5\linewidth}
+On a ouvert une boîte en carton, puis on l'a mise à plat. Les dimensions sont en centimètres.
+\begin{enumerate}
+\item De quelles formes est composée cette figure ? Combien y en a-t-il de chaque sorte ?
+\item Quel solide obtient-on en repliant le long des pointillés ? Quelles sont ses bases ?
+\item Pourquoi les rectangles ont-ils pour largeurs $3$, $4$ et $5$ ?
+\item Quelle est la hauteur du solide ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\begin{tikzpicture}[scale=0.52]
+\fill[orangef!18] (3,6)--(7,6)--(3,9)--cycle (3,0)--(7,0)--(3,-3)--cycle;
+\draw[fig] (3,6)--(0,6)--(0,0)--(3,0)--(3,-3)--(7,0)--(12,0)--(12,6)--(7,6)--(3,9)--cycle;
+\draw[aux] (3,0)--(3,6) (7,0)--(7,6) (3,6)--(7,6) (3,0)--(7,0);
+\draw[thin] (3,6.4)--(3.4,6.4)--(3.4,6) (3,-0.4)--(3.4,-0.4)--(3.4,0);
+\node[left] at (3,7.5) {\small$3$};\node[above right] at (5,7.4) {\small$5$};
+\node[above] at (1.5,0) {\small$3$};\node[above] at (5,0) {\small$4$};\node[above] at (9.5,0) {\small$5$};
+\node[left] at (0,3) {\small$6$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Deux triangles rectangles superposables et trois rectangles.
+\item Un prisme droit. Ses bases sont les deux triangles rectangles.
+\item Chaque rectangle se colle le long d'un côté du triangle : leurs largeurs sont les longueurs des trois côtés de la base.
+\item $6$ cm : c'est la longueur commune des trois rectangles.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Définition]
+Un \textbf{patron} d'un solide est une figure plane, d'un seul morceau, qui permet de reconstituer le solide par pliage, sans que deux faces se superposent.
+\end{definition}
+
+\begin{propriete}[Propriété : reconnaître le patron d'un prisme droit]
+Le patron d'un prisme droit dont la base a $n$ côtés contient :
+\begin{itemize}
+\item deux polygones superposables à $n$ côtés, les \textbf{bases} ;
+\item $n$ rectangles, les \textbf{faces latérales}, qui ont tous une dimension égale à la hauteur ; l'autre dimension est la longueur d'un côté de la base.
+\end{itemize}
+Les côtés qui se collent au pliage ont la \textbf{même longueur}.
+\end{propriete}
+
+\remarque Un prisme droit a plusieurs patrons. Quand les rectangles sont tous côte à côte, les deux bases doivent être de part et d'autre de la bande de rectangles.
+
+\begin{methode}[Méthode : construire le patron d'un prisme droit]
+\begin{enumerate}
+\item On trace côte à côte les \textbf{rectangles} : leur longueur commune est la hauteur, leurs largeurs sont les longueurs des côtés de la base, prises dans l'ordre.
+\item Sur un même rectangle, on construit une \textbf{base} de chaque côté de la bande (au compas pour un triangle).
+\item On vérifie que les côtés qui vont se coller ont la même longueur.
+\end{enumerate}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Parmi ces figures, lesquelles sont des patrons d'un prisme droit à base triangulaire ? Justifier. Les triangles sont équilatéraux et tous superposables.
+\begin{center}
+\begin{tabular}{@{}c@{\hspace{0.7cm}}c@{\hspace{0.7cm}}c@{\hspace{0.7cm}}c@{}}
+\begin{tikzpicture}[scale=0.85]
+\draw[fig] (0,0) rectangle (1,1.4) (1,0) rectangle (2,1.4) (2,0) rectangle (3,1.4) (1,1.4)--(1.5,2.266)--(2,1.4) (1,0)--(1.5,-0.866)--(2,0);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.85]
+\path (0,-0.866)--(0,2.266);
+\draw[fig] (0,0) rectangle (1,1.4) (1,0) rectangle (2,1.4) (2,0) rectangle (3,1.4) (0,1.4)--(0.5,2.266)--(1,1.4) (2,1.4)--(2.5,2.266)--(3,1.4);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.85]
+\draw[fig] (0,0) rectangle (1,1.4) (1,0) rectangle (2,1.4) (2,0) rectangle (2.5,1.4) (1,1.4)--(1.5,2.266)--(2,1.4) (1,0)--(1.5,-0.866)--(2,0);
+\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.85]
+\draw[fig] (0,0) rectangle (1,1.4) (1,0) rectangle (2,1.4) (2,0) rectangle (3,1.4) (0,1.4)--(0.5,2.266)--(1,1.4) (2,0)--(2.5,-0.866)--(3,0);
+\end{tikzpicture}\\
+Figure 1&Figure 2&Figure 3&Figure 4
+\end{tabular}
+\end{center}
+\item Construire en vraie grandeur un patron du prisme droit de hauteur $5$ cm dont la base est un triangle de côtés $2$ cm, $3$ cm et $4$ cm.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Figure 1 : \textbf{oui}. Figure 4 : \textbf{oui} (les deux bases sont de part et d'autre de la bande).
+
+Figure 2 : \textbf{non}, les deux triangles se superposent au pliage et l'autre bout reste ouvert.
+
+Figure 3 : \textbf{non}, un rectangle est trop étroit : sa largeur n'est pas égale au côté du triangle.
+\item \begin{minipage}[t]{0.5\linewidth}
+On trace trois rectangles côte à côte, de longueur $5$ cm et de largeurs $2$ cm, $3$ cm et $4$ cm.
+
+Sur le rectangle du milieu, de largeur $3$ cm, on construit au compas les deux triangles : arc de rayon $2$ cm du côté du rectangle de largeur $2$, arc de rayon $4$ cm du côté du rectangle de largeur $4$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.58]
+\coordinate (T) at (1.5,6.936);\coordinate (U) at (1.5,-1.936);
+\draw[fig] (0,0) rectangle (2,5) (2,0) rectangle (5,5) (5,0) rectangle (9,5) (2,5)--(T)--(5,5) (2,0)--(U)--(5,0);
+\draw[ima,thin] ($(2,5)+(90:2)$) arc (90:120:2) ($(5,5)+(141:4)$) arc (141:161:4);
+\draw[ima,thin] ($(2,0)+(-90:2)$) arc (-90:-120:2) ($(5,0)+(-141:4)$) arc (-141:-161:4);
+\node at (1,2.5) {\small$2$};\node at (3.5,2.5) {\small$3$};\node at (7,2.5) {\small$4$};\node[left] at (0,2.5) {\small$5$};
+\node[left] at (1.75,5.9) {\small$2$};\node[above right] at (3.3,5.9) {\small$4$};
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Droites et plans parallèles ou perpendiculaires}
+
+\begin{activite}{dans la salle de classe}
+La salle de classe a la forme d'un pavé droit $ABCDEFGH$ : $ABCD$ est le sol et $EFGH$ le plafond.\par\medskip
+
+\begin{minipage}{0.56\linewidth}
+\begin{enumerate}
+\item Le sol et le plafond, prolongés indéfiniment, se rencontrent-ils ? Nommer deux murs qui ont la même propriété.
+\item Quelles arêtes sont parallèles à $[AB]$ ?
+\item L'arête $[AE]$ est un coin de murs. Quel angle fait-elle avec $[AB]$ ? avec $[AD]$ ? Que dire de $[AE]$ par rapport au sol ?
+\item Les droites $(AB)$ et $(CG)$ se coupent-elles ? Sont-elles parallèles ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.41\linewidth}\centering
+\begin{tikzpicture}[scale=0.8,esp]
+\fill[vert!15] (0,0,0)--(5,0,0)--(5,4,0)--(0,4,0)--cycle;\pave{5}{4}{3}\nompave\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Non, ils ne se rencontrent jamais. C'est aussi le cas des murs $ABFE$ et $DCGH$ (ou $ADHE$ et $BCGF$).
+\item $[DC]$, $[EF]$ et $[HG]$.
+\item Un angle droit dans les deux cas, car $ABFE$ et $ADHE$ sont des rectangles. $[AE]$ est verticale : elle est perpendiculaire au sol.
+\item Elles ne se coupent pas et ne sont pas parallèles : elles ne sont pas dans un même plan.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Vocabulaire]
+Chaque face d'un solide est contenue dans un \textbf{plan}, que l'on nomme avec trois de ses points non alignés : le sol est le plan $(ABC)$.
+\begin{itemize}
+\item \textbf{Plans parallèles} : deux plans qui n'ont aucun point commun.
+\item \textbf{Droites parallèles} : deux droites d'un \textbf{même plan} qui n'ont aucun point commun.
+\item \textbf{Droites perpendiculaires} : deux droites qui se coupent en formant un angle droit.
+\item \textbf{Droite perpendiculaire à un plan} : elle coupe le plan en un point et elle est perpendiculaire à deux droites du plan qui se coupent en ce point.
+\item \textbf{Plans perpendiculaires} : l'un des deux contient une droite perpendiculaire à l'autre.
+\end{itemize}
+\end{definition}
+
+\begin{propriete}[Propriété : dans un prisme droit]
+\begin{itemize}
+\item Les plans des deux \textbf{bases} sont \textbf{parallèles}.
+\item Les \textbf{arêtes latérales} sont \textbf{parallèles} entre elles.
+\item Chaque arête latérale est \textbf{perpendiculaire} aux plans des bases.
+\item Les plans des \textbf{faces latérales} sont \textbf{perpendiculaires} aux plans des bases.
+\end{itemize}
+\end{propriete}
+
+\begin{attention}
+Dans l'espace, deux droites qui ne se coupent pas ne sont pas forcément parallèles : il faut aussi qu'elles soient dans un même plan. Dans la salle de classe, $(AB)$ et $(CG)$ ne sont ni sécantes ni parallèles.
+\end{attention}
+
+\begin{exercice}
+\begin{minipage}{0.6\linewidth}
+$ABCDEF$ est un prisme droit dont la base $ABC$ est un triangle rectangle en $A$.
+\begin{enumerate}
+\item Nommer deux plans parallèles.
+\item Nommer les droites parallèles à $(AD)$, puis une droite parallèle à $(AB)$.
+\item Nommer les arêtes perpendiculaires à $[AD]$.
+\item Nommer deux plans perpendiculaires à la droite $(AD)$.
+\item Montrer que la droite $(AB)$ est perpendiculaire au plan $(ACD)$. Que peut-on dire des plans $(ABD)$ et $(ACD)$ ?
+\item Les droites $(AB)$ et $(CF)$ sont-elles parallèles ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[scale=0.9,esp]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3.4,0,0);\coordinate (C) at (0,3.4,0);
+\coordinate (D) at (0,0,2.8);\coordinate (E) at (3.4,0,2.8);\coordinate (F) at (0,3.4,2.8);
+\draw[cache] (A)--(C)--(B) (C)--(F);\draw[fig] (A)--(B)--(E)--(D)--cycle (D)--(F)--(E);
+\draw[thin] (0.35,0,0)--(0.35,0.6,0)--(0,0.6,0);
+\pt{A}{below left}\pt{B}{below right}\pt{C}{above right}\pt{D}{left}\pt{E}{right}\pt{F}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Les plans des bases : $(ABC)$ et $(DEF)$.
+\item $(BE)$ et $(CF)$ sont parallèles à $(AD)$. $(DE)$ est parallèle à $(AB)$, car $ABED$ est un rectangle.
+\item $[AB]$ et $[AC]$ en $A$ ; $[DE]$ et $[DF]$ en $D$ (angles droits des rectangles $ABED$ et $ACFD$).
+\item Les plans des bases, $(ABC)$ et $(DEF)$.
+\item $(AB)$ est perpendiculaire à $(AC)$, car $ABC$ est rectangle en $A$, et à $(AD)$, car $ABED$ est un rectangle. Ces deux droites du plan $(ACD)$ se coupent en $A$ : $(AB)$ est donc perpendiculaire au plan $(ACD)$.
+
+Le plan $(ABD)$ contient $(AB)$ : les plans $(ABD)$ et $(ACD)$ sont \textbf{perpendiculaires}.
+\item Non : elles ne se coupent pas, mais elles ne sont pas dans un même plan.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Aires et volume d'un prisme droit}
+
+\begin{activite}{du patron aux formules}
+On reprend la boîte de l'activité 3 : la base est un triangle rectangle de côtés $3$ cm, $4$ cm et $5$ cm, la hauteur est $6$ cm.\par\medskip
+
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\item Les trois rectangles du patron forment un grand rectangle. Quelles sont ses dimensions ? Calculer son aire.
+\item Que représente la longueur de ce grand rectangle pour le triangle de base ?
+\item Calculer l'aire d'une base, puis l'aire de tout le carton.
+\item En assemblant deux boîtes identiques, on forme un pavé droit de dimensions $3$, $4$ et $6$. En déduire le volume d'une boîte.
+\item Comparer ce volume au produit « aire de la base $\times$ hauteur ».
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[scale=0.6,esp]
+\fill[orangef!20] (0,0,6)--(4,0,6)--(0,3,6)--cycle;
+\pave{4}{3}{6}
+\draw[ima] (F)--(H);\draw[ima,dashed] (B)--(D);
+\node[below] at (2,0,0) {\small$4$};\node[below right] at (4,1.5,0) {\small$3$};\node[left] at (0,0,3) {\small$6$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Sa longueur est $3+4+5=12$ cm et sa largeur est $6$ cm. Son aire est $12\times6=72$ cm$^2$.
+\item C'est le \textbf{périmètre} de la base.
+\item Aire d'une base : $\f{3\times4}{2}=6$ cm$^2$. Aire de tout le carton : $72+2\times6=84$ cm$^2$.
+\item Volume du pavé : $3\times4\times6=72$ cm$^3$. Volume d'une boîte : $72\div2=36$ cm$^3$.
+\item $6\times6=36$ : on trouve le même résultat.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété : aires et volume]
+Pour un prisme droit de hauteur $h$, dont la base a pour périmètre $\mathcal{P}$ et pour aire $\mathcal{B}$ :
+\begin{itemize}
+\item \textbf{aire latérale} : $\mathcal{A}_\ell=\mathcal{P}\times h$ \hfill (aire de toutes les faces latérales)
+\item \textbf{aire totale} : $\mathcal{A}_t=\mathcal{A}_\ell+2\times\mathcal{B}$ \hfill (on ajoute les deux bases)
+\item \textbf{volume} : $\mathcal{V}=\mathcal{B}\times h$
+\end{itemize}
+\end{propriete}
+
+\begin{attention}
+\begin{itemize}
+\item Toutes les longueurs doivent être dans la \textbf{même unité} avant de calculer.
+\item La hauteur $h$ du prisme ne se confond pas avec une hauteur du triangle de base.
+\item $1$ dm$^3=1$ L \quad et \quad $1$ m$^3=1000$ dm$^3=1000$ L.
+\end{itemize}
+\end{attention}
+
+\begin{exercice}
+\begin{enumerate}
+\item Un prisme droit a une hauteur de $10$ cm. Sa base est un triangle rectangle de côtés $5$ cm, $12$ cm et $13$ cm (l'hypoténuse). Calculer son aire latérale, son aire totale et son volume.
+\item La base d'un prisme droit est un losange de côté $5$ cm et d'aire $24$ cm$^2$. Sa hauteur est $1{,}2$ dm. Calculer son aire latérale, son aire totale et son volume.
+\item Un prisme droit a un volume de $180$ cm$^3$ et une base d'aire $15$ cm$^2$. Calculer sa hauteur.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+\mathcal{P}&=5+12+13=30\text{ cm}\\
+\mathcal{A}_\ell&=30\times10=300\text{ cm}^2\\
+\mathcal{B}&=\f{5\times12}{2}=30\text{ cm}^2\\
+\mathcal{A}_t&=300+2\times30=360\text{ cm}^2\\
+\mathcal{V}&=30\times10=300\text{ cm}^3
+\end{aligned}$
+\item On convertit : $h=1{,}2$ dm $=12$ cm.
+
+$\begin{aligned}[t]
+\mathcal{P}&=4\times5=20\text{ cm}\\
+\mathcal{A}_\ell&=20\times12=240\text{ cm}^2\\
+\mathcal{A}_t&=240+2\times24=288\text{ cm}^2\\
+\mathcal{V}&=24\times12=288\text{ cm}^3
+\end{aligned}$
+
+Les deux nombres sont égaux par hasard : une aire et un volume ne se comparent pas.
+\item $15\times h=180$, donc $h=\f{180}{15}=12$ cm.
+\end{enumerate}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.4cm}X@{}}
+Prisme droit & deux bases parallèles et superposables ; faces latérales rectangulaires\\
+Base à $n$ côtés & $n+2$ faces, $2\times n$ sommets, $3\times n$ arêtes\\
+Perspective & face avant en vraie grandeur, fuyantes parallèles et raccourcies, arêtes cachées en pointillés\\
+Patron & $n$ rectangles et deux bases superposables\\
+Aires & $\mathcal{A}_\ell=\mathcal{P}\times h$ \quad et \quad $\mathcal{A}_t=\mathcal{A}_\ell+2\times\mathcal{B}$\\
+Volume & $\mathcal{V}=\mathcal{B}\times h$
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item Un cube est un prisme droit.
+\item Un cylindre est un prisme droit.
+\item Un prisme droit à base pentagonale a $7$ faces.
+\item Dans l'espace, deux droites qui n'ont aucun point commun sont parallèles.
+\item Si on double la hauteur d'un prisme droit sans changer la base, son volume double.
+\item Si on double la hauteur d'un prisme droit sans changer la base, son aire totale double.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Vrai} : ses bases sont deux carrés superposables et ses autres faces sont des carrés, donc des rectangles.
+\item \textbf{Faux} : ses bases sont des disques, pas des polygones.
+\item \textbf{Vrai} : $5+2=7$.
+\item \textbf{Faux} : elles peuvent ne pas être dans un même plan.
+\item \textbf{Vrai} : $\mathcal{B}\times(2\times h)=2\times(\mathcal{B}\times h)$.
+\item \textbf{Faux} : l'aire latérale double, mais l'aire des bases ne change pas.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{la tente}
+\begin{minipage}{0.56\linewidth}
+Une tente a la forme d'un prisme droit $ABCDEF$ posé sur une face latérale. Le triangle $ABC$ est isocèle en $C$, avec $AB=2{,}4$ m et $AC=BC=2$ m. La hauteur issue de $C$ mesure $1{,}6$ m et la tente a une longueur $BE=3$ m.
+\end{minipage}\hfill
+\begin{minipage}{0.41\linewidth}\centering
+\begin{tikzpicture}[scale=1.25,esp]
+\coordinate (A) at (0,0,0);\coordinate (B) at (2.4,0,0);\coordinate (C) at (1.2,0,1.6);
+\coordinate (D) at (0,3,0);\coordinate (E) at (2.4,3,0);\coordinate (F) at (1.2,3,1.6);
+\draw[cache] (A)--(D)--(E) (D)--(F);\draw[fig] (A)--(B)--(C)--cycle (B)--(E)--(F)--(C);
+\pt{A}{below}\pt{B}{below}\pt{C}{above left}\pt{D}{below right}\pt{E}{right}\pt{F}{above}
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}
+\item Nommer les bases de ce prisme. Quelle est sa hauteur ?
+\item Combien a-t-il de faces, de sommets et d'arêtes ?
+\item Nommer deux arêtes parallèles à $[BE]$, puis deux plans perpendiculaires à la droite $(BE)$.
+\item Le tapis de sol est en toile comme le reste de la tente. Calculer l'aire totale de toile.
+\item Calculer le volume d'air contenu dans la tente.
+\item Construire un patron de cette tente à l'échelle $\f{1}{50}$.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item Les bases sont $ABC$ et $DEF$. La hauteur du prisme est $BE=3$ m (et non $1{,}6$ m, qui est une hauteur du triangle).
+\item La base a $3$ côtés : $5$ faces, $6$ sommets et $9$ arêtes.
+\item $[AD]$ et $[CF]$ sont parallèles à $[BE]$. Les plans $(ABC)$ et $(DEF)$ sont perpendiculaires à $(BE)$.
+\item
+$\begin{aligned}[t]
+\mathcal{P}&=2{,}4+2+2=6{,}4\text{ m}\\
+\mathcal{A}_\ell&=6{,}4\times3=19{,}2\text{ m}^2\\
+\mathcal{B}&=\f{2{,}4\times1{,}6}{2}=1{,}92\text{ m}^2\\
+\mathcal{A}_t&=19{,}2+2\times1{,}92=23{,}04\text{ m}^2
+\end{aligned}$
+\item $\mathcal{V}=1{,}92\times3=5{,}76$ m$^3$.
+\item \begin{minipage}[t]{0.5\linewidth}
+On divise les longueurs par $50$ :
+
+$3$ m $=300$ cm donne $6$ cm ;
+
+$2{,}4$ m $=240$ cm donne $4{,}8$ cm ;
+
+$2$ m $=200$ cm donne $4$ cm.
+
+On trace trois rectangles de longueur $6$ cm et de largeurs $4$ ; $4{,}8$ et $4$ cm, puis les deux triangles au compas sur le rectangle du milieu.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+\draw[fig] (0,0) rectangle (4,6) (4,0) rectangle (8.8,6) (8.8,0) rectangle (12.8,6) (4,6)--(6.4,9.2)--(8.8,6) (4,0)--(6.4,-3.2)--(8.8,0);
+\node at (2,3) {\small$4$};\node at (6.4,3) {\small$4{,}8$};\node at (10.8,3) {\small$4$};\node[left] at (0,3) {\small$6$};
+\node[above left] at (5.3,7.4) {\small$4$};\node[above right] at (7.5,7.4) {\small$4$};
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{le hangar}
+\begin{minipage}{0.56\linewidth}
+Un hangar a la forme d'un prisme droit de longueur $6$ m. Sa façade $ABCDE$ est formée d'un carré $ABCE$, de côté $3$ m, surmonté d'un triangle $CDE$ isocèle en $D$, avec $CD=DE=2{,}5$ m et une hauteur issue de $D$ de $2$ m.
+\begin{enumerate}
+\item Quelle est la forme des bases de ce prisme ? Combien a-t-il de faces latérales ?
+\item Calculer l'aire de la façade.
+\item Calculer le volume du hangar.
+\item Calculer l'aire latérale et l'aire totale du prisme.
+\item On peint seulement les deux façades et les deux murs verticaux de $6$ m sur $3$ m. Calculer l'aire à peindre.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.41\linewidth}\centering
+\begin{tikzpicture}[scale=0.78,esp]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3,0,0);\coordinate (C) at (3,0,3);\coordinate (D) at (1.5,0,5);\coordinate (E) at (0,0,3);
+\coordinate (F) at (0,6,0);\coordinate (G) at (3,6,0);\coordinate (H) at (3,6,3);\coordinate (I) at (1.5,6,5);\coordinate (J) at (0,6,3);
+\draw[cache] (A)--(F)--(G) (F)--(J) (E)--(J)--(I);
+\draw[fig] (A)--(B)--(C)--(D)--(E)--cycle (B)--(G)--(H)--(C) (H)--(I)--(D);
+\draw[aux] (E)--(C);
+\pt{A}{below}\pt{B}{below}\pt{C}{below right}\pt{D}{above left}\pt{E}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item Les bases sont des pentagones : le prisme a $5$ faces latérales (le sol, deux murs et deux pans de toit).
+\item Carré : $3\times3=9$ m$^2$. Triangle : $\f{3\times2}{2}=3$ m$^2$. Aire de la façade : $9+3=12$ m$^2$.
+\item $\mathcal{V}=12\times6=72$ m$^3$.
+\item
+$\begin{aligned}[t]
+\mathcal{P}&=3+3+2{,}5+2{,}5+3=14\text{ m}\\
+\mathcal{A}_\ell&=14\times6=84\text{ m}^2\\
+\mathcal{A}_t&=84+2\times12=108\text{ m}^2
+\end{aligned}$
+\item $2\times12+2\times(6\times3)=24+36=60$ m$^2$.
+\end{enumerate}
+\end{correction}
+
+\end{document}
