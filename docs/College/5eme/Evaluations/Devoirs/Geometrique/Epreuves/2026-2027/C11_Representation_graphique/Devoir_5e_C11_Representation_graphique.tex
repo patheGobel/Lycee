@@ -1,0 +1,198 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr,needspace}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Compteur et titre des exercices : \exo{titre}{points}
+\newcounter{exercice}
+\newcommand{\exo}[2]{\par\Needspace{3.2cm}\vspace{0.22cm}\refstepcounter{exercice}%
+\noindent\fbox{\textbf{Exercice \theexercice}} \textbf{#1} \hfill \textbf{(#2)}\par\nopagebreak\vspace{0.15cm}}
+\newcommand{\pts}[1]{\textbf{(#1)}}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\protect\circitem{\arabic*},itemsep=2pt,topsep=2pt}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\protect\boxitem{\alph*},itemsep=3pt,topsep=2pt}
+\newcommand{\f}[2]{\frac{#1}{#2}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\usetikzlibrary{babel}
+\definecolor{orangef}{RGB}{200,90,0}\definecolor{vert}{RGB}{0,110,70}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+% \para{A}{B}{C}{D} : D est le quatrième sommet du parallélogramme ABCD
+\newcommand{\para}[4]{\coordinate (#4) at ($(#1)+(#3)-(#2)$);}
+
+% --- Repères ---
+\newcommand{\co}[2]{(#1\,;\,#2)}
+% \repere{xmin}{xmax}{ymin}{ymax} : quadrillage, axes gradués de 1 en 1, origine O
+\newcommand{\repere}[4]{%
+  \draw[black!18,thin] (#1,#3) grid (#2,#4);
+  \draw[->,thick] (#1,0)--(#2+0.5,0);\draw[->,thick] (0,#3)--(0,#4+0.5);
+  \foreach \i in {#1,...,#2}{\ifnum\i=0\else\draw (\i,0.08)--(\i,-0.08) node[below,font=\scriptsize,inner sep=2pt]{$\i$};\fi}
+  \foreach \i in {#3,...,#4}{\ifnum\i=0\else\draw (0.08,\i)--(-0.08,\i) node[left,font=\scriptsize,inner sep=2pt]{$\i$};\fi}
+  \node[below left,font=\scriptsize,inner sep=2pt] at (0,0) {$O$};}
+% \graphe{nb x}{pas x}{nb y}{pas y}{titre x}{titre y} : premier quadrant, coordonnées en valeurs réelles
+\newcommand{\graphe}[6]{%
+  \foreach \i in {1,...,#1}{\pgfmathtruncatemacro{\v}{\i*#2}\draw[black!18,thin] (\v,0)--(\v,#3*#4);\node[below,font=\scriptsize] at (\v,0) {$\v$};}
+  \foreach \i in {1,...,#3}{\pgfmathtruncatemacro{\v}{\i*#4}\draw[black!18,thin] (0,\v)--(#1*#2,\v);\node[left,font=\scriptsize] at (0,\v) {$\v$};}
+  \draw[->,thick] (0,0)--(#1*#2+0.6*#2,0) node[right,font=\small]{#5};\draw[->,thick] (0,0)--(0,#3*#4+0.6*#4) node[above,font=\small]{#6};
+  \node[below left,font=\scriptsize] at (0,0) {$0$};}
+\newcommand{\croix}[1]{\node[orangef,font=\bfseries,inner sep=0pt] at (#1) {$\boldsymbol{\times}$};}
+\begin{document}
+\renewcommand{\arraystretch}{1.3}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} >{\centering\arraybackslash}p{6.5cm} p{5cm} @{}}
+        Lycée Dindéfélo & C11 -- Devoir & Date : \dotfill \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Représentation graphique d'un tableau de correspondance} \\[0.2cm]
+    \textbf{\large Professeur : M. BA} \\[0.2cm]
+    \textbf{Classe : 5\ieme{} \qquad Durée : 1 heure 30 \qquad Note : \ \ \ \ \ /20}
+\end{center}
+
+\exo{Questions de cours}{3 points}
+\begin{questions}
+\item \pts{1 pt} Qu'est-ce qu'un repère orthogonal ?
+\item \pts{1 pt} Comment appelle-t-on l'axe horizontal ? l'axe vertical ? Dans quel ordre écrit-on les coordonnées d'un point ?
+\item \pts{1 pt} Quelle est l'ordonnée d'un point de l'axe des abscisses ? Quelles sont les coordonnées de l'origine ?
+\end{questions}
+
+\exo{Lire des coordonnées}{4 points}
+\begin{center}
+\begin{tikzpicture}[scale=0.68]\repere{-5}{5}{-3}{4}\foreach \n/\x/\y/\q in {A/2/1/above right,B/-4/2/above left,C/-3/-2/below left,D/5/-1/below left,E/0/3/right,F/-1/0/above,G/3.5/4/above}{\fill[bleuf] (\x,\y) circle (2.4pt) node[\q] {$\n$};}\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item \pts{3{,}5 pts} Lire les coordonnées des points $A$, $B$, $C$, $D$, $E$, $F$ et $G$.
+\item \pts{0{,}5 pt} Quel point est sur l'axe des ordonnées ?
+\end{questions}
+
+\exo{Placer des points}{5 points}
+Tracer un repère orthogonal d'origine $O$, avec $1$ cm pour une unité sur chaque axe.
+\begin{questions}
+\item \pts{2 pts} Placer les points $A\co{-4}{-1}$, $B\co{2}{-1}$, $C\co{4}{3}$ et $D\co{-2}{3}$.
+\item \pts{1 pt} Tracer $ABCD$. Quelle est la nature de ce quadrilatère ? Justifier avec les côtés $[AB]$ et $[DC]$.
+\item \pts{1 pt} Placer le point $I$, intersection des diagonales, et lire ses coordonnées.
+\item \pts{1 pt} Placer les symétriques de $C$ par rapport à $O$ et par rapport à l'axe des abscisses. Lire leurs coordonnées.
+\end{questions}
+
+\exo{Le réservoir}{5 points}
+On remplit un réservoir. Le tableau donne le volume d'eau en fonction du temps.
+\begin{center}\begin{tabular}{|l|c|c|c|c|c|}\hline
+Temps (min)&$1$&$2$&$4$&$5$&$8$\\\hline
+Volume (L)&$15$&$30$&$60$&$75$&$120$\\\hline
+\end{tabular}\end{center}
+\begin{questions}
+\item \pts{2{,}5 pts} Représenter ce tableau dans un repère orthogonal : $1$ cm pour $1$ min en abscisse, $1$ cm pour $20$ L en ordonnée.
+\item \pts{1 pt} Que remarque-t-on pour ces points et l'origine du repère ? Est-ce un tableau de proportionnalité ?
+\item \pts{0{,}5 pt} Lire sur le graphique le volume d'eau au bout de $6$ min.
+\item \pts{1 pt} Lire sur le graphique le temps nécessaire pour obtenir $45$ L. Vérifier par un calcul.
+\end{questions}
+
+\exo{Les clients du marché}{3 points}
+Le graphique donne le nombre de clients d'un vendeur pendant six jours.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.055cm]\graphe{6}{1}{7}{10}{}{nombre de clients}\draw[aux] (1,30)--(2,45)--(3,60)--(4,50)--(5,20)--(6,70);\foreach \p in {{1,30},{2,45},{3,60},{4,50},{5,20},{6,70}}{\croix{\p}}\node[below] at (5.6,-7) {\small jour};\end{tikzpicture}
+\end{center}
+\begin{questions}
+\item \pts{1 pt} Dresser le tableau de correspondance de ce graphique.
+\item \pts{1 pt} Quel jour a-t-il eu le plus de clients ? le moins de clients ?
+\item \pts{0{,}5 pt} Entre quels jours le nombre de clients a-t-il baissé ?
+\item \pts{0{,}5 pt} Combien de clients a-t-il eus en tout ?
+\end{questions}
+
+\end{document}

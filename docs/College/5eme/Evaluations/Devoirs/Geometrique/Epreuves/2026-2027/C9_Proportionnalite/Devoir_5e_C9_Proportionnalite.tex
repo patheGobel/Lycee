@@ -1,0 +1,175 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr,needspace}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Compteur et titre des exercices : \exo{titre}{points}
+\newcounter{exercice}
+\newcommand{\exo}[2]{\par\Needspace{3.2cm}\vspace{0.22cm}\refstepcounter{exercice}%
+\noindent\fbox{\textbf{Exercice \theexercice}} \textbf{#1} \hfill \textbf{(#2)}\par\nopagebreak\vspace{0.15cm}}
+\newcommand{\pts}[1]{\textbf{(#1)}}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label=\protect\circitem{\arabic*},itemsep=2pt,topsep=2pt}
+\newlist{items}{enumerate}{1}
+\setlist[items]{label=\protect\boxitem{\alph*},itemsep=3pt,topsep=2pt}
+\newcommand{\f}[2]{\frac{#1}{#2}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\raggedcolumns\setlength{\multicolsep}{4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\usetikzlibrary{babel}
+\definecolor{orangef}{RGB}{200,90,0}\definecolor{vert}{RGB}{0,110,70}
+\definecolor{bleuf}{RGB}{25,80,150}
+\definecolor{rougef}{RGB}{175,30,30}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+% \repere{x max}{y max}{pas x}{pas y}{titre x}{titre y} : quadrillage gradué (unités de dessin : 1 carreau)
+\newcommand{\repere}[6]{\draw[black!20] (0,0) grid[xstep=1,ystep=1] (#1,#2);\draw[->,thick] (0,0)--(#1+0.6,0);\draw[->,thick] (0,0)--(0,#2+0.6);
+\node[below,font=\small] at (#1/2,-0.55) {#5};\node[above,font=\small] at (0,#2+0.6) {#6};\node[below left,font=\small] at (0,0) {$0$};
+\foreach \i in {1,...,#1}{\pgfmathsetmacro\v{\i*#3}\node[below,font=\scriptsize] at (\i,0) {$\pgfmathprintnumber{\v}$};}
+\foreach \j in {1,...,#2}{\pgfmathsetmacro\v{\j*#4}\node[left,font=\scriptsize] at (0,\j) {$\pgfmathprintnumber{\v}$};}}
+\pgfkeys{/pgf/number format/.cd,use comma,1000 sep={\,}}
+
+% \plan{n} : repère orthogonal quadrillé de -n à n
+\newcommand{\plan}[1]{\draw[black!20] (-#1,-#1) grid (#1,#1);\draw[->,thick] (-#1-0.4,0)--(#1+0.6,0) node[right,font=\small] {$x$};
+\draw[->,thick] (0,-#1-0.4)--(0,#1+0.6) node[above,font=\small] {$y$};
+\foreach \i in {1,...,#1}{\node[below,font=\scriptsize] at (\i,0) {$\i$};\node[left,font=\scriptsize] at (0,\i) {$\i$};
+\node[below,font=\scriptsize] at (-\i,0) {$-\i$};\node[left,font=\scriptsize] at (0,-\i) {$-\i$};}
+\node[below left,font=\scriptsize] at (0,0) {$O$};}
+% \point{x}{y}{nom}{position}
+\newcommand{\point}[4]{\fill[orangef] (#1,#2) circle (2.4pt);\node[#4,text=orangef,font=\small] at (#1,#2) {$#3$};}
+\begin{document}
+\renewcommand{\arraystretch}{1.3}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} >{\centering\arraybackslash}p{6.5cm} p{5cm} @{}}
+        Lycée Dindéfélo & C9 -- Devoir & Date : \dotfill \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Pourcentage, vitesse et échelle} \\[0.2cm]
+    \textbf{\large Professeur : M. BA} \\[0.2cm]
+    \textbf{Classe : 5\ieme{} \qquad Durée : 2 heures \qquad Note : \ \ \ \ \ /20}
+\end{center}
+
+\exo{Questions de cours}{3 points}
+\begin{questions}
+\item \pts{1 pt} Comment calcule-t-on un pourcentage quand on connaît la partie et le total ?
+\item \pts{1 pt} $d$ est la distance parcourue, $t$ la durée et $v$ la vitesse moyenne. Écrire $v$ en fonction de $d$ et $t$, puis $d$ en fonction de $v$ et $t$.
+\item \pts{1 pt} Que signifie l'échelle $\f{1}{25\,000}$ sur une carte ?
+\end{questions}
+
+\exo{Pourcentages}{5 points}
+\begin{questions}
+\item \pts{1 pt} Dans une classe de $28$ élèves, $21$ font du sport. Quel est ce pourcentage ?
+\item \pts{1 pt} Calculer $12$ \% de $7\,500$ F.
+\item \pts{1{,}5 pt} Une radio coûte $15\,000$ F. Le marchand fait une remise de $20$ \%. Calculer la remise, puis le prix à payer.
+\item \pts{1{,}5 pt} Le prix d'un panier passe de $2\,500$ F à $2\,200$ F. Quel est le pourcentage de réduction ?
+\end{questions}
+
+\exo{Lire des graphiques}{4 points}
+\begin{center}\begin{tabular}{@{}c@{\hspace{0.8cm}}c@{}}
+\begin{tikzpicture}[scale=0.85]\repere{5}{4}{2000}{500}{prix (F)}{remise (F)}\draw[ima] (0,0)--(4,4);\end{tikzpicture}&
+\begin{tikzpicture}[scale=0.85]\repere{5}{4}{1}{60}{durée (h)}{distance (km)}\draw[ima] (0,0)--(4,4);\end{tikzpicture}\\
+Graphique 1 : remise d'un magasin&Graphique 2 : trajet d'une voiture
+\end{tabular}\end{center}
+\begin{questions}
+\item \pts{1 pt} Graphique 1 : quelle est la remise pour un achat de $6\,000$ F ?
+\item \pts{1 pt} Graphique 1 : quel est le pourcentage de remise ?
+\item \pts{1 pt} Graphique 2 : quelle distance la voiture parcourt-elle en $3$ h ?
+\item \pts{1 pt} Graphique 2 : quelle est la vitesse moyenne de la voiture ?
+\end{questions}
+
+\exo{Vitesse moyenne}{4 points}
+\begin{questions}
+\item \pts{1 pt} Un car parcourt $135$ km en $1$ h $30$ min. Calculer sa vitesse moyenne.
+\item \pts{1 pt} Une voiture roule à $50$ km/h pendant $2$ h $30$ min. Quelle distance parcourt-elle ?
+\item \pts{1 pt} Un cycliste parcourt $24$ km à la vitesse moyenne de $16$ km/h. Combien de temps met-il ?
+\item \pts{1 pt} Un taxi parcourt $40$ km en $30$ min, puis $50$ km en $1$ h. Calculer sa vitesse moyenne sur tout le trajet.
+\end{questions}
+
+\exo{Échelles}{4 points}
+\begin{questions}
+\item \pts{1 pt} Sur une carte, deux villages distants de $3$ km sont séparés de $6$ cm. Quelle est l'échelle de la carte ?
+\item \pts{1 pt} Sur une carte à l'échelle $\f{1}{200\,000}$, une route mesure $4{,}5$ cm. Quelle est sa longueur réelle, en kilomètres ?
+\item \pts{1 pt} On dessine le plan d'une salle à l'échelle $\f{1}{50}$. Quelle est, sur le plan, la longueur d'un mur de $4$ m ?
+\item \pts{1 pt} Un plan porte cette échelle, dessinée en vraie grandeur. Mesurer le segment et en déduire l'échelle du plan.
+\begin{center}
+\begin{tikzpicture}\draw[thick] (0,0)--(5,0);\foreach \i in {0,...,5}{\draw[thick] (\i,-0.1)--(\i,0.1);}\node[below] at (0,-0.1) {$0$};\node[below] at (5,-0.1) {$100$ m};\end{tikzpicture}
+\end{center}
+\end{questions}
+
+\end{document}
