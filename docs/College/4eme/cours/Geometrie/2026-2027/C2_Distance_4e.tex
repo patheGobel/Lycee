@@ -1,0 +1,653 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+\usetikzlibrary{calc}
+% --- Géométrie : \pg{(x,y)}{nom}{position} place un point ; \dr{sommet}{angle} code un angle droit
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+%
+\newcommand{\cc}[2]{\mathcal C(#1\,;#2)}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 2}\\[4pt]
+{\Huge\bfseries\color{vertc} Distance}\\[6pt]
+{\classe{} \quad Durée : 8 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Cercle (centre, rayon, diamètre) ; droites perpendiculaires ; médiatrice d'un segment ; bissectrice d'un angle ; symétrie orthogonale ; somme des angles d'un triangle.
+
+\textbf{\color{vertc}Matériel.} Règle graduée, équerre, compas, rapporteur.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Positions relatives de deux cercles & 1 et 2 & 1 h 30\\
+II. Existence d'un triangle & 3 & 1 h\\
+III. Médiatrice et régionnement du plan & 4 et 5 & 1 h 30\\
+IV. Distance d'un point à une droite & 6, 7 et 8 & 1 h\\
+V. Bissectrice et égalité de distances & 9 et 10 & 1 h\\
+VI. Positions relatives d'une droite et d'un cercle & 11, 12 et 13 & 1 h 30\\
+VII. Exercices de synthèse & tous & 30 min\\
+\midrule
+\textbf{Total} & & \textbf{8 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Positions relatives de deux cercles}
+\begin{activite}{deux cercles qui s'éloignent}
+On considère un cercle de centre $O$ et de rayon 3 cm, et un cercle de centre $O'$ et de rayon 2 cm.
+\begin{enumerate}
+\item Tracer ces deux cercles dans chacun des cas : $OO'=6$ cm ; $OO'=5$ cm ; $OO'=4$ cm ; $OO'=1$ cm ; $OO'=0,5$ cm.
+\item Combien les deux cercles ont-ils de points communs dans chaque cas ?
+\item Calculer la somme et la différence des rayons, puis les comparer à $OO'$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+La somme des rayons est $3+2=5$ et leur différence est $3-2=1$.
+\begin{center}\tb
+\begin{tabular}{|c|c|c|}\hline
+$OO'$ (cm) & Points communs & Comparaison\\\hline
+6 & 0 & $OO'>3+2$\\\hline
+5 & 1 & $OO'=3+2$\\\hline
+4 & 2 & $3-2<OO'<3+2$\\\hline
+1 & 1 & $OO'=3-2$\\\hline
+0,5 & 0 & $OO'<3-2$\\\hline
+\end{tabular}
+\end{center}
+\end{correction}
+
+\begin{propriete}[Positions relatives de deux cercles]
+Soient deux cercles de centres $O$ et $O'$ distincts, de rayons $r$ et $r'$, avec $r\geqslant r'$.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}m{4cm}|>{\centering\arraybackslash}m{4.6cm}|>{\centering\arraybackslash}m{2cm}|>{\centering\arraybackslash}m{3.4cm}|}\hline
+\textbf{Position} & \textbf{Figure} & \textbf{Points communs} & \textbf{Condition}\\\hline
+Disjoints extérieurement & \begin{tikzpicture}[scale=.62,font=\small]\path(0,1.65);\draw[vertc,thick](0,0)circle(1.5);\draw[orangec,thick](3.1,0)circle(1);\pg{(0,0)}{O}{below}\pg{(3.1,0)}{O'}{below}\draw[dashed](0,0)--(3.1,0);\end{tikzpicture} & 0 & $OO'>r+r'$\\\hline
+Tangents extérieurement & \begin{tikzpicture}[scale=.62,font=\small]\path(0,1.65);\draw[vertc,thick](0,0)circle(1.5);\draw[orangec,thick](2.5,0)circle(1);\pg{(0,0)}{O}{below}\pg{(2.5,0)}{O'}{below=1pt}\draw[dashed](0,0)--(2.5,0);\fill[red](1.5,0)circle(3pt);\end{tikzpicture} & 1 & $OO'=r+r'$\\\hline
+Sécants & \begin{tikzpicture}[scale=.62,font=\small]\path(0,1.65);\draw[vertc,thick](0,0)circle(1.5);\draw[orangec,thick](1.8,0)circle(1);\pg{(0,0)}{O}{below}\pg{(1.8,0)}{O'}{below}\draw[dashed](0,0)--(1.8,0);\fill[red](1.247,.833)circle(3pt)(1.247,-.833)circle(3pt);\end{tikzpicture} & 2 & $r-r'<OO'<r+r'$\\\hline
+Tangents intérieurement & \begin{tikzpicture}[scale=.62,font=\small]\path(0,1.65);\draw[vertc,thick](0,0)circle(1.5);\draw[orangec,thick](.7,0)circle(.8);\pg{(0,0)}{O}{left}\pg{(.7,0)}{O'}{right=-1pt}\fill[red](1.5,0)circle(3pt);\end{tikzpicture} & 1 & $OO'=r-r'$\par (avec $r>r'$)\\\hline
+Disjoints intérieurement & \begin{tikzpicture}[scale=.62,font=\small]\path(0,1.65);\draw[vertc,thick](0,0)circle(1.5);\draw[orangec,thick](.45,0)circle(.65);\pg{(0,0)}{O}{left}\pg{(.45,0)}{O'}{right=-2pt}\end{tikzpicture} & 0 & $OO'<r-r'$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\remarque Deux cercles de même centre et de rayons différents sont dits \textbf{concentriques} : ils n'ont aucun point commun.
+
+\begin{methode}{reconnaître la position de deux cercles}
+\begin{enumerate}
+\item On calcule la somme $r+r'$ et la différence $r-r'$ (le plus grand rayon moins le plus petit).
+\item On compare $OO'$ à ces deux nombres.
+\item On conclut à l'aide du tableau.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Déterminer, sans faire de figure, la position relative des cercles $\cc Or$ et $\cc{O'}{r'}$ :
+\begin{center}\tb
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+& a) & b) & c) & d) & e)\\\hline
+$r$ (cm) & 5 & 4 & 6 & 5 & 7\\\hline
+$r'$ (cm) & 3 & 2,5 & 2 & 4 & 3\\\hline
+$OO'$ (cm) & 10 & 6,5 & 4 & 3 & 2\\\hline
+\end{tabular}
+\end{center}
+\end{application}
+\begin{correction}
+a) $r+r'=8$ et $10>8$ : les cercles sont \textbf{disjoints extérieurement}.
+
+b) $r+r'=6,5=OO'$ : les cercles sont \textbf{tangents extérieurement}.
+
+c) $r-r'=4=OO'$ : les cercles sont \textbf{tangents intérieurement}.
+
+d) $r-r'=1$, $r+r'=9$ et $1<3<9$ : les cercles sont \textbf{sécants}.
+
+e) $r-r'=4$ et $2<4$ : les cercles sont \textbf{disjoints intérieurement}.
+\end{correction}
+
+\begin{application}
+$O$ et $O'$ sont deux points tels que $OO'=6$ cm. Le cercle de centre $O$ a pour rayon 4 cm. Quels rayons peut-on donner au cercle de centre $O'$ pour que les deux cercles soient tangents ?
+\end{application}
+\begin{correction}
+Soit $r'$ le rayon cherché.
+\begin{itemize}[label=--]
+\item Tangents extérieurement : $4+r'=6$, donc $r'=2$ cm.
+\item Tangents intérieurement : la différence des rayons est 6. Comme $4-r'$ est inférieur à 6, c'est $r'$ le plus grand rayon : $r'-4=6$, donc $r'=10$ cm.
+\end{itemize}
+Les rayons possibles sont 2 cm et 10 cm.
+\end{correction}
+
+%====================================================
+\section{Existence d'un triangle}
+\begin{activite}{peut-on toujours construire un triangle ?}
+Essayer de construire, à la règle et au compas, un triangle dont les côtés mesurent :
+\begin{enumerate}
+\item 6 cm, 4 cm et 3 cm ;
+\item 7 cm, 4 cm et 2 cm ;
+\item 7 cm, 4 cm et 3 cm.
+\end{enumerate}
+Comparer, dans chaque cas, la plus grande longueur à la somme des deux autres.
+\end{activite}
+\begin{correction}
+On trace le plus grand côté $[AB]$, puis un arc de centre $A$ et un arc de centre $B$.
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\draw[thick](0,0)--(6,0)--(3.583,1.777)--cycle;
+\draw[vertc]([shift={(12:4)}]0,0)arc(12:42:4);\draw[orangec]([shift={(128:3)}]6,0)arc(128:162:3);
+\pg{(0,0)}{A}{below}\pg{(6,0)}{B}{below}\pg{(3.583,1.777)}{C}{above}
+\node at(3,-1.3){$6<4+3$};
+\begin{scope}[xshift=8.3cm]\draw[thick](0,0)--(7,0);
+\draw[vertc]([shift={(-25:4)}]0,0)arc(-25:25:4);\draw[orangec]([shift={(140:2)}]7,0)arc(140:220:2);
+\pg{(0,0)}{A}{below}\pg{(7,0)}{B}{below}\node at(3.5,-2.1){$7>4+2$};\end{scope}
+\begin{scope}[xshift=17cm]\draw[thick](0,0)--(7,0);
+\draw[vertc]([shift={(-25:4)}]0,0)arc(-25:25:4);\draw[orangec]([shift={(150:3)}]7,0)arc(150:210:3);
+\pg{(0,0)}{A}{below}\pg{(7,0)}{B}{below}\pg{(4,0)}{C}{above right}\node at(3.5,-2.1){$7=4+3$};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Les arcs se coupent : le triangle existe.
+\item Les arcs ne se coupent pas : le triangle n'existe pas.
+\item Les arcs se touchent en un point $C$ du segment $[AB]$ : les trois points sont alignés, il n'y a pas de vrai triangle.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Critère d'existence d'un triangle]
+Trois nombres strictement positifs sont les longueurs des côtés d'un triangle si et seulement si \textbf{le plus grand est strictement inférieur à la somme des deux autres}.
+\end{propriete}
+\begin{propriete}[Inégalité triangulaire]
+Pour tous points $A$, $B$ et $C$ : \quad $AB\leqslant AC+CB$.
+
+L'égalité $AB=AC+CB$ a lieu uniquement lorsque $C$ appartient au segment $[AB]$.
+\end{propriete}
+
+\begin{application}
+\begin{enumerate}
+\item Peut-on construire un triangle dont les côtés mesurent, en cm : \quad a) 5 ; 7 ; 10 \quad b) 3 ; 4 ; 8 \quad c) $2,5$ ; $3,5$ ; 6 ?
+\item $ABC$ est un triangle tel que $AB=8$ cm et $AC=5$ cm. Entre quelles valeurs la longueur $BC$ est-elle comprise ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item a) Le plus grand nombre est 10 et $5+7=12$. Comme $10<12$, le triangle existe.
+
+b) Le plus grand nombre est 8 et $3+4=7$. Comme $8>7$, le triangle n'existe pas.
+
+c) Le plus grand nombre est 6 et $2,5+3,5=6$. Les points seraient alignés : le triangle n'existe pas.
+\item Dans un triangle, chaque côté est strictement inférieur à la somme des deux autres :
+\begin{itemize}[label=--]
+\item $BC<AB+AC$, donc $BC<13$ ;
+\item $AB<AC+BC$, donc $8<5+BC$, c'est-à-dire $BC>3$.
+\end{itemize}
+Donc $3<BC<13$ (en cm).
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Médiatrice et régionnement du plan}
+\textbf{\color{vertc}Rappel.} La \textbf{médiatrice} d'un segment $[AB]$ est la droite perpendiculaire à $[AB]$ en son milieu. C'est l'ensemble des points situés à égale distance de $A$ et de $B$ :
+\[M\text{ appartient à la médiatrice de }[AB]\quad\text{équivaut à}\quad MA=MB.\]
+
+\begin{activite}{le puits le plus proche}
+$A$ et $B$ représentent deux puits tels que $AB=6$ cm.
+\begin{enumerate}
+\item Tracer la médiatrice $(d)$ de $[AB]$.
+\item Placer trois points du même côté de $(d)$ que $A$. Mesurer leurs distances à $A$ et à $B$. Que remarque-t-on ?
+\item Où sont situées les maisons plus proches du puits $B$ que du puits $A$ ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Voir la figure ci-dessous.
+\item Pour chacun de ces points, la distance à $A$ est plus petite que la distance à $B$.
+\item Elles sont situées du même côté de $(d)$ que $B$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Régionnement du plan par une médiatrice]
+La médiatrice $(d)$ de $[AB]$ partage le plan en deux demi-plans :
+
+\begin{minipage}{.52\linewidth}\setlength{\parskip}{6pt}
+-- le demi-plan contenant $A$ est l'ensemble des points $M$ tels que $MA<MB$ ;
+
+-- le demi-plan contenant $B$ est l'ensemble des points $M$ tels que $MA>MB$ ;
+
+-- la droite $(d)$ est l'ensemble des points $M$ tels que $MA=MB$.
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\fill[vertc!25](-.8,-1.5)rectangle(3,2.7);\fill[orangec!20](3,-1.5)rectangle(6.8,2.7);
+\draw[thick](0,0)--(6,0);\draw[very thick](3,-1.5)--(3,2.7)node[above]{$(d)$};
+\dr{(3,0)}{0}\pg{(0,0)}{A}{below}\pg{(6,0)}{B}{below}
+\draw(1.5,.12)--(1.4,-.12)(1.6,.12)--(1.5,-.12)(4.5,.12)--(4.4,-.12)(4.6,.12)--(4.5,-.12);
+\node at(1.1,2.1){$MA<MB$};\node at(4.9,2.1){$MA>MB$};
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\textbf{Justification.}\par
+\begin{minipage}[t]{.6\linewidth}\setlength{\parskip}{4pt}
+Soit $M$ un point du demi-plan contenant $A$. Le segment $[MB]$ coupe $(d)$ en un point $I$, et $IA=IB$. On a :
+\[\begin{aligned}
+MB&=MI+IB\\
+&=MI+IA
+\end{aligned}\]
+D'après l'inégalité triangulaire, $MI+IA>MA$. Donc $MB>MA$.
+\end{minipage}\hfill
+\begin{minipage}[t]{.36\linewidth}\centering\vspace{-.3cm}
+\begin{tikzpicture}[scale=.68]
+\draw(0,0)--(6,0);\draw[thick](3,-.7)--(3,2.7)node[right]{$(d)$};
+\draw[vertc,thick](0,0)--(1.2,2)--(6,0);\draw[orangec,thick](0,0)--(3,1.25);
+\pg{(0,0)}{A}{below}\pg{(6,0)}{B}{below}\pg{(1.2,2)}{M}{above}\pg{(3,1.25)}{I}{above right}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{application}
+\begin{enumerate}
+\item $A$ et $B$ sont deux points et $(d)$ est la médiatrice de $[AB]$. On donne $MA=4$ cm et $MB=5$ cm ; $NA=7$ cm et $NB=3$ cm ; $PA=PB=6$ cm. Situer chacun des points $M$, $N$ et $P$ par rapport à $(d)$.
+\item $ABC$ est un triangle tel que $AB=5$ cm, $AC=7$ cm et $BC=6$ cm. Soit $(\Delta)$ la médiatrice de $[BC]$. Démontrer que $A$ et $B$ sont du même côté de $(\Delta)$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $MA<MB$ : $M$ est dans le demi-plan contenant $A$. \quad $NA>NB$ : $N$ est dans le demi-plan contenant $B$. \quad $PA=PB$ : $P$ est sur la droite $(d)$.
+\item \raiso{$(\Delta)$ est la médiatrice de $[BC]$, $AB=5$ cm et $AC=7$ cm, donc $AB<AC$.}{l'ensemble des points plus proches de $B$ que de $C$ est le demi-plan limité par $(\Delta)$ et contenant $B$.}{$A$ appartient au demi-plan contenant $B$ : $A$ et $B$ sont du même côté de $(\Delta)$.}
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Distance d'un point à une droite}
+\begin{activite}{le chemin le plus court}
+\begin{minipage}{.55\linewidth}
+Une maison $A$ se trouve au bord d'un champ. On veut rejoindre la route $(d)$ par le chemin le plus court. $H$ est le point de $(d)$ tel que $(AH)$ est perpendiculaire à $(d)$.
+\begin{enumerate}
+\item Reproduire la figure et mesurer $AM$, $AN$, $AH$ et $AP$.
+\item Quel est le chemin le plus court ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\draw[thick](-.6,0)--(6.4,0)node[below]{$(d)$};
+\foreach\x in{0,1.5,5.2}\draw[grisc](3,2.4)--(\x,0);\draw[vertc,very thick](3,2.4)--(3,0);\dr{(3,0)}{0}
+\pg{(3,2.4)}{A}{above}\pg{(0,0)}{M}{below}\pg{(1.5,0)}{N}{below}\pg{(3,0)}{H}{below}\pg{(5.2,0)}{P}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item On trouve toujours $AH<AN$, $AH<AP$ et $AH<AM$.
+\item Le chemin le plus court est $[AH]$ : il est perpendiculaire à la route.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Soit $A$ un point et $(d)$ une droite. La perpendiculaire à $(d)$ passant par $A$ coupe $(d)$ en $H$.
+\begin{itemize}[label=--]
+\item Le point $H$ s'appelle le \textbf{projeté orthogonal} de $A$ sur $(d)$ (ou pied de la perpendiculaire).
+\item La \textbf{distance du point $A$ à la droite $(d)$} est la longueur $AH$.
+\end{itemize}
+Si $A$ appartient à $(d)$, cette distance est égale à 0.
+\end{definition}
+\begin{propriete}
+La distance $AH$ est la plus courte distance de $A$ aux points de $(d)$ : pour tout point $M$ de $(d)$ distinct de $H$, on a $AM>AH$.
+\end{propriete}
+\textbf{Justification.} Soit $A'$ le symétrique de $A$ par rapport à $(d)$ ($A$ n'est pas sur $(d)$). Alors $AA'=2AH$ et $MA'=MA$. Dans le triangle $AMA'$, on a $AA'<AM+MA'$, donc $2AH<2AM$ et $AH<AM$.
+
+\begin{methode}{trouver la distance d'un point à une droite}
+\begin{itemize}[label=--]
+\item \textbf{Sur une figure :} on trace avec l'équerre la perpendiculaire à la droite passant par le point, puis on mesure $AH$.
+\item \textbf{Par un raisonnement :} on cherche un angle droit déjà présent dans la figure (triangle rectangle, rectangle, hauteur).
+\end{itemize}
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle rectangle en $A$ tel que $AB=4$ cm, $AC=3$ cm et $BC=5$ cm.
+\begin{enumerate}
+\item Quelle est la distance de $B$ à la droite $(AC)$ ? de $C$ à la droite $(AB)$ ? de $A$ à la droite $(AB)$ ?
+\item Soit $H$ le projeté orthogonal de $A$ sur $(BC)$. En calculant l'aire du triangle de deux façons, trouver la distance de $A$ à $(BC)$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\textbf{1)} $(BA)\perp(AC)$, donc la distance de $B$ à $(AC)$ est $BA=4$ cm.
+
+$(CA)\perp(AB)$, donc la distance de $C$ à $(AB)$ est $CA=3$ cm.
+
+$A$ appartient à $(AB)$, donc sa distance à $(AB)$ est 0.
+
+\textbf{2)} L'aire est $\f{AB\times AC}2=6$ cm$^2$ et aussi $\f{BC\times AH}2$ :
+\[\begin{aligned}
+\f{5\times AH}2=6&\Leftrightarrow5\times AH=12\\
+&\Leftrightarrow AH=2,4
+\end{aligned}\]
+La distance de $A$ à $(BC)$ est $2,4$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\draw[thick](0,0)--(4,0)--(0,3)--cycle;\draw[vertc,thick](0,0)--(1.44,1.92);\dr{(0,0)}{0}\dr{(1.44,1.92)}{-126.87}
+\pg{(0,0)}{A}{below left}\pg{(4,0)}{B}{below}\pg{(0,3)}{C}{above}\pg{(1.44,1.92)}{H}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[Problème]
+Un point $A$ est situé à 3 cm d'une droite $(d)$. Existe-t-il des points $M$ de $(d)$ tels que : \quad a) $AM=2$ cm ? \quad b) $AM=3$ cm ? \quad c) $AM=5$ cm ? \quad Combien ?
+\end{application}
+\begin{correction}
+Soit $H$ le projeté orthogonal de $A$ sur $(d)$ : $AH=3$ cm et, pour tout point $M$ de $(d)$, $AM\geqslant3$ cm.
+
+a) $2<3$ : il n'existe \textbf{aucun} point.
+
+b) Il en existe \textbf{un seul} : le point $H$, car $AM>3$ pour tous les autres points.
+
+c) $5>3$ : il en existe \textbf{deux}, symétriques par rapport à $(AH)$. Ce sont les points communs à $(d)$ et au cercle de centre $A$ et de rayon 5 cm.
+\end{correction}
+
+%====================================================
+\section{Bissectrice et égalité de distances}
+\textbf{\color{vertc}Rappel.} La \textbf{bissectrice} d'un angle est la demi-droite qui partage cet angle en deux angles de même mesure. C'est aussi l'axe de symétrie de l'angle.
+
+\begin{activite}{à égale distance de deux chemins}
+\begin{enumerate}
+\item Tracer un angle $\widehat{xOy}$ de $60^\circ$, puis sa bissectrice $[Oz)$.
+\item Placer un point $M$ sur $[Oz)$. Construire ses projetés orthogonaux $H$ sur $[Ox)$ et $K$ sur $[Oy)$.
+\item Mesurer $MH$ et $MK$. Que remarque-t-on ? Expliquer à l'aide d'une symétrie.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{minipage}{.55\linewidth}
+On trouve $MH=MK$.
+
+$[Oz)$ est l'axe de symétrie de l'angle. La symétrie d'axe $(Oz)$ transforme $[Ox)$ en $[Oy)$ et laisse $M$ fixe. Elle transforme donc la perpendiculaire à $[Ox)$ passant par $M$ en la perpendiculaire à $[Oy)$ passant par $M$, et $H$ en $K$. Comme une symétrie conserve les distances, $MH=MK$.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[thick](0,0)--(6,0)node[right]{$x$};\draw[thick](0,0)--(60:5.4)node[above]{$y$};\draw[orangec,thick](0,0)--(30:6)node[right]{$z$};
+\coordinate(M)at(30:4.6);\coordinate(H)at(3.984,0);\coordinate(K)at(60:3.984);
+\draw[vertc,very thick](H)--(M)--(K);\dr{(H)}{90}\dr{(K)}{-120}
+\draw(0:1)arc(0:30:1)(30:1.12)arc(30:60:1.12);\draw(15:.87)--(15:1.13)(45:.99)--(45:1.25);
+\pg{(0,0)}{O}{below left}\pg{(M)}{M}{above right}\pg{(H)}{H}{below}\pg{(K)}{K}{above left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Propriété de la bissectrice]
+\begin{itemize}[label=--]
+\item Si un point appartient à la bissectrice d'un angle, alors il est \textbf{à égale distance des côtés} de cet angle.
+\item \textbf{Reconnaissance :} si un point situé à l'intérieur d'un angle est à égale distance des côtés de cet angle, alors il appartient à la \textbf{bissectrice} de cet angle.
+\end{itemize}
+\end{propriete}
+
+\begin{application}
+$ABC$ est un triangle. La bissectrice de l'angle $\widehat{BAC}$ coupe $[BC]$ en $D$. Le point $E$ est le projeté orthogonal de $D$ sur $(AB)$ et $F$ son projeté orthogonal sur $(AC)$. Démontrer que $DE=DF$.
+\end{application}
+\begin{correction}
+\raiso{$D$ appartient à la bissectrice de l'angle $\widehat{BAC}$, et que $DE$ et $DF$ sont les distances de $D$ aux droites $(AB)$ et $(AC)$.}{si un point appartient à la bissectrice d'un angle, alors il est à égale distance des côtés de cet angle.}{$DE=DF$.}
+\end{correction}
+
+\begin{application}
+$ABC$ est un triangle. Les bissectrices des angles $\widehat{ABC}$ et $\widehat{ACB}$ se coupent en $I$. On note $H$, $K$ et $L$ les projetés orthogonaux de $I$ sur $(BC)$, $(AC)$ et $(AB)$.
+\begin{enumerate}
+\item Démontrer que $IL=IH$, puis que $IH=IK$.
+\item En déduire que $I$ appartient à la bissectrice de l'angle $\widehat{BAC}$.
+\end{enumerate}
+\end{application}
+\newpage
+\begin{correction}
+\begin{minipage}{.58\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $I$ appartient à la bissectrice de $\widehat{ABC}$, donc il est à égale distance de $(AB)$ et de $(BC)$ : $IL=IH$.
+
+$I$ appartient à la bissectrice de $\widehat{ACB}$, donc il est à égale distance de $(BC)$ et de $(AC)$ : $IH=IK$.
+
+\textbf{2)} \raiso{$IL=IH$ et $IH=IK$, donc $IL=IK$ : $I$ est à égale distance de $(AB)$ et de $(AC)$. De plus, $I$ est à l'intérieur de l'angle $\widehat{BAC}$.}{un point intérieur à un angle et à égale distance de ses côtés appartient à sa bissectrice.}{$I$ appartient à la bissectrice de $\widehat{BAC}$.}
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(B)at(0,0);\coordinate(C)at(6,0);\coordinate(A)at(1.8,4);
+\coordinate(I)at(2.2932,1.4827);
+\draw[thick](A)--(B)--(C)--cycle;\draw[orangec](B)--(I)--(C);\draw[orangec,dashed](A)--(I);
+\coordinate(H)at($(B)!(I)!(C)$);\coordinate(K)at($(A)!(I)!(C)$);\coordinate(L)at($(A)!(I)!(B)$);
+\draw[vertc,thick](I)--(H)(I)--(K)(I)--(L);
+\dr{(H)}{0}\dr{(K)}{136.4}\dr{(L)}{-114.2}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{above right=-1pt}\pg{(H)}{H}{below}\pg{(K)}{K}{above right}\pg{(L)}{L}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Positions relatives d'une droite et d'un cercle}
+\begin{activite}{une droite qui s'approche}
+On considère un cercle de centre $O$ et de rayon 3 cm. $H$ est le projeté orthogonal de $O$ sur une droite $(d)$.
+\begin{enumerate}
+\item Faire une figure dans chacun des cas : $OH=4$ cm ; $OH=3$ cm ; $OH=2$ cm.
+\item Combien la droite et le cercle ont-ils de points communs dans chaque cas ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+Pour $OH=4$ cm : aucun point commun. \quad Pour $OH=3$ cm : un seul point commun, le point $H$. \quad Pour $OH=2$ cm : deux points communs.
+\end{correction}
+
+\subsection{Les trois positions}
+\begin{propriete}[Positions relatives d'une droite et d'un cercle]
+Soit $\cc Or$ un cercle, $(d)$ une droite et $H$ le projeté orthogonal de $O$ sur $(d)$. La distance de $O$ à $(d)$ est $OH$.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|>{\centering\arraybackslash}m{4.6cm}|>{\centering\arraybackslash}m{4.6cm}|>{\centering\arraybackslash}m{4.6cm}|}\hline
+\textbf{Droite disjointe du cercle} & \textbf{Droite tangente au cercle} & \textbf{Droite sécante au cercle}\\\hline
+\begin{tikzpicture}[scale=.75]\path(0,1.4);\draw[vertc,thick](0,0)circle(1.2);\draw[thick](-2,-1.75)--(2,-1.75);\draw[orangec,thick](0,0)--(0,-1.75);\dr{(0,-1.75)}{0}\pg{(0,0)}{O}{right}\pg{(0,-1.75)}{H}{below}\end{tikzpicture} &
+\begin{tikzpicture}[scale=.75]\path(0,1.4);\draw[vertc,thick](0,0)circle(1.2);\draw[thick](-2,-1.2)--(2,-1.2);\draw[orangec,thick](0,0)--(0,-1.2);\dr{(0,-1.2)}{0}\pg{(0,0)}{O}{right}\pg{(0,-1.2)}{H}{below}\end{tikzpicture} &
+\begin{tikzpicture}[scale=.75]\path(0,1.4);\draw[vertc,thick](0,0)circle(1.2);\draw[thick](-2,-.7)--(2,-.7);\draw[orangec,thick](0,0)--(0,-.7);\dr{(0,-.7)}{0}\pg{(0,0)}{O}{right}\pg{(0,-.7)}{H}{below}\fill[red](.975,-.7)circle(2.4pt)(-.975,-.7)circle(2.4pt);\end{tikzpicture}\\\hline
+aucun point commun & un seul point commun & deux points communs\\\hline
+$OH>r$ & $OH=r$ & $OH<r$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\begin{methode}{démontrer la position d'une droite et d'un cercle}
+\begin{enumerate}
+\item On détermine la distance $OH$ du centre du cercle à la droite.
+\item On compare $OH$ au rayon $r$.
+\item On conclut.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Donner la position de la droite et du cercle ($r$ est le rayon et $d$ la distance du centre à la droite) :
+
+a) $r=4$ cm et $d=4,5$ cm \qquad b) $r=3,5$ cm et $d=3,5$ cm \qquad c) $r=6$ cm et $d=2$ cm
+\item $ABC$ est un triangle rectangle en $A$ tel que $AB=4$ cm et $AC=3$ cm. Démontrer que la droite $(AC)$ est tangente au cercle de centre $B$ et de rayon 4 cm. Quelle est la position de la droite $(AB)$ et du cercle de centre $C$ et de rayon 2 cm ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item a) $d>r$ : la droite est disjointe du cercle. \quad b) $d=r$ : la droite est tangente au cercle. \quad c) $d<r$ : la droite est sécante au cercle.
+\item \raiso{le triangle $ABC$ est rectangle en $A$, donc $(BA)\perp(AC)$. La distance de $B$ à $(AC)$ est $BA=4$ cm, égale au rayon du cercle.}{si la distance du centre à une droite est égale au rayon, alors la droite est tangente au cercle.}{$(AC)$ est tangente au cercle de centre $B$ et de rayon 4 cm.}
+
+La distance de $C$ à $(AB)$ est $CA=3$ cm et $3>2$ : la droite $(AB)$ est disjointe du cercle de centre $C$ et de rayon 2 cm.
+\end{enumerate}
+\end{correction}
+
+\subsection{Tangente à un cercle}
+\begin{propriete}
+\begin{itemize}[label=--]
+\item Si une droite est tangente à un cercle de centre $O$ en un point $T$, alors elle est \textbf{perpendiculaire} à $(OT)$.
+\item Si une droite est perpendiculaire à $(OT)$ en un point $T$ du cercle, alors elle est \textbf{tangente} au cercle en $T$.
+\end{itemize}
+\end{propriete}
+\begin{methode}{tangente en un point $T$ du cercle}
+On trace le rayon $[OT]$, puis, avec l'équerre, la perpendiculaire à $(OT)$ passant par $T$.
+\end{methode}
+
+\begin{methode}{tangentes passant par un point $M$ extérieur au cercle}
+\begin{minipage}{.5\linewidth}\setlength{\parskip}{4pt}
+\textbf{1)} On trace le segment $[OM]$ et on construit son milieu $I$ (avec la médiatrice).
+
+\textbf{2)} On trace le cercle de centre $I$ passant par $O$ et $M$.
+
+\textbf{3)} Ce cercle coupe le cercle donné en deux points $T$ et $T'$.
+
+\textbf{4)} On trace les droites $(MT)$ et $(MT')$ : ce sont les tangentes cherchées.
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\begin{tikzpicture}[scale=.86]
+\draw[vertc,thick](0,0)circle(2);\draw[orangec,dashed](2.5,0)circle(2.5);
+\coordinate(O)at(0,0);\coordinate(M)at(5,0);\coordinate(T)at(66.422:2);\coordinate(S)at(-66.422:2);
+\draw(O)--(M);\draw[very thick]($(M)!1.35!(T)$)--($(M)!-.12!(T)$);\draw[very thick]($(M)!1.35!(S)$)--($(M)!-.12!(S)$);
+\draw(O)--(T)(O)--(S);\dr{(T)}{-113.578}\dr{(S)}{23.578}
+\pg{(O)}{O}{left}\pg{(M)}{M}{right=7pt}\pg{(2.5,0)}{I}{below}\pg{(T)}{T}{above=2pt}\pg{(S)}{T'}{below=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+\textbf{Justification.} $I$ est le milieu de $[OM]$ et $T$ est sur le cercle de centre $I$, donc $IO=IT=IM$. Les triangles $IOT$ et $ITM$ sont isocèles en $I$ : on pose $\widehat{IOT}=\widehat{ITO}=a$ et $\widehat{IMT}=\widehat{ITM}=b$. Dans le triangle $OTM$, la somme des angles est $180^\circ$ :
+\[\begin{aligned}
+a+(a+b)+b=180^\circ&\Leftrightarrow2(a+b)=180^\circ\\
+&\Leftrightarrow a+b=90^\circ
+\end{aligned}\]
+Or $\widehat{OTM}=a+b$, donc $(MT)\perp(OT)$ : la droite $(MT)$ est tangente au cercle en $T$. On raisonne de même pour $T'$.
+
+\begin{application}
+\begin{enumerate}
+\item Tracer un cercle de centre $O$ et de rayon 2 cm, puis un point $M$ tel que $OM=5$ cm. Construire les tangentes au cercle passant par $M$. On note $T$ et $T'$ les points de contact.
+\item Démontrer que $O$ appartient à la bissectrice de l'angle $\widehat{TMT'}$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item On suit les quatre étapes de la méthode : le cercle auxiliaire a pour centre le milieu $I$ de $[OM]$ et pour rayon $2,5$ cm. On obtient la figure de la méthode.
+\item \raiso{$(MT)$ et $(MT')$ sont tangentes au cercle en $T$ et en $T'$, donc $(OT)\perp(MT)$ et $(OT')\perp(MT')$. Les distances de $O$ aux droites $(MT)$ et $(MT')$ sont $OT$ et $OT'$, égales au rayon : $OT=OT'=2$ cm. De plus, $O$ est à l'intérieur de l'angle $\widehat{TMT'}$.}{un point intérieur à un angle et à égale distance de ses côtés appartient à sa bissectrice.}{$O$ appartient à la bissectrice de l'angle $\widehat{TMT'}$.}
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Deux cercles de rayons 5 cm et 3 cm, dont les centres sont distants de 2 cm, sont sécants.
+\item Il existe un triangle dont les côtés mesurent 9 cm, 5 cm et 3 cm.
+\item Si $MA<MB$, alors $M$ est sur la médiatrice de $[AB]$.
+\item Une droite située à 4 cm du centre d'un cercle de rayon 5 cm coupe ce cercle en deux points.
+\item Une tangente à un cercle est perpendiculaire au rayon qui passe par le point de contact.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : $5-3=2$, donc les cercles sont tangents intérieurement.
+\item \textbf{Faux} : $5+3=8$ et $9>8$.
+\item \textbf{Faux} : $M$ est dans le demi-plan contenant $A$. Il serait sur la médiatrice si $MA=MB$.
+\item \textbf{Vrai} : $4<5$, donc la droite est sécante au cercle.
+\item \textbf{Vrai} : c'est une propriété de la tangente.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : situation d'intégration}
+Deux villages $A$ et $B$ sont distants de 8 km. Une antenne installée en $A$ a une portée de 5 km ; une antenne installée en $B$ a une portée de 4 km. Une route rectiligne $(d)$ passe à 5 km de $A$. On représente 1 km par 1 cm.
+\begin{enumerate}
+\item Existe-t-il des lieux couverts par les deux antennes ? Justifier par un calcul.
+\item Une maison $M$ est située à 6 km de $A$ et à 4 km de $B$. Vérifier que le triangle $ABM$ existe. La maison est-elle couverte par l'antenne $A$ ? par l'antenne $B$ ?
+\item De quel côté de la médiatrice de $[AB]$ se trouve la maison $M$ ?
+\item Combien de points de la route $(d)$ sont à la portée de l'antenne $A$ ? Justifier.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.56\linewidth}\setlength{\parskip}{6pt}
+\textbf{1)} Les zones couvertes sont limitées par les cercles $\cc A5$ et $\cc B4$. On a $5-4=1$, $5+4=9$ et $1<8<9$ : les cercles sont sécants. Il existe donc des lieux couverts par les deux antennes (zone foncée).
+
+\textbf{2)} La plus grande longueur est 8 et $6+4=10$. Comme $8<10$, le triangle existe. $MA=6>5$ : la maison n'est pas couverte par $A$. $MB=4$ : elle est à la limite de portée de $B$, donc couverte par $B$.
+
+\textbf{3)} $MB<MA$ : $M$ est dans le demi-plan contenant $B$.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.385]
+\fill[vertc!15](0,0)circle(5);\fill[orangec!15](8,0)circle(4);
+\begin{scope}\clip(0,0)circle(5);\fill[vertc!55!orangec!60](8,0)circle(4);\end{scope}
+\draw[vertc,thick](0,0)circle(5);\draw[orangec,thick](8,0)circle(4);
+\draw[thick](-5.5,-5)--(8,-5)node[below]{$(d)$};\draw[dashed](0,0)--(0,-5);\dr{(0,-5)}{0}
+\draw(0,0)--(8,0)--(5.25,2.905)--cycle;\draw[dashed,grisc](4,-4.4)--(4,5);
+\pg{(0,0)}{A}{left}\pg{(8,0)}{B}{right}\pg{(5.25,2.905)}{M}{above}\pg{(0,-5)}{H}{below}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{4)} La distance de $A$ à $(d)$ est 5 km, égale au rayon du cercle : la route est tangente au cercle. Un \textbf{seul} point de la route est à la portée de l'antenne $A$ : le projeté orthogonal $H$ de $A$ sur $(d)$. Tous les autres points de $(d)$ sont à plus de 5 km de $A$.
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=4pt]
+\item \textbf{Deux cercles} ($r\geqslant r'$) : on compare $OO'$ à $r+r'$ et à $r-r'$. Ils sont sécants si $r-r'<OO'<r+r'$.
+\item \textbf{Triangle :} il existe si le plus grand côté est strictement inférieur à la somme des deux autres.
+\item \textbf{Médiatrice de $[AB]$ :} $MA=MB$ sur la droite ; $MA<MB$ du côté de $A$ ; $MA>MB$ du côté de $B$.
+\item \textbf{Distance de $A$ à $(d)$ :} longueur $AH$, avec $H$ sur $(d)$ et $(AH)\perp(d)$. C'est la plus courte.
+\item \textbf{Bissectrice :} points intérieurs à l'angle et à égale distance de ses côtés.
+\item \textbf{Droite et cercle :} disjointe si $OH>r$ ; tangente si $OH=r$ ; sécante si $OH<r$.
+\end{itemize}
+\end{definition}
+\end{document}
