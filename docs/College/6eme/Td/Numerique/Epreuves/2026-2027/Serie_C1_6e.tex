@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C1 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C1 : Nombres décimaux arithmétiques}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point de la progression}&\textbf{Exercices}\\\hline
+1&Ensemble des entiers naturels&1\\\hline
+2&Chiffre, nombre, unité, dizaine&2, 3, 10\\\hline
+3&Ensemble des décimaux arithmétiques&4\\\hline
+4&Partie entière, partie décimale, dixième, centième&5, 6, 10\\\hline
+5&Symboles $\subset$, $\not\subset$, $\cap$, $\cup$, $\in$, $\notin$, $\{\ \}$&7, 8\\\hline
+6&Notation $\N\subset\D$&9\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Entiers naturels\pnt{point 1}}
+\begin{enumerate}
+\item Relève les entiers naturels : 34 ; 7,8 ; 0 ; 1\,205 ; 0,9 ; 66,0 ; 500.
+\item Quel entier naturel vient juste après 2\,099 ? juste avant 10\,000 ?
+\item Écris entre accolades l'ensemble des entiers naturels plus grands que 15 et plus petits que 20.
+\end{enumerate}
+
+\exo{Chiffre des, nombre de\pnt{point 2}}
+\begin{enumerate}
+\item Dans 84\,306, donne le chiffre des unités, celui des dizaines et celui des centaines.
+\item Donne le nombre de dizaines, puis le nombre de centaines de 84\,306.
+\item Écris un nombre de trois chiffres en utilisant seulement le chiffre 4.
+\end{enumerate}
+
+\exo{Former des nombres\pnt{point 2}}
+Avec les chiffres 3, 0, 9 et 1, utilisés une seule fois chacun, écris le plus grand nombre de quatre chiffres, puis le plus petit (il ne commence pas par 0).
+
+\exo{Nombres décimaux\pnt{point 3}}
+\begin{enumerate}
+\item Explique pourquoi 14 est un nombre décimal arithmétique.
+\item Écris sans zéro inutile : \quad 06,40 ; \quad 0,070 ; \quad 130,0 ; \quad 5,005.
+\end{enumerate}
+
+\exo{Le rang des chiffres\pnt{point 4}}
+Recopie et complète le tableau :
+\begin{center}\small
+\begin{tabular}{|C{1.5cm}|C{1.9cm}|C{2.1cm}|C{2.1cm}|C{2.1cm}|C{2.1cm}|C{2.1cm}|}
+\hline\rowcolor{vert!15}Nombre&Partie entière&Partie décimale&Chiffre des dizaines&Chiffre des dixièmes&Chiffre des centièmes&Chiffre des millièmes\\\hline
+48,607&&&&&&\\\hline
+230,59&&&&&&\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Écrire et décomposer\pnt{point 4}}
+\begin{enumerate}
+\item Écris avec une virgule : \quad a)~7 dizaines 2 unités et 9 dixièmes ; \quad b)~6 unités et 3 millièmes ; \quad c)~84 centièmes.
+\item Décompose 315,26 sous la forme d'une somme.
+\end{enumerate}
+
+\exo{Les symboles\pnt{point 5}}
+On donne $A=\{1\,;\,2\,;\,4\,;\,8\}$, \ $B=\{2\,;\,4\,;\,6\,;\,8\,;\,10\}$ \ et \ $C=\{2\,;\,8\}$.
+\begin{enumerate}
+\item Complète par $\in$, $\notin$, $\subset$ ou $\not\subset$ : \quad $6\ldots A$ ; \quad $10\ldots B$ ; \quad $C\ldots A$ ; \quad $A\ldots B$ ; \quad $\{4\}\ldots A$.
+\item Écris $A\cap B$ et $A\cup B$.
+\end{enumerate}
+
+\exo{Les lettres d'un mot\pnt{point 5}}
+$M$ est l'ensemble des lettres du mot « mangue » et $B$ est l'ensemble des lettres du mot « banane ». Écris $M$, $B$, $M\cap B$ et $M\cup B$.
+
+\exo{De $\N$ à $\D$\pnt{point 6}}
+\begin{enumerate}
+\item Complète par $\in$, $\notin$, $\subset$ ou $\not\subset$ : \quad $\N\ldots\D$ ; \quad $3,1\ldots\N$ ; \quad $25,00\ldots\N$ ; \quad $\{0\,;\,9\}\ldots\N$ ; \quad $\{9\,;\,0,7\}\ldots\N$.
+\item Dessine les ensembles $\N$ et $\D$, puis place : 9 ; 3,1 ; 25,00 ; 0,7 ; 0.
+\end{enumerate}
+
+\exo{Devinette\pnt{points 2, 4}}
+Ma partie entière est le plus petit entier naturel de deux chiffres. Mon chiffre des dixièmes est 7, mon chiffre des centièmes est 0 et mon chiffre des millièmes est 5. Qui suis-je ?
+
+\end{document}

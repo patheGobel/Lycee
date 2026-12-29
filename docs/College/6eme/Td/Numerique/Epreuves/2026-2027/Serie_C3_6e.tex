@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C3 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C3 : Rangement des nombres décimaux arithmétiques}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point de la progression}&\textbf{Exercices}\\\hline
+1&Vocabulaire : égal, différent, inférieur, supérieur\dots&1\\\hline
+2&Reconnaître les symboles $=$, $\neq$, $\geq$, $\leq$, $<$, $>$&1, 2\\\hline
+3&Utiliser ces symboles&2, 3, 4, 10\\\hline
+4&Demi-droite graduée&5, 6\\\hline
+5&Ordre croissant, ordre décroissant&7, 8\\\hline
+6&Encadrer à une unité, à 0,1 et à 0,01 près&9, 10\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Lire et écrire des symboles\pnt{points 1, 2}}
+\begin{enumerate}
+\item Écris en toutes lettres comment se lisent : \quad $3,4\neq4,3$ ; \quad $8\geq8$ ; \quad $0,7<0,71$.
+\item Écris avec un symbole : « 12 est strictement supérieur à 11,9 » ; « 6,5 est égal à 6,50 » ; « 4 est inférieur ou égal à 9 ».
+\end{enumerate}
+
+\exo{Vrai ou faux ?\pnt{points 2, 3}}
+Réponds par vrai ou faux et justifie : \quad a)~$5\leq5$ ; \quad b)~$6,2<6,20$ ; \quad c)~$9\geq10$ ; \quad d)~$4,1\neq4,01$ ; \quad e)~$7>7$.
+
+\exo{Trouver tous les entiers\pnt{point 3}}
+Écris tous les entiers naturels $n$ tels que : \quad a)~$n\leq3$ ; \quad b)~$6<n<10$ ; \quad c)~$11\leq n<14$.
+
+\exo{Comparer\pnt{point 3}}
+Complète par $=$, $<$ ou $>$ :
+\[\begin{array}{l@{\hspace{2cm}}l@{\hspace{2cm}}l}
+18,9\ldots19,1&5,60\ldots5,6&0,45\ldots0,405\\
+73\ldots72,99&2,08\ldots2,8&100,01\ldots100,1
+\end{array}\]
+
+\exo{Lire une demi-droite graduée\pnt{point 4}}
+\begin{center}
+\begin{tikzpicture}[x=4.7cm]
+\axeg{0}{3}{10}
+\pt{0.4}{A}\pt{1.9}{B}\pt{1.2}{C}\pt{2.7}{D}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Donne l'abscisse des points $A$, $B$, $C$ et $D$.
+\item À l'aide de la figure, range ces abscisses dans l'ordre croissant.
+\end{enumerate}
+
+\exo{Tracer une demi-droite graduée\pnt{point 4}}
+Trace une demi-droite graduée d'origine $O$ en prenant 10 cm pour unité. Place les points $E(0,6)$, $F(1,1)$, $G(0,25)$ et $H(0,9)$, puis range les quatre abscisses dans l'ordre croissant.
+
+\exo{Ranger\pnt{point 5}}
+\begin{enumerate}
+\item Range dans l'ordre croissant : 8,1 ; 8,01 ; 1,8 ; 8,11 ; 0,81.
+\item Range dans l'ordre décroissant : 5,05 ; 5,5 ; 0,55 ; 5,005 ; 55.
+\end{enumerate}
+
+\exo{Du plus grand au plus petit\pnt{point 5}}
+Awa mesure 1,52 m, Moussa 1,5 m, Sira 1,49 m et Ousmane 1,6 m. Range ces élèves du plus grand au plus petit.
+
+\exo{Encadrer\pnt{point 6}}
+Encadre chaque nombre à une unité près, à 0,1 près, puis à 0,01 près : \quad a)~6,283 ; \quad b)~14,507 ; \quad c)~0,951.
+
+\exo{Entre deux nombres\pnt{points 3, 6}}
+\begin{enumerate}
+\item Donne un nombre décimal compris entre 2,7 et 2,8.
+\item Écris tous les nombres qui ont exactement deux chiffres après la virgule et qui sont strictement compris entre 3,4 et 3,45.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C15 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C15 : Repérage sur la droite et dans le plan}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point de la progression}&\textbf{Exercices}\\\hline
+1&Identifier : axe, origine, unité, abscisse ; repère orthonormal, coordonnées&1, 2\\\hline
+2&Lire l'abscisse d'un point&2\\\hline
+3&Placer un point sur un axe&3\\\hline
+4&Encadrer une abscisse positive&4\\\hline
+5&Lire des coordonnées&5, 7, 8\\\hline
+6&Placer un point dans un repère&6, 7, 8\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Le vocabulaire\pnt{point 1}}
+\begin{enumerate}
+\item Quels sont les trois éléments que l'on choisit sur une droite pour obtenir un axe ?
+\item À quelles conditions deux axes gradués forment-ils un repère orthonormal ?
+\item Dans $A(-2\,;\,5)$, comment appelle-t-on $-2$ ? 5 ? les deux nombres ensemble ?
+\end{enumerate}
+
+\exo{Lire des abscisses\pnt{points 1, 2}}
+Quelle est l'origine de cet axe ? Que vaut une graduation ? Lis l'abscisse des points $A$, $B$, $C$ et $D$.
+\begin{center}
+\begin{tikzpicture}[x=3.6cm]
+\axeg{-2}{2}{5}
+\pt{0}{O}\pt{-0.6}{A}\pt{0.8}{B}\pt{1.4}{C}\pt{-1.8}{D}
+\end{tikzpicture}
+\end{center}
+
+\exo{Placer des points sur un axe\pnt{point 3}}
+Trace un axe d'origine $O$ en prenant 2 cm pour unité. Place les points $E(-2,5)$, $F(1,5)$, $G(-1)$ et $H(2)$.
+
+\exo{Encadrer une abscisse\pnt{point 4}}
+\begin{enumerate}
+\item Encadre l'abscisse du point $P$ à une unité près :
+\begin{center}
+\begin{tikzpicture}[x=1.9cm]
+\axeg{0}{6}{1}
+\pt{0}{O}\pt{3.7}{P}
+\end{tikzpicture}
+\end{center}
+\item Encadre l'abscisse du point $Q$ à une unité près, puis à 0,1 près :
+\begin{center}
+\begin{tikzpicture}[x=10cm]
+\draw[thick,->] (6.97,0)--(8.08,0);
+\foreach \i in {0,...,10} \draw (7+\i/10,-.1)--(7+\i/10,.1);
+\foreach \n in {7,8} \draw[very thick] (\n,-.17)--(\n,.17) (\n,-.15) node[below]{\n};
+\pt{7.25}{Q}
+\end{tikzpicture}
+\end{center}
+\item L'abscisse du point $R$ est 2,069. Encadre-la à 0,1 près, puis à 0,01 près.
+\end{enumerate}
+
+\exo{Lire des coordonnées\pnt{point 5}}
+\begin{minipage}{.44\linewidth}
+\begin{enumerate}
+\item Lis les coordonnées des points $A$, $B$, $C$, $D$, $E$ et $F$.
+\item Quel point a une ordonnée égale à 0 ? Sur quel axe est-il ?
+\item Quels points ont une ordonnée négative ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\begin{tikzpicture}[scale=.7]
+\repere{-4}{4}{-3}{4}
+\pp{1}{3}{A}{above right}\pp{-4}{1}{B}{above right}\pp{-2}{-2}{C}{above left}\pp{3}{-3}{D}{above right}\pp{0}{2}{E}{above right}\pp{-1}{0}{F}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Placer des points\pnt{point 6}}
+Trace un repère orthonormal en prenant 1 cm pour unité. Place $A(-3\,;\,1)$, $B(0\,;\,4)$, $C(3\,;\,1)$ et $D(0\,;\,-2)$. Trace le quadrilatère $ABCD$. Quelle semble être sa nature ? Vérifie avec la règle et l'équerre.
+
+\exo{Compléter un rectangle\pnt{points 5, 6}}
+\begin{enumerate}
+\item Dans un repère orthonormal (unité : 1 cm), place $A(-1\,;\,-1)$, $B(4\,;\,-1)$ et $C(4\,;\,2)$.
+\item Place le point $D$ pour que $ABCD$ soit un rectangle. Lis ses coordonnées.
+\item Calcule le périmètre et l'aire de ce rectangle.
+\end{enumerate}
+
+\exo{Se déplacer dans un repère\pnt{points 5, 6}}
+Un scarabée part du point $S(-3\,;\,4)$. Il avance de 6 unités vers la droite, puis de 5 unités vers le bas. Quelles sont les coordonnées de son point d'arrivée $T$ ?
+
+\end{document}

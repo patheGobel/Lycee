@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C5 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C5 : Addition et soustraction de deux nombres décimaux arithmétiques}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point de la progression}&\textbf{Exercices}\\\hline
+1&Identifier : addition, terme, somme&1\\\hline
+2&Utiliser ce vocabulaire&1\\\hline
+3&Calculer une somme&2\\\hline
+4&Restituer les propriétés de l'addition&3\\\hline
+5&Utiliser ces propriétés&3\\\hline
+6&Ordre de grandeur d'une somme&4\\\hline
+7&Problèmes d'addition&5, 10\\\hline
+8&Restituer : soustraction, différence, terme&1\\\hline
+9&Utiliser ce vocabulaire&1\\\hline
+10&Calculer une différence&6\\\hline
+11&Compléter $a+\ldots=b$ ; $\ldots+a=b$&7\\\hline
+12&Ordre de grandeur d'une différence&8\\\hline
+13&Contrôler un résultat&9\\\hline
+14&Problèmes de soustraction&10, 11\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Le bon vocabulaire\pnt{points 1, 2, 8, 9}}
+\begin{enumerate}
+\item Dans $12,4+7,3=19,7$, puis dans $15,8-6,5=9,3$, donne le nom de l'opération et le nom de chaque nombre.
+\item Calcule la somme de 8,6 et de 5,9, puis la différence de 13 et de 4,7.
+\end{enumerate}
+
+\exo{Poser des additions\pnt{point 3}}
+Pose et calcule : \quad a)~$63,58+27,9$ ; \quad b)~$408,7+96,35$ ; \quad c)~$35+7,486$.
+
+\exo{Propriétés de l'addition\pnt{points 4, 5}}
+\begin{enumerate}
+\item Complète et donne le nom de la propriété utilisée : \quad a)~$5,6+\ldots=2,1+5,6$ ; \quad b)~$(3+4,2)+1,8=3+(\ldots+1,8)$ ; \quad c)~$9,7+\ldots=9,7$.
+\item Calcule astucieusement : \quad a)~$6,3+15,8+3,7$ ; \quad b)~$2,45+9,1+7,55+0,9$.
+\end{enumerate}
+
+\exo{Ordre de grandeur d'une somme\pnt{point 6}}
+\begin{enumerate}
+\item Donne un ordre de grandeur de : \quad a)~$49,6+30,8$ ; \quad b)~$697,3+204,5$.
+\item Sira a trouvé $49,6+30,8=357,6$. Est-ce possible ?
+\end{enumerate}
+
+\exo{Les caisses de fruits\pnt{point 7}}
+Un vendeur charge une caisse de mangues de 18,75 kg et une caisse d'oranges de 12,6 kg. Quelle masse a-t-il chargée en tout ?
+
+\exo{Poser des soustractions\pnt{point 10}}
+Pose et calcule : \quad a)~$94,7-38,2$ ; \quad b)~$60,3-27,85$ ; \quad c)~$200-46,9$.
+
+\exo{Le nombre qui manque\pnt{point 11}}
+Complète : \quad a)~$6,4+\ldots=11$ ; \quad b)~$\ldots+9,25=20$ ; \quad c)~$3,08+\ldots=3,5$.
+
+\exo{Ordre de grandeur d'une différence\pnt{point 12}}
+\begin{enumerate}
+\item Donne un ordre de grandeur de : \quad a)~$81,2-39,7$ ; \quad b)~$903,4-498,6$.
+\item Moussa a trouvé $81,2-39,7=51,5$. Utilise l'ordre de grandeur pour dire si c'est vraisemblable, puis calcule le résultat exact.
+\end{enumerate}
+
+\exo{Contrôler un résultat\pnt{point 13}}
+Contrôle chaque résultat par l'opération inverse et corrige s'il est faux :
+\begin{enumerate}
+\item $45,8+27,65=73,45$ ;
+\item $52,4-18,7=34,7$.
+\end{enumerate}
+
+\exo{Le rouleau de fil\pnt{points 7, 14}}
+Un électricien a un rouleau de 25 m de fil. Il coupe un morceau de 8,4 m, puis un morceau de 6,75 m.
+\begin{enumerate}
+\item Quelle longueur de fil a-t-il coupée en tout ?
+\item Quelle longueur de fil reste-t-il ?
+\end{enumerate}
+
+\exo{Une comparaison\pnt{point 14}}
+Ousmane pèse 38,5 kg et son cousin pèse 41,2 kg. Combien de kilogrammes le cousin a-t-il de plus ?
+
+\end{document}

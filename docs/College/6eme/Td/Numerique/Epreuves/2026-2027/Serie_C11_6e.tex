@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C11 : série d'exercices}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C11 : Nombres décimaux relatifs}
+\end{tcolorbox}
+\begin{center}\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{|C{.7cm}|m{10.6cm}|C{3.4cm}|}
+\hline\rowcolor{vert!15}\textbf{N°}&\centering\arraybackslash\textbf{Point de la progression}&\textbf{Exercices}\\\hline
+1&Identifier un nombre décimal relatif&1, 2\\\hline
+2&Opposé d'un nombre relatif&3, 6\\\hline
+3&Restituer les règles de l'addition&4, 9\\\hline
+4&Utiliser les règles de l'addition&5, 6, 8, 9, 10\\\hline
+5&Restituer les règles de la soustraction&4, 7, 9\\\hline
+6&Utiliser les règles de la soustraction&7, 8, 9, 10\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Trier des nombres\pnt{point 1}}
+On donne : $-13$ ; $+4,6$ ; $-0,9$ ; $21$ ; $-7$ ; $+5$.
+\begin{enumerate}
+\item Écris les nombres négatifs, puis les nombres positifs.
+\item Lesquels sont des entiers relatifs ?
+\item Quel nombre est à la fois positif et négatif ?
+\end{enumerate}
+
+\exo{Traduire par un nombre relatif\pnt{point 1}}
+Écris le nombre relatif qui convient : \quad a)~une perte de 750 F ; \quad b)~une température de 5 °C au-dessous de zéro ; \quad c)~un gain de 2\,000 F ; \quad d)~un point situé à 3,5 m au-dessous du sol.
+
+\exo{Opposés\pnt{point 2}}
+\begin{enumerate}
+\item Donne l'opposé de : \quad $-16$ ; \quad $+0,8$ ; \quad $3$ ; \quad $0$ ; \quad $-5,25$.
+\item Place sur une droite graduée le point $A$ d'abscisse $-4$ et le point $B$ dont l'abscisse est l'opposé de celle de $A$.
+\end{enumerate}
+
+\exo{Compléter les règles\pnt{points 3, 5}}
+Complète :
+\begin{enumerate}
+\item Pour additionner deux nombres relatifs de même signe, on garde le \ldots{} commun et on \ldots{} les distances à zéro.
+\item Pour additionner deux nombres relatifs de signes contraires, on prend le signe du nombre qui a la plus \ldots{} distance à zéro et on \ldots{} les distances à zéro.
+\item Soustraire un nombre relatif, c'est ajouter son \ldots
+\end{enumerate}
+
+\exo{Additions\pnt{point 4}}
+Calcule :
+\[\begin{array}{l@{\hspace{1.5cm}}l@{\hspace{1.5cm}}l}
+\text{a) }(+13)+(+8)&\text{b) }(-6)+(-15)&\text{c) }(+9)+(-17)\\
+\text{d) }(-4)+(+11)&\text{e) }(-3,7)+(-2,5)&\text{f) }(+6,4)+(-1,9)
+\end{array}\]
+
+\exo{Regrouper les termes\pnt{points 2, 4}}
+Calcule astucieusement : \quad a)~$(-8)+(+5)+(-2)+(+11)$ ; \quad b)~$(+2,5)+(-4)+(-2,5)+(+1)$.
+
+\exo{Soustractions\pnt{points 5, 6}}
+Transforme chaque soustraction en addition, puis calcule : \quad a)~$(+8)-(+13)$ ; \quad b)~$(-7)-(+6)$ ; \quad c)~$(+4)-(-9)$ ; \quad d)~$(-5,5)-(-2)$.
+
+\exo{Plusieurs opérations\pnt{points 4, 6}}
+Calcule : \quad $(+10)-(+4)+(-9)-(-1)$.
+
+\exo{Corriger une copie\pnt{points 3, 4, 5, 6}}
+Voici les réponses de Moussa. Lesquelles sont fausses ? Corrige-les en expliquant l'erreur.
+\[\text{a) }(-3)+(-4)=+7\qquad\qquad\text{b) }(+5)-(-2)=+3\qquad\qquad\text{c) }(-9)+(+9)=0\]
+
+\exo{Le plongeur\pnt{points 4, 6}}
+Un plongeur est à $-12$ m. Il remonte de 5 m, puis redescend de 8 m.
+\begin{enumerate}
+\item À quelle hauteur est-il après avoir remonté ? À quelle hauteur est-il à la fin ?
+\item Un observateur est sur un bateau, à $+2$ m. Quel est l'écart entre la hauteur de l'observateur et la position finale du plongeur ?
+\end{enumerate}
+
+\end{document}
