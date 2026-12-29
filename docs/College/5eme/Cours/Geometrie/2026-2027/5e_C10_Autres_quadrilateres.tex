@@ -1,0 +1,679 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Ba}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C10 : Autres quadrilatères}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\usetikzlibrary{calc,angles,through}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \droit{A}{B}{C} : code l'angle droit de sommet B
+\newcommand{\droit}[3]{\pic[draw,thin,angle radius=2.4mm]{right angle=#1--#2--#3};}
+% \ang{A}{B}{C}{couleur}{texte} : colorie l'angle de sommet B (de [BA) vers [BC), sens direct)
+\newcommand{\ang}[5]{\pic[draw=#4,fill=#4!30,angle radius=4.5mm,angle eccentricity=1.75,pic text={\small #5}]{angle=#1--#2--#3};}
+% \pied{A}{B}{C}{H} : H est le pied de la hauteur issue de A dans le triangle ABC
+\newcommand{\pied}[4]{\coordinate (#4) at ($(#2)!(#1)!(#3)$);}
+
+% \para{A}{B}{C}{D} : D est le quatrième sommet du parallélogramme ABCD
+\newcommand{\para}[4]{\coordinate (#4) at ($(#1)+(#3)-(#2)$);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=4mm,bottom=4mm]
+{\large Chapitre 10}\\[4pt]
+{\LARGE\bfseries AUTRES QUADRILATÈRES}\\[6pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee{} \quad|\quad Durée : 11 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt,topsep=1pt]
+\item identifier un trapèze, un losange, un rectangle, un carré ;
+\item construire un quadrilatère particulier à l'aide du compas et de la règle ;
+\item reconnaître qu'un quadrilatère est un trapèze à l'aide de la définition ;
+\item reconnaître qu'un quadrilatère est un trapèze à l'aide d'égalités d'angles (alternes-internes ou correspondants) justifiant le parallélisme de deux côtés ;
+\item restituer les propriétés du rectangle ;
+\item construire un rectangle à l'aide du compas et de la règle ;
+\item reconnaître qu'un quadrilatère est un rectangle à partir de trois angles droits ;
+\item reconnaître qu'un parallélogramme est un rectangle à l'aide d'un angle droit ;
+\item reconnaître qu'un parallélogramme est un rectangle à l'aide de ses diagonales de même longueur ;
+\item restituer les propriétés du losange ;
+\item construire un losange à l'aide du compas et de la règle ;
+\item reconnaître qu'un quadrilatère est un losange à l'aide de ses quatre côtés égaux ;
+\item reconnaître qu'un parallélogramme est un losange à l'aide de ses diagonales perpendiculaires ;
+\item reconnaître qu'un parallélogramme est un losange à l'aide de l'égalité de deux côtés consécutifs ;
+\item restituer les propriétés du carré ;
+\item reconnaître qu'un quadrilatère est un carré.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Angles et droites parallèles (chapitre 4) ; triangles (chapitre 6) ; parallélogramme (chapitre 8).
+
+\textbf{\color{vert}Matériel.} Règle graduée, compas, équerre, rapporteur.
+
+\Needspace{6cm}
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{vert!12}\textbf{Partie} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Identifier les quadrilatères particuliers & 1 & 1 h\\\hline
+II. Trapèze & 2, 3 et 4 & 2 h\\\hline
+III. Rectangle & 5 à 9 & 2 h 30\\\hline
+IV. Losange & 10 à 14 & 2 h 30\\\hline
+V. Carré & 2, 15 et 16 & 1 h 30\\\hline
+VI. Exercices de synthèse & tous & 1 h 30\\\hline
+\end{tabular}\end{center}
+
+%==================================================
+\Needspace{11cm}
+\section{Identifier les quadrilatères particuliers}
+
+\begin{activite}{trier des quadrilatères}
+Observer le codage de chaque figure. Quels quadrilatères ont :
+\begin{enumerate}
+\item au moins deux côtés parallèles ? \quad (les flèches indiquent des côtés parallèles)
+\item quatre angles droits ?
+\item quatre côtés de même longueur ?
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}
+\coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (3,1.7);\coordinate (D) at (0,1.7);\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\droit{B}{A}{D}\droit{C}{B}{A}\droit{D}{C}{B}\droit{A}{D}{C}\cod{A}{B}{/}\cod{D}{C}{/}\cod{B}{C}{//}\cod{A}{D}{//}\node at (1.5,-0.7) {Figure 1};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\coordinate (A) at (0,0);\coordinate (B) at (3.4,0);\coordinate (C) at (2.4,1.7);\coordinate (D) at (0.7,1.7);\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\draw[->,orangef,thick] (1.4,0)--(1.8,0);\draw[->,orangef,thick] (1.3,1.7)--(1.7,1.7);\node at (1.7,-0.7) {Figure 2};
+\end{scope}
+\begin{scope}[xshift=11.8cm]
+\coordinate (A) at (0,0.85);\coordinate (B) at (1.6,-0.05);\coordinate (C) at (3.2,0.85);\coordinate (D) at (1.6,1.75);\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\cod{A}{B}{/}\cod{B}{C}{/}\cod{C}{D}{/}\cod{D}{A}{/}\node at (1.6,-0.7) {Figure 3};
+\end{scope}
+\begin{scope}[yshift=-3.5cm,xshift=0.6cm]
+\coordinate (A) at (0,0);\coordinate (B) at (1.8,0);\coordinate (C) at (1.8,1.8);\coordinate (D) at (0,1.8);\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\droit{B}{A}{D}\droit{C}{B}{A}\droit{D}{C}{B}\droit{A}{D}{C}\cod{A}{B}{/}\cod{B}{C}{/}\cod{C}{D}{/}\cod{D}{A}{/}\node at (0.9,-0.7) {Figure 4};
+\end{scope}
+\begin{scope}[yshift=-3.5cm,xshift=5.4cm]
+\coordinate (A) at (0,0);\coordinate (B) at (2.8,0);\coordinate (C) at (3.6,1.7);\para{A}{B}{C}{D}\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\cod{A}{B}{/}\cod{D}{C}{/}\cod{B}{C}{//}\cod{A}{D}{//}\node at (1.7,-0.7) {Figure 5};
+\end{scope}
+\begin{scope}[yshift=-3.5cm,xshift=11.8cm]
+\coordinate (A) at (0,0);\coordinate (B) at (3,0.3);\coordinate (C) at (2.3,1.8);\coordinate (D) at (0.3,1.2);\draw[fig] (A)--(B)--(C)--(D)--cycle;\node at (1.5,-0.7) {Figure 6};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Les figures 1, 2, 3, 4 et 5. (Les figures 1, 3, 4 et 5 ont leurs côtés opposés de même longueur : ce sont des parallélogrammes.)
+\item Les figures 1 et 4.
+\item Les figures 3 et 4.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Définitions]
+\begin{itemize}[itemsep=3pt]
+\item Un \textbf{trapèze} est un quadrilatère qui a deux côtés opposés \textbf{parallèles}. Ces côtés s'appellent les \textbf{bases}.
+\item Un \textbf{rectangle} est un quadrilatère qui a \textbf{quatre angles droits}.
+\item Un \textbf{losange} est un quadrilatère qui a \textbf{quatre côtés de même longueur}.
+\item Un \textbf{carré} est un quadrilatère qui a \textbf{quatre angles droits et quatre côtés de même longueur}.
+\end{itemize}
+\end{definition}
+
+\remarque Un carré est donc à la fois un rectangle et un losange. Un trapèze est \textbf{rectangle} s'il a un angle droit ; il est \textbf{isocèle} si ses deux côtés non parallèles ont la même longueur.
+
+\begin{exercice}
+\begin{enumerate}
+\item Donner la nature la plus précise de chacune des six figures de l'activité 1.
+\item Donner la nature la plus précise de chaque quadrilatère :
+\begin{enumerate}
+\item $ABCD$ a quatre côtés de $5$ cm et $\widehat{A}=60$°.
+\item $EFGH$ a quatre angles droits, avec $EF=6$ cm et $FG=4$ cm.
+\item Dans $IJKL$, $(IJ)$ est parallèle à $(LK)$, avec $IJ=7$ cm et $LK=4$ cm.
+\item $MNPQ$ a quatre angles droits et quatre côtés de $3$ cm.
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Figure 1 : rectangle. \; Figure 2 : trapèze. \; Figure 3 : losange. \; Figure 4 : carré. \\ Figure 5 : parallélogramme. \; Figure 6 : quadrilatère quelconque.
+\item
+\begin{enumerate}
+\item Un losange (ce n'est pas un carré, car $\widehat{A}\neq90$°).
+\item Un rectangle (ce n'est pas un carré, car $6\neq4$).
+\item Un trapèze de bases $[IJ]$ et $[LK]$ (ce n'est pas un parallélogramme, car $7\neq4$).
+\item Un carré.
+\end{enumerate}
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{11cm}
+\section{Trapèze}
+
+\begin{activite}{des angles pour trouver des parallèles}
+\begin{minipage}{0.52\linewidth}
+$ABCD$ est un quadrilatère. On a tracé la diagonale $[BD]$. On sait que $\widehat{ABD}=35$° et $\widehat{BDC}=35$°.
+\begin{enumerate}
+\item Quelle est la position des angles $\widehat{ABD}$ et $\widehat{BDC}$ par rapport aux droites $(AB)$, $(DC)$ et à la sécante $(BD)$ ?
+\item Que peut-on en déduire pour $(AB)$ et $(DC)$ ?
+\item Quelle est la nature de $ABCD$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+\coordinate (B) at (4,0);\coordinate (A) at (0,0);\coordinate (D) at (1.14,2);\coordinate (C) at (3.3,2);
+\ang{D}{B}{A}{orangef}{35°}\ang{B}{D}{C}{orangef}{35°}
+\draw (B)--(D);\draw[fig] (A)--(B)--(C)--(D)--cycle;\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{D}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Ils sont entre les droites $(AB)$ et $(DC)$, de part et d'autre de $(BD)$ : ce sont des angles \textbf{alternes-internes}.
+\item Ils ont la même mesure, donc $(AB)$ et $(DC)$ sont parallèles.
+\item $ABCD$ a deux côtés opposés parallèles : c'est un trapèze de bases $[AB]$ et $[DC]$.
+\end{enumerate}
+\end{correction}
+
+\begin{methode}[Méthode : reconnaître un trapèze]
+On montre que \textbf{deux côtés opposés sont parallèles} :
+\begin{itemize}[itemsep=2pt]
+\item soit l'énoncé le dit (on applique la \textbf{définition}) ;
+\item soit on trouve deux angles \textbf{alternes-internes} de même mesure, ou deux angles \textbf{correspondants} de même mesure ;
+\item soit les deux côtés sont perpendiculaires à une même droite.
+\end{itemize}
+\end{methode}
+
+\begin{methode}[{Méthode : construire un trapèze $ABCD$ de bases $[AB]$ et $[DC]$}]
+\begin{minipage}{0.56\linewidth}
+On donne $A$, $B$ et $D$, et la longueur $DC$.
+\begin{enumerate}[itemsep=1pt]
+\item On construit au compas le point $E$ tel que $ABED$ soit un parallélogramme : arc de centre $D$ et de rayon $AB$, arc de centre $B$ et de rayon $AD$.
+\item La droite $(DE)$ est parallèle à $(AB)$.
+\item Sur la demi-droite $[DE)$, on reporte la longueur $DC$ : on obtient $C$. On trace $ABCD$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.41\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (D) at (0.8,1.8);\coordinate (E) at (4.8,1.8);\coordinate (C) at (3,1.8);
+\draw[aux] (D)--(E)--(B);\draw[ima] ($(D)+(-6:4)$) arc[start angle=-6,end angle=6,radius=4];\draw[ima] ($(B)+(54:1.97)$) arc[start angle=54,end angle=78,radius=1.97];
+\draw[fig] (A)--(B)--(C)--(D)--cycle;\pt{A}{below}\pt{B}{below}\pt{D}{above}\pt{C}{above}\pt{E}{right=3pt}
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Dans chaque cas, montrer que le quadrilatère est un trapèze et nommer ses bases.
+\begin{enumerate}
+\item $EFGH$, tel que $(EH)$ est parallèle à $(FG)$.
+\item \begin{minipage}[t]{0.5\linewidth}
+$ABCD$, tel que $\widehat{DAB}=65$° et $\widehat{CBx}=65$°, où $x$ est sur la demi-droite $[AB)$, au-delà de $B$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\linewidth}\vspace{-10pt}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (x) at (4.6,0);\coordinate (D) at (65:2.5);\coordinate (C) at ($(B)+(65:1.5)$);
+\ang{B}{A}{D}{orangef}{65°}\ang{x}{B}{C}{orangef}{65°}\draw (B)--(x) node[right] {$x$};\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{D}{above}
+\end{tikzpicture}
+\end{minipage}
+\item $MNPQ$, tel que $\widehat{QMN}=90$° et $\widehat{MNP}=90$°.
+\end{enumerate}
+\item Construire un trapèze $ABCD$ de bases $[AB]$ et $[DC]$ tel que $AB=6$ cm, $AD=3$ cm, $\widehat{DAB}=60$° et $DC=3$ cm.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item $(EH)$ et $(FG)$ sont parallèles : par définition, $EFGH$ est un trapèze de bases $[EH]$ et $[FG]$.
+\item $\widehat{DAB}$ et $\widehat{CBx}$ sont correspondants (droites $(AD)$ et $(BC)$, sécante $(AB)$) et ont la même mesure. Donc $(AD)$ et $(BC)$ sont parallèles : $ABCD$ est un trapèze de bases $[AD]$ et $[BC]$.
+\item $(MQ)$ et $(NP)$ sont perpendiculaires à $(MN)$, donc elles sont parallèles : $MNPQ$ est un trapèze (rectangle) de bases $[MQ]$ et $[NP]$.
+\end{enumerate}
+\item \begin{minipage}[t]{0.5\linewidth}
+On trace $[AB]$, puis l'angle de $60$° et le point $D$. On construit la parallèle à $(AB)$ passant par $D$ avec la méthode du cours, puis on place $C$ tel que $DC=3$ cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{-8pt}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (A) at (0,0);\coordinate (B) at (6,0);\coordinate (D) at (60:3);\coordinate (C) at ($(D)+(3,0)$);
+\ang{B}{A}{D}{orangef}{60°}\draw[aux] (C)--($(D)+(6,0)$);\draw[fig] (A)--(B)--(C)--(D)--cycle;\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{D}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{11cm}
+\section{Rectangle}
+
+\begin{activite}{un parallélogramme avec un angle droit}
+$ABCD$ est un parallélogramme tel que $\widehat{DAB}=90$°.
+\begin{enumerate}
+\item Calculer les trois autres angles, à l'aide des propriétés du parallélogramme. Quelle est la nature de $ABCD$ ?
+\item Le triangle $ABD$ est rectangle en $A$ et $O$ est le milieu de $[BD]$. Comparer $OA$, $OB$ et $OD$. En déduire que $AC=BD$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Deux angles consécutifs sont supplémentaires : $\widehat{ABC}=180-90=90$°. Les angles opposés sont égaux : $\widehat{BCD}=90$° et $\widehat{CDA}=90$°. $ABCD$ a quatre angles droits : c'est un rectangle.
+\item Le milieu de l'hypoténuse est équidistant des trois sommets : $OA=OB=OD$. Comme $O$ est aussi le milieu de $[AC]$, on a $AC=2\times OA$ et $BD=2\times OB$. Donc $AC=BD$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 1 : propriétés du rectangle]
+\begin{minipage}{0.62\linewidth}
+Un rectangle est un parallélogramme : il en a \textbf{toutes} les propriétés. De plus :
+\begin{itemize}[itemsep=2pt]
+\item il a \textbf{quatre angles droits} ;
+\item ses diagonales ont le même milieu et la \textbf{même longueur} ;
+\item il a un centre de symétrie (le point d'intersection des diagonales) et \textbf{deux axes de symétrie} : les médiatrices de ses côtés.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+\coordinate (A) at (0,0);\coordinate (B) at (3.4,0);\coordinate (C) at (3.4,2);\coordinate (D) at (0,2);\coordinate (O) at (1.7,1);
+\draw[ima,dashed] (1.7,-0.4)--(1.7,2.4) (-0.4,1)--(3.8,1);\draw (A)--(C) (B)--(D);\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\cod{A}{O}{/}\cod{O}{C}{/}\cod{B}{O}{/}\cod{O}{D}{/}\droit{B}{A}{D}\droit{C}{B}{A}\droit{D}{C}{B}\droit{A}{D}{C}
+\pt{A}{below left}\pt{B}{below right}\pt{C}{above right}\pt{D}{above left}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\begin{propriete}[Propriété 2 : reconnaître un rectangle]
+\begin{itemize}[itemsep=2pt]
+\item Un \textbf{quadrilatère} qui a \textbf{trois angles droits} est un rectangle.
+\item Un \textbf{parallélogramme} qui a \textbf{un angle droit} est un rectangle.
+\item Un \textbf{parallélogramme} dont les diagonales ont la \textbf{même longueur} est un rectangle.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}[Méthode : construire un rectangle à la règle et au compas]
+\begin{minipage}{0.6\linewidth}
+\textbf{Avec les diagonales.} Le centre $O$ est équidistant des quatre sommets :
+\begin{enumerate}[itemsep=1pt]
+\item on trace un cercle de centre $O$, de rayon la moitié de la diagonale ;
+\item on trace deux diamètres $[AC]$ et $[BD]$ ;
+\item on joint les extrémités : $ABCD$ est un rectangle.
+\end{enumerate}
+\textbf{Avec les côtés.} On construit au compas la perpendiculaire à $(AB)$ en $A$, on y reporte $AD$, puis on place $C$ comme quatrième sommet du parallélogramme $ABCD$.
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+\coordinate (O) at (0,0);\coordinate (A) at (205:1.9);\coordinate (B) at (335:1.9);\coordinate (C) at (25:1.9);\coordinate (D) at (155:1.9);
+\draw[ima] (O) circle (1.9);\draw (A)--(C) (B)--(D);\draw[fig] (A)--(B)--(C)--(D)--cycle;\pt{A}{left}\pt{B}{right}\pt{C}{right}\pt{D}{left}\pt{O}{below=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item $ABCD$ est un rectangle de centre $O$, avec $AB=8$ cm, $BC=6$ cm et $AC=10$ cm. Donner $CD$, $BD$ et $OB$.
+\item Dans ce rectangle, $\widehat{OAB}=37$°. Calculer $\widehat{OBA}$, puis $\widehat{AOB}$.
+\item Dans chaque cas, le quadrilatère est-il un rectangle ? Justifier.
+\begin{enumerate}
+\item $EFGH$ a trois angles droits.
+\item $IJKL$ est un parallélogramme et $IK=JL$.
+\item $MNPQ$ est un parallélogramme et $\widehat{MNP}=90$°.
+\item $RSTU$ est un quadrilatère et $RT=SU$.
+\end{enumerate}
+\item Construire à la règle et au compas un rectangle dont les côtés mesurent $5$ cm et $3$ cm.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Les côtés opposés ont la même longueur : $CD=8$ cm. Les diagonales ont la même longueur : $BD=10$ cm. $O$ est le milieu de $[BD]$ : $OB=5$ cm.
+\item $OA=OB$, donc le triangle $OAB$ est isocèle en $O$ : $\widehat{OBA}=\widehat{OAB}=37$°.
+
+$\widehat{AOB}=180-(37+37)=180-74=106$°.
+\item
+\begin{enumerate}
+\item \textbf{Oui} : un quadrilatère qui a trois angles droits est un rectangle.
+\item \textbf{Oui} : c'est un parallélogramme dont les diagonales ont la même longueur.
+\item \textbf{Oui} : c'est un parallélogramme qui a un angle droit.
+\item \textbf{On ne peut pas conclure} : on ne sait pas si $RSTU$ est un parallélogramme. Un trapèze isocèle, par exemple, a aussi des diagonales de même longueur.
+\end{enumerate}
+\item On trace $[AB]$ de $5$ cm, puis la perpendiculaire à $(AB)$ en $A$ au compas. On place $D$ tel que $AD=3$ cm. $C$ est à l'intersection de l'arc de centre $D$ et de rayon $5$ cm et de l'arc de centre $B$ et de rayon $3$ cm. $ABCD$ est un parallélogramme qui a un angle droit : c'est un rectangle.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{11cm}
+\section{Losange}
+
+\begin{activite}{quatre côtés égaux}
+$ABCD$ est un quadrilatère tel que $AB=BC=CD=DA$.
+\begin{enumerate}
+\item Pourquoi $ABCD$ est-il un parallélogramme ?
+\item $BA=BC$ et $DA=DC$ : que peut-on dire des points $B$ et $D$ par rapport au segment $[AC]$ ?
+\item En déduire que les diagonales $[AC]$ et $[BD]$ sont perpendiculaires.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Ses côtés opposés ont la même longueur deux à deux (et il est non croisé) : c'est un parallélogramme.
+\item $B$ et $D$ sont équidistants de $A$ et de $C$ : ils sont sur la médiatrice de $[AC]$.
+\item La droite $(BD)$ est la médiatrice de $[AC]$. Or une médiatrice est perpendiculaire au segment. Donc $(BD)$ et $(AC)$ sont perpendiculaires.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 3 : propriétés du losange]
+\begin{minipage}{0.62\linewidth}
+Un losange est un parallélogramme : il en a \textbf{toutes} les propriétés. De plus :
+\begin{itemize}[itemsep=2pt]
+\item ses \textbf{quatre côtés} ont la même longueur ;
+\item ses diagonales ont le même milieu et sont \textbf{perpendiculaires} ;
+\item il a un centre de symétrie et \textbf{deux axes de symétrie} : ses diagonales ;
+\item chaque diagonale partage les angles en deux angles égaux.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+\coordinate (O) at (0,0);\coordinate (A) at (-1.9,0);\coordinate (B) at (0,-1.2);\coordinate (C) at (1.9,0);\coordinate (D) at (0,1.2);
+\draw[ima,dashed] (-2.4,0)--(2.4,0) (0,-1.7)--(0,1.7);\draw[fig] (A)--(B)--(C)--(D)--cycle;\cod{A}{B}{/}\cod{B}{C}{/}\cod{C}{D}{/}\cod{D}{A}{/}\droit{C}{O}{D}
+\pt{A}{below left}\pt{B}{below right}\pt{C}{below right}\pt{D}{above right}\pt{O}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\begin{propriete}[Propriété 4 : reconnaître un losange]
+\begin{itemize}[itemsep=2pt]
+\item Un \textbf{quadrilatère} qui a \textbf{quatre côtés de même longueur} est un losange.
+\item Un \textbf{parallélogramme} dont les diagonales sont \textbf{perpendiculaires} est un losange.
+\item Un \textbf{parallélogramme} qui a \textbf{deux côtés consécutifs de même longueur} est un losange.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}[Méthode : construire un losange à la règle et au compas]
+\begin{minipage}{0.6\linewidth}
+\textbf{Avec un côté et une diagonale} (ici $4$ cm et $AC=6$ cm) :
+\begin{enumerate}[itemsep=1pt]
+\item on trace $[AC]$ de $6$ cm ;
+\item on trace deux arcs de cercle de rayon $4$ cm, l'un de centre $A$, l'autre de centre $C$ : ils se coupent en $B$ et en $D$ ;
+\item on trace $ABCD$.
+\end{enumerate}
+\textbf{Avec les deux diagonales.} On trace $[AC]$ et sa médiatrice, qui coupe $[AC]$ en $O$. On place $B$ et $D$ sur la médiatrice, de part et d'autre de $O$, à une distance égale à la moitié de $BD$.
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (A) at (0,0);\coordinate (C) at (6,0);\coordinate (B) at (3,-2.646);\coordinate (D) at (3,2.646);
+\foreach \s in {41.4,-41.4}{\draw[ima] ($(A)+(\s-11:4)$) arc[start angle=\s-11,end angle=\s+11,radius=4];\draw[ima] ($(C)+(180-\s-11:4)$) arc[start angle=180-\s-11,end angle=180-\s+11,radius=4];}
+\draw[aux] (A)--(C);\draw[fig] (A)--(B)--(C)--(D)--cycle;\pt{A}{left}\pt{B}{below=2pt}\pt{C}{right}\pt{D}{above=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item $ABCD$ est un losange de centre $O$ tel que $AB=5$ cm et $\widehat{ABD}=35$°. Calculer son périmètre, puis les mesures des angles $\widehat{AOB}$, $\widehat{ABC}$ et $\widehat{BAD}$.
+\item Dans chaque cas, le quadrilatère est-il un losange ? Justifier.
+\begin{enumerate}
+\item $EFGH$, avec $EF=FG=GH=HE=4$ cm.
+\item $IJKL$ est un parallélogramme et $(IK)$ est perpendiculaire à $(JL)$.
+\item $MNPQ$ est un parallélogramme, avec $MN=NP=6$ cm.
+\item $RSTU$ est un quadrilatère et $(RT)$ est perpendiculaire à $(SU)$.
+\end{enumerate}
+\item Construire à la règle et au compas un losange $ABCD$ tel que $AC=6$ cm et $BD=4$ cm.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Les quatre côtés ont la même longueur : le périmètre est $4\times5=20$ cm.
+
+Les diagonales sont perpendiculaires : $\widehat{AOB}=90$°.
+
+La diagonale $[BD]$ partage l'angle $\widehat{ABC}$ en deux angles égaux : $\widehat{ABC}=2\times35=70$°.
+
+Deux angles consécutifs d'un parallélogramme sont supplémentaires : $\widehat{BAD}=180-70=110$°.
+\item
+\begin{enumerate}
+\item \textbf{Oui} : il a quatre côtés de même longueur.
+\item \textbf{Oui} : c'est un parallélogramme dont les diagonales sont perpendiculaires.
+\item \textbf{Oui} : c'est un parallélogramme qui a deux côtés consécutifs de même longueur.
+\item \textbf{On ne peut pas conclure} : on ne sait pas si $RSTU$ est un parallélogramme.
+\end{enumerate}
+\item \begin{minipage}[t]{0.55\linewidth}
+On trace $[AC]$ de $6$ cm et sa médiatrice au compas ; elle coupe $[AC]$ en $O$. On place $B$ et $D$ sur la médiatrice, de part et d'autre de $O$, tels que $OB=OD=2$ cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{-6pt}\centering
+\begin{tikzpicture}[scale=0.55]
+\coordinate (O) at (0,0);\coordinate (A) at (-3,0);\coordinate (B) at (0,-2);\coordinate (C) at (3,0);\coordinate (D) at (0,2);
+\draw[aux] (A)--(C) (B)--(D);\draw[fig] (A)--(B)--(C)--(D)--cycle;\droit{C}{O}{D}\pt{A}{left}\pt{B}{below}\pt{C}{right}\pt{D}{above}\pt{O}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Carré}
+
+\begin{propriete}[Propriété 5 : propriétés du carré]
+\begin{minipage}{0.64\linewidth}
+Un carré est à la fois un \textbf{rectangle} et un \textbf{losange} : il a toutes leurs propriétés.
+\begin{itemize}[itemsep=2pt]
+\item Il a quatre angles droits et quatre côtés de même longueur.
+\item Ses diagonales ont le même milieu, la \textbf{même longueur} et sont \textbf{perpendiculaires}.
+\item Il a un centre de symétrie et \textbf{quatre axes de symétrie} : ses deux diagonales et les médiatrices de ses côtés.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+\coordinate (A) at (-1.2,-1.2);\coordinate (B) at (1.2,-1.2);\coordinate (C) at (1.2,1.2);\coordinate (D) at (-1.2,1.2);
+\draw[ima,dashed] (-1.6,-1.6)--(1.6,1.6) (1.6,-1.6)--(-1.6,1.6) (-1.7,0)--(1.7,0) (0,-1.7)--(0,1.7);\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\pt{A}{left=5pt}\pt{B}{right=5pt}\pt{C}{right=5pt}\pt{D}{left=5pt}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\begin{propriete}[Propriété 6 : reconnaître un carré]
+\begin{itemize}[itemsep=2pt]
+\item Un \textbf{rectangle} qui a deux côtés consécutifs de même longueur est un carré.
+\item Un \textbf{rectangle} dont les diagonales sont perpendiculaires est un carré.
+\item Un \textbf{losange} qui a un angle droit est un carré.
+\item Un \textbf{losange} dont les diagonales ont la même longueur est un carré.
+\end{itemize}
+En résumé : pour prouver qu'un quadrilatère est un carré, on montre qu'il est \textbf{à la fois un rectangle et un losange}.
+\end{propriete}
+
+\begin{center}
+\begin{tikzpicture}[bte/.style={draw=vert,thick,rounded corners=2pt,fill=vert!6,inner sep=5pt,font=\bfseries},etq/.style={font=\footnotesize,align=center,inner sep=2pt}]
+\node[bte] (P) at (0,0) {Parallélogramme};\node[bte] (R) at (-4,-3) {Rectangle};\node[bte] (L) at (4,-3) {Losange};\node[bte] (K) at (0,-6) {Carré};
+\draw[->,thick,orangef] (P)--(R) node[midway,left=14pt,etq,text=black] {un angle droit \textbf{ou}\\diagonales de même longueur};
+\draw[->,thick,orangef] (P)--(L) node[midway,right=14pt,etq,text=black] {deux côtés consécutifs égaux\\\textbf{ou} diagonales perpendiculaires};
+\draw[->,thick,orangef] (R)--(K) node[midway,left=14pt,etq,text=black] {deux côtés consécutifs égaux\\\textbf{ou} diagonales perpendiculaires};
+\draw[->,thick,orangef] (L)--(K) node[midway,right=14pt,etq,text=black] {un angle droit \textbf{ou}\\diagonales de même longueur};
+\end{tikzpicture}
+\end{center}
+
+\begin{exercice}
+\begin{enumerate}
+\item Dans chaque cas, donner la nature la plus précise du quadrilatère. Justifier.
+\begin{enumerate}
+\item $ABCD$ est un losange et $\widehat{ABC}=90$°.
+\item $EFGH$ est un rectangle et $EF=FG$.
+\item $IJKL$ est un parallélogramme, $IK=JL$ et $(IK)$ est perpendiculaire à $(JL)$.
+\end{enumerate}
+\item Construire à la règle et au compas un carré dont les diagonales mesurent $6$ cm.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item $ABCD$ est un losange qui a un angle droit : c'est un \textbf{carré}.
+\item $EFGH$ est un rectangle qui a deux côtés consécutifs de même longueur : c'est un \textbf{carré}.
+\item $IJKL$ est un parallélogramme. Ses diagonales ont la même longueur : c'est un rectangle. Elles sont perpendiculaires : c'est aussi un losange. Donc c'est un \textbf{carré}.
+\end{enumerate}
+\item \begin{minipage}[t]{0.58\linewidth}
+On trace $[AC]$ de $6$ cm et sa médiatrice, qui coupe $[AC]$ en $O$. On trace le cercle de centre $O$ et de rayon $3$ cm : il coupe la médiatrice en $B$ et en $D$. $ABCD$ est un carré.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}\vspace{-6pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\coordinate (O) at (0,0);\coordinate (A) at (-3,0);\coordinate (B) at (0,-3);\coordinate (C) at (3,0);\coordinate (D) at (0,3);
+\draw[ima] (O) circle (3);\draw[aux] (A)--(C) (0,-3.6)--(0,3.6);\draw[fig] (A)--(B)--(C)--(D)--cycle;\droit{C}{O}{D}\pt{A}{left}\pt{B}{below right}\pt{C}{right}\pt{D}{above right}\pt{O}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.6cm}X@{}}
+ & \textbf{Diagonales} & \textbf{Symétries}\\
+Rectangle & même milieu, même longueur & un centre, deux axes (médiatrices des côtés)\\
+Losange & même milieu, perpendiculaires & un centre, deux axes (diagonales)\\
+Carré & même milieu, même longueur, perpendiculaires & un centre, quatre axes\\
+Trapèze & \multicolumn{2}{l@{}}{deux côtés opposés parallèles : ses bases}
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item Tout carré est un rectangle.
+\item Tout losange est un carré.
+\item Un quadrilatère dont les diagonales sont perpendiculaires est toujours un losange.
+\item Un parallélogramme qui a un angle de $90$° a quatre angles droits.
+\item Un losange a quatre axes de symétrie.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Vrai} : un carré a quatre angles droits.
+\item \textbf{Faux} : un losange peut ne pas avoir d'angle droit, par exemple avec un angle de $60$°.
+\item \textbf{Faux} : il faut aussi que ce soit un parallélogramme (diagonales de même milieu).
+\item \textbf{Vrai} : c'est un rectangle.
+\item \textbf{Faux} : il en a deux, ses diagonales. Il en a quatre seulement si c'est un carré.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{deux diamètres d'un cercle}
+$(\mathcal{C})$ est un cercle de centre $O$ et de rayon $4$ cm. $[AC]$ et $[BD]$ sont deux diamètres de ce cercle.
+\begin{enumerate}
+\item Montrer que $ABCD$ est un parallélogramme.
+\item Comparer $AC$ et $BD$. En déduire la nature de $ABCD$.
+\item Comment placer les diamètres pour que $ABCD$ soit un carré ? Justifier.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item $O$ est le milieu de tous les diamètres : c'est le milieu de $[AC]$ et de $[BD]$. Les diagonales de $ABCD$ ont le même milieu : c'est un parallélogramme.
+\item $AC=BD=2\times4=8$ cm. Un parallélogramme dont les diagonales ont la même longueur est un rectangle : $ABCD$ est un \textbf{rectangle}.
+\item Il faut que les diamètres soient \textbf{perpendiculaires} : un rectangle dont les diagonales sont perpendiculaires est un carré.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{à partir d'un triangle isocèle}
+\begin{minipage}{0.6\linewidth}
+$ABC$ est un triangle isocèle en $A$ tel que $AB=AC=4$ cm et $\widehat{BAC}=50$°. $I$ est le milieu de $[BC]$ et $D$ est le symétrique de $A$ par rapport à $I$.
+\begin{enumerate}
+\item Montrer que $ABDC$ est un parallélogramme.
+\item En déduire que $ABDC$ est un losange. Calculer son périmètre.
+\item Calculer les angles $\widehat{BDC}$ et $\widehat{ABD}$.
+\item Quelle mesure faudrait-il donner à $\widehat{BAC}$ pour que $ABDC$ soit un carré ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (A) at (0,3.625);\coordinate (B) at (-1.69,0);\coordinate (C) at (1.69,0);\coordinate (I) at (0,0);\coordinate (D) at (0,-3.625);
+\ang{B}{A}{C}{orangef}{}\draw[aux] (A)--(D);\draw[ima] (B)--(D)--(C);\draw[fig] (A)--(B)--(C)--cycle;\cod{B}{I}{/}\cod{I}{C}{/}\cod{A}{I}{//}\cod{I}{D}{//}
+\pt{A}{above}\pt{B}{left}\pt{C}{right}\pt{D}{below}\pt{I}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item $I$ est le milieu de $[BC]$ et, par symétrie, de $[AD]$. Les diagonales de $ABDC$ ont le même milieu : c'est un parallélogramme.
+\item $[AB]$ et $[AC]$ sont deux côtés consécutifs de ce parallélogramme et $AB=AC$. Donc $ABDC$ est un losange. Son périmètre est $4\times4=16$ cm.
+\item Les angles opposés sont égaux : $\widehat{BDC}=\widehat{BAC}=50$°. Les angles consécutifs sont supplémentaires : $\widehat{ABD}=180-50=130$°.
+\item Un losange qui a un angle droit est un carré : il faudrait $\widehat{BAC}=90$°.
+\end{enumerate}
+\end{correction}
+
+\end{document}
