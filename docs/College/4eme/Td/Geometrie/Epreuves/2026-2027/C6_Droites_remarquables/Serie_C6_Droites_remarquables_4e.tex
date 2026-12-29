@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 6 : Droites remarquables dans un triangle}\\[4pt]
+{\LARGE\bfseries\color{vertc} Série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+{\bfseries\color{vertc}Objectifs du chapitre et exercices correspondants}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cp{11.2cm}l@{}}\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\midrule
+1 & Restituer la propriété : les trois bissectrices d'un triangle sont concourantes & 1, 2, 3, 4, 13\\
+2 & Construire le cercle inscrit dans un triangle & 2, 4, 13\\
+3 & Restituer la propriété : les trois médianes d'un triangle sont concourantes & 1, 5, 10\\
+4 & Démontrer qu'un point est le centre de gravité d'un triangle & 6, 7, 13\\
+5 & Placer le centre de gravité d'un triangle connaissant une médiane & 5, 7, 13\\
+6 & Utiliser les droites remarquables pour démontrer que trois points sont alignés & 8, 13\\
+7 & Utiliser les droites remarquables pour démontrer qu'un point est le milieu d'un segment & 9\\
+8 & Utiliser les droites remarquables pour démontrer que trois droites sont concourantes & 10\\
+9 & Montrer qu'un triangle est isocèle à partir des propriétés de ses droites remarquables & 11, 12, 13\\
+\bottomrule\end{tabular}\end{center}
+\section{Connaître les droites remarquables}
+
+\begin{exo}[colle]{Compléter le cours}{1, 3}
+\begin{enumerate}
+\item Les trois \ldots{} d'un triangle sont concourantes en un point $I$, à égale distance des trois côtés. $I$ est le centre du cercle \ldots
+\item Les trois \ldots{} d'un triangle sont concourantes en un point $G$ appelé \ldots{} Si $[AM]$ est une médiane, alors $AG=\ldots\times AM$.
+\item Les trois médiatrices d'un triangle sont concourantes au centre du cercle \ldots
+\item Les trois hauteurs d'un triangle sont concourantes en un point appelé \ldots
+\end{enumerate}
+\end{exo}
+
+\section{Bissectrices et cercle inscrit}
+
+\begin{exo}[colle]{Construire le cercle inscrit}{1, 2}
+Construire un triangle $ABC$ tel que $AB=7$~cm, $AC=6$~cm et $BC=8$~cm. Construire son cercle inscrit. Décrire la construction.
+\end{exo}
+
+\begin{exo}{Calculer des angles}{1}
+$ABC$ est un triangle tel que $\widehat{ABC}=50^\circ$ et $\widehat{ACB}=70^\circ$. Les bissectrices de ces deux angles se coupent en $I$.
+\begin{enumerate}
+\item Calculer la mesure de l'angle $\widehat{BIC}$.
+\item Que représente la droite $(AI)$ ? En déduire la mesure de l'angle $\widehat{BAI}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Rayon du cercle inscrit}{1, 2}
+$ABC$ est un triangle rectangle en $A$ tel que $AB=6$~cm, $AC=8$~cm et $BC=10$~cm. $I$ est le centre de son cercle inscrit et $r$ est le rayon de ce cercle.
+\begin{enumerate}
+\item Calculer l'aire du triangle $ABC$.
+\item Exprimer en fonction de $r$ les aires des triangles $IAB$, $IAC$ et $IBC$.
+\item En déduire $r$, puis construire le cercle inscrit.
+\end{enumerate}
+\end{exo}
+
+\section{Médianes et centre de gravité}
+
+\begin{exo}[colle]{Placer G sur une médiane}{3, 5}
+$ABC$ est un triangle de centre de gravité $G$. $[AM]$ et $[BN]$ sont deux médianes.
+\begin{enumerate}
+\item On donne $AM=9$~cm. Calculer $AG$ et $GM$. Expliquer comment placer $G$ en ne traçant que la médiane $[AM]$.
+\item On donne $BG=5$~cm. Calculer $BN$ et $GN$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Démontrer qu'un point est le centre de gravité}{4}
+$ABCD$ est un parallélogramme de centre $O$ tel que $BD=18$~cm. $I$ est le milieu de $[BC]$. Les droites $(AI)$ et $(BD)$ se coupent en $G$.
+\begin{enumerate}
+\item Démontrer que $G$ est le centre de gravité du triangle $ABC$.
+\item Calculer $BO$, puis $BG$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Retrouver un sommet}{4, 5}
+$B$, $C$ et $G$ sont trois points non alignés. On veut construire le point $A$ tel que $G$ soit le centre de gravité du triangle $ABC$.
+\begin{enumerate}
+\item On note $M$ le milieu de $[BC]$. Pourquoi $A$ est-il sur la droite $(GM)$ ? Exprimer $GA$ en fonction de $GM$.
+\item Décrire la construction de $A$ et faire la figure.
+\end{enumerate}
+\end{exo}
+
+\section{Alignement, milieu et droites concourantes}
+
+\begin{exo}[colle]{Trois points alignés}{6}
+$ABC$ est un triangle dont les angles sont aigus. $E$ est le pied de la hauteur issue de $B$ et $F$ est le pied de la hauteur issue de $C$. Ces hauteurs se coupent en $H$. $K$ est le projeté orthogonal de $A$ sur $(BC)$. Démontrer que $A$, $H$ et $K$ sont alignés.
+\end{exo}
+
+\begin{exo}{Le milieu d'un côté}{7}
+$ABC$ est un triangle tel que $AB=10$~cm, et $G$ est son centre de gravité. La droite $(CG)$ coupe $[AB]$ en $J$ et la droite $(BG)$ coupe $[AC]$ en $L$.
+\begin{enumerate}
+\item Démontrer que $J$ est le milieu de $[AB]$. Calculer $AJ$.
+\item Démontrer que $(JL)\pa(BC)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Trois droites concourantes}{3, 8}
+$ABCD$ est un parallélogramme de centre $O$. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$. Démontrer que les droites $(AJ)$, $(CI)$ et $(BD)$ sont concourantes. Que représente leur point commun pour le triangle $ABC$ ?
+\end{exo}
+
+\section{Triangle isocèle}
+
+\begin{exo}[colle]{Reconnaître un triangle isocèle}{9}
+Dans chaque cas, démontrer que le triangle $ABC$ est isocèle et préciser les côtés de même longueur.
+\begin{enumerate}
+\item $M$ est le milieu de $[BC]$ et $(AM)\perp(BC)$.
+\item La bissectrice de l'angle $\widehat{ABC}$ est aussi la hauteur issue de $B$.
+\item La médiatrice de $[AB]$ passe par $C$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Isocèle et calcul d'angles}{9}
+$ABC$ est un triangle tel que $\widehat{ABC}=65^\circ$ et $AB=7$~cm. La bissectrice de l'angle $\widehat{BAC}$ coupe $[BC]$ en $D$, et $(AD)\perp(BC)$.
+\begin{enumerate}
+\item Démontrer que $ABC$ est isocèle. Donner la longueur $AC$.
+\item Calculer les angles $\widehat{ACB}$, $\widehat{BAC}$ et $\widehat{BAD}$.
+\end{enumerate}
+\end{exo}
+
+\section{Problème de synthèse}
+
+\begin{exo}[colle]{Où installer les équipements ?}{1, 2, 4, 5, 6, 9}
+Trois villages $A$, $B$ et $C$ sont reliés par trois routes rectilignes. On donne $AB=AC=13$~km et $BC=10$~km. $M$ est le milieu de $[BC]$ et $AM=12$~km.
+\begin{enumerate}
+\item On veut construire un poste de santé à égale distance des trois villages, et un poste d'essence à égale distance des trois routes. Comment trouver leurs emplacements $O$ et $I$ ?
+\item Quels rôles joue la droite $(AM)$ dans le triangle $ABC$ ? En déduire que $A$, $O$, $I$ et $M$ sont alignés.
+\item Une école est installée au centre de gravité $G$ du triangle. Calculer $AG$ et la distance de l'école à la route $(BC)$.
+\end{enumerate}
+\end{exo}
+
+\end{document}

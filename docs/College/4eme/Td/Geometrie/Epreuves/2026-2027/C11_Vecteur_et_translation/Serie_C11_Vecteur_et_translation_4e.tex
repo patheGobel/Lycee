@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 11 : Vecteur et translation}\\[4pt]
+{\LARGE\bfseries\color{vertc} Série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+{\bfseries\color{vertc}Objectifs du chapitre et exercices correspondants}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cp{11.2cm}l@{}}\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\midrule
+1 & Construire l'image par une translation d'un point, d'une droite, d'une demi-droite, d'un angle, d'un segment, d'un triangle, d'un cercle & 3, 4, 5, 13\\
+2 & Reconnaître une translation dans une configuration & 1, 2, 9, 13\\
+3 & Restituer les propriétés d'une translation & 7, 13\\
+4 & Utiliser les propriétés d'une translation pour justifier l'alignement de 3 points, une égalité de distances ou d'angles, le parallélisme ou la perpendicularité de droites, l'égalité de deux vecteurs & 5, 8, 9, 13\\
+5 & Utiliser l'égalité de deux vecteurs pour justifier une égalité de distances et le parallélisme de droites & 2, 11, 12, 13\\
+6 & Construire le point $B$ tel que $\ve{AB}=\ve u$, le vecteur $\ve u$ et le point $A$ étant donnés & 6\\
+7 & Utiliser l'égalité de deux vecteurs pour montrer qu'un quadrilatère est un parallélogramme & 10, 11, 12\\
+8 & Utiliser l'égalité de deux vecteurs pour justifier qu'un point est le milieu d'un segment & 6, 10, 12\\
+9 & Justifier le parallélisme de droites en utilisant l'égalité de deux vecteurs & 11, 12\\
+\bottomrule\end{tabular}\end{center}
+\section{Reconnaître une translation}
+
+\begin{exo}[colle]{Un pavage}{2}
+\begin{gauche}[.58]
+La figure est formée de quatre parallélogrammes superposables. Donner les images des points indiqués :
+\begin{enumerate}
+\item $D$, $E$ et $G$ par la translation qui transforme $A$ en $B$ ;
+\item $B$, $D$ et $E$ par la translation qui transforme $A$ en $E$ ;
+\item $F$ et $I$ par la translation qui transforme $D$ en $A$.
+\end{enumerate}
+\end{gauche}
+\begin{droite}[.39]
+\begin{tikzpicture}[scale=.95]
+\foreach\j in{0,1,2}{\draw[thick](.6*\j,1.2*\j)--+(4.4,0);\draw[thick](2.2*\j,0)--+(1.2,2.4);}
+\pg{(0,0)}{A}{below}\pg{(2.2,0)}{B}{below}\pg{(4.4,0)}{C}{below}\pg{(.6,1.2)}{D}{left}\pg{(2.8,1.2)}{E}{below right}\pg{(5,1.2)}{F}{right}\pg{(1.2,2.4)}{G}{above}\pg{(3.4,2.4)}{H}{above}\pg{(5.6,2.4)}{I}{above}
+\end{tikzpicture}
+\end{droite}
+\end{exo}
+
+\begin{exo}{Vecteurs égaux dans un parallélogramme}{2, 5}
+$ABCD$ est un parallélogramme de centre $O$.
+\begin{enumerate}
+\item Citer un vecteur égal à $\ve{AB}$, un vecteur égal à $\ve{AD}$ et un vecteur égal à $\ve{AO}$.
+\item Vrai ou faux ? \quad a) $\ve{AB}=\ve{CD}$ \qquad b) $\ve{BO}=\ve{OD}$ \qquad c) $\ve{OA}=\ve{OC}$ \qquad d) $AO=OC$
+\end{enumerate}
+\end{exo}
+
+\section{Construire des images}
+
+\begin{exo}[colle]{Segment, droite et demi-droite}{1}
+Reproduire la figure. Construire les images du segment $[AB]$, de la droite $(CD)$ et de la demi-droite $[EF)$ par la translation de vecteur $\ve u$.
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(20,8);\draw[vec](1,7)--(4,8)node[midway,above,black]{$\ve u$};
+\draw[thick](1,3)--(3,5);\draw[thick](6,.5)--(9.5,4);\draw[thick](14,4)--(18,2);
+\pg{(1,3)}{A}{below}\pg{(3,5)}{B}{above}\pg{(7,1.5)}{C}{left=2pt}\pg{(8.5,3)}{D}{left=2pt}\pg{(14,4)}{E}{below}\pg{(16,3)}{F}{below}
+\end{tikzpicture}\end{center}
+\end{exo}
+
+\begin{exo}{Triangle et cercle}{1}
+Reproduire la figure. Construire les images du triangle $ABC$ et du cercle de centre $O$ par la translation qui transforme $A$ en $O$.
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(17,8);
+\draw[thick](1,5)--(5,4)--(3,7)--cycle;\draw[thick](7,3)circle(2);
+\pg{(1,5)}{A}{left}\pg{(5,4)}{B}{above right}\pg{(3,7)}{C}{above}\pg{(7,3)}{O}{below}
+\end{tikzpicture}\end{center}
+\end{exo}
+
+\begin{exo}{Image d'un angle}{1, 4}
+$\widehat{xOy}$ est un angle de $60^\circ$ et $O'$ est un point situé à l'extérieur de cet angle.
+\begin{enumerate}
+\item Construire l'image de l'angle $\widehat{xOy}$ par la translation qui transforme $O$ en $O'$.
+\item Donner la mesure de l'angle image. Que peut-on dire des demi-droites $[Ox)$ et $[O'x')$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Construire un point à partir d'un vecteur}{6, 8}
+On donne un vecteur $\ve u$ et un point $A$.
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(14,6);\draw[vec](1,1)--(5,2)node[midway,above,black]{$\ve u$};\pg{(6,3)}{A}{above}
+\end{tikzpicture}\end{center}
+\begin{enumerate}
+\item Construire le point $B$ tel que $\ve{AB}=\ve u$, puis le point $D$ tel que $\ve{DA}=\ve u$.
+\item Que représente $A$ pour le segment $[DB]$ ? Justifier.
+\end{enumerate}
+\end{exo}
+
+\section{Propriétés de la translation}
+
+\begin{exo}[colle]{Compléter le cours}{3}
+Une translation transforme $A$ en $A'$, $B$ en $B'$ et $C$ en $C'$. Compléter.
+\begin{enumerate}
+\item Les vecteurs $\ve{AA'}$, $\ve{BB'}$ et $\ve{CC'}$ sont \ldots
+\item $A'B'=\ldots$ : une translation conserve les \ldots
+\item $\widehat{A'B'C'}=\ldots$ : une translation conserve la mesure des \ldots
+\item La droite $(AB)$ et son image $(A'B')$ sont \ldots
+\item Si $A$, $B$ et $C$ sont alignés, alors $A'$, $B'$ et $C'$ sont \ldots
+\item Si $(AB)\perp(BC)$, alors \ldots
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Utiliser les propriétés}{4}
+$ABC$ est un triangle rectangle en $B$ tel que $AB=5$~cm, $BC=12$~cm et $AC=13$~cm. Une translation transforme $A$ en $D$, $B$ en $E$ et $C$ en $F$. Justifier chaque réponse par une propriété.
+\begin{enumerate}
+\item Donner les longueurs $DE$, $EF$ et $DF$.
+\item Quelle est la mesure de l'angle $\widehat{DEF}$ ?
+\item Que peut-on dire des droites $(AC)$ et $(DF)$ ? des droites $(DE)$ et $(EF)$ ?
+\item Citer deux vecteurs égaux à $\ve{AD}$ et un vecteur égal à $\ve{BC}$.
+\item Calculer l'aire du triangle $DEF$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Démontrer un alignement}{2, 4}
+$A$, $B$ et $C$ sont trois points alignés dans cet ordre, avec $AB=2$~cm et $BC=3$~cm. $ABFE$ et $BCGF$ sont des parallélogrammes.
+\begin{enumerate}
+\item Quelles sont les images de $A$, $B$ et $C$ par la translation qui transforme $B$ en $F$ ? Justifier.
+\item Démontrer que $E$, $F$ et $G$ sont alignés. Calculer $EG$.
+\end{enumerate}
+\end{exo}
+
+\section{Utiliser l'égalité de deux vecteurs}
+
+\begin{exo}[colle]{Parallélogramme et milieu}{7, 8}
+$ABC$ est un triangle. $D$ et $E$ sont les points tels que $\ve{AD}=\ve{BC}$ et $\ve{CE}=\ve{AB}$.
+\begin{enumerate}
+\item Faire une figure. Démontrer que $ABCD$ et $ABEC$ sont des parallélogrammes.
+\item En déduire que $\ve{DC}=\ve{CE}$. Que représente $C$ pour le segment $[DE]$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Deux parallélogrammes}{5, 7, 9}
+$ABCD$ et $CDEF$ sont deux parallélogrammes, avec $A$, $B$, $E$ et $F$ non alignés.
+\begin{enumerate}
+\item Démontrer que $\ve{AB}=\ve{EF}$.
+\item En déduire que $ABFE$ est un parallélogramme.
+\item Démontrer que $(AE)\pa(BF)$. On donne $AE=6$~cm ; calculer $BF$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Vrai ou faux ?}{5, 7, 8, 9}
+Justifier chaque réponse.
+\begin{enumerate}
+\item Si $\ve{AB}=\ve{CD}$, alors $AB=CD$ et $(AB)\pa(CD)$ ou les droites sont confondues.
+\item Si $AB=CD$, alors $\ve{AB}=\ve{CD}$.
+\item Si $\ve{RS}=\ve{TU}$, avec $R$, $S$ et $T$ non alignés, alors $RSTU$ est un parallélogramme.
+\item Si $\ve{MI}=\ve{IN}$, alors $I$ est le milieu de $[MN]$.
+\end{enumerate}
+\end{exo}
+
+\section{Problème de synthèse}
+
+\begin{exo}[colle]{Déplacer une table}{1, 2, 3, 4, 5}
+Le plan d'une salle de classe est quadrillé ; un carreau représente 1~m. Une table rectangulaire $ABCD$ a pour dimensions $AB=2$~m et $BC=1$~m. On la fait glisser sans la tourner : le coin $A$ avance de 4~m vers la droite et de 3~m vers le haut, et arrive en $A'$.
+\begin{enumerate}
+\item Faire le plan. Construire l'image $A'B'C'D'$ de la table. Quelle transformation reconnaît-on ?
+\item Quelle est la nature de $A'B'C'D'$ ? Donner ses dimensions et son aire, sans mesurer.
+\item Calculer la distance $AA'$. En déduire $CC'$. Justifier.
+\item Démontrer que $ACC'A'$ est un parallélogramme.
+\end{enumerate}
+\end{exo}
+
+\end{document}

@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 2 : Distance}\\[4pt]
+{\LARGE\bfseries\color{vertc} Série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+{\bfseries\color{vertc}Objectifs du chapitre et exercices correspondants}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cp{11.2cm}l@{}}\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\midrule
+1 & Restituer les positions relatives de deux cercles & 1, 2\\
+2 & Reconnaître que deux cercles sont sécants, tangents intérieurement, tangents extérieurement, disjoints & 2, 3, 16\\
+3 & Restituer le critère d'existence d'un triangle à partir de trois nombres donnés & 4, 5, 16\\
+4 & Restituer les propriétés de la médiatrice pour effectuer un régionnement du plan & 6, 7\\
+5 & Effectuer un régionnement du plan en utilisant les propriétés de la médiatrice & 6, 7, 16\\
+6 & Restituer la définition de la distance d'un point à une droite & 8\\
+7 & Trouver la distance d'un point à une droite & 8, 9, 14\\
+8 & Résoudre un problème en utilisant la propriété de la distance d'un point à une droite & 10, 16\\
+9 & Restituer la propriété de reconnaissance de la bissectrice & 11, 12\\
+10 & Utiliser la propriété de reconnaissance de la bissectrice pour justifier une égalité de distances & 11, 12\\
+11 & Restituer les configurations d'intersection d'un cercle et d'une droite & 13\\
+12 & Démontrer qu'une droite est sécante, tangente ou disjointe à un cercle & 13, 14, 16\\
+13 & Construire une droite tangente à un cercle donné passant par un point donné extérieur au cercle & 15\\
+\bottomrule\end{tabular}\end{center}
+\section{Positions relatives de deux cercles}
+
+\begin{exo}[colle]{Compléter le cours}{1}
+$\cc Or$ et $\cc{O'}{r'}$ sont deux cercles, avec $r>r'$. Recopier et compléter le tableau.
+\begin{center}\small\tb\begin{tabular}{|l|c|c|}\hline
+\textbf{Position} & \textbf{Nombre de points communs} & \textbf{Condition}\\\hline
+Disjoints extérieurement & \ldots & $OO'>\ldots$\\\hline
+Tangents extérieurement & \ldots & $OO'=\ldots$\\\hline
+Sécants & \ldots & $\ldots<OO'<\ldots$\\\hline
+Tangents intérieurement & \ldots & $OO'=\ldots$\\\hline
+Disjoints intérieurement & \ldots & $OO'<\ldots$\\\hline
+\end{tabular}\end{center}
+\end{exo}
+
+\begin{exo}{Reconnaître la position de deux cercles}{1, 2}
+Dans chaque cas, donner la position relative des cercles $\cc Or$ et $\cc{O'}{r'}$. Justifier. Les longueurs sont en centimètres.
+\begin{center}\tb\begin{tabular}{|c|c|c|c|c|c|}\hline
+ & a) & b) & c) & d) & e)\\\hline
+$r$ & 6 & 7 & 5 & 8 & 9\\\hline
+$r'$ & 4 & 3 & 4 & 5 & 2\\\hline
+$OO'$ & 12 & 4 & 9 & 6 & 5\\\hline
+\end{tabular}\end{center}
+\end{exo}
+
+\begin{exo}{Trouver une distance ou un rayon}{2}
+$\mathcal C$ est un cercle de centre $O$ et de rayon 5~cm.
+\begin{enumerate}
+\item $\mathcal C'$ est un cercle de centre $O'$ et de rayon 3~cm. Quelle doit être la distance $OO'$ pour que les cercles soient tangents extérieurement ? tangents intérieurement ? sécants ?
+\item On suppose maintenant que $OO'=9$~cm. Quel doit être le rayon $r'$ de $\mathcal C'$ pour que les cercles soient tangents extérieurement ?
+\end{enumerate}
+\end{exo}
+
+\section{Existence d'un triangle}
+
+\begin{exo}[colle]{Le triangle existe-t-il ?}{3}
+\begin{enumerate}
+\item Compléter : trois nombres positifs sont les longueurs des côtés d'un triangle si le plus grand est \ldots{} à la somme des deux autres.
+\item Peut-on construire un triangle avec les longueurs suivantes ? Justifier.
+
+a) 7~cm ; 4~cm ; 5~cm \qquad\qquad b) 10~cm ; 6~cm ; 4~cm
+
+c) 12~cm ; 5~cm ; 6~cm \qquad\quad d) 3,5~cm ; 8~cm ; 5~cm
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Encadrer un côté}{3}
+$ABC$ est un triangle tel que $AB=7$~cm et $AC=4$~cm.
+\begin{enumerate}
+\item Entre quelles valeurs la longueur $BC$ est-elle comprise ?
+\item La longueur $BC$ est un nombre entier. Donner toutes les valeurs possibles.
+\item Pour quelles valeurs de $BC$ le triangle est-il isocèle ? Calculer alors son périmètre.
+\end{enumerate}
+\end{exo}
+
+\section{Médiatrice et régionnement du plan}
+
+\begin{exo}[colle]{De quel côté ?}{4, 5}
+$[AB]$ est un segment de 6~cm et $(\Delta)$ est sa médiatrice.
+\begin{enumerate}
+\item Compléter : si $MA=MB$, alors \ldots{} ; si $MA<MB$, alors \ldots{} ; si $MA>MB$, alors \ldots
+\item Faire une figure et placer un point $M$ tel que $MA=4$~cm et $MB=5$~cm, un point $N$ tel que $NA=NB=5$~cm et un point $P$ tel que $PA=6$~cm et $PB=3$~cm. Où se trouve chacun de ces points par rapport à $(\Delta)$ ? Justifier.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Trois forages}{4, 5}
+Trois forages sont situés en $A$, $B$ et $C$, trois points non alignés. Chaque habitant va au forage le plus proche.
+\begin{enumerate}
+\item Placer $A$, $B$ et $C$ tels que $AB=6$~cm, $AC=5,5$~cm et $BC=6,5$~cm. Tracer les médiatrices de $[AB]$ et de $[AC]$.
+\item Colorier la zone des habitants qui vont au forage $A$. Justifier.
+\item Où habite une personne située à égale distance des trois forages ?
+\end{enumerate}
+\end{exo}
+
+\section{Distance d'un point à une droite}
+
+\begin{exo}[colle]{Définition et lecture}{6, 7}
+\begin{enumerate}
+\item Compléter : la distance d'un point $A$ à une droite $(d)$ est la longueur $AH$, où $H$ est \ldots
+\item $ABCD$ est un rectangle tel que $AB=8$~cm et $BC=5$~cm. Donner la distance de $D$ à $(AB)$, celle de $B$ à $(AD)$ et celle de $A$ à $(AB)$. Justifier.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Avec une aire}{7}
+$ABC$ est un triangle d'aire 24~cm$^2$, tel que $BC=8$~cm et $AC=7,5$~cm.
+\begin{enumerate}
+\item Calculer la distance de $A$ à la droite $(BC)$.
+\item Calculer la distance de $B$ à la droite $(AC)$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Raccorder une maison}{8}
+Une canalisation d'eau est représentée par une droite $(d)$. Une maison $M$ est située à 120~m de $(d)$. Le branchement coûte 2\,500~F le mètre.
+\begin{enumerate}
+\item Où faut-il raccorder la maison pour que le branchement soit le moins cher possible ? Justifier et calculer son prix.
+\item Un voisin dit : \og J'ai raccordé la maison avec 115~m de tuyau.\fg{} Est-ce possible ?
+\end{enumerate}
+\end{exo}
+
+\section{Bissectrice}
+
+\begin{exo}[colle]{Reconnaître la bissectrice}{9, 10}
+\begin{enumerate}
+\item Compléter : un point intérieur à un angle appartient à la bissectrice de cet angle si \ldots{} et réciproquement.
+\item $\widehat{xOy}$ est un angle de $70^\circ$. $M$ est un point de sa bissectrice ; $H$ et $K$ sont ses projetés orthogonaux sur $[Ox)$ et $[Oy)$. On donne $MH=4$~cm. Calculer $MK$. Justifier.
+\item $N$ est un point intérieur à l'angle $\widehat{xOy}$, à 3~cm de $(Ox)$ et à 3~cm de $(Oy)$. Calculer la mesure de l'angle $\widehat{xON}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Deux bissectrices dans un triangle}{9, 10}
+$ABC$ est un triangle. Les bissectrices des angles $\widehat{ABC}$ et $\widehat{ACB}$ se coupent en $I$. $D$, $E$ et $F$ sont les projetés orthogonaux de $I$ sur $(BC)$, $(AC)$ et $(AB)$.
+\begin{enumerate}
+\item Démontrer que $ID=IF$, puis que $ID=IE$.
+\item En déduire que $I$ appartient à la bissectrice de l'angle $\widehat{BAC}$.
+\end{enumerate}
+\end{exo}
+
+\section{Droite et cercle}
+
+\begin{exo}[colle]{Droite et cercle : le cours}{11, 12}
+Un cercle a pour centre $O$ et pour rayon $r$. $d$ est la distance de $O$ à une droite $(D)$. Recopier et compléter le tableau.
+\begin{center}\tb\begin{tabular}{|c|c|c|c|c|}\hline
+$r$ (cm) & $d$ (cm) & Comparaison & Points communs & Position de $(D)$\\\hline
+5 & 7 & \ldots & \ldots & \ldots\\\hline
+4 & 4 & \ldots & \ldots & \ldots\\\hline
+6 & 2,5 & \ldots & \ldots & \ldots\\\hline
+\end{tabular}\end{center}
+\end{exo}
+
+\begin{exo}{Démontrer la position d'une droite}{7, 12}
+$ABC$ est un triangle dont la hauteur $[AH]$ mesure 4~cm.
+\begin{enumerate}
+\item Donner la position de la droite $(BC)$ et du cercle de centre $A$ et de rayon : a) 3~cm ; \ b) 4~cm ; \ c) 5~cm.
+\item $EFG$ est un triangle rectangle en $E$. Démontrer que la droite $(EF)$ est tangente au cercle de centre $G$ passant par $E$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Construire des tangentes}{13}
+\begin{enumerate}
+\item Tracer un cercle de centre $O$ et de rayon 2,5~cm, puis placer un point $M$ tel que $OM=6$~cm.
+\item Construire les deux tangentes au cercle passant par $M$. Décrire la construction. On note $T$ et $T'$ les points de contact.
+\item Quelle est la nature du triangle $OTM$ ?
+\end{enumerate}
+\end{exo}
+
+\section{Problème de synthèse}
+
+\begin{exo}[colle]{Deux émetteurs radio}{2, 3, 5, 8, 12}
+Deux émetteurs $A$ et $B$ sont distants de 10~km. La portée de $A$ est 7~km et celle de $B$ est 5~km. Une route rectiligne $(d)$ passe à 6~km de $A$ et à 5~km de $B$.
+\begin{enumerate}
+\item Existe-t-il des lieux qui captent les deux émetteurs ? Justifier.
+\item Un village $V$ est à 8~km de $A$ et à 3~km de $B$. Vérifier que le triangle $ABV$ existe. Quel émetteur le village capte-t-il ? De quel côté de la médiatrice de $[AB]$ se trouve-t-il ?
+\item Donner la position de la route par rapport au cercle limite de chaque émetteur. Combien de points de la route captent $B$ ?
+\end{enumerate}
+\end{exo}
+
+\end{document}

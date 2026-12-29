@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 13 : Projection orthogonale dans le plan}\\[4pt]
+{\LARGE\bfseries\color{vertc} Série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+{\bfseries\color{vertc}Objectifs du chapitre et exercices correspondants}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cp{11.2cm}l@{}}\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\midrule
+1 & Construire l'image par une projection orthogonale d'un point & 1, 2, 13\\
+2 & Construire l'image par une projection orthogonale d'un segment & 3, 4\\
+3 & Utiliser la propriété de conservation du milieu de la projection orthogonale dans la résolution de problèmes & 5, 6, 13\\
+4 & Déterminer les coordonnées du milieu d'un segment connaissant celles de ses extrémités dans un repère orthonormal & 7, 8, 12, 13\\
+5 & Utiliser dans un repère orthonormal la formule $AB^2=(x_B-x_A)^2+(y_B-y_A)^2$ pour calculer des carrés de longueurs et des longueurs & 9, 10, 12, 13\\
+6 & Utiliser dans un repère orthonormal la formule $AB^2=(x_B-x_A)^2+(y_B-y_A)^2$ pour démontrer qu'un triangle est rectangle & 11, 13\\
+\bottomrule\end{tabular}\end{center}
+\section{Projeté d'un point, image d'un segment}
+
+\begin{exo}[colle]{Construire des projetés}{1}
+Reproduire la figure. Construire les projetés orthogonaux $A'$, $B'$, $C'$ et $E'$ des points $A$, $B$, $C$ et $E$ sur la droite $(D)$.
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(16,7);\draw[thick](0,1)--(16,5)node[right]{$(D)$};
+\pg{(3,6)}{A}{above}\pg{(0,1)}{C}{left}\pg{(7,7)}{E}{above}\pg{(13,0)}{B}{right}
+\end{tikzpicture}\end{center}
+\end{exo}
+
+\begin{exo}{Reconnaître des projetés}{1}
+$ABC$ est un triangle rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$. $E$ est le projeté orthogonal de $H$ sur $(AB)$ et $F$ est celui de $H$ sur $(AC)$.
+\begin{enumerate}
+\item Donner le projeté orthogonal de $C$ sur $(AB)$, celui de $B$ sur $(AC)$ et celui de $A$ sur $(BC)$.
+\item Quelle est la nature du quadrilatère $AEHF$ ? En déduire que $EF=AH$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Images de segments}{2}
+Un carreau représente 1~cm. Construire l'image de chaque segment par la projection orthogonale sur $(D)$. Donner la longueur de chaque image et la comparer à celle du segment.
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw[grisc!35](0,0)grid(18,7);\draw[thick](0,1)--(18,1)node[right]{$(D)$};
+\draw[very thick](1,3)--(4,7)(6,5)--(10,5)(12,2)--(12,6)(14,1)--(17,5);
+\pg{(1,3)}{A}{left}\pg{(4,7)}{B}{right}\pg{(6,5)}{E}{above}\pg{(10,5)}{F}{above}\pg{(12,2)}{G}{right}\pg{(12,6)}{K}{right}\pg{(14,1)}{M}{below}\pg{(17,5)}{N}{right}
+\end{tikzpicture}\end{center}
+\end{exo}
+
+\begin{exo}{Calculer une longueur}{2}
+$A$ et $B$ sont deux points situés du même côté d'une droite $(D)$. $A'$ et $B'$ sont leurs projetés orthogonaux sur $(D)$. On donne $AA'=1$~cm, $BB'=7$~cm et $A'B'=8$~cm. Calculer $AB$.
+\end{exo}
+
+\section{Conservation du milieu}
+
+\begin{exo}[colle]{Dans un trapèze rectangle}{3}
+$ABCD$ est un quadrilatère dont les angles en $A$ et en $D$ sont droits, avec $AD=9$~cm. $I$ est le milieu de $[BC]$. La perpendiculaire à $(AD)$ passant par $I$ coupe $(AD)$ en $J$.
+\begin{enumerate}
+\item Donner les projetés orthogonaux de $B$, de $C$ et de $I$ sur $(AD)$.
+\item Démontrer que $J$ est le milieu de $[AD]$. Calculer $AJ$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Projeter un parallélogramme}{3}
+$ABCD$ est un parallélogramme de centre $O$. $A'$, $B'$, $C'$, $D'$ et $O'$ sont les projetés orthogonaux de $A$, $B$, $C$, $D$ et $O$ sur une droite $(L)$, tous distincts. On donne $A'C'=10$~cm et $O'B'=3$~cm.
+\begin{enumerate}
+\item Démontrer que $O'$ est le milieu de $[A'C']$ et de $[B'D']$.
+\item Calculer $A'O'$ et $B'D'$.
+\end{enumerate}
+\end{exo}
+
+\section{Coordonnées du milieu}
+
+\begin{exo}[colle]{Calculer les coordonnées d'un milieu}{4}
+Calculer les coordonnées du milieu de chaque segment.
+
+a) $[AB]$ avec $A\co35$ et $B\co7{-1}$ \qquad b) $[CD]$ avec $C\co{-4}{-2}$ et $D\co16$ \qquad c) $[EF]$ avec $E\co0{-3}$ et $F\co{-6}3$
+\end{exo}
+
+\begin{exo}{Trouver un point}{4}
+\begin{enumerate}
+\item $K\co1{-2}$ est le milieu de $[AB]$ et $A\co43$. Calculer les coordonnées de $B$.
+\item On donne $E\co{-2}1$, $F\co32$ et $G\co4{-2}$. Calculer les coordonnées du point $H$ tel que $EFGH$ soit un parallélogramme.
+\end{enumerate}
+\end{exo}
+
+\section{Distances dans un repère orthonormal}
+
+\begin{exo}[colle]{Carrés de longueurs et longueurs}{5}
+\begin{enumerate}
+\item $A\co{-3}1$ et $B\co57$. Calculer $AB^2$, puis $AB$.
+\item $C\co2{-1}$ et $D\co{-6}{14}$. Calculer $CD^2$, puis $CD$.
+\item $E\co{-2}4$ et $F\co1{-1}$. Calculer $EF^2$. Encadrer $EF$ par deux entiers consécutifs.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Points d'un cercle}{5}
+Dans un repère orthonormal, $\mathcal C$ est le cercle de centre $I\co12$ et de rayon 5.
+\begin{enumerate}
+\item Les points $A\co46$, $B\co{-4}2$ et $C\co5{-2}$ appartiennent-ils à $\mathcal C$ ?
+\item $D$ est le point tel que $[AD]$ est un diamètre de $\mathcal C$. Calculer les coordonnées de $D$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Triangle rectangle ou non ?}{6}
+Dans un repère orthonormal, on donne deux triangles.
+\begin{enumerate}
+\item $A\co{-2}{-1}$, $B\co21$ et $C\co{-1}7$. Démontrer que $ABC$ est rectangle. En quel point ?
+\item $E\co00$, $F\co51$ et $G\co24$. Le triangle $EFG$ est-il rectangle ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Nature et aire d'un triangle}{4, 5}
+Dans un repère orthonormal d'unité 1~cm, on donne $A\co15$, $B\co{-2}1$ et $C\co41$.
+\begin{enumerate}
+\item Placer les points. Démontrer que $ABC$ est isocèle en $A$.
+\item Calculer les coordonnées du milieu $H$ de $[BC]$, puis la longueur $AH$.
+\item Calculer l'aire du triangle $ABC$.
+\end{enumerate}
+\end{exo}
+
+\section{Problème de synthèse}
+
+\begin{exo}[colle]{L'école, le puits et le marché}{1, 3, 4, 5, 6}
+Sur un plan muni d'un repère orthonormal où l'unité représente 100~m, une route est représentée par l'axe des abscisses. On place une école $E\co{-3}2$, un puits $P\co58$ et un marché $M\co0{-2}$.
+\begin{enumerate}
+\item Donner les projetés orthogonaux $E'$ et $P'$ de $E$ et de $P$ sur la route. À quelle distance de la route se trouvent l'école et le puits ?
+\item On installe une fontaine $F$ au milieu de $[EP]$. Calculer ses coordonnées. Que peut-on dire de son projeté orthogonal $F'$ sur la route ? Justifier.
+\item Calculer les distances réelles $EP$ et $EM$.
+\item Démontrer que le triangle $EPM$ est rectangle. Calculer son aire réelle.
+\end{enumerate}
+\end{exo}
+
+\end{document}

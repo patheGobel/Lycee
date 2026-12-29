@@ -1,0 +1,225 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,parbox=false,
+  before upper={\setlength{\parskip}{4pt}},left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=9pt,after skip=9pt,fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{exo}
+% \begin{exo}{titre}{objectifs}
+\newtcolorbox{exo}[3][]{base,unbreakable,#1,colback=orangec!6,colframe=orangec,coltitle=orangec,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2\hfill{\normalfont\footnotesize\color{grisc}Objectif(s) #3}}}
+\newtcolorbox{corr}[2][]{base,unbreakable,#1,colback=white,colframe=vertc,coltitle=vertc,lines before break=4,
+  title={\refstepcounter{exo}Exercice \theexo{} : #2}}
+\tcbset{colle/.style={before={\par\nobreak\vspace{4pt}\nobreak}}}
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.35}}
+
+\usetikzlibrary{calc}
+\definecolor{rougec}{RGB}{200,30,30}
+\tikzset{im/.style={vertc,very thick},vec/.style={->,>=stealth,very thick,orangec},proj/.style={orangec,dashed,thick},rot/.style={->,>=stealth,orangec,thick,dashed},cach/.style={dashed,thick}}
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+\providecommand{\cc}[2]{\mathcal C(#1\,;#2)}
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\newcommand{\pa}{/\!/}
+\newcommand{\ve}[1]{\overrightarrow{#1}}
+\newcommand{\arcc}[1]{\overset{\displaystyle\frown}{#1}}
+\newcommand{\co}[2]{\left(#1\,;#2\right)}
+\newcommand{\repere}[4]{\draw[grisc!30](#1,#2)grid(#3,#4);\draw[->,>=stealth,thick](#1,0)--(#3+.5,0)node[below]{$x$};\draw[->,>=stealth,thick](0,#2)--(0,#4+.5)node[left]{$y$};\node[below left]at(0,0){\small$O$};\node[below]at(1,0){\small$1$};\node[left]at(0,1){\small$1$};}
+\newcommand{\pave}[3]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(D)at(.5*#2,.38*#2);\coordinate(C)at($(B)+(D)$);
+\foreach\p/\q in{A/E,B/F,C/G,D/H}{\coordinate(\q)at($(\p)+(0,#3)$);}
+\draw[thick](A)--(B)--(C)--(G)--(H)--(E)--cycle(E)--(F)--(G)(B)--(F);\draw[cach](A)--(D)--(C)(D)--(H);}
+\newcommand{\pavl}{\pg{(A)}{A}{below left}\pg{(B)}{B}{below}\pg{(C)}{C}{right}\pg{(D)}{D}{above left}\pg{(E)}{E}{left}\pg{(F)}{F}{below right}\pg{(G)}{G}{above right}\pg{(H)}{H}{above left}}
+\newenvironment{gauche}[1][.6]{\noindent\begin{minipage}{#1\linewidth}\setlength{\parskip}{5pt}}{\end{minipage}\hfill}
+\newenvironment{droite}[1][.37]{\begin{minipage}{#1\linewidth}\centering}{\end{minipage}\par}
+
+\begin{document}
+\newcommand{\dre}[3]{\coordinate(dp)at($(#1)!.24cm!(#2)$);\coordinate(dq)at($(#1)!.24cm!(#3)$);\draw[orangec,thick](dp)--($(dp)+(dq)-(#1)$)--(dq);}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 8 : Triangle rectangle}\\[4pt]
+{\LARGE\bfseries\color{vertc} Série d'exercices}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+{\bfseries\color{vertc}Objectifs du chapitre et exercices correspondants}
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cp{11.2cm}l@{}}\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Objectif} & \textbf{Exercices}\\\midrule
+1 & Restituer le théorème de Pythagore & 1, 2, 14\\
+2 & Utiliser le théorème de Pythagore pour des calculs de longueurs ou d'aires & 3, 4, 5, 6, 7, 8, 10, 12, 13, 14\\
+3 & Restituer la relation $AB\times AC=AH\times BC$ & 9, 14\\
+4 & Utiliser la relation $AB\times AC=AH\times BC$ pour des calculs de longueurs ou d'aires & 10, 11, 12, 13, 14\\
+\bottomrule\end{tabular}\end{center}
+\section{Théorème de Pythagore : le cours}
+
+\begin{exo}[colle]{Écrire l'égalité de Pythagore}{1}
+\begin{enumerate}
+\item Compléter : si un triangle est rectangle, alors le carré de \ldots{} est égal à \ldots
+\item Pour chaque triangle, nommer l'hypoténuse et écrire l'égalité de Pythagore :
+
+a) $EFG$ rectangle en $F$ ; \qquad b) $MNP$ rectangle en $P$ ; \qquad c) $RST$ rectangle en $R$.
+\item $UVW$ est un triangle dont on ne sait rien de plus. Peut-on écrire $UV^2=UW^2+WV^2$ ?
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Retrouver la formule sur une figure}{1}
+\begin{gauche}[.62]
+On utilise la figure ci-contre, où $(AH)\perp(BC)$ et $ABC$ est rectangle en $A$.
+\begin{enumerate}
+\item Citer les trois triangles rectangles de la figure et leur hypoténuse.
+\item Écrire l'égalité de Pythagore dans chacun d'eux.
+\end{enumerate}
+\end{gauche}
+\begin{droite}[.35]
+\begin{tikzpicture}[scale=.9]
+\coordinate(B)at(0,0);\coordinate(C)at(5,0);\coordinate(H)at(1.8,0);\coordinate(A)at(1.8,2.4);\draw[thick](A)--(B)--(C)--cycle;\draw[im](A)--(H);\dr{(H)}{0}\dr{(A)}{-126.87}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(H)}{H}{below}
+\end{tikzpicture}
+\end{droite}
+\end{exo}
+
+\section{Calculer des longueurs}
+
+\begin{exo}[colle]{Calculer l'hypoténuse}{2}
+$ABC$ est un triangle rectangle en $A$. Calculer $BC$ dans chaque cas (en cm).
+
+a) $AB=9$ et $AC=12$ \qquad b) $AB=1,5$ et $AC=2$ \qquad c) $AB=2$ et $AC=3$ (encadrer $BC$ par deux entiers consécutifs)
+\end{exo}
+
+\begin{exo}{Calculer un côté de l'angle droit}{2}
+$ABC$ est un triangle rectangle en $A$. Calculer la longueur manquante (en cm).
+
+a) $BC=17$ et $AB=8$ \qquad b) $BC=25$ et $AC=24$ \qquad c) $BC=10$ et $AB=6$
+\end{exo}
+
+\begin{exo}{L'échelle qui glisse}{2}
+Une échelle de 6,5~m est appuyée contre un mur vertical. Son pied est à 2,5~m du mur.
+\begin{enumerate}
+\item À quelle hauteur l'échelle touche-t-elle le mur ?
+\item Le pied glisse : il est maintenant à 3,9~m du mur. De combien le haut de l'échelle est-il descendu ? \ (On donne $5,2^2=27,04$.)
+\end{enumerate}
+\end{exo}
+
+\section{Calculer des aires}
+
+\begin{exo}[colle]{Un triangle isocèle}{2}
+$ABC$ est un triangle isocèle en $A$ tel que $AB=AC=10$~cm et $BC=12$~cm. $H$ est le pied de la hauteur issue de $A$.
+\begin{enumerate}
+\item Justifier que $BH=6$~cm, puis calculer $AH$.
+\item Calculer l'aire du triangle $ABC$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Rectangle et losange}{2}
+\begin{enumerate}
+\item $ABCD$ est un rectangle tel que $AB=16$~cm et $AC=20$~cm. Calculer $BC$, puis l'aire du rectangle.
+\item $EFGH$ est un losange de centre $O$ tel que $EG=24$~cm et $FH=10$~cm. Calculer la longueur d'un côté, puis le périmètre et l'aire du losange.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Hauteur d'un triangle équilatéral}{2}
+$ABC$ est un triangle équilatéral de côté 6~cm et $H$ est le milieu de $[BC]$.
+\begin{enumerate}
+\item Calculer $AH^2$. Encadrer $AH$ par deux entiers consécutifs.
+\item On prend $AH\approx5,2$~cm. Donner une valeur approchée de l'aire du triangle.
+\end{enumerate}
+\end{exo}
+
+\section{La relation $AB\times AC=AH\times BC$}
+
+\begin{exo}[colle]{Retrouver la relation}{3}
+$ABC$ est un triangle rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$.
+\begin{enumerate}
+\item Écrire l'aire du triangle $ABC$ de deux façons différentes.
+\item En déduire la relation entre $AB$, $AC$, $AH$ et $BC$.
+\item $MNP$ est rectangle en $N$ et $K$ est le pied de la hauteur issue de $N$. Écrire la relation correspondante.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Calculer une hauteur}{2, 4}
+$ABC$ est un triangle rectangle en $A$ tel que $AB=15$~cm et $AC=20$~cm. $H$ est le pied de la hauteur issue de $A$.
+\begin{enumerate}
+\item Calculer $BC$, puis $AH$.
+\item Calculer $BH$, puis $HC$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Trouver un côté avec la relation}{4}
+$ABC$ est un triangle rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$. On donne $BC=10$~cm, $AB=6$~cm et $AH=4,8$~cm.
+\begin{enumerate}
+\item Calculer $AC$ à l'aide de la relation $AB\times AC=AH\times BC$.
+\item Calculer l'aire du triangle $ABC$. Contrôler $AC$ avec le théorème de Pythagore.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{Distance à une diagonale}{2, 4}
+$ABCD$ est un rectangle tel que $AB=8$~cm et $BC=6$~cm. Calculer la distance du point $B$ à la droite $(AC)$.
+\end{exo}
+
+\begin{exo}{Tangente à un cercle}{2, 4}
+$\mathcal C$ est un cercle de centre $O$ et de rayon 5~cm. $M$ est un point tel que $OM=13$~cm. Une tangente au cercle passant par $M$ touche le cercle en $T$.
+\begin{enumerate}
+\item Quelle est la nature du triangle $OTM$ ? Calculer $MT$.
+\item Calculer l'aire du triangle $OTM$.
+\item Calculer la distance de $T$ à la droite $(OM)$, au dixième près.
+\end{enumerate}
+\end{exo}
+
+\section{Problème de synthèse}
+
+\begin{exo}[colle]{La parcelle triangulaire}{1, 2, 3, 4}
+Une parcelle a la forme d'un triangle $ABC$ rectangle en $A$, avec $AB=60$~m et $AC=80$~m. Un canal d'irrigation $[AH]$ part de $A$ et rejoint le côté $[BC]$ par le chemin le plus court.
+\begin{enumerate}
+\item Calculer $BC$, puis le prix de la clôture de toute la parcelle à 1\,500~F le mètre.
+\item Calculer l'aire de la parcelle.
+\item Calculer la longueur du canal, puis son prix à 3\,000~F le mètre.
+\item Le canal partage la parcelle en deux. Calculer $BH$, puis l'aire de la partie $ABH$.
+\end{enumerate}
+\end{exo}
+
+\end{document}
