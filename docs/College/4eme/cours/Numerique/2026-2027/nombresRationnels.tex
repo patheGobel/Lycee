@@ -1,0 +1,1007 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+% \reserve{h} : saut de page s'il reste moins de h sur la page
+\newcommand{\reserve}[1]{\par\vskip 0pt plus #1\penalty-250\vskip 0pt plus -#1\relax}
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 1}\\[4pt]
+{\Huge\bfseries\color{vertc} Nombres rationnels}\\[6pt]
+{\classe{} \quad Durée : 15 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Nombres décimaux relatifs ; fractions (simplification, réduction au même dénominateur, opérations) ; PGCD et PPCM ; puissances d'un entier.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Notion de nombre rationnel & 1 et 16 & 2 h\\
+II. Égalité de deux nombres rationnels & 11 & 1 h\\
+III. Opposé, addition et soustraction & 2, 3, 4 et 6 & 2 h 30\\
+IV. Multiplication, inverse et quotient & 5, 7 et 8 & 2 h 30\\
+V. Puissance entière d'un nombre rationnel & 9 & 2 h\\
+VI. Valeur absolue d'un nombre rationnel & 10 & 1 h\\
+VII. Égalités, inégalités et opérations & 12, 13, 14 et 15 & 2 h\\
+VIII. Valeur exacte et approximations décimales & 16 et 17 & 1 h\\
+IX. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{15 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\reserve{6.5cm}
+\section{Notion de nombre rationnel}
+
+\begin{activite}{des partages équitables}
+On partage équitablement :
+\begin{itemize}[label=--]
+\item 15 kg de riz entre 5 familles ;
+\item 7 kg d'arachide entre 4 familles ;
+\item 7 kg de mil entre 3 familles.
+\end{itemize}
+\begin{enumerate}
+\item Écrire, sous forme de fraction, la part d'une famille dans chaque cas.
+\item Effectuer chaque division. Quelles parts sont des nombres entiers ? des nombres décimaux ?
+\item Que remarque-t-on pour la part de mil ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Les parts, en kg, sont : riz $\f{15}{5}$ ; arachide $\f{7}{4}$ ; mil $\f{7}{3}$.
+\item $\f{15}{5}=3$ est un entier (donc aussi un décimal) ; $\f74=1,75$ est un décimal non entier.
+\item $7\div 3=2,333\ldots$ : la division ne s'arrête jamais. $\f73$ n'est ni un entier ni un décimal. Pourtant c'est bien un nombre : on dit que c'est un \textbf{nombre rationnel}.
+\end{enumerate}
+\end{correction}
+
+\reserve{4.5cm}
+\subsection{Définition}
+\begin{definition}
+On appelle \textbf{nombre rationnel} tout nombre qui peut s'écrire sous la forme $\f ab$, où $a$ et $b$ sont des entiers relatifs et $b\neq 0$.
+
+L'ensemble des nombres rationnels se note $\Q$.
+\end{definition}
+
+\exemples
+\begin{itemize}[label=--]
+\item $\f 73$ ; $\f{-4}{9}$ ; $\f{5}{-8}$ sont des nombres rationnels.
+\item $-6$ est un nombre rationnel, car $-6=\f{-6}{1}$.
+\item $2,37$ est un nombre rationnel, car $2,37=\f{237}{100}$.
+\item $0$ est un nombre rationnel, car $0=\f 01$.
+\end{itemize}
+
+\remarque Tout entier naturel est un entier relatif, tout entier relatif est un décimal et tout décimal est un rationnel :
+\[\N\subset\Z\subset\D\subset\Q.\]
+
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+\draw[vertc,thick,fill=vertc!5] (0,0) rectangle (13,3.7);
+\draw[orangec,thick,fill=orangec!6] (.3,.25) rectangle (9.9,3.3);
+\draw[vertc,thick,fill=vertc!8] (.6,.5) rectangle (6.6,2.9);
+\draw[orangec,thick,fill=orangec!12] (.9,.75) rectangle (3.5,2.5);
+\node at (1.25,2.2){$\N$};\node at (4,2.6){$\Z$};\node at (7,3){$\D$};\node at (10.4,3.35){$\Q$};
+\node at (2.2,1.3){$0\;;\;3\;;\;25$};
+\node at (5,1.4){$-1\;;\;-6$};
+\node at (8.3,1.6){$1,75\;;\;-0,4$};
+\node at (11.5,1.7){$\dfrac73\;;\;-\dfrac49$};
+\end{tikzpicture}
+\end{center}
+
+\remarque Il existe des nombres qui ne sont pas rationnels : c'est le cas de $\pi$.
+
+\reserve{4.5cm}
+\subsection{Signe d'un nombre rationnel}
+\begin{propriete}
+Soient $a$ et $b$ deux entiers relatifs, $b\neq0$.
+\begin{itemize}[label=--]
+\item Si $a$ et $b$ sont de même signe, alors $\f ab$ est positif.
+\item Si $a$ et $b$ sont de signes contraires, alors $\f ab$ est négatif.
+\end{itemize}
+\[\f{-a}{-b}=\f ab\qquad\text{et}\qquad \f{-a}{b}=\f{a}{-b}=-\f ab .\]
+\end{propriete}
+\exemples $\f{-5}{-7}=\f57$ \quad et \quad $\f{3}{-4}=\f{-3}{4}=-\f34$.
+
+\reserve{4.5cm}
+\subsection{Écriture irréductible}
+\begin{propriete}
+On ne change pas un nombre rationnel en multipliant ou en divisant son numérateur et son dénominateur par un même entier non nul :
+\[\f{a\times k}{b\times k}=\f ab\qquad(b\neq0,\ k\neq0).\]
+\end{propriete}
+\begin{definition}
+Une fraction est \textbf{irréductible} lorsque le PGCD de son numérateur et de son dénominateur est égal à 1.
+\end{definition}
+\begin{methode}{rendre une fraction irréductible}
+\begin{enumerate}
+\item On détermine le signe du nombre rationnel.
+\item On divise le numérateur et le dénominateur par leur PGCD.
+\end{enumerate}
+\textbf{Exemple.} Pour $\f{84}{-60}$ : le nombre est négatif et $\mathrm{PGCD}(84\,;60)=12$.
+\[\begin{aligned}
+\f{84}{-60}&=-\f{84}{60}\\
+&=-\f{84\div12}{60\div12}\\
+&=-\f75
+\end{aligned}\]
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Recopier et compléter par $\in$ ou $\notin$ :
+
+$5\ldots\Q$ ; \quad $-3,2\ldots\Q$ ; \quad $-3,2\ldots\Z$ ; \quad $\f{12}{4}\ldots\N$ ; \quad $\f{-4}{9}\ldots\D$ ; \quad $\f{-4}{9}\ldots\Q$ ; \quad $\pi\ldots\Q$.
+\item Écrire sous forme de fraction irréductible : $\f{-18}{24}$ ; \quad $\f{-56}{-42}$ ; \quad $2,25$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $5\in\Q$ ; \quad $-3,2\in\Q$ car $-3,2=\f{-32}{10}$ ; \quad $-3,2\notin\Z$ ; \quad $\f{12}{4}\in\N$ car $\f{12}4=3$ ;
+
+$\f{-4}{9}\notin\D$ car $4\div9=0,444\ldots$ ne s'arrête pas ; \quad $\f{-4}{9}\in\Q$ ; \quad $\pi\notin\Q$.
+\item
+$\begin{aligned}[t]
+\f{-18}{24}&=-\f{18\div6}{24\div6}\\
+&=-\f34
+\end{aligned}$
+\hfill
+$\begin{aligned}[t]
+\f{-56}{-42}&=\f{56\div14}{42\div14}\\
+&=\f43
+\end{aligned}$
+\hfill
+$\begin{aligned}[t]
+2,25&=\f{225}{100}\\
+&=\f{225\div25}{100\div25}\\
+&=\f94
+\end{aligned}$\hfill\mbox{}
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\reserve{6.5cm}
+\section{Égalité de deux nombres rationnels}
+
+\begin{activite}{les produits en croix}
+\begin{enumerate}
+\item Simplifier $\f{10}{15}$ et $\f{14}{21}$. Que peut-on dire de ces deux nombres ?
+\item Calculer $10\times21$ et $15\times14$. Que constate-t-on ?
+\item Reprendre les questions 1 et 2 avec $\f{4}{6}$ et $\f{9}{12}$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $\f{10}{15}=\f23$ et $\f{14}{21}=\f23$. Ces deux nombres sont égaux.
+\item $10\times21=210$ et $15\times14=210$. Les produits sont égaux.
+\item $\f46=\f23$ et $\f9{12}=\f34$ : les nombres sont différents. $4\times12=48$ et $6\times9=54$ : les produits sont différents.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété (condition d'égalité)]
+Soient $a$, $b$, $c$, $d$ des entiers relatifs, avec $b\neq0$ et $d\neq0$.
+\[\f ab=\f cd\quad\text{équivaut à}\quad a\times d=b\times c.\]
+\end{propriete}
+\textbf{Justification.} On réduit au même dénominateur : $\f ab=\f{a\times d}{b\times d}$ et $\f cd=\f{b\times c}{b\times d}$. Ces deux fractions de même dénominateur sont égales exactement lorsque leurs numérateurs sont égaux, c'est-à-dire lorsque $ad=bc$.
+
+\begin{application}
+\begin{enumerate}
+\item Les nombres suivants sont-ils égaux ?\quad a) $\f{6}{-15}$ et $\f{-14}{35}$ \qquad b) $\f79$ et $\f{11}{14}$
+\item Déterminer le nombre rationnel $x$ tel que $\f{x}{12}=\f{-5}{8}$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item a) $6\times35=210$ et $(-15)\times(-14)=210$. Les produits sont égaux, donc $\f{6}{-15}=\f{-14}{35}$.
+
+b) $7\times14=98$ et $9\times11=99$. Les produits sont différents, donc $\f79\neq\f{11}{14}$.
+\item On utilise les produits en croix :
+\[\begin{aligned}
+\f{x}{12}=\f{-5}{8}&\Leftrightarrow 8\times x=12\times(-5)\\
+&\Leftrightarrow 8x=-60\\
+&\Leftrightarrow x=\f{-60}{8}\\
+&\Leftrightarrow x=-\f{15}{2}
+\end{aligned}\]
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\reserve{7cm}
+\section{Opposé, addition et soustraction}
+\subsection{Opposé d'un nombre rationnel}
+
+\begin{activite}{des points symétriques}
+\begin{enumerate}
+\item Sur une droite graduée d'origine $O$, placer les points $A$ et $B$ d'abscisses $\f34$ et $-\f34$.
+\item Que représente $O$ pour le segment $[AB]$ ?
+\item Calculer $\f34+\left(-\f34\right)$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\draw[->,thick](-5.5,0)--(5.7,0);
+\foreach \x in {-5,...,5}\draw(\x,.08)--(\x,-.08);
+\foreach \x/\l in {-4/-1,0/0,4/1}{\draw[thick](\x,.15)--(\x,-.15);\node[below] at(\x,-.15){$\l$};}
+\fill[orangec](3,0)circle(2.2pt)node[above=3pt]{$A$}node[below=5pt]{$\frac34$};
+\fill[vertc](-3,0)circle(2.2pt)node[above=3pt]{$B$}node[below=5pt]{$-\frac34$};
+\node[above=3pt] at(0,0){$O$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[start=2]
+\item $O$ est le milieu du segment $[AB]$.
+\item $\f34+\left(-\f34\right)=\f{3+(-3)}{4}=\f04=0$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Deux nombres rationnels sont \textbf{opposés} lorsque leur somme est égale à 0.
+
+L'opposé de $\f ab$ se note $-\f ab$ et on a : $-\f ab=\f{-a}{b}=\f{a}{-b}$.
+\end{definition}
+\exemples L'opposé de $\f27$ est $-\f27$ ; l'opposé de $-\f59$ est $\f59$ ; l'opposé de $0$ est $0$.
+
+\remarque L'opposé de l'opposé d'un nombre est ce nombre : $-\left(-\f ab\right)=\f ab$.
+
+\begin{methode}{reconnaître deux nombres opposés}
+On calcule leur somme. Si elle est nulle, les nombres sont opposés ; sinon, ils ne le sont pas.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Donner l'opposé de chacun des nombres : $\f57$ ; $-\f29$ ; $1,5$ ; $-\left(-\f34\right)$.
+\item Les nombres suivants sont-ils opposés ?\quad a) $-\f75$ et $1,4$ \qquad b) $\f38$ et $\f83$ \qquad c) $\f{5}{-6}$ et $\f{10}{12}$
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item L'opposé de $\f57$ est $-\f57$ ; l'opposé de $-\f29$ est $\f29$ ; l'opposé de $1,5$ est $-1,5$.
+
+Comme $-\left(-\f34\right)=\f34$, son opposé est $-\f34$.
+\item a) $-\f75+1,4=-1,4+1,4=0$ : ils sont opposés.
+
+b) $\f38$ et $\f83$ sont tous deux strictement positifs, donc leur somme n'est pas nulle : ils ne sont pas opposés.
+
+c) $\f{5}{-6}=-\f56$ et $\f{10}{12}=\f56$. Leur somme est nulle : ils sont opposés.
+\end{enumerate}
+\end{correction}
+
+\reserve{4.5cm}
+\subsection{Addition}
+\begin{activite}{le jardin scolaire}
+Dans un jardin scolaire, les élèves plantent des tomates sur $\f13$ de la surface et des oignons sur $\f14$ de la surface.
+\begin{enumerate}
+\item Quelle fraction du jardin est plantée ?
+\item Quelle fraction du jardin reste libre ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item On réduit au même dénominateur 12 :
+$\begin{aligned}[t]
+\f13+\f14&=\f{4}{12}+\f{3}{12}\\
+&=\f{7}{12}
+\end{aligned}$
+
+Les $\f7{12}$ du jardin sont plantés.
+\item $\begin{aligned}[t]
+1-\f7{12}&=\f{12}{12}-\f{7}{12}\\
+&=\f5{12}
+\end{aligned}$
+
+Il reste $\f5{12}$ du jardin.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Règle de l'addition]
+\begin{itemize}[label=--]
+\item \textbf{Même dénominateur :} $\f ab+\f cb=\f{a+c}{b}\qquad(b\neq0)$.
+\item \textbf{Dénominateurs différents :} on réduit d'abord les fractions au même dénominateur, puis on applique la règle précédente. Dans tous les cas :
+\[\f ab+\f cd=\f{ad+bc}{bd}\qquad(b\neq0,\ d\neq0).\]
+\end{itemize}
+\end{propriete}
+\remarque On choisit de préférence le PPCM des dénominateurs, pour garder des nombres simples.
+
+\begin{propriete}[Propriétés de l'addition]
+Pour tous nombres rationnels $x$, $y$ et $z$ :
+\begin{itemize}[label=--]
+\item $x+y=y+x$ (commutativité) ;
+\item $(x+y)+z=x+(y+z)$ (associativité) ;
+\item $x+0=x$ \quad et \quad $x+(-x)=0$.
+\end{itemize}
+\end{propriete}
+
+\begin{application}
+Calculer et donner le résultat sous forme irréductible :
+\[A=\f57+\left(-\f97\right)\qquad B=-\f34+\f56\qquad C=2+\left(-\f75\right)\qquad D=-\f56+\f38+\f56+\f18\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}
+A&=\f57+\f{-9}7\\&=\f{5-9}{7}\\&=-\f47
+\end{aligned}\qquad\qquad
+\begin{aligned}
+B&=\f{-9}{12}+\f{10}{12}\\&=\f{-9+10}{12}\\&=\f1{12}
+\end{aligned}\qquad\qquad
+\begin{aligned}
+C&=\f{10}5+\f{-7}5\\&=\f{10-7}{5}\\&=\f35
+\end{aligned}\]
+Pour $D$, on regroupe les nombres opposés, puis les fractions de même dénominateur :
+\[\begin{aligned}
+D&=\left(-\f56+\f56\right)+\left(\f38+\f18\right)\\
+&=0+\f48\\
+&=\f12
+\end{aligned}\]
+\end{correction}
+
+\reserve{4.5cm}
+\subsection{Soustraction}
+\begin{propriete}[Règle de la soustraction]
+Soustraire un nombre rationnel, c'est ajouter son opposé :
+\[\f ab-\f cd=\f ab+\left(-\f cd\right)\qquad(b\neq0,\ d\neq0).\]
+\end{propriete}
+\begin{propriete}[Suppression des parenthèses]
+Pour tous nombres rationnels $x$, $y$ et $z$ :
+\[x+(y-z)=x+y-z\qquad x-(y+z)=x-y-z\qquad x-(y-z)=x-y+z.\]
+\end{propriete}
+
+\begin{application}
+Calculer et donner le résultat sous forme irréductible :
+\[E=\f35-\f7{10}\qquad F=-\f23-\left(-\f54\right)\qquad G=\f12-\left(\f34-\f56\right)\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}
+E&=\f6{10}-\f7{10}\\&=\f{6-7}{10}\\&=-\f1{10}
+\end{aligned}\qquad\qquad
+\begin{aligned}
+F&=-\f23+\f54\\&=\f{-8}{12}+\f{15}{12}\\&=\f7{12}
+\end{aligned}\qquad\qquad
+\begin{aligned}
+G&=\f12-\f34+\f56\\&=\f6{12}-\f9{12}+\f{10}{12}\\&=\f7{12}
+\end{aligned}\]
+\end{correction}
+
+%====================================================
+\reserve{7cm}
+\section{Multiplication, inverse et quotient}
+\subsection{Multiplication}
+\begin{activite}{une fraction d'une fraction}
+Les $\f45$ d'un champ sont cultivés. Sur les $\f23$ de la partie cultivée, on sème du maïs.
+\begin{enumerate}
+\item Représenter le champ par un rectangle partagé en 5 colonnes et 3 lignes. Colorier la partie semée en maïs.
+\item Quelle fraction du champ entier est semée en maïs ?
+\item Comparer avec $\f{2\times4}{3\times5}$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\fill[vertc!15](0,0)rectangle(4,3);
+\fill[orangec!55](0,1)rectangle(4,3);
+\draw[thick](0,0)grid(5,3);
+\draw[<->](0,-.3)--(4,-.3)node[midway,below]{\small cultivé : $\frac45$};
+\draw[<->](-.3,1)--(-.3,3)node[midway,left]{$\frac23$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.58\linewidth}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}\setlength{\parskip}{6pt}
+\textbf{2)} Le champ est partagé en 15 cases égales ; 8 cases sont semées en maïs (en orange). Le maïs occupe donc $\f8{15}$ du champ.
+
+\textbf{3)} $\f{2\times4}{3\times5}=\f8{15}$ : on trouve le même résultat, donc \mbox{$\f23\times\f45=\f{2\times4}{3\times5}$}.
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Règle de la multiplication]
+\[\f ab\times\f cd=\f{a\times c}{b\times d}\qquad(b\neq0,\ d\neq0).\]
+Le produit de deux nombres de même signe est positif ; le produit de deux nombres de signes contraires est négatif.
+\end{propriete}
+\begin{propriete}[Propriétés de la multiplication]
+Pour tous nombres rationnels $x$, $y$ et $z$ :
+\begin{itemize}[label=--]
+\item $x\times y=y\times x$ \quad et \quad $(x\times y)\times z=x\times(y\times z)$ ;
+\item $x\times1=x$ \quad et \quad $x\times0=0$ ;
+\item $x\times(y+z)=x\times y+x\times z$ \quad et \quad $x\times(y-z)=x\times y-x\times z$ (distributivité).
+\end{itemize}
+\end{propriete}
+\begin{methode}{multiplier efficacement}
+On détermine le signe du produit, on décompose les facteurs, puis on simplifie \textbf{avant} de multiplier.
+\end{methode}
+
+\begin{application}
+Calculer et donner le résultat sous forme irréductible :
+\[A=-\f49\times\f{15}8\qquad B=-\f73\times\left(-\f6{35}\right)\qquad C=\f35\times(-10)\qquad D=\f7{11}\times\f53+\f7{11}\times\f43\]
+\end{application}
+\begin{correction}
+\[\begin{aligned}
+A&=-\f{4\times15}{9\times8}\\
+&=-\f{4\times3\times5}{3\times3\times4\times2}\\
+&=-\f56
+\end{aligned}\qquad\qquad
+\begin{aligned}
+B&=\f{7\times6}{3\times35}\\
+&=\f{7\times3\times2}{3\times7\times5}\\
+&=\f25
+\end{aligned}\]
+\[\begin{aligned}
+C&=-\f{3\times10}{5}\\
+&=-\f{30}{5}\\
+&=-6
+\end{aligned}\qquad\qquad
+\begin{aligned}
+D&=\f7{11}\times\left(\f53+\f43\right)\\
+&=\f7{11}\times\f93\\
+&=\f7{11}\times3\\
+&=\f{21}{11}
+\end{aligned}\]
+\end{correction}
+
+\reserve{4.5cm}
+\subsection{Inverse d'un nombre rationnel non nul}
+\begin{activite}{un produit égal à 1}
+\begin{enumerate}
+\item Calculer $\f58\times\f85$ ; \quad $-\f37\times\left(-\f73\right)$ ; \quad $4\times\f14$.
+\item Peut-on trouver un nombre $x$ tel que $0\times x=1$ ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $\f58\times\f85=\f{40}{40}=1$ ; \quad $-\f37\times\left(-\f73\right)=\f{21}{21}=1$ ; \quad $4\times\f14=\f44=1$.
+\item Non, car $0\times x=0$ pour tout nombre $x$. Le nombre 0 n'a pas d'inverse.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Deux nombres rationnels sont \textbf{inverses} l'un de l'autre lorsque leur produit est égal à 1.
+
+Si $a\neq0$ et $b\neq0$, l'inverse de $\f ab$ est $\f ba$. L'inverse d'un nombre rationnel non nul $x$ se note $\f1x$.
+\end{definition}
+\attention Ne pas confondre opposé et inverse. L'inverse garde le signe du nombre.
+
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|c|c|c|c|c|}\hline
+Nombre & $\f25$ & $-\f38$ & $5$ & $-1$\\\hline
+Opposé (somme égale à 0) & $-\f25$ & $\f38$ & $-5$ & $1$\\\hline
+Inverse (produit égal à 1) & $\f52$ & $-\f83$ & $\f15$ & $-1$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{application}
+Déterminer, s'il existe, l'inverse de : \quad $\f94$ ; \quad $-\f{1}{6}$ ; \quad $0,25$ ; \quad $0$ ; \quad $\f12-\f23$.
+\end{application}
+\begin{correction}
+L'inverse de $\f94$ est $\f49$ ; l'inverse de $-\f16$ est $-6$.
+
+$0,25=\f14$, donc son inverse est $4$. Le nombre $0$ n'a pas d'inverse.
+
+$\f12-\f23=\f36-\f46=-\f16$, donc son inverse est $-6$.
+\end{correction}
+
+\reserve{4.5cm}
+\subsection{Quotient de deux nombres rationnels}
+\begin{propriete}[Règle de la division]
+Diviser par un nombre rationnel non nul, c'est multiplier par son inverse :
+\[\f ab\div\f cd=\f{\;\frac ab\;}{\;\frac cd\;}=\f ab\times\f dc\qquad(b\neq0,\ c\neq0,\ d\neq0).\]
+\end{propriete}
+
+\begin{application}
+\begin{enumerate}
+\item Calculer et donner le résultat sous forme irréductible :
+\[A=-\f56\div\f{10}9\qquad B=\f{\;\frac37\;}{-6}\qquad C=\f{2-\frac13}{1+\frac14}\]
+\item On met $4,5$ litres de jus de bissap dans des bouteilles de $\f34$ de litre. Combien de bouteilles remplit-on ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item On obtient :
+\[\begin{aligned}
+A&=-\f56\times\f9{10}\\
+&=-\f{5\times3\times3}{3\times2\times5\times2}\\
+&=-\f34
+\end{aligned}\qquad\quad
+\begin{aligned}
+B&=\f37\times\left(-\f16\right)\\
+&=-\f{3}{7\times3\times2}\\
+&=-\f1{14}
+\end{aligned}\qquad\quad
+\begin{aligned}
+C&=\left(\f63-\f13\right)\div\left(\f44+\f14\right)\\
+&=\f53\div\f54\\
+&=\f53\times\f45\\
+&=\f43
+\end{aligned}\]
+\item On calcule le quotient de $4,5=\f92$ par $\f34$ :
+\[\begin{aligned}
+\f92\div\f34&=\f92\times\f43\\
+&=\f{36}{6}\\
+&=6
+\end{aligned}\]
+On remplit 6 bouteilles.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Puissance entière d'un nombre rationnel}
+\begin{activite}{plier une feuille}
+On plie une feuille en deux, puis encore en deux, et ainsi de suite. On note 1 l'aire de la feuille.
+\begin{enumerate}
+\item Quelle est l'aire visible après 1, 2, puis 3 pliages ? L'écrire sous forme de produit.
+\item Compléter : $2^3=8$ ; $2^2=4$ ; $2^1=2$ ; $2^0=\ldots$ ; $2^{-1}=\ldots$ ; $2^{-2}=\ldots$
+
+(on passe d'un nombre au suivant en divisant par 2).
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Après 1 pliage : $\f12$. Après 2 pliages : $\f12\times\f12=\f14$. Après 3 pliages : $\f12\times\f12\times\f12=\f18$, que l'on note $\left(\f12\right)^3$.
+\item $2^0=1$ ; \quad $2^{-1}=\f12$ ; \quad $2^{-2}=\f14=\f1{2^2}$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Soient $x$ un nombre rationnel et $n$ un entier naturel, $n\geqslant2$.
+\[x^n=\underbrace{x\times x\times\cdots\times x}_{n\text{ facteurs}}\]
+Par convention : $x^1=x$ et, si $x\neq0$, \quad $x^0=1$ \quad et \quad $x^{-n}=\f1{x^n}$ (y compris pour $n=1$).
+\end{definition}
+\begin{propriete}[Puissance d'une fraction]
+Soient $a$ et $b$ deux entiers non nuls et $n$ un entier naturel.
+\[\left(\f ab\right)^n=\f{a^n}{b^n}\qquad\text{et}\qquad\left(\f ab\right)^{-n}=\left(\f ba\right)^{n}\]
+\end{propriete}
+\begin{propriete}[Calcul avec les puissances]
+Pour tous nombres rationnels non nuls $x$ et $y$ et tous entiers relatifs $m$ et $n$ :
+\[x^m\times x^n=x^{m+n}\qquad \f{x^m}{x^n}=x^{m-n}\qquad (x^m)^n=x^{m\times n}\qquad (x\times y)^n=x^n\times y^n\]
+\end{propriete}
+\textbf{\color{vertc}Signe.} Une puissance d'un nombre négatif est positive si l'exposant est pair, négative si l'exposant est impair.
+
+\attention $\left(-\f35\right)^2=\f9{25}$, mais $-\left(\f35\right)^2=-\f9{25}$.
+
+\begin{application}
+\begin{enumerate}
+\item Calculer : $A=\left(-\f23\right)^3$ ; \quad $B=\left(-\f34\right)^2$ ; \quad $C=\left(\f25\right)^{-2}$ ; \quad $D=\left(-\f79\right)^0$.
+\item Écrire sous la forme d'une seule puissance, puis calculer :
+\[E=\left(\f34\right)^5\times\left(\f34\right)^{-3}\qquad F=\f{\left(\frac52\right)^3}{\left(\frac52\right)^4}\qquad G=\left[\left(-\f12\right)^2\right]^3\]
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item On obtient :
+\[\begin{aligned}
+A&=\f{(-2)^3}{3^3}\\&=-\f8{27}
+\end{aligned}\qquad\quad
+\begin{aligned}
+B&=\f{(-3)^2}{4^2}\\&=\f9{16}
+\end{aligned}\qquad\quad
+\begin{aligned}
+C&=\left(\f52\right)^2\\&=\f{25}4
+\end{aligned}\qquad\quad D=1\]
+\item On obtient :
+\[\begin{aligned}
+E&=\left(\f34\right)^{5+(-3)}\\&=\left(\f34\right)^2\\&=\f9{16}
+\end{aligned}\qquad\quad
+\begin{aligned}
+F&=\left(\f52\right)^{3-4}\\&=\left(\f52\right)^{-1}\\&=\f25
+\end{aligned}\qquad\quad
+\begin{aligned}
+G&=\left(-\f12\right)^{2\times3}\\&=\left(-\f12\right)^6\\&=\f1{64}
+\end{aligned}\]
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\reserve{6.5cm}
+\section{Valeur absolue d'un nombre rationnel}
+\begin{activite}{distance à zéro}
+Sur une droite graduée d'origine $O$ (unité : 1 cm), $M$ a pour abscisse $\f52$ et $N$ a pour abscisse $-\f52$.
+\begin{enumerate}
+\item Donner les distances $OM$ et $ON$.
+\item Une distance peut-elle être négative ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\draw[->,thick](-3.7,0)--(3.9,0);
+\foreach \x in {-3,...,3}{\draw(\x,.1)--(\x,-.1);\node[below]at(\x,-.1){\small$\x$};}
+\fill[orangec](2.5,0)circle(2pt)node[above=2pt]{$M$};
+\fill[vertc](-2.5,0)circle(2pt)node[above=2pt]{$N$};
+\draw[<->,orangec](0,.65)--(2.5,.65)node[midway,above]{$\frac52$};
+\draw[<->,vertc](-2.5,.65)--(0,.65)node[midway,above]{$\frac52$};
+\node[above]at(0,.02){$O$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item $OM=\f52$ cm et $ON=\f52$ cm.
+\item Non : une distance est toujours positive ou nulle.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+La \textbf{valeur absolue} d'un nombre rationnel $x$, notée $\abs x$, est la distance à zéro de $x$ :
+\begin{itemize}[label=--]
+\item si $x\geqslant0$, alors $\abs x=x$ ;
+\item si $x\leqslant0$, alors $\abs x=-x$ (l'opposé de $x$).
+\end{itemize}
+\end{definition}
+\exemples $\abs{\f58}=\f58$ ; \quad $\abs{-\f73}=\f73$ ; \quad $\abs0=0$.
+
+\begin{propriete}[Propriétés de la valeur absolue]
+Pour tous nombres rationnels $x$ et $y$ :
+\begin{multicols}{2}
+\begin{itemize}[label=--,itemsep=5pt]
+\item $\abs x\geqslant0$
+\item $\abs x=0$ équivaut à $x=0$
+\item $\abs{-x}=\abs x$
+\item $\abs{x\times y}=\abs x\times\abs y$
+\item $\abs{\f xy}=\f{\abs x}{\abs y}$ \quad si $y\neq0$
+\item $\abs{x+y}\leqslant\abs x+\abs y$
+\end{itemize}
+\end{multicols}
+$\abs x=\abs y$ équivaut à $x=y$ ou $x=-y$.
+\end{propriete}
+\attention En général, $\abs{x+y}\neq\abs x+\abs y$. Par exemple $\abs{3+(-5)}=2$, mais $\abs3+\abs{-5}=8$.
+
+\begin{application}
+\begin{enumerate}
+\item Calculer : $A=\abs{\f23-\f54}$ ; \quad $B=\abs{-\f34\times\f89}$ ; \quad $C=\abs{-\f12}-\abs{\f34}$.
+\item Trouver les nombres rationnels $x$ tels que : \quad a) $\abs x=\f35$ \qquad b) $\abs x=-2$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item On obtient :
+\[\begin{aligned}
+A&=\abs{\f8{12}-\f{15}{12}}\\&=\abs{-\f7{12}}\\&=\f7{12}
+\end{aligned}\qquad\quad
+\begin{aligned}
+B&=\abs{-\f34}\times\abs{\f89}\\&=\f34\times\f89\\&=\f23
+\end{aligned}\qquad\quad
+\begin{aligned}
+C&=\f12-\f34\\&=\f24-\f34\\&=-\f14
+\end{aligned}\]
+\item a) Deux nombres sont à la distance $\f35$ de zéro : $x=\f35$ ou $x=-\f35$.
+
+b) Une valeur absolue n'est jamais négative : aucun nombre ne convient.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\reserve{6.5cm}
+\section{Égalités, inégalités et opérations}
+\textbf{\color{vertc}Rappel.} Pour comparer deux nombres rationnels, on les écrit avec le même dénominateur \textbf{positif} : ils sont alors rangés dans le même ordre que leurs numérateurs.
+
+\textbf{Exemple.} $-\f56=\f{-20}{24}$ et $-\f78=\f{-21}{24}$. Comme $-21<-20$, on a $-\f78<-\f56$.
+
+\reserve{4.5cm}
+\subsection{Addition et égalité}
+\begin{propriete}[Compatibilité de l'addition et de l'égalité]
+Pour tous nombres rationnels $a$, $b$ et $c$ :
+\[a=b\quad\text{équivaut à}\quad a+c=b+c.\]
+On ne change pas une égalité en ajoutant (ou en retranchant) un même nombre à ses deux membres.
+\end{propriete}
+
+\begin{application}
+Trouver le nombre rationnel $x$ : \quad a) $x-\f34=\f56$ \qquad b) $x+\f25=-\f13$.
+\end{application}
+\begin{correction}
+\[\text{a)}\quad\begin{aligned}[t]
+x-\f34=\f56&\Leftrightarrow x-\f34+\f34=\f56+\f34\\
+&\Leftrightarrow x=\f{10}{12}+\f9{12}\\
+&\Leftrightarrow x=\f{19}{12}
+\end{aligned}\qquad\quad
+\text{b)}\quad\begin{aligned}[t]
+x+\f25=-\f13&\Leftrightarrow x=-\f13-\f25\\
+&\Leftrightarrow x=\f{-5}{15}-\f6{15}\\
+&\Leftrightarrow x=-\f{11}{15}
+\end{aligned}\]
+\end{correction}
+
+\reserve{4.5cm}
+\subsection{Addition et inégalité}
+\begin{activite}{que devient l'ordre ?}
+On donne $a=-\f23$ et $b=\f12$.
+\begin{enumerate}
+\item Comparer $a$ et $b$.
+\item Comparer $a+\f16$ et $b+\f16$, puis $a-1$ et $b-1$. Que constate-t-on ?
+\item Comparer $3a$ et $3b$, puis $-6a$ et $-6b$. Que constate-t-on ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $a$ est négatif et $b$ est positif, donc $a<b$.
+\item $a+\f16=-\f12$ et $b+\f16=\f23$, donc $a+\f16<b+\f16$.
+
+$a-1=-\f53$ et $b-1=-\f12$, donc $a-1<b-1$. L'ordre est \textbf{conservé}.
+\item $3a=-2$ et $3b=\f32$, donc $3a<3b$ : l'ordre est \textbf{conservé}.
+
+$-6a=4$ et $-6b=-3$, donc $-6a>-6b$ : l'ordre est \textbf{changé}.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Compatibilité de l'addition et de l'inégalité]
+Pour tous nombres rationnels $a$, $b$ et $c$ :
+\[a<b\quad\text{équivaut à}\quad a+c<b+c.\]
+Ajouter (ou retrancher) un même nombre aux deux membres d'une inégalité \textbf{conserve} son sens.
+\end{propriete}
+
+\begin{application}
+\begin{enumerate}
+\item Sachant que $\f23<\f34$, comparer sans calcul $\f23-\f57$ et $\f34-\f57$.
+\item En remarquant que $\f{101}{100}=1+\f1{100}$, comparer $\f{101}{100}$ et $\f{100}{99}$.
+\item Trouver les nombres rationnels $x$ tels que $x+\f12<\f53$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item On retranche $\f57$ aux deux membres de $\f23<\f34$ : le sens est conservé, donc $\f23-\f57<\f34-\f57$.
+\item $\f{100}{99}=1+\f1{99}$. Or $\f1{100}<\f1{99}$. En ajoutant 1 aux deux membres : $\f{101}{100}<\f{100}{99}$.
+\item On retranche $\f12$ aux deux membres :
+\[\begin{aligned}
+x+\f12<\f53&\Leftrightarrow x<\f53-\f12\\
+&\Leftrightarrow x<\f{10}6-\f36\\
+&\Leftrightarrow x<\f76
+\end{aligned}\]
+Ce sont tous les nombres rationnels strictement inférieurs à $\f76$.
+\end{enumerate}
+\end{correction}
+
+\reserve{4.5cm}
+\subsection{Multiplication et inégalité}
+\begin{propriete}[Compatibilité de la multiplication et de l'inégalité]
+Soient $a$, $b$ et $c$ des nombres rationnels.
+\begin{itemize}[label=--]
+\item Si $c>0$ : \quad $a<b$ équivaut à $a\times c<b\times c$. Le sens est \textbf{conservé}.
+\item Si $c<0$ : \quad $a<b$ équivaut à $a\times c>b\times c$. Le sens est \textbf{changé}.
+\end{itemize}
+\end{propriete}
+\remarque Diviser par $c$, c'est multiplier par $\f1c$, qui a le même signe que $c$ : la règle est donc la même pour la division.
+
+\begin{application}
+\begin{enumerate}
+\item $x$ et $y$ sont deux nombres rationnels tels que $x<y$. Comparer $\f35x$ et $\f35y$, puis $-\f23x$ et $-\f23y$.
+\item Sans calculer les produits, comparer $-\f45\times\f{17}{13}$ et $-\f45\times\f{18}{13}$.
+\item Trouver les nombres rationnels $x$ tels que $-3x\leqslant\f92$.
+\item On sait que $\f75<a<\f32$. Encadrer $2a$, puis $-2a$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $\f35>0$, donc le sens est conservé : $\f35x<\f35y$.
+
+$-\f23<0$, donc le sens change : $-\f23x>-\f23y$.
+\item $\f{17}{13}<\f{18}{13}$ et $-\f45<0$, donc le sens change : $-\f45\times\f{17}{13}>-\f45\times\f{18}{13}$.
+\item On multiplie les deux membres par $-\f13$, qui est négatif : le sens change.
+\[\begin{aligned}
+-3x\leqslant\f92&\Leftrightarrow x\geqslant\f92\times\left(-\f13\right)\\
+&\Leftrightarrow x\geqslant-\f32
+\end{aligned}\]
+Ce sont tous les nombres rationnels supérieurs ou égaux à $-\f32$.
+\item On multiplie par 2, qui est positif : $\f{14}5<2a<3$.
+
+On multiplie cet encadrement par $-1$, qui est négatif : $-\f{14}5>-2a>-3$, c'est-à-dire $-3<-2a<-\f{14}5$.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\reserve{6.5cm}
+\section{Valeur exacte et approximations décimales}
+\begin{activite}{le quotient de 22 par 7}
+\begin{enumerate}
+\item Poser la division de 22 par 7 et donner quatre chiffres après la virgule.
+\item Encadrer $\f{22}7$ par deux nombres décimaux consécutifs ayant 1 chiffre après la virgule, puis 2 chiffres, puis 3 chiffres.
+\item $3,1428$ est-il égal à $\f{22}7$ ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item $22\div7=3,1428\ldots$
+\item $3,1<\f{22}7<3,2$ ; \quad $3,14<\f{22}7<3,15$ ; \quad $3,142<\f{22}7<3,143$.
+\item Non : $7\times3,1428=21,9996\neq22$. Seule l'écriture $\f{22}7$ donne la valeur exacte.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Valeur exacte]
+La \textbf{valeur exacte} d'un nombre rationnel est donnée par son écriture fractionnaire, de préférence irréductible. L'écriture décimale n'est exacte que si la division se termine.
+\end{definition}
+\exemples La valeur exacte de $\f58$ s'écrit aussi $0,625$. En revanche, $\f{22}7$ n'est pas décimal : $3,14$ n'en est qu'une valeur approchée.
+
+\begin{definition}[Approximations décimales]
+Soit $x$ un nombre rationnel. On l'encadre par deux décimaux consécutifs $d$ et $d'$ ayant 1, 2 ou 3 chiffres après la virgule : $d\leqslant x<d'$.
+\begin{itemize}[label=--]
+\item $d$ est l'approximation décimale \textbf{par défaut} de $x$ (plus petite que $x$ ou égale à $x$) ;
+\item $d'$ est l'approximation décimale \textbf{par excès} de $x$ (plus grande que $x$).
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}\hline
+Approximation & Chiffres après la virgule & Écart $d'-d$\\\hline
+au dixième & 1 & $0,1$\\\hline
+au centième & 2 & $0,01$\\\hline
+au millième & 3 & $0,001$\\\hline
+\end{tabular}
+\end{center}
+\end{definition}
+
+\begin{methode}{trouver une approximation décimale}
+\begin{enumerate}
+\item On effectue la division jusqu'au rang demandé.
+\item Pour un nombre \textbf{positif}, on coupe à ce rang : on obtient la valeur par défaut. On ajoute 1 au dernier chiffre pour obtenir la valeur par excès.
+\item Pour un nombre \textbf{négatif} non décimal, c'est l'inverse : en coupant, on obtient la valeur par \textbf{excès}.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Donner les approximations décimales de $\f{13}6$ et de $-\f{17}7$, par défaut et par excès, au dixième, au centième et au millième.
+\end{application}
+\begin{correction}
+$13\div6=2,1666\ldots$ \quad et \quad $17\div7=2,4285\ldots$, donc $-\f{17}7=-2,4285\ldots$
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|}\hline
+& \multicolumn{2}{c|}{$\frac{13}6$} & \multicolumn{2}{c|}{$-\frac{17}7$}\\\cline{2-5}
+& par défaut & par excès & par défaut & par excès\\\hline
+au dixième & $2,1$ & $2,2$ & $-2,5$ & $-2,4$\\\hline
+au centième & $2,16$ & $2,17$ & $-2,43$ & $-2,42$\\\hline
+au millième & $2,166$ & $2,167$ & $-2,429$ & $-2,428$\\\hline
+\end{tabular}
+\end{center}
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Tout entier relatif est un nombre rationnel.
+\item L'inverse de $-\f25$ est $\f52$.
+\item $\left(-\f13\right)^2=-\f19$.
+\item $\abs{-\f47}=\f47$.
+\item Si $a<b$, alors $-a<-b$.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Vrai} : si $a$ est un entier relatif, alors $a=\f a1$.
+\item \textbf{Faux} : l'inverse garde le signe ; c'est $-\f52$.
+\item \textbf{Faux} : l'exposant est pair, donc $\left(-\f13\right)^2=\f19$.
+\item \textbf{Vrai} : la distance à zéro de $-\f47$ est $\f47$.
+\item \textbf{Faux} : on multiplie par $-1$, qui est négatif, donc le sens change : $-a>-b$.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : calculs}
+Calculer et donner le résultat sous forme irréductible :
+\[A=\f34-\f56\times\left(-\f25\right)\qquad B=\left(\f12-\f23\right)\div\left(\f56+\f14\right)\qquad C=\left(-\f23\right)^2-\abs{\f16-\f59}\]
+\end{exercice}
+\begin{correction}
+\[\begin{aligned}
+A&=\f34+\f{5\times2}{6\times5}\\
+&=\f34+\f13\\
+&=\f9{12}+\f4{12}\\
+&=\f{13}{12}
+\end{aligned}\qquad
+\begin{aligned}
+B&=\left(\f36-\f46\right)\div\left(\f{10}{12}+\f3{12}\right)\\
+&=-\f16\div\f{13}{12}\\
+&=-\f16\times\f{12}{13}\\
+&=-\f2{13}
+\end{aligned}\qquad
+\begin{aligned}
+C&=\f49-\abs{\f3{18}-\f{10}{18}}\\
+&=\f49-\f7{18}\\
+&=\f8{18}-\f7{18}\\
+&=\f1{18}
+\end{aligned}\]
+\end{correction}
+
+\begin{exercice}{Exercice 3 : rangement}
+Ranger dans l'ordre croissant : $-\f56$ ; $\f34$ ; $-\f79$ ; $\f23$ ; $-\f12$.
+\end{exercice}
+\begin{correction}
+Le dénominateur commun est 36. Les nombres deviennent : $\f{-30}{36}$ ; $\f{27}{36}$ ; $\f{-28}{36}$ ; $\f{24}{36}$ ; $\f{-18}{36}$.
+
+Comme $-30<-28<-18<24<27$, on obtient : $-\f56<-\f79<-\f12<\f23<\f34$.
+\end{correction}
+
+\begin{exercice}{Exercice 4 : situation d'intégration}
+Une coopérative villageoise a récolté 840 kg de maïs. Elle vend les $\f25$ de la récolte. Elle garde ensuite le tiers du reste comme semences. Ce qui reste est partagé équitablement entre 9 familles.
+\begin{enumerate}
+\item Quelle fraction de la récolte n'est pas vendue ?
+\item Quelle fraction de la récolte est gardée comme semences ? Laquelle est partagée entre les familles ?
+\item Calculer la masse de maïs partagée entre les 9 familles.
+\item Donner la valeur exacte de la part d'une famille, puis ses approximations au centième par défaut et par excès.
+\item Pour peser les parts, laquelle de ces deux approximations faut-il choisir ? Justifier.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item $1-\f25=\f35$ : les $\f35$ de la récolte ne sont pas vendus.
+\item Semences : $\f13\times\f35=\f15$ de la récolte. Partage : $\f35-\f15=\f25$ de la récolte.
+\item $\begin{aligned}[t]
+\f25\times840&=\f{1680}5\\
+&=336
+\end{aligned}$
+
+Les familles se partagent 336 kg de maïs.
+\item $\begin{aligned}[t]
+\f{336}9&=\f{336\div3}{9\div3}\\
+&=\f{112}3
+\end{aligned}$
+
+La valeur exacte de la part est $\f{112}3$ kg. Comme $112\div3=37,333\ldots$, on a $37,33<\f{112}3<37,34$ : la part vaut $37,33$ kg par défaut et $37,34$ kg par excès.
+\item Il faut choisir $37,33$ kg. En effet $9\times37,34=336,06>336$ : il n'y aurait pas assez de maïs. Avec $9\times37,33=335,97$, il y en a assez.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=5pt]
+\item \textbf{Rationnel :} $\f ab$ avec $a$ et $b$ entiers relatifs, $b\neq0$. \quad \textbf{Égalité :} $\f ab=\f cd$ équivaut à $ad=bc$.
+\item \textbf{Opposés :} somme égale à 0. \quad \textbf{Inverses :} produit égal à 1.
+\item \textbf{Soustraire}, c'est ajouter l'opposé. \quad \textbf{Diviser}, c'est multiplier par l'inverse.
+\item \textbf{Puissance négative :} $\left(\f ab\right)^{-n}=\left(\f ba\right)^n$. \quad \textbf{Valeur absolue :} distance à zéro, jamais négative.
+\item \textbf{Inégalité :} le sens ne change que si l'on multiplie ou divise par un nombre négatif.
+\end{itemize}
+\end{definition}
+\end{document}
