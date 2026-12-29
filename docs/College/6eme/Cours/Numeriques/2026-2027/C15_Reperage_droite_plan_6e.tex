@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C15 : Repérage sur la droite et dans le plan}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités numériques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 4 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C15 : REPÉRAGE SUR LA DROITE\\[2pt] ET DANS LE PLAN}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}
+\item identifier : origine, unité, abscisse, axe ; repère orthonormal, coordonnées (abscisse, ordonnée) ;
+\item lire l'abscisse d'un point sur une droite graduée ;
+\item placer sur un axe un point dont on connaît l'abscisse ;
+\item encadrer l'abscisse positive d'un point ;
+\item lire les coordonnées d'un point dans un repère orthonormal ;
+\item placer dans un repère orthonormal un point dont on connaît les coordonnées.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} encadrement d'un décimal (C3) ; nombres décimaux relatifs (C11) ; droites perpendiculaires.
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Repérage sur une droite : lire et placer une abscisse&1 h\\\hline
+2&Encadrer l'abscisse positive d'un point&30 min\\\hline
+3&Repérage dans le plan : lire et placer des points&1 h 30\\\hline
+4&Exercices d'entraînement&1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{8cm}
+\section{Repérage sur une droite}
+
+\begin{activite}{le long de la route}
+Une route toute droite passe devant l'école, notée $O$. On prend 1 km pour unité. Les lieux situés à droite de l'école sont repérés par des nombres positifs, ceux situés à gauche par des nombres négatifs.
+\begin{center}
+\begin{tikzpicture}[x=2.1cm]
+\axeg{-3}{3}{2}
+\pt{0}{O}\pt{-2}{P}\pt{1}{B}\pt{2.5}{M}
+\end{tikzpicture}
+
+$P$ : le puits \qquad $B$ : la boutique \qquad $M$ : le marché
+\end{center}
+\begin{enumerate}
+\item Quel nombre repère l'école ? la boutique ? le puits ?
+\item En combien de parties égales chaque unité est-elle partagée ? Quel nombre repère le marché ?
+\item La maison d'Awa est à 1,5 km à gauche de l'école. Quel nombre la repère ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item L'école est repérée par 0, la boutique par 1 et le puits par $-2$.
+\item Chaque unité est partagée en 2 parties égales : une graduation vaut 0,5. Le marché est repéré par \textbf{2,5}.
+\item La maison d'Awa est repérée par $\rep{-1,5}$.
+\end{enumerate}
+\end{correction}
+
+\needspace{7cm}
+\begin{definition}[Axe, origine, unité, abscisse]
+Un \textbf{axe} est une droite sur laquelle on a choisi :
+\begin{itemize}
+\item un point $O$, appelé \textbf{origine}, qui correspond à 0 ;
+\item un \textbf{sens}, indiqué par une flèche ;
+\item une \textbf{unité} de longueur, que l'on reporte régulièrement des deux côtés de $O$.
+\end{itemize}
+Chaque point d'un axe est repéré par un nombre relatif, appelé son \textbf{abscisse}.
+\begin{center}
+\begin{tikzpicture}[x=1.6cm]
+\axeg{-3}{3}{1}
+\pt{0}{O}\pt{1}{I}\pt{-2}{A}
+\draw[<->,vert,thick] (0,.75)--(1,.75) node[midway,above]{unité};
+\draw[vert,->] (-1,.95) node[left]{origine}--(-.12,.5);
+\draw[vert,->] (-3.1,-1) node[left]{abscisse de $A$ : $-2$}--(-2.15,-.62);
+\end{tikzpicture}
+\end{center}
+\end{definition}
+
+\begin{remarque}[Notation]
+« L'abscisse du point $A$ est $-2$ » s'écrit $A(-2)$. Pour les abscisses positives, on peut écrire $M(2,5)$ ou $M(+2,5)$.
+\end{remarque}
+
+\begin{retenir}[Méthode : lire une abscisse]
+\begin{enumerate}
+\item On compte en combien de parties égales l'unité est partagée, pour savoir ce que \textbf{vaut une graduation}. En 2 parties : 0,5. \ En 4 parties : 0,25. \ En 5 parties : 0,2. \ En 10 parties : 0,1.
+\item On compte les graduations à partir d'un nombre connu.
+\item On met le signe $-$ si le point est à \textbf{gauche} de l'origine.
+\end{enumerate}
+\end{retenir}
+
+\needspace{4.5cm}
+\begin{exemple}
+Ici, chaque unité est partagée en 5 parties égales : une graduation vaut $1\div5=0,2$.
+\begin{center}
+\begin{tikzpicture}[x=3.2cm]
+\axeg{-2}{2}{5}
+\pt{0}{O}\pt{0.6}{E}\pt{-1.4}{F}
+\end{tikzpicture}
+\end{center}
+$E$ est à 3 graduations à droite de 0 : $E(0,6)$. \quad $F$ est à 2 graduations à gauche de $-1$ : $F(-1,4)$.
+\end{exemple}
+
+\begin{retenir}[Méthode : placer un point d'abscisse connue]
+On regarde le \textbf{signe} : à droite de $O$ si l'abscisse est positive, à gauche si elle est négative. On compte ensuite les \textbf{unités}, puis les \textbf{graduations} qui restent.
+\end{retenir}
+
+\needspace{6.5cm}
+\begin{application}
+\begin{enumerate}
+\item Lis l'abscisse de chacun des points $A$, $B$, $C$ et $D$ :
+\begin{center}
+\begin{tikzpicture}[x=2.1cm]
+\axeg{-3}{3}{2}
+\pt{0}{O}\pt{-2.5}{A}\pt{-1}{B}\pt{1.5}{C}\pt{3}{D}
+\end{tikzpicture}
+\end{center}
+\item Trace un axe d'origine $O$ en prenant 2 cm pour unité. Place les points $M(-2)$, $N(2,5)$, $P(-0,5)$ et $R(1)$.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Une graduation vaut 0,5 : \quad $A(-2,5)$ ; \quad $B(-1)$ ; \quad $C(1,5)$ ; \quad $D(3)$.
+\item L'unité mesure 2 cm, donc 0,5 est représenté par 1 cm :
+\begin{center}
+\begin{tikzpicture}[x=2cm]
+\axeg{-3}{3}{2}
+\pt{0}{O}\pt{-2}{M}\pt{2.5}{N}\pt{-0.5}{P}\pt{1}{R}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{correction}
+
+%-----------------------------------------------------
+\needspace{9cm}
+\section{Encadrer l'abscisse positive d'un point}
+
+\begin{activite}{entre deux graduations}
+Le point $M$ n'est pas sur une graduation. On ne peut pas lire son abscisse exacte.
+\begin{center}
+\begin{tikzpicture}[x=2.4cm]
+\axeg{0}{5}{1}
+\pt{0}{O}\pt{2.37}{M}
+\end{tikzpicture}
+
+\medskip
+Agrandissement entre 2 et 3 :
+
+\begin{tikzpicture}[x=11cm]
+\draw[thick,->] (1.97,0)--(3.06,0);
+\foreach \i in {0,...,10} \draw (2+\i/10,-.1)--(2+\i/10,.1);
+\foreach \n in {2,3} \draw[very thick] (\n,-.17)--(\n,.17) (\n,-.15) node[below]{\n};
+\pt{2.37}{M}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Sur le premier axe, entre quels entiers qui se suivent se trouve l'abscisse de $M$ ?
+\item Sur l'agrandissement, que vaut une graduation ? Entre quels nombres se trouve l'abscisse de $M$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+On note $x_M$ l'abscisse du point $M$.
+\begin{enumerate}
+\item $M$ est entre les graduations 2 et 3, donc $\rep{2}<x_M<\rep{3}$.
+\item Une graduation vaut 0,1. $M$ est entre les graduations 2,3 et 2,4, donc $\rep{2,3}<x_M<\rep{2,4}$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[Encadrer une abscisse positive]
+Quand un point $M$ est situé \textbf{entre deux graduations} qui se suivent, son abscisse est comprise entre les abscisses de ces deux graduations.
+\begin{itemize}
+\item Si l'axe est gradué en unités, on obtient un encadrement \textbf{à une unité près}.
+\item S'il est gradué en dixièmes, on obtient un encadrement \textbf{à 0,1 près}.
+\end{itemize}
+\end{retenir}
+
+\needspace{6cm}
+\begin{application}
+\begin{enumerate}
+\item Encadre les abscisses des points $A$ et $B$ à une unité près :
+\begin{center}
+\begin{tikzpicture}[x=1.9cm]
+\axeg{0}{6}{1}
+\pt{0}{O}\pt{1.6}{A}\pt{4.3}{B}
+\end{tikzpicture}
+\end{center}
+\item Encadre l'abscisse du point $C$ à une unité près, puis à 0,1 près :
+\begin{center}
+\begin{tikzpicture}[x=10cm]
+\draw[thick,->] (3.97,0)--(5.08,0);
+\foreach \i in {0,...,10} \draw (4+\i/10,-.1)--(4+\i/10,.1);
+\foreach \n in {4,5} \draw[very thick] (\n,-.17)--(\n,.17) (\n,-.15) node[below]{\n};
+\pt{4.75}{C}
+\end{tikzpicture}
+\end{center}
+\item L'abscisse d'un point $D$ est 3,748. Encadre-la à une unité près, à 0,1 près et à 0,01 près.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $1<x_A<2$ \quad et \quad $4<x_B<5$.
+\item À une unité près : $4<x_C<5$. \quad À 0,1 près : $4,7<x_C<4,8$.
+\item $3<3,748<4$ ; \qquad $3,7<3,748<3,8$ ; \qquad $3,74<3,748<3,75$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{12cm}
+\section{Repérage dans le plan}
+
+\begin{activite}{le plan du village}
+\begin{minipage}{.5\linewidth}
+Voici le plan d'un village. On part de la place, notée $O$. On se déplace d'abord \textbf{horizontalement}, puis \textbf{verticalement}.
+\begin{enumerate}
+\item Pour aller de $O$ à l'école $E$, on avance de 3 unités vers la droite, puis de 2 unités vers le haut. Décris le trajet de $O$ au marché $M$.
+\item On repère l'école par $(3\,;\,2)$. Comment repère-t-on le marché ?
+\item Le puits $P$ est à 2 unités vers la gauche et 1 unité vers le bas. Quels nombres le repèrent ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\repere{-3}{4}{-2}{4}
+\pp{3}{2}{E}{above right}\pp{2}{3}{M}{above right}\pp{-2}{-1}{P}{above left}
+\draw[vert,thick,->] (0,0)--(3,0);\draw[vert,thick,->] (3,0)--(3,1.88);
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On avance de 2 unités vers la droite, puis de 3 unités vers le haut.
+\item Le marché est repéré par $(2\,;\,3)$. Ce n'est pas le même point que $(3\,;\,2)$ : l'\textbf{ordre} des nombres est important.
+\item Vers la gauche et vers le bas, on utilise des nombres négatifs : $P$ est repéré par $(\rep{-2}\,;\,\rep{-1})$.
+\end{enumerate}
+\end{correction}
+
+\needspace{9.5cm}
+\begin{definition}[Repère orthonormal]
+\begin{minipage}{.54\linewidth}
+Un \textbf{repère orthonormal} est formé de deux axes :
+\begin{itemize}
+\item \textbf{perpendiculaires} ;
+\item de même \textbf{origine} $O$ ;
+\item gradués avec la \textbf{même unité} de longueur.
+\end{itemize}
+L'axe horizontal est l'\textbf{axe des abscisses}. L'axe vertical est l'\textbf{axe des ordonnées}.
+
+Chaque point du plan est repéré par deux nombres relatifs, ses \textbf{coordonnées} :
+\begin{itemize}
+\item la première est l'\textbf{abscisse} ;
+\item la deuxième est l'\textbf{ordonnée}.
+\end{itemize}
+On écrit $A(3\,;\,2)$ : l'abscisse de $A$ est 3 et son ordonnée est 2.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.82]
+\repere{-2}{4}{-2}{3}
+\draw[vert,thick,dashed] (3,0)--(3,2);\draw[bleu,thick,dashed] (0,2)--(3,2);
+\pp{3}{2}{A}{above right}
+\fill[vert] (3,0) circle(2.2pt);\fill[bleu] (0,2) circle(2.2pt);
+\node[vert,font=\small,fill=white,inner sep=1pt] at (2.6,-1){abscisse : 3};
+\node[bleu,font=\small,fill=white,inner sep=1pt] at (1.5,2.4){ordonnée : 2};
+\end{tikzpicture}
+
+\small Axe horizontal : abscisses\\Axe vertical : ordonnées
+\end{minipage}
+\end{definition}
+
+\begin{remarque}[Attention]
+\begin{itemize}
+\item On donne toujours l'\textbf{abscisse en premier} : $(3\,;\,2)$ et $(2\,;\,3)$ repèrent deux points différents.
+\item L'origine a pour coordonnées $O(0\,;\,0)$.
+\item Un point de l'axe des abscisses a une ordonnée égale à 0. Un point de l'axe des ordonnées a une abscisse égale à 0.
+\end{itemize}
+\end{remarque}
+
+\needspace{9cm}
+\begin{retenir}[Méthodes]
+\textbf{Lire les coordonnées d'un point}
+\begin{enumerate}
+\item À partir du point, on suit la verticale jusqu'à l'axe des abscisses et on lit l'\textbf{abscisse}.
+\item À partir du point, on suit l'horizontale jusqu'à l'axe des ordonnées et on lit l'\textbf{ordonnée}.
+\end{enumerate}
+\textbf{Placer un point}, par exemple $B(-2\,;\,3)$
+\begin{enumerate}
+\item On repère $-2$ sur l'axe des abscisses et on trace en pointillés la droite \textbf{verticale} qui passe par ce point.
+\item On repère 3 sur l'axe des ordonnées et on trace en pointillés la droite \textbf{horizontale} qui passe par ce point.
+\item Le point $B$ est à l'intersection des deux droites.
+\end{enumerate}
+\end{retenir}
+
+\needspace{9cm}
+\begin{application}
+\begin{minipage}{.44\linewidth}
+\begin{enumerate}
+\item Lis les coordonnées des points $A$, $B$, $C$, $D$, $E$ et $F$ dans le repère ci-contre.
+\item Quel point est sur l'axe des abscisses ? Quel point est sur l'axe des ordonnées ?
+\item Quels points ont une abscisse négative ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\begin{tikzpicture}[scale=.78]
+\repere{-4}{4}{-3}{4}
+\pp{3}{2}{A}{above right}\pp{-2}{3}{B}{above left}\pp{-3}{-1}{C}{above left}\pp{2}{-2}{D}{above right}\pp{0}{-3}{E}{above right}\pp{-4}{0}{F}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $A(3\,;\,2)$ ; \quad $B(-2\,;\,3)$ ; \quad $C(-3\,;\,-1)$ ; \quad $D(2\,;\,-2)$ ; \quad $E(0\,;\,-3)$ ; \quad $F(-4\,;\,0)$.
+\item $F$ est sur l'axe des abscisses : son ordonnée est 0. \ $E$ est sur l'axe des ordonnées : son abscisse est 0.
+\item Les points $B$, $C$ et $F$ ont une abscisse négative : ils sont à gauche de l'axe des ordonnées.
+\end{enumerate}
+\end{correction}
+
+\begin{application}
+\begin{enumerate}
+\item Trace un repère orthonormal en prenant 1 cm pour unité. Place les points $K(1\,;\,4)$, $L(-3\,;\,2)$, $M(4\,;\,-1)$, $N(0\,;\,3)$, $P(-2\,;\,-3)$ et $Q(2,5\,;\,1,5)$.
+\item Dans un autre repère, place les points $A(1\,;\,1)$, $B(5\,;\,1)$, $C(5\,;\,4)$ et $D(1\,;\,4)$. Quelle est la nature du quadrilatère $ABCD$ ?
+\end{enumerate}
+\end{application}
+
+\needspace{9.5cm}
+\begin{correction}
+\begin{center}
+\begin{minipage}[b]{.5\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\repere{-4}{5}{-3}{4}
+\draw[vert,dashed] (2.5,0)--(2.5,1.5)--(0,1.5);
+\pp{1}{4}{K}{right}\pp{-3}{2}{L}{above left}\pp{4}{-1}{M}{above right}\pp{0}{3}{N}{above right}\pp{-2}{-3}{P}{above left}\pp{2.5}{1.5}{Q}{above right}
+\end{tikzpicture}
+
+\small Question 1 (figure réduite)
+\end{minipage}\hfill
+\begin{minipage}[b]{.45\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\repere{-1}{6}{-1}{5}
+\fill[vert!25,opacity=.35] (1,1) rectangle (5,4);\draw[vert,very thick] (1,1) rectangle (5,4);
+\pp{1}{1}{A}{below left}\pp{5}{1}{B}{below right}\pp{5}{4}{C}{above right}\pp{1}{4}{D}{above left}
+\end{tikzpicture}
+
+\small Question 2 (figure réduite)
+\end{minipage}
+\end{center}
+\textbf{2.} Les côtés suivent les lignes horizontales et verticales du quadrillage : ils forment 4 angles droits. $ABCD$ est donc un \textbf{rectangle}.
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Le bon mot}
+Complète avec : \emph{abscisse, axe, coordonnées, ordonnée, origine, orthonormal, unité}.
+\begin{enumerate}
+\item Un \dots{} est une droite sur laquelle on a choisi une \dots, un sens et une \dots{} de longueur.
+\item Un repère formé de deux axes perpendiculaires, de même origine et de même unité est un repère \dots
+\item Dans $A(4\,;\,-1)$, les nombres 4 et $-1$ sont les \dots{} du point $A$ ; 4 est son \dots{} et $-1$ est son \dots
+\end{enumerate}
+
+\exo{Lire des abscisses}
+Que vaut une graduation ? Lis l'abscisse de chacun des points $A$, $B$, $C$ et $D$ :
+\begin{center}
+\begin{tikzpicture}[x=3.4cm]
+\axeg{-2}{2}{4}
+\pt{0}{O}\pt{0.75}{A}\pt{1.25}{B}\pt{-0.5}{C}\pt{-1.75}{D}
+\end{tikzpicture}
+\end{center}
+
+\exo{Placer des points sur un axe}
+Trace un axe d'origine $O$ en prenant 2 cm pour unité. Place les points $A(-1,5)$, $B(3)$, $C(0,5)$ et $D(-2)$, puis le point $E$ dont l'abscisse est l'opposé de celle de $B$.
+
+\exo{Encadrer une abscisse}
+\begin{enumerate}
+\item Encadre l'abscisse du point $R$ à une unité près, puis à 0,1 près :
+\begin{center}
+\begin{tikzpicture}[x=10cm]
+\draw[thick,->] (4.97,0)--(6.08,0);
+\foreach \i in {0,...,10} \draw (5+\i/10,-.1)--(5+\i/10,.1);
+\foreach \n in {5,6} \draw[very thick] (\n,-.17)--(\n,.17) (\n,-.15) node[below]{\n};
+\pt{5.65}{R}
+\end{tikzpicture}
+\end{center}
+\item L'abscisse d'un point $S$ est 0,384. Encadre-la à une unité près, à 0,1 près et à 0,01 près.
+\end{enumerate}
+
+\exo{Lire des coordonnées}
+\begin{minipage}{.42\linewidth}
+Lis les coordonnées des points $A$, $B$, $C$, $D$, $E$ et $F$ dans le repère ci-contre.
+\end{minipage}\hfill
+\begin{minipage}{.54\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\repere{-4}{5}{-3}{4}
+\pp{2}{4}{A}{right}\pp{-3}{2}{B}{above left}\pp{-1}{-3}{C}{above left}\pp{4}{-2}{D}{above right}\pp{3}{0}{E}{above right}\pp{0}{-1}{F}{above right}
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Construire une figure}
+\begin{enumerate}
+\item Trace un repère orthonormal (unité : 1 cm). Place $A(-2\,;\,-1)$, $B(2\,;\,-1)$, $C(2\,;\,3)$ et $D(-2\,;\,3)$.
+\item Quelle est la nature du quadrilatère $ABCD$ ? Calcule son périmètre et son aire.
+\end{enumerate}
+
+\exo{Vrai ou faux ?}
+Réponds par vrai ou faux et corrige les phrases fausses.
+\begin{enumerate}
+\item Les points de coordonnées $(2\,;\,5)$ et $(5\,;\,2)$ sont confondus.
+\item Un point dont l'ordonnée est 0 est sur l'axe des abscisses.
+\item L'abscisse de l'origine est 0.
+\item Dans $A(-3\,;\,4)$, l'ordonnée de $A$ est $-3$.
+\end{enumerate}
+
+\exo{Se déplacer dans le quartier}
+Dans un repère orthonormal, une unité représente 100 m. La mosquée est en $O$ et l'école est en $E(3\,;\,2)$.
+\begin{enumerate}
+\item Moussa part de l'école. Il avance de 5 unités vers la gauche, puis de 3 unités vers le bas. Il arrive au poste de santé $S$. Quelles sont les coordonnées de $S$ ?
+\item Quelle distance a-t-il parcourue, en mètres ?
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item Un \textbf{axe} est une droite sur laquelle on a choisi une \textbf{origine}, un sens et une \textbf{unité} de longueur.
+\item C'est un repère \textbf{orthonormal}.
+\item Les nombres 4 et $-1$ sont les \textbf{coordonnées} du point $A$ ; 4 est son \textbf{abscisse} et $-1$ est son \textbf{ordonnée}.
+\end{enumerate}
+
+\cor{2}
+Chaque unité est partagée en 4 parties égales : une graduation vaut $1\div4=0,25$.
+
+$A(0,75)$ ; \quad $B(1,25)$ ; \quad $C(-0,5)$ ; \quad $D(-1,75)$.
+
+\cor{3}
+0,5 est représenté par 1 cm. L'opposé de 3 est $-3$, donc on place $E(-3)$.
+\begin{center}
+\begin{tikzpicture}[x=2cm]
+\axeg{-3}{3}{2}
+\pt{0}{O}\pt{-1.5}{A}\pt{3}{B}\pt{0.5}{C}\pt{-2}{D}\pt{-3}{E}
+\end{tikzpicture}
+\end{center}
+
+\cor{4}
+\begin{enumerate}
+\item À une unité près : $5<x_R<6$. \quad À 0,1 près : $5,6<x_R<5,7$.
+\item $0<0,384<1$ ; \qquad $0,3<0,384<0,4$ ; \qquad $0,38<0,384<0,39$.
+\end{enumerate}
+
+\cor{5}
+$A(2\,;\,4)$ ; \quad $B(-3\,;\,2)$ ; \quad $C(-1\,;\,-3)$ ; \quad $D(4\,;\,-2)$ ; \quad $E(3\,;\,0)$ ; \quad $F(0\,;\,-1)$.
+
+\needspace{6cm}
+\cor{6}
+\begin{minipage}{.52\linewidth}
+\begin{enumerate}
+\item La figure (réduite) est ci-contre.
+\item Les côtés suivent les lignes du quadrillage : il y a 4 angles droits. Chaque côté mesure 4 cm. $ABCD$ est un \textbf{carré}.
+
+Périmètre : $4\times4=16$, soit \textbf{16 cm}.
+
+Aire : $4^2=4\times4=16$, soit \textbf{16 cm}$^{\mathbf 2}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\repere{-3}{3}{-2}{4}
+\draw[vert,very thick] (-2,-1) rectangle (2,3);
+\pp{-2}{-1}{A}{below left}\pp{2}{-1}{B}{below right}\pp{2}{3}{C}{above right}\pp{-2}{3}{D}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+\cor{7}
+\begin{enumerate}
+\item \textbf{Faux} : ce sont deux points différents, car l'ordre des coordonnées est important.
+\item \textbf{Vrai}.
+\item \textbf{Vrai} : l'origine a pour coordonnées $(0\,;\,0)$.
+\item \textbf{Faux} : $-3$ est l'abscisse de $A$ ; son ordonnée est 4.
+\end{enumerate}
+
+\cor{8}
+\begin{enumerate}
+\item Vers la gauche, l'abscisse diminue de 5 : $3-5=(+3)+(-5)=-2$.
+
+Vers le bas, l'ordonnée diminue de 3 : $2-3=(+2)+(-3)=-1$.
+
+Les coordonnées du poste de santé sont $\rep{S(-2\,;\,-1)}$.
+\item Il a avancé de $5+3=8$ unités. $8\times100=800$ : il a parcouru \textbf{800 m}.
+\end{enumerate}
+
+\end{document}

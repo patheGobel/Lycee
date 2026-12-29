@@ -1,0 +1,541 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C3 : Rangement des décimaux arithmétiques}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% Axe gradué : \axe{début}{fin}{nb de graduations}{entiers} ; point : \pt{abscisse}{nom}
+\newcommand{\axe}[4]{\draw[thick,->] (#1,0)--(#2+.12,0);
+\foreach \i in {0,...,#3} \draw (#1+\i/10,-.1)--(#1+\i/10,.1);
+\foreach \n in {#4} \draw[very thick] (\n,-.18)--(\n,.18) node[below=9pt]{\n};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.2pt);\node[orangec,above=5pt] at (#1,0){$\boldsymbol{#2}$};}
+
+
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités numériques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 5 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C3 : RANGEMENT DES NOMBRES\\[2pt] DÉCIMAUX ARITHMÉTIQUES}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}
+\item utiliser le vocabulaire : égal, différent, strictement inférieur, strictement supérieur, inférieur ou égal, supérieur ou égal ;
+\item reconnaître les symboles $=$ ; $\neq$ ; $\geq$ ; $\leq$ ; $<$ ; $>$ ;
+\item utiliser les symboles $=$ ; $\neq$ ; $\geq$ ; $\leq$ ; $<$ ; $>$ ;
+\item utiliser la demi-droite graduée pour ranger des décimaux ;
+\item ranger des nombres décimaux dans l'ordre croissant ou dans l'ordre décroissant ;
+\item encadrer un nombre décimal par deux décimaux à une unité près, à 0,1 près et à 0,01 près.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} partie entière, partie décimale, dixième, centième, millième, zéros inutiles (leçon C1).
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{10.6cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Vocabulaire et symboles de comparaison&1 h\\\hline
+2&La demi-droite graduée&1 h\\\hline
+3&Comparer et ranger des nombres décimaux&1 h\\\hline
+4&Encadrer un nombre décimal&1 h\\\hline
+5&Exercices d'entraînement&1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\section{Vocabulaire et symboles}
+
+\begin{activite}{plus petit, plus grand ou égal ?}
+\textbf{A.} Ousmane a 11 ans, Awa a 12 ans, Moussa a 12 ans et Binta a 14 ans.
+\begin{enumerate}
+\item Quels élèves ont le même âge ?
+\item Qui est plus jeune qu'Awa ? Qui est plus âgé qu'Awa ?
+\end{enumerate}
+\textbf{B.} Un minibus a 15 places assises. Chaque passager doit être assis.
+\begin{enumerate}[resume]
+\item Peut-il transporter 9 passagers ? 15 passagers ? 16 passagers ?
+\item Complète avec « plus petit que 15 », « égal à 15 » ou « plus grand que 15 » : le nombre de passagers est \dots{} ou \dots
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Awa et Moussa ont le même âge : 12 ans.
+\item Ousmane est plus jeune qu'Awa, car 11 est plus petit que 12. Binta est plus âgée qu'Awa, car 14 est plus grand que 12.
+\item 9 passagers : oui. \quad 15 passagers : oui. \quad 16 passagers : non.
+\item Le nombre de passagers est \textbf{plus petit que 15} ou \textbf{égal à 15}.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Les symboles de comparaison]
+\begin{center}
+\begin{tabular}{|C{1.8cm}|m{6cm}|C{4.6cm}|}
+\hline\rowcolor{vert!20}\textbf{Symbole}&\centering\arraybackslash\textbf{Lecture}&\textbf{Exemple}\\\hline
+$=$&est égal à&$2,5=2,50$\\\hline
+$\neq$&est différent de&$2,5\neq2,05$\\\hline
+$<$&est strictement inférieur à&$11<12$\\\hline
+$>$&est strictement supérieur à&$14>12$\\\hline
+$\leq$&est inférieur ou égal à&$9\leq15$ ; \ $15\leq15$\\\hline
+$\geq$&est supérieur ou égal à&$20\geq15$ ; \ $15\geq15$\\\hline
+\end{tabular}
+\end{center}
+\textbf{Comparer} deux nombres, c'est dire s'ils sont égaux ou, sinon, lequel est le plus petit.
+\end{definition}
+
+\begin{remarque}[Remarques]
+\begin{itemize}
+\item La \textbf{pointe} des symboles $<$ et $>$ est toujours du côté du \textbf{plus petit} nombre.
+\item $11<12$ et $12>11$ disent la même chose.
+\item « Strictement » veut dire que l'égalité n'est pas permise : $15\leq15$ est vrai, mais $15<15$ est faux.
+\end{itemize}
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Écris avec un symbole :
+  \begin{enumerate}
+  \item 8 est strictement inférieur à 10 ;
+  \item 7,3 est différent de 3,7 ;
+  \item 20 est supérieur ou égal à 18.
+  \end{enumerate}
+\item Complète par $=$, $<$ ou $>$ : \quad $8\dots12$ ; \quad $6,0\dots6$ ; \quad $15\dots9$ ; \quad $3,50\dots3,5$.
+\item Vrai ou faux ? \quad $7\leq7$ ; \quad $7<7$ ; \quad $9\geq4$ ; \quad $5,2\neq5,20$.
+\item Écris tous les entiers naturels $n$ tels que $n<4$, puis tous ceux tels que $n\leq4$.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item a) $8<10$ ; \quad b) $7,3\neq3,7$ ; \quad c) $20\geq18$.
+\item $8\repr{<}12$ ; \quad $6,0\repr{=}6$ ; \quad $15\repr{>}9$ ; \quad $3,50\repr{=}3,5$.
+\item $7\leq7$ : \textbf{vrai}, car $7=7$. \quad $7<7$ : \textbf{faux}. \quad $9\geq4$ : \textbf{vrai}, car $9>4$.
+
+$5,2\neq5,20$ : \textbf{faux}, car le zéro est inutile : $5,2=5,20$.
+\item $n<4$ : 0 ; 1 ; 2 et 3. \qquad $n\leq4$ : 0 ; 1 ; 2 ; 3 et 4.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{La demi-droite graduée}
+
+\begin{activite}{lire et placer des nombres}
+Sur cette demi-droite, chaque unité est partagée en 10 parties égales.
+\begin{center}
+\begin{tikzpicture}[x=4.7cm]
+\axe{0}{3}{30}{0,1,2,3}
+\pt{0.7}{A}\pt{1.4}{B}\pt{2.6}{C}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Quels nombres correspondent aux points $A$, $B$ et $C$ ?
+\item Reproduis la figure et place le point $D$ qui correspond à 2,1.
+\item Écris les quatre nombres dans l'ordre où on les rencontre, de gauche à droite.
+\item Où se trouve le plus petit nombre ? Où se trouve le plus grand ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $A$ correspond à 0,7, $B$ à 1,4 et $C$ à 2,6.
+\item On compte 2 unités, puis 1 dixième :
+\begin{center}
+\begin{tikzpicture}[x=4.4cm]
+\axe{0}{3}{30}{0,1,2,3}
+\pt{0.7}{A}\pt{1.4}{B}\pt{2.1}{D}\pt{2.6}{C}
+\end{tikzpicture}
+\end{center}
+\item De gauche à droite : 0,7 ; 1,4 ; 2,1 ; 2,6.
+\item Le plus petit, 0,7, est le plus à gauche. Le plus grand, 2,6, est le plus à droite.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Une \textbf{demi-droite graduée} est une demi-droite sur laquelle on a choisi une \textbf{unité} de longueur, que l'on reporte régulièrement à partir de l'\textbf{origine}. L'origine correspond au nombre 0.
+
+Le nombre qui correspond à un point est l'\textbf{abscisse} de ce point.
+\end{definition}
+
+\begin{exemple}
+Dans l'activité 2, l'abscisse du point $A$ est 0,7. On note $A(0,7)$.
+\end{exemple}
+
+\begin{retenir}[Propriété]
+Sur une demi-droite graduée de gauche à droite, le \textbf{plus petit} de deux nombres correspond au point situé \textbf{le plus à gauche}.
+\end{retenir}
+
+\begin{remarque}[Pour placer des centièmes]
+On partage un dixième en 10 parties égales. Voici un agrandissement entre 1,4 et 1,5 :
+\begin{center}
+\begin{tikzpicture}[x=10cm]
+\draw[thick,->] (-.06,0)--(1.1,0);
+\foreach \i in {0,...,10} \draw (\i/10,-.1)--(\i/10,.1);
+\foreach \x/\l in {0/{1,4},1/{1,5}} \draw[very thick] (\x,-.18)--(\x,.18) node[below=9pt]{\l};
+\pt{0.3}{E}\pt{0.7}{F}
+\node[below=4pt] at (.3,0){1,43};\node[below=4pt] at (.7,0){1,47};
+\end{tikzpicture}
+\end{center}
+$E$ est à gauche de $F$, donc $1,43<1,47$.
+\end{remarque}
+
+\begin{application}
+Voici une partie d'une demi-droite graduée :
+\begin{center}
+\begin{tikzpicture}[x=6.6cm]
+\draw[thick,->] (3.95,0)--(6.12,0);
+\foreach \i in {0,...,20} \draw (4+\i/10,-.1)--(4+\i/10,.1);
+\foreach \n in {4,5,6} \draw[very thick] (\n,-.18)--(\n,.18) node[below=9pt]{\n};
+\pt{4.3}{M}\pt{4.9}{R}\pt{5.1}{N}\pt{5.8}{P}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Donne l'abscisse de chacun des points $M$, $N$, $P$ et $R$.
+\item Complète par $<$ ou $>$ : \quad $4,9\dots5,1$ ; \quad $5,8\dots4,3$.
+\item Range les quatre abscisses de la plus petite à la plus grande.
+\item Entre quels points de la figure placerait-on le nombre 5,4 ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $M(4,3)$ ; \quad $N(5,1)$ ; \quad $P(5,8)$ ; \quad $R(4,9)$.
+\item $4,9\repr{<}5,1$, car $R$ est à gauche de $N$. \quad $5,8\repr{>}4,3$, car $P$ est à droite de $M$.
+\item On lit les points de gauche à droite : $4,3<4,9<5,1<5,8$.
+\item $5,1<5,4<5,8$ : on le placerait entre $N$ et $P$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Comparer et ranger des nombres décimaux}
+
+\begin{activite}{au marché aux poissons}
+Trois poissons pèsent 3,45 kg, 3,5 kg et 2,98 kg.
+\begin{enumerate}
+\item Quel est le poisson le plus léger ? Comment le vois-tu ?
+\item Moussa dit : « $3,45>3,5$ car 45 est plus grand que 5. » Écris 3,5 avec deux chiffres après la virgule, puis dis si Moussa a raison.
+\item Range les trois masses de la plus petite à la plus grande.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item C'est celui de 2,98 kg : sa partie entière, 2, est plus petite que 3.
+\item $3,5=3,50$. Or 45 centièmes est plus petit que 50 centièmes, donc $3,45<3,50$.
+
+Moussa a tort : $3,45<3,5$.
+\item $2,98<3,45<3,5$.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[Règle : comparer deux nombres décimaux]
+\begin{enumerate}
+\item On compare d'abord les \textbf{parties entières} : le plus petit nombre est celui qui a la plus petite partie entière.
+\item Si les parties entières sont égales, on compare les \textbf{chiffres des dixièmes}, puis, s'ils sont égaux, les \textbf{chiffres des centièmes}, puis ceux des millièmes, et ainsi de suite.
+\end{enumerate}
+\textbf{Astuce :} on peut ajouter des zéros inutiles pour avoir autant de chiffres après la virgule.
+\end{retenir}
+
+\begin{exemple}
+\begin{itemize}
+\item $9,85<12,7$, car $9<12$.
+\item $6,38<6,4$, car les parties entières sont égales et $3<4$ (chiffres des dixièmes).
+\item $5,207<5,21$, car les parties entières et les chiffres des dixièmes sont égaux et $0<1$ (chiffres des centièmes).
+\end{itemize}
+\end{exemple}
+
+\begin{remarque}[Attention]
+Le nombre qui a le plus de chiffres après la virgule n'est pas toujours le plus grand : $5,207<5,21$.
+\end{remarque}
+
+\begin{definition}[Ordre croissant, ordre décroissant]
+\begin{itemize}
+\item Ranger dans l'\textbf{ordre croissant}, c'est ranger du \textbf{plus petit au plus grand}. On utilise le symbole $<$.
+\item Ranger dans l'\textbf{ordre décroissant}, c'est ranger du \textbf{plus grand au plus petit}. On utilise le symbole $>$.
+\end{itemize}
+\end{definition}
+
+\needspace{6cm}
+\begin{exemple}
+Rangeons 4,5 ; 4,05 ; 5,4 ; 4,52 ; 0,45. On écrit chaque nombre avec deux chiffres après la virgule :
+\begin{center}
+4,50 \quad;\quad 4,05 \quad;\quad 5,40 \quad;\quad 4,52 \quad;\quad 0,45
+\end{center}
+\textbf{Ordre croissant :} $0,45<4,05<4,5<4,52<5,4$.
+
+\textbf{Ordre décroissant :} $5,4>4,52>4,5>4,05>0,45$.
+\end{exemple}
+
+\begin{application}
+\begin{enumerate}
+\item Complète par $=$, $<$ ou $>$ :
+\[\begin{array}{l@{\hspace{2cm}}l@{\hspace{2cm}}l}
+23,8\dots32,8 & 7,61\dots7,59 & 0,8\dots0,08\\
+14,30\dots14,3 & 2,09\dots2,1 & 6\dots5,999
+\end{array}\]
+\item Range dans l'ordre croissant : 3,2 ; 3,02 ; 2,3 ; 3,22 ; 3.
+\item Range dans l'ordre décroissant : 10,1 ; 1,01 ; 10,01 ; 11 ; 1,1.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item
+\[\begin{array}{l@{\hspace{2cm}}l@{\hspace{2cm}}l}
+23,8\repr{<}32,8 & 7,61\repr{>}7,59 & 0,8\repr{>}0,08\\
+14,30\repr{=}14,3 & 2,09\repr{<}2,1 & 6\repr{>}5,999
+\end{array}\]
+\item $2,3<3<3,02<3,2<3,22$.
+\item $11>10,1>10,01>1,1>1,01$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Encadrer un nombre décimal}
+
+\begin{activite}{de plus en plus précis}
+Une corde mesure 7,463 m.
+\begin{enumerate}
+\item Entre quels entiers naturels qui se suivent se trouve 7,463 ?
+\item Complète avec deux nombres qui ont \textbf{un} chiffre après la virgule et qui se suivent : ${7,4<7,463<\ldots}$
+\item Complète avec deux nombres qui ont \textbf{deux} chiffres après la virgule et qui se suivent : ${\ldots<7,463<\ldots}$
+\item Dans chaque cas, calcule la différence entre le plus grand et le plus petit des deux nombres trouvés.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $\rep{7}<7,463<\rep{8}$
+\item $7,4<7,463<\rep{7,5}$
+\item $\rep{7,46}<7,463<\rep{7,47}$
+\item $8-7=1$ ; \qquad $7,5-7,4=0,1$ ; \qquad $7,47-7,46=0,01$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+\textbf{Encadrer} un nombre, c'est trouver un nombre plus petit que lui et un nombre plus grand que lui.
+\begin{center}
+\begin{tabular}{|m{4.2cm}|m{5.4cm}|C{4.4cm}|}
+\hline\rowcolor{vert!20}\centering\arraybackslash\textbf{Encadrement}&\centering\arraybackslash\textbf{On utilise deux nombres}&\textbf{Exemple avec 7,463}\\\hline
+à une unité près&entiers qui se suivent&$7<7,463<8$\\\hline
+à 0,1 près (au dixième)&à un chiffre après la virgule, dont la différence est 0,1&$7,4<7,463<7,5$\\\hline
+à 0,01 près (au centième)&à deux chiffres après la virgule, dont la différence est 0,01&$7,46<7,463<7,47$\\\hline
+\end{tabular}
+\end{center}
+\end{definition}
+
+\begin{retenir}[Méthode : encadrer à 0,1 près]
+Encadrons 7,463 à 0,1 près :
+\begin{enumerate}
+\item on garde les chiffres jusqu'aux \textbf{dixièmes} et on supprime les suivants : on obtient 7,4 ;
+\item on ajoute \textbf{0,1} : $7,4+0,1=7,5$ ;
+\item on écrit l'encadrement : $7,4<7,463<7,5$.
+\end{enumerate}
+À une unité près, on garde la partie entière et on ajoute 1. À 0,01 près, on garde les chiffres jusqu'aux centièmes et on ajoute 0,01.
+\end{retenir}
+
+\begin{remarque}[Attention]
+\begin{itemize}
+\item Encadrons 5,98 à 0,1 près : on garde 5,9 et $5,9+0,1=6$. Donc $5,9<5,98<6$.
+\item Si le nombre s'arrête déjà au rang demandé, on utilise $\leq$ à gauche. Par exemple, 4,3 à 0,1 près : $4,3\leq4,3<4,4$.
+\end{itemize}
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Encadre 12,758 à une unité près, à 0,1 près, puis à 0,01 près.
+\item Même question pour 9,967.
+\item Trouve un nombre décimal compris entre 5,2 et 5,3.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item À une unité près : $12<12,758<13$. \quad À 0,1 près : $12,7<12,758<12,8$.
+
+À 0,01 près : $12,75<12,758<12,76$.
+\item À une unité près : $9<9,967<10$. \quad À 0,1 près : $9,9<9,967<10$, car $9,9+0,1=10$.
+
+À 0,01 près : $9,96<9,967<9,97$.
+\item $5,2=5,20$ et $5,3=5,30$. Par exemple, \textbf{5,25} convient : $5,20<5,25<5,30$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Du français aux symboles}
+\begin{enumerate}
+\item Écris avec un symbole : « 4,7 est strictement supérieur à 4,07 » ; « 13 est inférieur ou égal à 13 ».
+\item Écris en toutes lettres comment se lisent : $0,5\neq0,05$ ; \quad $18\geq12,5$.
+\item Écris tous les entiers naturels $n$ tels que $5<n\leq9$.
+\end{enumerate}
+
+\exo{Sur la demi-droite graduée}
+\begin{enumerate}
+\item Trace une demi-droite graduée d'origine $O$ en prenant 5 cm pour unité. Quelle longueur représente 0,1 ?
+\item Place les points $A(1,2)$, $B(0,6)$, $C(2,1)$ et $D(1,8)$.
+\item À l'aide de la figure, range les quatre abscisses dans l'ordre croissant.
+\end{enumerate}
+
+\exo{Comparer}
+Complète par $=$, $<$ ou $>$ :
+\[\begin{array}{l@{\hspace{2cm}}l@{\hspace{2cm}}l}
+17,4\dots17,38 & 0,9\dots1 & 8,050\dots8,05\\
+45,6\dots54,6 & 3,007\dots3,07 & 100,1\dots100,09
+\end{array}\]
+
+\exo{Ranger}
+\begin{enumerate}
+\item Range dans l'ordre croissant : 6,7 ; 7,6 ; 6,07 ; 6,77 ; 0,67.
+\item Range dans l'ordre décroissant : 2,5 ; 2,05 ; 2,55 ; 5,2 ; 2.
+\end{enumerate}
+
+\exo{Encadrer}
+Recopie et complète le tableau :
+\begin{center}
+\begin{tabular}{|C{2cm}|C{4.2cm}|C{4.2cm}|C{4.6cm}|}
+\hline\rowcolor{vert!15}\textbf{Nombre}&\textbf{à une unité près}&\textbf{à 0,1 près}&\textbf{à 0,01 près}\\\hline
+3,416&$\ldots<3,416<\ldots$&$\ldots<3,416<\ldots$&$\ldots<3,416<\ldots$\\\hline
+0,872&$\ldots<0,872<\ldots$&$\ldots<0,872<\ldots$&$\ldots<0,872<\ldots$\\\hline
+25,094&$\ldots<25,094<\ldots$&$\ldots<25,094<\ldots$&$\ldots<25,094<\ldots$\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Le chiffre caché}
+Un chiffre est caché par le symbole $\square$. Trouve \textbf{tous} les chiffres possibles :
+\begin{enumerate}
+\item $4,\square5<4,25$ ;
+\item $7,3\square>7,36$.
+\end{enumerate}
+
+\exo{La course}
+Voici les temps de quatre élèves sur 80 m : Awa 14,3 s ; Binta 14,08 s ; Sira 14,25 s ; Fatou 13,9 s.
+\begin{enumerate}
+\item Range ces temps dans l'ordre croissant.
+\item Qui a gagné la course ? Qui est arrivée dernière ?
+\item Encadre le temps de Binta à une unité près, puis à 0,1 près.
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item $4,7>4,07$ ; \quad $13\leq13$.
+\item « 0,5 est différent de 0,05 » ; \quad « 18 est supérieur ou égal à 12,5 ».
+\item Ce sont : 6 ; 7 ; 8 et 9. Le nombre 5 ne convient pas, car $5<5$ est faux ; 9 convient, car $9\leq9$ est vrai.
+\end{enumerate}
+
+\cor{2}
+\begin{enumerate}
+\item 5 cm $=$ 50 mm et 0,1 est un dixième de l'unité : 0,1 est représenté par \textbf{5 mm}.
+\item (figure réduite)
+\begin{center}
+\begin{tikzpicture}[x=4.7cm]
+\axe{0}{3}{30}{0,1,2,3}
+\pt{0.6}{B}\pt{1.2}{A}\pt{1.8}{D}\pt{2.1}{C}
+\node[above=5pt] at (0,.1){$O$};
+\end{tikzpicture}
+\end{center}
+\item De gauche à droite : $0,6<1,2<1,8<2,1$.
+\end{enumerate}
+
+\cor{3}
+\[\begin{array}{l@{\hspace{2cm}}l@{\hspace{2cm}}l}
+17,4\repr{>}17,38 & 0,9\repr{<}1 & 8,050\repr{=}8,05\\
+45,6\repr{<}54,6 & 3,007\repr{<}3,07 & 100,1\repr{>}100,09
+\end{array}\]
+
+\cor{4}
+\begin{enumerate}
+\item $0,67<6,07<6,7<6,77<7,6$.
+\item $5,2>2,55>2,5>2,05>2$.
+\end{enumerate}
+
+\cor{5}
+\begin{center}
+\begin{tabular}{|C{2cm}|C{4.2cm}|C{4.2cm}|C{4.6cm}|}
+\hline\rowcolor{vert!15}\textbf{Nombre}&\textbf{à une unité près}&\textbf{à 0,1 près}&\textbf{à 0,01 près}\\\hline
+3,416&$\rep{3}<3,416<\rep{4}$&$\rep{3,4}<3,416<\rep{3,5}$&$\rep{3,41}<3,416<\rep{3,42}$\\\hline
+0,872&$\rep{0}<0,872<\rep{1}$&$\rep{0,8}<0,872<\rep{0,9}$&$\rep{0,87}<0,872<\rep{0,88}$\\\hline
+25,094&$\rep{25}<25,094<\rep{26}$&$\rep{25}<25,094<\rep{25,1}$&$\rep{25,09}<25,094<\rep{25,1}$\\\hline
+\end{tabular}
+\end{center}
+Pour 25,094 : à 0,1 près, on garde $25,0=25$ ; à 0,01 près, $25,09+0,01=25,10=25,1$.
+
+\cor{6}
+\begin{enumerate}
+\item Les chiffres possibles sont \textbf{0 et 1} : $4,05<4,25$ et $4,15<4,25$. Le chiffre 2 ne convient pas, car $4,25=4,25$.
+\item Les chiffres possibles sont \textbf{7, 8 et 9} : 7,37 ; 7,38 et 7,39 sont strictement supérieurs à 7,36.
+\end{enumerate}
+
+\cor{7}
+\begin{enumerate}
+\item $13,9<14,08<14,25<14,3$.
+\item La gagnante est celle qui a mis le moins de temps : \textbf{Fatou} (13,9 s). La dernière est \textbf{Awa} (14,3 s).
+\item À une unité près : $14<14,08<15$. \quad À 0,1 près : $14<14,08<14,1$, car on garde $14,0=14$.
+\end{enumerate}
+
+\end{document}

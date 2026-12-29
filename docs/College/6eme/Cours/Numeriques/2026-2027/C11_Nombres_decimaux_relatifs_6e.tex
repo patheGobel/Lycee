@@ -1,0 +1,682 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C11 : Nombres décimaux relatifs}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \droite{min}{max} : droite graduée en unités ; \pt{abscisse}{nom} : point
+\newcommand{\droite}[2]{\draw[thick,->] (#1-.3,0)--(#2+.4,0);
+\foreach \n in {#1,...,#2} \draw (\n,-.12)--(\n,.12) (\n,-.12) node[below]{\ifnum\n>0 $+\n$\else$\n$\fi};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.2pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités numériques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 6 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C11 : NOMBRES DÉCIMAUX RELATIFS}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}
+\item identifier un nombre décimal relatif ;
+\item déterminer l'opposé d'un nombre relatif ;
+\item restituer les règles de l'addition des nombres décimaux relatifs ;
+\item utiliser les règles de l'addition des nombres décimaux relatifs ;
+\item restituer les règles de la soustraction de deux nombres décimaux relatifs ;
+\item utiliser les règles de la soustraction de deux nombres décimaux relatifs.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} nombres décimaux arithmétiques (C1) ; demi-droite graduée (C3) ; addition et soustraction (C5).
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Nombres positifs, nombres négatifs&1 h\\\hline
+2&Opposé d'un nombre relatif&1 h\\\hline
+3&Addition de deux nombres de même signe&1 h\\\hline
+4&Addition de deux nombres de signes contraires&1 h\\\hline
+5&Soustraction de deux nombres relatifs&1 h\\\hline
+6&Exercices d'entraînement&1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{9cm}
+\section{Nombres décimaux relatifs}
+
+\begin{activite}{au-dessus ou au-dessous du sol}
+\begin{minipage}{.63\linewidth}
+On repère des hauteurs à partir du sol, qui correspond à 0.
+
+Un oiseau est posé sur une branche à 3 m \textbf{au-dessus} du sol. Un seau est suspendu dans un puits à 2,5 m \textbf{au-dessous} du sol. Le fond du puits est à 5 m \textbf{au-dessous} du sol.
+\begin{enumerate}
+\item On note $+3$ la hauteur de l'oiseau. Quel signe peut-on utiliser pour les hauteurs au-dessous du sol ?
+\item Note la hauteur du seau et celle du fond du puits.
+\item Un lézard est posé sur le sol. Quelle est sa hauteur ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[y=.56cm]
+\draw[thick,->] (0,-5.4)--(0,4.4);
+\foreach \i in {-5,...,4} \draw (-.09,\i)--(.09,\i);
+\draw[thick,vert] (-1.1,0)--(1.9,0);
+\node[left] at (-.1,.28){0};\node[vert,right] at (1.9,0){sol};
+\node[left] at (-.1,3){$+3$};
+\foreach \y/\t in {3/oiseau,-2.5/seau,-5/fond} {\fill[orangec] (0,\y) circle(2.2pt);\node[right] at (.15,\y){\t};}
+\node[left] at (-.1,-2.5){\ldots};\node[left] at (-.1,-5){\ldots};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On peut utiliser le signe $-$.
+\item Seau : $\rep{-2,5}$. \quad Fond du puits : $\rep{-5}$.
+\item Sa hauteur est 0.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Un \textbf{nombre décimal relatif} s'écrit avec un \textbf{signe} ($+$ ou $-$) suivi d'un nombre décimal arithmétique.
+\begin{itemize}
+\item Avec le signe $+$, le nombre est \textbf{positif} : $+3$ ; \ $+0,75$.
+\item Avec le signe $-$, le nombre est \textbf{négatif} : $-5$ ; \ $-2,5$.
+\item 0 est à la fois positif et négatif.
+\end{itemize}
+Le nombre écrit sans son signe est la \textbf{distance à zéro} du nombre relatif.
+\end{definition}
+
+\begin{exemple}
+\begin{itemize}
+\item $-2,5$ : le signe est $-$ et la distance à zéro est 2,5.
+\item $+3$ : le signe est $+$ et la distance à zéro est 3.
+\end{itemize}
+\end{exemple}
+
+\begin{remarque}[Remarques]
+\begin{itemize}
+\item On peut écrire un nombre positif sans son signe : $+7=7$.
+\item Si la distance à zéro est un entier naturel, on dit que le nombre est un \textbf{entier relatif} : $-5$ ; $0$ ; $+3$.
+\item Les nombres relatifs servent à noter des températures, des altitudes, des gains et des pertes\dots
+\end{itemize}
+\end{remarque}
+
+\needspace{4.5cm}
+\begin{retenir}[Sur une droite graduée]
+Les nombres négatifs sont à \textbf{gauche} de 0 et les nombres positifs sont à \textbf{droite} de 0.
+\begin{center}
+\begin{tikzpicture}[x=1.45cm]
+\droite{-5}{5}
+\pt{-3.5}{A}\pt{0}{O}\pt{2}{B}
+\end{tikzpicture}
+
+$A(-3,5)$ \qquad $O(0)$ \qquad $B(+2)$
+\end{center}
+\end{retenir}
+
+\needspace{6.5cm}
+\begin{application}
+\begin{enumerate}
+\item On donne : $-4$ ; $+2,5$ ; $7$ ; $-0,8$ ; $+12$ ; $-3,75$. Relève les nombres positifs, les nombres négatifs, puis les entiers relatifs.
+\item Traduis par un nombre relatif : une dette de 1\,500 F ; une altitude de 20 m au-dessus de la mer ; une plongée à 3 m sous la mer.
+\item Donne le signe et la distance à zéro de $-6,4$ et de $+9$.
+\item Lis l'abscisse des points $E$, $F$ et $G$ :
+\begin{center}
+\begin{tikzpicture}[x=2.2cm]
+\droite{-3}{3}
+\foreach \i in {-5,-3,-1,1,3,5} \draw (\i/2,-.07)--(\i/2,.07);
+\pt{-2}{E}\pt{1.5}{F}\pt{-0.5}{G}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Positifs : $+2,5$ ; $7$ ; $+12$. \quad Négatifs : $-4$ ; $-0,8$ ; $-3,75$. \quad Entiers relatifs : $-4$ ; $7$ ; $+12$.
+\item Dette : $-1\,500$. \quad Altitude : $+20$. \quad Plongée : $-3$.
+\item $-6,4$ : signe $-$, distance à zéro 6,4. \quad $+9$ : signe $+$, distance à zéro 9.
+\item $E(-2)$ ; \quad $F(+1,5)$ ; \quad $G(-0,5)$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Opposé d'un nombre relatif}
+
+\begin{activite}{de chaque côté de zéro}
+\begin{center}
+\begin{tikzpicture}[x=1.45cm]
+\droite{-5}{5}
+\pt{-3}{A}\pt{0}{O}\pt{3}{B}
+\draw[<->,bleu] (-3,.75)--(0,.75);\draw[<->,bleu] (0,.75)--(3,.75);
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Donne l'abscisse des points $A$ et $B$.
+\item Compare les longueurs $OA$ et $OB$.
+\item Qu'est-ce qui est pareil dans les deux abscisses ? Qu'est-ce qui est différent ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $A(-3)$ et $B(+3)$.
+\item $OA=OB$ : les deux points sont à 3 unités de $O$.
+\item La distance à zéro est la même : 3. Les signes sont différents.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Deux nombres relatifs sont \textbf{opposés} quand ils ont la \textbf{même distance à zéro} et des \textbf{signes contraires}.
+
+L'opposé d'un nombre $a$ se note $\text{opp}(a)$ ou $-a$. \quad L'opposé de 0 est 0.
+\end{definition}
+
+\begin{exemple}
+$\text{opp}(+5)=-5$ ; \qquad $\text{opp}(-2,7)=+2,7$ ; \qquad $\text{opp}(0)=0$.
+\end{exemple}
+
+\begin{retenir}[Méthode]
+Pour écrire l'opposé d'un nombre relatif, on \textbf{change son signe} et on garde sa distance à zéro.
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Donne l'opposé de : \quad $-7$ ; \quad $+4,5$ ; \quad $0$ ; \quad $-0,25$ ; \quad $12$.
+\item Complète : \quad $\text{opp}(\ldots)=-6$ ; \quad $\text{opp}(\ldots)=+1,8$.
+\item Quel est l'opposé de l'opposé de $-3$ ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item Les opposés sont : \quad $\rep{+7}$ ; \quad $\rep{-4,5}$ ; \quad $\rep{0}$ ; \quad $\rep{+0,25}$ ; \quad $\rep{-12}$ (car $12=+12$).
+\item $\text{opp}(\rep{+6})=-6$ ; \quad $\text{opp}(\rep{-1,8})=+1,8$.
+\item L'opposé de $-3$ est $+3$ et l'opposé de $+3$ est $-3$. On retrouve le nombre de départ : $\rep{-3}$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Addition de nombres décimaux relatifs}
+
+\begin{activite}{gagner ou perdre des billes}
+On note $+$ une partie où l'on gagne des billes et $-$ une partie où l'on en perd. Quatre élèves jouent deux parties. Recopie et complète le tableau :
+\begin{center}
+\begin{tabular}{|C{2cm}|C{3cm}|C{3cm}|C{2.6cm}|C{3.4cm}|}
+\hline\rowcolor{bleu!15}\textbf{Élève}&\textbf{1\textsuperscript{re} partie}&\textbf{2\textsuperscript{e} partie}&\textbf{Bilan}&\textbf{Opération}\\\hline
+Awa&gagne 5&gagne 3&$\ldots$&$(+5)+(+3)=\ldots$\\\hline
+Moussa&perd 5&perd 3&$\ldots$&$(-5)+(-3)=\ldots$\\\hline
+Binta&gagne 7&perd 4&$\ldots$&$(+7)+(-4)=\ldots$\\\hline
+Ousmane&perd 9&gagne 6&$\ldots$&$(-9)+(+6)=\ldots$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Pour Awa et Moussa, les deux nombres ont le même signe. Comment trouve-t-on le bilan ?
+\item Pour Binta et Ousmane, les signes sont contraires. Comment trouve-t-on le bilan ? Qui décide du signe ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{center}
+\begin{tabular}{|C{2cm}|C{4.6cm}|C{4cm}|}
+\hline\rowcolor{gray!15}\textbf{Élève}&\textbf{Bilan}&\textbf{Opération}\\\hline
+Awa&gagne 8 billes&$(+5)+(+3)=\rep{+8}$\\\hline
+Moussa&perd 8 billes&$(-5)+(-3)=\rep{-8}$\\\hline
+Binta&gagne 3 billes&$(+7)+(-4)=\rep{+3}$\\\hline
+Ousmane&perd 3 billes&$(-9)+(+6)=\rep{-3}$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item On garde le signe commun et on \textbf{additionne} : $5+3=8$.
+\item On \textbf{soustrait} : $7-4=3$ et $9-6=3$. Le signe est celui du nombre qui a la plus grande distance à zéro.
+\end{enumerate}
+\end{correction}
+
+\subsection{Nombres de même signe}
+
+\begin{retenir}[Règle 1 : même signe]
+Pour additionner deux nombres relatifs de \textbf{même signe} :
+\begin{enumerate}
+\item on \textbf{garde} le signe commun ;
+\item on \textbf{additionne} les distances à zéro.
+\end{enumerate}
+\end{retenir}
+
+\needspace{3.5cm}
+\begin{exemple}
+\begin{center}
+$\begin{aligned}[t]
+(+6)+(+2,5)&={+}(6+2,5)\\
+&={+}8,5
+\end{aligned}$ \hspace{3cm} $\begin{aligned}[t]
+(-4,5)+(-2,3)&={-}(4,5+2,3)\\
+&={-}6,8
+\end{aligned}$
+\end{center}
+\end{exemple}
+
+\begin{application}
+Calcule : \quad a) $(+6)+(+9)$ ; \quad b) $(-8)+(-5)$ ; \quad c) $(-2,4)+(-3,6)$ ; \quad d) $(+0,7)+(+1,5)$.
+\end{application}
+
+\begin{correction}
+\begin{center}
+a) $\begin{aligned}[t]
+(+6)+(+9)&={+}(6+9)\\
+&=\rep{+15}
+\end{aligned}$ \hspace{3cm} b) $\begin{aligned}[t]
+(-8)+(-5)&={-}(8+5)\\
+&=\rep{-13}
+\end{aligned}$
+
+\medskip
+c) $\begin{aligned}[t]
+(-2,4)+(-3,6)&={-}(2,4+3,6)\\
+&=\rep{-6}
+\end{aligned}$ \hspace{2cm} d) $\begin{aligned}[t]
+(+0,7)+(+1,5)&={+}(0,7+1,5)\\
+&=\rep{+2,2}
+\end{aligned}$
+\end{center}
+\end{correction}
+
+\needspace{6cm}
+\subsection{Nombres de signes contraires}
+
+\begin{retenir}[Règle 2 : signes contraires]
+Pour additionner deux nombres relatifs de \textbf{signes contraires} :
+\begin{enumerate}
+\item on prend le signe du nombre qui a la \textbf{plus grande distance à zéro} ;
+\item on \textbf{soustrait} la plus petite distance à zéro de la plus grande.
+\end{enumerate}
+La somme de deux nombres \textbf{opposés} est égale à 0.
+\end{retenir}
+
+\needspace{7.5cm}
+\begin{exemple}
+\begin{center}
+$\begin{aligned}[t]
+(+7,5)+(-3)&={+}(7,5-3)\\
+&={+}4,5
+\end{aligned}$ \hfill $\begin{aligned}[t]
+(-9)+(+6,2)&={-}(9-6,2)\\
+&={-}2,8
+\end{aligned}$ \hfill $(+4)+(-4)=0$
+\end{center}
+Sur la droite graduée, $(+2)+(-5)=-3$ : on part de 0, on avance de 2, puis on recule de 5.
+\begin{center}
+\begin{tikzpicture}[x=1.45cm]
+\droite{-5}{5}
+\draw[->,very thick,vert] (0,.45)--(2,.45) node[midway,above]{$+2$};
+\draw[->,very thick,orangec] (2,1.15)--(-3,1.15) node[midway,above]{$-5$};
+\draw[dashed,gris] (2,.45)--(2,1.15) (-3,1.15)--(-3,0);
+\fill[orangec] (-3,0) circle(2.2pt);
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+\begin{retenir}[Additionner plusieurs nombres relatifs]
+On peut changer l'ordre des termes et les regrouper. On regroupe les \textbf{positifs} ensemble et les \textbf{négatifs} ensemble :
+\begin{center}
+$\begin{aligned}[t]
+(+4)+(-7)+(+6)+(-1)&=[(+4)+(+6)]+[(-7)+(-1)]\\
+&=(+10)+(-8)\\
+&={+}2
+\end{aligned}$
+\end{center}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Calcule : \quad a) $(+12)+(-5)$ ; \quad b) $(-10)+(+4)$ ; \quad c) $(+3,5)+(-8)$ ; \quad d) $(-6,2)+(+6,2)$.
+\item Calcule en regroupant : \quad $(-5)+(+8)+(-6)+(+1)$.
+\item Le matin, la température dans une ville est $-3$ °C. Elle augmente ensuite de 8 °C. Quelle est la nouvelle température ?
+\end{enumerate}
+\end{application}
+
+\needspace{5cm}
+\begin{correction}
+\begin{enumerate}
+\item On compare d'abord les distances à zéro :
+\begin{center}
+a) $\begin{aligned}[t]
+(+12)+(-5)&={+}(12-5)\\
+&=\rep{+7}
+\end{aligned}$ \hfill b) $\begin{aligned}[t]
+(-10)+(+4)&={-}(10-4)\\
+&=\rep{-6}
+\end{aligned}$ \hfill c) $\begin{aligned}[t]
+(+3,5)+(-8)&={-}(8-3,5)\\
+&=\rep{-4,5}
+\end{aligned}$
+\end{center}
+d) $(-6,2)+(+6,2)=\rep{0}$, car les deux nombres sont opposés.
+\item $\begin{aligned}[t]
+(-5)+(+8)+(-6)+(+1)&=[(+8)+(+1)]+[(-5)+(-6)]\\
+&=(+9)+(-11)\\
+&=\rep{-2}
+\end{aligned}$
+\item $(-3)+(+8)=+(8-3)=\rep{+5}$. La nouvelle température est \textbf{$\boldsymbol{+5}$ °C}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Soustraction de deux nombres décimaux relatifs}
+
+\begin{activite}{l'écart entre deux hauteurs}
+\begin{enumerate}
+\item Calcule $(+8)-(+3)$, c'est-à-dire $8-3$, puis $(+8)+(-3)$. Compare.
+\item Un singe est à $+5$ m sur un arbre et un seau est à $-2$ m dans un puits.
+  \begin{enumerate}
+  \item Combien de mètres y a-t-il du seau jusqu'au sol, puis du sol jusqu'au singe ? Quel est l'écart total ?
+  \item Cet écart est la différence $(+5)-(-2)$. Calcule $(+5)+(+2)$ et compare.
+  \end{enumerate}
+\item Dans chaque cas, par quoi a-t-on remplacé la soustraction ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $8-3=5$ \ et \ $(+8)+(-3)=+5$. Les résultats sont égaux.
+\item \begin{enumerate}
+  \item Il y a 2 m jusqu'au sol, puis 5 m jusqu'au singe : l'écart est de 7 m.
+  \item $(+5)+(+2)=+7$. Donc $(+5)-(-2)=(+5)+(+2)=\rep{+7}$.
+  \end{enumerate}
+\item On a remplacé « soustraire un nombre » par « \textbf{ajouter son opposé} ».
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[Règle de la soustraction]
+\textbf{Soustraire} un nombre relatif, c'est \textbf{ajouter son opposé} :
+\[\boxed{a-b=a+\text{opp}(b)}\]
+On ne change que le signe du \textbf{deuxième} nombre. On applique ensuite les règles de l'addition.
+\end{retenir}
+
+\needspace{4cm}
+\begin{exemple}
+\begin{center}
+$\begin{aligned}[t]
+(+4)-(+9)&=(+4)+(-9)\\
+&={-}(9-4)\\
+&={-}5
+\end{aligned}$ \hfill $\begin{aligned}[t]
+(-3)-(-7)&=(-3)+(+7)\\
+&={+}(7-3)\\
+&={+}4
+\end{aligned}$ \hfill $\begin{aligned}[t]
+(-2,5)-(+1,5)&=(-2,5)+(-1,5)\\
+&={-}(2,5+1,5)\\
+&={-}4
+\end{aligned}$
+\end{center}
+\end{exemple}
+
+\begin{remarque}
+Avec les nombres relatifs, on peut toujours soustraire. Par exemple, $4-9$ était impossible avec les nombres arithmétiques ; maintenant, $4-9=(+4)-(+9)=-5$.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Calcule : \quad a) $(+6)-(+10)$ ; \quad b) $(-5)-(+3)$ ; \quad c) $(+7)-(-2)$ ; \quad d) $(-4,5)-(-1,5)$.
+\item Transforme les soustractions en additions, puis calcule : \quad $(+5)-(-3)+(-9)$.
+\item Un oiseau vole à $+12$ m et un poisson nage à $-3,5$ m. Quel est l'écart entre leurs hauteurs ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item On ajoute l'opposé du deuxième nombre :
+\begin{center}
+a) $\begin{aligned}[t]
+(+6)-(+10)&=(+6)+(-10)\\
+&={-}(10-6)\\
+&=\rep{-4}
+\end{aligned}$ \hspace{2.5cm} b) $\begin{aligned}[t]
+(-5)-(+3)&=(-5)+(-3)\\
+&={-}(5+3)\\
+&=\rep{-8}
+\end{aligned}$
+
+\medskip
+c) $\begin{aligned}[t]
+(+7)-(-2)&=(+7)+(+2)\\
+&={+}(7+2)\\
+&=\rep{+9}
+\end{aligned}$ \hspace{2.5cm} d) $\begin{aligned}[t]
+(-4,5)-(-1,5)&=(-4,5)+(+1,5)\\
+&={-}(4,5-1,5)\\
+&=\rep{-3}
+\end{aligned}$
+\end{center}
+\item $\begin{aligned}[t]
+(+5)-(-3)+(-9)&=(+5)+(+3)+(-9)\\
+&=(+8)+(-9)\\
+&=\rep{-1}
+\end{aligned}$
+\item $\begin{aligned}[t]
+(+12)-(-3,5)&=(+12)+(+3,5)\\
+&=\rep{+15,5}
+\end{aligned}$ \hspace{1.5cm} L'écart est de \textbf{15,5 m}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Reconnaître les nombres relatifs}
+On donne : $-9$ ; $+3,2$ ; $-0,5$ ; $15$ ; $+8$ ; $-6,04$.
+\begin{enumerate}
+\item Écris les nombres négatifs, puis les nombres positifs.
+\item Lesquels sont des entiers relatifs ?
+\end{enumerate}
+
+\exo{Opposé et distance à zéro}
+Recopie et complète le tableau :
+\begin{center}
+\begin{tabular}{|C{3.6cm}|C{2cm}|C{2cm}|C{2cm}|C{2cm}|C{2cm}|}
+\hline\cellcolor{vert!15}\textbf{Nombre}&$-11$&$+6,3$&$0$&&\\\hline
+\cellcolor{vert!15}\textbf{Opposé}&&&&$-4$&$+2,9$\\\hline
+\cellcolor{vert!15}\textbf{Distance à zéro}&&&&&\\\hline
+\end{tabular}
+\end{center}
+
+\exo{Additions}
+Calcule : \quad a) $(+14)+(-6)$ ; \quad b) $(-11)+(-9)$ ; \quad c) $(-7,5)+(+10)$ ; \quad d) $(+2,8)+(-5)$.
+
+\exo{Soustractions}
+Calcule : \quad a) $(+9)-(+15)$ ; \quad b) $(-12)-(-20)$ ; \quad c) $(-3,4)-(+2,6)$ ; \quad d) $(+0,5)-(-1,5)$.
+
+\exo{Vrai ou faux ?}
+Réponds par vrai ou faux et corrige les phrases fausses.
+\begin{enumerate}
+\item L'opposé de $-8$ est $+8$.
+\item La somme de deux nombres négatifs est un nombre positif.
+\item La somme de deux nombres opposés est 0.
+\item $(-6)-(-2)=-8$.
+\end{enumerate}
+
+\exo{Calculs à plusieurs termes}
+Calcule : \quad $A=(-6)+(+9)+(-4)+(+3)$ \qquad $B=(+7)-(+12)-(-2)$.
+
+\exo{Les températures}
+Dans une ville de montagne, il fait $-4$ °C le matin et $+7$ °C à midi. Le soir, la température a baissé de 9 °C par rapport à midi.
+\begin{enumerate}
+\item De combien de degrés la température a-t-elle augmenté entre le matin et midi ?
+\item Quelle est la température le soir ?
+\end{enumerate}
+
+\exo{Les comptes de la boutique}
+Un boutiquier note ses gains et ses pertes : lundi $+3\,500$ F ; mardi $-1\,200$ F ; mercredi $-2\,800$ F ; jeudi $+1\,500$~F.
+\begin{enumerate}
+\item Écris l'addition qui donne le bilan des quatre jours, puis calcule-la.
+\item A-t-il gagné ou perdu de l'argent ? Combien ?
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item Négatifs : $-9$ ; $-0,5$ ; $-6,04$. \quad Positifs : $+3,2$ ; $15$ ; $+8$.
+\item Les entiers relatifs sont : $-9$ ; $15$ et $+8$.
+\end{enumerate}
+
+\cor{2}
+\begin{center}
+\begin{tabular}{|C{3.6cm}|C{2cm}|C{2cm}|C{2cm}|C{2cm}|C{2cm}|}
+\hline\cellcolor{vert!15}\textbf{Nombre}&$-11$&$+6,3$&$0$&$\rep{+4}$&$\rep{-2,9}$\\\hline
+\cellcolor{vert!15}\textbf{Opposé}&$\rep{+11}$&$\rep{-6,3}$&$\rep{0}$&$-4$&$+2,9$\\\hline
+\cellcolor{vert!15}\textbf{Distance à zéro}&$\rep{11}$&$\rep{6,3}$&$\rep{0}$&$\rep{4}$&$\rep{2,9}$\\\hline
+\end{tabular}
+\end{center}
+
+\cor{3}
+a) $\begin{aligned}[t]
+(+14)+(-6)&={+}(14-6)\\
+&=\rep{+8}
+\end{aligned}$ \hspace{3cm} b) $\begin{aligned}[t]
+(-11)+(-9)&={-}(11+9)\\
+&=\rep{-20}
+\end{aligned}$
+
+\medskip
+c) $\begin{aligned}[t]
+(-7,5)+(+10)&={+}(10-7,5)\\
+&=\rep{+2,5}
+\end{aligned}$ \hspace{2.3cm} d) $\begin{aligned}[t]
+(+2,8)+(-5)&={-}(5-2,8)\\
+&=\rep{-2,2}
+\end{aligned}$
+
+\cor{4}
+a) $\begin{aligned}[t]
+(+9)-(+15)&=(+9)+(-15)\\
+&={-}(15-9)\\
+&=\rep{-6}
+\end{aligned}$ \hspace{2.8cm} b) $\begin{aligned}[t]
+(-12)-(-20)&=(-12)+(+20)\\
+&={+}(20-12)\\
+&=\rep{+8}
+\end{aligned}$
+
+\medskip
+c) $\begin{aligned}[t]
+(-3,4)-(+2,6)&=(-3,4)+(-2,6)\\
+&={-}(3,4+2,6)\\
+&=\rep{-6}
+\end{aligned}$ \hspace{2cm} d) $\begin{aligned}[t]
+(+0,5)-(-1,5)&=(+0,5)+(+1,5)\\
+&={+}(0,5+1,5)\\
+&=\rep{+2}
+\end{aligned}$
+
+\cor{5}
+\begin{enumerate}
+\item \textbf{Vrai} : même distance à zéro et signes contraires.
+\item \textbf{Faux} : la somme de deux nombres négatifs est un nombre négatif. Par exemple, $(-5)+(-3)=-8$.
+\item \textbf{Vrai} : par exemple, $(+4)+(-4)=0$.
+\item \textbf{Faux} : $(-6)-(-2)=(-6)+(+2)=\rep{-4}$.
+\end{enumerate}
+
+\cor{6}
+$\begin{aligned}[t]
+A&=(-6)+(+9)+(-4)+(+3)\\
+&=[(+9)+(+3)]+[(-6)+(-4)]\\
+&=(+12)+(-10)\\
+&=\rep{+2}
+\end{aligned}$ \hspace{2.5cm}
+$\begin{aligned}[t]
+B&=(+7)-(+12)-(-2)\\
+&=(+7)+(-12)+(+2)\\
+&=(+9)+(-12)\\
+&=\rep{-3}
+\end{aligned}$
+
+\cor{7}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+(+7)-(-4)&=(+7)+(+4)\\
+&=\rep{+11}
+\end{aligned}$ \hspace{1.5cm} La température a augmenté de \textbf{11 °C}.
+\item $\begin{aligned}[t]
+(+7)-(+9)&=(+7)+(-9)\\
+&=\rep{-2}
+\end{aligned}$ \hspace{1.5cm} Le soir, il fait $\boldsymbol{-2}$ \textbf{°C}.
+\end{enumerate}
+
+\cor{8}
+\begin{enumerate}
+\item On regroupe les gains ensemble et les pertes ensemble :
+\[\begin{aligned}
+(+3\,500)+(-1\,200)+(-2\,800)+(+1\,500)&=[(+3\,500)+(+1\,500)]+[(-1\,200)+(-2\,800)]\\
+&=(+5\,000)+(-4\,000)\\
+&=\rep{+1\,000}
+\end{aligned}\]
+\item Le bilan est positif : il a \textbf{gagné 1\,000 F}.
+\end{enumerate}
+
+\end{document}
