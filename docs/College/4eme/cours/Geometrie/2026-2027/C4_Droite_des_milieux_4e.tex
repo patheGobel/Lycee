@@ -1,0 +1,594 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+\usetikzlibrary{calc}
+% --- Géométrie : \pg{(x,y)}{nom}{position} place un point ; \dr{sommet}{angle} code un angle droit
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+%
+\newcommand{\cc}[2]{\mathcal C(#1\,;#2)}
+
+% \mq{point}{point}{symbole} : code l'égalité de longueurs au milieu d'un segment
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\definecolor{rougec}{RGB}{200,30,30}
+\newcommand{\pa}{/\!/}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 4}\\[4pt]
+{\Huge\bfseries\color{vertc} Droite des milieux}\\[6pt]
+{\classe{} \quad Durée : 7 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Milieu d'un segment ; symétrie centrale ; droites parallèles ; parallélogramme (propriétés et reconnaissance) ; trapèze.
+
+\textbf{\color{vertc}Matériel.} Règle graduée, équerre, compas.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Théorème 1 : démontrer que des droites sont parallèles & 1 et 2 & 1 h 30\\
+II. Théorème 2 : calculer des longueurs & 1 et 3 & 1 h 30\\
+III. Théorème 3 : démontrer qu'un point est un milieu & 4 et 5 & 1 h 30\\
+IV. Théorème 4 : parallèles et segments de même longueur & 6 et 7 & 1 h 30\\
+V. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{7 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Théorème 1 : démontrer que des droites sont parallèles}
+\begin{activite}{la droite qui passe par deux milieux}
+\begin{enumerate}
+\item Construire un triangle $ABC$ tel que $AB=6$ cm, $AC=8$ cm et $BC=7$ cm. Placer le milieu $I$ de $[AB]$ et le milieu $J$ de $[AC]$.
+\item Tracer la droite $(IJ)$. Que peut-on dire des droites $(IJ)$ et $(BC)$ ? Vérifier avec la règle et l'équerre.
+\item Mesurer $IJ$ et comparer cette longueur à $BC$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{minipage}{.56\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} Voir la figure ci-contre (figure réduite).
+
+\textbf{2)} Les droites $(IJ)$ et $(BC)$ semblent parallèles.
+
+\textbf{3)} On trouve $IJ=3,5$ cm : c'est la moitié de $BC$.
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\coordinate(B)at(0,0);\coordinate(C)at(7,0);\coordinate(A)at(1.5,5.809);
+\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(A)!.5!(C)$);
+\draw[thick](A)--(B)--(C)--cycle;\draw[vertc,thick]($(I)!-.25!(J)$)--($(I)!1.3!(J)$);
+\mq{A}{I}{|}\mq{I}{B}{|}\mq{A}{J}{\|}\mq{J}{C}{\|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{above left}\pg{(J)}{J}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Théorème 1]
+\begin{minipage}{.6\linewidth}
+Dans un triangle, si une droite passe par les \textbf{milieux de deux côtés}, alors elle est \textbf{parallèle} au troisième côté.
+
+\medskip
+Dans le triangle $ABC$ :
+
+$\left.\begin{array}{l}I\text{ milieu de }[AB]\\J\text{ milieu de }[AC]\end{array}\right\}\Rightarrow(IJ)\pa(BC)$
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\coordinate(B)at(0,0);\coordinate(C)at(5.6,0);\coordinate(A)at(1.6,3.2);
+\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(A)!.5!(C)$);
+\draw(A)--(B)(A)--(C);\draw[orangec,very thick](B)--(C)($(I)!-.25!(J)$)--($(I)!1.3!(J)$);
+\mq{A}{I}{|}\mq{I}{B}{|}\mq{A}{J}{\|}\mq{J}{C}{\|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{above left}\pg{(J)}{J}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\textbf{Démonstration} (elle prouve aussi le théorème 2).\par
+\begin{minipage}{.56\linewidth}\setlength{\parskip}{5pt}
+Soit $K$ le symétrique de $I$ par rapport à $J$.
+
+\textbf{Étape 1.} $J$ est le milieu de $[AC]$ et de $[IK]$ : les diagonales du quadrilatère $AICK$ ont le même milieu, donc $AICK$ est un parallélogramme. On a donc $(AI)\pa(CK)$ et $AI=CK$.
+
+\textbf{Étape 2.} $I$ est le milieu de $[AB]$, donc $IB=AI=CK$ et $(IB)\pa(CK)$. Le quadrilatère $IBCK$ est donc un parallélogramme.
+\end{minipage}\hfill
+\begin{minipage}{.41\linewidth}\centering
+\begin{tikzpicture}[scale=.78]
+\coordinate(B)at(0,0);\coordinate(C)at(4.6,0);\coordinate(A)at(1.4,3.2);
+\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(A)!.5!(C)$);\coordinate(K)at($(I)!2!(J)$);
+\fill[vertc!12](I)--(B)--(C)--(K)--cycle;
+\draw[thick](A)--(B)--(C)--cycle;\draw[vertc,thick](I)--(K);\draw[orangec,dashed,thick](A)--(K)--(C)--(I);
+\mq{A}{I}{|}\mq{I}{B}{|}\mq{C}{K}{|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{left}\pg{(J)}{J}{above=1pt}\pg{(K)}{K}{right}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Conclusion.} Dans le parallélogramme $IBCK$, on a $(IK)\pa(BC)$ et $IK=BC$. Or $J$ est le milieu de $[IK]$, donc $(IJ)\pa(BC)$ et $IJ=\f{IK}2=\f{BC}2$.
+
+\begin{methode}{démontrer que deux droites sont parallèles}
+\begin{enumerate}
+\item On choisit un triangle dont un côté est porté par l'une des deux droites.
+\item On vérifie que l'autre droite passe par les milieux des deux autres côtés.
+\item On cite le théorème 1 et on conclut.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle. $D$ est le symétrique de $A$ par rapport à $B$ et $E$ est le symétrique de $A$ par rapport à $C$.
+\begin{enumerate}
+\item Faire une figure.
+\item Démontrer que les droites $(BC)$ et $(DE)$ sont parallèles.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.58\linewidth}
+\textbf{2)} \raiso{$D$ est le symétrique de $A$ par rapport à $B$, donc $B$ est le milieu de $[AD]$. De même, $C$ est le milieu de $[AE]$.}{dans un triangle, si une droite passe par les milieux de deux côtés, alors elle est parallèle au troisième côté.}{dans le triangle $ADE$, $(BC)\pa(DE)$.}
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\coordinate(A)at(1.6,4);\coordinate(D)at(0,0);\coordinate(E)at(5.6,.4);
+\coordinate(B)at($(A)!.5!(D)$);\coordinate(C)at($(A)!.5!(E)$);
+\draw[thick](A)--(D)(A)--(E);\draw[orangec,very thick](B)--(C)(D)--(E);
+\mq{A}{B}{|}\mq{B}{D}{|}\mq{A}{C}{\|}\mq{C}{E}{\|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{left}\pg{(C)}{C}{above right}\pg{(D)}{D}{below}\pg{(E)}{E}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}
+$ABCD$ est un quadrilatère. $I$, $J$, $K$ et $L$ sont les milieux respectifs de $[AB]$, $[BC]$, $[CD]$ et $[DA]$.
+\begin{enumerate}
+\item Démontrer que $(IJ)\pa(AC)$, puis que $(LK)\pa(AC)$. Que peut-on en déduire pour $(IJ)$ et $(LK)$ ?
+\item Démontrer que $IJKL$ est un parallélogramme.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.58\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} Dans le triangle $ABC$, $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[BC]$. D'après le théorème 1, $(IJ)\pa(AC)$.
+
+Dans le triangle $ACD$, $L$ est le milieu de $[DA]$ et $K$ est le milieu de $[CD]$. D'après le théorème 1, $(LK)\pa(AC)$.
+
+Deux droites parallèles à une même droite sont parallèles, donc $(IJ)\pa(LK)$.
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\coordinate(A)at(.4,.6);\coordinate(B)at(5.4,0);\coordinate(C)at(4.6,3.6);\coordinate(D)at(1.2,4.2);
+\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(B)!.5!(C)$);\coordinate(K)at($(C)!.5!(D)$);\coordinate(L)at($(D)!.5!(A)$);
+\fill[vertc!12](I)--(J)--(K)--(L)--cycle;
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw[dashed](A)--(C)(B)--(D);\draw[vertc,very thick](I)--(J)--(K)--(L)--cycle;
+\pg{(A)}{A}{below left}\pg{(B)}{B}{below right}\pg{(C)}{C}{above right}\pg{(D)}{D}{above left}
+\pg{(I)}{I}{below}\pg{(J)}{J}{right}\pg{(K)}{K}{above}\pg{(L)}{L}{left}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{2)} On démontre de la même façon, dans les triangles $BCD$ et $ABD$, que $(JK)\pa(BD)$ et $(IL)\pa(BD)$, donc $(JK)\pa(IL)$.
+
+Le quadrilatère $IJKL$ a ses côtés opposés parallèles deux à deux : c'est un parallélogramme.
+\end{correction}
+
+%====================================================
+\section{Théorème 2 : calculer des longueurs}
+\begin{propriete}[Théorème 2]
+Dans un triangle, si un segment joint les \textbf{milieux de deux côtés}, alors sa longueur est égale à la \textbf{moitié} de celle du troisième côté.
+
+\medskip
+Dans le triangle $ABC$ :\quad
+$\left.\begin{array}{l}I\text{ milieu de }[AB]\\J\text{ milieu de }[AC]\end{array}\right\}\Rightarrow IJ=\f{BC}2$ \qquad ou encore \quad $BC=2\times IJ$.
+\end{propriete}
+
+\begin{application}
+$ABC$ est un triangle, $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[AC]$.
+\begin{enumerate}
+\item On donne $BC=9$ cm. Calculer $IJ$.
+\item On donne $IJ=3,2$ cm. Calculer $BC$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\raiso{$I$ est le milieu de $[AB]$ et $J$ est le milieu de $[AC]$.}{dans un triangle, si un segment joint les milieux de deux côtés, alors sa longueur est la moitié de celle du troisième côté.}{$IJ=\f{BC}2$.}
+\[\text{1)}\quad\begin{aligned}[t]
+IJ&=\f92\\
+&=4,5\text{ cm}
+\end{aligned}\qquad\qquad\qquad
+\text{2)}\quad\begin{aligned}[t]
+BC&=2\times3,2\\
+&=6,4\text{ cm}
+\end{aligned}\]
+\end{correction}
+
+\begin{application}
+$ABC$ est un triangle tel que $AB=6$ cm, $AC=8$ cm et $BC=10$ cm. $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AC]$ et $[BC]$.
+\begin{enumerate}
+\item Calculer $IJ$, $JK$ et $IK$.
+\item Comparer le périmètre du triangle $IJK$ à celui du triangle $ABC$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\textbf{1)} On applique trois fois le théorème 2 dans le triangle $ABC$ :
+
+$I$ et $J$ milieux de $[AB]$ et $[AC]$ : $IJ=\f{BC}2=5$ cm ;
+
+$J$ et $K$ milieux de $[AC]$ et $[BC]$ : $JK=\f{AB}2=3$ cm ;
+
+$I$ et $K$ milieux de $[AB]$ et $[BC]$ : $IK=\f{AC}2=4$ cm.
+
+\textbf{2)} Périmètre de $ABC$ : $6+8+10=24$ cm.
+
+Périmètre de $IJK$ : $5+3+4=12$ cm. C'est la moitié.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.5]
+\coordinate(B)at(0,0);\coordinate(C)at(10,0);\coordinate(A)at(3.6,4.8);
+\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(A)!.5!(C)$);\coordinate(K)at(5,0);
+\fill[vertc!12](I)--(J)--(K)--cycle;\draw[thick](A)--(B)--(C)--cycle;\draw[vertc,very thick](I)--(J)--(K)--cycle;
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{above left}\pg{(J)}{J}{above right}\pg{(K)}{K}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}[La mare]
+Une mare empêche de mesurer directement la distance entre deux arbres $B$ et $C$. On choisit un point $A$ d'où l'on peut marcher vers $B$ et vers $C$. On place un piquet au milieu $M$ de $[AB]$ et un autre au milieu $N$ de $[AC]$. On mesure $MN=37$ m. Calculer la distance $BC$.
+\end{application}
+\begin{correction}
+Dans le triangle $ABC$, $M$ est le milieu de $[AB]$ et $N$ est le milieu de $[AC]$. D'après le théorème 2, $MN=\f{BC}2$, donc :
+\[\begin{aligned}
+BC&=2\times MN\\
+&=2\times37\\
+&=74
+\end{aligned}\]
+Les deux arbres sont distants de 74 m.
+\end{correction}
+
+%====================================================
+\section{Théorème 3 : démontrer qu'un point est un milieu}
+\begin{activite}{une parallèle qui passe par un milieu}
+\begin{enumerate}
+\item Tracer un triangle $ABC$. Placer le milieu $I$ de $[AB]$.
+\item Tracer la droite $(d)$ passant par $I$ et parallèle à $(BC)$. Elle coupe $[AC]$ en $J$.
+\item Mesurer $AJ$ et $JC$. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+On trouve $AJ=JC$ : le point $J$ semble être le milieu de $[AC]$.
+\end{correction}
+
+\begin{propriete}[Théorème 3]
+\begin{minipage}{.6\linewidth}
+Dans un triangle, si une droite passe par le \textbf{milieu d'un côté} et est \textbf{parallèle à un deuxième côté}, alors elle passe par le \textbf{milieu du troisième côté}.
+
+\medskip
+Dans le triangle $ABC$, avec $J$ sur $[AC]$ :
+
+$\left.\begin{array}{l}I\text{ milieu de }[AB]\\(IJ)\pa(BC)\end{array}\right\}\Rightarrow J\text{ milieu de }[AC]$
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\coordinate(B)at(0,0);\coordinate(C)at(5.6,0);\coordinate(A)at(1.6,3.2);
+\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(A)!.5!(C)$);
+\draw(A)--(B)(A)--(C);\draw[orangec,very thick](B)--(C)($(I)!-.25!(J)$)--($(I)!1.4!(J)$)node[right]{$(d)$};
+\mq{A}{I}{|}\mq{I}{B}{|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{above left}\pg{(J)}{J}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+\textbf{Démonstration.} Soit $J'$ le milieu de $[AC]$. D'après le théorème 1, $(IJ')\pa(BC)$. Or, par le point $I$, il passe une \textbf{seule} droite parallèle à $(BC)$. Les droites $(IJ)$ et $(IJ')$ sont donc confondues, et elles coupent $[AC]$ au même point : $J=J'$. Donc $J$ est le milieu de $[AC]$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}\hline
+& \textbf{Ce que l'on sait (dans un triangle)} & \textbf{Ce que l'on démontre}\\\hline
+\textbf{Théorème 1} & deux milieux & deux droites parallèles\\\hline
+\textbf{Théorème 2} & deux milieux & une longueur (la moitié ou le double)\\\hline
+\textbf{Théorème 3} & un milieu et deux droites parallèles & un autre milieu\\\hline
+\end{tabular}
+\end{center}
+
+\begin{application}
+$RST$ est un triangle tel que $RT=7$ cm. $M$ est le milieu de $[RS]$. La parallèle à $(ST)$ passant par $M$ coupe $[RT]$ en $N$.
+\begin{enumerate}
+\item Démontrer que $N$ est le milieu de $[RT]$.
+\item Calculer $RN$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item \raiso{dans le triangle $RST$, $M$ est le milieu de $[RS]$ et $(MN)\pa(ST)$.}{dans un triangle, si une droite passe par le milieu d'un côté et est parallèle à un deuxième côté, alors elle passe par le milieu du troisième côté.}{$N$ est le milieu de $[RT]$.}
+\item $RN=\f{RT}2=\f72=3,5$ cm.
+\end{enumerate}
+\end{correction}
+
+\begin{application}
+$ABCD$ est un trapèze de bases $[AB]$ et $[CD]$, avec $AB=4$ cm et $CD=7$ cm. $I$ est le milieu de $[AD]$. La parallèle aux bases passant par $I$ coupe la diagonale $[AC]$ en $K$ et le côté $[BC]$ en $J$.
+\begin{enumerate}
+\item Démontrer que $K$ est le milieu de $[AC]$, puis que $J$ est le milieu de $[BC]$.
+\item Calculer $IK$, $KJ$, puis $IJ$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.58\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} Dans le triangle $ACD$, $I$ est le milieu de $[AD]$ et $(IK)\pa(DC)$. D'après le théorème 3, $K$ est le milieu de $[AC]$.
+
+Dans le triangle $ABC$, $K$ est le milieu de $[AC]$ et $(KJ)\pa(AB)$. D'après le théorème 3, $J$ est le milieu de $[BC]$.
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\coordinate(D)at(0,0);\coordinate(C)at(7,0);\coordinate(A)at(1.4,3);\coordinate(B)at(5.4,3);
+\coordinate(I)at($(A)!.5!(D)$);\coordinate(J)at($(B)!.5!(C)$);\coordinate(K)at($(A)!.5!(C)$);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw(A)--(C);\draw[vertc,very thick](I)--(J);
+\mq{A}{I}{|}\mq{I}{D}{|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{above}\pg{(C)}{C}{below}\pg{(D)}{D}{below}\pg{(I)}{I}{left}\pg{(J)}{J}{right}\pg{(K)}{K}{above right}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{2)} On utilise le théorème 2 dans les triangles $ACD$ et $ABC$ :
+\[\begin{aligned}[t]
+IK&=\f{DC}2\\
+&=3,5\text{ cm}
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+KJ&=\f{AB}2\\
+&=2\text{ cm}
+\end{aligned}\qquad\qquad
+\begin{aligned}[t]
+IJ&=IK+KJ\\
+&=5,5\text{ cm}
+\end{aligned}\]
+\end{correction}
+\remarque L'exercice précédent démontre un résultat général : dans un trapèze, la parallèle aux bases qui passe par le milieu d'un côté non parallèle passe aussi par le milieu de l'autre.
+
+%====================================================
+\section{Théorème 4 : parallèles et segments de même longueur}
+\begin{activite}{les lignes du cahier}
+\begin{enumerate}
+\item Sur une feuille de cahier, repasser en couleur trois lignes consécutives $(d_1)$, $(d_2)$ et $(d_3)$.
+\item Tracer une droite $(D)$ qui coupe ces lignes en $A$, $B$ et $C$. Mesurer $AB$ et $BC$.
+\item Tracer une autre droite $(D')$, plus inclinée, qui les coupe en $A'$, $B'$ et $C'$. Mesurer $A'B'$ et $B'C'$. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+On trouve $AB=BC$ et $A'B'=B'C'$. Les longueurs $AB$ et $A'B'$ peuvent être différentes, mais sur chaque droite les deux segments ont la même longueur.
+\end{correction}
+
+\begin{propriete}[Théorème 4]
+\begin{minipage}{.57\linewidth}
+Si trois droites parallèles découpent sur une sécante deux segments consécutifs \textbf{de même longueur}, alors elles découpent sur toute autre sécante deux segments consécutifs \textbf{de même longueur}.
+
+\medskip
+$\left.\begin{array}{l}(d_1)\pa(d_2)\pa(d_3)\\AB=BC\end{array}\right\}\Rightarrow A'B'=B'C'$
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\foreach\y/\n in{2.6/1,1.3/2,0/3}\draw[orangec,thick](-.3,\y)--(6,\y)node[right]{$(d_\n)$};
+\coordinate(A)at(1.5,2.6);\coordinate(B)at(1.1,1.3);\coordinate(C)at(.7,0);
+\coordinate(P)at(3.2,2.6);\coordinate(Q)at(4.2,1.3);\coordinate(R)at(5.2,0);
+\draw[thick]($(C)!1.2!(A)$)node[above]{$(D)$}--($(A)!1.2!(C)$);\draw[thick]($(R)!1.2!(P)$)node[above]{$(D')$}--($(P)!1.2!(R)$);
+\mq{A}{B}{|}\mq{B}{C}{|}\mq{P}{Q}{\|}\mq{Q}{R}{\|}
+\pg{(A)}{A}{above left}\pg{(B)}{B}{above left}\pg{(C)}{C}{above left}\pg{(P)}{A'}{above right}\pg{(Q)}{B'}{above right}\pg{(R)}{C'}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+\textbf{Justification.} Si les droites $(D)$ et $(D')$ sont parallèles, $AA'B'B$ et $BB'C'C$ sont des parallélogrammes, donc $A'B'=AB=BC=B'C'$. Dans le cas de la figure, $AA'C'C$ est un trapèze de bases $[AA']$ et $[CC']$. $B$ est le milieu de $[AC]$ et $(BB')$ est parallèle aux bases. D'après l'exercice d'application 7, $B'$ est le milieu de $[A'C']$, donc $A'B'=B'C'$.
+
+\remarque Le théorème reste vrai avec plus de trois droites parallèles.
+
+\begin{application}
+Les droites $(d_1)$, $(d_2)$ et $(d_3)$ sont parallèles. Une droite les coupe en $A$, $B$ et $C$ ; une autre les coupe en $E$, $F$ et $G$. On donne $AB=BC=3$ cm.
+\begin{enumerate}
+\item Comparer $EF$ et $FG$.
+\item On donne $EF=4,2$ cm. Calculer $FG$ et $EG$.
+\item Une troisième droite coupe $(d_1)$, $(d_2)$ et $(d_3)$ en $R$, $S$ et $T$, avec $RT=10$ cm. Calculer $RS$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item \raiso{$(d_1)\pa(d_2)\pa(d_3)$ et $AB=BC$.}{si trois droites parallèles découpent sur une sécante deux segments consécutifs de même longueur, alors elles découpent sur toute autre sécante deux segments consécutifs de même longueur.}{$EF=FG$.}
+\item $FG=EF=4,2$ cm et $EG=2\times4,2=8,4$ cm.
+\item D'après le théorème 4, $RS=ST$, donc $RS=\f{RT}2=5$ cm.
+\end{enumerate}
+\end{correction}
+
+\begin{application}[Partager un segment]
+Tracer un segment $[AB]$ de 7 cm. Le partager en trois segments de même longueur, sans mesurer ni calculer. Justifier la construction.
+\end{application}
+\begin{correction}
+\begin{minipage}{.55\linewidth}\setlength{\parskip}{5pt}
+\textbf{Construction.}
+
+\textbf{1)} On trace une demi-droite $[Ax)$ qui n'est pas portée par $(AB)$.
+
+\textbf{2)} Avec un écartement de compas fixe, on place sur $[Ax)$ les points $M$, $N$ et $P$ tels que $AM=MN=NP$.
+
+\textbf{3)} On trace $(PB)$, puis les parallèles à $(PB)$ passant par $N$ et par $M$. Elles coupent $[AB]$ en $F$ et en $E$.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(0,0);\coordinate(B)at(7,0);\coordinate(P)at(35:4.8);\coordinate(M)at(35:1.6);\coordinate(N)at(35:3.2);
+\coordinate(E)at(2.333,0);\coordinate(F)at(4.667,0);
+\draw[thick](A)--(B);\draw(A)--(35:5.6)node[right]{$x$};
+\draw[vertc,thick]($(B)!-.1!(P)$)--($(B)!1.1!(P)$);\draw[vertc,thick]($(F)!-.13!(N)$)--($(F)!1.15!(N)$);\draw[vertc,thick]($(E)!-.2!(M)$)--($(E)!1.25!(M)$);
+\mq{A}{M}{|}\mq{M}{N}{|}\mq{N}{P}{|}\mq{A}{E}{\|}\mq{E}{F}{\|}\mq{F}{B}{\|}
+\pg{(A)}{A}{left}\pg{(B)}{B}{right=2pt}\pg{(M)}{M}{above left}\pg{(N)}{N}{above left}\pg{(P)}{P}{above=3pt}\pg{(E)}{E}{below left}\pg{(F)}{F}{below left}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Justification.} Dans le triangle $ANF$, $M$ est le milieu de $[AN]$ et $(ME)\pa(NF)$. D'après le théorème 3, $E$ est le milieu de $[AF]$, donc $AE=EF$.
+
+Les droites $(ME)$, $(NF)$ et $(PB)$ sont parallèles et $MN=NP$. D'après le théorème 4, $EF=FB$.
+
+Donc $AE=EF=FB$ : le segment $[AB]$ est partagé en trois segments de même longueur.
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+$ABC$ est un triangle, $I$ est un point de $[AB]$ et $J$ est un point de $[AC]$.
+\begin{enumerate}
+\item Si $I$ et $J$ sont les milieux de $[AB]$ et $[AC]$, alors $(IJ)\pa(BC)$.
+\item Si $I$ et $J$ sont les milieux de $[AB]$ et $[AC]$ et si $BC=12$ cm, alors $IJ=24$ cm.
+\item Si $I$ est le milieu de $[AB]$, alors $J$ est le milieu de $[AC]$.
+\item Si $I$ est le milieu de $[AB]$ et si $(IJ)\pa(BC)$, alors $AC=2\times AJ$.
+\item Pour démontrer qu'un point est un milieu, on peut utiliser le théorème 3.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Vrai} : c'est le théorème 1.
+\item \textbf{Faux} : $IJ$ est la moitié de $BC$, donc $IJ=6$ cm.
+\item \textbf{Faux} : il faut aussi que $(IJ)$ soit parallèle à $(BC)$.
+\item \textbf{Vrai} : d'après le théorème 3, $J$ est le milieu de $[AC]$.
+\item \textbf{Vrai} : sa conclusion est qu'un point est un milieu.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : une démonstration en deux étapes}
+$ABC$ est un triangle tel que $AC=9$ cm. $I$ est le milieu de $[BC]$ et $J$ est le milieu de $[AI]$. La droite $(BJ)$ coupe $[AC]$ en $K$. La parallèle à $(BK)$ passant par $I$ coupe $[AC]$ en $L$.
+\begin{enumerate}
+\item Démontrer que $L$ est le milieu de $[KC]$.
+\item Démontrer que $K$ est le milieu de $[AL]$.
+\item En déduire que $AK=KL=LC$, puis calculer $AK$.
+\item On donne $BK=8$ cm. Calculer $IL$, puis $JK$.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.56\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} Dans le triangle $BCK$, $I$ est le milieu de $[BC]$ et $(IL)\pa(BK)$. D'après le théorème 3, $L$ est le milieu de $[KC]$.
+
+\textbf{2)} Dans le triangle $AIL$, $J$ est le milieu de $[AI]$ et $(JK)\pa(IL)$. D'après le théorème 3, $K$ est le milieu de $[AL]$.
+
+\textbf{3)} $L$ est le milieu de $[KC]$, donc $KL=LC$. $K$ est le milieu de $[AL]$, donc $AK=KL$. Ainsi $AK=KL=LC$ et $AK=\f93=3$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\coordinate(B)at(0,0);\coordinate(C)at(7,0);\coordinate(A)at(2,4.4);
+\coordinate(I)at($(B)!.5!(C)$);\coordinate(J)at($(A)!.5!(I)$);\coordinate(K)at($(A)!.33333!(C)$);\coordinate(L)at($(A)!.66667!(C)$);
+\draw[thick](A)--(B)--(C)--cycle;\draw(A)--(I);\draw[orangec,very thick](B)--(K)(I)--(L);
+\mq{B}{I}{|}\mq{I}{C}{|}\mq{A}{J}{\|}\mq{J}{I}{\|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{below}\pg{(J)}{J}{left=2pt}\pg{(K)}{K}{above right}\pg{(L)}{L}{above right}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{4)} On utilise le théorème 2 dans les triangles $BCK$ et $AIL$ :
+\[\begin{aligned}[t]
+IL&=\f{BK}2\\
+&=4\text{ cm}
+\end{aligned}\qquad\qquad\qquad
+\begin{aligned}[t]
+JK&=\f{IL}2\\
+&=2\text{ cm}
+\end{aligned}\]
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+\begin{minipage}{.55\linewidth}
+La façade du toit d'une case est un triangle $ABC$ tel que $AB=AC=6$ m et $BC=10$ m. Pour la renforcer, un menuisier fixe deux barres horizontales, parallèles à $(BC)$ :
+
+-- la barre $[MN]$, où $M$ est le milieu de $[AB]$ et $N$ un point de $[AC]$ ;
+
+-- la barre $[PQ]$, où $P$ est le milieu de $[AM]$ et $Q$ un point de $[AC]$.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.58]
+\coordinate(B)at(0,0);\coordinate(C)at(10,0);\coordinate(A)at(5,3.317);
+\coordinate(M)at($(A)!.5!(B)$);\coordinate(N)at($(A)!.5!(C)$);\coordinate(P)at($(A)!.25!(B)$);\coordinate(Q)at($(A)!.25!(C)$);
+\draw[thick](A)--(B)--(C)--cycle;\draw[vertc,very thick](M)--(N)(P)--(Q);
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(M)}{M}{above left}\pg{(N)}{N}{above right}\pg{(P)}{P}{above left}\pg{(Q)}{Q}{above right}
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}
+\item À quelle distance de $A$, sur $[AC]$, faut-il fixer l'extrémité $N$ ? Justifier.
+\item À quelle distance de $A$ faut-il fixer l'extrémité $Q$ ? Justifier.
+\item Calculer les longueurs $MN$ et $PQ$.
+\item Le bois coûte $2\,000$ F le mètre. Calculer le prix des deux barres.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item Dans le triangle $ABC$, $M$ est le milieu de $[AB]$ et $(MN)\pa(BC)$. D'après le théorème 3, $N$ est le milieu de $[AC]$, donc $AN=\f62=3$ m.
+\item $(PQ)$ et $(MN)$ sont parallèles à $(BC)$, donc $(PQ)\pa(MN)$. Dans le triangle $AMN$, $P$ est le milieu de $[AM]$ et $(PQ)\pa(MN)$. D'après le théorème 3, $Q$ est le milieu de $[AN]$, donc $AQ=\f32=1,5$ m.
+\item On utilise le théorème 2 dans les triangles $ABC$ et $AMN$ : $MN=\f{BC}2=5$ m et $PQ=\f{MN}2=2,5$ m.
+\item La longueur totale est $5+2,5=7,5$ m et $7,5\times2\,000=15\,000$. Les deux barres coûtent $15\,000$ F.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=4pt]
+\item \textbf{Théorème 1 :} dans un triangle, deux milieux $\Rightarrow$ la droite qui les joint est parallèle au troisième côté.
+\item \textbf{Théorème 2 :} dans un triangle, deux milieux $\Rightarrow$ le segment qui les joint mesure la moitié du troisième côté.
+\item \textbf{Théorème 3 :} dans un triangle, un milieu et une parallèle à un côté $\Rightarrow$ un autre milieu.
+\item \textbf{Théorème 4 :} trois parallèles et deux segments égaux sur une sécante $\Rightarrow$ deux segments égaux sur toute autre sécante.
+\end{itemize}
+Avant de citer un théorème, on nomme toujours le \textbf{triangle} dans lequel on l'applique (théorèmes 1, 2 et 3).
+\end{definition}
+\end{document}
