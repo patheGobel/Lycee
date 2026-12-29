@@ -1,0 +1,862 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Ba}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C2 : Symétrie centrale}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\usetikzlibrary{calc,angles,quotes}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\newcommand{\grille}[4]{\draw[black!20] (#1,#2) grid (#3,#4);}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+% \drapeau : figure sans aucune symétrie
+\newcommand{\drapeau}[1]{\draw[#1] (0.5,0.2)--(0.5,1.7)--(1.6,1.3)--(0.5,0.9);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=4mm,bottom=4mm]
+{\large Chapitre 2}\\[4pt]
+{\LARGE\bfseries SYMÉTRIE CENTRALE}\\[6pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee{} \quad|\quad Durée : 13 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt,topsep=1pt]
+\item construire le symétrique d'un point par rapport à un point ;
+\item reconnaître sur une figure codée le symétrique d'un point par rapport à un point donné ;
+\item construire le symétrique d'un segment par rapport à un point donné ;
+\item construire le symétrique d'une demi-droite par rapport à un point donné ;
+\item construire le symétrique d'une droite par rapport à un point donné ;
+\item reconnaître deux figures symétriques par rapport à un point ;
+\item reconnaître une figure globalement invariante par une symétrie centrale ;
+\item reconnaître le centre de symétrie d'une figure ;
+\item restituer la propriété de conservation de l'alignement ;
+\item restituer la propriété de conservation des longueurs ;
+\item restituer la propriété de conservation du parallélisme ;
+\item restituer la propriété de conservation de l'orthogonalité ;
+\item restituer la propriété de conservation des aires ;
+\item restituer la propriété de conservation des angles ;
+\item comparer des aires en utilisant la conservation des aires ;
+\item comparer des longueurs en utilisant la conservation des longueurs ;
+\item faire une construction en utilisant une propriété de la symétrie centrale ;
+\item résoudre des problèmes en utilisant les propriétés de la symétrie centrale.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Milieu d'un segment ; droites parallèles et perpendiculaires ; angles ; aires du rectangle et du triangle rectangle ; symétrie orthogonale (6\textsuperscript{e}).
+
+\textbf{\color{vert}Matériel.} Règle graduée, compas, équerre, rapporteur, papier calque.
+
+\Needspace{6cm}
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{vert!12}\textbf{Partie} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Symétrique d'un point & 1 et 2 & 2 h\\\hline
+II. Symétrique d'un segment, d'une demi-droite, d'une droite & 3 à 5 & 3 h\\\hline
+III. Figures symétriques et centre de symétrie & 6 à 8 & 2 h 30\\\hline
+IV. Propriétés de la symétrie centrale & 9 à 14 & 2 h\\\hline
+V. Utiliser les propriétés & 15 à 18 & 2 h\\\hline
+VI. Exercices de synthèse & tous & 1 h 30\\\hline
+\end{tabular}\end{center}
+
+%==================================================
+\Needspace{9cm}
+\section{Symétrique d'un point}
+
+\begin{activite}{le demi-tour}
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\item Placer deux points $O$ et $M$ sur une feuille, puis les reproduire sur un papier calque.
+\item Piquer la pointe du compas en $O$ et faire tourner le calque d'un \textbf{demi-tour}. Marquer sur la feuille le point $M'$ où arrive $M$.
+\item Que peut-on dire des points $M$, $O$ et $M'$ ? Comparer $OM$ et $OM'$.
+\item Que représente $O$ pour le segment $[MM']$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}\centering
+\begin{tikzpicture}
+\coordinate (O) at (0,0);\coordinate (M) at (-1.6,-0.8);
+\pt{O}{below right}\pt{M}{below left}
+\draw[->,black!55] (M) arc[start angle=206.6,end angle=40,radius=1.789];
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item Les points $M$, $O$ et $M'$ sont alignés et $OM=OM'$.
+\item $O$ est donc le \textbf{milieu} du segment $[MM']$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}\centering
+\begin{tikzpicture}
+\coordinate (O) at (0,0);\coordinate (M) at (-1.6,-0.8);\sym{M}{O}{M'}
+\draw (M)--(M');\cod{M}{O}{//}\cod{O}{M'}{//}
+\pt{O}{above}\pt{M}{below left}\pt{M'}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{definition}
+\begin{itemize}[itemsep=2pt]
+\item Le \textbf{symétrique} d'un point $M$ par rapport à un point $O$ ($M\neq O$) est le point $M'$ tel que $O$ est le \textbf{milieu} du segment $[MM']$.
+\item Le symétrique de $O$ par rapport à $O$ est $O$ lui-même.
+\end{itemize}
+On dit que $M$ et $M'$ sont symétriques par rapport à $O$. La transformation qui à $M$ associe $M'$ est la \textbf{symétrie centrale de centre $O$}.
+\end{definition}
+
+\begin{methode}[Méthode : construire le symétrique $M'$ de $M$ par rapport à $O$]
+\begin{minipage}{0.31\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (O) at (0,0);\coordinate (M) at (-1.6,-0.8);\coordinate (N) at (2.4,1.2);
+\draw (M)--(N);\pt{O}{above left}\pt{M}{below}
+\end{tikzpicture}
+
+\small\textbf{1.} Tracer la demi-droite $[MO)$.
+\end{minipage}\hfill
+\begin{minipage}{0.31\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (O) at (0,0);\coordinate (M) at (-1.6,-0.8);\coordinate (N) at (2.4,1.2);
+\draw (M)--(N);\draw[orangef,thick] (5:1.789) arc[start angle=5,end angle=50,radius=1.789];
+\draw[orangef,thick] (190:1.789) arc[start angle=190,end angle=222,radius=1.789];
+\pt{O}{above left}\pt{M}{left=3pt}
+\end{tikzpicture}
+
+\small\textbf{2.} Avec le compas, reporter la longueur $OM$ de l'autre côté de $O$.
+\end{minipage}\hfill
+\begin{minipage}{0.31\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (O) at (0,0);\coordinate (M) at (-1.6,-0.8);\coordinate (N) at (2.4,1.2);\sym{M}{O}{M'}
+\draw (M)--(N);\cod{M}{O}{//}\cod{O}{M'}{//}
+\pt{O}{above left}\pt{M}{below}\pt{M'}{below right}
+\end{tikzpicture}
+
+\small\textbf{3.} Placer $M'$ et coder les longueurs égales.
+\end{minipage}
+\end{methode}
+
+\begin{methode}[Méthode : reconnaître le symétrique d'un point sur une figure codée]
+Pour affirmer que $M'$ est le symétrique de $M$ par rapport à $O$, il faut vérifier \textbf{deux conditions} :
+\begin{enumerate}[itemsep=1pt]
+\item les points $M$, $O$ et $M'$ sont \textbf{alignés}, dans cet ordre ;
+\item le codage indique que $OM=OM'$.
+\end{enumerate}
+\end{methode}
+
+\begin{exercice}
+Reproduire la figure sur un quadrillage, puis construire les symétriques $A'$, $B'$ et $C'$ des points $A$, $B$ et $C$ par rapport à $O$.
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\grille{-4}{-3}{4}{3}
+\coordinate (O) at (0,0);\coordinate (A) at (-3,2);\coordinate (B) at (-1,-2);\coordinate (C) at (3,1);
+\pt{O}{below right}\pt{A}{above}\pt{B}{below}\pt{C}{above}
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+
+\begin{correction}
+\begin{minipage}{0.5\linewidth}
+Sur un quadrillage, on compte les carreaux. Pour aller de $A$ à $O$, on avance de $3$ carreaux vers la droite et de $2$ vers le bas. On refait le même déplacement à partir de $O$ pour trouver $A'$.
+
+On procède de même pour $B'$ et $C'$. On vérifie que $O$ est le milieu de $[AA']$, de $[BB']$ et de $[CC']$.
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=0.7]
+\grille{-4}{-3}{4}{3}
+\coordinate (O) at (0,0);\coordinate (A) at (-3,2);\coordinate (B) at (-1,-2);\coordinate (C) at (3,1);
+\sym{A}{O}{A'}\sym{B}{O}{B'}\sym{C}{O}{C'}
+\draw[aux] (A)--(A') (B)--(B') (C)--(C');
+\pt{O}{below right}\pt{A}{above}\pt{B}{below}\pt{C}{above}
+\begin{scope}[orangef]\pt{A'}{below}\pt{B'}{above}\pt{C'}{below}\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{exercice}
+\begin{enumerate}
+\item Dans chaque cas, dire si $M'$ est le symétrique de $M$ par rapport à $O$. Justifier.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}
+\coordinate (O) at (0,0);\coordinate (M) at (-1.5,-0.6);\sym{M}{O}{M'}
+\draw (M)--(M');\cod{M}{O}{/}\cod{O}{M'}{/}\pt{O}{above}\pt{M}{below}\pt{M'}{below}
+\node at (0,-1.7) {Figure 1};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\coordinate (O) at (0,0);\coordinate (M) at (-1,-0.4);\coordinate (M') at (2,0.8);
+\draw (M)--(O) node[midway,above left,font=\small] {2 cm};\draw (O)--(M') node[midway,above left,font=\small] {4 cm};
+\pt{O}{below right}\pt{M}{below}\pt{M'}{below}
+\node at (0.3,-1.7) {Figure 2};
+\end{scope}
+\begin{scope}[xshift=12.5cm]
+\coordinate (O) at (0,0.5);\coordinate (M) at (-1.4,-0.4);\coordinate (M') at (1.4,-0.4);
+\draw (M)--(O)--(M');\cod{M}{O}{//}\cod{O}{M'}{//}\pt{O}{above}\pt{M}{below}\pt{M'}{below}
+\node at (0,-1.7) {Figure 3};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Sur la figure ci-dessous, citer le symétrique de chacun des points $A$, $B$, $C$, $D$ et $I$ par rapport à $I$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (I) at (0,0);\coordinate (A) at (-2.2,-0.9);\coordinate (B) at (1.2,-0.9);
+\sym{A}{I}{C}\sym{B}{I}{D}
+\draw[fig] (A)--(B)--(C)--(D)--cycle;\draw (A)--(C) (B)--(D);
+\cod{A}{I}{/}\cod{I}{C}{/}\cod{B}{I}{//}\cod{I}{D}{//}
+\pt{I}{below=2pt}\pt{A}{below left}\pt{B}{below right}\pt{C}{above right}\pt{D}{above left}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Figure 1 : oui.} $M$, $O$ et $M'$ sont alignés et $OM=OM'$ : $O$ est le milieu de $[MM']$.
+
+\textbf{Figure 2 : non.} Les points sont alignés, mais $OM=2$ cm et $OM'=4$ cm : $OM\neq OM'$.
+
+\textbf{Figure 3 : non.} On a $OM=OM'$, mais les points $M$, $O$ et $M'$ ne sont pas alignés.
+\item D'après le codage, $I$ est le milieu de $[AC]$ et de $[BD]$. Donc $A$ et $C$ sont symétriques par rapport à $I$, et $B$ et $D$ sont symétriques par rapport à $I$. Le symétrique de $I$ est $I$.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Symétrique d'un segment, d'une demi-droite, d'une droite}
+
+\begin{activite}{le symétrique d'un segment}
+\begin{enumerate}
+\item Tracer un segment $[AB]$ de $4$ cm et placer un point $O$ qui n'est pas sur la droite $(AB)$.
+\item Construire les symétriques $A'$ et $B'$ de $A$ et $B$ par rapport à $O$.
+\item Placer un point $M$ sur $[AB]$ et construire son symétrique $M'$. Où se trouve-t-il ?
+\item Mesurer $A'B'$. Que peut-on dire des droites $(AB)$ et $(A'B')$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{0.5\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item Le point $M'$ est sur le segment $[A'B']$.
+\item On mesure $A'B'=4$ cm : les deux segments ont la même longueur. Les droites $(AB)$ et $(A'B')$ sont parallèles.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (O) at (0,0);\coordinate (A) at (-2.6,0.7);\coordinate (B) at (1.2,1.8);\coordinate (M) at ($(A)!0.6!(B)$);
+\sym{A}{O}{A'}\sym{B}{O}{B'}\sym{M}{O}{M'}
+\draw[aux] (A)--(A') (B)--(B') (M)--(M');\draw[fig] (A)--(B);\draw[ima] (A')--(B');
+\pt{O}{right=2pt}\pt{A}{above}\pt{B}{above}\pt{M}{above}\pt{A'}{below}\pt{B'}{below}\pt{M'}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Propriété 1]
+Par une symétrie centrale de centre $O$ :
+\begin{itemize}[itemsep=2pt]
+\item le symétrique du \textbf{segment} $[AB]$ est le segment $[A'B']$, de \textbf{même longueur} ;
+\item le symétrique de la \textbf{demi-droite} $[AB)$ est la demi-droite $[A'B')$, de \textbf{sens contraire} ;
+\item le symétrique de la \textbf{droite} $(AB)$ est la droite $(A'B')$, \textbf{parallèle} à $(AB)$.
+\end{itemize}
+où $A'$ et $B'$ sont les symétriques de $A$ et $B$ par rapport à $O$.
+\end{propriete}
+
+\begin{methode}[Méthode : construire ces symétriques]
+On construit les symétriques de \textbf{deux points}, puis on trace :
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\coordinate (O) at (0,0);\coordinate (A) at (-2,0.9);\coordinate (B) at (1,1.7);\sym{A}{O}{A'}\sym{B}{O}{B'}
+\draw[aux] (A)--(A') (B)--(B');\draw[fig] (A)--(B);\draw[ima] (A')--(B');
+\pt{O}{right=2pt}\pt{A}{above}\pt{B}{above}\pt{A'}{below}\pt{B'}{below}
+\node[align=center,font=\small] at (0,-3.4) {le segment $[A'B']$};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\coordinate (O) at (0,0);\coordinate (A) at (-1.6,1);\coordinate (B) at (0.6,1.6);\sym{A}{O}{A'}\sym{B}{O}{B'}
+\draw[aux] (A)--(A') (B)--(B');\draw[fig] (A)--($(A)!1.7!(B)$);\draw[ima] (A')--($(A')!1.7!(B')$);
+\pt{O}{right=2pt}\pt{A}{above}\pt{B}{above}\pt{A'}{below}\pt{B'}{below}
+\node[align=center,font=\small] at (0,-3.4) {la demi-droite $[A'B')$};
+\end{scope}
+\begin{scope}[xshift=15.6cm]
+\coordinate (O) at (0,0);\coordinate (A) at (-1.2,1);\coordinate (B) at (0.8,1.6);\sym{A}{O}{A'}\sym{B}{O}{B'}
+\draw[aux] (A)--(A') (B)--(B');\draw[fig] ($(A)!-0.6!(B)$)--($(A)!1.7!(B)$) node[above,font=\small] {$(d)$};
+\draw[ima] ($(A')!-0.6!(B')$)--($(A')!1.7!(B')$) node[below,font=\small] {$(d')$};
+\pt{O}{right=2pt}\pt{A}{above}\pt{B}{above}\pt{A'}{below}\pt{B'}{below}
+\node[align=center,font=\small] at (0,-3.4) {la droite $(d')$, parallèle à $(d)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{methode}
+
+\begin{attention}
+\begin{itemize}[itemsep=2pt]
+\item Pour une demi-droite, l'\textbf{origine} de l'image est le symétrique de l'origine.
+\item Si une droite passe par le centre $O$, elle est sa propre symétrique.
+\end{itemize}
+\end{attention}
+
+\begin{exercice}
+Reproduire chaque figure, puis construire le symétrique par rapport à $O$ :
+
+\smallskip
+a) du segment $[AB]$ \qquad b) de la demi-droite $[CD)$ \qquad c) de la droite $(EF)$
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}
+\grille{-4}{-3}{4}{3}
+\coordinate (O) at (0,0);\coordinate (A) at (-3,1);\coordinate (B) at (1,2);
+\draw[fig] (A)--(B);\pt{O}{below}\pt{A}{above}\pt{B}{above}
+\end{scope}
+\begin{scope}[xshift=10cm]
+\grille{-4}{-3}{4}{3}
+\coordinate (O) at (0,0);\coordinate (C) at (2,1);\coordinate (D) at (-1,2);
+\draw[fig] (C)--(-4,3);\pt{O}{below}\pt{C}{above}\pt{D}{below}
+\end{scope}
+\begin{scope}[xshift=20cm]
+\grille{-4}{-3}{4}{3}
+\coordinate (O) at (0,0);\coordinate (E) at (-3,-1);\coordinate (F) at (1,3);
+\draw[fig] (-4,-2)--(1,3);\pt{O}{right}\pt{E}{above left}\pt{F}{right}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+
+\begin{correction}
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\begin{scope}
+\grille{-4}{-3}{4}{3}
+\coordinate (O) at (0,0);\coordinate (A) at (-3,1);\coordinate (B) at (1,2);\sym{A}{O}{A'}\sym{B}{O}{B'}
+\draw[aux] (A)--(A') (B)--(B');\draw[fig] (A)--(B);\draw[ima] (A')--(B');
+\pt{O}{below left}\pt{A}{above}\pt{B}{above}\pt{A'}{below}\pt{B'}{below}
+\node at (0,-4.2) {a)};
+\end{scope}
+\begin{scope}[xshift=10cm]
+\grille{-4}{-3}{4}{3}
+\coordinate (O) at (0,0);\coordinate (C) at (2,1);\coordinate (D) at (-1,2);\sym{C}{O}{C'}\sym{D}{O}{D'}
+\draw[aux] (C)--(C') (D)--(D');\draw[fig] (C)--(-4,3);\draw[ima] (C')--(4,-3);
+\pt{O}{right=2pt}\pt{C}{above}\pt{D}{below left}\pt{C'}{below}\pt{D'}{above right}
+\node at (0,-4.2) {b)};
+\end{scope}
+\begin{scope}[xshift=20cm]
+\grille{-4}{-3}{4}{3}
+\coordinate (O) at (0,0);\coordinate (E) at (-3,-1);\coordinate (F) at (1,3);\sym{E}{O}{E'}\sym{F}{O}{F'}
+\draw[aux] (E)--(E') (F)--(F');\draw[fig] (-4,-2)--(1,3);\draw[ima] (4,2)--(-1,-3);
+\pt{O}{above right}\pt{E}{above left}\pt{F}{right}\pt{E'}{below right}\pt{F'}{left}
+\node at (0,-4.2) {c)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+a) $[A'B']$ a la même longueur que $[AB]$. \quad b) L'image est la demi-droite $[C'D')$, d'origine $C'$, de sens contraire à $[CD)$. \quad c) L'image est la droite $(E'F')$, parallèle à $(EF)$.
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Figures symétriques et centre de symétrie}
+\subsection{Reconnaître deux figures symétriques}
+
+\begin{activite}{le triangle retourné}
+\begin{minipage}{0.52\linewidth}
+\begin{enumerate}
+\item Décalquer le triangle $ABC$ et le point $O$.
+\item Faire tourner le calque d'un demi-tour autour de $O$. Que remarque-t-on ?
+\item Quel est le symétrique de $A$ ? de $B$ ? de $C$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (O) at (0,0);\coordinate (A) at (-3,0.4);\coordinate (B) at (-0.6,0.9);\coordinate (C) at (-2.4,2.2);
+\sym{A}{O}{E}\sym{B}{O}{F}\sym{C}{O}{G}
+\draw[fig] (A)--(B)--(C)--cycle;\draw[ima] (E)--(F)--(G)--cycle;
+\pt{O}{below left}\pt{A}{below}\pt{B}{right}\pt{C}{above}\pt{E}{above}\pt{F}{left}\pt{G}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item Le triangle $ABC$ se superpose exactement au triangle $EFG$.
+\item $E$ est le symétrique de $A$, $F$ celui de $B$ et $G$ celui de $C$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Deux figures sont \textbf{symétriques par rapport à un point $O$} si elles se superposent par un demi-tour autour de $O$. Chaque point de l'une a alors son symétrique sur l'autre.
+\end{definition}
+
+\begin{methode}[Méthode : reconnaître deux figures symétriques par rapport à $O$]
+On joint chaque point important d'une figure au point qui lui correspond sur l'autre. Les figures sont symétriques par rapport à $O$ si $O$ est le milieu de \textbf{tous} les segments obtenus.
+
+Pour \textbf{construire} le symétrique d'une figure, on construit les symétriques de ses points importants (sommets, centre d'un cercle), puis on les relie dans le même ordre.
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Dans quel cas les deux drapeaux sont-ils symétriques par rapport à $O$ ? Justifier.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}\coordinate (O) at (0,0);\drapeau{fig}\begin{scope}[xscale=-1]\drapeau{ima}\end{scope}\pt{O}{below}\node at (0,-2.2) {Cas 1};\end{scope}
+\begin{scope}[xshift=5.5cm]\coordinate (O) at (0,0);\drapeau{fig}\begin{scope}[rotate=180]\drapeau{ima}\end{scope}\pt{O}{below right}\node at (0.2,-2.2) {Cas 2};\end{scope}
+\begin{scope}[xshift=11cm]\coordinate (O) at (0,0);\drapeau{fig}\begin{scope}[xshift=-2.1cm]\drapeau{ima}\end{scope}\pt{O}{below}\node at (0,-2.2) {Cas 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Tracer un cercle $(\mathcal{C})$ de centre $I$ et de rayon $1,5$ cm, puis placer un point $O$ à $4$ cm de $I$. Construire le symétrique de $(\mathcal{C})$ par rapport à $O$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item C'est le \textbf{cas 2} : un demi-tour autour de $O$ superpose les deux drapeaux.
+
+Dans le cas 1, les drapeaux sont symétriques par rapport à une \textbf{droite} (pliage). Dans le cas 3, l'un est obtenu en faisant \textbf{glisser} l'autre.
+\item \begin{minipage}[t]{0.5\linewidth}
+On construit le symétrique $I'$ de $I$ par rapport à $O$, puis on trace le cercle de centre $I'$ et de même rayon $1,5$ cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{-6pt}\centering
+\begin{tikzpicture}[scale=0.5]
+\coordinate (O) at (0,0);\coordinate (I) at (-4,0);\sym{I}{O}{I'}
+\draw[aux] (I)--(I');\draw[fig] (I) circle (1.5);\draw[ima] (I') circle (1.5);\cod{I}{O}{//}\cod{O}{I'}{//}
+\pt{O}{below}\pt{I}{below}\pt{I'}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Centre de symétrie d'une figure}
+
+\begin{activite}{des figures qui se superposent à elles-mêmes}
+Décalquer chaque figure et faire tourner le calque d'un demi-tour autour du point $O$. Quelles figures se superposent à elles-mêmes ?
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}\coordinate (O) at (0,0);\draw[fig] (-1.5,-0.8) rectangle (1.5,0.8);\pt{O}{below}\node at (0,-1.7) {rectangle};\end{scope}
+\begin{scope}[xshift=4.6cm]\coordinate (O) at (0,0);\draw[fig] (90:1.3)--(210:1.3)--(330:1.3)--cycle;\pt{O}{below}\node at (0,-1.7) {triangle équilatéral};\end{scope}
+\begin{scope}[xshift=9.4cm]\coordinate (O) at (0,0);\draw[fig] (-1.7,-0.8)--(0.7,-0.8)--(1.7,0.8)--(-0.7,0.8)--cycle;\pt{O}{below}\node at (0,-1.7) {parallélogramme};\end{scope}
+\begin{scope}[xshift=13.8cm]\coordinate (O) at (0,0);\draw[fig] (0,0) circle (1.1);\pt{O}{below}\node at (0,-1.7) {cercle};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{activite}
+
+\begin{correction}
+Le rectangle, le parallélogramme et le cercle se superposent à eux-mêmes. Le triangle équilatéral ne se superpose pas à lui-même : sa pointe se retrouve en bas.
+\end{correction}
+
+\begin{definition}
+Une figure est \textbf{globalement invariante} par la symétrie de centre $O$ si elle est sa propre symétrique par rapport à $O$. On dit alors que $O$ est un \textbf{centre de symétrie} de la figure.
+\end{definition}
+
+\begin{center}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{vert!12}\textbf{Figure} & \textbf{Centre de symétrie}\\\hline
+Segment & son milieu\\\hline
+Droite & chacun de ses points\\\hline
+Cercle & son centre\\\hline
+Parallélogramme, rectangle, losange, carré & le point d'intersection des diagonales\\\hline
+Triangle & aucun\\\hline
+\end{tabular}\end{center}
+
+\begin{methode}[Méthode : trouver le centre de symétrie d'une figure]
+On joint deux paires de points qui se correspondent (par exemple les sommets opposés). Le point d'intersection $O$ est le seul centre possible. On vérifie ensuite que $O$ est bien le milieu de tous les segments qui joignent les points correspondants.
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Parmi les lettres suivantes, lesquelles ont un centre de symétrie ?
+
+\textsf{\Large H \quad T \quad N \quad E \quad S \quad A \quad Z}
+\item Reproduire les figures ci-dessous. Lesquelles ont un centre de symétrie ? Le placer.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}\draw[fig] (0:1.4)\foreach \a in {60,120,...,300}{--(\a:1.4)}--cycle;\node at (0,-2) {hexagone régulier};\end{scope}
+\begin{scope}[xshift=5cm]\draw[fig] (90:1.4)\foreach \a in {162,234,306}{--(\a:1.4)}--(18:1.4)--cycle;\node at (0,-2) {pentagone régulier};\end{scope}
+\begin{scope}[xshift=9.8cm]\draw[fig] (0,1.4)--(0.85,0)--(0,-1.4)--(-0.85,0)--cycle;\node at (0,-2) {losange};\end{scope}
+\begin{scope}[xshift=14cm]\draw[fig] (-1.5,-0.9)--(1.5,-0.9)--(0.8,0.9)--(-0.8,0.9)--cycle;\node at (0,-2) {trapèze};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Les lettres \textsf{H}, \textsf{N}, \textsf{S} et \textsf{Z} ont un centre de symétrie. Les lettres \textsf{T}, \textsf{E} et \textsf{A} n'en ont pas.
+\item L'hexagone régulier et le losange ont un centre de symétrie : le point d'intersection des segments qui joignent les sommets opposés. Le pentagone régulier et ce trapèze n'en ont pas.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}\coordinate (O) at (0,0);\draw[aux] (0:1.4)--(180:1.4) (60:1.4)--(240:1.4) (120:1.4)--(300:1.4);\draw[fig] (0:1.4)\foreach \a in {60,120,...,300}{--(\a:1.4)}--cycle;\pt{O}{below=3pt}\end{scope}
+\begin{scope}[xshift=6cm]\coordinate (O) at (0,0);\draw[aux] (0,1.4)--(0,-1.4) (-0.85,0)--(0.85,0);\draw[fig] (0,1.4)--(0.85,0)--(0,-1.4)--(-0.85,0)--cycle;\pt{O}{below right}\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Propriétés de la symétrie centrale}
+
+\begin{activite}{ce qui ne change pas}
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+\item Tracer un rectangle $ABCD$ avec $AB=4$ cm et $AD=2$ cm. Tracer $[AC]$ et placer un point $M$ sur $[AC]$. Placer un point $O$ à l'extérieur.
+\item Construire les symétriques $A'$, $B'$, $C'$, $D'$ et $M'$ par rapport à $O$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (O) at (0,0);\coordinate (A) at (-5.2,0.9);\coordinate (B) at (-1.2,0.9);\coordinate (C) at (-1.2,2.9);\coordinate (D) at (-5.2,2.9);\coordinate (M) at ($(A)!0.4!(C)$);
+\draw[fig] (A)--(B)--(C)--(D)--cycle (A)--(C);
+\pt{O}{below}\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{D}{above}\pt{M}{above left}
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item Les points $A'$, $M'$ et $C'$ sont-ils alignés ?
+\item Mesurer $A'B'$ et $A'D'$, puis l'angle $\widehat{B'A'C'}$. Comparer avec la figure de départ.
+\item $(AB)$ et $(DC)$ sont parallèles ; $(AB)$ et $(AD)$ sont perpendiculaires. Qu'en est-il de leurs symétriques ?
+\item Comparer les aires de $ABCD$ et de $A'B'C'D'$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=0.46]
+\coordinate (O) at (0,0);\coordinate (A) at (-5.2,0.9);\coordinate (B) at (-1.2,0.9);\coordinate (C) at (-1.2,2.9);\coordinate (D) at (-5.2,2.9);\coordinate (M) at ($(A)!0.4!(C)$);
+\foreach \p in {A,B,C,D,M}{\sym{\p}{O}{\p'}}
+\draw[aux] (A)--(A') (C)--(C') (M)--(M');
+\draw[fig] (A)--(B)--(C)--(D)--cycle (A)--(C);\draw[ima] (A')--(B')--(C')--(D')--cycle (A')--(C');
+\pt{O}{above right}\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{D}{above}\pt{M}{above left}
+\pt{A'}{above}\pt{B'}{above}\pt{C'}{below}\pt{D'}{below}\pt{M'}{below right}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.53\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item Oui, $A'$, $M'$ et $C'$ sont alignés.
+\item $A'B'=4$ cm et $A'D'=2$ cm. Les angles $\widehat{B'A'C'}$ et $\widehat{BAC}$ ont la même mesure (environ $27$°).
+\item $(A'B')$ et $(D'C')$ sont parallèles ; $(A'B')$ et $(A'D')$ sont perpendiculaires.
+\item Les deux aires sont égales à $4\times2=8$ cm\textsuperscript{2}.
+\end{enumerate}
+\end{minipage}
+\end{correction}
+
+\begin{propriete}[Propriété 2 : ce que la symétrie centrale conserve]
+\begin{itemize}[itemsep=4pt]
+\item \textbf{L'alignement} : si des points sont alignés, alors leurs symétriques sont alignés.
+\item \textbf{Les longueurs} : le symétrique d'un segment est un segment de même longueur.
+\item \textbf{Le parallélisme} : si deux droites sont parallèles, alors leurs symétriques sont parallèles.
+\item \textbf{L'orthogonalité} : si deux droites sont perpendiculaires, alors leurs symétriques sont perpendiculaires.
+\item \textbf{Les angles} : le symétrique d'un angle est un angle de même mesure.
+\item \textbf{Les aires} : le symétrique d'une figure est une figure de même aire.
+\end{itemize}
+\end{propriete}
+
+\remarque Une figure et sa symétrique sont donc superposables. En particulier, le symétrique d'un cercle est un cercle de même rayon.
+
+\begin{exercice}
+\begin{enumerate}
+\item Recopier et compléter : la symétrie centrale conserve l'\ldots, les \ldots, le \ldots, l'\ldots, les \ldots{} et les \ldots
+\item $A'$, $B'$, $C'$ et $D'$ sont les symétriques de $A$, $B$, $C$ et $D$ par rapport à un point $O$. Donner la conclusion et la propriété utilisée dans chaque cas :
+\begin{enumerate}
+\item $AB=5,2$ cm.
+\item $(AB)$ est parallèle à $(CD)$.
+\item $\widehat{ABC}=48$°.
+\item $A$, $B$ et $C$ sont alignés.
+\item $(AB)$ est perpendiculaire à $(BC)$.
+\item L'aire du triangle $ACD$ est $9$ cm\textsuperscript{2}.
+\end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item La symétrie centrale conserve l'alignement, les longueurs, le parallélisme, l'orthogonalité, les angles et les aires.
+\item
+\begin{enumerate}
+\item $A'B'=5,2$ cm (conservation des longueurs).
+\item $(A'B')$ est parallèle à $(C'D')$ (conservation du parallélisme).
+\item $\widehat{A'B'C'}=48$° (conservation des angles).
+\item $A'$, $B'$ et $C'$ sont alignés (conservation de l'alignement).
+\item $(A'B')$ est perpendiculaire à $(B'C')$ (conservation de l'orthogonalité).
+\item L'aire du triangle $A'C'D'$ est $9$ cm\textsuperscript{2} (conservation des aires).
+\end{enumerate}
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Utiliser les propriétés}
+\subsection{Comparer des longueurs et des aires}
+
+\begin{methode}[Méthode : rédiger une justification]
+\begin{enumerate}[itemsep=1pt]
+\item \textbf{On sait que} : on cite les points symétriques et le centre.
+\item \textbf{Or} : on cite la propriété de conservation utile.
+\item \textbf{Donc} : on conclut.
+\end{enumerate}
+\end{methode}
+
+\begin{minipage}{0.58\linewidth}
+\textbf{\color{bleuf}Exemple.} $ABCD$ est un parallélogramme de centre $O$. Comparer $AB$ et $CD$, puis les aires des triangles $ABC$ et $CDA$.
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\coordinate (O) at (0,0);\coordinate (A) at (-2.2,-0.9);\coordinate (B) at (1.2,-0.9);\sym{A}{O}{C}\sym{B}{O}{D}
+\fill[orangef!20] (A)--(B)--(C)--cycle;\draw[fig] (A)--(B)--(C)--(D)--cycle;\draw (A)--(C) (B)--(D);
+\pt{O}{below=2pt}\pt{A}{below left}\pt{B}{below right}\pt{C}{above right}\pt{D}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{itemize}[itemsep=3pt]
+\item \textbf{On sait que} $O$ est le centre de symétrie du parallélogramme : le symétrique de $A$ est $C$ et celui de $B$ est $D$. \textbf{Or} la symétrie centrale conserve les longueurs. \textbf{Donc} $AB=CD$.
+\item \textbf{On sait que} les symétriques de $A$, $B$ et $C$ sont $C$, $D$ et $A$ : le triangle $CDA$ est le symétrique du triangle $ABC$. \textbf{Or} la symétrie centrale conserve les aires. \textbf{Donc} les triangles $ABC$ et $CDA$ ont la même aire : la moitié de celle de $ABCD$.
+\end{itemize}
+
+\begin{exercice}
+\begin{minipage}{0.6\linewidth}
+$O$ est le milieu de $[AE]$ et de $[BF]$. On donne $AB=6$ cm, et l'aire du triangle $OAB$ est $7,5$ cm\textsuperscript{2}.
+\begin{enumerate}
+\item Quel est le symétrique du triangle $OAB$ par rapport à $O$ ?
+\item Comparer $AB$ et $EF$. En déduire $EF$.
+\item Comparer les aires des triangles $OAB$ et $OEF$. En déduire l'aire de $OEF$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\coordinate (O) at (0,0);\coordinate (A) at (-2,1.3);\coordinate (B) at (1.4,1.6);\sym{A}{O}{E}\sym{B}{O}{F}
+\draw[fig] (A)--(B) (E)--(F);\draw (A)--(E) (B)--(F);\cod{A}{O}{/}\cod{O}{E}{/}\cod{B}{O}{//}\cod{O}{F}{//}
+\pt{O}{right=3pt}\pt{A}{above}\pt{B}{above}\pt{E}{below}\pt{F}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $O$ est le milieu de $[AE]$ et de $[BF]$ : le symétrique de $A$ est $E$, celui de $B$ est $F$ et celui de $O$ est $O$. Le symétrique du triangle $OAB$ est donc le triangle $OEF$.
+\item La symétrie centrale conserve les longueurs, donc $EF=AB=6$ cm.
+\item La symétrie centrale conserve les aires, donc l'aire du triangle $OEF$ est égale à celle du triangle $OAB$ : $7,5$ cm\textsuperscript{2}.
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Faire une construction avec une propriété}
+
+\begin{methode}[Exemple : tracer la parallèle à $(d)$ passant par $A$, avec la règle et le compas]
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}[itemsep=1pt]
+\item On place deux points $B$ et $C$ sur $(d)$.
+\item On construit le milieu $O$ de $[AB]$. Alors $A$ est le symétrique de $B$ par rapport à $O$.
+\item On construit le symétrique $E$ de $C$ par rapport à $O$.
+\item On trace la droite $(AE)$.
+\end{enumerate}
+\textbf{Justification.} $(AE)$ est la symétrique de $(BC)$ par rapport à $O$. Or une droite et sa symétrique sont parallèles. Donc $(AE)$ est parallèle à $(d)$.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\coordinate (B) at (0,0);\coordinate (C) at (2.6,0.4);\coordinate (A) at (1.4,2.4);\coordinate (O) at ($(A)!0.5!(B)$);\sym{C}{O}{E}
+\draw[fig] ($(B)!-0.6!(C)$)--($(B)!1.4!(C)$) node[below] {$(d)$};
+\draw[ima] ($(A)!-0.6!(E)$)--($(A)!1.4!(E)$);\draw[aux] (A)--(B) (C)--(E);
+\cod{A}{O}{/}\cod{O}{B}{/}\cod{C}{O}{//}\cod{O}{E}{//}
+\pt{A}{above}\pt{B}{below}\pt{C}{below}\pt{O}{right=3pt}\pt{E}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Placer trois points non alignés $A$, $B$ et $O$. Construire un parallélogramme $ABCD$ de centre $O$.
+\item Expliquer pourquoi, dans la figure obtenue, les droites $(AB)$ et $(CD)$ sont parallèles.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{minipage}{0.56\linewidth}
+\begin{enumerate}
+\item Le centre d'un parallélogramme est son centre de symétrie. On construit donc le symétrique $C$ de $A$ et le symétrique $D$ de $B$ par rapport à $O$, puis on trace $ABCD$.
+\item La droite $(CD)$ est la symétrique de la droite $(AB)$ par rapport à $O$. Or une droite et sa symétrique sont parallèles. Donc $(AB)$ et $(CD)$ sont parallèles.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (O) at (0,0);\coordinate (A) at (-1.9,-1);\coordinate (B) at (1.5,-0.8);\sym{A}{O}{C}\sym{B}{O}{D}
+\draw[aux] (A)--(C) (B)--(D);\draw[fig] (A)--(B)--(C)--(D)--cycle;
+\cod{A}{O}{/}\cod{O}{C}{/}\cod{B}{O}{//}\cod{O}{D}{//}
+\pt{O}{below=2pt}\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{D}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.6cm}X@{}}
+Symétrique de $M$ & $M'$ tel que $O$ est le milieu de $[MM']$\\
+Segment & un segment de même longueur\\
+Demi-droite & une demi-droite de sens contraire\\
+Droite & une droite parallèle\\
+Centre de symétrie & la figure se superpose à elle-même par un demi-tour autour de ce point\\
+Conservation & alignement, longueurs, parallélisme, orthogonalité, angles, aires
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item Si $OA=OB$, alors $B$ est le symétrique de $A$ par rapport à $O$.
+\item Une droite et sa symétrique par rapport à un point sont parallèles.
+\item Un triangle équilatéral a un centre de symétrie.
+\item Le symétrique d'un cercle de rayon $3$ cm est un cercle de rayon $3$ cm.
+\item Une droite a une infinité de centres de symétrie.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Faux} : il faut aussi que $A$, $O$ et $B$ soient alignés.
+\item \textbf{Vrai} : c'est la propriété 1.
+\item \textbf{Faux} : aucun triangle n'a de centre de symétrie.
+\item \textbf{Vrai} : la symétrie centrale conserve les longueurs, donc le rayon.
+\item \textbf{Vrai} : chacun de ses points est un centre de symétrie.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{un triangle rectangle et son symétrique}
+$ABC$ est un triangle rectangle en $A$ tel que $AB=4$ cm, $AC=3$ cm et $BC=5$ cm. Le point $I$ est le milieu de $[BC]$ et $D$ est le symétrique de $A$ par rapport à $I$.
+\begin{enumerate}
+\item Faire la figure en vraie grandeur.
+\item Quel est le symétrique du triangle $ABC$ par rapport à $I$ ?
+\item En déduire les longueurs $DC$ et $DB$, et la mesure de l'angle $\widehat{BDC}$.
+\item Montrer que les droites $(AB)$ et $(CD)$ sont parallèles.
+\item Calculer l'aire du triangle $ABC$, puis celle du quadrilatère $ABDC$.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}
+\coordinate (A) at (0,0);\coordinate (B) at (4,0);\coordinate (C) at (0,3);\coordinate (I) at ($(B)!0.5!(C)$);\sym{A}{I}{D}
+\draw[aux] (A)--(D);\draw[ima] (B)--(D)--(C);\draw[fig] (A)--(B)--(C)--cycle;
+\pic[draw,angle radius=3mm]{right angle=B--A--C};
+\cod{B}{I}{/}\cod{I}{C}{/}\cod{A}{I}{//}\cod{I}{D}{//}
+\pt{A}{below left}\pt{B}{below right}\pt{C}{above left}\pt{D}{above right}\pt{I}{right=4pt}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.57\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item $I$ est le milieu de $[BC]$ et de $[AD]$ : les symétriques de $A$, $B$ et $C$ sont $D$, $C$ et $B$. Le symétrique du triangle $ABC$ est le triangle $DCB$.
+\item La symétrie centrale conserve les longueurs : $DC=AB=4$ cm et $DB=AC=3$ cm.
+
+Elle conserve les angles : $\widehat{BDC}=\widehat{CAB}=90$°.
+\end{enumerate}
+\end{minipage}
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item La droite $(DC)$ est la symétrique de la droite $(AB)$ par rapport à $I$. Or une droite et sa symétrique sont parallèles. Donc $(AB)$ et $(CD)$ sont parallèles.
+\item Aire de $ABC$ : $(4\times3)\div2=6$ cm\textsuperscript{2}. La symétrie centrale conserve les aires, donc l'aire de $DCB$ est aussi $6$ cm\textsuperscript{2}.
+
+L'aire du quadrilatère $ABDC$ est $6+6=12$ cm\textsuperscript{2}.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{le partage du champ}
+\begin{minipage}{0.58\linewidth}
+Un champ a la forme d'un parallélogramme $ABCD$ de centre $O$, où se trouve un puits. Le propriétaire veut le partager entre ses deux enfants par une clôture droite $[EF]$ passant par le puits, avec $E$ sur $[AB]$ et $F$ sur $[CD]$. L'aire du champ est $1\,800$ m\textsuperscript{2}.
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (O) at (0,0);\coordinate (A) at (-2.4,-1);\coordinate (B) at (1.4,-1);\sym{A}{O}{C}\sym{B}{O}{D}\coordinate (E) at (-0.7,-1);\sym{E}{O}{F}
+\fill[vert!15] (A)--(E)--(F)--(D)--cycle;\draw[fig] (A)--(B)--(C)--(D)--cycle;\draw[ima] (E)--(F);
+\pt{O}{right=2pt}\pt{A}{below}\pt{B}{below}\pt{C}{above}\pt{D}{above}\pt{E}{below}\pt{F}{above}
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}
+\item Quel est le symétrique du segment $[AB]$ par rapport à $O$ ? et celui de la droite $(EF)$ ?
+\item En déduire que $F$ est le symétrique de $E$ par rapport à $O$.
+\item Montrer que les deux parts $AEFD$ et $CFEB$ ont la même aire. Calculer cette aire.
+\item La clôture partage-t-elle le champ en deux parts égales quelle que soit la position de $E$ ?
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item $O$ est le centre de symétrie du parallélogramme : $A$ et $C$ sont symétriques, $B$ et $D$ aussi. Le symétrique de $[AB]$ est donc $[CD]$. La droite $(EF)$ passe par $O$ : elle est sa propre symétrique.
+\item $E$ est sur $[AB]$ et sur $(EF)$, donc son symétrique est sur $[CD]$ et sur $(EF)$. Le seul point commun à $[CD]$ et $(EF)$ est $F$ : le symétrique de $E$ est $F$.
+\item Les symétriques de $A$, $E$, $F$ et $D$ sont $C$, $F$, $E$ et $B$ : $CFEB$ est le symétrique de $AEFD$. Or la symétrie centrale conserve les aires, donc les deux parts ont la même aire :
+\[1\,800\div2=900\text{ m\textsuperscript{2}}\]
+\item Oui : le raisonnement ne dépend pas de la position de $E$. Il suffit que la clôture passe par le puits $O$.
+\end{enumerate}
+\end{correction}
+
+\end{document}
