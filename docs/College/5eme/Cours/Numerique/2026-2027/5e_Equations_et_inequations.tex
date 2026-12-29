@@ -1,0 +1,397 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\duree}{4 h}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small Équations et inéquations dans $\mathbb{D}$}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+% \solution{début}{fin}{limite}{crochet} : partie coloriée = solutions
+\newcommand{\solution}[4]{\begin{tikzpicture}[x=0.9cm]
+\draw[->,thick] (-5.4,0)--(5.7,0);
+\foreach \i in {-5,...,5}{\draw (\i,-0.09)--(\i,0.09);\node[below,font=\scriptsize] at (\i,-0.12) {$\i$};}
+\draw[orangef,line width=2.2pt] (#1,0)--(#2,0);
+\node[orangef,font=\Large\bfseries] at (#3,0) {$\boldsymbol{#4}$};
+\end{tikzpicture}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=4mm,bottom=4mm]
+{\LARGE\bfseries ÉQUATIONS ET INÉQUATIONS DANS $\mathbb{D}$}\\[6pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee{} \quad|\quad Durée : \duree
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin de la leçon, l'élève doit être capable de :
+\begin{enumerate}[itemsep=1pt]
+\item résoudre dans $\mathbb{D}$ une équation de la forme $a+x=b$ ;
+\item résoudre une équation de la forme $ax=b$, avec $a\neq0$ et $\frac{b}{a}\in\mathbb{D}$ ;
+\item résoudre dans $\mathbb{D}$ des inéquations de la forme $a+x>b$, $a+x<b$, $a+x\geq b$ et $a+x\leq b$.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Opérations, comparaison et droite graduée dans $\mathbb{D}$ ; écriture littérale (chapitre 7).
+
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{vert!12}\textbf{Partie} & \textbf{Objectif} & \textbf{Durée}\\\hline
+I. Équations de la forme $a+x=b$ & 1 & 1 h\\\hline
+II. Équations de la forme $ax=b$ & 2 & 1 h\\\hline
+III. Inéquations & 3 & 1 h\\\hline
+IV. Exercices de synthèse & tous & 1 h\\\hline
+\end{tabular}\end{center}
+
+Dans toute la leçon, $a$ et $b$ sont des décimaux relatifs donnés et $x$ est un décimal relatif inconnu.
+
+%==================================================
+\section{Équations de la forme $a+x=b$}
+
+\begin{activite}{la température cherchée}
+Au lever du jour, il fait $-6$°C. À midi, la température a augmenté de $x$ degrés et il fait $2$°C.
+\begin{enumerate}
+\item Traduire cet énoncé par une égalité contenant $x$.
+\item Trouver $x$ et vérifier.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $-6+x=2$.
+\item $x$ est la différence entre $2$ et $-6$ : $x=2-(-6)=2+6=8$. \quad Vérification : $-6+8=2$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Une \textbf{équation} est une égalité dans laquelle un nombre inconnu est représenté par une lettre. La \textbf{résoudre} dans $\mathbb{D}$, c'est trouver tous les décimaux relatifs qui rendent l'égalité vraie : ce sont ses \textbf{solutions}.
+\end{definition}
+
+\begin{propriete}[Propriété 1]
+L'équation $a+x=b$ a une seule solution dans $\mathbb{D}$ : \quad $x=b-a$.
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t]5+x&=-3\\x&=-3-5\\x&=-8\end{aligned}\qquad\qquad\qquad
+\begin{aligned}[t]-2,5+x&=4\\x&=4-(-2,5)\\x&=4+2,5\\x&=6,5\end{aligned}
+\]
+On note les ensembles de solutions $S=\{-8\}$ et $S=\{6,5\}$.
+
+\begin{methode}[Méthode : vérifier une solution]
+On remplace $x$ par la valeur trouvée. Si les deux membres sont égaux, c'est bien une solution.
+
+\textbf{Exemple.} Pour $5+x=-3$ et $x=-8$ : \quad $5+(-8)=-3$. L'égalité est vraie.
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Le nombre $-3$ est-il solution de l'équation $5+x=2$ ? et le nombre $3$ ?
+\item Résoudre dans $\mathbb{D}$ : \quad a) $7+x=2$ \qquad b) $-3,5+x=-1$ \qquad c) $x+8=8$
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $5+(-3)=2$ : oui, $-3$ est solution. \quad $5+3=8$ et $8\neq2$ : non, $3$ n'est pas solution.
+\item
+a) $\begin{aligned}[t]7+x&=2\\x&=2-7\\x&=-5\\S&=\{-5\}\end{aligned}$\hfill
+b) $\begin{aligned}[t]-3,5+x&=-1\\x&=-1+3,5\\x&=2,5\\S&=\{2,5\}\end{aligned}$\hfill
+c) $\begin{aligned}[t]x+8&=8\\x&=8-8\\x&=0\\S&=\{0\}\end{aligned}$\hfill\mbox{}
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Équations de la forme $ax=b$ avec $a\neq0$}
+
+\begin{activite}{le prix d'un cahier}
+Ousmane achète $4$ cahiers de même prix et paie $1\,400$ F. On note $x$ le prix d'un cahier, en francs.
+\begin{enumerate}
+\item Traduire cet énoncé par une égalité contenant $x$.
+\item Trouver $x$ et vérifier. Quelle opération a-t-on faite ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $4x=1\,400$.
+\item $x=1\,400\div4=350$. Un cahier coûte $350$ F. \quad Vérification : $4\times350=1\,400$.
+
+On a divisé $1\,400$ par $4$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 2]
+Si $a\neq0$ et si le quotient $\f{b}{a}$ est un nombre décimal, l'équation $ax=b$ a une seule solution dans $\mathbb{D}$ :
+\[x=\f{b}{a}=b\div a\]
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t]6x&=-42\\x&=(-42)\div6\\x&=-7\end{aligned}\qquad\qquad\qquad
+\begin{aligned}[t]-4x&=10\\x&=10\div(-4)\\x&=-2,5\end{aligned}
+\]
+
+\begin{attention}
+\begin{itemize}[itemsep=2pt]
+\item Pour $a+x=b$, on \textbf{soustrait} $a$ ; pour $ax=b$, on \textbf{divise} par $a$.
+\item $3x=7$ n'a pas de solution dans $\mathbb{D}$, car $7\div3=2,333\ldots$ ne s'arrête jamais.
+\end{itemize}
+\end{attention}
+
+\begin{exercice}
+Résoudre dans $\mathbb{D}$ : \quad a) $5x=-35$ \qquad b) $-2x=-9$ \qquad c) $-0,5x=6$ \qquad d) $3x=10$
+\end{exercice}
+
+\begin{correction}
+\mbox{}\hfill
+a) $\begin{aligned}[t]5x&=-35\\x&=(-35)\div5\\x&=-7\\S&=\{-7\}\end{aligned}$\hfill
+b) $\begin{aligned}[t]-2x&=-9\\x&=(-9)\div(-2)\\x&=4,5\\S&=\{4,5\}\end{aligned}$\hfill
+c) $\begin{aligned}[t]-0,5x&=6\\x&=6\div(-0,5)\\x&=-12\\S&=\{-12\}\end{aligned}$\hfill\mbox{}
+
+\smallskip
+d) $10\div3=3,333\ldots$ n'est pas un nombre décimal : l'équation n'a pas de solution dans $\mathbb{D}$, $S=\varnothing$.
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Inéquations}
+
+\begin{activite}{la charge du porte-bagages}
+Un porte-bagages supporte au plus $50$ kg. On y a déjà posé un sac de $32$ kg et on veut ajouter un colis de $x$ kg.
+\begin{enumerate}
+\item Traduire la situation par une inégalité.
+\item Peut-on ajouter un colis de $10$ kg ? de $18$ kg ? de $20$ kg ?
+\item Quelle condition $x$ doit-il vérifier ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $32+x\leq50$.
+\item $32+10=42$ : oui. \quad $32+18=50$ : oui. \quad $32+20=52$ : non.
+\item $x\leq50-32$, c'est-à-dire $x\leq18$. (Ici, $x$ est une masse, donc $x$ est aussi positif.)
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 3]
+On ne change pas le sens d'une inégalité en ajoutant ou en soustrayant un même nombre aux deux membres. Donc :
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c|c|}\hline
+$a+x>b$ & $a+x<b$ & $a+x\geq b$ & $a+x\leq b$\\\hline
+$x>b-a$ & $x<b-a$ & $x\geq b-a$ & $x\leq b-a$\\\hline
+\end{tabular}\end{center}
+\end{propriete}
+
+\begin{methode}[Méthode : résoudre et représenter les solutions]
+Une inéquation a en général une infinité de solutions. On les représente sur une droite graduée, en couleur. Le crochet est tourné \textbf{vers} les solutions si le nombre limite est solution ($\leq$ ou $\geq$), et \textbf{vers l'extérieur} sinon ($<$ ou $>$).
+
+\medskip
+\begin{minipage}[t]{0.28\linewidth}
+$\begin{aligned}[t]4+x&>1\\x&>1-4\\x&>-3\end{aligned}$
+\end{minipage}\begin{minipage}[t]{0.7\linewidth}\vspace{0pt}
+\solution{-3}{5.4}{-3}{]}\\
+{\small Les solutions sont tous les décimaux supérieurs à $-3$.}
+\end{minipage}
+
+\medskip
+\begin{minipage}[t]{0.28\linewidth}
+$\begin{aligned}[t]-2+x&\leq1,5\\x&\leq1,5+2\\x&\leq3,5\end{aligned}$
+\end{minipage}\begin{minipage}[t]{0.7\linewidth}\vspace{0pt}
+\solution{-5.4}{3.5}{3.5}{]}\\
+{\small Les solutions sont tous les décimaux inférieurs ou égaux à $3,5$.}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Le nombre $-3$ est-il solution de l'inéquation $2+x>-1$ ? et le nombre $0$ ?
+\item Résoudre dans $\mathbb{D}$ et représenter les solutions sur une droite graduée :
+
+\smallskip
+a) $6+x<4$ \hfill b) $-5+x\geq-1$ \hfill c) $1,5+x>0$ \hfill d) $-3+x\leq-3$\hfill\mbox{}
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item Pour $x=-3$ : $2+(-3)=-1$, et $-1$ n'est pas strictement supérieur à $-1$. Donc $-3$ n'est pas solution.
+
+Pour $x=0$ : $2+0=2$ et $2>-1$. Donc $0$ est solution.
+\item
+\begin{minipage}[t]{0.28\linewidth}
+a) $\begin{aligned}[t]6+x&<4\\x&<4-6\\x&<-2\end{aligned}$
+\end{minipage}\begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\solution{-5.4}{-2}{-2}{[}\end{minipage}
+
+\smallskip
+\begin{minipage}[t]{0.28\linewidth}
+b) $\begin{aligned}[t]-5+x&\geq-1\\x&\geq-1+5\\x&\geq4\end{aligned}$
+\end{minipage}\begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\solution{4}{5.4}{4}{[}\end{minipage}
+
+\smallskip
+\begin{minipage}[t]{0.28\linewidth}
+c) $\begin{aligned}[t]1,5+x&>0\\x&>0-1,5\\x&>-1,5\end{aligned}$
+\end{minipage}\begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\solution{-1.5}{5.4}{-1.5}{]}\end{minipage}
+
+\smallskip
+\begin{minipage}[t]{0.28\linewidth}
+d) $\begin{aligned}[t]-3+x&\leq-3\\x&\leq-3+3\\x&\leq0\end{aligned}$
+\end{minipage}\begin{minipage}[t]{0.7\linewidth}\vspace{0pt}\solution{-5.4}{0}{0}{]}\end{minipage}
+\end{enumerate}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{5.2cm}X@{}}
+Équation $a+x=b$ & on soustrait $a$ : \quad $x=b-a$\\
+Équation $ax=b$ ($a\neq0$) & on divise par $a$ : \quad $x=b\div a$, si ce quotient est décimal\\
+Inéquation $a+x<b$ & on soustrait $a$ sans changer le sens : \quad $x<b-a$ \\
+ & (de même avec $>$, $\leq$ et $\geq$)\\
+Vérifier & on remplace $x$ par la valeur trouvée
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item La solution de l'équation $-2x=8$ est $4$.
+\item L'équation $4x=10$ n'a pas de solution dans $\mathbb{D}$.
+\item $7$ est une solution de l'inéquation $-2+x\geq5$.
+\item L'inéquation $6+x<6$ a pour solutions tous les décimaux strictement négatifs.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Faux} : $(-2)\times4=-8$. La solution est $8\div(-2)=-4$.
+\item \textbf{Faux} : $10\div4=2,5$ est un nombre décimal, donc $S=\{2,5\}$.
+\item \textbf{Vrai} : $-2+7=5$ et $5\geq5$.
+\item \textbf{Vrai} : $x<6-6$, c'est-à-dire $x<0$.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{devinettes}
+Traduire chaque devinette par une équation, puis la résoudre.
+\begin{enumerate}
+\item Je pense à un nombre. Je lui ajoute $-4,5$ et je trouve $-2$.
+\item Je pense à un nombre. Je le multiplie par $-3$ et je trouve $21$.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]-4,5+x&=-2\\x&=-2-(-4,5)\\x&=-2+4,5\\x&=2,5\end{aligned}$ \qquad\qquad Le nombre est $2,5$.
+\item
+$\begin{aligned}[t]-3x&=21\\x&=21\div(-3)\\x&=-7\end{aligned}$ \qquad\qquad\qquad Le nombre est $-7$.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{les achats de Khady}
+Khady a $12\,500$ F. Elle achète un sac à $7\,500$ F et veut dépenser $x$ francs en cahiers.
+\begin{enumerate}
+\item Écrire une inéquation traduisant qu'elle ne peut pas dépenser plus que ce qu'elle a. La résoudre.
+\item Elle dépense tout l'argent restant en cahiers à $500$ F. Écrire et résoudre l'équation qui donne le nombre $n$ de cahiers.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]7\,500+x&\leq12\,500\\x&\leq12\,500-7\,500\\x&\leq5\,000\end{aligned}$
+
+Elle peut dépenser au plus $5\,000$ F en cahiers.
+\item
+$\begin{aligned}[t]500n&=5\,000\\n&=5\,000\div500\\n&=10\end{aligned}$
+
+Elle achète $10$ cahiers.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{la pirogue}
+Une pirogue peut transporter au plus $400$ kg. Les passagers pèsent en tout $265$ kg. On veut charger $x$ kg de marchandises.
+\begin{enumerate}
+\item Écrire une inéquation traduisant la situation, puis la résoudre.
+\item Les marchandises sont des sacs de $45$ kg. En résolvant une équation, trouver le nombre $n$ de sacs qui atteint exactement la charge maximale.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]265+x&\leq400\\x&\leq400-265\\x&\leq135\end{aligned}$
+
+On peut charger au plus $135$ kg de marchandises.
+\item
+$\begin{aligned}[t]45n&=135\\n&=135\div45\\n&=3\end{aligned}$
+
+On atteint la charge maximale avec $3$ sacs.
+\end{enumerate}
+\end{correction}
+
+\end{document}
