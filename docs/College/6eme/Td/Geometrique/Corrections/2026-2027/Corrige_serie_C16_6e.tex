@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C16 : corrigé de la série}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries CORRIGÉ DE LA SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C16 : Géométrie dans l'espace}
+\end{tcolorbox}
+
+\exo{Droites perpendiculaires dans l'espace\pnt{points 1, 2}}
+\begin{enumerate}
+\item Deux droites de l'espace sont perpendiculaires quand elles sont dans un \textbf{même plan} et se coupent en formant un \textbf{angle droit}.
+\item $\rep{[FE]}$ et $\rep{[FG]}$.
+\item $(AD)$ et $(DC)$ sont \textbf{perpendiculaires}, car $ABCD$ est un rectangle. $(EH)$ et $(AB)$ \textbf{ne le sont pas} : elles ne se coupent pas.
+\end{enumerate}
+
+\exo{Compléter une perspective\pnt{point 2}}
+\noindent\begin{minipage}{.45\linewidth}
+\textbf{1.} Les arêtes fuyantes sont parallèles et de même longueur.
+
+\textbf{2.} \textbf{Trois} arêtes sont cachées.
+
+\textbf{3.} La face avant du cube est un carré de 3 cm de côté.
+\end{minipage}\hfill
+\begin{minipage}{0.52\linewidth}\centering
+\begin{tikzpicture}[scale=.7]\pave{3.6}{2}{1.2}{.9}\begin{scope}[xshift=6.6cm]\pave{2.4}{2.4}{1}{.8}\end{scope}\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Reconnaître un patron\pnt{point 3}}
+\textbf{a)} est un patron : les 6 rectangles sont superposables deux à deux et bien placés.
+
+\textbf{b)} n'est pas un patron : les deux bases sont trop grandes, leur largeur n'est pas égale à celle des petites faces latérales.
+
+\textbf{c)} n'est pas un patron : les deux grandes faces latérales sont côte à côte. Elles devraient être opposées.
+
+\exo{Construire un patron\pnt{points 4, 5}}
+\noindent\begin{minipage}{.42\linewidth}
+\textbf{1.} Voir la figure (réduite).
+
+\textbf{2.} $\mathcal{A}_{\text{lat}}=2\times(5+2)\times3=14\times3=\rep{42}\cc$.
+
+$\mathcal{A}_{\text{tot}}=42+2\times5\times2=42+20=\rep{62}\cc$.
+\end{minipage}\hfill
+\begin{minipage}{0.55\linewidth}\centering
+\begin{tikzpicture}[scale=.5]
+\draw[dr,fill=vert!12] (0,0) rectangle (5,3) rectangle (7,0) rectangle (12,3) rectangle (14,0) (0,3) rectangle (5,5) (0,0) rectangle (5,-2);\node[above] at (2.5,5){5 cm};\node[left] at (0,4){2 cm};\node[left] at (0,1.5){3 cm};\node[left] at (0,-1){2 cm};\node[above] at (6,3){2 cm};\node[above] at (9.5,3){5 cm};\node[above] at (13,3){2 cm};
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Aires d'un pavé et d'un cube\pnt{point 5}}
+\begin{enumerate}
+\item $\mathcal{A}_{\text{lat}}=2\times(10+6)\times4=32\times4=\rep{128}\cc$. \quad $\mathcal{A}_{\text{tot}}=128+2\times10\times6=128+120=\rep{248}\cc$.
+\item $\mathcal{A}_{\text{lat}}=4\times5\times5=\rep{100}\cc$. \quad $\mathcal{A}_{\text{tot}}=6\times5\times5=\rep{150}\cc$.
+\item $24\div6=4$ : une face a une aire de \textbf{4 cm²}. \ $2\times2=4$ : l'arête mesure \textbf{2 cm}.
+\end{enumerate}
+
+\exo{Volume d'un pavé et d'un cube\pnt{points 6, 7}}
+\begin{enumerate}
+\item Pavé droit : $\rep{\mathcal{V}=L\times\ell\times h}$. \quad Cube : $\rep{\mathcal{V}=c\times c\times c}$.
+\item $\mathcal{V}=7\times5\times2=\rep{70}\cccc$.
+\item $\mathcal{V}=10\times10\times10=\rep{1\,000}\cccc$. \ 1\,000 cm³ = 1 dm³ = \textbf{1 L}.
+\item $8\times6=48$ et $144\div48=3$, donc $h=\rep{3}\cm$.
+\end{enumerate}
+
+\exo{Aires d'un cylindre\pnt{point 8}}
+\begin{enumerate}
+\item La longueur est le périmètre de la base : $2\times3,14\times4=25,12$, soit environ \textbf{25,12 cm}. La largeur est la hauteur du cylindre : \textbf{10 cm}.
+\item $25,12\times10=251,2$ : l'aire latérale est environ \textbf{251,2 cm²}.
+
+Une base : $3,14\times4\times4=50,24$. \ $251,2+2\times50,24=351,68$ : l'aire totale est environ \textbf{351,68 cm²}.
+\end{enumerate}
+
+\exo{Volume d'un cylindre\pnt{points 9, 10}}
+\begin{enumerate}
+\item $\rep{\mathcal{V}=\pi\times r\times r\times h}$.
+\item $r=20\div2=10$ cm. \ $3,14\times10\times10\times25=7\,850$ : environ \textbf{7\,850 cm³}. \ $7\,850\div1\,000=7,85$ : environ \textbf{7,85 L}.
+\item Aire de la base : $3,14\times5\times5=78,5$. \ $942\div78,5=12$ : la hauteur est \textbf{12 cm}.
+\end{enumerate}
+
+\exo{Sphères\pnt{points 11, 12, 13}}
+\begin{enumerate}
+\item $\rep{\mathcal{A}=4\times\pi\times r\times r}$ \quad et \quad $\rep{\mathcal{V}=4\times\pi\times r\times r\times r\div3}$.
+\item $4\times3,14\times12\times12=1\,808,64$ : aire environ \textbf{1\,808,64 cm²}.
+
+$4\times3,14\times12\times12\times12\div3=7\,234,56$ : volume environ \textbf{7\,234,56 cm³}.
+\item $r=6\div2=3$ cm. \ $4\times3,14\times3\times3=113,04$ : aire environ \textbf{113,04 cm²}.
+
+$4\times3,14\times3\times3\times3\div3=113,04$ : volume environ \textbf{113,04 cm³}. Les deux nombres sont égaux, mais les unités sont différentes.
+\end{enumerate}
+
+\exo{La citerne du village\pnt{points 7, 10}}
+\begin{enumerate}
+\item $r=2\div2=1$ m. \ $3,14\times1\times1\times3=9,42$ : environ \textbf{9,42 m³}. \ $9,42\times1\,000=9\,420$ : environ \textbf{9\,420 L}.
+\item $9\,420\div157=60$ : la citerne suffit pendant \textbf{60 jours}.
+\item $2,5\times2\times1,8=9$, soit 9 m³. \ $9<9,42$ : \textbf{non}, il contient un peu moins d'eau.
+\end{enumerate}
+
+\end{document}

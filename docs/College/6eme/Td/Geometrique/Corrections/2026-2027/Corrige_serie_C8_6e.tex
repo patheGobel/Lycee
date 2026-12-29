@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C8 : corrigé de la série}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries CORRIGÉ DE LA SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C8 : Symétrie orthogonale}
+\end{tcolorbox}
+
+\exo{Question de cours\pnt{point 1}}
+\begin{enumerate}
+\item $(d)$ est la \textbf{médiatrice} du segment $\rep{[AA']}$.
+\item Son symétrique est $\rep{B}$ \textbf{lui-même}.
+\item $(d)$ passe par le milieu de $[AA']$ : $2\times3,5=7$, donc $AA'=\rep{7}\cm$.
+\end{enumerate}
+
+\exo{Symétriques ou pas ?\pnt{point 2}}
+\textbf{Figure 1 : oui.} $(d)$ est perpendiculaire à $[MN]$ et passe par son milieu : c'est la médiatrice de $[MN]$.
+
+\textbf{Figure 2 : non.} $(d)$ est perpendiculaire à $[MN]$, mais elle ne passe pas par son milieu ($1,5\neq2,5$).
+
+\textbf{Figure 3 : non.} $(d)$ passe par le milieu de $[MN]$, mais elle n'est pas perpendiculaire à $[MN]$.
+
+\exo{Avec la règle et l'équerre\pnt{point 3}}
+\noindent\begin{minipage}{.55\linewidth}
+On trace la perpendiculaire à $(d)$ passant par $A$ : elle coupe $(d)$ en $I$. On place $A'$ de l'autre côté de $(d)$ tel que $IA'=IA=3$ cm.
+
+On fait de même pour $B$, avec 2 cm.
+
+$C$ est sur $(d)$, donc $C'$ est confondu avec $C$.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=.55]
+\draw[axe] (-1,0)--(7.6,0) node[right]{$(d)$};\draw[dr,code1] (1,3)--(1,0);\draw[dr,code1] (1,0)--(1,-3);\draw[dr,code2] (4,-2)--(4,0);\draw[dr,code2] (4,0)--(4,2);\ad{1}{0}{0}\ad{4}{0}{0}
+\px{1}{3}{A}{right}\px{1}{-3}{A'}{right}\px{4}{-2}{B}{right}\px{4}{2}{B'}{right}\px{6.3}{0}{C}{below}\nm{6.3,.1}{C'}{above}\nm{1,0}{I}{below left}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Avec le compas\pnt{point 4}}
+\noindent\begin{minipage}{.55\linewidth}
+On marque deux points $M$ et $N$ sur $(d)$. On trace l'arc de centre $M$ passant par $E$, puis l'arc de centre $N$ passant par $E$. De l'autre côté de $(d)$, ils se coupent en $E'$.
+
+\textbf{Vérification :} $(EE')$ est perpendiculaire à $(d)$ et $(d)$ coupe $[EE']$ en son milieu.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=.7]
+\coordinate(M)at(0,0);\coordinate(N)at(4,0);\draw[axe] (-.8,0)--(5,0) node[right]{$(d)$};\arcc{M}{-62}{62}{2.332}\arcc{N}{130}{230}{3.436}\px{0}{0}{M}{below left}\px{4}{0}{N}{below right}\px{1.2}{2}{E}{above=3pt}\px{1.2}{-2}{E'}{below=3pt}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Segment, droite, demi-droite\pnt{point 5}}
+\begin{enumerate}
+\item On construit $A'$ et $B'$, puis on trace $[A'B']$. Le symétrique d'un segment est un segment de \textbf{même longueur}, donc $A'B'=\rep{4}\cm$.
+\item $K$ est sur $(d)$ : il est son propre symétrique. La droite symétrique de $(\Delta)$ passe donc par $K$ et par $E'$ : c'est $\rep{(KE')}$.
+\item C'est la demi-droite $\rep{[KE')}$.
+\end{enumerate}
+
+\exo{Un triangle sur quadrillage\pnt{point 5}}
+\noindent\begin{minipage}{.5\linewidth}
+On compte les carreaux entre chaque point et l'axe, puis on reporte ce nombre de l'autre côté : 5 carreaux pour $A$, 1 pour $B$ et 3 pour $C$.
+
+\textbf{3.} $D$ est sur l'axe : il est son propre symétrique.
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[scale=.5]
+\draw[grille] (0,0) grid (12,6);\draw[axe] (6,-.4)--(6,6.4) node[right]{$(d)$};\draw[dr] (1,1)--(5,2)--(3,5)--cycle;\draw[im] (11,1)--(7,2)--(9,5)--cycle;\px{1}{1}{A}{below}\px{5}{2}{B}{below}\px{3}{5}{C}{above}\px{6}{4}{D}{right}\px{11}{1}{A'}{below}\px{7}{2}{B'}{below}\px{9}{5}{C'}{above}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Symétrique d'un cercle\pnt{point 5}}
+\noindent\begin{minipage}{.58\linewidth}
+\textbf{1.} On construit $O'$, symétrique de $O$, puis le cercle de centre $O'$ et de \textbf{même rayon} : $\rep{2}\cm$.
+
+\textbf{2.} $2\times3=6$, donc $OO'=\rep{6}\cm$. La somme des rayons est $2+2=4$. Comme $6>4$, les deux cercles sont \textbf{disjoints}.
+\end{minipage}\hfill
+\begin{minipage}{0.39\linewidth}\centering
+\begin{tikzpicture}[scale=.45]
+\draw[axe] (0,-2.6)--(0,2.6) node[above]{$(d)$};\draw[dr] (-3,0) circle(2);\draw[im] (3,0) circle(2);\draw[dr,code1] (-3,0)--(0,0);\draw[dr,code1] (0,0)--(3,0);\ad{0}{0}{0}\nm{-3,0}{O}{below}\nm{3,0}{O'}{below}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Combien d'axes ?\pnt{point 6}}
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\begin{scope}\draw[dr] (0,0)--(2.2,0)--(1.1,2)--cycle;\draw[res,dashed] (1.1,-.3)--(1.1,2.4);\node at (1.1,-.8){a)~1 axe};\end{scope}
+\begin{scope}[xshift=4.6cm]\draw[dr] (0,0) rectangle (2.8,1.6);\draw[res,dashed] (1.4,-.3)--(1.4,2) (-.4,.8)--(3.2,.8);\node at (1.4,-.8){b)~2 axes};\end{scope}
+\begin{scope}[xshift=9cm]\draw[dr] (0,0) rectangle (1.8,1.8);\draw[res,dashed] (.9,-.3)--(.9,2.2) (-.3,.9)--(2.2,.9) (-.25,-.25)--(2.1,2.1) (-.25,2.05)--(2.05,-.25);\node at (.9,-.8){c)~4 axes};\end{scope}
+\begin{scope}[xshift=12.4cm]\draw[dr] (0,0)--(2.4,0)--(3.2,1.6)--(.8,1.6)--cycle;\node at (1.6,-.8){d)~aucun axe};\end{scope}
+\begin{scope}[xshift=17.8cm]\draw[dr] (1,1) circle(1);\draw[res,dashed] (1,-.3)--(1,2.3) (-.3,1)--(2.3,1) (.1,.1)--(1.9,1.9);\node at (1,-.8){e)~une infinité};\end{scope}
+\end{tikzpicture}
+\end{center}
+Pour le cercle, toute droite passant par le centre est un axe de symétrie.
+
+\exo{Les lettres\pnt{point 6}}
+\textbf{Aucun axe :} F et N. \quad \textbf{Un axe :} A, T, M (axe vertical) et E (axe horizontal). \quad \textbf{Deux axes :} H.
+
+\exo{Utiliser les propriétés\pnt{points 1, 5}}
+\begin{enumerate}
+\item $M$ est sur $(d)$, donc il est son propre symétrique. Le symétrique de $[AM]$ est $\rep{[A'M]}$. Le symétrique d'un segment a la même longueur, donc $A'M=\rep{5}\cm$.
+\item $2\times3=6$, donc $AA'=\rep{6}\cm$. \ $5+5+6=16$ : le périmètre de $AMA'$ est \textbf{16 cm}.
+\end{enumerate}
+
+\end{document}

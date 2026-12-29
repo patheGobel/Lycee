@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C10 : corrigé de la série}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries CORRIGÉ DE LA SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C10 : Angles}
+\end{tcolorbox}
+
+\exo{Nommer des angles\pnt{points 1, 2}}
+\begin{enumerate}
+\item Le sommet est $\rep{O}$ ; les côtés sont $\rep{[OB)}$ et $\rep{[OC)}$.
+\item $\rep{\an{DOA}}$ : la lettre du sommet reste au milieu.
+\item \textbf{Oui} : ils ont le même sommet $O$, un côté commun $[OB)$, et ils sont de part et d'autre de $[OB)$.
+\item \textbf{Non} : ils ont le même sommet, mais pas de côté commun.
+\end{enumerate}
+
+\exo{Aigu, droit, obtus ou plat ?\pnt{points 3, 4}}
+\begin{enumerate}
+\item Un angle droit mesure \textbf{90°} ou \textbf{100 gr} ; un angle plat mesure \textbf{180°} ou \textbf{200 gr}.
+\item a) \textbf{obtus} ($90<91<180$) ; \quad b) \textbf{aigu} ($45<100$) ; \quad c) \textbf{plat} ; \quad d) \textbf{aigu} ; \quad e) \textbf{droit} ; \quad f) \textbf{obtus} ($100<150<200$).
+\end{enumerate}
+
+\exo{Mesurer au rapporteur\pnt{points 4, 6, 7}}
+\begin{enumerate}
+\item $\an{ASB}=\rep{63°}$ : angle \textbf{aigu}. \quad $\an{CTD}=\rep{144°}$ : angle \textbf{obtus}.
+\item $63\times10\div9=70$, donc $\an{ASB}$ mesure \textbf{70 gr}. \quad $144\times10\div9=160$, donc $\an{CTD}$ mesure \textbf{160 gr}.
+\end{enumerate}
+
+\exo{Complémentaire et supplémentaire\pnt{points 8, 9}}
+\begin{enumerate}
+\item a)~$90-17=73$ : \textbf{73°} ; \quad b)~$90-72,5=17,5$ : \textbf{17,5°} ; \quad c)~$100-35=65$ : \textbf{65 gr}.
+\item a)~$180-48=132$ : \textbf{132°} ; \quad b)~$180-126=54$ : \textbf{54°} ; \quad c)~$200-35=165$ : \textbf{165 gr}.
+\item Les deux angles égaux font ensemble 90° : $90\div2=45$. La mesure est \textbf{45°}.
+\end{enumerate}
+
+\exo{Convertir\pnt{point 7}}
+\begin{enumerate}
+\item $\rep{g=d\times10\div9}$ \quad et \quad $\rep{d=g\times9\div10}$.
+\item $18\times10\div9=20$ ; \quad $54\times10\div9=60$ ; \quad $80\times9\div10=72$ ; \quad $135\times10\div9=150$ ; \quad $190\times9\div10=171$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|C{1.3cm}|C{1.3cm}|C{1.3cm}|C{1.3cm}|C{1.3cm}|}
+\hline Degrés&18&54&\textbf{72}&135&\textbf{171}\\\hline Grades&\textbf{20}&\textbf{60}&80&\textbf{150}&190\\\hline
+\end{tabular}
+\end{center}
+\end{enumerate}
+
+\exo{Tracer sans rapporteur\pnt{point 5}}
+On obtient, par exemple :
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\begin{scope}\ray{0}{1.7}{C}\ray{90}{1.5}{A}\ad{0}{0}{0}\node[below left] at (0,0){$B$};\node at (.8,-1){droit};\end{scope}
+\begin{scope}[xshift=4cm]\ray{0}{1.7}{F}\ray{40}{1.8}{D}\node[below left] at (0,0){$E$};\node at (.8,-1){aigu};\end{scope}
+\begin{scope}[xshift=8.6cm]\ray{0}{1.6}{I}\ray{130}{1.6}{G}\node[below] at (0,0){$H$};\node at (.4,-1){obtus};\end{scope}
+\begin{scope}[xshift=12.6cm]\ray{0}{1.1}{L}\ray{180}{1.1}{J}\fill (0,0) circle(1.8pt);\node[below] at (0,0){$K$};\node at (0,-1){plat};\end{scope}
+\begin{scope}[xshift=16.2cm]\ray{0}{1.7}{x}\ray{50}{1.7}{y}\ray{160}{1.4}{z}\node[below] at (0,0){$O$};\node at (.2,-1){adjacents};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Construire au rapporteur\pnt{point 10}}
+\begin{enumerate}
+\item On trace une demi-droite. On place le centre du rapporteur sur l'origine et le zéro sur la demi-droite, on marque un point en face de la mesure voulue, puis on trace le deuxième côté.
+\item $80\times9\div10=72$ : on construit un angle de \textbf{72°}.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.75]
+\begin{scope}\arcb{0}{35}{.7}{vert}\ray{0}{2.2}{C}\ray{35}{2.2}{A}\node[below left] at (0,0){$B$};\node[vert] at (17:1.2){\small 35°};\end{scope}
+\begin{scope}[xshift=5cm]\arcb{0}{108}{.6}{vert}\ray{0}{2}{F}\ray{108}{1.8}{D}\node[below] at (0,0){$E$};\node[vert] at (50:1.1){\small 108°};\end{scope}
+\begin{scope}[xshift=11cm]\arcb{0}{162}{.6}{vert}\ray{0}{1.9}{I}\ray{162}{1.8}{G}\node[below] at (0,0){$H$};\node[vert] at (80:1){\small 162°};\end{scope}
+\begin{scope}[xshift=15.4cm]\arcb{0}{72}{.7}{vert}\ray{0}{2}{P}\ray{72}{1.8}{M}\node[below] at (0,0){$N$};\node[vert] at (36:1.2){\small 72°};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Reproduire un angle\pnt{points 11, 12}}
+\noindent\begin{minipage}{.6\linewidth}
+\textbf{1.} $\an{xOy}=\rep{55°}$. On construit un angle de 55° avec le rapporteur.
+
+\textbf{2.} Un arc de centre $O$ coupe les côtés en $A$ et $B$. Avec le même écartement, on trace un arc de centre $O'$, qui coupe $[O'x')$ en $A'$. On prend l'écartement $AB$ et on trace un arc de centre $A'$ : on obtient $B'$. On trace $[O'B')$.
+
+Les deux angles ont la même mesure, 55°.
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[scale=.9]\coordinate(O)at(0,0);\coordinate(P)at(1.7,0);\draw[dr] (0,0)--(2.7,0) node[right]{$x'$};\arcc{O}{-10}{68}{1.7}\arcc{P}{100}{134}{1.57}\draw[res] (0,0)--(55:2.6) node[right]{$y'$};\px{0}{0}{O'}{below}\px{1.7}{0}{A'}{below right}\nm{55:1.7}{B'}{left=5pt}\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Trois angles autour d'un point\pnt{points 2, 8, 9}}
+\begin{enumerate}
+\item C'est un angle \textbf{plat} : il mesure 180°.
+\item $180-47=133$, donc $\an{COB}=\rep{133°}$. \quad $133-90=43$, donc $\an{DOB}=\rep{43°}$.
+\item $47+43=90$ : ils sont \textbf{complémentaires}.
+\end{enumerate}
+
+\exo{Construire des bissectrices\pnt{points 13, 14}}
+\begin{enumerate}
+\item $76\div2=38$ : on trace la bissectrice à \textbf{38°} de $[BA)$, à l'intérieur de l'angle.
+\item $130\div2=65$ : chaque angle mesure \textbf{65°}.
+\item $2\times29=58$, donc $\an{MON}=\rep{58°}$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\begin{scope}\ray{0}{2.4}{A}\ray{76}{2.2}{C}\draw[res] (0,0)--(38:2.5);\arcb{0}{38}{.8}{bleu}\arcb{38}{76}{.8}{bleu}\foreach \a in {19,57} {\draw[bleu,thick] (\a:.7)--(\a:.9);}\node[below left] at (0,0){$B$};\end{scope}
+\begin{scope}[xshift=8.5cm]\coordinate(P)at(0:1.2);\coordinate(Q)at(130:1.2);\coordinate(E)at(0,0);\arcc{E}{-10}{140}{1.2}\arcc{P}{83}{112}{1.5}\arcc{Q}{18}{48}{1.5}\ray{0}{2.4}{D}\ray{130}{2.2}{F}\draw[res] (0,0)--(65:2.6);\node[below] at (0,0){$E$};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Deux bissectrices\pnt{points 5, 9, 13}}
+\noindent\begin{minipage}{.58\linewidth}
+\textbf{1.} $180-110=70$, donc $\an{yOz}=\rep{70°}$.
+
+\textbf{2.} $110\div2=55$, donc $\an{uOy}=\rep{55°}$.
+
+$70\div2=35$, donc $\an{yOv}=\rep{35°}$.
+
+$55+35=90$, donc $\an{uOv}=\rep{90°}$ : c'est un angle \textbf{droit}.
+\end{minipage}\hfill
+\begin{minipage}{0.39\linewidth}\centering
+\begin{tikzpicture}[scale=.95]\ray{0}{2.3}{x}\ray{110}{2.2}{y}\ray{180}{2.3}{z}\draw[res] (0,0)--(55:2.3) node[right]{$u$};\draw[im] (0,0)--(145:2.3) node[left]{$v$};\ad{0}{0}{55}\node[below] at (0,0){$O$};\end{tikzpicture}
+\end{minipage}
+
+
+\end{document}

@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C14 : corrigé de la série}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries CORRIGÉ DE LA SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C14 : Polygones}
+\end{tcolorbox}
+
+\exo{Le vocabulaire du triangle\pnt{point 1}}
+\begin{enumerate}
+\item Sommets : $M$, $N$, $P$. \ Côtés : $[MN]$, $[NP]$, $[MP]$. \ Angles : $\an{NMP}$, $\an{MNP}$, $\an{MPN}$.
+\item Le côté opposé à $N$ est $\rep{[MP]}$. Le sommet opposé à $[MN]$ est $\rep{P}$.
+\item Ce sont $\an{MNP}$ et $\an{MPN}$.
+\end{enumerate}
+
+\exo{Trois triangles à construire\pnt{points 2, 3, 4}}
+\begin{enumerate}
+\item On trace $[BC]$, puis un arc de centre $B$ et de rayon 4,5 cm et un arc de centre $C$ et de rayon 6 cm. \ $4,5+7+6=17,5$ : le périmètre est \textbf{17,5 cm}.
+\item On trace $[DE]$, puis l'angle de 65° de sommet $D$, et on place $F$ à 4 cm de $D$.
+\item On trace $[GH]$, puis les deux angles du même côté de $(GH)$. On trouve $\an{GIH}=\rep{60°}$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+\begin{scope}\coordinate(B)at(0,0);\coordinate(C)at(7,0);\draw[dr] (0,0)--(7,0)--(2.375,3.822)--cycle;\arcc{B}{49}{67}{4.5}\arcc{C}{133}{148}{6}\nm{0,0}{B}{below left}\nm{7,0}{C}{below right}\nm{2.375,3.9}{A}{above=2pt}\node[below] at (3.5,0){7 cm};\node[left] at (1.1,2){4,5 cm};\node[right] at (4.8,2){6 cm};\end{scope}
+\begin{scope}[xshift=10.2cm]\draw[dr] (0,0)--(5.5,0)--(1.69,3.625)--cycle;\draw[vert,thick] (.9,0) arc(0:65:.9);\node[vert] at (32:1.6){\small 65°};\nm{0,0}{D}{below left}\nm{5.5,0}{E}{below right}\nm{1.69,3.625}{F}{above}\node[below] at (2.75,0){5,5 cm};\node[left] at (.8,2){4 cm};\end{scope}
+\begin{scope}[xshift=19cm]\draw[dr] (0,0)--(6,0)--(4.732,4.732)--cycle;\draw[vert,thick] (.9,0) arc(0:45:.9) (5.1,0) arc(180:105:.9);\node[vert] at (22:1.6){\small 45°};\node[vert] at ($(6,0)+(142:1.6)$){\small 75°};\nm{0,0}{G}{below left}\nm{6,0}{H}{below right}\nm{4.732,4.732}{I}{above}\node[below] at (3,0){6 cm};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Reconnaître les droites d'un triangle\pnt{point 5}}
+a)~$(d)$ est perpendiculaire à $[BC]$ et passe par son milieu : c'est la \textbf{médiatrice} de $[BC]$.
+
+b)~$(d)$ passe par $A$ et est perpendiculaire à $(BC)$ : c'est la \textbf{hauteur} issue de $A$.
+
+c)~$[Ax)$ partage l'angle $\an{BAC}$ en deux angles de même mesure : c'est la \textbf{bissectrice} de $\an{BAC}$.
+
+d)~$(d)$ passe par $A$ et par le milieu de $[BC]$ : c'est la \textbf{médiane} issue de $A$.
+
+\exo{À l'équerre et au compas\pnt{points 6, 7, 8, 9}}
+\begin{center}
+\begin{tikzpicture}[scale=.68]
+\begin{scope}\coordinate(A)at(1.5625,4.7496);\coordinate(B)at(0,0);\coordinate(C)at(6,0);\draw[dr] (C)--(A)--(B);\draw[dr,code1] (0,0)--(3,0);\draw[dr,code1] (3,0)--(6,0);\draw[res] (1.5625,-.7)--(1.5625,5.4);\draw[im] (3,-.7)--(3,5.4);\ada{1.5625,0}{0}\ada{3,0}{0}\nm{1.55,5}{A}{left}\nm{B}{B}{below left}\nm{C}{C}{below right}\node at (3,-1.5){1 (orange) et 2 (vert)};\end{scope}
+\begin{scope}[xshift=10.5cm]\coordinate(A)at(1.5625,4.7496);\coordinate(B)at(0,0);\coordinate(C)at(6,0);\coordinate(H)at($(A)!(B)!(C)$);\coordinate(M)at($(A)!.5!(C)$);\draw[dr] (A)--(B)--(C);\draw[dr,code2] (A)--(M);\draw[dr,code2] (M)--(C);\draw[res] ($(B)!-.12!(H)$)--($(B)!1.2!(H)$);\draw[im] ($(M)+(43.05:1.6)$)--($(M)+(43.05:-4)$);\ada{H}{133.05}\ada{M}{133.05}\nm{A}{A}{above}\node[below] at (.2,-.2){$B$};\nm{C}{C}{below right}\node at (3,-1.5){3 (orange) et 4 (vert)};\end{scope}
+\end{tikzpicture}
+\end{center}
+Les droites des questions 1 et 2 sont \textbf{parallèles}, car elles sont toutes les deux perpendiculaires à $(BC)$. Celles des questions 3 et 4 sont \textbf{parallèles}, car elles sont toutes les deux perpendiculaires à $(AC)$.
+
+\exo{Médiane et bissectrice\pnt{points 10, 11}}
+\noindent\begin{minipage}{.52\linewidth}
+On place le milieu $M$ de $[ST]$ à 3,5 cm de $S$, puis on trace la droite $(RM)$ : c'est la médiane issue de $R$.
+
+On construit la bissectrice de $\an{RST}$ au compas ou au rapporteur.
+
+$70\div2=35$ : chacun des deux angles mesure \textbf{35°}.
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=.68]
+\coordinate(R)at(1.710,4.698);\draw[dr] (0,0)--(R)--(7,0);\draw[dr,code1] (0,0)--(3.5,0);\draw[dr,code1] (3.5,0)--(7,0);\draw[res] ($(R)!-.12!(3.5,0)$)--($(R)!1.15!(3.5,0)$);\draw[im] (0,0)--(35:6.2);\draw[bleu,thick] (1,0) arc(0:70:1);\foreach \a in {17.5,52.5} {\draw[bleu,thick] (\a:.87)--(\a:1.13);}
+\nm{R}{R}{right=2pt}\nm{0,0}{S}{below left}\nm{7,0}{T}{below right}\nm{3.5,0}{M}{below left}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Triangle isocèle, triangle équilatéral\pnt{points 12, 13, 14, 15}}
+\begin{enumerate}
+\item Le triangle est isocèle en $E$, donc $EG=EF=\rep{5,5}\cm$. \ $5,5+5,5+4=15$ : le périmètre est \textbf{15 cm}. L'axe est la médiatrice de $[FG]$ ; elle passe par $E$.
+\item $13,5\div3=4,5$ : un côté mesure \textbf{4,5 cm}. Les trois axes sont les médiatrices des côtés ; chacun passe par un sommet.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.58]
+\begin{scope}\coordinate(F)at(0,0);\coordinate(G)at(4,0);\draw[dr,code1] (0,0)--(2,5.123);\draw[dr,code1] (4,0)--(2,5.123);\draw[dr] (0,0)--(4,0);\arcc{F}{60}{78}{5.5}\arcc{G}{102}{120}{5.5}\draw[res,dashed] (2,-.8)--(2,6.3);\ad{2}{0}{0}\nm{0,0}{F}{below left}\nm{4,0}{G}{below right}\nm{1.8,5.8}{E}{left}\end{scope}
+\begin{scope}[xshift=11cm]\coordinate(H)at(0,0);\coordinate(I)at(4.5,0);\coordinate(J)at(60:4.5);\draw[dr] (H)--(I)--(J)--cycle;\arcc{H}{50}{70}{4.5}\arcc{I}{110}{130}{4.5}\draw[res,dashed] (2.25,-.8)--(2.25,5.1) (210:.8)--(30:4.8) ($(I)+(-30:.8)$)--($(I)+(150:4.8)$);\node[below] at (0,-.35){$H$};\node[below] at (4.5,-.35){$I$};\nm{2.1,4.6}{J}{left}\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Qui suis-je ?\pnt{point 16}}
+1. \textbf{losange} ; \quad 2. \textbf{trapèze isocèle} ; \quad 3. \textbf{parallélogramme} ; \quad 4. \textbf{carré} ; \quad 5. \textbf{trapèze rectangle} ; \quad 6. \textbf{rectangle}.
+
+\exo{Parallélogramme et trapèzes\pnt{points 17, 18}}
+\begin{enumerate}
+\item Les côtés opposés d'un parallélogramme ont la même longueur : $BC=AD=\rep{3,5}\cm$ et $CD=AB=\rep{5}\cm$.
+\item On trace $[EF]$ et sa médiatrice, puis la parallèle à $(EF)$ située à 3 cm. On place $G$ et $H$ sur cette parallèle, à 1,5 cm de chaque côté de la médiatrice.
+\item On trace $[IJ]$, la perpendiculaire à $(IJ)$ en $I$, le point $L$, puis la parallèle à $(IJ)$ passant par $L$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.6]
+\begin{scope}\draw[dr] (0,0)--(5,0)--(3.803,3.289)--(-1.197,3.289)--cycle;\draw[vert,thick] (.7,0) arc(0:110:.7);\node[vert] at (50:1.3){\small 110°};\nm{0,0}{A}{below left}\nm{5,0}{B}{below right}\nm{3.803,3.289}{C}{above right}\nm{-1.197,3.289}{D}{above left}\node[below] at (2.5,0){5 cm};\node[left] at (-.7,1.5){3,5 cm};\end{scope}
+\begin{scope}[xshift=8cm]\draw[dr,code1] (0,0)--(1.5,3);\draw[dr,code1] (6,0)--(4.5,3);\draw[dr] (0,0)--(6,0) (1.5,3)--(4.5,3);\draw[res,dashed] (3,-.6)--(3,3.7);\ad{3}{0}{0}\nm{0,0}{E}{below left}\nm{6,0}{F}{below right}\nm{4.5,3}{G}{above right}\nm{1.5,3}{H}{above left}\node[below] at (1.5,0){6 cm};\end{scope}
+\begin{scope}[xshift=17.5cm]\draw[dr] (0,0)--(5,0)--(3,2.5)--(0,2.5)--cycle;\ad{0}{0}{0}\ad{0}{2.5}{-90}\nm{0,0}{I}{below left}\nm{5,0}{J}{below right}\nm{3,2.5}{K}{above right}\nm{0,2.5}{L}{above left}\node[below] at (2.5,0){5 cm};\node[above] at (1.5,2.5){3 cm};\node[left] at (0,1.25){2,5 cm};\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{Le rectangle et ses axes\pnt{points 19, 22}}
+\noindent\begin{minipage}{.55\linewidth}
+\textbf{1.} $2\times(6,5+4)=21$ : le périmètre est \textbf{21 cm}.
+
+\textbf{2.} Il y a \textbf{deux} axes : les médiatrices de $[MN]$ et de $[NP]$.
+
+\textbf{3.} \textbf{Non} : en pliant suivant une diagonale, les deux moitiés ne se superposent pas, car le rectangle n'est pas un carré.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=.6]
+\draw[dr] (0,0) rectangle (6.5,4);\ad{0}{0}{0}\ad{6.5}{0}{90}\ad{6.5}{4}{180}\ad{0}{4}{-90}\draw[res,dashed] (3.25,-.7)--(3.25,4.7) (-.7,2)--(7.2,2);\nm{0,0}{M}{below left}\nm{6.5,0}{N}{below right}\nm{6.5,4}{P}{above right}\nm{0,4}{Q}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Losange et carré\pnt{points 20, 21}}
+\begin{enumerate}
+\item On trouve $SU=4,5$ cm. Les trois côtés du triangle $RSU$ ont la même longueur : il est \textbf{équilatéral}.
+\item $4\times5=20$ : le périmètre est \textbf{20 cm}.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.58]
+\begin{scope}\coordinate(S)at(4.5,0);\coordinate(U)at(60:4.5);\draw[dr,code1] (0,0)--(S);\draw[dr,code1] (0,0)--(U);\draw[dr,code1] (S)--(6.75,3.897);\draw[dr,code1] (U)--(6.75,3.897);\draw[dr,dashed] (S)--(U);\arcc{S}{50}{70}{4.5}\arcc{U}{-10}{10}{4.5}\draw[vert,thick] (.8,0) arc(0:60:.8);\node[vert] at (30:1.45){\small 60°};\nm{0,0}{R}{below left}\nm{S}{S}{below}\nm{6.95,3.9}{T}{right}\nm{U}{U}{above left}\end{scope}
+\begin{scope}[xshift=12cm]\draw[dr,code2] (0,0)--(4.6,0);\draw[dr,code2] (4.6,0)--(4.6,4.6);\draw[dr,code2] (4.6,4.6)--(0,4.6);\draw[dr,code2] (0,4.6)--(0,0);\ad{0}{0}{0}\ad{4.6}{0}{90}\ad{4.6}{4.6}{180}\ad{0}{4.6}{-90}\nm{0,0}{A}{below left}\nm{4.6,0}{B}{below right}\nm{4.6,4.6}{C}{above right}\nm{0,4.6}{D}{above left}\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\end{document}

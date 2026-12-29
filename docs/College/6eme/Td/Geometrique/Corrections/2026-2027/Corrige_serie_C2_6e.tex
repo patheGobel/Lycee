@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C2 : corrigé de la série}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries CORRIGÉ DE LA SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C2 : Introduction à la géométrie}
+\end{tcolorbox}
+
+\exo{Les objets autour de nous\pnt{point 1}}
+\begin{enumerate}
+\item a)~un \textbf{cube} ; \quad b)~un \textbf{cylindre} ; \quad c)~une \textbf{sphère} ; \quad d)~un \textbf{parallélépipède rectangle} ; \quad e)~un \textbf{cylindre}.
+\item $24\div2=12$ : le rayon est \textbf{12 cm}.
+\item $OA$ est égal au rayon : $A$ \textbf{est} sur la sphère. $OB=10$ cm et $10<12$ : $B$ \textbf{n'est pas} sur la sphère, il est à l'intérieur.
+\end{enumerate}
+
+\exo{Traduire des notations\pnt{point 2}}
+\begin{enumerate}
+\item a)~la \textbf{droite} passant par $M$ et $N$ ; \quad b)~le \textbf{segment} d'extrémités $M$ et $N$ ;
+
+c)~la \textbf{demi-droite} d'origine $M$ passant par $N$ ; \quad d)~la \textbf{longueur} du segment $[MN]$.
+\item a)~$\rep{[RS)}$ ; \quad b)~$\rep{[RS]}$ ; \quad c)~$\rep{T\in(RS)}$ ; \quad d)~$\rep{U\notin[RS]}$.
+\end{enumerate}
+
+\exo{Lire une figure\pnt{points 2, 3, 4}}
+\begin{enumerate}
+\item Les points $A$, $B$, $C$ et $D$ sont alignés.
+\item Par exemple $\rep{[BA)}$ et $\rep{[BC)}$ (ou $[BA)$ et $[BD)$).
+\item \textbf{Non} : $A$ et $B$ sont du même côté de $C$. C'est la même demi-droite.
+\item C'est le point $\rep{B}$.
+\item $C\in[AD]$ : \textbf{vrai}. \quad $D\in[BC]$ : \textbf{faux}. \quad $D\in[BC)$ : \textbf{vrai}.
+\end{enumerate}
+
+\exo{Suivre un programme de tracé\pnt{points 2, 4}}
+\noindent\begin{minipage}{.55\linewidth}
+On obtient, par exemple, la figure ci-contre.
+
+\textbf{4.} Les points $S$, $U$ et $T$ sont alignés, car $U$ est sur $[ST]$. Le point d'intersection de $(RU)$ et de $(ST)$ est $\rep{U}$.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\coordinate(R)at(0,0);\coordinate(S)at(4,.6);\coordinate(T)at(2.4,3);\coordinate(U)at($(S)!.45!(T)$);
+\draw[dr] ($(R)!-.2!(S)$)--($(R)!1.25!(S)$) (S)--(T);\draw[res] (T)--($(T)!1.25!(R)$);\draw[im] ($(R)!-.2!(U)$)--($(R)!1.35!(U)$);
+\px{0}{0}{R}{below right}\px{4}{.6}{S}{below}\px{2.4}{3}{T}{above}\px{3.28}{1.68}{U}{above right}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Polygone ou pas ?\pnt{point 2}}
+\begin{enumerate}
+\item La \textbf{figure 2} est un polygone. La figure 1 est une ligne polygonale \textbf{ouverte} : elle n'est pas fermée. La figure 3 a un côté \textbf{courbe}.
+\item Sommets : $A$, $B$, $C$, $D$ et $E$. \ Côtés : $[AB]$, $[BC]$, $[CD]$, $[DE]$ et $[EA]$.
+\end{enumerate}
+
+\exo{Tracer et calculer des longueurs\pnt{point 5}}
+\begin{enumerate}
+\item On place le zéro de la règle sur $A$ et on marque $B$ en face de 6,5.
+\item $C$ est sur $[AB]$, donc $CB=AB-AC$. \ $6,5-2,8=3,7$, donc $CB=\rep{3,7}\cm$.
+\item $9>6,5$, donc $B$ est sur $[AD]$ et $BD=AD-AB$. \ $9-6,5=2,5$, donc $BD=\rep{2,5}\cm$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.9]\draw[dr] (0,0)--(10,0);\px{0}{0}{A}{below}\px{2.8}{0}{C}{below}\px{6.5}{0}{B}{below}\px{9}{0}{D}{below}\end{tikzpicture}
+\end{center}
+
+\exo{Le compas et le codage\pnt{point 6}}
+\begin{enumerate}
+\item On place la pointe du compas sur une extrémité du premier segment et la mine sur l'autre. On garde cet écartement, on le reporte sur le deuxième segment et on compare.
+\item $\rep{AB=CD}$ et $\rep{BC=DE}$.
+\item On prend l'écartement $MN$. On pose la pointe en $P$ et on trace un petit arc qui coupe $[Px)$ en $Q$. On met le même signe sur $[MN]$ et sur $[PQ]$.
+\end{enumerate}
+
+\exo{Milieu ou pas ?\pnt{point 7}}
+\begin{enumerate}
+\item $9\div2=4,5$, donc $EI=IF=\rep{4,5}\cm$.
+\begin{center}\begin{tikzpicture}[scale=.75]\draw[dr,code1] (0,0)--(4.5,0);\draw[dr,code1] (4.5,0)--(9,0);\px{0}{0}{E}{below}\px{4.5}{0}{I}{below}\px{9}{0}{F}{below}\end{tikzpicture}\end{center}
+\item \textbf{Non} : $LK=LM$, mais $L$ n'est pas sur le segment $[KM]$.
+\item \textbf{Oui} : $Q$ est sur $[PR]$ et $QR=10-5=5$ cm, donc $PQ=QR$.
+\end{enumerate}
+
+\exo{Périmètres\pnt{point 8}}
+\begin{enumerate}
+\item $3,5+4+2,8+5,2+3,5=19$ : le périmètre est \textbf{19 cm}.
+\item $3\times4,6=13,8$ : le périmètre est \textbf{13,8 cm}.
+\item Périmètre : $2\times(45+30)=150$, soit 150 m. \ Trois rangées : $3\times150=450$. Il faut \textbf{450 m} de fil.
+\end{enumerate}
+
+\exo{L'inégalité triangulaire\pnt{points 4, 9}}
+\begin{enumerate}
+\item a)~$AB\repr{=}AM+MB$ ; \quad b)~$AB\repr{<}AM+MB$.
+\item a) \textbf{Oui} : $6+4=10$ et $9<10$. \quad b) \textbf{Non} : $4+5=9$ et $10>9$.
+
+c) \textbf{Non} : $3+5=8$. La plus grande longueur est égale à la somme des deux autres : les points sont alignés.
+\item $7+4=11$, donc $DF=DE+EF$ : les points sont \textbf{alignés} et $E$ est sur le segment $[DF]$.
+\end{enumerate}
+
+\end{document}

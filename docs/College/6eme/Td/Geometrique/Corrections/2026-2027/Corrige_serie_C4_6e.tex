@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C4 : corrigé de la série}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+
+\newcommand{\pnt}[1]{\hfill{\small\normalfont\itshape\color{gris}#1}}
+\begin{document}
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\nm}[3]{\node[#3] at (#1){$#2$};}
+\newcommand{\ada}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+\newcommand{\arcc}[4]{\draw[arc] ($(#1)+(#2:#4)$) arc(#2:#3:#4);}
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\pp}{\mathrel{/\!/}}
+\providecommand{\cm}{}\renewcommand{\cm}{\text{ cm}}
+\newcommand{\cc}{\text{ cm}^2}
+\newcommand{\cccc}{\text{ cm}^3}
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+\newcommand{\duo}[3]{\draw[very thick,vert] (0,0) circle(#1);\draw[very thick,orangec] (#3,0) circle(#2);\fill (0,0) circle(1.4pt);\fill (#3,0) circle(1.4pt);}
+\newcommand{\pave}[4]{\coordinate(A)at(0,0);\coordinate(B)at(#1,0);\coordinate(C)at(#1+#3,#4);\coordinate(D)at(#3,#4);\coordinate(E)at(0,#2);\coordinate(F)at(#1,#2);\coordinate(G)at(#1+#3,#2+#4);\coordinate(H)at(#3,#2+#4);\draw[dr,dashed] (A)--(D)--(C) (D)--(H);\draw[dr] (A)--(B)--(F)--(E)--cycle (B)--(C)--(G)--(F) (E)--(H)--(G);}
+\newcommand{\cyl}[2]{\draw[dr,fill=vert!12] (-#1,0)--(-#1,#2) arc(180:0:#1 and .3*#1)--(#1,0) arc(0:-180:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\draw[dr] (-#1,#2) arc(180:360:#1 and .3*#1);}
+\newcommand{\sph}[1]{\draw[dr,fill=vert!12] (0,0) circle(#1);\draw[dr] (-#1,0) arc(180:360:#1 and .3*#1);\draw[dr,dashed] (#1,0) arc(0:180:#1 and .3*#1);\fill (0,0) circle(1.6pt);}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},axe/.style={very thick,orangec},im/.style={very thick,vert},grille/.style={gray!45,very thin},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}},
+ code3/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.09,-.13)--(-.09,.13) (0,-.13)--(0,.13) (.09,-.13)--(.09,.13);}}}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Mathématiques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\Large\bfseries CORRIGÉ DE LA SÉRIE D'EXERCICES}\\[3pt]{\large\bfseries C4 : Cercle}
+\end{tcolorbox}
+
+\exo{Nommer les éléments d'un cercle\pnt{point 1}}
+\begin{enumerate}
+\item $\rep{[AB]}$.
+\item $\rep{[OA]}$, $\rep{[OB]}$ et $\rep{[OC]}$.
+\item $\rep{[CD]}$ : elle ne passe pas par $O$.
+\item Par exemple $\overset{\frown}{CD}$, la partie du cercle comprise entre $C$ et $D$.
+\item $M$ (ou $O$) est à l'\textbf{intérieur} ; $N$ est à l'\textbf{extérieur}.
+\end{enumerate}
+
+\exo{Rayon, diamètre et position d'un point\pnt{point 1}}
+\begin{enumerate}
+\item $2\times4,5=9$ : le diamètre est \textbf{9 cm}.
+\item $7\div2=3,5$ : le rayon est \textbf{3,5 cm}.
+\item $OA=5$ cm : $A$ est \textbf{sur} le cercle. \ $4,2<5$ : $B$ est \textbf{à l'intérieur}. \ $6>5$ : $C$ est \textbf{à l'extérieur}.
+
+Le disque contient le cercle et son intérieur : $A$ et $B$ appartiennent au disque.
+\end{enumerate}
+
+\exo{Tracer des cercles\pnt{point 2}}
+\begin{enumerate}
+\item On ouvre le compas de 3 cm et on place la pointe en $A$.
+\item Le centre est le milieu $I$ de $[BC]$. \ $5\div2=2,5$ : on trace le cercle de centre $I$ et de rayon 2,5 cm.
+\item On place la pointe en $D$ et la mine en $E$. Son rayon est $DE=\rep{2,5}\cm$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=.55]
+\begin{scope}\draw[very thick,vert] (0,0) circle(3);\px{0}{0}{A}{below}\draw[dr] (0,0)--(35:3);\node[above,rotate=35] at (35:1.6){\small 3 cm};\end{scope}
+\begin{scope}[xshift=7.6cm]\draw[very thick,vert] (0,0) circle(2.5);\draw[dr,code1] (-2.5,0)--(0,0);\draw[dr,code1] (0,0)--(2.5,0);\px{0}{0}{I}{below}\nm{-2.5,0}{B}{left}\nm{2.5,0}{C}{right}\end{scope}
+\begin{scope}[xshift=15cm]\draw[very thick,vert] (0,0) circle(2.5);\draw[dr] (0,0)--(-20:2.5);\px{0}{0}{D}{above}\nm{-20:2.5}{E}{right}\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exo{La formule du périmètre\pnt{point 3}}
+\begin{enumerate}
+\item $\mathcal{P}=\rep{2\times\pi\times r}$ \quad et \quad $\mathcal{P}=\rep{\pi\times d}$.
+\item On prend $\pi\approx3,14$.
+\item Il \textbf{double} aussi. Pour $r=5$ cm : $2\times3,14\times5=31,4$. Pour $r=10$ cm : $2\times3,14\times10=62,8$. On vérifie : $2\times31,4=62,8$.
+\end{enumerate}
+
+\exo{Valeur exacte, valeur approchée\pnt{point 4}}
+\begin{enumerate}
+\item $\mathcal{P}=2\times\pi\times6=\rep{12\times\pi}\cm$. \quad $12\times3,14=37,68$ : environ \textbf{37,68 cm}.
+\item $\mathcal{P}=\pi\times15=\rep{15\times\pi}\cm$. \quad $15\times3,14=47,1$ : environ \textbf{47,1 cm}.
+\item $\mathcal{P}=2\times\pi\times2,5=\rep{5\times\pi}\cm$. \quad $5\times3,14=15,7$ : environ \textbf{15,7 cm}.
+\end{enumerate}
+
+\exo{Retrouver le rayon\pnt{point 4}}
+\begin{enumerate}
+\item $\mathcal{P}=\pi\times d$, donc $d=\mathcal{P}\div\pi$. \ $62,8\div3,14=20$ : le diamètre est \textbf{20 cm}. \ $20\div2=10$ : le rayon est \textbf{10 cm}.
+\item $157\div3,14=50$ : le diamètre du tronc est environ \textbf{50 cm}.
+\end{enumerate}
+
+\exo{La roue de la charrette\pnt{point 4}}
+\begin{enumerate}
+\item $3,14\times60=188,4$ : environ \textbf{188,4 cm}.
+\item $188,4\times100=18\,840$ cm, soit \textbf{188,4 m}.
+\item 942 m $=94\,200$ cm et $94\,200\div188,4=500$ : la roue fait \textbf{500 tours}.
+\end{enumerate}
+
+\exo{Donner la position de deux cercles\pnt{point 5}}
+a)~un point commun : cercles \textbf{tangents} (extérieurement) ; \quad b)~deux points communs : cercles \textbf{sécants} ;
+
+c)~aucun point commun et même centre : cercles \textbf{concentriques}, donc disjoints ;
+
+d)~aucun point commun : cercles \textbf{disjoints} (extérieurs) ; \quad e)~un point commun : cercles \textbf{tangents} (intérieurement).
+
+\exo{Justifier sans figure\pnt{point 6}}
+La somme des rayons est $5+3=8$ et leur différence est $5-3=2$.
+\begin{enumerate}
+\item $OO'=8$ cm : égal à la somme. Les cercles sont \textbf{tangents extérieurement}.
+\item $2<6<8$ : les cercles sont \textbf{sécants}.
+\item $10>8$ : les cercles sont \textbf{disjoints}, extérieurs l'un à l'autre.
+\item $OO'=2$ cm : égal à la différence. Les cercles sont \textbf{tangents intérieurement}.
+\item $1<2$ : les cercles sont \textbf{disjoints}, l'un à l'intérieur de l'autre.
+\end{enumerate}
+
+\exo{Une construction\pnt{points 2, 6}}
+\noindent\begin{minipage}{.55\linewidth}
+\textbf{2.} Somme des rayons : $4+3=7$. Différence : $4-3=1$. On a $1<5<7$, donc les cercles sont \textbf{sécants}.
+
+\textbf{3.} $C$ est sur le cercle de centre $A$, donc $AC=\rep{3}\cm$. $C$ est aussi sur le cercle de centre $B$, donc $BC=\rep{4}\cm$.
+
+$5+3+4=12$ : le périmètre de $ABC$ est \textbf{12 cm}.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=.5]
+\draw[very thick,vert] (0,0) circle(3);\draw[very thick,orangec] (5,0) circle(4);\draw[dr] (0,0)--(5,0)--(1.8,2.4)--cycle;
+\nm{0,0}{A}{left}\nm{5,0}{B}{right}\nm{1.8,2.4}{C}{above=4pt}\nm{1.8,-2.4}{D}{below=4pt}
+\end{tikzpicture}
+\end{minipage}
+
+
+\exo{Le tour du stade\pnt{point 4}}
+\begin{enumerate}
+\item Les deux demi-cercles forment un cercle entier de diamètre 40 m : $3,14\times40=125,6$, soit environ \textbf{125,6 m}.
+\item $2\times80+125,6=285,6$ : un tour mesure environ \textbf{285,6 m}.
+\end{enumerate}
+
+\end{document}
