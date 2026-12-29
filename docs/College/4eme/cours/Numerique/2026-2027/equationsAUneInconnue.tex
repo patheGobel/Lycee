@@ -1,0 +1,599 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 5}\\[4pt]
+{\Huge\bfseries\color{vertc} Équations à une inconnue}\\[6pt]
+{\classe{} \quad Durée : 8 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Opérations sur les nombres rationnels ; opposé et inverse ; produits en croix ; développement, réduction et factorisation.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.6cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Notion d'équation & 1 et 2 & 1 h 30\\
+II. Équations du type $ax+b=0$ & 3 & 2 h\\
+III. Équations du type $(ax+b)(cx+d)=0$ & 4 & 1 h 30\\
+IV. Équations des types $\frac ax=b$ et $\frac ax=\frac bc$ & 5 & 1 h\\
+V. Résolution de problèmes & 6 & 1 h\\
+VI. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{8 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Notion d'équation}
+\begin{activite}{le prix d'un cahier}
+Moussa achète 4 cahiers de même prix et un stylo à 150 F. Il paie 1150 F en tout. On note $x$ le prix d'un cahier (en francs).
+\begin{enumerate}
+\item Exprimer la dépense de Moussa en fonction de $x$.
+\item Écrire l'égalité qui traduit la situation.
+\item Cette égalité est-elle vraie pour $x=200$ ? pour $x=250$ ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item La dépense est $4x+150$ (en francs).
+\item $4x+150=1150$.
+\item Pour $x=200$ : $4\times200+150=950\neq1150$. L'égalité est fausse.
+
+Pour $x=250$ : $4\times250+150=1150$. L'égalité est vraie : un cahier coûte 250 F.
+\end{enumerate}
+\end{correction}
+
+\subsection{Vocabulaire}
+\begin{definition}
+\begin{itemize}[label=--]
+\item Une \textbf{équation à une inconnue} est une égalité dans laquelle un nombre inconnu est représenté par une lettre.
+\item Une \textbf{solution} de l'équation est une valeur de l'inconnue pour laquelle l'égalité est vraie.
+\item \textbf{Résoudre} une équation dans $\Q$, c'est trouver toutes ses solutions rationnelles. On note $S$ l'ensemble des solutions.
+\end{itemize}
+\end{definition}
+\textbf{\color{vertc}Exemple.} Dans l'équation $4x+150=1150$, l'inconnue est $x$, le premier membre est $4x+150$ et le second membre est $1150$. Le nombre 250 est une solution.
+
+\subsection{Mettre en équation une situation}
+\begin{methode}{mettre en équation}
+\begin{enumerate}
+\item On choisit l'inconnue et on précise ce qu'elle représente.
+\item On exprime les données de l'énoncé en fonction de cette inconnue.
+\item On écrit l'égalité qui traduit l'énoncé.
+\end{enumerate}
+\end{methode}
+\begin{application}
+Traduire chaque situation par une équation (sans la résoudre) :
+\begin{enumerate}
+\item Le double d'un nombre, augmenté de 5, est égal à 17.
+\item Le tiers d'un nombre, diminué de 4, est égal à 2.
+\item Un champ rectangulaire a une longueur qui dépasse sa largeur de 3 m. Son périmètre est 26 m.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Soit $x$ ce nombre : $2x+5=17$.
+\item Soit $x$ ce nombre : $\f x3-4=2$.
+\item Soit $x$ la largeur en mètres. La longueur est $x+3$, donc $2\left[x+(x+3)\right]=26$, soit $2(2x+3)=26$.
+\end{enumerate}
+\end{correction}
+
+\subsection{Vérifier qu'un nombre est solution}
+\begin{methode}{tester un nombre}
+On remplace l'inconnue par ce nombre dans \textbf{chaque membre}, séparément. Si les deux résultats sont égaux, le nombre est solution ; sinon, il ne l'est pas.
+\end{methode}
+\begin{application}
+\begin{enumerate}
+\item Le nombre $2$ est-il solution de l'équation $3x-1=x+3$ ? Et le nombre $-1$ ?
+\item Le nombre $-\f13$ est-il solution de l'équation $6x+2=0$ ?
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item Pour $x=2$ : $3\times2-1=5$ et $2+3=5$. Les résultats sont égaux, donc 2 est solution.
+
+Pour $x=-1$ : $3\times(-1)-1=-4$ et $-1+3=2$. Les résultats sont différents, donc $-1$ n'est pas solution.
+\item Pour $x=-\f13$ : $\begin{aligned}[t]
+6\times\left(-\f13\right)+2&=-2+2\\
+&=0
+\end{aligned}$
+
+Donc $-\f13$ est solution.
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Équations du type $ax+b=0$}
+\subsection{Règles de résolution}
+\begin{propriete}[Rappel]
+On obtient une équation ayant les mêmes solutions :
+\begin{itemize}[label=--]
+\item en ajoutant ou en retranchant un même nombre aux deux membres ;
+\item en multipliant ou en divisant les deux membres par un même nombre \textbf{non nul}.
+\end{itemize}
+\end{propriete}
+
+\begin{activite}{utiliser l'opposé, puis l'inverse}
+On veut résoudre l'équation $2x+5=0$.
+\begin{enumerate}
+\item Quel nombre faut-il ajouter aux deux membres pour isoler $2x$ ?
+\item Par quel nombre faut-il ensuite multiplier les deux membres pour isoler $x$ ?
+\item Donner la solution et la vérifier.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item On ajoute $-5$, l'\textbf{opposé} de 5 : on obtient $2x=-5$.
+\item On multiplie par $\f12$, l'\textbf{inverse} de 2 : on obtient $x=-5\times\f12$.
+\item $x=-\f52$. Vérification : $2\times\left(-\f52\right)+5=-5+5=0$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Solution de $ax+b=0$]
+Soient $a$ et $b$ deux nombres rationnels, avec $a\neq0$.
+\[\begin{aligned}
+ax+b=0&\eq ax=-b\\
+&\eq x=-b\times\f1a\\
+&\eq x=-\f ba
+\end{aligned}\]
+L'équation a une seule solution : $S=\left\{-\f ba\right\}$.
+\end{propriete}
+
+\begin{application}
+Résoudre dans $\Q$ : \quad a) $3x-12=0$ \quad\ b) $-5x+7=0$ \quad\ c) $\f23x+4=0$ \quad\ d) $-\f34x-\f12=0$
+\end{application}
+\begin{correction}
+\[\text{a)}\ \begin{aligned}[t]
+3x-12=0&\eq3x=12\\
+&\eq x=12\times\f13\\
+&\eq x=4
+\end{aligned}\qquad\qquad
+\text{b)}\ \begin{aligned}[t]
+-5x+7=0&\eq-5x=-7\\
+&\eq x=-7\times\left(-\f15\right)\\
+&\eq x=\f75
+\end{aligned}\]
+\[S=\{4\}\qquad\qquad\qquad\qquad\qquad\qquad S=\left\{\f75\right\}\]
+\[\text{c)}\ \begin{aligned}[t]
+\f23x+4=0&\eq\f23x=-4\\
+&\eq x=-4\times\f32\\
+&\eq x=-6
+\end{aligned}\qquad\qquad
+\text{d)}\ \begin{aligned}[t]
+-\f34x-\f12=0&\eq-\f34x=\f12\\
+&\eq x=\f12\times\left(-\f43\right)\\
+&\eq x=-\f23
+\end{aligned}\]
+\[S=\{-6\}\qquad\qquad\qquad\qquad\qquad\qquad S=\left\{-\f23\right\}\]
+\end{correction}
+
+\subsection{Équations qui se ramènent à ce type}
+\begin{methode}{se ramener à une équation simple}
+\begin{enumerate}
+\item On supprime les parenthèses en développant, et les dénominateurs en multipliant les deux membres par un dénominateur commun.
+\item On regroupe les termes en $x$ dans un membre et les nombres dans l'autre : un terme qui change de membre change de signe.
+\item On réduit, puis on multiplie par l'inverse du coefficient de $x$.
+\end{enumerate}
+\end{methode}
+\begin{propriete}[Cas particuliers]
+\begin{itemize}[label=--]
+\item $0\times x=c$ avec $c\neq0$ : aucune solution, $S=\varnothing$.
+\item $0\times x=0$ : tout nombre rationnel est solution, $S=\Q$.
+\end{itemize}
+\end{propriete}
+
+\begin{application}
+Résoudre dans $\Q$ :
+\[\text{a) }5x-3=2x+9\qquad\text{b) }3(x-2)=5x+4\qquad\text{c) }\f x2+\f13=\f x4-1\]
+\[\text{d) }2(x+1)=2x+5\qquad\text{e) }3(x+2)-6=3x\]
+\end{application}
+\begin{correction}
+\[\text{a)}\ \begin{aligned}[t]
+5x-3=2x+9&\eq5x-2x=9+3\\
+&\eq3x=12\\
+&\eq x=4
+\end{aligned}\qquad\qquad
+\text{b)}\ \begin{aligned}[t]
+3(x-2)=5x+4&\eq3x-6=5x+4\\
+&\eq3x-5x=4+6\\
+&\eq-2x=10\\
+&\eq x=-5
+\end{aligned}\]
+Donc a) $S=\{4\}$ et b) $S=\{-5\}$.
+
+c) On multiplie les deux membres par 12, dénominateur commun :
+\[\begin{aligned}
+\f x2+\f13=\f x4-1&\eq12\times\f x2+12\times\f13=12\times\f x4-12\times1\\
+&\eq6x+4=3x-12\\
+&\eq6x-3x=-12-4\\
+&\eq3x=-16\\
+&\eq x=-\f{16}3
+\end{aligned}\]
+Donc $S=\left\{-\f{16}3\right\}$.
+\[\text{d)}\ \begin{aligned}[t]
+2(x+1)=2x+5&\eq2x+2=2x+5\\
+&\eq2x-2x=5-2\\
+&\eq0\times x=3
+\end{aligned}\qquad\qquad
+\text{e)}\ \begin{aligned}[t]
+3(x+2)-6=3x&\eq3x+6-6=3x\\
+&\eq3x-3x=0\\
+&\eq0\times x=0
+\end{aligned}\]
+Donc d) $S=\varnothing$ (aucune solution) et e) $S=\Q$ (tout rationnel est solution).
+\end{correction}
+
+%====================================================
+\section{Équations du type $(ax+b)(cx+d)=0$}
+\begin{activite}{un produit égal à zéro}
+\begin{enumerate}
+\item Calculer $7\times0$ et $0\times\left(-\f23\right)$.
+\item Le produit de deux nombres non nuls peut-il être égal à 0 ?
+\item On sait que $(x-3)(x+5)=0$. Que peut-on dire de $x-3$ et de $x+5$ ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Les deux produits sont égaux à 0.
+\item Non : le produit de deux nombres non nuls n'est jamais nul.
+\item L'un au moins des deux facteurs est nul : $x-3=0$ ou $x+5=0$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété du produit nul]
+Un produit de facteurs est nul si et seulement si l'un au moins de ses facteurs est nul :
+\[A\times B=0\quad\text{équivaut à}\quad A=0\ \text{ ou }\ B=0.\]
+En particulier : \quad $(ax+b)(cx+d)=0\eq ax+b=0\ \text{ ou }\ cx+d=0$.
+\end{propriete}
+\attention Cette propriété ne s'applique que si le second membre est \textbf{égal à 0}. Il ne faut pas développer.
+
+\begin{application}
+Résoudre dans $\Q$ : \quad a) $(x-3)(x+5)=0$ \qquad b) $(2x+1)(3x-4)=0$ \qquad c) $x(5x-2)=0$
+\end{application}
+\begin{correction}
+\[\text{a)}\ \begin{aligned}[t]
+(x-3)(x+5)=0&\eq x-3=0\ \text{ ou }\ x+5=0\\
+&\eq x=3\ \text{ ou }\ x=-5
+\end{aligned}\qquad S=\{-5\,;3\}\]
+\[\text{b)}\ \begin{aligned}[t]
+(2x+1)(3x-4)=0&\eq2x+1=0\ \text{ ou }\ 3x-4=0\\
+&\eq2x=-1\ \text{ ou }\ 3x=4\\
+&\eq x=-\f12\ \text{ ou }\ x=\f43
+\end{aligned}\qquad S=\left\{-\f12\,;\f43\right\}\]
+\[\text{c)}\ \begin{aligned}[t]
+x(5x-2)=0&\eq x=0\ \text{ ou }\ 5x-2=0\\
+&\eq x=0\ \text{ ou }\ x=\f25
+\end{aligned}\qquad S=\left\{0\,;\f25\right\}\]
+\end{correction}
+
+\begin{methode}{se ramener à un produit nul}
+Si l'équation contient des termes en $x^2$, on écrit tous les termes dans le premier membre, puis on \textbf{factorise}.
+\end{methode}
+\begin{application}
+Résoudre dans $\Q$ : \quad a) $x^2-49=0$ \quad\ b) $4x^2-12x+9=0$ \quad\ c) $(x+1)(2x-3)=-(x+1)(x-6)$
+\end{application}
+\begin{correction}
+\[\text{a)}\ \begin{aligned}[t]
+x^2-49=0&\eq(x-7)(x+7)=0\\
+&\eq x-7=0\ \text{ ou }\ x+7=0\\
+&\eq x=7\ \text{ ou }\ x=-7
+\end{aligned}\qquad\quad
+\text{b)}\ \begin{aligned}[t]
+4x^2-12x+9=0&\eq(2x-3)^2=0\\
+&\eq2x-3=0\\
+&\eq x=\f32
+\end{aligned}\]
+Donc a) $S=\{-7\,;7\}$ et b) $S=\left\{\f32\right\}$.
+\[\text{c)}\ \begin{aligned}[t]
+(x+1)(2x-3)=-(x+1)(x-6)&\eq(x+1)(2x-3)+(x+1)(x-6)=0\\
+&\eq(x+1)\left[(2x-3)+(x-6)\right]=0\\
+&\eq(x+1)(3x-9)=0\\
+&\eq x+1=0\ \text{ ou }\ 3x-9=0\\
+&\eq x=-1\ \text{ ou }\ x=3
+\end{aligned}\]
+Donc $S=\{-1\,;3\}$.
+\end{correction}
+
+%====================================================
+\section{Équations des types $\dfrac ax=b$ et $\dfrac ax=\dfrac bc$}
+\begin{activite}{la durée du trajet}
+Une voiture parcourt 120 km à la vitesse moyenne de 40 km/h. On note $x$ la durée du trajet, en heures.
+\begin{enumerate}
+\item Expliquer pourquoi $\f{120}x=40$. La valeur $x=0$ est-elle possible ?
+\item En multipliant les deux membres par $x$, trouver la durée du trajet.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item La vitesse moyenne est le quotient de la distance par la durée : $\f{120}x=40$. On ne peut pas diviser par 0, donc $x\neq0$.
+\item $\begin{aligned}[t]
+\f{120}x=40&\eq120=40x\\
+&\eq x=\f{120}{40}\\
+&\eq x=3
+\end{aligned}$
+
+Le trajet dure 3 heures.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}
+Soient $a$, $b$ et $c$ des nombres rationnels non nuls. Pour $x\neq0$ :
+\[\begin{aligned}[t]
+\f ax=b&\eq b\times x=a\\
+&\eq x=\f ab
+\end{aligned}\qquad\qquad\qquad
+\begin{aligned}[t]
+\f ax=\f bc&\eq b\times x=a\times c\\
+&\eq x=\f{a\times c}b
+\end{aligned}\]
+\end{propriete}
+\remarque Si $a\neq0$, l'équation $\f ax=0$ n'a pas de solution : un quotient n'est nul que si son numérateur est nul.
+
+\begin{methode}{résoudre une équation avec l'inconnue au dénominateur}
+\begin{enumerate}
+\item On écrit la condition $x\neq0$.
+\item On utilise les produits en croix.
+\item On résout, puis on vérifie que la valeur trouvée n'est pas nulle.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Résoudre dans $\Q$ : \quad a) $\f6x=4$ \qquad b) $\f{-5}x=10$ \qquad c) $\f3x=\f74$ \qquad d) $\f{-2}x=\f59$ \qquad e) $\f4x=0$
+\end{application}
+\begin{correction}
+Dans chaque cas, on doit avoir $x\neq0$.
+\[\text{a)}\ \begin{aligned}[t]
+\f6x=4&\eq4x=6\\
+&\eq x=\f64\\
+&\eq x=\f32
+\end{aligned}\qquad\qquad
+\text{b)}\ \begin{aligned}[t]
+\f{-5}x=10&\eq10x=-5\\
+&\eq x=-\f5{10}\\
+&\eq x=-\f12
+\end{aligned}\]
+\[\text{c)}\ \begin{aligned}[t]
+\f3x=\f74&\eq7x=3\times4\\
+&\eq7x=12\\
+&\eq x=\f{12}7
+\end{aligned}\qquad\qquad
+\text{d)}\ \begin{aligned}[t]
+\f{-2}x=\f59&\eq5x=-2\times9\\
+&\eq5x=-18\\
+&\eq x=-\f{18}5
+\end{aligned}\]
+Ces valeurs ne sont pas nulles, donc : a) $S=\left\{\f32\right\}$ ; b) $S=\left\{-\f12\right\}$ ; c) $S=\left\{\f{12}7\right\}$ ; d) $S=\left\{-\f{18}5\right\}$.
+
+e) Le numérateur 4 n'est pas nul, donc $\f4x$ n'est jamais égal à 0 : $S=\varnothing$.
+\end{correction}
+
+%====================================================
+\section{Résolution de problèmes}
+\begin{methode}{résoudre un problème à l'aide d'une équation}
+\begin{enumerate}
+\item \textbf{Choix de l'inconnue} : on précise ce qu'elle représente et les valeurs possibles.
+\item \textbf{Mise en équation} : on traduit l'énoncé par une égalité.
+\item \textbf{Résolution} de l'équation.
+\item \textbf{Vérification} avec l'énoncé.
+\item \textbf{Conclusion} : on répond par une phrase.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Un père a 42 ans et son fils a 12 ans. Dans combien d'années l'âge du père sera-t-il le double de l'âge du fils ?
+\end{application}
+\begin{correction}
+\textbf{Inconnue.} Soit $x$ le nombre d'années cherché ($x\geqslant0$).
+
+\textbf{Mise en équation.} Dans $x$ années, le père aura $42+x$ ans et le fils $12+x$ ans : $42+x=2(12+x)$.
+
+\textbf{Résolution.}
+\[\begin{aligned}
+42+x=2(12+x)&\eq42+x=24+2x\\
+&\eq x-2x=24-42\\
+&\eq-x=-18\\
+&\eq x=18
+\end{aligned}\]
+\textbf{Vérification.} Le père aura 60 ans, le fils 30 ans, et $60=2\times30$.
+
+\textbf{Conclusion.} L'âge du père sera le double de celui du fils dans 18 ans.
+\end{correction}
+
+\begin{application}
+Awa, Binta et Coumba se partagent 45\,000 F. Binta reçoit le double de la part d'Awa. Coumba reçoit 5\,000 F de plus qu'Awa. Calculer la part de chacune.
+\end{application}
+\begin{correction}
+\textbf{Inconnue.} Soit $x$ la part d'Awa, en francs ($x>0$).
+
+\textbf{Mise en équation.} Binta reçoit $2x$ et Coumba $x+5\,000$, donc $x+2x+(x+5\,000)=45\,000$.
+
+\textbf{Résolution.}
+\[\begin{aligned}
+x+2x+x+5\,000=45\,000&\eq4x=45\,000-5\,000\\
+&\eq4x=40\,000\\
+&\eq x=10\,000
+\end{aligned}\]
+\textbf{Vérification.} $10\,000+20\,000+15\,000=45\,000$.
+
+\textbf{Conclusion.} Awa reçoit 10\,000 F, Binta 20\,000 F et Coumba 15\,000 F.
+\end{correction}
+
+\begin{application}
+On distribue équitablement 360 cahiers aux élèves d'une classe. Chaque élève reçoit 8 cahiers. Combien y a-t-il d'élèves ?
+\end{application}
+\begin{correction}
+Soit $x$ le nombre d'élèves ($x$ entier naturel non nul). Chaque élève reçoit $\f{360}x$ cahiers, donc $\f{360}x=8$.
+\[\begin{aligned}
+\f{360}x=8&\eq8x=360\\
+&\eq x=\f{360}8\\
+&\eq x=45
+\end{aligned}\]
+Vérification : $45\times8=360$. Il y a 45 élèves dans la classe.
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Le nombre $-2$ est une solution de l'équation $x^2=4$.
+\item L'équation $3x=0$ n'a pas de solution.
+\item L'équation $0\times x=5$ n'a pas de solution.
+\item Les solutions de $(x-1)(x+2)=0$ sont $1$ et $2$.
+\item La solution de $2x+1=0$ est $-\f12$.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Vrai} : $(-2)^2=4$.
+\item \textbf{Faux} : sa solution est $x=0$.
+\item \textbf{Vrai} : $0\times x=0$ pour tout $x$, et $0\neq5$.
+\item \textbf{Faux} : $x+2=0$ donne $x=-2$. Les solutions sont $1$ et $-2$.
+\item \textbf{Vrai} : $2\times\left(-\f12\right)+1=-1+1=0$.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : résolution d'équations}
+Résoudre dans $\Q$ :
+\[\text{a) }7x-4=3x+8\qquad\text{b) }(4x+3)(2-x)=0\qquad\text{c) }\f9x=-6\qquad\text{d) }\f{x-5}3=\f{x+1}2\]
+\end{exercice}
+\begin{correction}
+\[\text{a)}\ \begin{aligned}[t]
+7x-4=3x+8&\eq7x-3x=8+4\\
+&\eq4x=12\\
+&\eq x=3
+\end{aligned}\qquad\quad
+\text{b)}\ \begin{aligned}[t]
+(4x+3)(2-x)=0&\eq4x+3=0\ \text{ ou }\ 2-x=0\\
+&\eq x=-\f34\ \text{ ou }\ x=2
+\end{aligned}\]
+\[\text{c)}\ \begin{aligned}[t]
+\f9x=-6&\eq-6x=9\quad(x\neq0)\\
+&\eq x=-\f96\\
+&\eq x=-\f32
+\end{aligned}\qquad\quad
+\text{d)}\ \begin{aligned}[t]
+\f{x-5}3=\f{x+1}2&\eq2(x-5)=3(x+1)\\
+&\eq2x-10=3x+3\\
+&\eq2x-3x=3+10\\
+&\eq-x=13\\
+&\eq x=-13
+\end{aligned}\]
+Donc : a) $S=\{3\}$ ; b) $S=\left\{-\f34\,;2\right\}$ ; c) $S=\left\{-\f32\right\}$ ; d) $S=\{-13\}$.
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Une école organise une sortie à la cascade de Dindéfélo. Chaque élève verse 1\,500 F. La location du car coûte 45\,000 F et le repas revient à 500 F par élève. Après la sortie, il reste 15\,000 F. On note $x$ le nombre d'élèves.
+\begin{enumerate}
+\item Exprimer en fonction de $x$ la somme versée par les élèves, puis le total des dépenses.
+\item Montrer que $x$ vérifie l'équation $1\,500x=500x+60\,000$.
+\item Combien d'élèves ont participé à la sortie ?
+\item L'année précédente, le car coûtait aussi 45\,000 F et sa location revenait à 900 F par élève. Écrire une équation, puis trouver le nombre de participants cette année-là.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item Somme versée : $1\,500x$. Dépenses : $45\,000+500x$ (en francs).
+\item La somme versée est égale aux dépenses augmentées du reste :
+\[\begin{aligned}
+1\,500x&=45\,000+500x+15\,000\\
+&=500x+60\,000
+\end{aligned}\]
+\item $\begin{aligned}[t]
+1\,500x=500x+60\,000&\eq1\,500x-500x=60\,000\\
+&\eq1\,000x=60\,000\\
+&\eq x=60
+\end{aligned}$
+
+Vérification : recettes $1\,500\times60=90\,000$ F ; dépenses $45\,000+30\,000=75\,000$ F ; reste 15\,000 F.
+
+60 élèves ont participé à la sortie.
+\item Soit $y$ le nombre de participants ($y\neq0$) : $\f{45\,000}y=900$.
+\[\begin{aligned}
+\f{45\,000}y=900&\eq900y=45\,000\\
+&\eq y=\f{45\,000}{900}\\
+&\eq y=50
+\end{aligned}\]
+L'année précédente, il y avait 50 participants.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{itemize}[label=--,itemsep=5pt]
+\item \textbf{Solution :} nombre qui rend l'égalité vraie. On le vérifie en remplaçant l'inconnue dans chaque membre.
+\item Si $a\neq0$ : \quad $ax+b=0\eq x=-\f ba$.
+\item \textbf{Produit nul :} \quad $(ax+b)(cx+d)=0\eq ax+b=0\ \text{ ou }\ cx+d=0$.
+\item Si $a$, $b$, $c$ et $x$ sont non nuls : \quad $\f ax=b\eq x=\f ab$ \quad et \quad $\f ax=\f bc\eq x=\f{ac}b$.
+\item \textbf{Problème :} inconnue, mise en équation, résolution, vérification, conclusion.
+\end{itemize}
+\end{definition}
+\end{document}
