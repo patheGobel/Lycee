@@ -1,0 +1,803 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C6 : Droites perpendiculaires et parallèles}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+% \ad{x}{y}{rotation} : codage d'un angle droit
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+% \eq{x}{y}{rotation} : équerre (angle droit au point donné) ; \rg{x}{y}{rotation}{longueur} : règle
+\newcommand{\eq}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=yellow!45,fill opacity=.55] (0,0)--(2,0)--(0,1.5)--cycle;\draw[fill=white] (.35,.3)--(1.05,.3)--(.35,.82)--cycle;\end{scope}}
+\newcommand{\rg}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=gray!25,fill opacity=.7] (0,0) rectangle (#4,.4);\foreach \i in {1,...,8} {\draw (\i*#4/9,.4)--(\i*#4/9,.28);}\end{scope}}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}}}
+\newcommand{\pp}{\mathrel{/\!/}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités géométriques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 14 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C6 : DROITES PERPENDICULAIRES\\[2pt] ET DROITES PARALLÈLES}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}[itemsep=0pt]
+\item vérifier, reconnaître et coder des droites perpendiculaires ; restituer et utiliser la notation $\perp$ ;
+\item construire, à la règle et à l'équerre, puis à la règle et au compas, la perpendiculaire à une droite passant par un point donné ;
+\item restituer la définition de la médiatrice d'un segment et la reconnaître dans une figure codée ;
+\item construire la médiatrice d'un segment à la règle graduée et à l'équerre, puis à la règle et au compas ;
+\item vérifier que deux droites sont parallèles ; utiliser la notation $\pp$ ;
+\item construire, à la règle et à l'équerre, puis à la règle et au compas, la parallèle à une droite passant par un point donné ;
+\item restituer les propriétés du parallélisme.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} droites sécantes, milieu, codage (C2) ; cercle et arc (C4). \quad \textbf{Matériel :} règle graduée, équerre, compas.
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11.6cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Partie}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+I&Droites perpendiculaires : définition, codage, notation, vérification&2 h\\\hline
+II&Construire une perpendiculaire (équerre, puis compas)&3 h\\\hline
+III&Médiatrice d'un segment&3 h\\\hline
+IV&Droites parallèles : définition, notation, vérification&1 h\\\hline
+V&Construire une parallèle (équerre, puis compas)&2 h\\\hline
+VI&Propriétés du parallélisme&1 h 30\\\hline
+&Exercices d'entraînement&1 h 30\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{9cm}
+\section{Droites perpendiculaires}
+
+\begin{activite}{l'angle de l'équerre}
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}\draw[dr] (15:-1.7)--(15:1.7) node[right]{$(d_1)$};\draw[dr] (105:-1.4)--(105:1.4) node[above]{$(d_2)$};\node at (0,-1.9){figure 1};\end{scope}
+\begin{scope}[xshift=5.6cm]\draw[dr] (0:-1.7)--(0:1.7) node[right]{$(d_3)$};\draw[dr] (68:-1.4)--(68:1.4) node[above]{$(d_4)$};\node at (0,-1.9){figure 2};\end{scope}
+\begin{scope}[xshift=11.2cm]\draw[dr] (-30:-1.7)--(-30:1.7) node[right]{$(d_5)$};\draw[dr] (60:-1.4)--(60:1.4) node[above]{$(d_6)$};\node at (0,-1.9){figure 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Dans chaque figure, place le coin droit de ton équerre dans un des angles formés par les deux droites. Dans quelles figures l'angle correspond-il exactement à celui de l'équerre ?
+\item Dans ces figures, que peut-on dire des quatre angles ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Dans les figures 1 et 3. Dans la figure 2, l'angle ne correspond pas.
+\item Les quatre angles sont égaux à l'angle droit de l'équerre.
+\end{enumerate}
+\end{correction}
+
+\needspace{5.5cm}
+\begin{definition}[Droites perpendiculaires]
+\begin{minipage}{.62\linewidth}
+Deux droites sont \textbf{perpendiculaires} quand elles se coupent en formant un \textbf{angle droit}.
+
+On écrit $\boxed{(d)\perp(d')}$ et on lit
+
+« $(d)$ est perpendiculaire à $(d')$ ».
+
+Sur une figure, on \textbf{code} l'angle droit avec un petit carré.
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}
+\draw[dr] (-1.7,0)--(1.7,0) node[right]{$(d)$};\draw[dr] (0,-1.1)--(0,1.4) node[above]{$(d')$};\ad{0}{0}{0}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{remarque}[Remarques]
+\begin{itemize}
+\item Deux droites perpendiculaires sont \textbf{sécantes}, mais deux droites sécantes ne sont pas toujours perpendiculaires.
+\item Un seul petit carré suffit : si un des quatre angles est droit, les trois autres le sont aussi.
+\end{itemize}
+\end{remarque}
+
+\needspace{6cm}
+\begin{retenir}[Méthode : vérifier que deux droites sont perpendiculaires]
+\begin{minipage}{.6\linewidth}
+\begin{enumerate}
+\item On place un côté de l'angle droit de l'équerre le long de la première droite. On peut s'aider de la règle.
+\item On fait glisser l'équerre jusqu'au point d'intersection.
+\item On regarde si l'autre côté de l'angle droit suit exactement la deuxième droite.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\eq{0}{0}{0}\draw[dr] (-1.2,0)--(2.6,0) node[right]{$(d)$};\draw[dr] (0,-.7)--(0,2) node[above]{$(d')$};
+\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\needspace{7cm}
+\begin{application}
+\begin{minipage}{.6\linewidth}
+\begin{enumerate}
+\item Observe le codage du quadrilatère $ABCD$. Recopie et complète :
+\[(AB)\perp\ldots\qquad(AB)\perp\ldots\qquad(CD)\perp\ldots\]
+\item Vérifie avec l'équerre si les droites $(AC)$ et $(BD)$ sont perpendiculaires.
+\item Traduis avec une notation : « la droite $(EF)$ est perpendiculaire à la droite $(xy)$ ».
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\draw[dr] (0,0) rectangle (4,2.4);\draw[dr,gray] (0,0)--(4,2.4) (0,2.4)--(4,0);
+\ad{0}{0}{0}\ad{4}{0}{90}\ad{4}{2.4}{180}\ad{0}{2.4}{270}
+\node[below left] at (0,0){$A$};\node[below right] at (4,0){$B$};\node[above right] at (4,2.4){$C$};\node[above left] at (0,2.4){$D$};
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $(AB)\perp\rep{(AD)}$ ; \quad $(AB)\perp\rep{(BC)}$ ; \quad $(CD)\perp\rep{(BC)}$ (on peut aussi écrire $(AD)$).
+\item L'équerre ne coïncide pas avec les droites : $(AC)$ et $(BD)$ \textbf{ne sont pas} perpendiculaires.
+\item $\rep{(EF)\perp(xy)}$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Construire une perpendiculaire}
+\subsection{Avec la règle et l'équerre}
+
+\begin{activite}{une seule solution ?}
+\begin{enumerate}
+\item Trace une droite $(d)$. Marque un point $A$ sur $(d)$ et un point $B$ qui n'est pas sur $(d)$.
+\item Avec l'équerre, trace la droite perpendiculaire à $(d)$ qui passe par $A$, puis celle qui passe par $B$.
+\item Peut-on tracer une autre droite perpendiculaire à $(d)$ qui passe par $B$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On trace $(d)$, puis on marque les deux points.
+\item On place un côté de l'angle droit de l'équerre sur $(d)$ et on fait glisser jusqu'à ce que l'autre côté passe par le point.
+\item Non : il y a une seule position possible de l'équerre.
+\end{enumerate}
+\end{correction}
+
+\begin{retenir}[Propriété]
+Par un point donné passe \textbf{une seule} droite perpendiculaire à une droite donnée.
+\end{retenir}
+
+\needspace{9.5cm}
+\begin{retenir}[Méthode : perpendiculaire à $(d)$ passant par $A$, avec l'équerre]
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}\eq{-.9}{0}{0}\draw[dr] (-1.6,0)--(2.3,0) node[below]{$(d)$};\px{1}{1.3}{A}{right}\draw[->,vert,thick] (-.2,1.8)--(.8,1.8);\node at (.3,-1){étape 1};\end{scope}
+\begin{scope}[xshift=5.7cm]\eq{.4}{0}{0}\draw[dr] (-1.4,0)--(2.6,0) node[below]{$(d)$};\px{.4}{1.3}{A}{left}\draw[res] (.4,0)--(.4,1.5);\node at (.5,-1){étape 2};\end{scope}
+\begin{scope}[xshift=11.6cm]\draw[dr] (-1.4,0)--(2.2,0) node[below]{$(d)$};\draw[res] (.4,-.6)--(.4,2);\px{.4}{1.3}{A}{left}\ad{.4}{0}{0}\node at (.4,-1){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On place un côté de l'angle droit le long de $(d)$ et on fait glisser l'équerre vers $A$.
+\item Quand l'autre côté passe par $A$, on trace le long de ce côté.
+\item On prolonge avec la règle et on code l'angle droit.
+\end{enumerate}
+La méthode est la même quand le point $A$ est sur la droite $(d)$.
+\end{retenir}
+
+\needspace{4cm}
+\begin{application}
+Trace un triangle $ABC$. Avec l'équerre, trace la droite $(d)$ perpendiculaire à $(BC)$ qui passe par $A$, puis la droite $(d')$ perpendiculaire à $(BC)$ qui passe par $B$. Code la figure.
+\end{application}
+
+\needspace{5.5cm}
+\begin{correction}
+\begin{center}
+\begin{tikzpicture}
+\draw[dr] (0,0)--(5,0)--(1.7,2.2)--cycle;
+\draw[res] (1.7,-.7)--(1.7,2.9) node[right]{$(d)$};\draw[res,vert] (0,-.7)--(0,2.6) node[left]{$(d')$};
+\ad{1.7}{0}{0}\ad{0}{0}{0}
+\node[above right] at (1.7,2.2){$A$};\node[below left] at (0,0){$B$};\node[right] at (5,0){$C$};
+\end{tikzpicture}
+\end{center}
+\end{correction}
+
+%-----------------------------------------------------
+\needspace{10.5cm}
+\subsection{Avec la règle et le compas}
+
+\begin{retenir}[Méthode : le point $A$ n'est pas sur la droite $(d)$]
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\begin{scope}\draw[dr] (-2.4,0)--(3,0) node[below]{$(d)$};\draw[arc] (0,1.6)+(212:2.4) arc(212:328:2.4);\px{0}{1.6}{A}{above}\px{-1.789}{0}{M}{below left}\px{1.789}{0}{N}{below right}\node at (0,-2.7){étape 1};\end{scope}
+\begin{scope}[xshift=6.3cm]\draw[dr] (-2.4,0)--(3,0) node[below]{$(d)$};\px{0}{1.6}{A}{above}\px{-1.789}{0}{M}{below left}\px{1.789}{0}{N}{below right}
+\draw[arc] (-1.789,0)+(-55:2.4) arc(-55:-28:2.4);\draw[arc] (1.789,0)+(208:2.4) arc(208:235:2.4);\px{0}{-1.6}{B}{right=3pt}\node at (0,-2.7){étape 2};\end{scope}
+\begin{scope}[xshift=12.6cm]\draw[dr] (-2.4,0)--(3,0) node[below]{$(d)$};\draw[res] (0,-2.2)--(0,2.2);\px{0}{1.6}{A}{right}\px{0}{-1.6}{B}{right}\ad{0}{0}{0}\node at (0,-2.7){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On place la pointe du compas en $A$ et on trace un arc qui coupe $(d)$ en deux points $M$ et $N$.
+\item Avec le même écartement, on trace un arc de centre $M$ et un arc de centre $N$, de l'autre côté de $(d)$. Ils se coupent en $B$.
+\item On trace la droite $(AB)$ : c'est la perpendiculaire à $(d)$ passant par $A$.
+\end{enumerate}
+\end{retenir}
+
+\needspace{8.5cm}
+\begin{retenir}[Méthode : le point $A$ est sur la droite $(d)$]
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\begin{scope}\draw[dr] (-2.4,0)--(3,0) node[below]{$(d)$};\draw[arc] (160:1.5) arc(160:200:1.5) (20:1.5) arc(20:-20:1.5);\px{0}{0}{A}{below}\px{-1.5}{0}{M}{below left}\px{1.5}{0}{N}{below right}\node at (0,-1.2){étape 1};\end{scope}
+\begin{scope}[xshift=6.3cm]\draw[dr] (-2.4,0)--(3,0) node[below]{$(d)$};\px{0}{0}{A}{below}\px{-1.5}{0}{M}{below left}\px{1.5}{0}{N}{below right}
+\draw[arc] (-1.5,0)+(34:2.2) arc(34:60:2.2);\draw[arc] (1.5,0)+(120:2.2) arc(120:146:2.2);\px{0}{1.609}{B}{right=3pt}\node at (0,-1.2){étape 2};\end{scope}
+\begin{scope}[xshift=12.6cm]\draw[dr] (-2.4,0)--(3,0) node[below]{$(d)$};\draw[res] (0,-.7)--(0,2.2);\px{0}{0}{A}{below left}\px{0}{1.609}{B}{right}\ad{0}{0}{0}\node at (0,-1.2){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Avec un même écartement, on marque sur $(d)$ deux points $M$ et $N$ de chaque côté de $A$ : $AM=AN$.
+\item On ouvre \textbf{plus grand} le compas. Avec un même écartement, on trace un arc de centre $M$ et un arc de centre $N$. Ils se coupent en $B$.
+\item On trace la droite $(AB)$ : c'est la perpendiculaire à $(d)$ passant par $A$.
+\end{enumerate}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Trace une droite $(d)$ et marque un point $E$ qui n'est pas sur $(d)$. Construis au compas la perpendiculaire à $(d)$ passant par $E$.
+\item Marque un point $F$ sur $(d)$. Construis au compas la perpendiculaire à $(d)$ passant par $F$.
+\item Vérifie tes deux constructions avec l'équerre.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $E\notin(d)$ : on suit la première méthode, avec $E$ à la place de $A$. On laisse les arcs visibles.
+\item $F\in(d)$ : on suit la deuxième méthode, avec $F$ à la place de $A$.
+\item On place l'équerre dans chaque angle : ses côtés doivent suivre exactement les deux droites.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Médiatrice d'un segment}
+
+\begin{activite}{une droite particulière}
+\begin{enumerate}
+\item Trace un segment $[AB]$ de longueur 6 cm et marque son milieu $I$.
+\item Trace la droite $(d)$ perpendiculaire à $(AB)$ qui passe par $I$.
+\item Marque un point $M$ sur $(d)$. Avec le compas, compare $MA$ et $MB$. Recommence avec un autre point de $(d)$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{.55\linewidth}
+\begin{enumerate}
+\item $6\div2=3$ : le milieu $I$ est à 3 cm de $A$.
+\item On utilise l'équerre.
+\item On trouve $MA=MB$. C'est vrai pour tous les points de $(d)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,code2] (0,0)--(3,0);\draw[dr,code2] (3,0)--(6,0);\draw[res] (3,-.8)--(3,2.6) node[right]{$(d)$};\ad{3}{0}{0}
+\draw[dashed,gris] (0,0)--(3,1.9)--(6,0);
+\px{0}{0}{A}{below}\px{6}{0}{B}{below}\px{3}{0}{I}{below left}\px{3}{1.9}{M}{above left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\needspace{5.5cm}
+\begin{definition}[Médiatrice d'un segment]
+\begin{minipage}{.6\linewidth}
+La \textbf{médiatrice} d'un segment est la droite \textbf{perpendiculaire} à ce segment et qui passe par son \textbf{milieu}.
+
+Si $(d)$ est la médiatrice de $[AB]$ et si $I$ est le milieu de $[AB]$, alors :
+\[\boxed{(d)\perp(AB)\quad\text{et}\quad I\in(d)}\]
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr,code2] (0,0)--(2.4,0);\draw[dr,code2] (2.4,0)--(4.8,0);\draw[res] (2.4,-1)--(2.4,1.6) node[right]{$(d)$};\ad{2.4}{0}{0}
+\px{0}{0}{A}{below}\px{4.8}{0}{B}{below}\px{2.4}{0}{I}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{5.5cm}
+\begin{remarque}[Sur une figure codée, il faut les deux codages]
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}\draw[dr,code1] (0,0)--(2,0);\draw[dr,code1] (2,0)--(4,0);\draw[res] (2,-.7)--(2,1.4);\ad{2}{0}{0}\px{0}{0}{A}{below}\px{4}{0}{B}{below}\node at (2,-1.4){\textbf{oui}};\end{scope}
+\begin{scope}[xshift=6.4cm]\draw[dr] (0,0)--(4,0);\draw[res] (1.3,-.7)--(1.3,1.4);\ad{1.3}{0}{0}\px{0}{0}{A}{below}\px{4}{0}{B}{below}\node at (2,-1.4){\textbf{non} : pas le milieu};\end{scope}
+\begin{scope}[xshift=12.8cm]\draw[dr,code1] (0,0)--(2,0);\draw[dr,code1] (2,0)--(4,0);\draw[res] (1.6,-.7)--(2.8,1.4);\px{0}{0}{A}{below}\px{4}{0}{B}{below}\node at (2,-1.4){\textbf{non} : pas d'angle droit};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{remarque}
+
+\needspace{8cm}
+\begin{retenir}[Méthode 1 : à la règle graduée et à l'équerre]
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\begin{scope}\draw[dr,code2] (0,0)--(2,0);\draw[dr,code2] (2,0)--(4,0);\px{0}{0}{A}{below}\px{4}{0}{B}{below}\px{2}{0}{I}{below}\node at (2,-1.4){étape 1};\end{scope}
+\begin{scope}[xshift=6.3cm]\eq{2}{0}{0}\draw[dr] (0,0)--(4,0);\draw[res] (2,0)--(2,1.5);\px{0}{0}{A}{below}\px{4}{0}{B}{below}\px{2}{0}{I}{below}\node at (2,-1.4){étape 2};\end{scope}
+\begin{scope}[xshift=12.6cm]\draw[dr,code2] (0,0)--(2,0);\draw[dr,code2] (2,0)--(4,0);\draw[res] (2,-1)--(2,1.8) node[right]{$(d)$};\ad{2}{0}{0}\px{0}{0}{A}{below}\px{4}{0}{B}{below}\node at (2,-1.4){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On mesure $AB$, on divise par 2 et on marque le milieu $I$.
+\item Avec l'équerre, on trace la perpendiculaire à $(AB)$ passant par $I$.
+\item On prolonge avec la règle et on code la figure.
+\end{enumerate}
+\end{retenir}
+
+\needspace{9cm}
+\begin{retenir}[Méthode 2 : à la règle et au compas]
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\begin{scope}\draw[dr] (-2,0)--(2,0);\draw[arc] (-2,0)+(-52:2.6) arc(-52:52:2.6);\px{-2}{0}{A}{below}\px{2}{0}{B}{below}\node at (0,-2.7){étape 1};\end{scope}
+\begin{scope}[xshift=6.3cm]\draw[dr] (-2,0)--(2,0);\draw[arc] (-2,0)+(-52:2.6) arc(-52:52:2.6);\draw[arc] (2,0)+(128:2.6) arc(128:232:2.6);\px{-2}{0}{A}{below}\px{2}{0}{B}{below}\px{0}{1.661}{E}{right=4pt}\px{0}{-1.661}{F}{right=4pt}\node at (0,-2.7){étape 2};\end{scope}
+\begin{scope}[xshift=12.6cm]\draw[dr,code2] (-2,0)--(0,0);\draw[dr,code2] (0,0)--(2,0);\draw[res] (0,-2.2)--(0,2.2) node[right]{$(d)$};\ad{0}{0}{0}\px{-2}{0}{A}{below}\px{2}{0}{B}{below}\px{0}{1.661}{E}{left}\px{0}{-1.661}{F}{left}\node at (0,-2.7){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On ouvre le compas \textbf{plus que la moitié} de $AB$. On trace un arc de centre $A$.
+\item Avec le \textbf{même écartement}, on trace un arc de centre $B$. Les deux arcs se coupent en $E$ et $F$.
+\item On trace la droite $(EF)$ : c'est la médiatrice de $[AB]$. Elle coupe $[AB]$ en son milieu.
+\end{enumerate}
+\end{retenir}
+
+\needspace{7cm}
+\begin{application}
+\begin{enumerate}
+\item Trace un segment $[RS]$ de longueur 5 cm. Construis sa médiatrice avec la règle graduée et l'équerre.
+\item Trace un segment $[TU]$ de longueur 7 cm. Construis sa médiatrice avec la règle et le compas.
+\item \begin{minipage}[t]{.52\linewidth}Dans la figure codée ci-contre, les points $A$, $B$, $C$ et $D$ sont alignés. De quel segment la droite $(d)$ est-elle la médiatrice ? Et la droite $(d')$ ? Justifie.\end{minipage}\hfill
+\begin{minipage}[t]{.42\linewidth}\centering
+\begin{tikzpicture}[baseline=1.2cm]
+\draw[dr,code1] (0,0)--(1.5,0);\draw[dr,code1] (1.5,0)--(3,0);\draw[dr,code2] (3,0)--(5,0);
+\draw[res] (1.5,-.6)--(1.5,1.3) node[right]{$(d)$};\draw[res,vert] (3,-.6)--(3,1.3) node[right]{$(d')$};\ad{1.5}{0}{0}\ad{3}{0}{0}
+\px{0}{0}{A}{below}\px{1.5}{0}{B}{below left}\px{3}{0}{C}{below left}\px{5}{0}{D}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $5\div2=2,5$ : on marque le milieu à 2,5 cm de $R$, puis on trace la perpendiculaire à $(RS)$ en ce point.
+\item La moitié de 7 cm est 3,5 cm : on ouvre le compas à plus de 3,5 cm (par exemple 5 cm), on trace les arcs de centres $T$ et $U$, puis la droite qui joint leurs points d'intersection.
+\item $(d)$ est perpendiculaire à $(AC)$ et passe par $B$, le milieu de $[AC]$ (car $BA=BC$). Donc $(d)$ est la médiatrice de $\rep{[AC]}$.
+
+$(d')$ est perpendiculaire à $(BD)$, mais $CB\neq CD$ : $C$ n'est pas le milieu de $[BD]$. Donc $(d')$ \textbf{n'est pas} la médiatrice de $[BD]$ ; elle n'est la médiatrice d'aucun segment joignant deux points de la figure.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Droites parallèles}
+
+\begin{activite}{vont-elles se couper ?}
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}\draw[dr] (0,0)--(3.4,.5) node[right]{$(d_1)$};\draw[dr] (0,1.2)--(3.4,1.7) node[right]{$(d_2)$};\end{scope}
+\begin{scope}[xshift=5.4cm]\draw[dr] (0,.1)--(3.4,.1) node[right]{$(d_3)$};\draw[dr] (0,1.7)--(3.4,1.1) node[right]{$(d_4)$};\end{scope}
+\begin{scope}[xshift=10.8cm]\draw[dr] (0,1.7)--(3.4,.9) node[right]{$(d_5)$};\draw[dr] (0,.8)--(3.4,0) node[right]{$(d_6)$};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Prolonge les droites de chaque figure avec la règle. Lesquelles se coupent ?
+\item Pour chaque figure, trace une droite perpendiculaire à la première droite. Est-elle aussi perpendiculaire à la deuxième ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $(d_3)$ et $(d_4)$ se coupent à droite de la figure. Les autres ne se coupent pas, même si on les prolonge.
+\item Oui pour $(d_1)$ et $(d_2)$, et pour $(d_5)$ et $(d_6)$. Non pour $(d_3)$ et $(d_4)$.
+\end{enumerate}
+\end{correction}
+
+\needspace{4.5cm}
+\begin{definition}[Droites parallèles]
+\begin{minipage}{.62\linewidth}
+Deux droites sont \textbf{parallèles} quand elles \textbf{ne sont pas sécantes}.
+
+On écrit $\boxed{(d)\pp(d')}$ et on lit « $(d)$ est parallèle à $(d')$ ».
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}
+\draw[dr] (0,0)--(3.4,.4) node[right]{$(d)$};\draw[dr] (0,.9)--(3.4,1.3) node[right]{$(d')$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{remarque}
+Deux droites \textbf{confondues} (l'une sur l'autre) sont aussi parallèles.
+\end{remarque}
+
+\needspace{7.5cm}
+\begin{retenir}[Méthode : vérifier que deux droites sont parallèles]
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}\rg{0}{-.6}{90}{3.3}\eq{0}{0}{0}\draw[dr] (-1.2,0)--(2.8,0) node[right]{$(d)$};\draw[dr] (-1.2,1.4)--(2.8,1.4) node[right]{$(d')$};\node at (.8,-1.1){étape 1};\end{scope}
+\begin{scope}[xshift=7cm]\rg{0}{-.6}{90}{3.7}\eq{0}{1.4}{0}\draw[dr] (-1.2,0)--(2.8,0) node[right]{$(d)$};\draw[dr] (-1.2,1.4)--(2.8,1.4) node[right]{$(d')$};\draw[->,vert,very thick] (2.2,.3)--(2.2,1.2);\node at (.8,-1.1){étape 2};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On place un côté de l'angle droit de l'équerre le long de $(d)$ et la règle contre l'autre côté de l'angle droit.
+\item On tient bien la règle et on fait \textbf{glisser} l'équerre jusqu'à $(d')$. Si le côté de l'équerre suit exactement $(d')$, alors les droites sont parallèles.
+\end{enumerate}
+\end{retenir}
+
+\needspace{4.5cm}
+\begin{application}
+\begin{center}
+\begin{tikzpicture}
+\draw[dr] (0,0)--(5,1) node[right]{$(a)$};\draw[dr] (0,1.1)--(5,2.1) node[right]{$(b)$};\draw[dr] (0,2.7)--(5,3) node[right]{$(c)$};
+\end{tikzpicture}
+\end{center}
+Avec la règle et l'équerre, vérifie si $(a)$ et $(b)$ sont parallèles, puis si $(b)$ et $(c)$ sont parallèles. Écris ta conclusion avec une notation.
+\end{application}
+
+\begin{correction}
+L'équerre glisse de $(a)$ jusqu'à $(b)$ : $\rep{(a)\pp(b)}$.
+
+L'équerre ne suit pas la droite $(c)$ : $(b)$ et $(c)$ ne sont pas parallèles, elles sont sécantes.
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Construire une parallèle}
+
+\begin{activite}{par un point donné}
+\begin{enumerate}
+\item Trace une droite $(d)$ et marque un point $A$ qui n'est pas sur $(d)$.
+\item En faisant glisser l'équerre le long de la règle, trace la droite parallèle à $(d)$ qui passe par $A$.
+\item Peut-on tracer une autre parallèle à $(d)$ qui passe par $A$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+Pour les questions 1 et 2, on suit la méthode ci-dessous.
+
+\textbf{3.} Non : toute autre droite passant par $A$ coupe la droite $(d)$.
+\end{correction}
+
+\begin{retenir}[Propriété]
+Par un point donné passe \textbf{une seule} droite parallèle à une droite donnée.
+\end{retenir}
+
+\needspace{8.5cm}
+\begin{retenir}[Méthode 1 : à la règle et à l'équerre]
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\rg{0}{-.5}{90}{3}\eq{0}{0}{0}\draw[dr] (-.9,0)--(2.5,0) node[below]{$(d)$};\px{1.3}{1.4}{A}{above}\node at (.8,-1.2){étape 1};\end{scope}
+\begin{scope}[xshift=5.4cm]\rg{0}{-.5}{90}{3.6}\eq{0}{1.4}{0}\draw[dr] (-.9,0)--(2.5,0) node[below]{$(d)$};\draw[res] (0,1.4)--(2,1.4);\px{1.3}{1.4}{A}{below}\draw[->,vert,very thick] (2.3,.2)--(2.3,1.2);\node at (.8,-1.2){étape 2};\end{scope}
+\begin{scope}[xshift=11cm]\draw[dr] (-.9,0)--(2.9,0) node[below]{$(d)$};\draw[res] (-.9,1.4)--(2.9,1.4) node[above]{$(d')$};\px{1.3}{1.4}{A}{above}\node at (.9,-1.2){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On place un côté de l'angle droit le long de $(d)$ et la règle contre l'autre côté.
+\item On tient la règle et on fait glisser l'équerre jusqu'au point $A$. On trace le long de l'équerre.
+\item On prolonge avec la règle : $(d')\pp(d)$.
+\end{enumerate}
+\end{retenir}
+
+\needspace{8.5cm}
+\begin{retenir}[Méthode 2 : à la règle et au compas]
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\draw[dr] (-.7,0)--(3.6,0) node[below]{$(d)$};\px{0}{0}{B}{below}\px{2.6}{0}{C}{below}\px{.8}{1.5}{A}{above}\node at (1.4,-1.2){étape 1};\end{scope}
+\begin{scope}[xshift=5.5cm]\draw[dr] (-.7,0)--(3.8,0) node[below]{$(d)$};\px{0}{0}{B}{below}\px{2.6}{0}{C}{below}\px{.8}{1.5}{A}{above}
+\draw[arc] (.8,1.5)+(-14:2.6) arc(-14:14:2.6);\draw[arc,orangec] (2.6,0)+(42:1.7) arc(42:82:1.7);\px{3.4}{1.5}{D}{above left}
+\node at (1.4,-1.2){étape 2};\end{scope}
+\begin{scope}[xshift=11.2cm]\draw[dr] (-.7,0)--(3.8,0) node[below]{$(d)$};\draw[res] (-.4,1.5)--(4.1,1.5) node[above]{$(d')$};\px{0}{0}{B}{below}\px{2.6}{0}{C}{below}\px{.8}{1.5}{A}{above}\px{3.4}{1.5}{D}{below}\node at (1.4,-1.2){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On marque deux points $B$ et $C$ sur la droite $(d)$.
+\item On prend l'écartement $BC$ et on trace un arc de centre $A$. On prend l'écartement $BA$ et on trace un arc de centre $C$. Les deux arcs se coupent en $D$, du même côté de $(d)$ que $A$.
+\item On trace la droite $(AD)$ : c'est la parallèle à $(d)$ passant par $A$.
+\end{enumerate}
+\end{retenir}
+
+\begin{remarque}[Attention]
+Les deux arcs peuvent se couper en deux points. On choisit le point $D$ pour que $ABCD$ soit un polygone dont les côtés ne se croisent pas : si $C$ est à droite de $B$, alors $D$ est à droite de $A$.
+\end{remarque}
+
+\begin{application}
+Trace un triangle $EFG$.
+\begin{enumerate}
+\item À la règle et à l'équerre, construis la parallèle à $(FG)$ passant par $E$.
+\item À la règle et au compas, construis la parallèle à $(EF)$ passant par $G$.
+\end{enumerate}
+\end{application}
+
+\needspace{6cm}
+\begin{correction}
+\begin{minipage}{.5\linewidth}
+\begin{enumerate}
+\item On place l'équerre le long de $(FG)$, puis on la fait glisser jusqu'à $E$. On obtient $(d_1)$.
+\item On prend l'écartement $FE$ et on trace un arc de centre $G$ ; on prend l'écartement $FG$ et on trace un arc de centre $E$. Ils se coupent en $H$. La droite $(GH)$ est $(d_2)$.
+\end{enumerate}
+On remarque que $H$ est aussi sur $(d_1)$.
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.9]
+\draw[dr] (0,0)--(3,0)--(1.2,1.9)--cycle;
+\draw[res] (-.2,1.9)--(5.4,1.9) node[right]{$(d_1)$};\draw[res,vert] (2.6,-.633)--(4.7,2.692) node[right]{$(d_2)$};
+\draw[arc] (1.2,1.9)+(-9:3) arc(-9:9:3);\draw[arc] (3,0)+(47:2.247) arc(47:68:2.247);
+\node[left] at (0,0){$F$};\node[below right] at (3,0){$G$};\node[above] at (1.2,1.9){$E$};\px{4.2}{1.9}{H}{below right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Propriétés du parallélisme}
+
+\begin{activite}{trois droites}
+\begin{enumerate}
+\item Trace une droite $(d)$, puis deux droites $(d_1)$ et $(d_2)$ perpendiculaires à $(d)$. Vérifie avec l'équerre la position de $(d_1)$ et $(d_2)$.
+\item Trace une droite $(a)$, puis deux droites $(b)$ et $(c)$ parallèles à $(a)$. Vérifie la position de $(b)$ et $(c)$.
+\item Trace une droite $(e)$ perpendiculaire à $(a)$. Quelle est la position de $(e)$ et $(b)$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On trouve $(d_1)\pp(d_2)$.
+\item On trouve $(b)\pp(c)$.
+\item On trouve $(e)\perp(b)$.
+\end{enumerate}
+\end{correction}
+
+\needspace{12cm}
+\begin{retenir}[Trois propriétés à connaître]
+\begin{minipage}{.64\linewidth}
+\textbf{Propriété 1.} Si deux droites sont \textbf{parallèles à une même droite}, alors elles sont \textbf{parallèles} entre elles.
+\[\text{Si }(d_1)\pp(d)\text{ et }(d_2)\pp(d)\text{, alors }(d_1)\pp(d_2).\]
+\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering
+\begin{tikzpicture}[scale=.8]\draw[dr] (0,0)--(3,.3) node[right]{$(d_2)$};\draw[dr] (0,.8)--(3,1.1) node[right]{$(d)$};\draw[dr] (0,1.6)--(3,1.9) node[right]{$(d_1)$};\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\begin{minipage}{.64\linewidth}
+\textbf{Propriété 2.} Si deux droites sont \textbf{perpendiculaires à une même droite}, alors elles sont \textbf{parallèles} entre elles.
+\[\text{Si }(d_1)\perp(d)\text{ et }(d_2)\perp(d)\text{, alors }(d_1)\pp(d_2).\]
+\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering
+\begin{tikzpicture}[scale=.8]\draw[dr] (-.4,0)--(3,0) node[right]{$(d)$};\draw[dr] (.5,-.5)--(.5,1.4) node[above]{$(d_1)$};\draw[dr] (2.1,-.5)--(2.1,1.4) node[above]{$(d_2)$};\ad{.5}{0}{0}\ad{2.1}{0}{0}\end{tikzpicture}
+\end{minipage}
+
+\medskip
+\begin{minipage}{.64\linewidth}
+\textbf{Propriété 3.} Si deux droites sont \textbf{parallèles}, alors toute droite \textbf{perpendiculaire à l'une} est \textbf{perpendiculaire à l'autre}.
+\[\text{Si }(d_1)\pp(d_2)\text{ et }(d)\perp(d_1)\text{, alors }(d)\perp(d_2).\]
+\end{minipage}\hfill
+\begin{minipage}{.32\linewidth}\centering
+\begin{tikzpicture}[scale=.8]\draw[dr] (-.4,0)--(3,0) node[right]{$(d_2)$};\draw[dr] (-.4,1.1)--(3,1.1) node[right]{$(d_1)$};\draw[dr] (1.2,-.5)--(1.2,1.8) node[above]{$(d)$};\ad{1.2}{1.1}{0}\ad{1.2}{0}{0}\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\begin{retenir}[Méthode : rédiger une justification]
+\begin{enumerate}
+\item \textbf{On sait que}\ldots{} : j'écris ce que donne l'énoncé ou le codage.
+\item \textbf{Or}\ldots{} : j'écris la propriété utilisée.
+\item \textbf{Donc}\ldots{} : j'écris la conclusion.
+\end{enumerate}
+\end{retenir}
+
+\begin{exemple}
+On sait que $(AB)\perp(xy)$ et $(CD)\perp(xy)$.
+
+Or, si deux droites sont perpendiculaires à une même droite, alors elles sont parallèles entre elles.
+
+Donc $(AB)\pp(CD)$.
+\end{exemple}
+
+\begin{application}
+Dans chaque cas, donne la position des droites $(a)$ et $(c)$ en justifiant :
+\begin{enumerate}
+\item $(a)\pp(b)$ et $(c)\pp(b)$ ;
+\item $(a)\pp(b)$ et $(c)\perp(b)$ ;
+\item $(a)\perp(b)$ et $(c)\perp(b)$.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $(a)$ et $(c)$ sont parallèles à la même droite $(b)$. D'après la propriété 1, $\rep{(a)\pp(c)}$.
+\item $(a)$ et $(b)$ sont parallèles et $(c)$ est perpendiculaire à $(b)$. D'après la propriété 3, $\rep{(c)\perp(a)}$.
+\item $(a)$ et $(c)$ sont perpendiculaires à la même droite $(b)$. D'après la propriété 2, $\rep{(a)\pp(c)}$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Notations}
+\begin{enumerate}
+\item Écris avec une notation : a) « $(AB)$ est parallèle à $(d)$ » ; b) « $(MN)$ est perpendiculaire à $(MP)$ ».
+\item Écris en toutes lettres : \quad a) $(xy)\perp(zt)$ ; \quad b) $(EF)\pp(GH)$.
+\end{enumerate}
+
+\exo{Observer un codage}
+\begin{minipage}{.56\linewidth}
+\begin{enumerate}
+\item Nomme trois paires de droites perpendiculaires.
+\item Quelle droite est la médiatrice d'un segment ? De quel segment ?
+\item Nomme deux droites parallèles. Justifie.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\draw[dr,code1] (0,0)--(2,0);\draw[dr,code1] (2,0)--(4,0);\draw[dr] (-.5,0)--(0,0) (4,0)--(4.6,0);
+\draw[dr] (2,-.6)--(2,2.6);\draw[dr] (4,-.6)--(4,2.6);\draw[dr] (0,0)--(2,1.8);
+\ad{2}{0}{90}\ad{4}{0}{90}
+\px{0}{0}{E}{below}\px{2}{0}{F}{below left}\px{4}{0}{G}{below left}\px{2}{1.8}{H}{above right}\px{4}{1.8}{K}{right}
+\end{tikzpicture}
+\end{minipage}
+
+\exo{À l'équerre}
+Trace une droite $(d)$ et marque un point $A$ situé à l'extérieur de $(d)$. Construis à l'équerre :
+\begin{enumerate}
+\item la droite $(d_1)$ perpendiculaire à $(d)$ passant par $A$ ;
+\item la droite $(d_2)$ parallèle à $(d)$ passant par $A$.
+\item Quelle est la position de $(d_1)$ et $(d_2)$ ? Justifie.
+\end{enumerate}
+
+\exo{Au compas}
+\begin{enumerate}
+\item Trace un segment $[AB]$ de longueur 6 cm. Construis sa médiatrice $(d)$ à la règle et au compas. Elle coupe $[AB]$ en $I$.
+\item Sans mesurer, donne la longueur $AI$. Justifie.
+\item Marque un point $M$ sur $(d)$. Construis au compas la parallèle à $(AB)$ passant par $M$.
+\end{enumerate}
+
+\exo{Vrai ou faux ?}
+Réponds par vrai ou faux et corrige les phrases fausses.
+\begin{enumerate}
+\item Deux droites sécantes sont toujours perpendiculaires.
+\item La médiatrice d'un segment passe par son milieu.
+\item Deux droites perpendiculaires à une même droite sont perpendiculaires entre elles.
+\item Si deux droites ne se coupent pas sur la feuille, alors elles sont parallèles.
+\end{enumerate}
+
+\exo{Le triangle}
+Trace un triangle $ABC$. Trace la perpendiculaire à $(BC)$ passant par $A$ : elle coupe $(BC)$ en $H$. Trace la parallèle $(d)$ à $(BC)$ passant par $A$. Montre que $(AH)\perp(d)$.
+
+\exo{Le plan du quartier}
+Dans un quartier, la rue du Marché et la rue de l'École sont toutes les deux perpendiculaires à la route principale. La rue de la Mosquée est parallèle à la rue de l'École.
+\begin{enumerate}
+\item Que peut-on dire de la rue du Marché et de la rue de l'École ? Justifie.
+\item Que peut-on dire de la rue du Marché et de la rue de la Mosquée ? Justifie.
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item a) $\rep{(AB)\pp(d)}$ ; \quad b) $\rep{(MN)\perp(MP)}$.
+\item a) « La droite $(xy)$ est perpendiculaire à la droite $(zt)$. » \ b) « La droite $(EF)$ est parallèle à la droite $(GH)$. »
+\end{enumerate}
+
+\cor{2}
+\begin{enumerate}
+\item Par exemple : $(FH)\perp(EG)$ ; \ $(GK)\perp(EG)$ ; \ $(FH)\perp(EF)$.
+\item La droite $(FH)$ est la médiatrice de $\rep{[EG]}$ : elle est perpendiculaire à $(EG)$ et passe par $F$, le milieu de $[EG]$.
+\item $(FH)$ et $(GK)$ sont perpendiculaires à la même droite $(EG)$. Donc $\rep{(FH)\pp(GK)}$ (propriété 2).
+\end{enumerate}
+
+\needspace{5cm}
+\cor{3}
+\begin{minipage}{.56\linewidth}
+\textbf{1. et 2.} La figure est ci-contre.
+
+\textbf{3.} On sait que $(d_2)\pp(d)$ et $(d_1)\perp(d)$. Or, si deux droites sont parallèles, toute droite perpendiculaire à l'une est perpendiculaire à l'autre. Donc $\rep{(d_1)\perp(d_2)}$.
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.9]
+\draw[dr] (-1.5,0)--(2.5,0) node[right]{$(d)$};\draw[res] (-1.5,1.5)--(2.5,1.5) node[right]{$(d_2)$};\draw[res,vert] (.5,-.6)--(.5,2.2) node[above]{$(d_1)$};\ad{.5}{0}{0}\px{.5}{1.5}{A}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{6cm}
+\cor{4}
+\begin{minipage}{.56\linewidth}
+\begin{enumerate}
+\item On ouvre le compas à plus de 3 cm et on trace deux arcs de même rayon, de centres $A$ et $B$. Leurs points d'intersection donnent $(d)$.
+\item La médiatrice passe par le milieu de $[AB]$, donc $I$ est le milieu et $AI=6\div2=\rep{3}$ cm.
+\item Arc de centre $M$ et de rayon $AB$, arc de centre $B$ et de rayon $AM$ : ils se coupent en $N$. On trace $(MN)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.58]
+\draw[dr,code2] (0,0)--(3,0);\draw[dr,code2] (3,0)--(6,0);
+\draw[res] (3,-3)--(3,3.4) node[left]{$(d)$};\ad{3}{0}{0}
+\draw[arc] (0,0)+(35:3.9) arc(35:46:3.9) (0,0)+(-46:3.9) arc(-46:-35:3.9) (6,0)+(134:3.9) arc(134:145:3.9) (6,0)+(215:3.9) arc(215:226:3.9);
+\draw[res,vert] (1.6,1.7)--(9.7,1.7);\draw[arc,orangec] (3,1.7)+(-7:6) arc(-7:7:6) (6,0)+(20:3.448) arc(20:40:3.448);
+\px{0}{0}{A}{below}\px{6}{0}{B}{below}\px{3}{0}{I}{below left}\px{3}{1.7}{M}{above left}\px{9}{1.7}{N}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+\cor{5}
+\begin{enumerate}
+\item \textbf{Faux} : elles sont perpendiculaires seulement si elles forment un angle droit.
+\item \textbf{Vrai} : c'est dans la définition.
+\item \textbf{Faux} : elles sont \textbf{parallèles} entre elles (propriété 2).
+\item \textbf{Faux} : il faut les prolonger, elles peuvent se couper en dehors de la feuille.
+\end{enumerate}
+
+\cor{6}
+On sait que $(d)\pp(BC)$ et $(AH)\perp(BC)$.
+
+Or, si deux droites sont parallèles, alors toute droite perpendiculaire à l'une est perpendiculaire à l'autre.
+
+Donc $\rep{(AH)\perp(d)}$.
+
+\cor{7}
+\begin{enumerate}
+\item Elles sont perpendiculaires à la même route : elles sont \textbf{parallèles} (propriété 2).
+\item La rue du Marché et la rue de la Mosquée sont toutes les deux parallèles à la rue de l'École : elles sont \textbf{parallèles} entre elles (propriété 1).
+\end{enumerate}
+
+\end{document}
