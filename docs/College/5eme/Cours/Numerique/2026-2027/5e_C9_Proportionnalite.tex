@@ -1,0 +1,621 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Ba}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C9 : Proportionnalité}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+% \repere{x max}{y max}{pas x}{pas y}{titre x}{titre y} : quadrillage gradué (unités de dessin : 1 carreau)
+\newcommand{\repere}[6]{\draw[black!20] (0,0) grid[xstep=1,ystep=1] (#1,#2);\draw[->,thick] (0,0)--(#1+0.6,0);\draw[->,thick] (0,0)--(0,#2+0.6);
+\node[below,font=\small] at (#1/2,-0.55) {#5};\node[above,font=\small] at (0,#2+0.6) {#6};\node[below left,font=\small] at (0,0) {$0$};
+\foreach \i in {1,...,#1}{\pgfmathsetmacro\v{\i*#3}\node[below,font=\scriptsize] at (\i,0) {$\pgfmathprintnumber{\v}$};}
+\foreach \j in {1,...,#2}{\pgfmathsetmacro\v{\j*#4}\node[left,font=\scriptsize] at (0,\j) {$\pgfmathprintnumber{\v}$};}}
+\pgfkeys{/pgf/number format/.cd,use comma,1000 sep={\,}}
+
+% \plan{n} : repère orthogonal quadrillé de -n à n
+\newcommand{\plan}[1]{\draw[black!20] (-#1,-#1) grid (#1,#1);\draw[->,thick] (-#1-0.4,0)--(#1+0.6,0) node[right,font=\small] {$x$};
+\draw[->,thick] (0,-#1-0.4)--(0,#1+0.6) node[above,font=\small] {$y$};
+\foreach \i in {1,...,#1}{\node[below,font=\scriptsize] at (\i,0) {$\i$};\node[left,font=\scriptsize] at (0,\i) {$\i$};
+\node[below,font=\scriptsize] at (-\i,0) {$-\i$};\node[left,font=\scriptsize] at (0,-\i) {$-\i$};}
+\node[below left,font=\scriptsize] at (0,0) {$O$};}
+% \point{x}{y}{nom}{position}
+\newcommand{\point}[4]{\fill[orangef] (#1,#2) circle (2.4pt);\node[#4,text=orangef,font=\small] at (#1,#2) {$#3$};}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=4mm,bottom=4mm]
+{\large Chapitre 9}\\[4pt]
+{\LARGE\bfseries PROPORTIONNALITÉ}\\[6pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee{} \quad|\quad Durée : 8 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=1pt]
+\item déterminer par le calcul ou graphiquement un pourcentage ;
+\item déterminer par le calcul ou graphiquement une vitesse moyenne ;
+\item déterminer par le calcul ou graphiquement une échelle ;
+\item placer un point dans le plan muni d'un repère orthogonal connaissant ses coordonnées ;
+\item lire les coordonnées d'un point donné dans un repère d'axes perpendiculaires ;
+\item représenter graphiquement un tableau de correspondance.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Nombres décimaux relatifs et droite graduée (chapitre 7) ; fraction d'une quantité (chapitre 5) ; conversions de longueurs et de durées.
+
+\textbf{\color{vert}Matériel.} Règle graduée, papier quadrillé ou millimétré.
+
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{vert!12}\textbf{Partie} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Se repérer dans le plan & 4 et 5 & 1 h 30\\\hline
+II. Représenter un tableau de correspondance & 6 & 1 h 30\\\hline
+III. Pourcentage & 1 & 1 h 30\\\hline
+IV. Vitesse moyenne & 2 & 1 h 30\\\hline
+V. Échelle & 3 & 1 h\\\hline
+VI. Exercices de synthèse & tous & 1 h\\\hline
+\end{tabular}\end{center}
+
+\remarque Les objectifs 4 à 6 sont étudiés en premier : ils servent ensuite à lire graphiquement un pourcentage, une vitesse moyenne et une échelle.
+
+%==================================================
+\Needspace{11cm}
+\section{Se repérer dans le plan}
+
+\begin{activite}{le plan du village}
+\begin{minipage}{0.5\linewidth}
+Le puits $O$ du village est le point de départ. Un carreau représente $100$ m.
+\begin{enumerate}
+\item Pour aller à l'école $E$, on fait $3$ carreaux vers la droite, puis $2$ vers le haut. Comment aller à la mosquée $M$ ? au marché $R$ ?
+\item On compte positivement vers la droite et vers le haut, négativement vers la gauche et vers le bas. L'école est repérée par $(3\,;2)$. Par quoi sont repérés $M$ et $R$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\begin{tikzpicture}[scale=0.6]
+\plan{4}\point{3}{2}{E}{above}\point{-2}{3}{M}{above}\point{-3}{-2}{R}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Pour $M$ : $2$ carreaux vers la gauche, puis $3$ vers le haut. Pour $R$ : $3$ carreaux vers la gauche, puis $2$ vers le bas.
+\item $M$ est repéré par $(-2\,;3)$ et $R$ par $(-3\,;-2)$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+\begin{itemize}[itemsep=2pt]
+\item Un \textbf{repère orthogonal} est formé de deux axes gradués \textbf{perpendiculaires}, de même origine $O$. L'axe horizontal est l'\textbf{axe des abscisses}, l'axe vertical est l'\textbf{axe des ordonnées}.
+\item Chaque point $A$ du plan est repéré par deux nombres, ses \textbf{coordonnées}, notées $A(x\,;y)$ : l'\textbf{abscisse} $x$ (lue sur l'axe horizontal) et l'\textbf{ordonnée} $y$ (lue sur l'axe vertical).
+\end{itemize}
+\end{definition}
+
+\begin{methode}[Méthode : lire et placer]
+\begin{minipage}{0.55\linewidth}
+\textbf{Lire les coordonnées de $A$.} On trace les pointillés parallèles aux axes. On lit d'abord l'abscisse, $2$, puis l'ordonnée, $3$ : $A(2\,;3)$.
+
+\medskip
+\textbf{Placer $B(-3\,;-2)$.} On part de $O$. On va jusqu'à $-3$ sur l'axe des abscisses, puis on descend jusqu'au niveau de $-2$.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.55]
+\plan{4}\draw[ima,dashed] (2,0)--(2,3)--(0,3) (-3,0)--(-3,-2)--(0,-2);\point{2}{3}{A}{above right}\point{-3}{-2}{B}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{attention}
+L'ordre est important : $(2\,;3)$ et $(3\,;2)$ sont deux points différents. Un point de l'axe des abscisses a pour ordonnée $0$ ; un point de l'axe des ordonnées a pour abscisse $0$.
+\end{attention}
+
+\begin{exercice}
+\begin{minipage}{0.5\linewidth}
+\begin{enumerate}
+\item Lire les coordonnées des points $A$, $B$, $C$, $D$, $E$ et $F$.
+\item Tracer un repère orthogonal et placer les points $G(3\,;-2)$, $H(-1\,;3)$, $K(0\,;-3)$, $L(2\,;0)$ et $M(-2,5\,;1)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\begin{tikzpicture}[scale=0.6]
+\plan{4}\point{2}{3}{A}{above}\point{-3}{1}{B}{above}\point{-2}{-2}{C}{below}\point{4}{-1}{D}{below left}\point{0}{2}{E}{right}\point{-4}{0}{F}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}
+\begin{minipage}{0.5\linewidth}
+\begin{enumerate}
+\item $A(2\,;3)$ ; \; $B(-3\,;1)$ ; \; $C(-2\,;-2)$ ; $D(4\,;-1)$ ; \; $E(0\,;2)$ ; \; $F(-4\,;0)$.
+\item Voir la figure. $K$ est sur l'axe des ordonnées (abscisse $0$) et $L$ est sur l'axe des abscisses (ordonnée $0$).
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\begin{tikzpicture}[scale=0.55]
+\plan{4}\point{3}{-2}{G}{below}\point{-1}{3}{H}{above}\point{0}{-3}{K}{right}\point{2}{0}{L}{above}\point{-2.5}{1}{M}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%==================================================
+\Needspace{11cm}
+\section{Représenter un tableau de correspondance}
+
+\begin{activite}{mangues et taxi}
+Voici deux tableaux de correspondance :
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|}\hline
+Masse de mangues (kg) & $1$ & $2$ & $3$ & $5$\\\hline
+Prix (F) & $300$ & $600$ & $900$ & $1\,500$\\\hline
+\end{tabular}
+
+\medskip
+\begin{tabular}{|l|c|c|c|c|}\hline
+Trajet en taxi (km) & $1$ & $2$ & $3$ & $5$\\\hline
+Prix (F) & $700$ & $900$ & $1\,100$ & $1\,500$\\\hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Pour chaque tableau, calculer les quotients « prix $\div$ quantité ». Quel tableau est un tableau de proportionnalité ?
+\item Représenter chaque tableau dans un repère : quantité en abscisse, prix en ordonnée.
+\item Dans quel cas les points sont-ils alignés avec l'origine ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Mangues : $300\div1=600\div2=900\div3=1\,500\div5=300$. Tous les quotients sont égaux : c'est un tableau de \textbf{proportionnalité}, de coefficient $300$.
+
+Taxi : $700\div1=700$ et $900\div2=450$. Les quotients ne sont pas égaux : ce n'est \textbf{pas} un tableau de proportionnalité.
+\item On obtient les graphiques suivants (mangues, puis taxi) :
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\repere{6}{6}{1}{300}{masse (kg)}{prix (F)}\draw[fig,dashed] (0,0)--(6,6);
+\foreach \x/\y in {1/1,2/2,3/3,5/5}{\fill[orangef] (\x,\y) circle (3pt);}
+\end{scope}
+\begin{scope}[xshift=11cm]
+\repere{6}{6}{1}{300}{trajet (km)}{prix (F)}\draw[aux] (0,1.667)--(6,5.667);
+\foreach \x/\y in {1/2.333,2/3,3/3.667,5/5}{\fill[orangef] (\x,\y) circle (3pt);}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Pour les mangues, les points sont alignés avec l'origine. Pour le taxi, les points sont alignés, mais \textbf{pas avec l'origine}.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Un \textbf{tableau de correspondance} associe à chaque nombre de la première ligne un nombre de la seconde. On le \textbf{représente graphiquement} en plaçant, pour chaque colonne, le point qui a pour abscisse le nombre de la première ligne et pour ordonnée celui de la seconde.
+\end{definition}
+
+\begin{propriete}
+\begin{itemize}[itemsep=2pt]
+\item Si un tableau est un tableau de \textbf{proportionnalité}, alors les points qui le représentent sont \textbf{alignés avec l'origine} du repère.
+\item Réciproquement, si les points sont alignés avec l'origine, alors le tableau est un tableau de proportionnalité.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}[Méthode : représenter un tableau]
+\begin{enumerate}[itemsep=1pt]
+\item On trace deux axes perpendiculaires et on écrit ce que chacun représente, avec l'unité.
+\item On choisit des graduations \textbf{régulières}, adaptées à la plus grande valeur de chaque ligne.
+\item On place un point par colonne.
+\item On regarde si les points sont alignés avec l'origine.
+\end{enumerate}
+\end{methode}
+
+\begin{exercice}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|}\hline
+\multicolumn{5}{|c|}{Tableau 1 : un robinet}\\\hline
+Durée (min) & $1$ & $2$ & $4$ & $5$\\\hline
+Volume d'eau (L) & $15$ & $30$ & $60$ & $75$\\\hline
+\end{tabular}
+\qquad
+\begin{tabular}{|l|c|c|c|c|}\hline
+\multicolumn{5}{|c|}{Tableau 2 : la taille d'un enfant}\\\hline
+Âge (ans) & $2$ & $4$ & $6$ & $8$\\\hline
+Taille (cm) & $85$ & $100$ & $115$ & $125$\\\hline
+\end{tabular}\end{center}
+\begin{enumerate}
+\item Représenter chaque tableau dans un repère.
+\item Lequel est un tableau de proportionnalité ? Justifier avec le graphique, puis par le calcul.
+\item Lire sur le graphique le volume d'eau écoulé en $3$ min.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item On obtient les graphiques suivants (robinet, puis taille) :
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\begin{scope}
+\repere{6}{6}{1}{15}{durée (min)}{volume (L)}\draw[fig,dashed] (0,0)--(6,6);\draw[ima,dashed] (3,0)--(3,3)--(0,3);
+\foreach \x/\y in {1/1,2/2,4/4,5/5}{\fill[orangef] (\x,\y) circle (3pt);}
+\end{scope}
+\begin{scope}[xshift=11cm]
+\repere{5}{6}{2}{25}{âge (ans)}{taille (cm)}
+\foreach \x/\y in {1/3.4,2/4,3/4.6,4/5}{\fill[orangef] (\x,\y) circle (3pt);}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Tableau 1 : les points sont alignés avec l'origine, c'est un tableau de proportionnalité. Par le calcul : $15\div1=30\div2=60\div4=75\div5=15$.
+
+Tableau 2 : les points ne sont pas alignés avec l'origine, ce n'est pas un tableau de proportionnalité. Par le calcul : $85\div2=42,5$ et $100\div4=25$.
+\item En $3$ min, on lit $45$ L.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Pourcentage}
+
+\begin{activite}{quelle classe a le mieux réussi ?}
+Dans la classe A, $12$ élèves sur $20$ ont réussi un test. Dans la classe B, $15$ élèves sur $30$ ont réussi.
+\begin{enumerate}
+\item Peut-on dire que la classe B a mieux réussi parce que $15>12$ ?
+\item Si chaque classe avait $100$ élèves, avec la même proportion de réussite, combien d'élèves auraient réussi dans chacune ? Conclure.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Non, car les classes n'ont pas le même nombre d'élèves.
+\item Classe A : $\f{12}{20}=\f{60}{100}$, soit $60$ élèves sur $100$. \qquad Classe B : $\f{15}{30}=\f{50}{100}$, soit $50$ élèves sur $100$.
+
+La classe A a le mieux réussi : $60$ \% contre $50$ \%.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Un \textbf{pourcentage} est une proportion ramenée à $100$ : \quad $p$ \% $=\f{p}{100}$.
+\end{definition}
+
+\begin{methode}[Méthode : par le calcul]
+\begin{itemize}[itemsep=4pt]
+\item \textbf{Déterminer un pourcentage} : on divise la partie par le total, puis on multiplie par $100$.
+
+$18$ élèves sur $24$ : \quad $\f{18}{24}\times100=0,75\times100=75$, soit $75$ \%.
+\item \textbf{Prendre $p$ \% d'une quantité} : on multiplie la quantité par $\f{p}{100}$.
+
+$30$ \% de $12\,000$ F : \quad $\f{30}{100}\times12\,000=30\times120=3\,600$ F.
+\end{itemize}
+\end{methode}
+
+\begin{methode}[Méthode : graphiquement]
+\begin{minipage}{0.5\linewidth}
+Un magasin accorde une remise proportionnelle au prix. Pour trouver le pourcentage de remise :
+\begin{enumerate}[itemsep=1pt]
+\item on choisit un prix facile à lire, par exemple $5\,000$ F ;
+\item on lit la remise correspondante : $1\,000$ F ;
+\item on calcule : $\f{1\,000}{5\,000}\times100=20$.
+\end{enumerate}
+La remise est de $20$ \%.
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[x=0.98cm,y=0.75cm]
+\repere{6}{5}{1000}{250}{prix (F)}{remise (F)}
+\draw[fig] (0,0)--(6,4.8);\draw[ima,dashed] (5,0)--(5,4)--(0,4);\fill[orangef] (5,4) circle (2.5pt);
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Dans un village de $180$ habitants, $45$ sont des enfants de moins de $10$ ans. Quel est leur pourcentage ?
+\item Calculer $15$ \% de $6\,000$ F.
+\item Un pagne coûte $15\,000$ F. Le vendeur fait une remise de $20$ \%. Calculer la remise, puis le nouveau prix.
+\item Avec le graphique de la méthode, lire la remise accordée sur un article à $2\,500$ F. Vérifier par le calcul.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $\f{45}{180}\times100=0,25\times100=25$. Les enfants représentent $25$ \% des habitants.
+\item $\f{15}{100}\times6\,000=15\times60=900$ F.
+\item Remise : $\f{20}{100}\times15\,000=20\times150=3\,000$ F. \quad Nouveau prix : $15\,000-3\,000=12\,000$ F.
+\item On lit $500$ F. Vérification : $\f{20}{100}\times2\,500=20\times25=500$ F.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Vitesse moyenne}
+
+\begin{activite}{en une heure}
+Un car parcourt $150$ km en $2$ h $30$ min.
+\begin{enumerate}
+\item Écrire $2$ h $30$ min en heures, sous forme décimale.
+\item S'il roulait toujours à la même allure, quelle distance parcourrait-il en $1$ heure ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $30$ min est la moitié d'une heure : $2$ h $30$ min $=2,5$ h.
+\item $150\div2,5=60$. Il parcourrait $60$ km en une heure : sa vitesse moyenne est $60$ km/h.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+La \textbf{vitesse moyenne} $v$ est le quotient de la distance parcourue $d$ par la durée du parcours $t$ :
+\[v=\f{d}{t}\qquad\text{donc}\qquad d=v\times t\qquad\text{et}\qquad t=\f{d}{v}\]
+Si $d$ est en kilomètres et $t$ en heures, alors $v$ est en kilomètres par heure (km/h).
+\end{definition}
+
+\begin{attention}
+Il faut convertir les minutes en heures : $30$ min $=0,5$ h ; \; $15$ min $=0,25$ h ; \; $45$ min $=0,75$ h. \\ Ainsi, $1$ h $30$ min $=1,5$ h, et non $1,30$ h.
+\end{attention}
+
+\begin{methode}[Méthode : graphiquement]
+\begin{minipage}{0.5\linewidth}
+Le graphique donne la distance parcourue par une voiture qui roule à allure régulière.
+\begin{enumerate}[itemsep=1pt]
+\item On part de $1$ h sur l'axe des durées.
+\item On lit la distance correspondante : $80$ km.
+\end{enumerate}
+En $1$ heure, elle parcourt $80$ km : sa vitesse moyenne est $80$ km/h.
+
+Si $1$ h est difficile à lire, on choisit un autre point : $\f{240}{3}=80$.
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{4}{8}{1}{40}{durée (h)}{distance (km)}
+\draw[fig] (0,0)--(4,8);\draw[ima,dashed] (1,0)--(1,2)--(0,2);\fill[orangef] (1,2) circle (2.5pt);\fill[bleuf] (3,6) circle (2pt);
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Moussa marche $6$ km en $1$ h $30$ min. Calculer sa vitesse moyenne.
+\item Une voiture roule à $80$ km/h pendant $3$ h $15$ min. Quelle distance parcourt-elle ?
+\item Un cycliste roule à $15$ km/h. Combien de temps met-il pour parcourir $45$ km ?
+\item Avec le graphique de la méthode, lire la distance parcourue en $2$ h et le temps mis pour parcourir $280$ km.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $t=1,5$ h, donc $v=\f{6}{1,5}=4$. Sa vitesse moyenne est $4$ km/h.
+\item $t=3,25$ h, donc $d=80\times3,25=260$. Elle parcourt $260$ km.
+\item $t=\f{45}{15}=3$. Il met $3$ h.
+\item En $2$ h, on lit $160$ km. Pour $280$ km, on lit $3,5$ h, soit $3$ h $30$ min.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Échelle}
+
+\begin{activite}{du plan à la réalité}
+Sur une carte, deux villages sont distants de $4$ cm. En réalité, ils sont distants de $2$ km.
+\begin{enumerate}
+\item Convertir $2$ km en centimètres.
+\item Combien de centimètres réels représente $1$ cm sur la carte ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $2$ km $=2\,000$ m $=200\,000$ cm.
+\item $200\,000\div4=50\,000$ : $1$ cm sur la carte représente $50\,000$ cm en réalité. On dit que l'échelle est $\f{1}{50\,000}$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+Sur un plan ou une carte, les distances sont proportionnelles aux distances réelles. L'\textbf{échelle} est le quotient :
+\[e=\f{\text{distance sur le plan}}{\text{distance réelle}}\qquad\text{(les deux distances dans la \textbf{même unité})}\]
+L'échelle $\f{1}{n}$ signifie que $1$ cm sur le plan représente $n$ cm en réalité.
+\end{definition}
+
+\begin{methode}[Méthode : par le calcul, avec une échelle $\frac{1}{n}$]
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Trouver l'échelle} : on convertit dans la même unité, puis on calcule distance réelle $\div$ distance sur le plan. Le résultat est $n$.
+\item \textbf{Trouver la distance réelle} : distance sur le plan $\times\,n$.
+\item \textbf{Trouver la distance sur le plan} : distance réelle $\div\,n$.
+\end{itemize}
+\end{methode}
+
+\begin{methode}[Méthode : graphiquement, avec une échelle dessinée]
+\begin{minipage}{0.55\linewidth}
+Certaines cartes ont un segment gradué. On le mesure à la règle, puis on calcule.
+
+Ici, le segment mesure $3$ cm et représente $600$ m, c'est-à-dire $60\,000$ cm :
+\[60\,000\div3=20\,000\]
+L'échelle est $\f{1}{20\,000}$.
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}
+\draw[thick] (0,0)--(3,0);\foreach \i/\v in {0/0,1/200,2/400,3/600}{\draw[thick] (\i,-0.12)--(\i,0.12);\node[above,font=\small] at (\i,0.12) {$\v$};}
+\node[right,font=\small] at (3.25,0.35) {m};
+\end{tikzpicture}
+
+{\small (dessin en vraie grandeur)}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Sur le plan d'une école, un mur de $8$ m est représenté par un segment de $16$ cm. Quelle est l'échelle du plan ?
+\item Sur une carte à l'échelle $\f{1}{25\,000}$, deux puits sont distants de $6$ cm. Quelle est la distance réelle, en kilomètres ?
+\item Sur la même carte, par quelle longueur est représentée une route droite de $5$ km ?
+\item Le segment gradué d'une carte mesure $2$ cm et représente $1$ km. Quelle est l'échelle de la carte ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $8$ m $=800$ cm et $800\div16=50$. L'échelle est $\f{1}{50}$.
+\item $6\times25\,000=150\,000$ cm $=1\,500$ m $=1,5$ km.
+\item $5$ km $=500\,000$ cm et $500\,000\div25\,000=20$. La route est représentée par un segment de $20$ cm.
+\item $1$ km $=100\,000$ cm et $100\,000\div2=50\,000$. L'échelle est $\f{1}{50\,000}$.
+\end{enumerate}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.9}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4cm}X@{}}
+Coordonnées & $A(x\,;y)$ : abscisse d'abord, ordonnée ensuite\\
+Proportionnalité & les points du tableau sont alignés avec l'origine\\
+Pourcentage & $\f{\text{partie}}{\text{total}}\times100$ ; \quad $p$ \% de $Q$ : $\f{p}{100}\times Q$\\
+Vitesse moyenne & $v=\f{d}{t}$ ; \quad $d=v\times t$ ; \quad $t=\f{d}{v}$\\
+Échelle & $\f{\text{distance sur le plan}}{\text{distance réelle}}$, dans la même unité\\
+Graphiquement & on lit les coordonnées d'un point de la droite, puis on calcule
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item $50$ \% d'une quantité, c'est sa moitié.
+\item $1$ h $15$ min $=1,15$ h.
+\item À l'échelle $\f{1}{100}$, $1$ cm sur le plan représente $1$ m en réalité.
+\item Un car qui parcourt $90$ km en $2$ h roule en moyenne à $180$ km/h.
+\item Le point $A(0\,;4)$ est sur l'axe des abscisses.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Vrai} : $\f{50}{100}=\f{1}{2}$.
+\item \textbf{Faux} : $15$ min $=0,25$ h, donc $1$ h $15$ min $=1,25$ h.
+\item \textbf{Vrai} : $1$ cm représente $100$ cm, soit $1$ m.
+\item \textbf{Faux} : $v=\f{90}{2}=45$ km/h.
+\item \textbf{Faux} : son abscisse est $0$, il est sur l'axe des ordonnées.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{le trajet d'Awa}
+Sur une carte à l'échelle $\f{1}{200\,000}$, la route droite qui relie deux villages mesure $12$ cm.
+\begin{enumerate}
+\item Calculer la distance réelle entre les deux villages, en kilomètres.
+\item Awa fait ce trajet à vélo en $1$ h $30$ min. Calculer sa vitesse moyenne.
+\item Après $6$ km, quel pourcentage du trajet a-t-elle parcouru ?
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item $12\times200\,000=2\,400\,000$ cm $=24\,000$ m $=24$ km.
+\item $t=1,5$ h, donc $v=\f{24}{1,5}=16$. Sa vitesse moyenne est $16$ km/h.
+\item $\f{6}{24}\times100=0,25\times100=25$. Elle a parcouru $25$ \% du trajet.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{deux motos}
+\begin{minipage}{0.5\linewidth}
+Le graphique représente la distance parcourue par deux motos, à allure régulière.
+\begin{enumerate}
+\item Quelle distance chaque moto a-t-elle parcourue au bout de $2$ h ?
+\item Déterminer la vitesse moyenne de chaque moto.
+\item Quelle distance sépare les deux motos au bout de $3$ h ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\repere{4}{8}{1}{20}{durée (h)}{distance (km)}
+\draw[fig] (0,0)--(4,8) node[right,font=\small] {moto A};\draw[ima] (0,0)--(4,6) node[right,font=\small] {moto B};
+\end{tikzpicture}
+\end{minipage}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item Au bout de $2$ h, on lit $80$ km pour la moto A et $60$ km pour la moto B.
+\item Moto A : $v=\f{80}{2}=40$ km/h. \qquad Moto B : $v=\f{60}{2}=30$ km/h.
+\item Au bout de $3$ h, on a $3\times40=120$ km et $3\times30=90$ km. Elles sont séparées de $120-90=30$ km (si elles sont parties du même endroit, dans le même sens).
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{une figure dans un repère}
+\begin{enumerate}
+\item Dans un repère orthogonal d'unité $1$ cm sur chaque axe, placer $A(-2\,;1)$, $B(2\,;1)$, $C(3\,;4)$ et $D(-1\,;4)$.
+\item Tracer $[AC]$ et $[BD]$, qui se coupent en $I$. Lire les coordonnées de $I$.
+\item Que représente $I$ pour $[AC]$ et pour $[BD]$ ? En déduire la nature de $ABCD$.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{minipage}{0.5\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item On lit $I(0,5\,;2,5)$.
+\item En mesurant, on constate que $I$ est le milieu de $[AC]$ et de $[BD]$. Les diagonales de $ABCD$ ont le même milieu : c'est un parallélogramme (chapitre 8).
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\begin{tikzpicture}[scale=0.6]
+\plan{4}\draw[fig] (-2,1)--(2,1)--(3,4)--(-1,4)--cycle;\draw[aux] (-2,1)--(3,4) (2,1)--(-1,4);
+\point{-2}{1}{A}{below}\point{2}{1}{B}{below}\point{3}{4}{C}{above}\point{-1}{4}{D}{above}\point{0.5}{2.5}{I}{right=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\end{document}
