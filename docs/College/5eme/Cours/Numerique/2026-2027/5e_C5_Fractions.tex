@@ -1,0 +1,644 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Diatta}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C5 : Fractions}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{4pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+% \barre{nombre de parts}{parts coloriées} : une unité partagée
+\newcommand{\barre}[2]{\begin{tikzpicture}[baseline=1.5mm]
+\fill[orangef!45] (0,0) rectangle (#2*4.8/#1,0.5);
+\draw[thick] (0,0) rectangle (4.8,0.5);
+\foreach \i in {1,...,#1}{\draw (\i*4.8/#1,0)--(\i*4.8/#1,0.5);}
+\end{tikzpicture}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=4mm,bottom=4mm]
+{\large Chapitre 5}\\[4pt]
+{\LARGE\bfseries FRACTIONS}\\[6pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee{} \quad|\quad Durée : 8 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=1pt]
+\item rendre irréductible une fraction ;
+\item simplifier une fraction ;
+\item utiliser le PGDC pour simplifier une fraction ;
+\item comparer une fraction à l'unité ;
+\item comparer des fractions ;
+\item calculer la fraction d'une quantité donnée ;
+\item encadrer une fraction par deux décimaux ;
+\item écrire une fraction $\frac{a}{b}$ sous la forme $q+\frac{r}{b}$, avec $r<b$ et $b\neq0$ ;
+\item additionner deux fractions de même dénominateur ;
+\item additionner deux fractions de dénominateurs différents.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Division euclidienne, diviseurs, PPMC et PGDC (chapitre 3) ; notion de fraction vue en 6\textsuperscript{e}.
+
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{vert!12}\textbf{Partie} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Simplification d'une fraction & 1, 2 et 3 & 2 h\\\hline
+II. Comparaison de fractions & 4 et 5 & 2 h\\\hline
+III. Fraction d'une quantité, écriture $q+\frac{r}{b}$, encadrement & 6, 7 et 8 & 2 h\\\hline
+IV. Addition de fractions et synthèse & 9 et 10 & 2 h\\\hline
+\end{tabular}\end{center}
+
+\remarque Dans la fraction $\f{a}{b}$, $a$ est le \textbf{numérateur} et $b$ le \textbf{dénominateur}. Dans tout le chapitre, les numérateurs et les dénominateurs sont des entiers naturels, et les dénominateurs ne sont pas nuls.
+
+%==================================================
+\Needspace{12cm}
+\section{Simplification d'une fraction}
+\subsection{Fractions égales}
+
+\begin{activite}{la même part}
+Les trois bandes ont la même longueur.
+\begin{center}
+$A$ \; \barre{3}{2}\\[6pt]
+$B$ \; \barre{6}{4}\\[6pt]
+$C$ \; \barre{12}{8}
+\end{center}
+\begin{enumerate}
+\item Quelle fraction de chaque bande est coloriée ?
+\item Comparer les longueurs coloriées. Que peut-on dire des trois fractions ?
+\item Par quel nombre faut-il multiplier le numérateur et le dénominateur de $\f{2}{3}$ pour obtenir $\f{4}{6}$ ? pour obtenir $\f{8}{12}$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Bande $A$ : $\f{2}{3}$ ; \quad bande $B$ : $\f{4}{6}$ ; \quad bande $C$ : $\f{8}{12}$.
+\item Les longueurs coloriées sont les mêmes, donc $\f{2}{3}=\f{4}{6}=\f{8}{12}$.
+\item On multiplie par $2$ pour obtenir $\f{4}{6}$, et par $4$ pour obtenir $\f{8}{12}$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 1]
+On ne change pas une fraction en multipliant ou en divisant son numérateur et son dénominateur par un \textbf{même} nombre non nul :
+\[\f{a}{b}=\f{a\times k}{b\times k}\qquad\text{et}\qquad\f{a}{b}=\f{a\div k}{b\div k}\]
+Pour la division, $k$ doit être un diviseur commun à $a$ et $b$.
+\end{propriete}
+
+\exemples $\f{3}{5}=\f{3\times4}{5\times4}=\f{12}{20}$ \qquad\qquad $\f{28}{42}=\f{28\div7}{42\div7}=\f{4}{6}$
+
+\begin{attention}
+On n'a pas le droit d'\textbf{ajouter} un même nombre en haut et en bas : $\f{1}{2}\neq\f{1+1}{2+1}$, car $\f{1}{2}\neq\f{2}{3}$.
+\end{attention}
+
+\Needspace{7cm}
+\subsection{Simplifier et rendre irréductible}
+
+\begin{definition}
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Simplifier} une fraction, c'est l'écrire avec un numérateur et un dénominateur plus petits, en les divisant par un diviseur commun autre que $1$.
+\item Une fraction est \textbf{irréductible} lorsqu'on ne peut plus la simplifier, c'est-à-dire lorsque le PGDC de son numérateur et de son dénominateur est $1$.
+\end{itemize}
+\end{definition}
+
+\begin{methode}[Méthode : rendre irréductible la fraction $\frac{36}{48}$]
+\textbf{Par simplifications successives.} On utilise les critères de divisibilité jusqu'à ne plus pouvoir simplifier :
+\[\begin{aligned}\f{36}{48}&=\f{36\div2}{48\div2}=\f{18}{24}\\&=\f{18\div2}{24\div2}=\f{9}{12}\\&=\f{9\div3}{12\div3}=\f{3}{4}\end{aligned}\]
+\textbf{Avec le PGDC.} On divise une seule fois, par le PGDC (noté aussi PGCD) du numérateur et du dénominateur.
+
+$36=2^2\times3^2$ \; et \; $48=2^4\times3$, \; donc \; $\text{PGDC}(36\,;48)=2^2\times3=12$.
+\[\begin{aligned}\f{36}{48}&=\f{36\div12}{48\div12}\\&=\f{3}{4}\end{aligned}\]
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Compléter : \quad a) $\f{3}{5}=\f{\ldots}{35}$ \qquad b) $\f{7}{\ldots}=\f{35}{40}$ \qquad c) $\f{24}{30}=\f{4}{\ldots}$
+\item Rendre irréductible en simplifiant : \quad a) $\f{10}{15}$ \quad b) $\f{18}{24}$ \quad c) $\f{45}{60}$ \quad d) $\f{14}{49}$
+\item Rendre irréductibles à l'aide du PGDC : \quad a) $\f{84}{126}$ \qquad b) $\f{150}{180}$
+\item Les fractions $\f{8}{15}$ et $\f{21}{35}$ sont-elles irréductibles ? Justifier.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item a) $\f{3}{5}=\f{21}{35}$ \; ($\times7$) \qquad b) $\f{7}{8}=\f{35}{40}$ \; ($\times5$) \qquad c) $\f{24}{30}=\f{4}{5}$ \; ($\div6$)
+\item a) $\f{10}{15}=\f{10\div5}{15\div5}=\f{2}{3}$ \qquad\qquad b) $\f{18}{24}=\f{18\div6}{24\div6}=\f{3}{4}$
+
+\smallskip
+c) $\f{45}{60}=\f{45\div15}{60\div15}=\f{3}{4}$ \qquad\quad d) $\f{14}{49}=\f{14\div7}{49\div7}=\f{2}{7}$
+\item a) $84=2^2\times3\times7$ \; et \; $126=2\times3^2\times7$, donc $\text{PGDC}(84\,;126)=2\times3\times7=42$.
+
+$\begin{aligned}\f{84}{126}&=\f{84\div42}{126\div42}\\&=\f{2}{3}\end{aligned}$
+
+b) $150=2\times3\times5^2$ \; et \; $180=2^2\times3^2\times5$, donc $\text{PGDC}(150\,;180)=2\times3\times5=30$.
+
+$\begin{aligned}\f{150}{180}&=\f{150\div30}{180\div30}\\&=\f{5}{6}\end{aligned}$
+\item $8=2^3$ et $15=3\times5$ : leur PGDC est $1$, donc $\f{8}{15}$ est irréductible.
+
+$21$ et $35$ sont divisibles par $7$, donc $\f{21}{35}$ n'est pas irréductible : $\f{21}{35}=\f{3}{5}$.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Comparaison de fractions}
+\subsection{Comparer une fraction à l'unité}
+
+\begin{activite}{plus ou moins qu'une unité ?}
+Une unité est représentée par une bande partagée en $4$ parts égales.
+\begin{center}
+$A$ \; \barre{4}{3}\\[6pt]
+$B$ \; \barre{4}{4}\\[6pt]
+$C$ \; \barre{4}{4} \; \barre{4}{1}
+\end{center}
+\begin{enumerate}
+\item Écrire la fraction d'unité coloriée dans chaque cas.
+\item Comparer chaque fraction à $1$. Comment le voir sans dessin ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $A$ : $\f{3}{4}$ ; \quad $B$ : $\f{4}{4}$ ; \quad $C$ : $\f{5}{4}$.
+\item $\f{3}{4}<1$ ; \quad $\f{4}{4}=1$ ; \quad $\f{5}{4}>1$. \quad Il suffit de comparer le numérateur et le dénominateur.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 2]
+Si $a<b$, alors $\f{a}{b}<1$. \hfill Si $a=b$, alors $\f{a}{b}=1$. \hfill Si $a>b$, alors $\f{a}{b}>1$.
+\end{propriete}
+
+\exemples $\f{5}{7}<1$ car $5<7$ ; \qquad $\f{13}{9}>1$ car $13>9$ ; \qquad $\f{12}{12}=1$.
+
+\Needspace{7cm}
+\subsection{Comparer deux fractions}
+
+\begin{propriete}[Propriété 3]
+\begin{itemize}[itemsep=2pt]
+\item Si deux fractions ont le \textbf{même dénominateur}, la plus grande est celle qui a le plus grand numérateur.
+\item Si deux fractions ont le \textbf{même numérateur} non nul, la plus grande est celle qui a le plus \textbf{petit} dénominateur.
+\end{itemize}
+\end{propriete}
+
+\exemples $\f{5}{9}<\f{7}{9}$ car $5<7$ ; \qquad $\f{5}{7}>\f{5}{11}$ car $7<11$ : des septièmes sont plus grands que des onzièmes.
+
+\begin{methode}[Méthode : comparer deux fractions quelconques]
+\textbf{Réduire au même dénominateur.} Comparons $\f{5}{6}$ et $\f{7}{9}$. On choisit comme dénominateur commun $\text{PPMC}(6\,;9)=18$ :
+\[\f{5}{6}=\f{5\times3}{6\times3}=\f{15}{18}\qquad\text{et}\qquad\f{7}{9}=\f{7\times2}{9\times2}=\f{14}{18}\]
+Comme $15>14$, on a $\f{15}{18}>\f{14}{18}$, donc $\f{5}{6}>\f{7}{9}$.
+
+\medskip
+\textbf{Comparer à l'unité.} C'est plus rapide quand une fraction est plus petite que $1$ et l'autre plus grande :
+
+$\f{9}{8}>1$ et $\f{11}{12}<1$, donc $\f{9}{8}>\f{11}{12}$.
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Comparer à $1$ : \quad $\f{4}{9}$ ; \quad $\f{17}{15}$ ; \quad $\f{8}{8}$ ; \quad $\f{101}{100}$.
+\item Comparer : \quad a) $\f{4}{11}$ et $\f{9}{11}$ \quad b) $\f{7}{5}$ et $\f{7}{8}$ \quad c) $\f{3}{4}$ et $\f{5}{7}$ \quad d) $\f{7}{10}$ et $\f{11}{15}$ \quad e) $\f{15}{14}$ et $\f{8}{9}$
+\item Ranger dans l'ordre croissant : \quad $\f{2}{3}$ ; \quad $\f{5}{6}$ ; \quad $\f{7}{12}$ ; \quad $\f{3}{4}$.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item $\f{4}{9}<1$ ; \quad $\f{17}{15}>1$ ; \quad $\f{8}{8}=1$ ; \quad $\f{101}{100}>1$.
+\item a) Même dénominateur et $4<9$ : $\f{4}{11}<\f{9}{11}$.
+
+\smallskip
+b) Même numérateur et $5<8$ : $\f{7}{5}>\f{7}{8}$.
+
+\smallskip
+c) $\f{3}{4}=\f{21}{28}$ et $\f{5}{7}=\f{20}{28}$. Comme $21>20$, $\f{3}{4}>\f{5}{7}$.
+
+\smallskip
+d) $\text{PPMC}(10\,;15)=30$ : $\f{7}{10}=\f{21}{30}$ et $\f{11}{15}=\f{22}{30}$. Comme $21<22$, $\f{7}{10}<\f{11}{15}$.
+
+\smallskip
+e) $\f{15}{14}>1$ et $\f{8}{9}<1$, donc $\f{15}{14}>\f{8}{9}$.
+\item Le dénominateur commun est $12$ : \quad $\f{2}{3}=\f{8}{12}$ ; \quad $\f{5}{6}=\f{10}{12}$ ; \quad $\f{3}{4}=\f{9}{12}$.
+
+\smallskip
+$\f{7}{12}<\f{8}{12}<\f{9}{12}<\f{10}{12}$, \quad donc \quad $\f{7}{12}<\f{2}{3}<\f{3}{4}<\f{5}{6}$.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Fraction d'une quantité, écriture $q+\frac{r}{b}$ et encadrement}
+\subsection{Calculer la fraction d'une quantité}
+
+\begin{activite}{les économies de Moussa}
+Moussa a économisé $15\,000$ F. Il dépense les $\f{2}{5}$ de cette somme pour acheter des livres.
+\begin{enumerate}
+\item Combien représente $\f{1}{5}$ de ses économies ?
+\item En déduire le prix des livres.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On partage $15\,000$ F en $5$ parts égales : $15\,000\div5=3\,000$. Un cinquième représente $3\,000$ F.
+\item Deux cinquièmes représentent $2\times3\,000=6\,000$. Les livres coûtent $6\,000$ F.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 4]
+Prendre les $\f{a}{b}$ d'une quantité $Q$, c'est calculer $\f{a}{b}\times Q$ :
+\[\f{a}{b}\times Q=(Q\div b)\times a=(a\times Q)\div b\]
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t]\f{3}{4}\text{ de }24&=(24\div4)\times3\\&=6\times3\\&=18\end{aligned}\qquad\qquad\qquad
+\begin{aligned}[t]\f{2}{3}\text{ de }10,5&=(10,5\div3)\times2\\&=3,5\times2\\&=7\end{aligned}
+\]
+
+\begin{exercice}
+\begin{enumerate}
+\item Calculer : \quad a) les $\f{2}{3}$ de $45$ \qquad b) les $\f{5}{8}$ de $72$ kg \qquad c) les $\f{3}{4}$ d'une heure, en minutes
+\item Une classe compte $48$ élèves ; les $\f{7}{12}$ sont des filles. Combien y a-t-il de filles ? de garçons ?
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item
+a) $\begin{aligned}[t](45\div3)\times2&=15\times2\\&=30\end{aligned}$\hfill
+b) $\begin{aligned}[t](72\div8)\times5&=9\times5\\&=45\text{ kg}\end{aligned}$\hfill
+c) $\begin{aligned}[t](60\div4)\times3&=15\times3\\&=45\text{ min}\end{aligned}$\hfill\mbox{}
+\item
+$\begin{aligned}[t](48\div12)\times7&=4\times7\\&=28\end{aligned}$
+
+Il y a $28$ filles et $48-28=20$ garçons.
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Écrire une fraction sous la forme $q+\frac{r}{b}$}
+
+\begin{activite}{combien d'unités entières ?}
+On a colorié $\f{11}{4}$ d'une unité.
+\begin{center}\barre{4}{4} \; \barre{4}{4} \; \barre{4}{3}\end{center}
+\begin{enumerate}
+\item Combien d'unités entières sont coloriées ? Quelle fraction d'unité est coloriée en plus ?
+\item Effectuer la division euclidienne de $11$ par $4$. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item On voit $2$ unités entières et $\f{3}{4}$ d'unité, donc $\f{11}{4}=2+\f{3}{4}$.
+\item $11=4\times2+3$. Le quotient $2$ donne les unités entières et le reste $3$ donne le numérateur de la fraction.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 5]
+Si la division euclidienne de $a$ par $b$ ($b\neq0$) s'écrit $a=b\times q+r$ avec $r<b$, alors :
+\[\f{a}{b}=q+\f{r}{b}\]
+\end{propriete}
+
+\exemples $47=6\times7+5$, donc $\f{47}{6}=7+\f{5}{6}$ ; \qquad $58=7\times8+2$, donc $\f{58}{7}=8+\f{2}{7}$.
+
+\begin{exercice}
+\begin{enumerate}
+\item Écrire sous la forme $q+\f{r}{b}$ avec $r<b$ : \quad a) $\f{23}{4}$ \qquad b) $\f{125}{12}$ \qquad c) $\f{36}{9}$ \qquad d) $\f{3}{8}$
+\item Écrire $2+\f{3}{5}$ sous la forme d'une seule fraction.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item a) $23=4\times5+3$, donc $\f{23}{4}=5+\f{3}{4}$.
+
+\smallskip
+b) $125=12\times10+5$, donc $\f{125}{12}=10+\f{5}{12}$.
+
+\smallskip
+c) $36=9\times4+0$, donc $\f{36}{9}=4+\f{0}{9}=4$.
+
+\smallskip
+d) $3=8\times0+3$, donc $\f{3}{8}=0+\f{3}{8}$ : la fraction est plus petite que $1$.
+\item Ici $b=5$, $q=2$ et $r=3$. Le numérateur est $a=5\times2+3=13$, donc $2+\f{3}{5}=\f{13}{5}$.
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Encadrer une fraction par deux décimaux}
+
+\begin{activite}{un partage qui ne tombe pas juste}
+On partage un ruban de $22$ m en $7$ morceaux de même longueur.
+\begin{enumerate}
+\item Quelle fraction donne la longueur d'un morceau, en mètres ?
+\item Poser la division de $22$ par $7$ jusqu'à deux chiffres après la virgule. Tombe-t-elle juste ?
+\item Entre quels nombres entiers consécutifs cette longueur est-elle comprise ? entre quels nombres à un chiffre après la virgule ? à deux chiffres ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item La longueur d'un morceau est $\f{22}{7}$ m.
+\item
+$\begin{array}[t]{l|l}
+22&7\\\cline{2-2}
+\phantom{2}1\,0&3,14\\
+\phantom{2\,1}3\,0&\\
+\phantom{2\,13}2&
+\end{array}$
+\qquad Le reste n'est pas nul : la division ne tombe pas juste.
+\item $3<\f{22}{7}<4$ ; \qquad $3,1<\f{22}{7}<3,2$ ; \qquad $3,14<\f{22}{7}<3,15$.
+\end{enumerate}
+\end{correction}
+
+\begin{methode}[Méthode : encadrer une fraction]
+On pose la division du numérateur par le dénominateur et on s'arrête au rang demandé.
+\begin{itemize}[itemsep=2pt]
+\item Le quotient obtenu est le décimal \textbf{inférieur} (valeur approchée par défaut).
+\item On lui ajoute $1$, $0,1$ ou $0,01$ selon le rang pour obtenir le décimal \textbf{supérieur} (valeur approchée par excès).
+\end{itemize}
+\textbf{Exemple.} $17\div6=2,833\ldots$
+\begin{center}\renewcommand{\arraystretch}{2.5}
+\begin{tabular}{|l|c|}\hline
+Encadrement à l'unité & $2<\f{17}{6}<3$\\\hline
+Encadrement au dixième (à $0,1$ près) & $2,8<\f{17}{6}<2,9$\\\hline
+Encadrement au centième (à $0,01$ près) & $2,83<\f{17}{6}<2,84$\\\hline
+\end{tabular}\end{center}
+\end{methode}
+
+\begin{exercice}
+Encadrer à l'unité, au dixième puis au centième : \quad a) $\f{5}{13}$ \qquad b) $\f{45}{11}$
+\end{exercice}
+
+\begin{correction}
+a) $5\div13=0,384\ldots$ \; donc \quad $0<\f{5}{13}<1$ ; \quad $0,3<\f{5}{13}<0,4$ ; \quad $0,38<\f{5}{13}<0,39$.
+
+\medskip
+b) $45\div11=4,090\ldots$ \; donc \quad $4<\f{45}{11}<5$ ; \quad $4,0<\f{45}{11}<4,1$ ; \quad $4,09<\f{45}{11}<4,10$.
+\end{correction}
+
+%==================================================
+\Needspace{8cm}
+\section{Addition de fractions}
+\subsection{Fractions de même dénominateur}
+
+\begin{activite}{le jardin de l'école}
+Un jardin est partagé en $8$ parcelles égales. On plante des tomates sur $2$ parcelles et des oignons sur $3$ parcelles.
+\begin{center}
+\begin{tikzpicture}
+\fill[orangef!45] (0,0) rectangle (1.5,0.7);
+\fill[vert!35] (1.5,0) rectangle (3.75,0.7);
+\draw[thick] (0,0) rectangle (6,0.7);
+\foreach \i in {1,...,7}{\draw (\i*0.75,0)--(\i*0.75,0.7);}
+\node at (0.75,-0.3) {\small tomates};
+\node at (2.625,-0.3) {\small oignons};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Quelle fraction du jardin est occupée par les tomates ? par les oignons ?
+\item Quelle fraction du jardin est plantée en tout ? Écrire une égalité.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Les tomates occupent $\f{2}{8}$ du jardin et les oignons $\f{3}{8}$.
+\item $2+3=5$ parcelles sont plantées, soit $\f{5}{8}$ du jardin : $\f{2}{8}+\f{3}{8}=\f{5}{8}$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 6]
+Pour additionner deux fractions de \textbf{même dénominateur}, on additionne les numérateurs et on garde le dénominateur :
+\[\f{a}{d}+\f{b}{d}=\f{a+b}{d}\]
+\end{propriete}
+
+\exemples
+\[
+\begin{aligned}[t]\f{4}{11}+\f{5}{11}&=\f{4+5}{11}\\&=\f{9}{11}\end{aligned}\qquad\qquad\qquad
+\begin{aligned}[t]\f{4}{9}+\f{2}{9}&=\f{6}{9}\\&=\f{2}{3}\quad\text{(on simplifie)}\end{aligned}
+\]
+
+\begin{exercice}
+Calculer et donner le résultat sous forme irréductible :
+
+\smallskip
+a) $\f{3}{7}+\f{2}{7}$ \qquad\qquad b) $\f{5}{12}+\f{1}{12}$ \qquad\qquad c) $\f{7}{10}+\f{9}{10}$
+\end{exercice}
+
+\begin{correction}
+\mbox{}\hfill
+a) $\begin{aligned}[t]\f{3}{7}+\f{2}{7}&=\f{5}{7}\end{aligned}$\hfill
+b) $\begin{aligned}[t]\f{5}{12}+\f{1}{12}&=\f{6}{12}\\&=\f{1}{2}\end{aligned}$\hfill
+c) $\begin{aligned}[t]\f{7}{10}+\f{9}{10}&=\f{16}{10}\\&=\f{8}{5}\end{aligned}$\hfill\mbox{}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Fractions de dénominateurs différents}
+
+\begin{activite}{le champ de Samba}
+Samba cultive du mil sur $\f{1}{2}$ de son champ et de l'arachide sur $\f{1}{3}$ du même champ.
+\begin{enumerate}
+\item Peut-on additionner directement $\f{1}{2}$ et $\f{1}{3}$ comme dans l'activité précédente ?
+\item Écrire $\f{1}{2}$ et $\f{1}{3}$ avec le dénominateur $6$.
+\item En déduire la fraction du champ qui est cultivée.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Non, car les parts n'ont pas la même taille : les dénominateurs sont différents.
+\item $\f{1}{2}=\f{3}{6}$ \; et \; $\f{1}{3}=\f{2}{6}$.
+\item $\begin{aligned}[t]\f{1}{2}+\f{1}{3}&=\f{3}{6}+\f{2}{6}\\&=\f{5}{6}\end{aligned}$
+
+Samba cultive les $\f{5}{6}$ de son champ.
+\end{enumerate}
+\end{correction}
+
+\begin{methode}[Méthode : additionner deux fractions de dénominateurs différents]
+\begin{enumerate}[itemsep=1pt]
+\item On cherche un dénominateur commun : le PPMC des dénominateurs.
+\item On réduit les deux fractions à ce dénominateur.
+\item On additionne les numérateurs, puis on simplifie si c'est possible.
+\end{enumerate}
+\end{methode}
+
+\exemples
+\[
+\begin{aligned}[t]\f{5}{6}+\f{3}{4}&=\f{5\times2}{6\times2}+\f{3\times3}{4\times3}\\&=\f{10}{12}+\f{9}{12}\\&=\f{19}{12}\end{aligned}\qquad\quad
+\begin{aligned}[t]\f{2}{3}+\f{7}{12}&=\f{2\times4}{3\times4}+\f{7}{12}\\&=\f{8}{12}+\f{7}{12}\\&=\f{15}{12}\\&=\f{5}{4}\end{aligned}\qquad\quad
+\begin{aligned}[t]3+\f{2}{5}&=\f{15}{5}+\f{2}{5}\\&=\f{17}{5}\end{aligned}
+\]
+
+\begin{attention}
+On n'additionne \textbf{jamais} les dénominateurs : $\f{1}{2}+\f{1}{3}\neq\f{2}{5}$. En effet, $\f{2}{5}$ est même plus petit que $\f{1}{2}$ !
+\end{attention}
+
+\begin{exercice}
+Calculer et donner le résultat sous forme irréductible :
+
+\smallskip
+a) $\f{1}{4}+\f{3}{8}$ \hfill b) $\f{2}{3}+\f{4}{5}$ \hfill c) $\f{5}{12}+\f{7}{18}$ \hfill d) $2+\f{3}{4}$ \hfill e) $\f{3}{10}+\f{1}{6}$\hfill\mbox{}
+\end{exercice}
+
+\begin{correction}
+\mbox{}\hfill
+a) $\begin{aligned}[t]\f{1}{4}+\f{3}{8}&=\f{2}{8}+\f{3}{8}\\&=\f{5}{8}\end{aligned}$\hfill
+b) $\begin{aligned}[t]\f{2}{3}+\f{4}{5}&=\f{10}{15}+\f{12}{15}\\&=\f{22}{15}\end{aligned}$\hfill
+c) $\begin{aligned}[t]\f{5}{12}+\f{7}{18}&=\f{15}{36}+\f{14}{36}\\&=\f{29}{36}\end{aligned}$\hfill\mbox{}
+
+\medskip
+\mbox{}\hfill
+d) $\begin{aligned}[t]2+\f{3}{4}&=\f{8}{4}+\f{3}{4}\\&=\f{11}{4}\end{aligned}$\hfill
+e) $\begin{aligned}[t]\f{3}{10}+\f{1}{6}&=\f{9}{30}+\f{5}{30}\\&=\f{14}{30}\\&=\f{7}{15}\end{aligned}$\hfill\mbox{}
+\end{correction}
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.9}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{5.4cm}X@{}}
+Fractions égales & $\f{a}{b}=\f{a\times k}{b\times k}=\f{a\div k}{b\div k}$\\
+Rendre irréductible & on divise en haut et en bas par le PGDC\\
+Comparer à $1$ & on compare le numérateur et le dénominateur\\
+Comparer deux fractions & on réduit au même dénominateur\\
+Fraction d'une quantité & $\f{a}{b}$ de $Q$ : \; $(Q\div b)\times a$\\
+Écriture $q+\frac{r}{b}$ & division euclidienne : \; $a=b\times q+r$ avec $r<b$\\
+Additionner & même dénominateur, puis $\f{a}{d}+\f{b}{d}=\f{a+b}{d}$
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+
+\smallskip
+a) $\f{15}{20}$ est irréductible. \hfill b) $\f{8}{7}>1$ \hfill c) $\f{3}{5}<\f{3}{7}$ \hfill d) $\f{1}{4}+\f{1}{4}=\f{2}{8}$ \hfill e) $\f{29}{6}=4+\f{5}{6}$
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Faux} : $15$ et $20$ sont divisibles par $5$ ; $\f{15}{20}=\f{3}{4}$.
+\item \textbf{Vrai} : $8>7$.
+\item \textbf{Faux} : les numérateurs sont égaux et $5<7$, donc $\f{3}{5}>\f{3}{7}$.
+\item \textbf{Faux} : $\f{1}{4}+\f{1}{4}=\f{2}{4}=\f{1}{2}$.
+\item \textbf{Vrai} : $29=6\times4+5$ et $5<6$.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{une fraction, plusieurs écritures}
+On considère la fraction $F=\f{110}{84}$.
+\begin{enumerate}
+\item Rendre $F$ irréductible à l'aide du PGDC.
+\item Écrire $F$ sous la forme $q+\f{r}{b}$ avec $r<b$.
+\item Encadrer $F$ au centième.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item $110=2\times5\times11$ \; et \; $84=2^2\times3\times7$, donc $\text{PGDC}(110\,;84)=2$.
+
+$\begin{aligned}F&=\f{110\div2}{84\div2}\\&=\f{55}{42}\end{aligned}$
+\item $55=42\times1+13$, donc $F=1+\f{13}{42}$.
+\item $55\div42=1,309\ldots$, donc $1,30<F<1,31$.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{les tirs au but}
+À l'entraînement, Ali a réussi $18$ tirs sur $24$ et Modou $20$ tirs sur $25$.
+\begin{enumerate}
+\item Écrire la fraction de tirs réussis par chaque joueur, sous forme irréductible.
+\item Lequel des deux a la meilleure réussite ?
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item Ali : $\f{18}{24}=\f{3}{4}$. \qquad Modou : $\f{20}{25}=\f{4}{5}$.
+\item $\f{3}{4}=\f{15}{20}$ et $\f{4}{5}=\f{16}{20}$. Comme $15<16$, $\f{3}{4}<\f{4}{5}$ : Modou a la meilleure réussite.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{le budget de la famille}
+Une famille dispose de $60\,000$ F. Elle dépense $\f{1}{3}$ de cette somme pour la nourriture et $\f{2}{5}$ de cette même somme pour les fournitures scolaires.
+\begin{enumerate}
+\item Quelle fraction de la somme a-t-elle dépensée en tout ?
+\item Calculer le montant de chaque dépense.
+\item Combien lui reste-t-il ?
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]\f{1}{3}+\f{2}{5}&=\f{5}{15}+\f{6}{15}\\&=\f{11}{15}\end{aligned}$
+
+La famille a dépensé les $\f{11}{15}$ de la somme.
+\item Nourriture : $60\,000\div3=20\,000$ F. \\
+Fournitures : $(60\,000\div5)\times2=12\,000\times2=24\,000$ F.
+\item $20\,000+24\,000=44\,000$ et $60\,000-44\,000=16\,000$. Il lui reste $16\,000$ F.
+
+\textbf{Vérification} : $\f{11}{15}$ de $60\,000$ : $(60\,000\div15)\times11=4\,000\times11=44\,000$ F.
+\end{enumerate}
+\end{correction}
+
+\end{document}
