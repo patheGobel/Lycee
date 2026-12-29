@@ -1,0 +1,588 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,booktabs,multicol,multirow,tikz,fancyhdr,titlesec}
+\usepackage[most]{tcolorbox}
+
+%------------------ À personnaliser ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Classe de 4\ieme}
+\newcommand{\annee}{2026-2027}
+%-----------------------------------------------------
+
+\definecolor{vertc}{RGB}{20,110,70}
+\definecolor{orangec}{RGB}{205,95,10}
+\definecolor{grisc}{RGB}{90,90,90}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\f}{\dfrac}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\jot}{6pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\raggedbottom
+\setlist[enumerate,1]{label=\textbf{\arabic*)},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\alph*),itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vertc}}{\thesection.}{8pt}{}
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{6pt}{}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage}\rfoot{\small\annee}
+
+\tcbset{base/.style={enhanced,sharp corners,parbox=false,before upper={\setlength{\parskip}{4pt}},boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  fonttitle=\bfseries,attach title to upper={\par\smallskip}}}
+\newcounter{act}\newcounter{app}
+\newtcolorbox{activite}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{act}Activité \theact{} : #1}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{base,colback=vertc!8,colframe=vertc,coltitle=vertc,title={#1}}
+\newtcolorbox{methode}[1]{base,colback=white,colframe=vertc,coltitle=vertc,
+  toprule=.5pt,bottomrule=.5pt,rightrule=.5pt,title={Méthode : #1}}
+\newtcolorbox{application}[1][]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,
+  title={\refstepcounter{app}Exercice d'application \theapp\ifx\relax#1\relax\else{} : #1\fi}}
+\newtcolorbox{exercice}[1]{base,colback=orangec!7,colframe=orangec,coltitle=orangec,title={#1}}
+\newtcolorbox{correction}{base,breakable,lines before break=5,colback=white,colframe=grisc,coltitle=grisc,title={Correction}}
+\newcommand{\remarque}{\textbf{\color{orangec}Remarque.} }
+\newcommand{\attention}{\textbf{\color{orangec}Attention !} }
+\newcommand{\exemples}{\textbf{\color{vertc}Exemples.} }
+
+\newcommand{\eq}{\Leftrightarrow}
+\newcommand{\tb}{\renewcommand{\arraystretch}{1.4}}
+\usetikzlibrary{calc}
+% --- Géométrie : \pg{(x,y)}{nom}{position} place un point ; \dr{sommet}{angle} code un angle droit
+\newcommand{\pg}[3]{\fill #1 circle(1.6pt);\node[#3]at #1{$#2$};}
+\newcommand{\dr}[2]{\draw[shift={#1},rotate=#2,orangec](0.22,0)--(0.22,0.22)--(0,0.22);}
+\newcommand{\raiso}[3]{\textbf{\color{vertc}On sait que} #1\par\textbf{\color{vertc}Or} #2\par\textbf{\color{vertc}Donc} #3}
+%
+\newcommand{\cc}[2]{\mathcal C(#1\,;#2)}
+
+% \mq{point}{point}{symbole} : code l'égalité de longueurs au milieu d'un segment
+\newcommand{\mq}[3]{\path(#1)--(#2)node[midway,sloped,rougec]{\small$#3$};}
+\definecolor{rougec}{RGB}{200,30,30}
+\newcommand{\pa}{/\!/}
+
+\begin{document}
+
+\begin{center}
+{\color{vertc}\rule{\linewidth}{1.5pt}}\\[6pt]
+{\large Chapitre 6}\\[4pt]
+{\Huge\bfseries\color{vertc} Droites remarquables dans un triangle}\\[6pt]
+{\classe{} \quad Durée : 10 heures}\\[2pt]
+{\color{orangec}\rule{\linewidth}{1.5pt}}
+\end{center}
+
+\textbf{\color{vertc}Prérequis.} Médiatrice et hauteur (5\ieme) ; distance d'un point à une droite, propriété de la bissectrice, tangente à un cercle (chapitre 2) ; droite des milieux (chapitre 4) ; parallélogramme ; triangle isocèle.
+
+\textbf{\color{vertc}Matériel.} Règle graduée, équerre, compas, rapporteur.
+
+\textbf{\color{vertc}Déroulement du chapitre.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{8.8cm}cc@{}}
+\toprule
+\textbf{Partie} & \textbf{Objectifs du programme} & \textbf{Durée}\\
+\midrule
+I. Rappels : médiatrices et hauteurs & prépare 6 à 9 & 1 h 30\\
+II. Bissectrices et cercle inscrit & 1 et 2 & 2 h\\
+III. Médianes et centre de gravité & 3, 4 et 5 & 2 h 30\\
+IV. Alignement, milieu et droites concourantes & 6, 7 et 8 & 2 h\\
+V. Droites remarquables et triangle isocèle & 9 & 1 h\\
+VI. Exercices de synthèse & tous & 1 h\\
+\midrule
+\textbf{Total} & & \textbf{10 h}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%====================================================
+\section{Rappels : médiatrices et hauteurs}
+\begin{definition}[Droites concourantes]
+Trois droites (ou plus) sont \textbf{concourantes} lorsqu'elles passent par un même point.
+\end{definition}
+
+\begin{activite}{retrouver des droites connues}
+\begin{enumerate}
+\item Tracer un triangle $ABC$ dont les trois angles sont aigus. Construire ses trois médiatrices. Que remarque-t-on ? On note $O$ leur point commun. Tracer le cercle de centre $O$ passant par $A$.
+\item Sur un autre triangle $ABC$, construire les trois hauteurs. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+\newpage
+\begin{correction}
+\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\coordinate(A)at(2,4.2);\coordinate(B)at(0,0);\coordinate(C)at(6,0);\coordinate(O)at(3.0000,1.1476);
+\coordinate(I)at($(B)!.5!(C)$);\coordinate(J)at($(A)!.5!(C)$);\coordinate(K)at($(A)!.5!(B)$);
+\draw[vertc](O)circle(3.2120);\draw[thick](A)--(B)--(C)--cycle;
+\foreach\m in{I,J,K}\draw[orangec,thick]($(O)!1.5!(\m)$)--($(O)!-.55!(\m)$);
+\dr{(I)}{0}
+\mq{B}{I}{|}\mq{I}{C}{|}\mq{A}{J}{\|}\mq{J}{C}{\|}\mq{A}{K}{\times}\mq{K}{B}{\times}
+\pg{(A)}{A}{above left}\pg{(B)}{B}{below left}\pg{(C)}{C}{below right}\pg{(O)}{O}{right=4pt}
+\end{tikzpicture}
+
+\small Les médiatrices se coupent en $O$.
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\centering
+\begin{tikzpicture}[scale=.82]
+\coordinate(A)at(2,4.2);\coordinate(B)at(0,0);\coordinate(C)at(6,0);\coordinate(H)at(2.0000,1.9048);
+\coordinate(D)at($(B)!(A)!(C)$);\coordinate(E)at($(A)!(B)!(C)$);\coordinate(F)at($(A)!(C)!(B)$);
+\draw[thick](A)--(B)--(C)--cycle;\draw[orangec,thick](A)--(D)(B)--(E)(C)--(F);
+\dr{(D)}{0}\dr{(E)}{133.6028}\dr{(F)}{-115.4633}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below left}\pg{(C)}{C}{below right}\pg{(H)}{H}{above right=-1pt}
+\end{tikzpicture}
+
+\small Les hauteurs se coupent en $H$.
+\end{minipage}
+
+\textbf{1)} Les trois médiatrices passent par un même point $O$. Le cercle de centre $O$ passant par $A$ passe aussi par $B$ et $C$.
+
+\textbf{2)} Les trois hauteurs passent par un même point $H$.
+\end{correction}
+
+\begin{propriete}[Médiatrices d'un triangle]
+Les trois \textbf{médiatrices} d'un triangle sont concourantes. Leur point commun $O$ est à égale distance des trois sommets : c'est le \textbf{centre du cercle circonscrit} au triangle.
+\end{propriete}
+\begin{propriete}[Hauteurs d'un triangle]
+Une \textbf{hauteur} est une droite qui passe par un sommet et qui est perpendiculaire au côté opposé. Les trois hauteurs d'un triangle sont concourantes. Leur point commun $H$ s'appelle l'\textbf{orthocentre} du triangle.
+\end{propriete}
+\remarque Si le triangle a un angle obtus, les points $O$ et $H$ sont à l'extérieur du triangle. Si le triangle est rectangle, l'orthocentre est le sommet de l'angle droit.
+
+\begin{application}
+$ABC$ est un triangle dont les angles sont aigus. La perpendiculaire à $(AC)$ passant par $B$ et la perpendiculaire à $(AB)$ passant par $C$ se coupent en $H$. Démontrer que $(AH)$ est perpendiculaire à $(BC)$.
+\end{application}
+\begin{correction}
+\raiso{dans le triangle $ABC$, la droite $(BH)$ passe par $B$ et $(BH)\perp(AC)$ : c'est la hauteur issue de $B$. De même, $(CH)$ est la hauteur issue de $C$. Elles se coupent en $H$.}{les trois hauteurs d'un triangle sont concourantes.}{$H$ est l'orthocentre et la troisième hauteur, issue de $A$, passe par $H$ : c'est la droite $(AH)$. Ainsi $(AH)\perp(BC)$.}
+\end{correction}
+
+%====================================================
+\section{Bissectrices et cercle inscrit}
+\begin{activite}{les trois bissectrices}
+\begin{enumerate}
+\item Construire un triangle $ABC$ et les bissectrices de ses trois angles. Que remarque-t-on ?
+\item Soit $I$ leur point commun. Mesurer les distances de $I$ aux trois côtés.
+\item Tracer le cercle de centre $I$ dont le rayon est cette distance. Quelle est sa position par rapport aux côtés ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Les trois bissectrices passent par un même point $I$.
+\item Les trois distances sont égales.
+\item Le cercle est tangent aux trois côtés du triangle.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Bissectrices d'un triangle]
+\begin{minipage}{.56\linewidth}\setlength{\parskip}{6pt}
+Les trois \textbf{bissectrices} des angles d'un triangle sont \textbf{concourantes}.
+
+Leur point commun $I$ est à égale distance des trois côtés. C'est le \textbf{centre du cercle inscrit} dans le triangle : le cercle situé à l'intérieur du triangle et tangent aux trois côtés.
+\end{minipage}\hfill
+\begin{minipage}{.41\linewidth}\centering
+\begin{tikzpicture}[scale=.86]
+\coordinate(A)at(2,4.2);\coordinate(B)at(0,0);\coordinate(C)at(6,0);\coordinate(I)at(2.4259,1.5317);
+\coordinate(H)at($(B)!(I)!(C)$);\coordinate(K)at($(A)!(I)!(C)$);\coordinate(L)at($(A)!(I)!(B)$);
+\draw[vertc,very thick](I)circle(1.5317);\draw[thick](A)--(B)--(C)--cycle;\draw[orangec](A)--(I)--(B)(I)--(C);
+\draw[dashed](I)--(H)(I)--(K)(I)--(L);\dr{(H)}{0}\dr{(K)}{133.6028}\dr{(L)}{-115.4633}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below left}\pg{(C)}{C}{below right}\pg{(I)}{I}{above right}
+\pg{(H)}{H}{below}\pg{(K)}{K}{above right}\pg{(L)}{L}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+\textbf{Démonstration.} Les bissectrices des angles $\widehat{ABC}$ et $\widehat{ACB}$ se coupent en $I$. Soit $H$, $K$ et $L$ les projetés orthogonaux de $I$ sur $(BC)$, $(AC)$ et $(AB)$. $I$ est sur la bissectrice de $\widehat{ABC}$, donc $IL=IH$. $I$ est sur la bissectrice de $\widehat{ACB}$, donc $IH=IK$. Par conséquent $IL=IK$ : le point $I$, intérieur à l'angle $\widehat{BAC}$, est à égale distance de ses côtés. Il appartient donc à la troisième bissectrice.
+
+Le cercle de centre $I$ et de rayon $IH$ passe par $H$, $K$ et $L$. En ces points, les côtés sont perpendiculaires aux rayons : ils sont tangents au cercle.
+
+\begin{methode}{construire le cercle inscrit dans un triangle}
+\begin{enumerate}
+\item On construit les bissectrices de \textbf{deux} angles au compas (ou au rapporteur). Elles se coupent en $I$.
+\item Avec l'équerre, on trace la perpendiculaire à un côté passant par $I$. Elle coupe ce côté en $H$.
+\item On trace le cercle de centre $I$ passant par $H$.
+\end{enumerate}
+\attention Le rayon est la distance de $I$ à un \textbf{côté}, et non la distance de $I$ à un sommet.
+\end{methode}
+
+\begin{application}
+Construire un triangle $ABC$ tel que $AB=6$ cm, $BC=7$ cm et $AC=5$ cm, puis son cercle inscrit. Écrire les étapes de la construction.
+\end{application}
+\begin{correction}
+\begin{minipage}{.55\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} On trace $[BC]$ de longueur 7 cm, puis $A$ à l'intersection des arcs de centre $B$, de rayon 6 cm, et de centre $C$, de rayon 5 cm.
+
+\textbf{2)} On trace les bissectrices des angles $\widehat{ABC}$ et $\widehat{ACB}$. Elles se coupent en $I$.
+
+\textbf{3)} On trace la perpendiculaire à $(BC)$ passant par $I$ : elle coupe $[BC]$ en $H$.
+
+\textbf{4)} On trace le cercle de centre $I$ passant par $H$. Son rayon mesure environ $1,6$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.42\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(B)at(0,0);\coordinate(C)at(7,0);\coordinate(A)at(4.2857,4.1991);\coordinate(I)at(4.0000,1.6330);\coordinate(H)at(4.0000,0);
+\draw[thick](A)--(B)--(C)--cycle;\draw[orangec]($(B)!1.35!(I)$)--(B)($(C)!1.35!(I)$)--(C);
+\draw[dashed](I)--(H);\dr{(H)}{0}\draw[vertc,very thick](I)circle(1.6330);
+\draw(1,0)arc(0:22.2077:1);
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{above=2pt}\pg{(H)}{H}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{application}
+$ABC$ est un triangle tel que $\widehat{BAC}=80^\circ$ et $\widehat{ABC}=60^\circ$. $I$ est le centre de son cercle inscrit.
+\begin{enumerate}
+\item Calculer $\widehat{BAI}$, $\widehat{IBC}$ et $\widehat{ICB}$.
+\item Calculer $\widehat{BIC}$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $I$ est le point commun aux trois bissectrices, donc $\widehat{BAI}=\f{80^\circ}2=40^\circ$ et $\widehat{IBC}=\f{60^\circ}2=30^\circ$.
+
+La somme des angles d'un triangle est $180^\circ$ : $\widehat{ACB}=180^\circ-80^\circ-60^\circ=40^\circ$, donc $\widehat{ICB}=\f{40^\circ}2=20^\circ$.
+\item Dans le triangle $BIC$ :
+\[\begin{aligned}
+\widehat{BIC}&=180^\circ-(30^\circ+20^\circ)\\
+&=130^\circ
+\end{aligned}\]
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Médianes et centre de gravité}
+\begin{definition}
+Une \textbf{médiane} d'un triangle est une droite qui passe par un sommet et par le \textbf{milieu du côté opposé}. On appelle aussi médiane le segment qui joint ces deux points.
+\end{definition}
+
+\begin{activite}{les trois médianes}
+\begin{enumerate}
+\item Tracer un triangle $ABC$ et placer les milieux $I$ de $[BC]$, $J$ de $[AC]$ et $K$ de $[AB]$. Tracer les trois médianes. Que remarque-t-on ?
+\item Soit $G$ leur point commun. Mesurer $AI$ et $AG$, puis calculer $\f{AG}{AI}$. Recommencer avec $[BJ]$ et $[CK]$.
+\end{enumerate}
+\end{activite}
+\begin{correction}
+\begin{enumerate}
+\item Les trois médianes passent par un même point $G$.
+\item On trouve chaque fois un quotient proche de $0,67$, c'est-à-dire de $\f23$.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Médianes d'un triangle]
+\begin{minipage}{.58\linewidth}\setlength{\parskip}{6pt}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+Les trois \textbf{médianes} d'un triangle sont \textbf{concourantes}. Leur point commun $G$ s'appelle le \textbf{centre de gravité} du triangle.
+
+Le centre de gravité est situé sur chaque médiane, aux \textbf{deux tiers} à partir du sommet. Si $I$ est le milieu de $[BC]$ :
+\[AG=\f23AI\qquad GI=\f13AI\qquad AG=2\times GI\]
+\end{minipage}\hfill
+\begin{minipage}{.39\linewidth}\centering
+\begin{tikzpicture}[scale=.84]
+\coordinate(A)at(2,4.2);\coordinate(B)at(0,0);\coordinate(C)at(6,0);
+\coordinate(I)at($(B)!.5!(C)$);\coordinate(J)at($(A)!.5!(C)$);\coordinate(K)at($(A)!.5!(B)$);\coordinate(G)at($(A)!.66667!(I)$);
+\draw[thick](A)--(B)--(C)--cycle;\draw[orangec,thick](A)--(I)(B)--(J)(C)--(K);
+\mq{B}{I}{|}\mq{I}{C}{|}\mq{A}{J}{\|}\mq{J}{C}{\|}\mq{A}{K}{\times}\mq{K}{B}{\times}
+\pg{(A)}{A}{above}\pg{(B)}{B}{below left}\pg{(C)}{C}{below right}\pg{(I)}{I}{below}\pg{(J)}{J}{above right}\pg{(K)}{K}{left=2pt}\pg{(G)}{G}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+\textbf{Démonstration.}\par
+\begin{minipage}{.58\linewidth}\setlength{\parskip}{5pt}
+Les médianes $[BJ]$ et $[CK]$ se coupent en $G$. Soit $D$ le symétrique de $A$ par rapport à $G$ : $G$ est le milieu de $[AD]$.
+
+\textbf{Étape 1.} Dans le triangle $ABD$, $K$ est le milieu de $[AB]$ et $G$ celui de $[AD]$. D'après le théorème 1 de la droite des milieux, $(KG)\pa(BD)$, donc $(GC)\pa(BD)$. De même, dans le triangle $ACD$, $(JG)\pa(CD)$, donc $(GB)\pa(CD)$.
+
+\textbf{Étape 2.} $BDCG$ a ses côtés opposés parallèles : c'est un parallélogramme. Ses diagonales $[BC]$ et $[GD]$ ont le même milieu, le point $I$.
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[scale=.78]
+\coordinate(A)at(2,4.2);\coordinate(B)at(0,0);\coordinate(C)at(6,0);
+\coordinate(I)at($(B)!.5!(C)$);\coordinate(J)at($(A)!.5!(C)$);\coordinate(K)at($(A)!.5!(B)$);\coordinate(G)at($(A)!.66667!(I)$);\coordinate(D)at($(A)!2!(G)$);
+\fill[vertc!12](B)--(D)--(C)--(G)--cycle;
+\draw[thick](A)--(B)--(C)--cycle;\draw[orangec,thick](B)--(J)(C)--(K);\draw[dashed](A)--(D);\draw[vertc,thick](B)--(D)--(C);
+\mq{A}{G}{|}\mq{G}{D}{|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{left}\pg{(C)}{C}{right}\pg{(I)}{I}{below left}\pg{(J)}{J}{above right}\pg{(K)}{K}{left}\pg{(G)}{G}{above right}\pg{(D)}{D}{below}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Conclusion.} $I$ est sur la droite $(GD)$, c'est-à-dire $(AG)$ : la troisième médiane $(AI)$ passe donc par $G$. De plus, $GI=\f{GD}2=\f{AG}2$, donc $AG=2\times GI$ et $AG=\f23AI$.
+
+\begin{application}
+$ABC$ est un triangle de centre de gravité $G$. $I$ est le milieu de $[BC]$ et $J$ est le milieu de $[AC]$.
+\begin{enumerate}
+\item On donne $AI=9$ cm. Calculer $AG$ et $GI$.
+\item On donne $BG=5$ cm. Calculer $GJ$ et $BJ$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+$[AI]$ et $[BJ]$ sont des médianes du triangle $ABC$ et $G$ est son centre de gravité.
+\[\text{1)}\quad\begin{aligned}[t]
+AG&=\f23\times9\\
+&=6\text{ cm}
+\end{aligned}\qquad
+\begin{aligned}[t]
+GI&=9-6\\
+&=3\text{ cm}
+\end{aligned}\qquad\qquad
+\text{2)}\quad\begin{aligned}[t]
+GJ&=\f{BG}2\\
+&=2,5\text{ cm}
+\end{aligned}\qquad
+\begin{aligned}[t]
+BJ&=5+2,5\\
+&=7,5\text{ cm}
+\end{aligned}\]
+\end{correction}
+
+\begin{methode}{placer le centre de gravité quand on connaît une médiane}
+Si $[AI]$ est une médiane, on place $G$ sur $[AI]$ tel que $AG=\f23AI$. Il est inutile de tracer les autres médianes.
+\end{methode}
+\begin{application}
+$[AI]$ est une médiane d'un triangle $ABC$ et $AI=6$ cm.
+\begin{enumerate}
+\item Placer le centre de gravité $G$ du triangle.
+\item Placer un point $B$ tel que $IB=4$ cm et $\widehat{AIB}=70^\circ$, puis construire le point $C$. Justifier.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item $\begin{aligned}[t]
+AG&=\f23\times6\\
+&=4\text{ cm}
+\end{aligned}$
+
+On place donc $G$ sur $[AI]$, à 4 cm de $A$ et à 2 cm de $I$.
+\item $[AI]$ est la médiane issue de $A$, donc $I$ est le milieu de $[BC]$. Le point $C$ est le symétrique de $B$ par rapport à $I$ : on prolonge $[BI]$ et on place $C$ tel que $IC=4$ cm.
+\end{enumerate}
+\end{correction}
+
+\begin{methode}{démontrer qu'un point est le centre de gravité d'un triangle}
+Il suffit de démontrer l'une des deux affirmations suivantes :
+\begin{itemize}[label=--]
+\item le point est à l'intersection de \textbf{deux médianes} du triangle ;
+\item le point est sur \textbf{une médiane}, aux \textbf{deux tiers} à partir du sommet.
+\end{itemize}
+\end{methode}
+\begin{application}
+$ABCD$ est un parallélogramme de centre $O$. $I$ est le milieu de $[BC]$. Les droites $(AI)$ et $(BD)$ se coupent en $G$.
+\begin{enumerate}
+\item Démontrer que $G$ est le centre de gravité du triangle $ABC$.
+\item On donne $BD=12$ cm. Calculer $BG$.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} \raiso{$I$ est le milieu de $[BC]$, donc $(AI)$ est une médiane du triangle $ABC$. $O$ est le centre du parallélogramme, donc $O$ est le milieu de $[AC]$ et $(BO)$ est une autre médiane du triangle $ABC$. Elles se coupent en $G$.}{le point commun à deux médianes d'un triangle est son centre de gravité.}{$G$ est le centre de gravité du triangle $ABC$.}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(0,0);\coordinate(B)at(4.6,0);\coordinate(C)at(6,3.2);\coordinate(D)at(1.4,3.2);
+\coordinate(O)at($(A)!.5!(C)$);\coordinate(I)at($(B)!.5!(C)$);\coordinate(G)at($(A)!.66667!(I)$);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw(A)--(C);\draw[orangec,thick](B)--(D)(A)--(I);
+\mq{B}{I}{|}\mq{I}{C}{|}
+\pg{(A)}{A}{below left}\pg{(B)}{B}{below right}\pg{(C)}{C}{above right}\pg{(D)}{D}{above left}\pg{(O)}{O}{above}\pg{(I)}{I}{right}\pg{(G)}{G}{below=2pt}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{2)} $O$ est le milieu de $[BD]$, donc $BO=6$ cm. $G$ est aux deux tiers de la médiane $[BO]$ à partir de $B$ : $BG=\f23\times6=4$ cm.
+\end{correction}
+
+%====================================================
+\section{Alignement, milieu et droites concourantes}
+\begin{center}\small\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|m{4.6cm}|m{10.6cm}|}\hline
+\textbf{Pour démontrer que\ldots} & \textbf{on peut\ldots}\\\hline
+trois points sont \textbf{alignés} & démontrer qu'un sommet, un point remarquable ($G$, $H$, $I$\ldots) et un troisième point sont sur la même droite remarquable.\\\hline
+un point est un \textbf{milieu} & démontrer qu'une droite issue d'un sommet passe par le centre de gravité : c'est une médiane, elle coupe le côté opposé en son milieu.\\\hline
+trois droites sont \textbf{concourantes} & démontrer que ce sont les trois médianes, ou hauteurs, ou bissectrices, ou médiatrices, d'un même triangle.\\\hline
+\end{tabular}
+\end{center}
+
+\begin{application}[Points alignés]
+$ABC$ est un triangle. $J$ est le milieu de $[AC]$ et $K$ est le milieu de $[AB]$. Les droites $(BJ)$ et $(CK)$ se coupent en $G$. $I$ est le milieu de $[BC]$. Démontrer que les points $A$, $G$ et $I$ sont alignés.
+\end{application}
+\begin{correction}
+\raiso{$(BJ)$ et $(CK)$ sont deux médianes du triangle $ABC$ : leur point commun $G$ est le centre de gravité. De plus, $I$ est le milieu de $[BC]$, donc $(AI)$ est la troisième médiane.}{les trois médianes d'un triangle sont concourantes au centre de gravité.}{$G$ appartient à la droite $(AI)$ : les points $A$, $G$ et $I$ sont alignés.}
+\end{correction}
+
+\begin{application}[Milieu d'un segment]
+On reprend le parallélogramme $ABCD$ de l'exercice d'application 6 : $O$ est son centre, $I$ est le milieu de $[BC]$ et $(AI)$ coupe $(BD)$ en $G$. La droite $(CG)$ coupe $[AB]$ en $K$. Démontrer que $K$ est le milieu de $[AB]$.
+\end{application}
+\begin{correction}
+\raiso{$G$ est le centre de gravité du triangle $ABC$ (exercice d'application 6). La droite $(CG)$ passe par le sommet $C$ et par le centre de gravité.}{la droite qui passe par un sommet et par le centre de gravité est une médiane : elle coupe le côté opposé en son milieu.}{$(CG)$ est la médiane issue de $C$, et $K$ est le milieu de $[AB]$.}
+\end{correction}
+
+\begin{application}[Droites concourantes]
+$ABCD$ est un parallélogramme de centre $O$. $I$ est le milieu de $[AB]$ et $J$ est le milieu de $[AD]$. Démontrer que les droites $(DI)$, $(BJ)$ et $(AC)$ sont concourantes.
+\end{application}
+\begin{correction}
+\begin{minipage}{.6\linewidth}
+\raiso{dans le triangle $ABD$, $I$ est le milieu de $[AB]$, donc $(DI)$ est la médiane issue de $D$. $J$ est le milieu de $[AD]$, donc $(BJ)$ est la médiane issue de $B$. $O$ est le milieu de $[BD]$, donc $(AO)$, c'est-à-dire $(AC)$, est la médiane issue de $A$.}{les trois médianes d'un triangle sont concourantes.}{$(DI)$, $(BJ)$ et $(AC)$ sont concourantes.}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(0,0);\coordinate(B)at(4.6,0);\coordinate(C)at(6,3.2);\coordinate(D)at(1.4,3.2);
+\coordinate(O)at($(A)!.5!(C)$);\coordinate(I)at($(A)!.5!(B)$);\coordinate(J)at($(A)!.5!(D)$);
+\draw[thick](A)--(B)--(C)--(D)--cycle;\draw(B)--(D);\draw[orangec,thick](D)--(I)(B)--(J)(A)--(C);
+\mq{A}{I}{|}\mq{I}{B}{|}\mq{A}{J}{\|}\mq{J}{D}{\|}
+\pg{(A)}{A}{below left}\pg{(B)}{B}{below right}\pg{(C)}{C}{above right}\pg{(D)}{D}{above left}\pg{(O)}{O}{above right}\pg{(I)}{I}{below}\pg{(J)}{J}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%====================================================
+\section{Droites remarquables et triangle isocèle}
+\begin{activite}{une droite qui joue plusieurs rôles}
+\begin{enumerate}
+\item Construire un triangle $ABC$ isocèle en $A$ et tracer la médiane $(AI)$ issue de $A$.
+\item Vérifier avec les instruments que $(AI)$ est aussi une hauteur, une bissectrice et une médiatrice.
+\item Construire un triangle $ABC$ qui n'est pas isocèle. La médiane issue de $A$ est-elle aussi une hauteur ?
+\end{enumerate}
+\end{activite}
+\begin{correction}
+Dans le triangle isocèle en $A$, la droite $(AI)$ est à la fois médiane, hauteur, bissectrice et médiatrice : c'est l'axe de symétrie du triangle. Dans un triangle non isocèle, la médiane et la hauteur issues d'un même sommet sont différentes.
+\end{correction}
+
+\begin{propriete}[Reconnaître un triangle isocèle]
+\begin{minipage}{.63\linewidth}\setlength{\parskip}{5pt}
+Si, dans un triangle, une droite est \textbf{à la fois} deux des quatre droites remarquables relatives à un même côté (médiane, hauteur, bissectrice de l'angle opposé, médiatrice), alors le triangle est \textbf{isocèle}.
+
+Réciproquement, dans un triangle isocèle en $A$, la médiane, la hauteur et la bissectrice issues de $A$ et la médiatrice de $[BC]$ sont \textbf{confondues}.
+\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\coordinate(A)at(1.9,3.7);\coordinate(B)at(0,0);\coordinate(C)at(3.8,0);\coordinate(I)at(1.9,0);
+\draw[thick](A)--(B)--(C)--cycle;\draw[orangec,very thick](1.9,4.1)--(1.9,-.5);\dr{(I)}{0}
+\mq{B}{I}{|}\mq{I}{C}{|}\mq{A}{B}{\|}\mq{A}{C}{\|}
+\pg{(A)}{A}{left=3pt}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(I)}{I}{below right}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+\textbf{Démonstrations.} On étudie les trois cas les plus utiles.
+
+\textbf{Médiane et hauteur.} Si $(AI)$ passe par le milieu $I$ de $[BC]$ et si $(AI)\perp(BC)$, alors $(AI)$ est la médiatrice de $[BC]$. Le point $A$ est sur cette médiatrice, donc $AB=AC$.
+
+\textbf{Hauteur et bissectrice.} Soit $D$ le pied de la hauteur issue de $A$, avec $\widehat{BAD}=\widehat{DAC}=a$. Dans les triangles rectangles $ABD$ et $ACD$, on a $\widehat{ABD}=90^\circ-a$ et $\widehat{ACD}=90^\circ-a$. Le triangle $ABC$ a deux angles égaux : il est isocèle en $A$.
+
+\textbf{Médiane et bissectrice.} Soit $E$ le symétrique de $A$ par rapport au milieu $I$ de $[BC]$. $ABEC$ est un parallélogramme, donc $AB=CE$ et $\widehat{CEA}=\widehat{BAE}$ (angles alternes-internes). Or $\widehat{BAE}=\widehat{EAC}$, donc le triangle $ACE$ a deux angles égaux, en $A$ et en $E$ : il est isocèle en $C$ et $CA=CE$. Donc $AB=AC$.
+
+\begin{application}
+\begin{enumerate}
+\item $ABC$ est un triangle. La hauteur issue de $A$ coupe $[BC]$ en son milieu $I$. On donne $AB=5$ cm. Démontrer que $ABC$ est isocèle et donner $AC$.
+\item $EFG$ est un triangle tel que $\widehat{EFG}=65^\circ$. La bissectrice de l'angle $\widehat{FEG}$ est perpendiculaire à $(FG)$. Démontrer que $EFG$ est isocèle, puis calculer ses angles.
+\end{enumerate}
+\end{application}
+\begin{correction}
+\begin{enumerate}
+\item \raiso{la droite $(AI)$ est la hauteur issue de $A$, et elle passe par le milieu $I$ de $[BC]$ : c'est aussi la médiane issue de $A$.}{si, dans un triangle, une droite est à la fois hauteur et médiane issues d'un même sommet, alors le triangle est isocèle en ce sommet.}{$ABC$ est isocèle en $A$, et $AC=AB=5$ cm.}
+\item La bissectrice de $\widehat{FEG}$ passe par $E$ et elle est perpendiculaire à $(FG)$ : c'est aussi la hauteur issue de $E$. Donc $EFG$ est isocèle en $E$.
+
+Les angles à la base sont égaux : $\widehat{EGF}=\widehat{EFG}=65^\circ$. Et :
+\[\begin{aligned}
+\widehat{FEG}&=180^\circ-2\times65^\circ\\
+&=50^\circ
+\end{aligned}\]
+\end{enumerate}
+\end{correction}
+
+%====================================================
+\section{Exercices de synthèse}
+\begin{exercice}{Exercice 1 : vrai ou faux ? Justifier.}
+\begin{enumerate}
+\item Le centre du cercle inscrit dans un triangle est le point commun aux trois médiatrices.
+\item Si $G$ est le centre de gravité de $ABC$ et $I$ le milieu de $[BC]$, alors $AG=2\times GI$.
+\item Pour placer le centre de gravité, il faut tracer les trois médianes.
+\item L'orthocentre est le point commun aux trois hauteurs.
+\item Si la médiane issue de $A$ est aussi la bissectrice de $\widehat{BAC}$, alors $AB=AC$.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Faux} : c'est le point commun aux trois bissectrices. Les médiatrices donnent le centre du cercle circonscrit.
+\item \textbf{Vrai} : $G$ est aux deux tiers de $[AI]$ à partir de $A$.
+\item \textbf{Faux} : deux médianes suffisent, ou même une seule si l'on mesure les deux tiers.
+\item \textbf{Vrai} : c'est la définition de l'orthocentre.
+\item \textbf{Vrai} : le triangle est isocèle en $A$.
+\end{enumerate}
+\end{correction}
+
+\begin{exercice}{Exercice 2 : centre de gravité et parallélogramme}
+$ABC$ est un triangle de centre de gravité $G$ et $I$ est le milieu de $[BC]$. $E$ est le symétrique de $G$ par rapport à $I$.
+\begin{enumerate}
+\item Démontrer que $BGCE$ est un parallélogramme.
+\item Démontrer que $G$ est le milieu de $[AE]$.
+\item La droite $(CG)$ coupe $[AB]$ en $K$. Démontrer que $K$ est le milieu de $[AB]$. On donne $BE=6$ cm ; calculer $GK$.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.6\linewidth}\setlength{\parskip}{5pt}
+\textbf{1)} $I$ est le milieu de $[BC]$ et de $[GE]$. Les diagonales de $BGCE$ ont le même milieu, donc $BGCE$ est un parallélogramme.
+
+\textbf{2)} $E$ est le symétrique de $G$ par rapport à $I$, donc $GE=2\times GI$. $G$ est le centre de gravité, donc $AG=2\times GI$. Ainsi $AG=GE$. Comme $A$, $G$ et $E$ sont alignés sur $(AI)$, avec $G$ entre $A$ et $E$, $G$ est le milieu de $[AE]$.
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}\centering
+\begin{tikzpicture}[scale=.74]
+\coordinate(A)at(2,4.2);\coordinate(B)at(0,0);\coordinate(C)at(6,0);\coordinate(I)at(3,0);\coordinate(G)at($(A)!.66667!(I)$);\coordinate(E)at($(G)!2!(I)$);\coordinate(K)at($(A)!.5!(B)$);
+\fill[vertc!12](B)--(G)--(C)--(E)--cycle;
+\draw[thick](A)--(B)--(C)--cycle;\draw[orangec,thick](A)--(E)(C)--(K);\draw[vertc,thick](B)--(G)(B)--(E)--(C);
+\mq{B}{I}{|}\mq{I}{C}{|}\mq{G}{I}{\|}\mq{I}{E}{\|}
+\pg{(A)}{A}{above}\pg{(B)}{B}{left}\pg{(C)}{C}{right}\pg{(I)}{I}{below right}\pg{(G)}{G}{above right}\pg{(E)}{E}{below}\pg{(K)}{K}{left}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{3)} $(CG)$ passe par le sommet $C$ et par le centre de gravité : c'est la médiane issue de $C$, donc $K$ est le milieu de $[AB]$.
+
+Dans le triangle $ABE$, $K$ est le milieu de $[AB]$ et $G$ est le milieu de $[AE]$. D'après la droite des milieux, $GK=\f{BE}2=3$ cm.
+\end{correction}
+
+\begin{exercice}{Exercice 3 : situation d'intégration}
+Trois villages $A$, $B$ et $C$ sont reliés par trois routes rectilignes : $AB=7$ km, $BC=8$ km et $AC=6$ km. On représente 1 km par 1 cm.
+\begin{enumerate}
+\item Construire le triangle $ABC$.
+\item On veut construire un collège situé à égale distance des trois \textbf{villages}. Où faut-il le placer ? Construire ce point $O$.
+\item On veut installer un poste de secours situé à égale distance des trois \textbf{routes}. Où faut-il le placer ? Construire ce point $I$.
+\item Un relais est installé au centre de gravité $G$ du triangle. Le milieu $M$ de $[BC]$ est à environ $5,1$ km de $A$. À quelle distance de $A$ se trouve le relais ? Donner une approximation au dixième.
+\end{enumerate}
+\end{exercice}
+\begin{correction}
+\begin{minipage}{.45\linewidth}\setlength{\parskip}{6pt}\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\textbf{2)} Le point à égale distance des trois sommets est le centre du cercle circonscrit. $O$ est le point commun aux \textbf{médiatrices} du triangle (en vert).
+
+\textbf{3)} Le point à égale distance des trois côtés est le centre du cercle inscrit. $I$ est le point commun aux \textbf{bissectrices} du triangle (en orange).
+
+\textbf{4)} $[AM]$ est la médiane issue de $A$, donc $AG=\f23\times AM$, soit $AG=\f23\times5,1=3,4$. Le relais se trouve à environ $3,4$ km de $A$.
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\begin{tikzpicture}[scale=1]
+\coordinate(B)at(0,0);\coordinate(C)at(8,0);\coordinate(A)at(4.8125,5.0833);\coordinate(O)at(4,1.0328);\coordinate(I)at(4.5000,1.9365);\coordinate(M)at(4,0);\coordinate(G)at($(A)!.66667!(M)$);
+\draw[thick](A)--(B)--(C)--cycle;
+\draw[vertc,thick]($(O)!-.5!(M)$)--(4,-.5)($(O)!-.4!($(A)!.5!(B)$)$)--($(O)!1.25!($(A)!.5!(B)$)$);
+\draw[orangec](B)--($(B)!1.3!(I)$)(C)--($(C)!1.3!(I)$);\draw[dashed](A)--(M);
+\pg{(A)}{A}{above}\pg{(B)}{B}{below}\pg{(C)}{C}{below}\pg{(O)}{O}{below right}\pg{(I)}{I}{above left=1pt}\pg{(M)}{M}{below right}\pg{(G)}{G}{right=3pt}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\begin{definition}[À retenir]
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|m{5.4cm}|m{6.6cm}|}\hline
+\textbf{Droites} & \textbf{Point commun} & \textbf{Propriété}\\\hline
+Médiatrices & $O$, centre du cercle circonscrit & à égale distance des trois sommets\\\hline
+Hauteurs & $H$, orthocentre & $(AH)\perp(BC)$, $(BH)\perp(AC)$, $(CH)\perp(AB)$\\\hline
+Bissectrices & $I$, centre du cercle inscrit & à égale distance des trois côtés\\\hline
+Médianes & $G$, centre de gravité & aux deux tiers de chaque médiane à partir du sommet\\\hline
+\end{tabular}
+\end{center}
+\textbf{Triangle isocèle en $A$ :} la médiane, la hauteur et la bissectrice issues de $A$ et la médiatrice de $[BC]$ sont confondues. Si deux d'entre elles sont confondues, le triangle est isocèle.
+\end{definition}
+\end{document}
