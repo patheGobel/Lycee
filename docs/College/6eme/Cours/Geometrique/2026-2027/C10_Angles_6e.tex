@@ -1,0 +1,654 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C10 : Angles}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\DeclareUnicodeCharacter{00B0}{\ifmmode{}^\circ\else\textdegree\fi}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+% \ad{x}{y}{rotation} : codage d'un angle droit
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+% \eq{x}{y}{rotation} : équerre (angle droit au point donné) ; \rg{x}{y}{rotation}{longueur} : règle
+\newcommand{\eq}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=yellow!45,fill opacity=.55] (0,0)--(2,0)--(0,1.5)--cycle;\draw[fill=white] (.35,.3)--(1.05,.3)--(.35,.82)--cycle;\end{scope}}
+\newcommand{\rg}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=gray!25,fill opacity=.7] (0,0) rectangle (#4,.4);\foreach \i in {1,...,8} {\draw (\i*#4/9,.4)--(\i*#4/9,.28);}\end{scope}}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}}}
+\newcommand{\pp}{\mathrel{/\!/}}
+
+
+\newcommand{\an}[1]{\widehat{#1}}
+\newcommand{\gr}{\text{ gr}}
+% \ray{angle}{longueur}{nom} : côté d'angle issu de l'origine
+\newcommand{\ray}[3]{\draw[dr] (0,0)--(#1:#2);\node at (#1:#2+.3){$#3$};}
+\newcommand{\arcb}[4]{\draw[#4,thick] (#1:#3) arc(#1:#2:#3);}
+% \rapp{rayon} : rapporteur centré à l'origine (degrés)
+\newcommand{\rapp}[1]{\draw[fill=yellow!25,fill opacity=.5] (0:#1) arc(0:180:#1)--cycle;\draw (0:#1) arc(0:180:#1)--cycle;
+\foreach \a in {0,5,...,180} {\draw (\a:#1)--(\a:#1-.1);}
+\foreach \a in {0,10,...,180} {\draw (\a:#1)--(\a:#1-.18);\node[font=\tiny,rotate=\a-90] at (\a:#1-.32){\a};}\fill (0,0) circle(1.2pt);}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités géométriques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 9 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C10 : ANGLES}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}[itemsep=0pt]
+\item restituer et utiliser le vocabulaire : angle, sommet, côtés, angles adjacents ;
+\item restituer et utiliser le vocabulaire : angle droit, aigu, obtus, plat, degré, grade, et les notations $\an{ABC}$ ; $\an{B}$ ; ° ; gr ;
+\item utiliser le rapporteur pour mesurer un angle en degrés, en grades ; restituer la formule de correspondance entre degrés et grades ;
+\item tracer un angle aigu, droit, obtus, plat, des angles adjacents ; construire un angle de mesure donnée ;
+\item reproduire un angle avec le rapporteur, puis avec le compas ;
+\item calculer la mesure d'un angle complémentaire ou supplémentaire d'un angle donné ;
+\item construire la bissectrice d'un angle avec le rapporteur, puis avec le compas.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} demi-droite (C2) ; arc de cercle (C4) ; perpendiculaires (C6). \quad \textbf{Matériel :} règle, équerre, compas, rapporteur.
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11.4cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Vocabulaire et notations ; angles adjacents&1 h 30\\\hline
+2&Mesurer un angle : degrés, grades ; nature d'un angle&2 h\\\hline
+3&Construire et reproduire un angle&1 h 30\\\hline
+4&Angles complémentaires, angles supplémentaires&1 h 30\\\hline
+5&Bissectrice d'un angle&1 h 30\\\hline
+6&Exercices d'entraînement&1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{8cm}
+\section{Vocabulaire des angles}
+
+\begin{activite}{deux demi-droites}
+\begin{enumerate}
+\item Marque un point $O$. Trace deux demi-droites $[Ox)$ et $[Oy)$ qui ne forment pas une droite.
+\item Colorie la partie de la feuille comprise entre les deux demi-droites, du côté le plus étroit.
+\item Si on prolonge les demi-droites, l'ouverture entre elles change-t-elle ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{.6\linewidth}
+\textbf{1. et 2.} On obtient une figure comme celle-ci. La partie coloriée est un \textbf{angle}.
+
+\textbf{3.} Non : l'ouverture reste la même. Un angle ne dépend pas de la longueur tracée pour ses côtés.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\fill[vert!18] (0,0)--(8:2.4) arc(8:52:2.4)--cycle;\ray{8}{2.6}{x}\ray{52}{2.6}{y}\px{0}{0}{O}{left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\needspace{5.5cm}
+\begin{definition}[Angle, sommet, côtés]
+\begin{minipage}{.6\linewidth}
+Un \textbf{angle} est formé par deux demi-droites de \textbf{même origine}.
+\begin{itemize}
+\item L'origine commune $O$ est le \textbf{sommet} de l'angle.
+\item Les demi-droites $[OA)$ et $[OB)$ sont les \textbf{côtés} de l'angle.
+\end{itemize}
+On note cet angle $\boxed{\an{AOB}}$ ou $\an{BOA}$ : la lettre du \textbf{sommet} est toujours \textbf{au milieu}.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\fill[vert!18] (0,0)--(5:.9) arc(5:50:.9)--cycle;\arcb{5}{50}{.9}{vert}
+\draw[dr] (0,0)--(5:2.9) (0,0)--(50:2.9);\px{0}{0}{O}{left}\px{2.19}{.192}{A}{below}\px{1.35}{1.61}{B}{above left}
+\node[vert] at (27:1.6){$\an{AOB}$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{remarque}[Notation avec une seule lettre]
+Quand il y a \textbf{un seul} angle de sommet $B$ sur la figure, on peut le noter $\an{B}$ au lieu de $\an{ABC}$. Dans un triangle $ABC$, les trois angles sont $\an{A}$, $\an{B}$ et $\an{C}$.
+\end{remarque}
+
+\needspace{7.5cm}
+\begin{definition}[Angles adjacents]
+Deux angles sont \textbf{adjacents} quand :
+\begin{itemize}
+\item ils ont le \textbf{même sommet} ;
+\item ils ont \textbf{un côté commun} ;
+\item ils sont situés \textbf{de part et d'autre} de ce côté commun.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\begin{scope}\arcb{0}{40}{.9}{vert}\arcb{40}{105}{.7}{orangec}\ray{0}{2.3}{x}\ray{40}{2.3}{y}\ray{105}{2.1}{z}\node[below] at (0,0){$O$};\node at (.7,-1){$\an{xOy}$ et $\an{yOz}$ : \textbf{oui}};\end{scope}
+\begin{scope}[xshift=6cm]\arcb{0}{35}{.9}{vert}\arcb{0}{80}{.65}{orangec}\ray{0}{2.3}{x}\ray{35}{2.3}{y}\ray{80}{2.1}{z}\node[below] at (0,0){$O$};\node at (.9,-1){$\an{xOy}$ et $\an{xOz}$ : \textbf{non}};\end{scope}
+\begin{scope}[xshift=12cm]\draw[dr] (0,0)--(2.4,0) (0,0)--(50:1.9) (1.2,0)--++(70:1.7);\draw[vert,thick] (.5,0) arc(0:50:.5);\draw[orangec,thick] (1.7,0) arc(0:70:.5);\node at (1,-1){pas le même sommet : \textbf{non}};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{definition}
+
+\needspace{6cm}
+\begin{application}
+\begin{minipage}{.6\linewidth}
+\begin{enumerate}
+\item Nomme les trois angles de sommet $O$ de la figure.
+\item Donne le sommet et les côtés de l'angle $\an{COB}$.
+\item Nomme deux angles adjacents. Quel est leur côté commun ?
+\item Les angles $\an{AOB}$ et $\an{AOC}$ sont-ils adjacents ? Justifie.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\ray{0}{2.6}{A}\ray{40}{2.6}{B}\ray{110}{2.3}{C}\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $\rep{\an{AOB}}$, $\rep{\an{BOC}}$ et $\rep{\an{AOC}}$.
+\item Le sommet est $O$ ; les côtés sont $[OC)$ et $[OB)$.
+\item $\an{AOB}$ et $\an{BOC}$ sont adjacents. Leur côté commun est $[OB)$.
+\item Non : ils ont le même sommet et le côté commun $[OA)$, mais ils sont du même côté de $[OA)$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Mesurer un angle}
+
+\begin{activite}{comparer avec l'équerre}
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\begin{scope}\ray{0}{2}{}\ray{45}{2}{}\node at (.9,-.7){angle 1};\end{scope}
+\begin{scope}[xshift=4.6cm]\ray{10}{2}{}\ray{100}{1.8}{}\node at (.8,-.7){angle 2};\end{scope}
+\begin{scope}[xshift=9.6cm]\ray{0}{2}{}\ray{130}{1.9}{}\node at (.4,-.7){angle 3};\end{scope}
+\begin{scope}[xshift=14.6cm]\ray{0}{1.6}{}\ray{180}{1.6}{}\fill (0,0) circle(1.8pt);\node at (0,-.7){angle 4};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Avec l'angle droit de ton équerre, dis si chaque angle est plus petit que l'angle droit, égal à l'angle droit ou plus grand.
+\item Que forment les deux côtés de l'angle 4 ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item L'angle 1 est plus petit que l'angle droit. L'angle 2 est égal à l'angle droit. Les angles 3 et 4 sont plus grands.
+\item Ils forment une droite : ce sont deux demi-droites opposées.
+\end{enumerate}
+\end{correction}
+
+\needspace{4cm}
+\begin{definition}[Le degré et le grade]
+On mesure un angle avec un \textbf{rapporteur}. Il existe deux unités :
+\begin{itemize}
+\item le \textbf{degré}, noté ° : l'angle plat mesure 180° ;
+\item le \textbf{grade}, noté gr : l'angle plat mesure 200 gr.
+\end{itemize}
+\end{definition}
+
+\needspace{8.5cm}
+\begin{retenir}[Nature d'un angle]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|C{2.4cm}|C{3.3cm}|C{4.2cm}|C{4.2cm}|}
+\hline\rowcolor{vert!20}\textbf{Nom}&\textbf{Figure}&\textbf{En degrés}&\textbf{En grades}\\\hline
+angle \textbf{aigu}&\rule{0pt}{1.3cm}\begin{tikzpicture}[scale=.6]\draw[dr] (0,0)--(0:2) (0,0)--(40:2);\arcb{0}{40}{.7}{vert}\end{tikzpicture}&entre 0° et 90°&entre 0 gr et 100 gr\\\hline
+angle \textbf{droit}&\rule{0pt}{1.4cm}\begin{tikzpicture}[scale=.6]\draw[dr] (0,0)--(0:2) (0,0)--(90:1.8);\draw[rouge,thick] (.35,0)--(.35,.35)--(0,.35);\end{tikzpicture}&90°&100 gr\\\hline
+angle \textbf{obtus}&\rule{0pt}{1.3cm}\begin{tikzpicture}[scale=.6]\draw[dr] (0,0)--(0:2) (0,0)--(130:1.9);\arcb{0}{130}{.6}{vert}\end{tikzpicture}&entre 90° et 180°&entre 100 gr et 200 gr\\\hline
+angle \textbf{plat}&\rule{0pt}{.8cm}\begin{tikzpicture}[scale=.6]\draw[dr] (-1.8,0)--(1.8,0);\arcb{0}{180}{.6}{vert}\fill (0,0) circle(2.5pt);\end{tikzpicture}&180°&200 gr\\\hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+\needspace{8cm}
+\begin{retenir}[Méthode : mesurer un angle avec le rapporteur]
+\begin{minipage}{.5\linewidth}
+\begin{enumerate}
+\item On place le \textbf{centre} du rapporteur sur le sommet de l'angle.
+\item On aligne le \textbf{zéro} sur un côté de l'angle.
+\item On lit la graduation où passe l'autre côté, en partant de ce zéro.
+\end{enumerate}
+Sur la figure, $\an{xOy}=50°$.
+
+Avec un rapporteur gradué en grades, on fait de même et on lit la mesure en grades.
+\end{minipage}\hfill
+\begin{minipage}{.47\linewidth}\centering
+\begin{tikzpicture}
+\rapp{2.4}\draw[very thick,orangec] (0,0)--(0:3.1) node[right]{$x$} (0,0)--(50:3.1) node[above right]{$y$};\arcb{0}{50}{.7}{vert}\node[below] at (0,0){$O$};\node[vert] at (25:1.1){\small 50°};
+\end{tikzpicture}
+\end{minipage}
+\end{retenir}
+
+\begin{remarque}[Attention]
+Beaucoup de rapporteurs ont deux graduations. On choisit celle qui commence par 0 sur le côté de l'angle. On vérifie avec la nature de l'angle : un angle aigu mesure moins de 90°.
+\end{remarque}
+
+\needspace{5.5cm}
+\begin{retenir}[Correspondance entre degrés et grades]
+180° correspondent à 200 gr. En divisant par 20, on obtient que 9° correspondent à 10 gr.
+
+Si un angle mesure $d$ degrés et $g$ grades, alors :
+\[\boxed{g=d\times10\div9}\qquad\text{et}\qquad\boxed{d=g\times9\div10}\]
+\end{retenir}
+
+\needspace{3cm}
+\begin{exemple}
+45° en grades : $45\times10\div9=450\div9=50$, donc 45° correspondent à 50 gr.
+
+60 gr en degrés : $60\times9\div10=540\div10=54$, donc 60 gr correspondent à 54°.
+\end{exemple}
+
+\needspace{6.5cm}
+\begin{application}
+\begin{enumerate}
+\item Mesure en degrés ces deux angles et donne leur nature :
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}\ray{10}{3.2}{A}\ray{46}{3.2}{B}\node[below left] at (0,0){$E$};\end{scope}
+\begin{scope}[xshift=8.5cm]\ray{-5}{3.2}{C}\ray{112}{2.6}{D}\node[below left] at (0,0){$F$};\end{scope}
+\end{tikzpicture}
+\end{center}
+\item Calcule la mesure de chacun de ces angles en grades.
+\item Convertis 72° en grades et 150 gr en degrés.
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $\an{AEB}=\rep{36°}$ : c'est un angle \textbf{aigu}. \quad $\an{CFD}=\rep{117°}$ : c'est un angle \textbf{obtus}.
+\item $36\times10\div9=40$, donc $\an{AEB}=\rep{40\gr}$. \quad $117\times10\div9=130$, donc $\an{CFD}=\rep{130\gr}$.
+\item $72\times10\div9=80$ : \textbf{80 gr}. \quad $150\times9\div10=135$ : \textbf{135°}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Construire et reproduire un angle}
+
+\begin{activite}{à toi de choisir}
+\begin{enumerate}
+\item Avec la règle et l'équerre seulement, trace un angle aigu, un angle droit, un angle obtus et un angle plat.
+\item Avec le rapporteur, trace un angle $\an{xOy}$ de 50°. Explique comment tu fais.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Avec l'équerre, on trace l'angle droit. Pour l'angle aigu, on ouvre moins ; pour l'angle obtus, on ouvre plus. Pour l'angle plat, on trace deux demi-droites opposées.
+\item On suit la méthode ci-dessous.
+\end{enumerate}
+\end{correction}
+
+\needspace{8cm}
+\begin{retenir}[Méthode : construire un angle de 50° avec le rapporteur]
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}\draw[dr] (0,0)--(2.9,0) node[below]{$x$};\px{0}{0}{O}{below}\node at (.5,-1.2){étape 1};\end{scope}
+\begin{scope}[xshift=6.2cm]\rapp{2.2}\draw[dr] (0,0)--(2.9,0) node[below]{$x$};\node[below] at (0,0){$O$};\px{1.543}{1.839}{M}{above right}\node at (.5,-1.2){étape 2};\end{scope}
+\begin{scope}[xshift=12.2cm]\draw[dr] (0,0)--(2.9,0) node[below]{$x$};\draw[res] (0,0)--(50:3) node[right]{$y$};\arcb{0}{50}{.7}{vert}\node[vert] at (25:1.2){50°};\px{0}{0}{O}{below}\px{1.543}{1.839}{M}{left}\node at (.8,-1.2){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace une demi-droite $[Ox)$.
+\item On place le centre du rapporteur en $O$ et le zéro sur $[Ox)$. On marque un point $M$ en face de 50.
+\item On enlève le rapporteur et on trace la demi-droite $[OM)$.
+\end{enumerate}
+\end{retenir}
+
+\begin{retenir}[Reproduire un angle avec le rapporteur]
+On \textbf{mesure} l'angle donné, puis on \textbf{construit} un angle de même mesure.
+\end{retenir}
+
+\needspace{9cm}
+\begin{retenir}[Reproduire un angle avec la règle et le compas]
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\begin{scope}\draw[dr] (0,0)--(2.7,0) node[below]{$x$} (0,0)--(50:2.7) node[right]{$y$};\draw[arc] (-12:1.7) arc(-12:62:1.7);\px{0}{0}{O}{below}\px{1.7}{0}{A}{below right}\px{1.093}{1.302}{B}{above left}\node at (1,-1.2){étape 1 (angle donné)};\end{scope}
+\begin{scope}[xshift=6.3cm]\draw[dr] (0,0)--(2.7,0) node[below]{$x'$};\draw[arc] (-12:1.7) arc(-12:75:1.7);\px{0}{0}{O'}{below}\px{1.7}{0}{A'}{below right}\node at (1,-1.2){étape 2};\end{scope}
+\begin{scope}[xshift=12.3cm]\draw[dr] (0,0)--(2.7,0) node[below]{$x'$};\draw[arc] (-12:1.7) arc(-12:75:1.7);\draw[arc,orangec] (1.7,0)+(98:1.437) arc(98:132:1.437);\draw[res] (0,0)--(50:2.7) node[right]{$y'$};\px{0}{0}{O'}{below}\px{1.7}{0}{A'}{below right}\px{1.093}{1.302}{B'}{above left}\node at (1,-1.2){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace un arc de centre $O$ qui coupe les côtés de l'angle en $A$ et $B$.
+\item On trace une demi-droite $[O'x')$. Avec le \textbf{même écartement}, on trace un arc de centre $O'$ : il coupe $[O'x')$ en $A'$.
+\item On prend l'écartement $AB$ et on trace un arc de centre $A'$. Il coupe le premier arc en $B'$. On trace $[O'B')$ : l'angle $\an{A'O'B'}$ a la même mesure que $\an{AOB}$.
+\end{enumerate}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Construis un angle $\an{ABC}$ de 40°, un angle $\an{DEF}$ de 125° et un angle $\an{G}$ de 90°. Donne la nature de chacun.
+\item Construis deux angles adjacents $\an{xOy}$ et $\an{yOz}$ tels que $\an{xOy}=40°$ et $\an{yOz}=70°$. Combien mesure $\an{xOz}$ ?
+\item Reproduis l'angle $\an{ABC}$ de la question 1 avec la règle et le compas. Vérifie avec le rapporteur.
+\end{enumerate}
+\end{application}
+
+\needspace{5.5cm}
+\begin{correction}
+\begin{minipage}{.6\linewidth}
+\begin{enumerate}
+\item $\an{ABC}$ est \textbf{aigu} ($40<90$) ; $\an{DEF}$ est \textbf{obtus} ($90<125<180$) ; $\an{G}$ est \textbf{droit}.
+\item Voir la figure ci-contre. $40+70=110$, donc $\an{xOz}=\rep{110°}$.
+\item On suit la méthode au compas. En mesurant, on doit retrouver 40°.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\arcb{0}{40}{.8}{vert}\arcb{40}{110}{.65}{orangec}\ray{0}{2.3}{x}\ray{40}{2.3}{y}\ray{110}{2.1}{z}\node[below] at (0,0){$O$};\node[vert,font=\small] at (20:1.25){40°};\node[orangec,font=\small] at (75:1.05){70°};
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Angles complémentaires, angles supplémentaires}
+
+\begin{activite}{partager un angle droit, un angle plat}
+\begin{center}
+\begin{tikzpicture}
+\begin{scope}\ad{0}{0}{0}\ray{0}{2.6}{A}\ray{35}{2.6}{M}\ray{90}{2.2}{B}\arcb{0}{35}{.9}{vert}\node[vert,font=\small] at (17:1.35){35°};\arcb{35}{90}{.7}{orangec}\node[orangec] at (62:1.05){?};\node[below left] at (0,0){$O$};\end{scope}
+\begin{scope}[xshift=8.5cm]\ray{0}{2.6}{C}\ray{130}{2.2}{N}\ray{180}{2.2}{D}\arcb{0}{130}{.7}{vert}\node[vert,font=\small] at (65:1.05){130°};\arcb{130}{180}{.9}{orangec}\node[orangec] at (155:1.2){?};\node[below] at (0,0){$I$};\end{scope}
+\end{tikzpicture}
+\end{center}
+L'angle $\an{AOB}$ est droit et l'angle $\an{CID}$ est plat.
+\begin{enumerate}
+\item Sans rapporteur, calcule la mesure de $\an{MOB}$.
+\item Sans rapporteur, calcule la mesure de $\an{NID}$.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item L'angle droit mesure 90°. \ $90-35=55$, donc $\an{MOB}=\rep{55°}$.
+\item L'angle plat mesure 180°. \ $180-130=50$, donc $\an{NID}=\rep{50°}$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Angles complémentaires, angles supplémentaires]
+\begin{itemize}
+\item Deux angles sont \textbf{complémentaires} quand la somme de leurs mesures est \textbf{90°} (100 gr).
+\item Deux angles sont \textbf{supplémentaires} quand la somme de leurs mesures est \textbf{180°} (200 gr).
+\end{itemize}
+\end{definition}
+
+\needspace{5cm}
+\begin{retenir}[Calculer]
+Si un angle mesure $a$ degrés :
+\begin{itemize}[itemsep=5pt]
+\item son \textbf{complémentaire} mesure $\boxed{90-a}$ degrés (si $a\leq90$) ;
+\item son \textbf{supplémentaire} mesure $\boxed{180-a}$ degrés.
+\end{itemize}
+En grades, on remplace 90 par 100 et 180 par 200.
+\end{retenir}
+
+\begin{remarque}
+Deux angles complémentaires ou supplémentaires ne sont pas toujours adjacents : seules leurs \textbf{mesures} comptent.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Calcule la mesure du complémentaire d'un angle de : \quad a) 28° ; \quad b) 64,5° ; \quad c) 40 gr.
+\item Calcule la mesure du supplémentaire d'un angle de : \quad a) 110° ; \quad b) 37° ; \quad c) 40 gr.
+\item Les angles de 48° et 42° sont-ils complémentaires ? Les angles de 95° et 75° sont-ils supplémentaires ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item a) $90-28=62$ : \textbf{62°} ; \quad b) $90-64,5=25,5$ : \textbf{25,5°} ; \quad c) $100-40=60$ : \textbf{60 gr}.
+\item a) $180-110=70$ : \textbf{70°} ; \quad b) $180-37=143$ : \textbf{143°} ; \quad c) $200-40=160$ : \textbf{160 gr}.
+\item $48+42=90$ : \textbf{oui}, ils sont complémentaires. \quad $95+75=170$ et $170\neq180$ : \textbf{non}, ils ne sont pas supplémentaires.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{8cm}
+\section{Bissectrice d'un angle}
+
+\begin{activite}{plier un angle}
+\begin{enumerate}
+\item Sur du papier, trace un angle $\an{AOB}$ de 70° et découpe-le.
+\item Plie-le pour superposer les côtés $[OA)$ et $[OB)$, puis déplie. Trace la demi-droite $[Oz)$ du pli.
+\item Mesure les angles $\an{AOz}$ et $\an{zOB}$. Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+On trouve $\an{AOz}=\an{zOB}=35°$. Le pli partage l'angle en deux angles de même mesure : $70\div2=35$.
+\end{correction}
+
+\needspace{5.5cm}
+\begin{definition}[Bissectrice d'un angle]
+\begin{minipage}{.6\linewidth}
+La \textbf{bissectrice} d'un angle est la demi-droite qui a pour origine le sommet de l'angle et qui le partage en deux angles adjacents \textbf{de même mesure}.
+
+Si $[Oz)$ est la bissectrice de $\an{AOB}$, alors :
+\[\boxed{\an{AOz}=\an{zOB}=\an{AOB}\div2}\]
+On code les deux angles avec le même signe.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\ray{0}{2.6}{A}\ray{70}{2.6}{B}\draw[res] (0,0)--(35:2.8);\node[orangec] at (35:3.05){$z$};
+\arcb{0}{35}{.8}{bleu}\arcb{35}{70}{.8}{bleu}\foreach \a in {17.5,52.5} {\draw[bleu,thick] (\a:.7)--(\a:.9);}\node[below left] at (0,0){$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\needspace{4.5cm}
+\begin{retenir}[Méthode 1 : avec la règle et le rapporteur]
+\begin{enumerate}
+\item On mesure l'angle $\an{AOB}$.
+\item On divise la mesure par 2.
+\item On construit la demi-droite $[Oz)$, à l'intérieur de l'angle, qui forme avec $[OA)$ un angle de cette mesure.
+\end{enumerate}
+\end{retenir}
+
+\needspace{8.5cm}
+\begin{retenir}[Méthode 2 : avec la règle et le compas]
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\begin{scope}\draw[dr] (0,0)--(2.8,0) node[below]{$x$} (0,0)--(70:2.8) node[right]{$y$};\draw[arc] (-12:1.6) arc(-12:82:1.6);\px{0}{0}{O}{below}\px{1.6}{0}{A}{below right}\px{.547}{1.504}{B}{above left}\node at (1,-1.2){étape 1};\end{scope}
+\begin{scope}[xshift=6.2cm]\draw[dr] (0,0)--(2.8,0) node[below]{$x$} (0,0)--(70:2.8) node[right]{$y$};\draw[arc] (1.6,0)+(60:1.4) arc(60:92:1.4);\draw[arc,orangec] (.547,1.504)+(-22:1.4) arc(-22:10:1.4);\px{0}{0}{O}{below}\px{1.6}{0}{A}{below}\px{.547}{1.504}{B}{left}\px{1.940}{1.358}{K}{right=3pt}\node at (1,-1.2){étape 2};\end{scope}
+\begin{scope}[xshift=12.2cm]\draw[dr] (0,0)--(2.8,0) node[below]{$x$} (0,0)--(70:2.8) node[right]{$y$};\draw[res] (0,0)--(35:3.2) node[right]{$z$};\arcb{0}{35}{.8}{bleu}\arcb{35}{70}{.8}{bleu}\foreach \a in {17.5,52.5} {\draw[bleu,thick] (\a:.7)--(\a:.9);}\px{0}{0}{O}{below}\px{1.940}{1.358}{K}{above left}\node at (1,-1.2){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On trace un arc de centre $O$ qui coupe les côtés de l'angle en $A$ et $B$.
+\item Avec un \textbf{même écartement}, on trace un arc de centre $A$ et un arc de centre $B$. Ils se coupent en $K$, à l'intérieur de l'angle.
+\item On trace la demi-droite $[OK)$ : c'est la bissectrice de l'angle $\an{xOy}$.
+\end{enumerate}
+\end{retenir}
+
+\begin{application}
+\begin{enumerate}
+\item Construis un angle $\an{xOy}$ de 80°, puis sa bissectrice avec le rapporteur.
+\item Construis un angle obtus, puis sa bissectrice avec le compas. Vérifie avec le rapporteur.
+\item $[OM)$ est la bissectrice de l'angle $\an{AOB}$ et $\an{AOM}=34°$. Calcule $\an{AOB}$.
+\item Quelle est la mesure des deux angles formés par la bissectrice d'un angle plat ?
+\end{enumerate}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $80\div2=40$ : on trace $[Oz)$ à l'intérieur de l'angle, à 40° de $[Ox)$.
+\item On suit la méthode 2. Les deux angles obtenus doivent avoir la même mesure.
+\item $\an{AOB}=2\times\an{AOM}$ et $2\times34=68$, donc $\an{AOB}=\rep{68°}$.
+\item $180\div2=90$ : ce sont deux angles \textbf{droits}.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Sommet, côtés, notations}
+\begin{minipage}{.6\linewidth}
+\begin{enumerate}
+\item Nomme avec trois lettres l'angle $\an{B}$ du triangle $ABC$. Donne son sommet et ses côtés.
+\item $D$ est un point de $[BC]$. Nomme deux angles adjacents de sommet $A$ et leur côté commun.
+\item Pourquoi ne peut-on pas noter $\an{A}$ l'angle $\an{BAD}$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\draw[dr] (0,0)--(5,0)--(1.6,2.6)--cycle (1.6,2.6)--(2.4,0);
+\node[below left] at (0,0){$B$};\node[below right] at (5,0){$C$};\node[above] at (1.6,2.6){$A$};\node[below] at (2.4,0){$D$};
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Nature d'un angle}
+Donne la nature des angles qui mesurent : \quad a) 89° ; \quad b) 180° ; \quad c) 100 gr ; \quad d) 145° ; \quad e) 120 gr ; \quad f) 50 gr.
+
+\exo{Degrés et grades}
+\begin{enumerate}
+\item Convertis en grades : \quad 27° ; \quad 108°.
+\item Convertis en degrés : \quad 70 gr ; \quad 110 gr.
+\end{enumerate}
+
+\exo{Calculer sans rapporteur}
+\begin{enumerate}
+\item Un angle mesure 53°. Calcule la mesure de son complémentaire et celle de son supplémentaire.
+\item Les points $A$, $O$ et $B$ sont alignés, $O$ étant entre $A$ et $B$. On sait que $\an{AOC}=128°$. Calcule $\an{COB}$.
+\end{enumerate}
+
+\exo{Construire}
+\begin{enumerate}
+\item Construis au rapporteur un angle $\an{xOy}$ de 64°.
+\item Reproduis cet angle avec la règle et le compas.
+\item Construis la bissectrice de l'angle reproduit avec le compas. Quelle est la mesure de chacun des deux angles ?
+\end{enumerate}
+
+\exo{Deux bissectrices}
+$\an{xOy}$ et $\an{yOz}$ sont deux angles adjacents : $\an{xOy}=60°$ et $\an{yOz}=80°$. $[Ou)$ est la bissectrice de $\an{xOy}$ et $[Ov)$ est la bissectrice de $\an{yOz}$.
+\begin{enumerate}
+\item Fais la figure.
+\item Calcule $\an{uOy}$, $\an{yOv}$, puis $\an{uOv}$.
+\end{enumerate}
+
+\exo{L'horloge}
+\begin{minipage}{.66\linewidth}
+Les 12 heures partagent le tour du cadran en angles de même mesure : entre deux heures qui se suivent, l'angle mesure 30°. Quelle est la mesure de l'angle formé par les deux aiguilles à : \quad a) 1 h ; \quad b) 3 h ; \quad c) 4 h ; \quad d) 6 h ? Donne la nature de chaque angle.
+\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\draw[thick] (0,0) circle(1.5);\foreach \h in {1,...,12} {\draw (90-30*\h:1.5)--(90-30*\h:1.38);\node[font=\scriptsize] at (90-30*\h:1.18){\h};}
+\draw[very thick,orangec] (0,0)--(-30:.75);\draw[very thick,bleu] (0,0)--(90:.98);\fill (0,0) circle(2pt);
+\end{tikzpicture}
+
+\small 4 h
+\end{minipage}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item $\an{B}=\rep{\an{ABC}}$. Son sommet est $B$ et ses côtés sont $[BA)$ et $[BC)$.
+\item $\rep{\an{BAD}}$ et $\rep{\an{DAC}}$. Leur côté commun est $[AD)$.
+\item Il y a plusieurs angles de sommet $A$ sur la figure : on ne saurait pas duquel on parle.
+\end{enumerate}
+
+\cor{2}
+a) \textbf{aigu} ; \quad b) \textbf{plat} ; \quad c) \textbf{droit} ; \quad d) \textbf{obtus} ; \quad e) \textbf{obtus} ($100<120<200$) ; \quad f) \textbf{aigu}.
+
+\cor{3}
+\begin{enumerate}
+\item $27\times10\div9=30$ : \textbf{30 gr}. \quad $108\times10\div9=120$ : \textbf{120 gr}.
+\item $70\times9\div10=63$ : \textbf{63°}. \quad $110\times9\div10=99$ : \textbf{99°}.
+\end{enumerate}
+
+\cor{4}
+\begin{enumerate}
+\item Complémentaire : $90-53=37$, soit \textbf{37°}. \quad Supplémentaire : $180-53=127$, soit \textbf{127°}.
+\item $\an{AOB}$ est un angle plat. \ $180-128=52$, donc $\an{COB}=\rep{52°}$.
+\end{enumerate}
+
+\cor{5}
+\textbf{1. et 2.} On suit les méthodes du cours et on laisse les arcs visibles.
+
+\textbf{3.} $64\div2=32$ : chacun des deux angles mesure \textbf{32°}. On vérifie avec le rapporteur.
+
+\needspace{5.5cm}
+\cor{6}
+\begin{minipage}{.56\linewidth}
+\textbf{1.} Voir la figure ci-contre.
+
+\textbf{2.} $60\div2=30$, donc $\an{uOy}=\rep{30°}$.
+
+$80\div2=40$, donc $\an{yOv}=\rep{40°}$.
+
+$\an{uOv}=\an{uOy}+\an{yOv}$ et $30+40=70$, donc $\an{uOv}=\rep{70°}$.
+\end{minipage}\hfill
+\begin{minipage}{.4\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\ray{0}{2.5}{x}\ray{60}{2.5}{y}\ray{140}{2.4}{z}\draw[res] (0,0)--(30:2.5);\node[orangec] at (30:2.8){$u$};\draw[res,vert] (0,0)--(100:2.4);\node[vert] at (100:2.7){$v$};
+\arcb{0}{60}{.7}{orangec}\arcb{60}{140}{.9}{vert}\node[below] at (0,0){$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\cor{7}
+a) 1 h : $1\times30=30$, soit \textbf{30°}, angle \textbf{aigu}. \quad b) 3 h : $3\times30=90$, soit \textbf{90°}, angle \textbf{droit}.
+
+c) 4 h : $4\times30=120$, soit \textbf{120°}, angle \textbf{obtus}. \quad d) 6 h : $6\times30=180$, soit \textbf{180°}, angle \textbf{plat}.
+
+\end{document}
