@@ -1,0 +1,666 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{icomma}
+\usepackage[a4paper,margin=2cm,headheight=16pt]{geometry}
+\usepackage{enumitem,multicol,array,tabularx,colortbl}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,needspace}
+\usepackage[french]{babel}
+\usepackage[hidelinks]{hyperref}
+
+%------------- À PERSONNALISER -------------
+\newcommand{\professeur}{M. Ba}
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\classe}{5\textsuperscript{e}}
+\newcommand{\annee}{2026-2027}
+%-------------------------------------------
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{200,90,0}
+\definecolor{rougef}{RGB}{175,30,30}
+\definecolor{bleuf}{RGB}{25,80,150}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}
+\chead{\small C4 : Angles}
+\rhead{\small Classe de \classe}
+\lfoot{\small\professeur}\cfoot{\thepage}\rfoot{\small\annee}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},itemsep=3pt,topsep=3pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},itemsep=3pt,topsep=2pt}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{14pt}{6pt}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{10pt}{4pt}{\large\bfseries\color{orangef}}}
+\makeatother
+
+\tcbset{cours/.style={enhanced,arc=2mm,boxrule=0.7pt,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries}}
+\newcounter{activite}\newcounter{exo}\newcounter{syn}
+\newtcolorbox{definition}[1][Définition]{cours,colback=vert!6,colframe=vert,title={#1}}
+\newtcolorbox{propriete}[1][Propriété]{cours,colback=orangef!7,colframe=orangef,title={#1}}
+\newtcolorbox{methode}[1][Méthode]{cours,colback=bleuf!5,colframe=bleuf,title={#1}}
+\newtcolorbox{attention}{cours,colback=rougef!5,colframe=rougef,title={Attention !}}
+\newtcolorbox{activite}[1]{cours,colback=white,colframe=bleuf,
+  code={\refstepcounter{activite}},title={Activité \theactivite{} : #1}}
+\newtcolorbox{exercice}{cours,colback=white,colframe=orangef,
+  code={\refstepcounter{exo}},title={Exercice d'application \theexo}}
+\newtcolorbox{synthese}[1]{cours,colback=white,colframe=vert,
+  code={\refstepcounter{syn}},title={Exercice \thesyn{} : #1}}
+\newtcolorbox{correction}{enhanced,frame hidden,colback=black!3,
+  borderline west={2.5pt}{0pt}{vert},arc=0pt,left=4mm,right=3mm,top=2mm,bottom=2mm,
+  before skip=6pt,after skip=10pt,before upper={\textbf{\color{vert}Correction}\par\smallskip}}
+\newcommand{\exemples}{\textbf{\color{bleuf}Exemples.} }
+\newcommand{\remarque}{\textbf{\color{bleuf}Remarque.} }
+
+\newcommand{\etape}[1]{\textbf{\color{bleuf}#1}}
+
+\raggedcolumns
+\usetikzlibrary{babel}
+\newcommand{\f}[2]{\dfrac{#1}{#2}}
+\addtolength{\jot}{0pt}
+\AtBeginDocument{\setlength{\lineskiplimit}{4pt}\setlength{\lineskip}{5pt}}
+\newcommand{\va}[1]{\lvert #1\rvert}
+\usetikzlibrary{calc,intersections}
+% --- Outils pour les figures ---
+% \pt{A}{above} : marque le point A et écrit son nom
+\newcommand{\pt}[2]{\fill (#1) circle (1.5pt) node[#2] {$#1$};}
+% \sym{A}{O}{A'} : A' est le symétrique de A par rapport à O
+\newcommand{\sym}[3]{\coordinate (#3) at ($(#2)!-1!(#1)$);}
+% \cod{A}{B}{//} : codage d'une longueur au milieu de [AB]
+\newcommand{\cod}[3]{\path (#1)--(#2) node[midway,sloped,font=\scriptsize] {$#3$};}
+\tikzset{fig/.style={thick,bleuf},ima/.style={thick,orangef},aux/.style={dashed,black!55}}
+\newcommand{\an}[1]{\widehat{#1}}
+% \secteur{A}{début}{fin}{couleur} : colorie un angle de sommet A (angles en degrés)
+\newcommand{\secteur}[4]{\fill[#4!35] (#1)--++(#2:0.5) arc[start angle=#2,end angle=#3,radius=0.5]--cycle;
+\draw[#4] ($(#1)+(#2:0.5)$) arc[start angle=#2,end angle=#3,radius=0.5];}
+% \mes{A}{direction}{texte} : écrit un texte près de A
+\newcommand{\mes}[3]{\node[font=\small] at ($(#1)+({#2}:1)$) {#3};}
+% \config{t}{a}{b} : sécante inclinée de t degrés, coupant en A et B deux droites inclinées de a et b degrés
+\newcommand{\config}[3]{\coordinate (A) at (#1:1.4);\coordinate (B) at (#1:-1.4);
+\draw[fig] ($(A)+(#2:-2.3)$)--($(A)+(#2:2.3)$) node[right,font=\small] {$(d)$};
+\draw[fig] ($(B)+(#3:-2.3)$)--($(B)+(#3:2.3)$) node[right,font=\small] {$(d')$};
+\draw[thick] (#1:-2.7)--(#1:2.7) node[above,font=\small] {$(\Delta)$};}
+% \huit{t}{a}{b} : numérote les 8 angles de \config{t}{a}{b}
+\newcommand{\huit}[3]{\mes{A}{(#1+180+#2)/2}{1}\mes{A}{(#1+#2)/2}{2}\mes{A}{(#1+540+#2)/2}{3}\mes{A}{(#1+360+#2)/2}{4}
+\mes{B}{(#1+180+#3)/2}{5}\mes{B}{(#1+#3)/2}{6}\mes{B}{(#1+540+#3)/2}{7}\mes{B}{(#1+360+#3)/2}{8}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm,halign=center,top=4mm,bottom=4mm]
+{\large Chapitre 4}\\[4pt]
+{\LARGE\bfseries ANGLES}\\[6pt]
+\etablissement{} \quad|\quad Classe de \classe{} \quad|\quad \professeur{} \quad|\quad \annee{} \quad|\quad Durée : 8 h
+\end{tcolorbox}
+
+\textbf{\color{vert}Objectifs.} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=1pt]
+\item reconnaître deux angles opposés par le sommet ;
+\item utiliser les propriétés de deux angles opposés par le sommet ;
+\item reconnaître deux angles alternes-internes ;
+\item reconnaître deux angles alternes-externes ;
+\item reconnaître deux angles correspondants ;
+\item utiliser les propriétés des angles opposés, alternes-internes, alternes-externes et correspondants pour justifier, construire et résoudre des problèmes.
+\end{enumerate}
+
+\textbf{\color{vert}Prérequis.} Mesure d'un angle au rapporteur ; angle plat ($180$°) ; angles supplémentaires (de somme $180$°) ; droites parallèles ; symétrie centrale (chapitre 2).
+
+\textbf{\color{vert}Matériel.} Règle, compas, équerre, rapporteur.
+
+\textbf{\color{vert}Déroulement proposé}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|}\hline
+\rowcolor{vert!12}\textbf{Partie} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Angles opposés par le sommet & 1 et 2 & 1 h 30\\\hline
+II. Angles formés par deux droites et une sécante & 3, 4 et 5 & 1 h 30\\\hline
+III. Angles et droites parallèles & 6 & 2 h\\\hline
+IV. Construire et résoudre des problèmes & 6 & 1 h 30\\\hline
+V. Exercices de synthèse & tous & 1 h 30\\\hline
+\end{tabular}\end{center}
+
+%==================================================
+\Needspace{9cm}
+\section{Angles opposés par le sommet}
+
+\begin{activite}{deux droites qui se coupent}
+\begin{minipage}{0.56\linewidth}
+Tracer deux droites $(xy)$ et $(zt)$ qui se coupent en un point $O$.
+\begin{enumerate}
+\item Mesurer les quatre angles $\an{xOz}$, $\an{zOy}$, $\an{yOt}$ et $\an{tOx}$. Que remarque-t-on ?
+\item Quel est le symétrique de la demi-droite $[Ox)$ par rapport à $O$ ? et celui de $[Oz)$ ?
+\item En déduire pourquoi $\an{xOz}=\an{yOt}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}
+\coordinate (O) at (0,0);
+\draw[fig] (190:2.2) node[left] {$x$}--(10:2.2) node[right] {$y$};\draw[fig] (140:1.9) node[above] {$z$}--(320:1.9) node[below] {$t$};
+\pt{O}{above=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Les angles sont égaux deux à deux : $\an{xOz}=\an{yOt}$ et $\an{zOy}=\an{tOx}$. (Sur cette figure : $50$° et $130$°.)
+\item Le symétrique de $[Ox)$ par rapport à $O$ est $[Oy)$ ; celui de $[Oz)$ est $[Ot)$.
+\item L'angle $\an{yOt}$ est le symétrique de l'angle $\an{xOz}$ par rapport à $O$. Or la symétrie centrale conserve les angles. Donc $\an{xOz}=\an{yOt}$.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}
+\begin{minipage}{0.62\linewidth}
+Deux angles sont \textbf{opposés par le sommet} si :
+\begin{itemize}[itemsep=1pt]
+\item ils ont le \textbf{même sommet} ;
+\item les côtés de l'un sont dans le \textbf{prolongement} des côtés de l'autre.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.33\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (O) at (0,0);\secteur{O}{140}{190}{orangef}\secteur{O}{-40}{10}{orangef}
+\draw[fig] (190:2)--(10:2) (140:1.6)--(320:1.6);\pt{O}{above=2pt}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{propriete}[Propriété 1]
+Si deux angles sont opposés par le sommet, alors ils ont la \textbf{même mesure}.
+\end{propriete}
+
+\begin{minipage}{0.6\linewidth}
+\textbf{\color{bleuf}Exemple.} Les droites $(AB)$ et $(CD)$ se coupent en $O$ et $\an{AOC}=35$°.
+\begin{itemize}[itemsep=2pt]
+\item $\an{AOC}$ et $\an{BOD}$ sont opposés par le sommet, donc $\an{BOD}=35$°.
+\item $\an{AOC}$ et $\an{COB}$ forment un angle plat, donc $\an{COB}=180-35=145$°.
+\item $\an{COB}$ et $\an{AOD}$ sont opposés par le sommet, donc $\an{AOD}=145$°.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+\coordinate (O) at (0,0);\coordinate (A) at (2,0);\coordinate (B) at (-2,0);\coordinate (C) at (35:2);\coordinate (D) at (215:2);
+\secteur{O}{0}{35}{orangef}\mes{O}{17}{35°}
+\draw[fig] (A)--(B) (C)--(D);\pt{O}{below right}\pt{A}{below}\pt{B}{above}\pt{C}{above}\pt{D}{below}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{exercice}
+\begin{enumerate}
+\item Dans quel cas les deux angles coloriés sont-ils opposés par le sommet ? Justifier.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}\coordinate (O) at (0,0);\secteur{O}{0}{40}{orangef}\secteur{O}{40}{180}{vert}\draw[fig] (180:1.6)--(0:1.6) (0,0)--(40:1.6);\pt{O}{below}\node at (0,-1.7) {Figure 1};\end{scope}
+\begin{scope}[xshift=6cm]\coordinate (O) at (0,0);\secteur{O}{-25}{25}{orangef}\secteur{O}{155}{205}{vert}\draw[fig] (25:1.6)--(205:1.6) (-25:1.6)--(155:1.6);\pt{O}{above=2pt}\node at (0,-1.7) {Figure 2};\end{scope}
+\begin{scope}[xshift=12cm]\coordinate (O) at (0,0);\secteur{O}{-20}{30}{orangef}\secteur{O}{145}{195}{vert}\draw[fig] (0,0)--(30:1.6) (0,0)--(-20:1.6) (0,0)--(145:1.6) (0,0)--(195:1.6);\pt{O}{above=2pt}\node at (0,-1.7) {Figure 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\item \begin{minipage}[t]{0.55\linewidth}
+Les droites $(AB)$, $(CD)$ et $(EF)$ se coupent en $O$. On donne $\an{AOC}=50$° et $\an{COE}=60$°. Calculer $\an{BOD}$, $\an{DOF}$, $\an{EOB}$ et $\an{AOF}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{-10pt}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (O) at (0,0);\foreach \n/\a in {A/0,C/50,E/110,B/180,D/230,F/290}{\coordinate (\n) at (\a:1.9);}
+\secteur{O}{0}{50}{orangef}\secteur{O}{50}{110}{vert}\mes{O}{25}{50°}\mes{O}{80}{60°}
+\draw[fig] (A)--(B) (C)--(D) (E)--(F);\pt{A}{right}\pt{B}{left}\pt{C}{above right}\pt{D}{below}\pt{E}{above}\pt{F}{below}\node[below left=1pt] at (O) {$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}
+\item \textbf{Figure 2} : les angles ont le même sommet $O$ et leurs côtés sont dans le prolongement l'un de l'autre.
+
+Figure 1 : les angles ont un côté commun, ils sont adjacents. Figure 3 : les angles ont le même sommet, mais leurs côtés ne sont pas dans le prolongement l'un de l'autre.
+\item $\an{BOD}$ et $\an{AOC}$ sont opposés par le sommet : $\an{BOD}=50$°.
+
+$\an{DOF}$ et $\an{COE}$ sont opposés par le sommet : $\an{DOF}=60$°.
+
+L'angle $\an{AOB}$ est plat : $\an{EOB}=180-(50+60)=70$°.
+
+$\an{AOF}$ et $\an{EOB}$ sont opposés par le sommet : $\an{AOF}=70$°.
+\end{enumerate}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Angles formés par deux droites et une sécante}
+
+\begin{activite}{classer les angles}
+\begin{minipage}{0.52\linewidth}
+La droite $(\Delta)$ coupe les droites $(d)$ et $(d')$ en $A$ et $B$ : c'est une \textbf{sécante} commune à $(d)$ et $(d')$. On numérote les huit angles formés.
+\begin{enumerate}
+\item Quels angles sont situés \textbf{entre} les droites $(d)$ et $(d')$ ?
+\item Quels angles sont situés \textbf{à gauche} de la sécante ? à droite ?
+\item Citer deux angles, de sommets différents, situés entre $(d)$ et $(d')$ et de part et d'autre de $(\Delta)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+\config{65}{-6}{8}\huit{65}{-6}{8}\fill (A) circle (1.5pt) (B) circle (1.5pt);
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Les angles 3, 4, 5 et 6 sont entre $(d)$ et $(d')$ : on dit qu'ils sont \textbf{internes}. Les angles 1, 2, 7 et 8 sont \textbf{externes}.
+\item À gauche de la sécante : 1, 4, 5 et 8. À droite : 2, 3, 6 et 7.
+\item Les angles 4 et 6, ou bien les angles 3 et 5.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Définitions]
+Une sécante $(\Delta)$ coupe deux droites $(d)$ et $(d')$ en $A$ et $B$. Un angle de sommet $A$ et un angle de sommet $B$ sont :
+\begin{itemize}[itemsep=3pt]
+\item \textbf{alternes-internes} s'ils sont de part et d'autre de $(\Delta)$ et \textbf{entre} les droites $(d)$ et $(d')$ ;
+\item \textbf{alternes-externes} s'ils sont de part et d'autre de $(\Delta)$ et \textbf{à l'extérieur} des droites $(d)$ et $(d')$ ;
+\item \textbf{correspondants} s'ils sont du \textbf{même côté} de $(\Delta)$, l'un entre les droites $(d)$ et $(d')$, l'autre à l'extérieur.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+\begin{scope}\coordinate (A) at (65:1.4);\coordinate (B) at (65:-1.4);\secteur{A}{174}{245}{orangef}\secteur{B}{8}{65}{orangef}\config{65}{-6}{8}\node[font=\small] at (0,-3.2) {alternes-internes};\end{scope}
+\begin{scope}[xshift=8cm]\coordinate (A) at (65:1.4);\coordinate (B) at (65:-1.4);\secteur{A}{-6}{65}{vert}\secteur{B}{188}{245}{vert}\config{65}{-6}{8}\node[font=\small] at (0,-3.2) {alternes-externes};\end{scope}
+\begin{scope}[xshift=16cm]\coordinate (A) at (65:1.4);\coordinate (B) at (65:-1.4);\secteur{A}{-6}{65}{bleuf}\secteur{B}{8}{65}{bleuf}\config{65}{-6}{8}\node[font=\small] at (0,-3.2) {correspondants};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{definition}
+
+\textbf{\color{bleuf}Avec les numéros de l'activité 2 :}
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{vert!12}\textbf{Nature} & \textbf{Paires d'angles}\\\hline
+Alternes-internes & 4 et 6 ; \quad 3 et 5\\\hline
+Alternes-externes & 1 et 7 ; \quad 2 et 8\\\hline
+Correspondants & 1 et 5 ; \quad 2 et 6 ; \quad 3 et 7 ; \quad 4 et 8\\\hline
+Opposés par le sommet & 1 et 3 ; \quad 2 et 4 ; \quad 5 et 7 ; \quad 6 et 8\\\hline
+\end{tabular}\end{center}
+
+\begin{attention}
+Ces définitions sont valables même si les droites $(d)$ et $(d')$ ne sont pas parallèles. Mais, si elles ne sont pas parallèles, deux angles alternes-internes, alternes-externes ou correspondants n'ont pas la même mesure.
+\end{attention}
+
+\begin{exercice}
+\begin{minipage}{0.54\linewidth}
+La sécante $(\Delta)$ coupe $(d)$ en $A$ et $(d')$ en $B$. Donner la nature de chaque paire d'angles :
+\begin{multicols}{2}\begin{enumerate}[label=\textbf{\alph*)}]
+\item 3 et 5
+\item 1 et 5
+\item 2 et 8
+\item 5 et 7
+\item 4 et 8
+\item 1 et 7
+\item 4 et 6
+\item 1 et 2
+\end{enumerate}\end{multicols}
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\config{110}{5}{-8}\huit{110}{5}{-8}\fill (A) circle (1.5pt) (B) circle (1.5pt);
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}
+\begin{multicols}{2}\begin{enumerate}[label=\textbf{\alph*)}]
+\item alternes-internes
+\item correspondants
+\item alternes-externes
+\item opposés par le sommet
+\item correspondants
+\item alternes-externes
+\item alternes-internes
+\item adjacents et supplémentaires
+\end{enumerate}\end{multicols}
+\end{correction}
+
+%==================================================
+\Needspace{9cm}
+\section{Angles et droites parallèles}
+\subsection{Si les droites sont parallèles}
+
+\begin{activite}{le rôle du milieu}
+\begin{minipage}{0.53\linewidth}
+Les droites $(d)$ et $(d')$ sont \textbf{parallèles}. La sécante $(\Delta)$ les coupe en $A$ et $B$. Le point $O$ est le milieu de $[AB]$.
+\begin{enumerate}
+\item Quel est le symétrique de $A$ par rapport à $O$ ?
+\item La symétrique de $(d)$ par rapport à $O$ est parallèle à $(d)$ et passe par $B$. Quelle est cette droite ?
+\item Quel est le symétrique de l'angle colorié de sommet $A$ ? Que peut-on en déduire ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (O) at (0,0);\coordinate (A) at (60:1.4);\coordinate (B) at (60:-1.4);
+\secteur{A}{180}{240}{orangef}\secteur{B}{0}{60}{orangef}\config{60}{0}{0}\cod{A}{O}{/\!/}\cod{O}{B}{/\!/}
+\pt{O}{right=2pt}\pt{A}{above left}\pt{B}{below right}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $O$ est le milieu de $[AB]$ : le symétrique de $A$ est $B$.
+\item C'est la droite $(d')$, car par $B$ il ne passe qu'une seule droite parallèle à $(d)$.
+\item C'est l'angle colorié de sommet $B$. Or la symétrie centrale conserve les angles : ces deux angles \textbf{alternes-internes} ont la même mesure.
+\end{enumerate}
+\end{correction}
+
+\begin{propriete}[Propriété 2]
+Si deux droites \textbf{parallèles} sont coupées par une sécante, alors :
+\begin{itemize}[itemsep=1pt]
+\item les angles \textbf{alternes-internes} ont la même mesure ;
+\item les angles \textbf{alternes-externes} ont la même mesure ;
+\item les angles \textbf{correspondants} ont la même mesure.
+\end{itemize}
+\end{propriete}
+
+\begin{minipage}{0.6\linewidth}
+\textbf{\color{bleuf}Exemple.} $(d)$ et $(d')$ sont parallèles et l'angle 2 mesure $63$°. Calculer les autres angles.
+\begin{itemize}[itemsep=2pt]
+\item 2 et 6 sont correspondants : l'angle 6 mesure $63$°.
+\item 2 et 8 sont alternes-externes : l'angle 8 mesure $63$°.
+\item 2 et 4 sont opposés par le sommet : l'angle 4 mesure $63$°.
+\item 1 et 2 forment un angle plat : l'angle 1 mesure $180-63=117$°. De même, les angles 3, 5 et 7 mesurent $117$°.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (63:1.4);\secteur{A}{0}{63}{orangef}\config{63}{0}{0}\huit{63}{0}{0}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{exercice}
+\begin{minipage}{0.55\linewidth}
+Les droites $(xy)$ et $(zt)$ sont parallèles. La sécante $(uv)$ les coupe en $E$ et $F$. On donne $\an{uEy}=118$°.
+
+Calculer, en justifiant, la mesure des angles :
+\begin{multicols}{2}\begin{enumerate}[label=\textbf{\alph*)}]
+\item $\an{xEF}$
+\item $\an{EFt}$
+\item $\an{zFv}$
+\item $\an{uEx}$
+\item $\an{EFz}$
+\end{enumerate}\end{multicols}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (E) at (118:1.3);\coordinate (F) at (118:-1.3);\secteur{E}{0}{118}{orangef}\mes{E}{55}{118°}
+\draw[fig] ($(E)+(-1.8,0)$) node[left] {$x$}--($(E)+(2.6,0)$) node[right] {$y$};
+\draw[fig] ($(F)+(-2.6,0)$) node[left] {$z$}--($(F)+(1.8,0)$) node[right] {$t$};
+\draw[thick] (118:2.6) node[above] {$u$}--(118:-2.6) node[below] {$v$};
+\pt{E}{below left}\pt{F}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{exercice}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item $\an{xEF}$ et $\an{uEy}$ sont opposés par le sommet, donc $\an{xEF}=118$°.
+\item $\an{EFt}$ et $\an{uEy}$ sont correspondants et $(xy)$ est parallèle à $(zt)$, donc $\an{EFt}=118$°.
+\item $\an{zFv}$ et $\an{uEy}$ sont alternes-externes et $(xy)$ est parallèle à $(zt)$, donc $\an{zFv}=118$°.
+\item $\an{uEx}$ et $\an{uEy}$ forment un angle plat, donc $\an{uEx}=180-118=62$°.
+\item $\an{EFz}$ et $\an{uEx}$ sont correspondants et $(xy)$ est parallèle à $(zt)$, donc $\an{EFz}=62$°.
+\end{enumerate}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Pour prouver que deux droites sont parallèles}
+
+\begin{propriete}[Propriété 3]
+Deux droites sont coupées par une sécante. Ces deux droites sont \textbf{parallèles} si elles forment avec la sécante :
+\begin{itemize}[itemsep=1pt]
+\item deux angles \textbf{alternes-internes} de même mesure ;
+\item \textbf{ou} deux angles \textbf{alternes-externes} de même mesure ;
+\item \textbf{ou} deux angles \textbf{correspondants} de même mesure.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}[Méthode : bien choisir la propriété]
+\begin{itemize}[itemsep=2pt]
+\item On \textbf{sait} que les droites sont parallèles et on cherche un \textbf{angle} : propriété 2.
+\item On connaît les \textbf{angles} et on veut prouver que les droites sont \textbf{parallèles} : propriété 3.
+\end{itemize}
+On rédige toujours : \textbf{On sait que}\ldots{} \textbf{Or}\ldots{} \textbf{Donc}\ldots
+\end{methode}
+
+\begin{exercice}
+Dans chaque cas, les droites $(d)$ et $(d')$ sont-elles parallèles ? Justifier. (Les figures ne sont pas en vraie grandeur.)
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+\begin{scope}\coordinate (A) at (60:1.4);\coordinate (B) at (60:-1.4);\secteur{A}{180}{240}{orangef}\secteur{B}{0}{60}{orangef}\config{60}{0}{0}\node[font=\small] at ($(A)+(207:1.15)$) {52°};\node[font=\small] at ($(B)+(27:1.15)$) {52°};\node[font=\small] at (0,-3.3) {Figure 1};\end{scope}
+\begin{scope}[xshift=8cm]\coordinate (A) at (60:1.4);\coordinate (B) at (60:-1.4);\secteur{A}{0}{60}{vert}\secteur{B}{0}{60}{vert}\config{60}{0}{0}\node[font=\small] at ($(A)+(27:1.15)$) {70°};\node[font=\small] at ($(B)+(27:1.15)$) {68°};\node[font=\small] at (0,-3.3) {Figure 2};\end{scope}
+\begin{scope}[xshift=16cm]\coordinate (A) at (60:1.4);\coordinate (B) at (60:-1.4);\secteur{A}{60}{180}{bleuf}\secteur{B}{240}{360}{bleuf}\config{60}{0}{0}\node[font=\small] at ($(A)+(120:0.95)$) {115°};\node[font=\small] at ($(B)+(300:0.95)$) {115°};\node[font=\small] at (0,-3.3) {Figure 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{exercice}
+
+\begin{correction}
+\textbf{Figure 1.} On sait que les deux angles sont alternes-internes et mesurent $52$°. Or, si deux droites forment avec une sécante des angles alternes-internes de même mesure, alors elles sont parallèles. Donc $(d)$ et $(d')$ sont \textbf{parallèles}.
+
+\textbf{Figure 2.} Les deux angles sont correspondants. Si les droites étaient parallèles, ces angles auraient la même mesure. Or $70\neq68$. Donc $(d)$ et $(d')$ ne sont \textbf{pas parallèles}.
+
+\textbf{Figure 3.} Les deux angles sont alternes-externes et mesurent $115$°. Donc $(d)$ et $(d')$ sont \textbf{parallèles}.
+\end{correction}
+
+%==================================================
+\Needspace{12cm}
+\section{Construire et résoudre des problèmes}
+\subsection{Construire une parallèle avec des angles}
+
+\begin{methode}[Méthode : tracer la parallèle à $(d)$ passant par $A$, avec un rapporteur]
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}[itemsep=1pt]
+\item On place un point $B$ sur $(d)$ et on trace la droite $(AB)$.
+\item On mesure un angle formé en $B$ par $(d)$ et $(AB)$, ici $55$°.
+\item On construit en $A$ un angle de même mesure, \textbf{alterne-interne} avec le premier.
+\item On prolonge le côté obtenu : c'est la droite $(d')$.
+\end{enumerate}
+\textbf{Justification.} Les deux angles alternes-internes ont la même mesure, donc $(d)$ et $(d')$ sont parallèles (propriété 3).
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (B) at (-0.8,0);\coordinate (A) at ($(B)+(55:2.7)$);
+\secteur{B}{0}{55}{orangef}\secteur{A}{180}{235}{orangef}\mes{B}{27}{55°}\mes{A}{207}{55°}
+\draw[fig] (-2.2,0)--(2.6,0) node[right] {$(d)$};\draw[ima] ($(A)+(-2.3,0)$)--($(A)+(1.8,0)$) node[right] {$(d')$};\draw[thick] (A)--(B);
+\pt{A}{above}\pt{B}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{methode}
+
+\begin{exercice}
+\begin{enumerate}
+\item Tracer un segment $[AB]$ de $5$ cm.
+\item Construire une demi-droite $[Ax)$ telle que $\an{BAx}=40$°, puis, de l'autre côté de $(AB)$, une demi-droite $[By)$ telle que $\an{ABy}=40$°.
+\item Que peut-on dire des droites $(Ax)$ et $(By)$ ? Justifier.
+\end{enumerate}
+\end{exercice}
+
+\begin{correction}
+\begin{minipage}{0.52\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item On sait que les angles $\an{BAx}$ et $\an{ABy}$ sont alternes-internes et ont la même mesure, $40$°. Or, dans ce cas, les droites coupées par la sécante sont parallèles. Donc $(Ax)$ et $(By)$ sont parallèles.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0);\coordinate (B) at (4,0);\secteur{A}{0}{40}{orangef}\secteur{B}{180}{220}{orangef}\mes{A}{20}{40°}\mes{B}{200}{40°}
+\draw[thick] (A)--(B);\draw[fig] (A)--(40:2.6) node[right] {$x$};\draw[fig] (B)--($(B)+(220:2.6)$) node[left] {$y$};
+\pt{A}{left}\pt{B}{right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\Needspace{8cm}
+\subsection{Résoudre un problème}
+
+\begin{activite}{les angles d'un triangle}
+\begin{minipage}{0.53\linewidth}
+$ABC$ est un triangle tel que $\an{ABC}=48$° et $\an{ACB}=67$°. La droite $(xy)$ passe par $A$ et est parallèle à $(BC)$.
+\begin{enumerate}
+\item Calculer $\an{xAB}$ et $\an{yAC}$. Justifier.
+\item En déduire la mesure de $\an{BAC}$.
+\item Calculer la somme des trois angles du triangle.
+\item Le résultat serait-il le même avec un autre triangle ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (B) at (0,0);\coordinate (C) at (4,0);\path[name path=p] (B)--(48:6);\path[name path=q] (C)--++(113:6);\path[name intersections={of=p and q,by=A}];
+\secteur{B}{0}{48}{orangef}\secteur{C}{113}{180}{vert}\mes{B}{24}{48°}\mes{C}{146}{67°}
+\draw[thick] (A)--(B)--(C)--cycle;\draw[fig] ($(A)+(-2.2,0)$) node[left] {$x$}--($(A)+(2,0)$) node[right] {$y$};
+\pt{A}{above}\pt{B}{below}\pt{C}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item $\an{xAB}$ et $\an{ABC}$ sont alternes-internes, et $(xy)$ est parallèle à $(BC)$, donc $\an{xAB}=48$°.
+
+De même, $\an{yAC}$ et $\an{ACB}$ sont alternes-internes, donc $\an{yAC}=67$°.
+\item L'angle $\an{xAy}$ est plat :
+$\begin{aligned}[t]\an{BAC}&=180-(48+67)\\&=180-115\\&=65\end{aligned}$ \quad donc $\an{BAC}=65$°.
+\item $48+67+65=180$. La somme est $180$°.
+\item Oui : dans tout triangle, les angles en $B$ et $C$ se reportent en $A$, où les trois angles forment un angle plat.
+\end{enumerate}
+\end{correction}
+
+\remarque On vient de démontrer que \textbf{la somme des mesures des angles d'un triangle est $180$°}.
+
+\begin{tcolorbox}[cours,colback=vert!6,colframe=vert,title={L'essentiel à retenir}]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.8cm}X@{}}
+Opposés par le sommet & même sommet, côtés dans le prolongement ; \textbf{toujours} de même mesure\\
+Alternes-internes & de part et d'autre de la sécante, entre les deux droites\\
+Alternes-externes & de part et d'autre de la sécante, à l'extérieur des deux droites\\
+Correspondants & du même côté de la sécante, l'un entre les droites, l'autre à l'extérieur\\
+Droites parallèles & ces angles ont alors la même mesure, et réciproquement
+\end{tabularx}
+\end{tcolorbox}
+
+%==================================================
+\Needspace{8cm}
+\section{Exercices de synthèse}
+
+\begin{synthese}{vrai ou faux}
+Répondre par vrai ou faux, en justifiant.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=1pt]
+\item Deux angles qui ont le même sommet sont opposés par le sommet.
+\item Deux angles opposés par le sommet ont toujours la même mesure.
+\item Deux angles alternes-internes ont toujours la même mesure.
+\item Deux angles correspondants sont du même côté de la sécante.
+\item Si deux angles alternes-externes mesurent $80$° et $100$°, les droites sont parallèles.
+\end{enumerate}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}[label=\textbf{\alph*)}]
+\item \textbf{Faux} : il faut aussi que leurs côtés soient dans le prolongement l'un de l'autre.
+\item \textbf{Vrai} : c'est la propriété 1.
+\item \textbf{Faux} : c'est vrai seulement si les droites coupées par la sécante sont parallèles.
+\item \textbf{Vrai} : c'est dans la définition.
+\item \textbf{Faux} : si les droites étaient parallèles, ces angles auraient la même mesure ; or $80\neq100$.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{les rues du quartier}
+\begin{minipage}{0.55\linewidth}
+La rue du Marché et la rue de l'École sont parallèles. L'avenue de la Paix les coupe en $M$ et $E$. Elle fait un angle de $65$° avec la rue du Marché, comme sur le plan.
+\begin{enumerate}
+\item Calculer la mesure de l'angle $a$. Justifier.
+\item Calculer la mesure de l'angle $b$. Justifier.
+\item Une troisième rue coupe l'avenue de la Paix en formant un angle correspondant à celui de $65$°, mais qui mesure $60$°. Est-elle parallèle à la rue du Marché ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (M) at (65:1.3);\coordinate (E) at (65:-1.3);
+\secteur{M}{0}{65}{orangef}\secteur{E}{180}{245}{vert}\secteur{E}{65}{180}{bleuf}\mes{M}{32}{65°}\mes{E}{212}{$a$}\mes{E}{122}{$b$}
+\draw[fig] ($(M)+(-2.6,0)$)--($(M)+(1.8,0)$);\draw[fig] ($(E)+(-1.8,0)$)--($(E)+(2.6,0)$);\draw[thick] (65:-2.6)--(65:2.6);
+\node[above,font=\scriptsize] at ($(M)+(-1.7,0)$) {rue du Marché};\node[above,font=\scriptsize] at ($(E)+(1.8,0)$) {rue de l'École};\node[right,font=\scriptsize] at (65:2.6) {avenue de la Paix};
+\pt{M}{below right}\pt{E}{below right}
+\end{tikzpicture}
+\end{minipage}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item L'angle $a$ et l'angle de $65$° sont alternes-externes, et les deux rues sont parallèles. Donc $a=65$°.
+\item Les angles $a$ et $b$ forment un angle plat, donc $b=180-65=115$°.
+\item Non. Si elle était parallèle à la rue du Marché, les angles correspondants auraient la même mesure. Or $60\neq65$.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{la ligne brisée}
+\begin{minipage}{0.55\linewidth}
+Sur la figure, les droites $(AB)$ et $(CD)$ sont parallèles. On donne $\an{ABC}=55$° et $\an{CDE}=55$°.
+\begin{enumerate}
+\item Calculer $\an{BCD}$. Justifier.
+\item Montrer que les droites $(BC)$ et $(DE)$ sont parallèles.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (B) at (0,0);\coordinate (A) at (-2.6,0);\coordinate (C) at (235:2.4);\coordinate (D) at ($(C)+(3.4,0)$);\coordinate (E) at ($(D)+(235:2)$);
+\secteur{B}{180}{235}{orangef}\secteur{D}{180}{235}{orangef}\mes{B}{207}{55°}\mes{D}{207}{55°}
+\draw[fig] (A)--(B)--(C)--(D)--(E);\pt{A}{above}\pt{B}{above right}\pt{C}{below left}\pt{D}{above right}\pt{E}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{synthese}
+
+\begin{correction}
+\begin{enumerate}
+\item On sait que $(AB)$ et $(CD)$ sont parallèles et que $\an{ABC}$ et $\an{BCD}$ sont alternes-internes (sécante $(BC)$). Or des droites parallèles forment avec une sécante des angles alternes-internes de même mesure. Donc $\an{BCD}=55$°.
+\item On sait que $\an{BCD}=55$° et $\an{CDE}=55$°. Ces deux angles sont alternes-internes (droites $(BC)$ et $(DE)$, sécante $(CD)$) et ont la même mesure. Donc $(BC)$ et $(DE)$ sont parallèles.
+\end{enumerate}
+\end{correction}
+
+\begin{synthese}{l'angle caché}
+\begin{minipage}{0.55\linewidth}
+Les droites $(xy)$ et $(zt)$ sont parallèles. $A$ est sur $(xy)$, $B$ est sur $(zt)$ et $M$ est entre les deux droites. On donne $\an{yAM}=35$° et $\an{tBM}=50$°.
+\begin{enumerate}
+\item Reproduire la figure et tracer la droite $(uv)$ parallèle à $(xy)$ passant par $M$, avec $u$ du côté de $x$.
+\item Calculer $\an{AMu}$ et $\an{uMB}$. En déduire $\an{AMB}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (M) at (0,0);\coordinate (A) at (145:2.4);\coordinate (B) at (230:1.8);
+\secteur{A}{-35}{0}{orangef}\secteur{B}{0}{50}{vert}\node[font=\small] at ($(A)+(-17:1.05)$) {35°};\mes{B}{25}{50°}
+\draw[fig] ($(A)+(-1.2,0)$) node[left] {$x$}--($(A)+(3.6,0)$) node[right] {$y$};\draw[fig] ($(B)+(-2,0)$) node[left] {$z$}--($(B)+(2.8,0)$) node[right] {$t$};
+\draw[thick] (A)--(M)--(B);\pt{A}{above}\pt{B}{below}\pt{M}{right}
+\end{tikzpicture}
+\end{minipage}
+\end{synthese}
+
+\begin{correction}
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item $\an{AMu}$ et $\an{yAM}$ sont alternes-internes (droites parallèles $(uv)$ et $(xy)$, sécante $(AM)$), donc $\an{AMu}=35$°.
+
+$(uv)$ et $(zt)$ sont toutes deux parallèles à $(xy)$ : elles sont parallèles entre elles. $\an{uMB}$ et $\an{tBM}$ sont alternes-internes, donc $\an{uMB}=50$°.
+
+$\an{AMB}=35+50=85$°.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (M) at (0,0);\coordinate (A) at (145:2.4);\coordinate (B) at (230:1.8);
+\secteur{A}{-35}{0}{orangef}\secteur{B}{0}{50}{vert}\secteur{M}{145}{180}{orangef}\secteur{M}{180}{230}{vert}
+\draw[fig] ($(A)+(-1.2,0)$) node[left] {$x$}--($(A)+(3.6,0)$) node[right] {$y$};\draw[fig] ($(B)+(-2,0)$) node[left] {$z$}--($(B)+(2.8,0)$) node[right] {$t$};
+\draw[ima,dashed] (-3.1,0) node[left] {$u$}--(1.6,0) node[right] {$v$};
+\draw[thick] (A)--(M)--(B);\pt{A}{above}\pt{B}{below}\pt{M}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\end{document}
