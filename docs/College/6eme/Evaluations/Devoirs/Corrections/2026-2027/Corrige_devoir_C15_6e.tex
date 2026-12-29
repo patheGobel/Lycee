@@ -1,0 +1,223 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+%--------- Ajouts pour les devoirs de 6e ---------
+\usepackage{icomma,needspace}
+\definecolor{vert}{RGB}{0,115,70}\definecolor{orangec}{RGB}{205,95,0}\definecolor{gris}{RGB}{90,90,90}
+\newcommand{\N}{\mathbb{N}}\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{red}#1}}\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\bareme}[1]{\mbox{\small\itshape(#1)}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\renewcommand{\arraystretch}{1.25}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{6cm} p{5cm} p{6cm} @{}}
+        Lycée Dindéfélo & \centering Corrigé du devoir & \raggedleft\arraybackslash Année scolaire 2026 -- 2027 \\
+        Classe : 6\ieme{} & \centering Chapitre C15 & \raggedleft\arraybackslash Durée : 1 heure \\
+    \end{tabular}
+    \\[0.1cm]
+    \hrule
+\end{center}
+\begin{center}
+    {\Large\bfseries Repérage sur la Droite et dans le Plan\par}\vspace{0.1cm}
+    \textbf{\large Professeur : M. BA}
+\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.05}\renewcommand{\arrayrulewidth}{.5pt}
+\begin{tabular}{|c|m{11.5cm}|c|}
+\hline\textbf{N°}&\textbf{Point de la progression}&\textbf{Exercices}\\\hline
+1&Identifier : axe, origine, unité, abscisse ; repère, coordonnées&1, 5\\\hline
+2&Lire l'abscisse d'un point&2\\\hline
+3&Placer un point sur un axe&3\\\hline
+4&Encadrer une abscisse positive&4\\\hline
+5&Lire des coordonnées&5\\\hline
+6&Placer un point dans un repère&6\\\hline
+\end{tabular}\end{center}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 1}} \textbf{Questions de cours} (4 points)
+
+\begin{enumerate}
+\item On a choisi une \textbf{origine}, un \textbf{sens} et une \textbf{unité} de longueur.
+\item Les deux axes sont \textbf{perpendiculaires}, ils ont la même \textbf{origine} et la même \textbf{unité} de longueur.
+\item 5 est l'\textbf{abscisse} de $M$ et $-2$ est son \textbf{ordonnée}.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 2}} \textbf{Lire des abscisses} (3 points)
+
+\begin{enumerate}
+\item Chaque unité est partagée en 5 parties égales : une graduation vaut $1\div5=\rep{0,2}$.
+\item $\rep{A(-0,8)}$ ; \quad $\rep{B(1,2)}$ ; \quad $\rep{C(0,4)}$ ; \quad $\rep{D(-1,6)}$.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 3}} \textbf{Placer des points sur un axe} (2 points)
+
+0,5 est représenté par 1 cm :
+\begin{center}
+\begin{tikzpicture}[x=2cm]
+\axeg{-3}{3}{2}
+\pt{0}{O}\pt{-1.5}{E}\pt{2.5}{F}\pt{-3}{G}\pt{1}{H}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 4}} \textbf{Encadrer une abscisse} (3 points)
+
+\begin{enumerate}
+\item À une unité près : $\rep{4<x_R<5}$. \quad À 0,1 près : $\rep{4,4<x_R<4,5}$.
+\item $6,17<6,172<6,18$.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 5}} \textbf{Lire des coordonnées} (4 points)
+
+\begin{enumerate}
+\item $A(4\,;\,2)$ ; \ $B(-1\,;\,4)$ ; \ $C(-4\,;\,-3)$ ; \ $D(2\,;\,-2)$ ; \ $E(0\,;\,-4)$ ; \ $F(-3\,;\,0)$.
+\item $\rep{F}$ est sur l'axe des abscisses (son ordonnée est 0). \ $\rep{E}$ est sur l'axe des ordonnées (son abscisse est 0).
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 6}} \textbf{Placer des points} (4 points)
+
+\begin{minipage}{.52\linewidth}
+\begin{enumerate}
+\item La figure (réduite) est ci-contre.
+\item Les côtés suivent les lignes du quadrillage : il y a 4 angles droits. Chaque côté mesure 5 cm. $ABCD$ est un \textbf{carré}.
+\item Périmètre : $4\times5=20$, soit \textbf{20 cm}.
+
+Aire : $5^2=5\times5=25$, soit \textbf{25 cm}$^{\mathbf 2}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\repere{-3}{4}{-3}{4}
+\draw[vert,very thick] (-2,-2) rectangle (3,3);
+\pp{-2}{-2}{A}{below left}\pp{3}{-2}{B}{below right}\pp{3}{3}{C}{above right}\pp{-2}{3}{D}{above left}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{0.3cm}
+
+\end{document}

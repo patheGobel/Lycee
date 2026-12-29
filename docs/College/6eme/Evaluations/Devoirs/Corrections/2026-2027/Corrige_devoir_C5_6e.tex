@@ -1,0 +1,230 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+%--------- Ajouts pour les devoirs de 6e ---------
+\usepackage{icomma,needspace}
+\definecolor{vert}{RGB}{0,115,70}\definecolor{orangec}{RGB}{205,95,0}\definecolor{gris}{RGB}{90,90,90}
+\newcommand{\N}{\mathbb{N}}\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{red}#1}}\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\bareme}[1]{\mbox{\small\itshape(#1)}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\renewcommand{\arraystretch}{1.25}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{6cm} p{5cm} p{6cm} @{}}
+        Lycée Dindéfélo & \centering Corrigé du devoir & \raggedleft\arraybackslash Année scolaire 2026 -- 2027 \\
+        Classe : 6\ieme{} & \centering Chapitre C5 & \raggedleft\arraybackslash Durée : 1 heure \\
+    \end{tabular}
+    \\[0.1cm]
+    \hrule
+\end{center}
+\begin{center}
+    {\Large\bfseries Addition et Soustraction de Deux Nombres Décimaux Arithmétiques\par}\vspace{0.1cm}
+    \textbf{\large Professeur : M. BA}
+\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.05}\renewcommand{\arrayrulewidth}{.5pt}
+\begin{tabular}{|c|m{11.5cm}|c|}
+\hline\textbf{N°}&\textbf{Point de la progression}&\textbf{Exercices}\\\hline
+1&Identifier : addition, terme, somme&1\\\hline
+2&Utiliser ce vocabulaire&1\\\hline
+3&Calculer une somme&2\\\hline
+4&Restituer les propriétés de l'addition&1\\\hline
+5&Utiliser ces propriétés&3\\\hline
+6&Ordre de grandeur d'une somme&4\\\hline
+7&Problème d'addition&5, 6\\\hline
+8&Restituer : soustraction, différence, terme&1\\\hline
+9&Utiliser ce vocabulaire&1\\\hline
+10&Calculer une différence&2\\\hline
+11&Compléter $a+\ldots=b$ ; $\ldots+a=b$&4\\\hline
+12&Ordre de grandeur d'une différence&4\\\hline
+13&Contrôler un résultat&4\\\hline
+14&Problème de soustraction&6\\\hline
+\end{tabular}\end{center}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 1}} \textbf{Questions de cours} (4 points)
+
+\begin{enumerate}
+\item Le résultat d'une addition s'appelle la \textbf{somme} ; le résultat d'une soustraction s'appelle la \textbf{différence} ; les nombres s'appellent les \textbf{termes}.
+\item $a+b=\rep{b+a}$ : commutativité. \quad $(a+b)+c=\rep{a+(b+c)}$ : associativité.
+
+$a+0=\rep{a}$ : rôle de zéro (0 est l'élément neutre de l'addition).
+\item Somme : $7,5+2,8=\rep{10,3}$. \quad Différence : $7,5-2,8=\rep{4,7}$.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 2}} \textbf{Opérations posées} (4 points)
+
+\begin{center}
+1) $\pose{+}{86}{47}{9}{80}{96}{27}$ \hspace{1cm} 2) $\pose{+}{145}{60}{37}{85}{183}{45}$ \hspace{1cm} 3) $\pose{-}{72}{40}{38}{65}{33}{75}$ \hspace{1cm} 4) $\pose{-}{50}{0}{16}{8}{33}{2}$
+\end{center}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 3}} \textbf{Calcul astucieux} (3 points)
+
+$\begin{aligned}[t]
+7,4+12,9+2,6&=(7,4+2,6)+12,9\\
+&=10+12,9\\
+&=\rep{22,9}
+\end{aligned}$ \hspace{1.5cm} $\begin{aligned}[t]
+1,35+6,8+8,65+3,2&=(1,35+8,65)+(6,8+3,2)\\
+&=10+10\\
+&=\rep{20}
+\end{aligned}$
+
+Donc $A=\rep{22,9}$ et $B=\rep{20}$.
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 4}} \textbf{Compléter, estimer, contrôler} (3 points)
+
+\begin{enumerate}
+\item $15-8,6=6,4$, donc $8,6+\rep{6,4}=15$. \quad $12-3,75=8,25$, donc $\rep{8,25}+3,75=12$.
+\item $70+20=\rep{90}$ ; \quad $300-100=\rep{200}$.
+\item $25,3-8,4=16,9$ : le premier résultat est \textbf{juste}.
+
+$18,5+25,7=44,2$ : on ne retrouve pas 43,2, le deuxième résultat est \textbf{faux}. On corrige : $43,2-25,7=\rep{17,5}$.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 5}} \textbf{Le trajet d'Awa} (2 points)
+
+$\begin{aligned}[t]
+1,35+0,8+1,6&=2,15+1,6\\
+&=\rep{3,75}
+\end{aligned}$
+
+Awa parcourt \textbf{3,75 km} en tout.
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 6}} \textbf{Les achats de Binta} (4 points)
+
+\begin{enumerate}
+\item $8\,250+4\,900=13\,150$. Binta dépense \textbf{13\,150 F}.
+\item $15\,000-13\,150=1\,850$. Il lui reste \textbf{1\,850 F}.
+\item $8\,250-4\,900=3\,350$. La robe coûte \textbf{3\,350 F} de plus que le tissu.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\end{document}

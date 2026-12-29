@@ -1,0 +1,257 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+%--------- Ajouts pour les devoirs de 6e ---------
+\usepackage{icomma,needspace}
+\definecolor{vert}{RGB}{0,115,70}\definecolor{orangec}{RGB}{205,95,0}\definecolor{gris}{RGB}{90,90,90}
+\newcommand{\N}{\mathbb{N}}\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{red}#1}}\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\bareme}[1]{\mbox{\small\itshape(#1)}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\pose}[7]{\begin{array}{r@{\;}r@{}l}&#2&,#3\\#1&#4&,#5\\\hline&\rep{#6}&\rep{,#7}\end{array}}
+\renewcommand{\v}{\rlap{,}}
+\newcolumntype{x}{c@{\hspace{.32em}}}
+
+\tikzset{nb/.style={draw=vert,thick,fill=vert!8,rounded corners=2pt,minimum width=.85cm,minimum height=.55cm,inner sep=2pt},
+ op/.style={circle,draw=orangec,thick,fill=orangec!15,inner sep=1pt,minimum size=.55cm},
+ fl/.style={->,gris,semithick}}
+
+\newcommand{\fleche}[1]{\,\begin{tikzpicture}[baseline=-.1cm]
+\draw[->,thick,orangec] (0,.3) to[out=0,in=0,looseness=2.2] node[right]{$#1$} (0,-.3);
+\end{tikzpicture}}
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+% \axeg{min}{max}{k} : axe gradué, chaque unité partagée en k parties
+\newcommand{\axeg}[3]{\pgfmathtruncatemacro{\da}{#1*#3}\pgfmathtruncatemacro{\fa}{#2*#3}
+\draw[thick,->] (#1-.15,0)--(#2+.3,0);
+\foreach \i in {\da,...,\fa} \draw (\i/#3,-.08)--(\i/#3,.08);
+\foreach \n in {#1,...,#2} \draw[very thick] (\n,-.15)--(\n,.15) (\n,-.13) node[below]{$\n$};}
+\newcommand{\pt}[2]{\fill[orangec] (#1,0) circle(2.3pt);\node[orangec,above=4pt] at (#1,0){$\boldsymbol{#2}$};}
+% \repere{xmin}{xmax}{ymin}{ymax} : repère orthonormal quadrillé
+\newcommand{\repere}[4]{\draw[gray!45,thin] (#1,#3) grid (#2,#4);
+\draw[thick,->] (#1-.2,0)--(#2+.6,0) node[below]{$x$};
+\draw[thick,->] (0,#3-.2)--(0,#4+.6) node[left]{$y$};
+\foreach \n in {#1,...,#2} {\ifnum\n=0\else\draw (\n,-.08)--(\n,.08);\node[below,font=\scriptsize] at (\n,-.02){$\n$};\fi}
+\foreach \n in {#3,...,#4} {\ifnum\n=0\else\draw (-.08,\n)--(.08,\n);\node[left,font=\scriptsize] at (-.02,\n){$\n$};\fi}
+\node[below left,font=\scriptsize] at (.05,.05){$O$};}
+% \pp{x}{y}{nom}{position}
+\newcommand{\pp}[4]{\fill[orangec] (#1,#2) circle(2.6pt);\node[orangec,#4,inner sep=3pt] at (#1,#2){$\boldsymbol{#3}$};}
+
+
+\renewcommand{\arraystretch}{1.25}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{6cm} p{5cm} p{6cm} @{}}
+        Lycée Dindéfélo & \centering Corrigé du devoir & \raggedleft\arraybackslash Année scolaire 2026 -- 2027 \\
+        Classe : 6\ieme{} & \centering Chapitre C7 & \raggedleft\arraybackslash Durée : 2 heures \\
+    \end{tabular}
+    \\[0.1cm]
+    \hrule
+\end{center}
+\begin{center}
+    {\Large\bfseries Multiplication et Division des Nombres Décimaux Arithmétiques\par}\vspace{0.1cm}
+    \textbf{\large Professeur : M. BA}
+\end{center}
+\begin{center}\small\renewcommand{\arraystretch}{1.05}\renewcommand{\arrayrulewidth}{.5pt}
+\begin{tabular}{|c|m{11.5cm}|c|}
+\hline\textbf{N°}&\textbf{Point de la progression}&\textbf{Exercices}\\\hline
+1&Identifier : multiplication, facteur, produit&1\\\hline
+2&Utiliser ce vocabulaire&1\\\hline
+3&Calculer un produit&2\\\hline
+4&Multiplier par 10 ; 100 ; 1\,000 ; 0,1 ; 0,01 ; 0,001&3\\\hline
+5&Restituer les propriétés&1\\\hline
+6&Utiliser les propriétés&4\\\hline
+7&Ordre de grandeur d'un produit&5\\\hline
+8&Problème de multiplication&7\\\hline
+9&Carré et cube&6\\\hline
+10&Carrés et aires&6\\\hline
+11&Cubes et volumes&6\\\hline
+12&Vocabulaire de la division&1\\\hline
+13&Quotient exact ou approché&2, 5\\\hline
+14&Problème de division&7\\\hline
+\end{tabular}\end{center}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 1}} \textbf{Questions de cours} (3 points)
+
+\begin{enumerate}
+\item a)~4 et 1,5 sont les \textbf{facteurs} et 6 est le \textbf{produit}.
+
+b)~20 est le \textbf{dividende}, 8 est le \textbf{diviseur} et 2,5 est le \textbf{quotient}.
+\item $a\times b=\rep{b\times a}$ ; \quad $(a\times b)\times c=\rep{a\times(b\times c)}$ ; \quad $a\times1=\rep{a}$ ; \quad $a\times0=\rep{0}$ ;
+
+$a\times(b+c)=\rep{a\times b+a\times c}$ ; \quad $a\times(b-c)=\rep{a\times b-a\times c}$.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 2}} \textbf{Opérations posées} (4 points)
+
+Pour 4), on multiplie les deux nombres par 10 : $7,56\div1,8=75,6\div18$.
+\begin{center}
+1) $\begin{array}{r@{\;}*{4}{x}}
+&&3&6\v &5\\
+\times&&&2\v &7\\\hline
+&2&5&5&5\\
++&7&3&0&.\\\hline
+&\rep{9}&\rep{8}\v &\rep{5}&\rep{5}
+\end{array}$ \hspace{.7cm} 2) $\begin{array}{r@{\;}*{5}{x}}
+&&&4\v &0&8\\
+\times&&&&3\v &6\\\hline
+&&2&4&4&8\\
++&1&2&2&4&.\\\hline
+&\rep{1}&\rep{4}\v &\rep{6}&\rep{8}&\rep{8}
+\end{array}$ \hspace{.7cm} 3) $\begin{array}[t]{*{3}{x}|l}
+9&1\v &8&6\\\cline{4-4}
+3&1&&\rep{15,3}\\
+&1&8&\\
+&&0&
+\end{array}$ \hspace{.7cm} 4) $\begin{array}[t]{*{3}{x}|l}
+7&5\v &6&18\\\cline{4-4}
+&3&6&\rep{4,2}\\
+&&0&
+\end{array}$
+\end{center}
+$36,5\times2,7=\rep{98,55}$ ; \quad $4,08\times3,6=\rep{14,688}$ ; \quad $91,8\div6=\rep{15,3}$ ; \quad $7,56\div1,8=\rep{4,2}$.
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 3}} \textbf{Calcul mental} (2 points)
+
+$2,5\times10=\rep{25}$ ; \quad $9,05\times100=\rep{905}$ ; \quad $0,37\times1\,000=\rep{370}$ ; \quad $1,8\times10=\rep{18}$ ;
+
+$48\times0,1=\rep{4,8}$ ; \quad $6,5\times0,01=\rep{0,065}$ ; \quad $900\times0,001=\rep{0,9}$ ; \quad $70\times0,01=\rep{0,7}$.
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 4}} \textbf{Calcul astucieux} (3 points)
+
+\noindent $\begin{aligned}[t]A&=4\times8,3\times2,5\\&=(4\times2,5)\times8,3\\&=10\times8,3\\&=\rep{83}\end{aligned}$ \hfill
+$\begin{aligned}[t]B&=15\times10,4\\&=15\times(10+0,4)\\&=15\times10+15\times0,4\\&=150+6\\&=\rep{156}\end{aligned}$ \hfill
+$\begin{aligned}[t]C&=2,3\times98\\&=2,3\times(100-2)\\&=2,3\times100-2,3\times2\\&=230-4,6\\&=\rep{225,4}\end{aligned}$
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 5}} \textbf{Estimer et approcher} (2,5 points)
+
+\begin{enumerate}
+\item $50\times4=200$ : le bon résultat est \textbf{191,88}.
+\item $\begin{array}[t]{*{4}{x}|l}
+4&7&&&6\\\cline{5-5}
+&5&0&&\rep{7,83}\\
+&&2&0&\\
+&&&2&
+\end{array}$ \hspace{1cm} À une unité près : \textbf{7} ; \quad à 0,1 près : \textbf{7,8} ; \quad à 0,01 près : \textbf{7,83}.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 6}} \textbf{Carrés et cubes} (3 points)
+
+\begin{enumerate}
+\item $1,3^2=1,3\times1,3=\rep{1,69}$ ; \quad $0,4^3=0,4\times0,4\times0,4=\rep{0,064}$.
+\item $\mathcal{A}=7,5^2=7,5\times7,5=56,25$. L'aire du potager est \textbf{56,25 m}$^{\mathbf 2}$.
+\item $\mathcal{V}=0,5^3=0,5\times0,5\times0,5=0,125$. Le volume est \textbf{0,125 m}$^{\mathbf 3}$.
+
+$0,125\times1\,000=125$ : il contient \textbf{125 litres}.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\needspace{4cm}
+\noindent\fbox{\textbf{Exercice 7}} \textbf{La coopérative} (2,5 points)
+
+\begin{enumerate}
+\item $12\times15\,500=186\,000$. Les sacs coûtent \textbf{186\,000 F}.
+\item $186\,000\div8=23\,250$. Chacun doit payer \textbf{23\,250 F}. \quad Contrôle : $23\,250\times8=186\,000$.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\end{document}
