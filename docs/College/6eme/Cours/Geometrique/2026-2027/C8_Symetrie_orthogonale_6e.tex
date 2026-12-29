@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[top=2cm,bottom=2cm,left=1.8cm,right=1.8cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,icomma}
+\usepackage{array,colortbl,enumitem,fancyhdr,lastpage,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.markings,babel}
+\usepackage[hidelinks]{hyperref}
+
+%--------- À modifier si besoin ---------
+\newcommand{\prof}{M. Ba}
+\newcommand{\etab}{Lycée de Dindéfélo}
+\newcommand{\annee}{2026 -- 2027}
+\newcommand{\classe}{6\textsuperscript{e}}
+%----------------------------------------
+
+\definecolor{vert}{RGB}{0,115,70}
+\definecolor{orangec}{RGB}{205,95,0}
+\definecolor{bleu}{RGB}{25,85,155}
+\definecolor{rouge}{RGB}{200,30,40}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\repr}[1]{\mathrel{\rep{#1}}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\rep}[1]{{\color{orangec}\boldsymbol{#1}}}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etab}\chead{\small C8 : Symétrie orthogonale}\rhead{\small Classe de \classe}
+\lfoot{\small\prof}\cfoot{\small\thepage/\pageref*{LastPage}}\rfoot{\small\annee}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{3ex plus 1ex}{1.5ex}{\Large\bfseries\color{vert}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{2ex plus 1ex}{1ex}{\large\bfseries\color{orangec}}}
+\makeatother
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*,itemsep=1pt}
+\frenchsetup{StandardItemLabels=true}
+
+\tcbset{base/.style={enhanced,breakable,arc=2mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,
+  fonttitle=\bfseries,before skip=9pt,after skip=9pt,before upper={\setlength{\parskip}{4pt}}}}
+\newcounter{act}\newcounter{app}\newcounter{exo}
+\newtcolorbox{activite}[1]{base,colback=bleu!5,colframe=bleu,title={\stepcounter{act}Activité \theact\ : #1}}
+\newtcolorbox{application}{base,colback=orangec!6,colframe=orangec,title={\stepcounter{app}Exercice d'application \theapp}}
+\newtcolorbox{correction}{base,colback=white,colframe=gris,boxrule=0pt,leftrule=3pt,arc=0mm,coltitle=gris!60!black,
+  colbacktitle=white,title={Correction}}
+\newtcolorbox{definition}[1][Définition]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{retenir}[1][À retenir]{base,colback=vert!7,colframe=vert,title={#1}}
+\newtcolorbox{remarque}[1][Remarque]{base,colback=yellow!10,colframe=orangec!70,coltitle=black,colbacktitle=yellow!35,title={#1}}
+\newtcolorbox{exemple}{base,colback=white,colframe=vert!55,coltitle=vert!60!black,colbacktitle=vert!15,title={Exemples}}
+\newcommand{\exo}[1]{\needspace{4\baselineskip}\par\medskip\stepcounter{exo}{\bfseries\color{vert}Exercice \theexo\ --- #1}\par}
+\newcommand{\cor}[1]{\needspace{4\baselineskip}\par\medskip{\bfseries\color{gris}Correction de l'exercice #1}\par}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{document}
+% (définitions placées ici à cause du « ; » actif de babel french)
+\newcommand{\px}[4]{\draw[bleu,very thick] (#1-.08,#2-.08)--(#1+.08,#2+.08) (#1-.08,#2+.08)--(#1+.08,#2-.08);\node[#4,inner sep=5pt] at (#1,#2){$#3$};}
+% \ad{x}{y}{rotation} : codage d'un angle droit
+\newcommand{\ad}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[rouge,thick] (.25,0)--(.25,.25)--(0,.25);\end{scope}}
+% \eq{x}{y}{rotation} : équerre (angle droit au point donné) ; \rg{x}{y}{rotation}{longueur} : règle
+\newcommand{\eq}[3]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=yellow!45,fill opacity=.55] (0,0)--(2,0)--(0,1.5)--cycle;\draw[fill=white] (.35,.3)--(1.05,.3)--(.35,.82)--cycle;\end{scope}}
+\newcommand{\rg}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]\draw[fill=gray!25,fill opacity=.7] (0,0) rectangle (#4,.4);\foreach \i in {1,...,8} {\draw (\i*#4/9,.4)--(\i*#4/9,.28);}\end{scope}}
+\tikzset{dr/.style={thick},res/.style={very thick,orangec},arc/.style={thick,vert},
+ code1/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (0,-.13)--(0,.13);}}},
+ code2/.style={postaction={decorate},decoration={markings,mark=at position .5 with {\draw[bleu,thick] (-.05,-.13)--(-.05,.13) (.05,-.13)--(.05,.13);}}}}
+\newcommand{\pp}{\mathrel{/\!/}}
+
+
+\tikzset{axe/.style={very thick,rouge,dash pattern=on 7pt off 2pt on 1.5pt off 2pt},im/.style={very thick,orangec},grille/.style={gray!45,thin}}
+
+\begin{tcolorbox}[enhanced,colback=vert,colframe=vert,coltext=white,arc=3mm]
+\begin{minipage}{.33\linewidth}\small \etab\\Activités géométriques\end{minipage}\hfill
+\begin{minipage}{.3\linewidth}\centering\small Classe de \classe\\Durée : 7 h\end{minipage}\hfill
+\begin{minipage}{.33\linewidth}\raggedleft\small \prof\\Année scolaire \annee\end{minipage}
+
+\medskip\centering{\LARGE\bfseries C8 : SYMÉTRIE ORTHOGONALE\\[2pt] PAR RAPPORT À UNE DROITE DONNÉE}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=white,colframe=vert,title={Objectifs : à la fin de la leçon, l'élève doit être capable de}]
+\begin{enumerate}
+\item restituer la définition de deux points symétriques par rapport à une droite ;
+\item reconnaître dans une figure codée deux points symétriques par rapport à une droite donnée ;
+\item construire le symétrique d'un point par rapport à une droite à l'aide de la règle et de l'équerre ;
+\item construire le symétrique d'un point par rapport à une droite à l'aide du compas ;
+\item construire le symétrique d'un segment, d'une droite, d'une demi-droite, d'une figure simple ;
+\item reconnaître un axe de symétrie d'une figure.
+\end{enumerate}
+\end{tcolorbox}
+
+\textbf{Prérequis :} médiatrice d'un segment, perpendiculaire (C6) ; cercle (C4). \quad \textbf{Matériel :} règle graduée, équerre, compas, feuille blanche.
+
+\begin{center}
+\begin{tabular}{|C{1.6cm}|m{11.4cm}|C{1.8cm}|}
+\hline
+\rowcolor{vert!15}\textbf{Séance}&\centering\arraybackslash\textbf{Contenu}&\textbf{Durée}\\\hline
+1&Points symétriques : définition et reconnaissance&1 h 30\\\hline
+2&Construire le symétrique d'un point (équerre, puis compas)&1 h 30\\\hline
+3&Symétrique d'un segment, d'une droite, d'une demi-droite, d'une figure&2 h\\\hline
+4&Axe de symétrie d'une figure&1 h\\\hline
+5&Exercices d'entraînement&1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{9cm}
+\section{Points symétriques par rapport à une droite}
+
+\begin{activite}{plier une feuille}
+\begin{enumerate}
+\item Prends une feuille blanche et marque un point $A$. Plie la feuille comme tu veux, mais le pli ne doit pas passer par $A$.
+\item Perce les deux épaisseurs au point $A$ avec la pointe du compas, puis déplie la feuille. Le deuxième trou est le point $A'$. Trace en rouge la droite $(d)$ du pli.
+\item Trace le segment $[AA']$. Il coupe $(d)$ en $I$. Mesure $IA$ et $IA'$, puis vérifie avec l'équerre la position de $(d)$ et $(AA')$.
+\item Que représente la droite $(d)$ pour le segment $[AA']$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{.6\linewidth}
+\textbf{1. et 2.} On obtient une figure comme celle-ci.
+
+\textbf{3.} On trouve $IA=IA'$ et $(d)\perp(AA')$.
+
+\textbf{4.} La droite $(d)$ est perpendiculaire à $[AA']$ et passe par son milieu $I$ : c'est la \textbf{médiatrice} de $[AA']$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.9]
+\draw[axe] (0,-1)--(0,1.7) node[right]{$(d)$};\draw[dr,code2] (-1.9,.3)--(0,.3);\draw[dr,code2] (0,.3)--(1.9,.3);\ad{0}{.3}{0}
+\px{-1.9}{.3}{A}{above}\px{1.9}{.3}{A'}{above}\px{0}{.3}{I}{below left}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\needspace{6cm}
+\begin{definition}[Points symétriques]
+\begin{minipage}{.6\linewidth}
+Deux points $A$ et $A'$ sont \textbf{symétriques par rapport à la droite} $(d)$ quand $(d)$ est la \textbf{médiatrice} du segment $[AA']$.
+
+On dit que $A'$ est le \textbf{symétrique} de $A$ dans la \textbf{symétrie orthogonale d'axe} $(d)$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.9]
+\draw[axe] (0,-.8)--(0,1.4) node[right]{$(d)$};\draw[dr,code2] (-1.7,.2)--(0,.2);\draw[dr,code2] (0,.2)--(1.7,.2);\ad{0}{.2}{0}
+\px{-1.7}{.2}{A}{below}\px{1.7}{.2}{A'}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{retenir}[Cas particulier]
+Si un point $B$ est \textbf{sur} la droite $(d)$, alors son symétrique est le point $B$ \textbf{lui-même}.
+\end{retenir}
+
+\needspace{6cm}
+\begin{retenir}[Reconnaître deux points symétriques sur une figure codée]
+Il faut \textbf{deux codages} : l'angle droit \textbf{et} les longueurs égales de chaque côté de $(d)$.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\begin{scope}\draw[axe] (0,-1)--(0,1.2);\draw[dr,code1] (-1.7,0)--(0,0);\draw[dr,code1] (0,0)--(1.7,0);\ad{0}{0}{0}\px{-1.7}{0}{A}{above}\px{1.7}{0}{B}{above}\node at (0,-1.5){\textbf{symétriques}};\end{scope}
+\begin{scope}[xshift=6cm]\draw[axe] (0,-1)--(0,1.2);\draw[dr,code1] (-1.7,0)--(0,0);\draw[dr,code2] (0,0)--(1.1,0);\ad{0}{0}{0}\px{-1.7}{0}{C}{above}\px{1.1}{0}{D}{above}\node at (0,-1.5){\textbf{non} : longueurs différentes};\end{scope}
+\begin{scope}[xshift=12cm]\draw[axe] (0,-1)--(0,1.2);\draw[dr,code1] (-1.6,-.55)--(0,0);\draw[dr,code1] (0,0)--(1.6,.55);\px{-1.6}{-.55}{E}{above}\px{1.6}{.55}{F}{above}\node at (0,-1.5){\textbf{non} : pas d'angle droit};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{retenir}
+
+\needspace{7cm}
+\begin{application}
+\begin{minipage}{.5\linewidth}
+\begin{enumerate}
+\item Dans la figure ci-contre, quels points sont symétriques par rapport à $(d)$ ? Justifie.
+\item Quel est le symétrique du point $G$ par rapport à $(d)$ ?
+\item Complète : « $R$ et $S$ sont symétriques par rapport à $(xy)$ », donc $(xy)$ est la \ldots{} du segment \ldots
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\draw[axe] (0,-2.2)--(0,2.4) node[right]{$(d)$};
+\draw[dr,code2] (-2.2,1.5)--(0,1.5);\draw[dr,code2] (0,1.5)--(2.2,1.5);\ad{0}{1.5}{0}
+\draw[dr,code1] (-1.4,-.9)--(0,-.9);\draw[dr] (0,-.9)--(2.4,-.9);\ad{0}{-.9}{0}
+\px{-2.2}{1.5}{M}{above}\px{2.2}{1.5}{N}{above}\px{-1.4}{-.9}{P}{above}\px{2.4}{-.9}{Q}{above}\px{0}{.3}{G}{right}
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+
+\begin{correction}
+\begin{enumerate}
+\item $M$ et $N$ sont symétriques : le codage montre que $(d)$ est perpendiculaire à $[MN]$ et passe par son milieu. Pour $P$ et $Q$, l'angle est droit, mais les longueurs ne sont pas codées égales : on ne peut pas dire qu'ils sont symétriques.
+\item $G$ est sur $(d)$ : son symétrique est $\rep{G}$ lui-même.
+\item $(xy)$ est la \textbf{médiatrice} du segment $\rep{[RS]}$.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Construire le symétrique d'un point}
+
+\begin{activite}{sans plier}
+\begin{enumerate}
+\item Trace une droite $(d)$ et marque un point $A$ qui n'est pas sur $(d)$.
+\item On veut placer $A'$ sans plier. D'après la définition, sur quelle droite doit se trouver $A'$ ? À quelle distance de $(d)$ ?
+\item Propose une construction avec la règle graduée et l'équerre.
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\textbf{2.} $A'$ est sur la perpendiculaire à $(d)$ passant par $A$, de l'autre côté de $(d)$ et à la même distance que $A$.
+
+\textbf{3.} La construction est donnée dans la méthode 1.
+\end{correction}
+
+\needspace{9cm}
+\begin{retenir}[Méthode 1 : à la règle et à l'équerre]
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\begin{scope}\eq{0}{0}{0}\draw[axe] (-1.6,0)--(2.8,0) node[below]{$(d)$};\draw[dr] (0,1.7)--(0,0);\px{0}{1.4}{A}{left}\node at (.3,-2.5){étape 1};\end{scope}
+\begin{scope}[xshift=6.2cm]\draw[axe] (-1.6,0)--(2.6,0) node[below]{$(d)$};\draw[dr] (0,1.8)--(0,-1.9);\ad{0}{0}{0}\px{0}{1.4}{A}{left}\px{0}{0}{I}{below left}\node at (.3,-2.5){étape 2};\end{scope}
+\begin{scope}[xshift=12.2cm]\draw[axe] (-1.6,0)--(2.6,0) node[below]{$(d)$};\draw[dr,code2] (0,1.4)--(0,0);\draw[dr,code2] (0,0)--(0,-1.4);\draw[dr] (0,1.4)--(0,1.8) (0,-1.4)--(0,-1.9);\ad{0}{0}{0}\px{0}{1.4}{A}{left}\px{0}{0}{I}{below left}\px{0}{-1.4}{A'}{left}\node at (.3,-2.5){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Avec l'équerre, on trace la perpendiculaire à $(d)$ passant par $A$.
+\item On la prolonge de l'autre côté de $(d)$. Elle coupe $(d)$ en $I$.
+\item On reporte la longueur $IA$ de l'autre côté : on place $A'$ tel que $IA'=IA$. On code la figure.
+\end{enumerate}
+\end{retenir}
+
+\needspace{9cm}
+\begin{retenir}[Méthode 2 : au compas]
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+\begin{scope}\draw[axe] (-2.1,0)--(2.6,0) node[below]{$(d)$};\px{.3}{1.5}{A}{above}\px{-1.2}{0}{M}{below}\px{1.6}{0}{N}{below}\node at (.3,-2.6){étape 1};\end{scope}
+\begin{scope}[xshift=6.2cm]\draw[axe] (-2.1,0)--(2.6,0) node[below]{$(d)$};\draw[arc] (-1.2,0)+(52:2.121) arc(52:-60:2.121);\px{.3}{1.5}{A}{above}\px{-1.2}{0}{M}{below}\px{1.6}{0}{N}{below right}\node at (.3,-2.6){étape 2};\end{scope}
+\begin{scope}[xshift=12.2cm]\draw[axe] (-2.1,0)--(2.6,0) node[below]{$(d)$};\draw[arc] (-1.2,0)+(-28:2.121) arc(-28:-62:2.121);\draw[arc,orangec] (1.6,0)+(212:1.985) arc(212:246:1.985);\px{.3}{1.5}{A}{above}\px{-1.2}{0}{M}{below}\px{1.6}{0}{N}{below right}\px{.3}{-1.5}{A'}{right=4pt}\node at (.3,-2.6){étape 3};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item On marque deux points $M$ et $N$ sur la droite $(d)$.
+\item On trace un arc de centre $M$ qui passe par $A$ et qui continue de l'autre côté de $(d)$.
+\item On trace un arc de centre $N$ qui passe aussi par $A$. De l'autre côté de $(d)$, les deux arcs se coupent en $A'$ : c'est le symétrique de $A$.
+\end{enumerate}
+\end{retenir}
+
+\begin{remarque}
+Les deux méthodes donnent le \textbf{même} point : chaque point a un seul symétrique par rapport à une droite. On peut donc vérifier une construction avec l'autre méthode.
+\end{remarque}
+
+\begin{application}
+Trace une droite $(d)$. Marque un point $E$ à 2 cm de $(d)$ et un point $F$ à 3 cm de $(d)$, de l'autre côté.
+\begin{enumerate}
+\item Construis le symétrique $E'$ de $E$ avec la règle et l'équerre.
+\item Construis le symétrique $F'$ de $F$ avec le compas.
+\item Sans mesurer, donne les longueurs $EE'$ et $FF'$.
+\end{enumerate}
+\end{application}
+
+\needspace{6cm}
+\begin{correction}
+\begin{minipage}{.52\linewidth}
+\textbf{1. et 2.} La figure (réduite) est ci-contre.
+
+\textbf{3.} $(d)$ passe par le milieu de $[EE']$ et par le milieu de $[FF']$.
+
+$EE'=2\times2=\rep{4}$ cm \ et \ $FF'=2\times3=\rep{6}$ cm.
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\draw[axe] (-1.5,0)--(6,0) node[right]{$(d)$};
+\draw[dr,code2] (0,2)--(0,0);\draw[dr,code2] (0,0)--(0,-2);\ad{0}{0}{0}
+\draw[arc] (2.5,0)+(43:3.606) arc(43:69:3.606);\draw[arc,orangec] (5.6,0)+(107:3.162) arc(107:126:3.162);
+\px{0}{2}{E}{left}\px{0}{-2}{E'}{left}\px{4.5}{-3}{F}{right}\px{4.5}{3}{F'}{right=4pt}\px{2.5}{0}{M}{below}\px{5.6}{0}{N}{below}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Symétrique d'une figure}
+
+\begin{activite}{le symétrique d'un segment}
+\begin{enumerate}
+\item Trace une droite $(d)$ et un segment $[AB]$ de longueur 4 cm qui ne coupe pas $(d)$. Marque un point $C$ sur $[AB]$.
+\item Construis les symétriques $A'$, $B'$ et $C'$ de $A$, $B$ et $C$ par rapport à $(d)$.
+\item Les points $A'$, $B'$ et $C'$ sont-ils alignés ? Mesure $A'B'$. Que remarques-tu ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{minipage}{.52\linewidth}
+\textbf{3.} Les points $A'$, $B'$ et $C'$ sont \textbf{alignés}. On trouve $A'B'=4$ cm : les segments $[AB]$ et $[A'B']$ ont la \textbf{même longueur}.
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\draw[axe] (0,-.4)--(0,3.1) node[above]{$(d)$};
+\draw[dashed,gris] (-2.6,.2)--(2.6,.2) (-1.8,1.16)--(1.8,1.16) (-.8,2.36)--(.8,2.36);
+\draw[dr] (-2.6,.2)--(-.8,2.36);\draw[im] (2.6,.2)--(.8,2.36);
+\px{-2.6}{.2}{A}{left}\px{-.8}{2.36}{B}{above}\px{-1.8}{1.16}{C}{above left}\px{2.6}{.2}{A'}{right}\px{.8}{2.36}{B'}{above}\px{1.8}{1.16}{C'}{above right}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+\needspace{5cm}
+\begin{retenir}[Propriétés de la symétrie orthogonale]
+\begin{itemize}
+\item Le symétrique d'un \textbf{segment} est un segment de \textbf{même longueur}.
+\item Le symétrique d'une \textbf{droite} est une droite. Le symétrique d'une \textbf{demi-droite} est une demi-droite.
+\item Le symétrique d'un \textbf{cercle} est un cercle de \textbf{même rayon}.
+\item Les symétriques de points alignés sont des points \textbf{alignés}.
+\end{itemize}
+Une figure et sa symétrique sont \textbf{superposables} par pliage le long de l'axe.
+\end{retenir}
+
+\needspace{12cm}
+\begin{retenir}[Méthodes de construction]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|C{2.7cm}|C{5.2cm}|m{6.4cm}|}
+\hline\rowcolor{vert!20}\textbf{Symétrique}&\textbf{Figure}&\centering\arraybackslash\textbf{Construction}\\\hline
+d'un \textbf{segment} $[AB]$&\rule{0pt}{2.3cm}\begin{tikzpicture}[scale=.72]\draw[axe] (0,-.2)--(0,2.2);\draw[dr] (-2.3,.2)--(-.8,1.7);\draw[im] (2.3,.2)--(.8,1.7);\px{-2.3}{.2}{A}{below}\px{-.8}{1.7}{B}{above left}\px{2.3}{.2}{A'}{below}\px{.8}{1.7}{B'}{above right}\end{tikzpicture}&On construit $A'$ et $B'$, symétriques des extrémités, puis on trace $[A'B']$.\\\hline
+d'une \textbf{droite} $(AB)$&\rule{0pt}{2.7cm}\begin{tikzpicture}[scale=.72]\draw[axe] (0,-.2)--(0,2.7);\draw[dr] (-2.6,-.05)--(.5,2.533);\draw[im] (2.6,-.05)--(-.5,2.533);\px{-2}{.45}{A}{above left}\px{-1.1}{1.2}{B}{above left}\px{2}{.45}{A'}{above right}\px{1.1}{1.2}{B'}{above right}\px{0}{2.117}{K}{right=5pt}\end{tikzpicture}&On construit les symétriques de deux points de la droite, puis on trace $(A'B')$. Si la droite coupe l'axe en $K$, alors $K$ est aussi sur $(A'B')$ : un seul autre point suffit.\\\hline
+d'une \textbf{demi-droite} $[AB)$&\rule{0pt}{2.2cm}\begin{tikzpicture}[scale=.72]\draw[axe] (0,-.2)--(0,2.2);\draw[dr] (-.7,.3)--(-2.8,2);\draw[im] (.7,.3)--(2.8,2);\px{-.7}{.3}{A}{below left}\px{-1.9}{1.271}{B}{below left}\px{.7}{.3}{A'}{below right}\px{1.9}{1.271}{B'}{below right}\end{tikzpicture}&On construit $A'$, symétrique de l'origine, et $B'$, puis on trace $[A'B')$.\\\hline
+d'un \textbf{cercle} de centre $O$&\rule{0pt}{2.2cm}\begin{tikzpicture}[scale=.72]\draw[axe] (0,-.1)--(0,2.3);\draw[dr] (-1.5,1.1) circle(1);\draw[im] (1.5,1.1) circle(1);\px{-1.5}{1.1}{O}{below}\px{1.5}{1.1}{O'}{below}\end{tikzpicture}&On construit $O'$, symétrique du centre, puis on trace le cercle de centre $O'$ et de \textbf{même rayon}.\\\hline
+d'un \textbf{polygone}&\rule{0pt}{2.2cm}\begin{tikzpicture}[scale=.72]\draw[axe] (0,-.2)--(0,2.2);\draw[dr] (-2.6,.4)--(-.6,.2)--(-1.4,1.8)--cycle;\draw[im] (2.6,.4)--(.6,.2)--(1.4,1.8)--cycle;\end{tikzpicture}&On construit le symétrique de chaque \textbf{sommet}, puis on les joint dans le même ordre.\\\hline
+\end{tabular}
+\end{center}
+\end{retenir}
+
+\needspace{8.5cm}
+\begin{application}
+\begin{minipage}{.44\linewidth}
+\begin{enumerate}
+\item Reproduis la figure sur ton cahier quadrillé, puis construis le symétrique du triangle $ABC$ par rapport à la droite $(d)$.
+\item On sait que $AB=5$ carreaux. Donne la longueur $A'B'$. Justifie.
+\item Le cercle de centre $B$ passe par $C$. Décris son symétrique.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\begin{tikzpicture}[scale=.55]
+\draw[grille] (0,0) grid (14,6);
+\draw[axe] (7,-.3)--(7,6.4) node[right]{$(d)$};
+\draw[dr] (1,1)--(6,1)--(3,5)--cycle;
+\px{1}{1}{A}{below}\px{6}{1}{B}{below}\px{3}{5}{C}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+
+\needspace{5.5cm}
+\begin{correction}
+\begin{minipage}{.44\linewidth}
+\begin{enumerate}
+\item On compte les carreaux entre chaque sommet et $(d)$ : 6 pour $A$, 1 pour $B$, 4 pour $C$. On reporte autant de carreaux de l'autre côté.
+\item $A'B'=\rep{5}$ carreaux, car le symétrique d'un segment est un segment de même longueur.
+\item C'est le cercle de centre $B'$ qui passe par $C'$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\begin{tikzpicture}[scale=.55]
+\draw[grille] (0,0) grid (14,6);
+\draw[axe] (7,-.3)--(7,6.4) node[right]{$(d)$};
+\draw[dr] (1,1)--(6,1)--(3,5)--cycle;\draw[im] (13,1)--(8,1)--(11,5)--cycle;
+\px{1}{1}{A}{below}\px{6}{1}{B}{below}\px{3}{5}{C}{above}\px{13}{1}{A'}{below}\px{8}{1}{B'}{below}\px{11}{5}{C'}{above}
+\end{tikzpicture}
+\end{minipage}
+\end{correction}
+
+%=====================================================
+\needspace{9cm}
+\section{Axe de symétrie d'une figure}
+
+\begin{activite}{plier pour superposer}
+Découpe dans du papier un rectangle qui n'est pas un carré, un carré et un disque.
+\begin{enumerate}
+\item Cherche toutes les façons de plier chaque figure pour que les deux parties se superposent exactement.
+\item Plie le rectangle le long d'une diagonale. Les deux parties se superposent-elles ?
+\end{enumerate}
+\end{activite}
+
+\begin{correction}
+\begin{enumerate}
+\item Rectangle : 2 pliages. \quad Carré : 4 pliages. \quad Disque : autant que l'on veut, en pliant toujours par le centre.
+\item Non : la diagonale du rectangle ne donne pas deux parties qui se superposent.
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Axe de symétrie]
+Une droite $(d)$ est un \textbf{axe de symétrie} d'une figure quand la figure est \textbf{sa propre symétrique} par rapport à $(d)$.
+
+Si on plie le long de $(d)$, les deux parties de la figure se superposent exactement.
+\end{definition}
+
+\needspace{11.5cm}
+\begin{retenir}[Axes de symétrie de quelques figures]
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}\draw[dr] (-1.5,0)--(1.5,0);\draw[axe] (0,-1.1)--(0,1.1) (-2.2,0)--(-1.5,0) (1.5,0)--(2.2,0);\px{-1.5}{0}{A}{above}\px{1.5}{0}{B}{above}\node[align=center] at (0,-2.2){segment\\\textbf{2 axes}};\end{scope}
+\begin{scope}[xshift=6cm]\draw[dr] (-1.2,-1)--(1.2,-1)--(0,1.3)--cycle;\draw[axe] (0,-1.5)--(0,1.8);\node[align=center] at (0,-2.2){triangle isocèle\\\textbf{1 axe}};\end{scope}
+\begin{scope}[xshift=12cm]\draw[dr] (90:1.3)--(210:1.3)--(330:1.3)--cycle;\draw[axe] (90:1.75)--(270:1.2) (210:1.75)--(30:1.2) (330:1.75)--(150:1.2);\node[align=center] at (0,-2.2){triangle équilatéral\\\textbf{3 axes}};\end{scope}
+\begin{scope}[yshift=-5.3cm]\draw[dr] (-1.6,-.9) rectangle (1.6,.9);\draw[axe] (0,-1.4)--(0,1.4) (-2.2,0)--(2.2,0);\node[align=center] at (0,-2.3){rectangle\\\textbf{2 axes}};\end{scope}
+\begin{scope}[shift={(6,-5.3)}]\draw[dr] (-1.1,-1.1) rectangle (1.1,1.1);\draw[axe] (0,-1.6)--(0,1.6) (-1.6,0)--(1.6,0) (-1.5,-1.5)--(1.5,1.5) (-1.5,1.5)--(1.5,-1.5);\node[align=center] at (0,-2.3){carré\\\textbf{4 axes}};\end{scope}
+\begin{scope}[shift={(12,-5.3)}]\draw[dr] (0,0) circle(1.2);\foreach \a in {20,75,140} {\draw[axe] (\a:1.7)--(\a:-1.7);}\node[align=center] at (0,-2.3){cercle : toute droite\\passant par le centre};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{retenir}
+
+\begin{remarque}[Attention]
+\begin{itemize}
+\item Partager une figure en deux parties de même forme ne suffit pas : les \textbf{diagonales d'un rectangle} (qui n'est pas un carré) \textbf{ne sont pas} des axes de symétrie.
+\item Une figure peut n'avoir \textbf{aucun} axe de symétrie.
+\end{itemize}
+\end{remarque}
+
+\needspace{6cm}
+\begin{application}
+\begin{enumerate}
+\item Combien d'axes de symétrie ont ces lettres majuscules ? Trace-les.
+\begin{center}
+\begin{tikzpicture}[line width=2.2pt,line cap=round,scale=.95]
+\draw (0,0)--(.6,1.5)--(1.2,0) (.24,.6)--(.96,.6);
+\draw (2.6,0)--(2.6,1.5) (3.7,0)--(3.7,1.5) (2.6,.75)--(3.7,.75);
+\draw (5.1,0)--(5.1,1.5)--(6.2,0)--(6.2,1.5);
+\draw (7.6,1.5)--(8.8,1.5) (8.2,1.5)--(8.2,0);
+\draw (10.2,0)--(11.3,1.5) (10.2,1.5)--(11.3,0);
+\end{tikzpicture}
+\end{center}
+\item La droite $(d)$ est-elle un axe de symétrie de la figure ? Justifie.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}\draw[dr] (0,1.3)--(1,0)--(0,-1.3)--(-1,0)--cycle;\draw[axe] (0,-1.8)--(0,1.8) node[right]{$(d)$};\node at (0,-2.3){a) losange};\end{scope}
+\begin{scope}[xshift=6cm]\draw[dr] (-1.6,-.8)--(.8,-.8)--(1.6,.8)--(-.8,.8)--cycle;\draw[axe] (0,-1.6)--(0,1.6) node[right]{$(d)$};\node at (0,-2.3){b)};\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{application}
+
+\needspace{5cm}
+\begin{correction}
+\begin{enumerate}
+\item A : \textbf{1} axe (vertical) ; \ H : \textbf{2} axes ; \ N : \textbf{aucun} axe ; \ T : \textbf{1} axe (vertical) ; \ X : \textbf{2} axes.
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\begin{scope}[line width=2pt,line cap=round,gray!70]
+\draw (0,0)--(.6,1.5)--(1.2,0) (.24,.6)--(.96,.6);
+\draw (2.6,0)--(2.6,1.5) (3.7,0)--(3.7,1.5) (2.6,.75)--(3.7,.75);
+\draw (5.1,0)--(5.1,1.5)--(6.2,0)--(6.2,1.5);
+\draw (7.6,1.5)--(8.8,1.5) (8.2,1.5)--(8.2,0);
+\draw (10.2,0)--(11.3,1.5) (10.2,1.5)--(11.3,0);\end{scope}
+\draw[axe] (.6,-.3)--(.6,1.9) (3.15,-.3)--(3.15,1.8) (2.2,.75)--(4.1,.75) (8.2,-.3)--(8.2,1.9) (10.75,-.3)--(10.75,1.8) (9.8,.75)--(11.7,.75);
+\end{tikzpicture}
+\end{center}
+\item a) \textbf{Oui} : en pliant le long de $(d)$, les deux parties se superposent.
+
+b) \textbf{Non} : en pliant le long de $(d)$, les deux parties ne se superposent pas.
+\end{enumerate}
+\end{correction}
+
+%=====================================================
+\newpage
+\section*{Exercices d'entraînement}
+
+\exo{Question de cours}
+Complète :
+\begin{enumerate}
+\item Deux points $A$ et $A'$ sont symétriques par rapport à la droite $(d)$ quand $(d)$ est la \ldots{} du segment \ldots
+\item Si un point $B$ appartient à $(d)$, alors son symétrique est \ldots
+\item Le symétrique d'un cercle de rayon 3 cm est un \ldots{} de rayon \ldots
+\end{enumerate}
+
+\exo{Lire une figure codée}
+\begin{minipage}{.5\linewidth}
+\begin{enumerate}
+\item Quel est le symétrique du point $A$ par rapport à $(d)$ ? et celui du point $C$ ?
+\item Les points $E$ et $F$ sont-ils symétriques par rapport à $(d)$ ? Justifie.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\draw[axe] (0,-1.9)--(0,2.3) node[right]{$(d)$};
+\draw[dr,code1] (-1.5,1.5)--(0,1.5);\draw[dr,code1] (0,1.5)--(1.5,1.5);\ad{0}{1.5}{0}
+\draw[dr,code2] (-2.2,-1.5)--(0,-.7);\draw[dr,code2] (0,-.7)--(2.2,.1);
+\px{-1.5}{1.5}{A}{above}\px{1.5}{1.5}{B}{above}\px{0}{.5}{C}{left}\px{-2.2}{-1.5}{E}{above}\px{2.2}{.1}{F}{above}
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Construire des symétriques}
+\begin{enumerate}
+\item Trace une droite $(d)$ et marque un point $R$ à 2,5 cm de $(d)$. Construis son symétrique $R'$ à la règle et à l'équerre.
+\item Marque un autre point $S$ et construis son symétrique $S'$ au compas.
+\item Compare les longueurs $RS$ et $R'S'$. Justifie.
+\end{enumerate}
+
+\exo{Sur un quadrillage}
+\begin{minipage}{.44\linewidth}
+Reproduis la figure et construis le symétrique du polygone $ABCDE$ par rapport à la droite $(d)$. Que remarques-tu pour les points $D$ et $E$ ?
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\begin{tikzpicture}[scale=.4]
+\draw[grille] (0,0) grid (12,7);
+\draw[axe] (6,-.3)--(6,7.4) node[right]{$(d)$};
+\draw[dr] (1,1)--(1,4)--(4,6)--(6,5)--(6,1)--cycle;
+\px{1}{1}{A}{below}\px{1}{4}{B}{left}\px{4}{6}{C}{above}\px{6}{5}{D}{right}\px{6}{1}{E}{below right}
+\end{tikzpicture}
+\end{minipage}
+
+\exo{Utiliser les propriétés}
+Un triangle $ABC$ a pour symétrique $A'B'C'$ par rapport à une droite. On sait que $AB=4$ cm, $BC=5,5$ cm et $AC=3$ cm.
+\begin{enumerate}
+\item Donne les longueurs $A'B'$, $B'C'$ et $A'C'$. Justifie.
+\item Calcule le périmètre du triangle $A'B'C'$.
+\end{enumerate}
+
+\exo{Axes de symétrie}
+Combien d'axes de symétrie ont ces figures : \quad a) un carré ; \quad b) un rectangle qui n'est pas un carré ; \quad c) un triangle équilatéral ; \quad d) un cercle ?
+
+\exo{Vrai ou faux ?}
+Réponds par vrai ou faux et corrige les phrases fausses.
+\begin{enumerate}
+\item Si $IA=IA'$ et si $I$ est sur $(d)$, alors $A$ et $A'$ sont toujours symétriques par rapport à $(d)$.
+\item Le symétrique d'un segment de 6 cm est un segment de 6 cm.
+\item Une diagonale d'un rectangle est toujours un axe de symétrie de ce rectangle.
+\item La médiatrice d'un segment est un axe de symétrie de ce segment.
+\end{enumerate}
+
+\newpage
+\section*{Correction des exercices d'entraînement}
+
+\cor{1}
+\begin{enumerate}
+\item $(d)$ est la \textbf{médiatrice} du segment $\rep{[AA']}$.
+\item Son symétrique est $\rep{B}$ \textbf{lui-même}.
+\item C'est un \textbf{cercle} de rayon \textbf{3 cm}.
+\end{enumerate}
+
+\cor{2}
+\begin{enumerate}
+\item Le symétrique de $A$ est $\rep{B}$ : $(d)$ est la médiatrice de $[AB]$. \quad $C$ est sur $(d)$ : son symétrique est $\rep{C}$ lui-même.
+\item Non : $(d)$ passe par le milieu de $[EF]$, mais l'angle n'est pas codé droit et $(d)$ n'est pas perpendiculaire à $(EF)$.
+\end{enumerate}
+
+\cor{3}
+\textbf{1.} On trace la perpendiculaire à $(d)$ passant par $R$, puis on place $R'$ à 2,5 cm de l'autre côté.
+
+\textbf{2.} On marque $M$ et $N$ sur $(d)$. On trace les arcs de centres $M$ et $N$ passant par $S$ : ils se coupent en $S'$.
+
+\textbf{3.} $R'S'=RS$, car le symétrique du segment $[RS]$ est le segment $[R'S']$, de même longueur.
+
+\needspace{5.5cm}
+\cor{4}
+\begin{minipage}{.44\linewidth}
+Les points $D$ et $E$ sont sur l'axe $(d)$ : ils sont leurs propres symétriques. Le symétrique de $ABCDE$ est le polygone $A'B'C'DE$.
+\end{minipage}\hfill
+\begin{minipage}{.52\linewidth}\centering
+\begin{tikzpicture}[scale=.5]
+\draw[grille] (0,0) grid (12,7);
+\draw[dr] (1,1)--(1,4)--(4,6)--(6,5)--(6,1)--cycle;\draw[im] (6,1)--(11,1)--(11,4)--(8,6)--(6,5);
+\draw[axe] (6,-.3)--(6,7.4) node[right]{$(d)$};
+\px{1}{1}{A}{below}\px{1}{4}{B}{left}\px{4}{6}{C}{above}\px{6}{5}{D}{below right}\px{6}{1}{E}{below right}\px{11}{1}{A'}{below}\px{11}{4}{B'}{right}\px{8}{6}{C'}{above}
+\end{tikzpicture}
+\end{minipage}
+
+\cor{5}
+\begin{enumerate}
+\item Le symétrique d'un segment est un segment de même longueur : $A'B'=\rep{4}$ cm, $B'C'=\rep{5,5}$ cm et $A'C'=\rep{3}$ cm.
+\item $4+5,5+3=12,5$ : le périmètre de $A'B'C'$ est \textbf{12,5 cm}, comme celui de $ABC$.
+\end{enumerate}
+
+\cor{6}
+a) \textbf{4} axes ; \quad b) \textbf{2} axes ; \quad c) \textbf{3} axes ; \quad d) une \textbf{infinité} : toutes les droites passant par le centre.
+
+\cor{7}
+\begin{enumerate}
+\item \textbf{Faux} : il faut aussi que $I$ soit sur $[AA']$ et que $(d)$ soit \textbf{perpendiculaire} à $(AA')$.
+\item \textbf{Vrai} : la symétrie orthogonale conserve les longueurs.
+\item \textbf{Faux} : c'est vrai seulement si le rectangle est un carré.
+\item \textbf{Vrai} : en pliant le long de la médiatrice, les deux moitiés du segment se superposent.
+\end{enumerate}
+
+\end{document}
