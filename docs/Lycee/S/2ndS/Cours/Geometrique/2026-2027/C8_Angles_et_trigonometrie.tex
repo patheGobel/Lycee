@@ -1,0 +1,1044 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C8 : Angles et trigonométrie}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,breakable=false,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,breakable=false,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,breakable=false,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,breakable=false,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités géométriques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 14 h}\\[6pt]
+{\Large\bfseries\color{vert} C8 : ANGLES ET TRIGONOMÉTRIE}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=-1pt,topsep=1pt]
+\item restituer la définition du radian ;
+\item convertir les degrés en radians et inversement ;
+\item calculer la longueur d'un arc de cercle ;
+\item démontrer qu'un quadrilatère est inscriptible dans un cercle ;
+\item reconnaître sur un dessin codé un angle orienté de demi-droites ou de vecteurs ;
+\item déterminer la mesure principale d'un angle orienté ;
+\item construire un angle de demi-droites ou de vecteurs connaissant sa mesure principale ;
+\item restituer la définition du cercle trigonométrique ;
+\item utiliser les configurations du cercle trigonométrique ;
+\item restituer la relation fondamentale $\cos^2x+\sin^2x=1$ ;
+\item utiliser la relation fondamentale $\cos^2x+\sin^2x=1$ ;
+\item restituer les relations entre les lignes trigonométriques des angles opposés, complémentaires, supplémentaires ;
+\item déterminer $\cos x$, $\sin x$, $\tan x$ en utilisant les angles remarquables, les angles associés, la calculatrice ;
+\item étudier le signe de $\cos x$ et de $\sin x$ connaissant la mesure principale $x$.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|l|c|c|}\hline
+\textbf{Semaine} & \textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+Semaine 2 (4 h) & I. Le radian et la longueur d'un arc & 1, 2 et 3 & 1 h 45\\
+ & II. Angles inscrits, quadrilatères inscriptibles & 4 & 2 h 15\\\hline
+Semaine 3 (5 h) & III. Angles orientés & 5, 6 et 7 & 3 h\\
+ & IV. Cercle trigonométrique, cosinus et sinus & 8 et 14 & 2 h\\\hline
+Semaine 4 (5 h) & V. La relation fondamentale & 10 et 11 & 1 h 30\\
+ & VI. Angles associés & 9 et 12 & 2 h\\
+ & VII. Calculer un cosinus, un sinus, une tangente & 13 & 1 h 30\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\par\Needspace{12cm}
+\section{Le radian et la longueur d'un arc \duree{1 h 45}}
+\subsection{Définition du radian}
+
+\begin{activite}
+$(\mathcal C)$ est un cercle de centre $O$ et de rayon $r$. On rappelle que la longueur d'un arc est \textbf{proportionnelle} à l'angle au centre qui l'intercepte.
+\begin{enumerate}
+\item Recopier et compléter le tableau.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|}\hline
+\textbf{Angle au centre} & $360^\circ$ & $180^\circ$ & $90^\circ$ & $60^\circ$\\\hline
+\textbf{Longueur de l'arc} & $2\pi r$ & & & \\\hline
+\end{tabular}
+\end{center}
+\item On découpe une ficelle de longueur $r$ et on la pose sur le cercle. Quel angle au centre, en degrés, intercepte-t-elle ? Cet angle dépend-il de $r$ ?
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $180^\circ$ : $\pi r$ ; \quad $90^\circ$ : $\frac{\pi r}2$ ; \quad $60^\circ$ : $\frac{\pi r}3$.
+\item
+$\begin{aligned}[t]
+\text{angle}&=\frac{180\times r}{\pi r}\\
+&=\frac{180}\pi\approx57{,}3^\circ
+\end{aligned}$\\*[4pt]
+Il ne dépend pas de $r$ : on peut donc le choisir comme \textbf{unité d'angle}.
+\end{enumerate}
+\end{corrige}
+
+\begin{minipage}{0.66\linewidth}
+\begin{definition}[ : radian]
+Le \textbf{radian} (rad) est la mesure d'un angle au centre qui intercepte un arc de longueur \textbf{égale au rayon} du cercle.
+\end{definition}
+\begin{propriete}[ : conversion]
+Un angle plat mesure $\boxed{180^\circ=\pi\rad}$. Les mesures en degrés et en radians sont proportionnelles :
+\[\alpha_{\text{rad}}=\frac\pi{180}\times d_{\text{deg}}\qquad\quad d_{\text{deg}}=\frac{180}\pi\times\alpha_{\text{rad}}\]
+\end{propriete}
+\end{minipage}\hfill
+\begin{minipage}{0.3\linewidth}\centering
+\begin{tikzpicture}[scale=1.7]
+\draw[thick] (0,0) circle (1);\draw[vert,thick] (0,0)--(1,0) node[midway,below]{\small$r$};\draw[vert,thick] (0,0)--(57.3:1);
+\draw[orangef,line width=2pt] (1,0) arc (0:57.3:1);\node[orangef] at (28:1.22) {\small$r$};
+\draw (0.3,0) arc (0:57.3:0.3);\node at (28:0.52) {\scriptsize$1$ rad};\node[pt] at (0,0) {};\node[below left] at (0,0) {\small$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Valeurs à connaître :}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}\hline
+\textbf{Degrés} & $0$ & $30$ & $45$ & $60$ & $90$ & $120$ & $135$ & $150$ & $180$\\\hline
+\textbf{Radians} & $0$ & $\fpi{}6$ & $\fpi{}4$ & $\fpi{}3$ & $\fpi{}2$ & $\fpi23$ & $\fpi34$ & $\fpi56$ & $\pi$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{remarque}
+Il existe une troisième unité, le \textbf{grade} : un angle plat mesure $200$ gr, donc un angle droit mesure $100$ gr.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Convertir en radians : \quad $36^\circ$ ; \quad $75^\circ$ ; \quad $210^\circ$.
+\item Convertir en degrés : \quad $\fpi25\rad$ ; \quad $\fpi7{12}\rad$ ; \quad $2\rad$ (à $0{,}1^\circ$ près).
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $36\times\frac\pi{180}=\fpi{}5$ ; \qquad $75\times\frac\pi{180}=\fpi5{12}$ ; \qquad $210\times\frac\pi{180}=\fpi76$.
+\item $\fpi25$ : $\frac{2\times180}5=72^\circ$ ; \qquad $\fpi7{12}$ : $\frac{7\times180}{12}=105^\circ$ ; \qquad $2\rad$ : $\frac{2\times180}\pi\approx114{,}6^\circ$.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Longueur d'un arc de cercle}
+
+\begin{propriete}
+Sur un cercle de rayon $r$, un angle au centre de $\alpha$ \textbf{radians} intercepte un arc de longueur $\boxed{\ell=r\,\alpha}$.
+\end{propriete}
+\textbf{Preuve.} Un angle de $1\rad$ intercepte un arc de longueur $r$. Par proportionnalité, $\alpha\rad$ interceptent $\alpha\times r$.
+
+\begin{remarque}
+Cette formule n'est vraie qu'avec un angle \textbf{en radians} : si l'angle est en degrés, on le convertit d'abord. $\ell$ et $r$ sont exprimés dans la même unité.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Calculer la longueur d'un arc intercepté par un angle au centre de $\fpi{}3\rad$ sur un cercle de rayon $2$ cm.
+\item Même question pour un angle de $75^\circ$ et un rayon de $6$ cm.
+\item La grande aiguille d'une horloge mesure $12$ cm. Quelle distance parcourt sa pointe en $20$ minutes ?
+\item Sur un cercle de rayon $4$ cm, un arc mesure $10$ cm. Calculer l'angle au centre en radians, puis en degrés.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\ell=2\times\fpi{}3=\fpi23\approx2{,}1$ cm.
+\item $75^\circ=\fpi5{12}\rad$, donc $\ell=6\times\fpi5{12}=\fpi52\approx7{,}9$ cm.
+\item En $60$ minutes, l'aiguille tourne de $2\pi\rad$, donc de $\fpi23\rad$ en $20$ minutes : $\ell=12\times\fpi23=8\pi\approx25{,}1$ cm.
+\item $\alpha=\frac\ell r=\frac{10}4=2{,}5\rad$, soit $2{,}5\times\frac{180}\pi\approx143{,}2^\circ$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{10cm}
+\section{Angles inscrits et quadrilatères inscriptibles \duree{2 h 15}}
+\subsection{Angle inscrit et angle au centre}
+
+\begin{definition}[s]
+\begin{itemize}
+\item Un \textbf{angle au centre} a pour sommet le \textbf{centre} du cercle.
+\item Un \textbf{angle inscrit} a pour sommet un \textbf{point du cercle}, et ses côtés recoupent le cercle.
+\end{itemize}
+\end{definition}
+
+\begin{activite}
+$A$, $B$ et $M$ sont trois points d'un cercle de centre $O$, tels que $[MB]$ est un diamètre.
+
+\begin{minipage}{0.66\linewidth}
+\begin{enumerate}
+\item Quelle est la nature du triangle $OAM$ ? Comparer $\geo{OMA}$ et $\geo{OAM}$.
+\item Exprimer $\geo{AOM}$ en fonction de $\geo{AMB}$, puis en déduire $\geo{AOB}$ en fonction de $\geo{AMB}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.3\linewidth}\centering
+\begin{tikzpicture}[scale=1.35]
+\draw[thick] (0,0) circle (1);\coordinate (M) at (120:1);\coordinate (B) at (-60:1);\coordinate (A) at (200:1);
+\draw (M)--(B);\draw[vert,thick] (M)--(A)--(0,0);\draw[gray] (A)--(B);
+\foreach \n/\a in {M/120,B/-60,A/200} {\node[pt] at (\a:1) {};\node at (\a:1.22) {\small$\n$};}
+\node[pt] at (0,0) {};\node[right] at (0,0) {\small$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $OA=OM$ : le triangle $OAM$ est isocèle en $O$, donc $\geo{OAM}=\geo{OMA}=\geo{AMB}$.
+\item La somme des angles du triangle $OAM$ est $180^\circ$ et $M$, $O$, $B$ sont alignés :\\*[4pt]
+$\begin{aligned}[t]
+\geo{AOM}&=180^\circ-2\,\geo{AMB}
+\end{aligned}\qquad\text{donc}\qquad\begin{aligned}[t]
+\geo{AOB}&=180^\circ-\geo{AOM}\\
+&=2\,\geo{AMB}
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}[s]
+\begin{enumerate}
+\item L'angle au centre est le \textbf{double} de l'angle inscrit qui intercepte le même arc : \; $\boxed{\geo{AOB}=2\,\geo{AMB}}$
+\item Deux angles inscrits qui interceptent le même arc sont \textbf{égaux}.
+\item Si $[AB]$ est un diamètre et $M$ un point du cercle distinct de $A$ et $B$, alors $\geo{AMB}=90^\circ$.
+\end{enumerate}
+\end{propriete}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\begin{scope}
+\draw[thick] (0,0) circle (1);\draw[vert,thick] (210:1)--(0,0)--(-30:1);\draw[orangef,thick] (210:1)--(100:1)--(-30:1);
+\foreach \n/\a in {A/210,B/-30,M/100} {\node[pt] at (\a:1) {};\node at (\a:1.22) {\small$\n$};}
+\node[above right] at (0,-0.05) {\small$O$};\node at (0,-1.5) {\small propriété 1};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\draw[thick] (0,0) circle (1);\draw[vert,thick] (210:1)--(120:1)--(-30:1);\draw[orangef,thick] (210:1)--(55:1)--(-30:1);
+\foreach \n/\a in {A/210,B/-30,M/120,N/55} {\node[pt] at (\a:1) {};\node at (\a:1.22) {\small$\n$};}
+\node at (0,-1.5) {\small propriété 2};
+\end{scope}
+\begin{scope}[xshift=8.4cm]
+\draw[thick] (0,0) circle (1);\draw (-1,0)--(1,0);\draw[orangef,thick] (-1,0)--(65:1)--(1,0);
+\foreach \n/\a in {A/180,B/0,M/65} {\node[pt] at (\a:1) {};\node at (\a:1.22) {\small$\n$};}
+\coordinate (m) at (65:1);\draw ($(m)!0.13!(-1,0)$)--($(m)!0.13!(-1,0)+(m)!0.22!(1,0)-(m)$)--($(m)!0.22!(1,0)$);
+\node[pt] at (0,0) {};\node[below] at (0,0) {\small$O$};\node at (0,-1.5) {\small propriété 3};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{remarque}
+Si l'angle inscrit est obtus, l'arc intercepté est plus grand qu'un demi-cercle : l'angle au centre associé est alors l'angle rentrant (plus de $180^\circ$).
+\end{remarque}
+
+\begin{application}
+$A$, $B$, $C$ et $D$ sont placés dans cet ordre sur un cercle de centre $O$. On donne $\geo{AOB}=80^\circ$, $\geo{BAC}=55^\circ$ et $\geo{CBD}=35^\circ$.
+
+\begin{minipage}{0.66\linewidth}
+\begin{enumerate}
+\item Calculer $\geo{ACB}$ et $\geo{ADB}$.
+\item Calculer $\geo{CAD}$, puis $\geo{BAD}$. Que peut-on dire de $[BD]$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.3\linewidth}\centering
+\begin{tikzpicture}[scale=1.3]
+\draw[thick] (0,0) circle (1);\coordinate (A) at (170:1);\coordinate (B) at (250:1);\coordinate (C) at (0:1);\coordinate (D) at (70:1);
+\draw (A)--(B)--(C)--(D)--cycle;\draw[vert] (A)--(C);\draw[orangef] (B)--(D);\draw[dashed] (A)--(0,0);
+\foreach \n/\a in {A/170,B/250,C/0,D/70} {\node[pt] at (\a:1) {};\node at (\a:1.22) {\small$\n$};}
+\node[pt] at (0,0) {};\node[below right] at (0,0.02) {\small$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\geo{ACB}$ et $\geo{ADB}$ interceptent le même arc que l'angle au centre $\geo{AOB}$ : $\geo{ACB}=\geo{ADB}=\frac{80^\circ}2=40^\circ$.
+\item $\geo{CAD}$ et $\geo{CBD}$ interceptent le même arc $CD$ : $\geo{CAD}=35^\circ$. Donc $\geo{BAD}=55^\circ+35^\circ=90^\circ$ : l'angle au centre associé est plat, donc $[BD]$ est un diamètre.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Quadrilatère inscriptible}
+
+\begin{definition}
+Un quadrilatère est \textbf{inscriptible} dans un cercle si ses \textbf{quatre} sommets appartiennent à un même cercle. On dit aussi que ses sommets sont \textbf{cocycliques}.
+\end{definition}
+
+\begin{propriete}[s caractéristiques]
+Soit $ABCD$ un quadrilatère \textbf{convexe}.
+\begin{enumerate}
+\item $ABCD$ est inscriptible $\Leftrightarrow$ deux angles opposés sont \textbf{supplémentaires} : $\boxed{\geo A+\geo C=180^\circ}$ \; (ou $\geo B+\geo D=180^\circ$).
+\item $ABCD$ est inscriptible $\Leftrightarrow$ deux sommets voisins voient le côté opposé sous le \textbf{même angle} : par exemple $\geo{ACB}=\geo{ADB}$.
+\end{enumerate}
+\end{propriete}
+\textbf{Preuve (sens direct du 1).} Si $ABCD$ est inscrit dans un cercle de centre $O$, les angles $\geo A$ et $\geo C$ interceptent deux arcs qui forment le cercle entier. Les angles au centre associés ont pour somme $360^\circ$, donc $\geo A+\geo C=\frac{360^\circ}2=180^\circ$. Le sens réciproque est admis.
+
+\begin{methode}[ : démontrer qu'un quadrilatère convexe est inscriptible]
+\begin{itemize}
+\item montrer que deux angles opposés ont pour somme $180^\circ$ ;
+\item ou montrer que deux sommets voisins voient le côté opposé sous le même angle ;
+\item ou trouver un segment vu sous un \textbf{angle droit} depuis les deux autres points : le cercle a pour diamètre ce segment ;
+\item ou trouver un point situé à \textbf{égale distance} des quatre sommets.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item $ABCD$ est un quadrilatère convexe tel que $\geo B=\geo D=90^\circ$. Démontrer que $ABCD$ est inscriptible et préciser le centre du cercle.
+\item $ABCD$ est un trapèze isocèle de bases $[AB]$ et $[CD]$. Démontrer qu'il est inscriptible.
+\item $ABC$ est un triangle dont les trois angles sont aigus. $H$ est le pied de la hauteur issue de $B$, $K$ celui de la hauteur issue de $C$, et $(BH)$ et $(CK)$ se coupent en $I$. Démontrer que les points $B$, $C$, $H$ et $K$ sont cocycliques, puis que $AKIH$ est inscriptible.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\geo B+\geo D=180^\circ$, donc $ABCD$ est inscriptible. De plus, $ABC$ est rectangle en $B$ : son cercle circonscrit a pour diamètre $[AC]$, donc le centre est le milieu de $[AC]$.
+\item $(AB)\parallel(CD)$, donc $\geo A+\geo D=180^\circ$ (angles intérieurs du même côté de la sécante $(AD)$). Le trapèze est isocèle, donc $\geo A=\geo B$. On obtient $\geo B+\geo D=180^\circ$ : $ABCD$ est inscriptible.
+\item
+\begin{minipage}[t]{0.6\linewidth}
+$\geo{BHC}=\geo{BKC}=90^\circ$ : $H$ et $K$ appartiennent au cercle de diamètre $[BC]$. Donc $B$, $C$, $H$ et $K$ sont cocycliques.
+
+Dans le quadrilatère convexe $AKIH$, les angles en $K$ et en $H$ sont droits. Les angles opposés $\geo K$ et $\geo H$ sont donc supplémentaires : $AKIH$ est inscriptible, dans le cercle de diamètre $[AI]$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}\centering
+\begin{tikzpicture}[scale=0.75,baseline=(A.base)]
+\coordinate (B) at (0,0);\coordinate (C) at (4,0);\coordinate (A) at (1.4,3.2);
+\coordinate (H) at ($(A)!(B)!(C)$);\coordinate (K) at ($(A)!(C)!(B)$);
+\coordinate (I) at (intersection of B--H and C--K);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[vert] (B)--(H) (C)--(K);\draw[orangef,dashed] (2,0) circle (2);
+\foreach \n/\d in {A/above,B/left,C/right,H/right,K/left,I/below} {\node[pt] at (\n) {};\node[\d] at (\n) {\small$\n$};}
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{10cm}
+\section{Angles orientés \duree{3 h}}
+\subsection{Orientation et angle orienté}
+
+\begin{definition}[ : orientation du plan]
+Orienter le plan, c'est choisir un sens de rotation positif. Le \textbf{sens direct} (ou trigonométrique, positif) est le sens \textbf{contraire} des aiguilles d'une montre ; l'autre est le sens \textbf{indirect} (ou négatif).
+\end{definition}
+
+\begin{activite}
+Sur chaque dessin, l'arc fléché indique le sens dans lequel on tourne.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}
+\draw[thick] (0,0)--(2.6,0) node[below]{\small$x$};\draw[thick] (0,0)--(60:2.6) node[right]{\small$y$};\draw[orangef,thick,->] (1,0) arc (0:60:1);
+\node[orangef] at (30:1.45) {\small$60^\circ$};\node[left] at (0,0) {\small$O$};\node at (1,-1) {\small Dessin 1};
+\end{scope}
+\begin{scope}[xshift=5cm]
+\draw[thick] (0,0)--(2.6,0) node[below]{\small$x$};\draw[thick] (0,0)--(60:2.6) node[right]{\small$y$};\draw[orangef,thick,->] (60:1) arc (60:0:1);
+\node[orangef] at (30:1.45) {\small$60^\circ$};\node[left] at (0,0) {\small$O$};\node at (1,-1) {\small Dessin 2};
+\end{scope}
+\begin{scope}[xshift=12cm]
+\draw[vect,vert] (0,0)--(1.8,0) node[below]{\small$\vec u$};\draw[vect,vert] (0,0)--(135:1.8) node[left]{\small$\vec v$};\draw[orangef,thick,->] (0.8,0) arc (0:135:0.8);
+\node[orangef] at (67:1.2) {\small$135^\circ$};\node[below left] at (0,0) {\small$O$};\node at (0,-1) {\small Dessin 3};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+Pour chaque dessin, préciser le côté de départ, le côté d'arrivée et le sens de rotation. En quoi les dessins 1 et 2 sont-ils différents ?
+\end{activite}
+\begin{corrige}
+\textbf{Dessin~1} : de $[Ox)$ vers $[Oy)$, sens direct. \quad \textbf{Dessin~2} : de $[Oy)$ vers $[Ox)$, sens indirect.\\
+\textbf{Dessin~3} : de $\vec u$ vers $\vec v$, sens direct.\\
+Les dessins 1 et 2 montrent le même angle géométrique ($60^\circ$), mais l'ordre des côtés et le sens sont inversés. On note le premier $+60^\circ$ et le second $-60^\circ$.
+\end{corrige}
+
+\begin{definition}[ : angle orienté]
+\begin{itemize}
+\item Un couple de demi-droites $\left([Ox),\,[Oy)\right)$ de même origine définit un \textbf{angle orienté de demi-droites} : on va de $[Ox)$ (premier côté) vers $[Oy)$ (second côté).
+\item Soit $\vec u$ et $\vec v$ deux vecteurs non nuls, et $\vc{OA}=\vec u$, $\vc{OB}=\vec v$. L'\textbf{angle orienté de vecteurs} $\ang uv$ est l'angle orienté $\left([OA),\,[OB)\right)$. Il ne dépend pas du point $O$ choisi.
+\end{itemize}
+\end{definition}
+
+\begin{methode}[ : lire un dessin codé]
+\begin{enumerate}
+\item Le premier côté est celui d'où \textbf{part} la flèche, le second celui où elle \textbf{arrive}.
+\item La mesure est positive si la flèche tourne dans le sens direct, négative sinon.
+\item Pour $\av{AB}{AC}$, les vecteurs doivent avoir la \textbf{même origine} ; sinon, on remplace l'un d'eux par un vecteur égal.
+\end{enumerate}
+\end{methode}
+
+\par\Needspace{6cm}
+\subsection{Mesures et mesure principale}
+
+\begin{definition}
+Un angle orienté a une infinité de mesures : si $\alpha$ est l'une d'elles (en radians), les autres sont les réels $\alpha+2k\pi$, avec $k\in\Z$, car ajouter un tour complet ne change pas la position.\\
+La \textbf{mesure principale} est l'unique mesure qui appartient à l'intervalle $\boxed{\left]-\pi\pv\pi\right]}$.
+\end{definition}
+
+\begin{remarque}
+La valeur absolue de la mesure principale est la mesure en radians de l'\textbf{angle géométrique} : elle est comprise entre $0$ et $\pi$. Pour dire que $\alpha$ et $\beta$ sont deux mesures du même angle, on écrit $\alpha=\beta+2k\pi$ ($k\in\Z$).
+\end{remarque}
+
+\begin{application}
+$ABCD$ est un carré tel que $\av{AB}{AD}$ est un angle droit de sens direct.
+
+\begin{minipage}{0.68\linewidth}
+Donner la mesure principale, en radians, des angles suivants :
+\begin{enumerate}
+\item $\av{AB}{AD}$, $\av{AD}{AB}$ et $\av{AB}{AC}$ ;
+\item $\av{CB}{CD}$ et $\av{BC}{BA}$ ;
+\item $\av{AB}{CD}$ et $\av{AB}{DB}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.28\linewidth}\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[thick] (0,0)--(2,0)--(2,2)--(0,2)--cycle;\draw (0,0)--(2,2) (2,0)--(0,2);
+\draw[orangef,thick,->] (0.5,0) arc (0:90:0.5);
+\foreach \n/\x/\y/\d in {A/0/0/below left,B/2/0/below right,C/2/2/above right,D/0/2/above left} \node[\d] at (\x,\y) {\small$\n$};
+\end{tikzpicture}
+\end{minipage}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\av{AB}{AD}=\fpi{}2$ ; \quad $\av{AD}{AB}=-\fpi{}2$ ; \quad $\av{AB}{AC}=\fpi{}4$, car $[AC]$ est une diagonale.
+\item En $C$, on tourne de $\vc{CB}$ vers $\vc{CD}$ dans le sens indirect : $\av{CB}{CD}=-\fpi{}2$. En $B$, de $\vc{BC}$ vers $\vc{BA}$ dans le sens direct : $\av{BC}{BA}=\fpi{}2$.
+\item $\vc{CD}=\vc{BA}=-\vc{AB}$ : l'angle est plat, $\av{AB}{CD}=\pi$. \; Pour $\av{AB}{DB}$, on ramène à la même origine $D$ : $\vc{AB}=\vc{DC}$, donc $\av{AB}{DB}=\av{DC}{DB}=-\fpi{}4$.
+\end{enumerate}
+\end{corrige}
+
+\begin{methode}[ : déterminer la mesure principale de $\theta=\frac{n\pi}d$]
+\begin{itemize}
+\item \textbf{Méthode 1 (multiple pair le plus proche).} On écrit $n$ à l'aide du multiple de $2d$ le plus proche : $\theta=\alpha+2k\pi$, avec $\alpha\in\left]-\pi\pv\pi\right]$.
+\item \textbf{Méthode 2 (encadrement).} On cherche l'entier $k$ tel que $-\pi<\theta-2k\pi\leq\pi$, puis on calcule $\alpha=\theta-2k\pi$.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}
+Mesure principale de $\theta=\fpi{37}3$.
+
+\begin{minipage}[t]{0.42\linewidth}
+\textbf{Méthode 1.} $2d=6$ et $37=1+36$ :\\*[4pt]
+$\begin{aligned}[t]
+\fpi{37}3&=\fpi{}3+\fpi{36}3\\
+&=\fpi{}3+12\pi\\
+&=\fpi{}3+2\times6\pi
+\end{aligned}$\\[4pt]
+Donc $\alpha=\fpi{}3$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}
+\textbf{Méthode 2.}\\*[4pt]
+$\begin{aligned}[t]
+-\pi<\fpi{37}3-2k\pi\leq\pi&\Leftrightarrow-1<\tfrac{37}3-2k\leq1\\
+&\Leftrightarrow-\tfrac{40}3<-2k\leq-\tfrac{34}3\\
+&\Leftrightarrow\tfrac{17}3\leq k<\tfrac{20}3
+\end{aligned}$\\[4pt]
+$\frac{17}3\approx5{,}7$ et $\frac{20}3\approx6{,}7$ : $k=6$ et $\alpha=\fpi{37}3-12\pi=\fpi{}3$.
+\end{minipage}
+\end{exemple}
+
+\begin{application}
+Déterminer la mesure principale des angles de mesure : \quad $\fpi{25}6$ ; \quad $-\fpi{71}3$ ; \quad $\fpi{119}4$ ; \quad $-\fpi{17}6$ ; \quad $15\pi$.
+\end{application}
+\begin{corrige}
+\begin{itemize}
+\item $\fpi{25}6=\fpi{}6+\fpi{24}6=\fpi{}6+2\times2\pi$ : mesure principale $\fpi{}6$.
+\item $-\fpi{71}3=\fpi{}3-\fpi{72}3=\fpi{}3-2\times12\pi$ : mesure principale $\fpi{}3$.
+\item $\fpi{119}4=-\fpi{}4+\fpi{120}4=-\fpi{}4+2\times15\pi$ : mesure principale $-\fpi{}4$.
+\item $-\fpi{17}6=-\fpi56-\fpi{12}6=-\fpi56-2\pi$ : mesure principale $-\fpi56$.
+\item $15\pi=\pi+2\times7\pi$ : mesure principale $\pi$ (et non $-\pi$, qui est exclu de l'intervalle).
+\end{itemize}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Propriétés des angles orientés}
+
+\begin{propriete}[s]
+Soit $\vec u$, $\vec v$ et $\vec w$ trois vecteurs non nuls. Les égalités sont vraies \textbf{à $2k\pi$ près} ($k\in\Z$).
+\begin{itemize}
+\item $\ang uu=0$ ; \qquad $\left(\vec u,\,-\vec u\right)=\pi$ ; \qquad $\ang vu=-\ang uv$.
+\item \textbf{Relation de Chasles} : \; $\boxed{\ang uv+\ang vw=\ang uw}$
+\item Pour $a$ et $b$ réels non nuls : si $ab>0$, $\left(a\vec u,\,b\vec v\right)=\ang uv$ ; \; si $ab<0$, $\left(a\vec u,\,b\vec v\right)=\ang uv+\pi$.
+\item $\vec u$ et $\vec v$ sont colinéaires $\Leftrightarrow$ $\ang uv=0$ (même sens) ou $\ang uv=\pi$ (sens contraires).
+\end{itemize}
+\end{propriete}
+
+\begin{application}
+On donne $\ang uv=\fpi{}3$ et $\ang wv=-\fpi{}4$. Déterminer la mesure principale de :
+\begin{center}
+$\left(\vec u,\,2\vec v\right)$ ; \qquad $\left(-3\vec u,\,\vec v\right)$ ; \qquad $\ang uw$ ; \qquad $\left(-2\vec v,\,5\vec u\right)$.
+\end{center}
+\end{application}
+\begin{corrige}
+\begin{itemize}
+\item $1\times2>0$ : $\left(\vec u,\,2\vec v\right)=\ang uv=\fpi{}3$.
+\item $-3\times1<0$ : $\left(-3\vec u,\,\vec v\right)=\fpi{}3+\pi=\fpi43$. Ce nombre n'est pas dans $\left]-\pi\pv\pi\right]$ : la mesure principale est $\fpi43-2\pi=-\fpi23$.
+\item
+$\begin{aligned}[t]
+\ang uw&=\ang uv+\ang vw\\
+&=\ang uv-\ang wv\\
+&=\fpi{}3+\fpi{}4\\
+&=\fpi7{12}
+\end{aligned}$
+\item $-2\times5<0$ : $\left(-2\vec v,\,5\vec u\right)=\ang vu+\pi=-\fpi{}3+\pi=\fpi23$.
+\end{itemize}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Construire un angle orienté}
+
+\begin{methode}[ : construire $M$ tel que $\av{OA}{OM}=\alpha$, avec $\alpha$ mesure principale]
+\begin{enumerate}
+\item Convertir $\abs\alpha$ en degrés.
+\item Placer le centre du rapporteur en $O$ et le zéro sur $[OA)$.
+\item Tourner à partir de $[OA)$ dans le sens \textbf{direct} si $\alpha>0$, \textbf{indirect} si $\alpha<0$, puis tracer la demi-droite $[OM)$.
+\end{enumerate}
+Si on ne donne pas la distance $OM$, tous les points de cette demi-droite (sauf $O$) conviennent.
+\end{methode}
+
+\begin{application}
+$O$ et $A$ sont deux points tels que $OA=3$ cm.
+\begin{enumerate}
+\item Construire $M$ et $N$ tels que $OM=ON=3$ cm, $\av{OA}{OM}=\fpi{}3$ et $\av{OA}{ON}=-\fpi34$.
+\item Calculer $\av{OM}{ON}$ et donner sa mesure principale.
+\item Construire le triangle équilatéral $OAP$ tel que $\av{OA}{OP}=-\fpi{}3$. Que peut-on dire de $M$ et $P$ ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item $\fpi{}3\rad=60^\circ$ (sens direct) et $\fpi34\rad=135^\circ$ (sens indirect).
+\item
+$\begin{aligned}[t]
+\av{OM}{ON}&=\av{OM}{OA}+\av{OA}{ON}\\
+&=-\fpi{}3-\fpi34\\
+&=-\fpi{13}{12}
+\end{aligned}$\\*[4pt]
+La mesure principale est $-\fpi{13}{12}+2\pi=\fpi{11}{12}$.
+\item $P$ est à $3$ cm de $O$, à $60^\circ$ dans le sens indirect. $M$ et $P$ sont symétriques par rapport à $(OA)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (O) at (0,0);\draw[gray!60] (O) circle (3);
+\draw[thick] (O)--(3,0);\draw[vert,thick] (O)--(60:3);\draw[orangef,thick] (O)--(-135:3);\draw[blue!60!black,thick] (O)--(-60:3)--(3,0);
+\draw[vert,->] (1,0) arc (0:60:1);\draw[orangef,->] (0.7,0) arc (0:-135:0.7);
+\foreach \n/\a in {A/0,M/60,N/-135,P/-60} {\node[pt] at (\a:3) {};\node at (\a:3.4) {\small$\n$};}
+\node[pt] at (O) {};\node[above left] at (O) {\small$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Cercle trigonométrique, cosinus et sinus \duree{2 h}}
+\subsection{Cercle trigonométrique}
+
+\begin{definition}
+Dans le plan orienté, muni d'un repère orthonormé $\rep$ de sens direct, le \textbf{cercle trigonométrique} est le cercle de \textbf{centre $O$}, de \textbf{rayon $1$}, orienté dans le \textbf{sens direct}.\\
+À tout réel $x$, on associe l'unique point $M$ de ce cercle tel que $x$ est une mesure de $\left(\vec\imath,\,\vc{OM}\right)$. On dit que $M$ est l'\textbf{image} de $x$.
+\end{definition}
+
+\begin{activite}
+On note $I(1\pv0)$ et $J(0\pv1)$. $M$ est l'image de $\fpi{}3$ sur le cercle trigonométrique et $H$ est le pied de la hauteur issue de $M$ dans le triangle $OIM$.
+
+\begin{minipage}{0.64\linewidth}
+\begin{enumerate}
+\item Justifier que le triangle $OIM$ est équilatéral. En déduire $OH$, puis $HM$.
+\item Donner les coordonnées de $M$.
+\item Calculer de la même façon les coordonnées de l'image $N$ de $\fpi{}4$, en utilisant un triangle rectangle isocèle.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=1.5]
+\ctrigo\draw[vert,thick] (0,0)--(60:1)--(1,0);\draw[orangef,dashed] (60:1)--(0.5,0);
+\draw[->] (0.25,0) arc (0:60:0.25);
+\node[pt] at (60:1) {};\node at (60:1.2) {\small$M$};\node[pt] at (0.5,0) {};\node[below] at (0.5,0) {\small$H$};
+\node[below right] at (1,0) {\small$I$};\node[above left] at (0,1) {\small$J$};\node[below left] at (0,0) {\small$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $OI=OM=1$ et $\geo{IOM}=60^\circ$ : un triangle isocèle qui a un angle de $60^\circ$ est équilatéral. La hauteur $(MH)$ est aussi une médiane : $OH=\frac12$. D'après le théorème de Pythagore, $HM=\sqrt{1-\frac14}=\frac{\sqrt3}2$.
+\item $M\left(\frac12\pv\frac{\sqrt3}2\right)$.
+\item Si $K$ est le projeté orthogonal de $N$ sur $(OI)$, le triangle $OKN$ est rectangle isocèle en $K$ : $OK=KN$ et $2\,OK^2=1$, donc $OK=\frac1{\sqrt2}=\frac{\sqrt2}2$ et $N\left(\frac{\sqrt2}2\pv\frac{\sqrt2}2\right)$.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{8cm}
+\subsection{Cosinus, sinus et tangente d'un réel}
+
+\begin{minipage}{0.62\linewidth}
+\begin{definition}[s]
+Soit $x$ un réel et $M$ son image sur le cercle trigonométrique.
+\begin{itemize}
+\item Le \textbf{cosinus} de $x$ est l'\textbf{abscisse} de $M$.
+\item Le \textbf{sinus} de $x$ est l'\textbf{ordonnée} de $M$.
+\item Si $\cos x\neq0$, la \textbf{tangente} de $x$ est $\boxed{\tan x=\dfrac{\sin x}{\cos x}}$.
+\end{itemize}
+Donc $M(\cos x\pv\sin x)$.
+\end{definition}
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}\centering
+\begin{tikzpicture}[scale=1.7]
+\ctrigo\draw[thick] (0,0)--(40:1);\draw[->] (0.3,0) arc (0:40:0.3);\node at (20:0.42) {\small$x$};
+\draw[dashed] (40:1)--({cos(40)},0);\draw[dashed] (40:1)--(0,{sin(40)});
+\draw[vert,line width=1.8pt] (0,0)--({cos(40)},0);\draw[orangef,line width=1.8pt] (0,0)--(0,{sin(40)});
+\node[vert,below] at (0.42,0) {\small$\cos x$};\node[orangef,left] at (0,0.32) {\small$\sin x$};
+\node[pt] at (40:1) {};\node at (40:1.17) {\small$M$};\node[below left] at (0,0) {\small$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{propriete}[s]
+Pour tout réel $x$ et tout entier relatif $k$ :
+\[-1\leq\cos x\leq1\qquad\quad-1\leq\sin x\leq1\qquad\quad\cos(x+2k\pi)=\cos x\qquad\quad\sin(x+2k\pi)=\sin x\]
+$\tan x$ existe si, et seulement si, $x\neq\fpi{}2+k\pi$ ($k\in\Z$).
+\end{propriete}
+
+\begin{remarque}
+Si $0<x<\fpi{}2$, on retrouve les définitions du collège dans un triangle rectangle : l'hypoténuse $[OM]$ mesure $1$.
+\end{remarque}
+
+\par\Needspace{4.5cm}
+\textbf{Valeurs remarquables à connaître :}
+\begin{center}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$x$ & $0$ & $\fpi{}6$ & $\fpi{}4$ & $\fpi{}3$ & $\fpi{}2$ & $\pi$\\\hline
+$\cos x$ & $1$ & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & $0$ & $-1$\\\hline
+$\sin x$ & $0$ & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$ & $1$ & $0$\\\hline
+$\tan x$ & $0$ & $\frac{\sqrt3}3$ & $1$ & $\sqrt3$ & n'existe pas & $0$\\\hline
+\end{tabular}
+\end{center}
+
+\par\Needspace{6cm}
+\subsection{Signe du cosinus et du sinus}
+
+\begin{propriete}
+Le signe de $\cos x$ est celui de l'abscisse de $M$, le signe de $\sin x$ celui de son ordonnée. Si $x$ est une mesure principale :
+
+\begin{minipage}{0.3\linewidth}\centering
+\begin{tikzpicture}[scale=1.65]
+\ctrigo
+\node[font=\scriptsize,align=center] at (0.5,0.4) {$\cos>0$\\$\sin>0$};\node[font=\scriptsize,align=center] at (-0.48,0.4) {$\cos<0$\\$\sin>0$};
+\node[font=\scriptsize,align=center] at (-0.48,-0.4) {$\cos<0$\\$\sin<0$};\node[font=\scriptsize,align=center] at (0.5,-0.4) {$\cos>0$\\$\sin<0$};
+\node[font=\scriptsize,above right] at (1,0) {$0$};\node[font=\scriptsize,above left] at (-1,0) {$\pi$};\node[font=\scriptsize,above right] at (0,1) {$\fpi{}2$};\node[font=\scriptsize,below right] at (0,-1) {$-\fpi{}2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.66\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+\tkzTabInit[lgt=1.3,espcl=1.75]{$x$/0.9,$\cos x$/0.7,$\sin x$/0.7}{$-\pi$,$-\frac\pi2$,$0$,$\frac\pi2$,$\pi$}
+\tkzTabLine{,-,z,+,t,+,z,-,}
+\tkzTabLine{,-,t,-,z,+,t,+,z}
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\begin{methode}[ : signe de $\cos x$ et de $\sin x$]
+Déterminer la mesure principale de $x$, repérer le quart de cercle où se trouve son image, puis lire les signes.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Donner les coordonnées des images de $0$, $\fpi{}2$, $\pi$ et $-\fpi{}2$ sur le cercle trigonométrique.
+\item Donner le signe de $\cos x$ et de $\sin x$ dans chaque cas : \quad $x=\fpi23$ ; \quad $x=-\fpi{}5$ ; \quad $x=-\fpi47$ ; \quad $x=\fpi{27}5$.
+\item $x$ est une mesure principale telle que $\cos x>0$ et $\sin x<0$. À quel intervalle appartient $x$ ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $0$ : $(1\pv0)$ ; \quad $\fpi{}2$ : $(0\pv1)$ ; \quad $\pi$ : $(-1\pv0)$ ; \quad $-\fpi{}2$ : $(0\pv-1)$.
+\item
+\begin{itemize}
+\item $\fpi{}2<\fpi23<\pi$ : $\cos x<0$ et $\sin x>0$.
+\item $-\fpi{}2<-\fpi{}5<0$ : $\cos x>0$ et $\sin x<0$.
+\item $-\pi<-\fpi47<-\fpi{}2$ : $\cos x<0$ et $\sin x<0$.
+\item $\fpi{27}5=-\fpi35+\fpi{30}5=-\fpi35+2\times3\pi$. Or $-\pi<-\fpi35<-\fpi{}2$ : $\cos x<0$ et $\sin x<0$.
+\end{itemize}
+\item L'image de $x$ est à droite et en bas : $x\in\left]-\fpi{}2\pv0\right[$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{La relation fondamentale \duree{1 h 30}}
+
+\begin{propriete}[ : relation fondamentale]
+Pour tout réel $x$ : \; $\boxed{\cos^2x+\sin^2x=1}$\\[2pt]
+($\cos^2x$ désigne $(\cos x)^2$.)
+\end{propriete}
+\textbf{Preuve.} L'image $M(\cos x\pv\sin x)$ est sur le cercle trigonométrique, donc $OM=1$. Le repère est orthonormé :
+\[\begin{aligned}
+OM^2=1&\Leftrightarrow(\cos x-0)^2+(\sin x-0)^2=1\\
+&\Leftrightarrow\cos^2x+\sin^2x=1
+\end{aligned}\]
+
+\begin{propriete}[ : conséquence]
+Si $\cos x\neq0$ : \; $\boxed{1+\tan^2x=\dfrac1{\cos^2x}}$
+\end{propriete}
+\textbf{Preuve.}
+\[\begin{aligned}
+1+\tan^2x&=\frac{\cos^2x}{\cos^2x}+\frac{\sin^2x}{\cos^2x}\\
+&=\frac{\cos^2x+\sin^2x}{\cos^2x}\\
+&=\frac1{\cos^2x}
+\end{aligned}\]
+
+\begin{methode}[ : calculer $\sin x$ connaissant $\cos x$ (ou l'inverse)]
+\begin{enumerate}
+\item Écrire $\sin^2x=1-\cos^2x$ et calculer $\sin^2x$.
+\item En déduire \textbf{deux} valeurs possibles, opposées l'une de l'autre.
+\item Choisir le \textbf{signe} grâce à l'intervalle où se trouve $x$.
+\end{enumerate}
+Si on connaît $\tan x$, on commence par $\cos^2x=\frac1{1+\tan^2x}$, puis $\sin x=\tan x\times\cos x$.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Calculer $\cos x$, sachant que $\sin x=\frac{\sqrt3}2$ et $x\in\left]\fpi{}2\pv\pi\right[$.
+\item Calculer $\sin x$ et $\tan x$, sachant que $\cos x=\frac35$ et $x\in\left]-\pi\pv0\right[$.
+\item Calculer $\cos x$ et $\sin x$, sachant que $\tan x=-2$ et $x\in\left]-\fpi{}2\pv0\right[$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+\cos^2x&=1-\sin^2x\\
+&=1-\tfrac34\\
+&=\tfrac14
+\end{aligned}$\\*[4pt]
+Donc $\cos x=\frac12$ ou $\cos x=-\frac12$. Sur $\left]\fpi{}2\pv\pi\right[$, le cosinus est négatif : $\cos x=-\frac12$.
+\item
+$\begin{aligned}[t]
+\sin^2x&=1-\tfrac9{25}\\
+&=\tfrac{16}{25}
+\end{aligned}$\\*[4pt]
+Sur $\left]-\pi\pv0\right[$, le sinus est négatif : $\sin x=-\frac45$. \; Puis $\tan x=\frac{-\frac45}{\frac35}=-\frac43$.
+\item
+$\begin{aligned}[t]
+\cos^2x&=\tfrac1{1+(-2)^2}\\
+&=\tfrac15
+\end{aligned}$\\*[4pt]
+Sur $\left]-\fpi{}2\pv0\right[$, le cosinus est positif : $\cos x=\frac1{\sqrt5}=\frac{\sqrt5}5$. \; Puis $\sin x=-2\times\frac{\sqrt5}5=-\frac{2\sqrt5}5$.
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+Démontrer les égalités suivantes (on suppose $\cos x\neq0$ et $\sin x\neq0$ dans la question 3).
+\begin{enumerate}
+\item $(\cos x+\sin x)^2+(\cos x-\sin x)^2=2$
+\item $\cos^4x-\sin^4x=1-2\sin^2x$
+\item $\tan x+\dfrac1{\tan x}=\dfrac1{\sin x\cos x}$
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+&(\cos x+\sin x)^2+(\cos x-\sin x)^2\\
+&=\cos^2x+2\cos x\sin x+\sin^2x+\cos^2x-2\cos x\sin x+\sin^2x\\
+&=2\left(\cos^2x+\sin^2x\right)\\
+&=2
+\end{aligned}$
+\item
+$\begin{aligned}[t]
+\cos^4x-\sin^4x&=\left(\cos^2x-\sin^2x\right)\left(\cos^2x+\sin^2x\right)\\
+&=\cos^2x-\sin^2x\\
+&=1-\sin^2x-\sin^2x\\
+&=1-2\sin^2x
+\end{aligned}$
+\item
+$\begin{aligned}[t]
+\tan x+\frac1{\tan x}&=\frac{\sin x}{\cos x}+\frac{\cos x}{\sin x}\\
+&=\frac{\sin^2x+\cos^2x}{\sin x\cos x}\\
+&=\frac1{\sin x\cos x}
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{10cm}
+\section{Angles associés \duree{2 h}}
+
+\begin{activite}
+$M$ est l'image d'un réel $x$ sur le cercle trigonométrique. On note $M_1$ le symétrique de $M$ par rapport à l'axe des abscisses, $M_2$ son symétrique par rapport à l'axe des ordonnées et $M_3$ son symétrique par rapport à $O$.
+
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item Donner les coordonnées de $M_1$, $M_2$ et $M_3$ en fonction de $\cos x$ et $\sin x$.
+\item Associer à chacun de ces points l'un des réels : $\pi-x$ ; $-x$ ; $\pi+x$.
+\item En déduire $\cos(-x)$, $\sin(\pi-x)$ et $\cos(\pi+x)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=1.5]
+\ctrigo\draw[vert,dashed] (35:1)--(145:1)--(215:1)--(-35:1)--cycle;\draw[gray] (0,0)--(35:1);
+\draw[->] (0.3,0) arc (0:35:0.3);\node at (17:0.43) {\scriptsize$x$};
+\foreach \n/\a in {M/35,M_2/145,M_3/215,M_1/-35} {\node[pt] at (\a:1) {};\node at (\a:1.24) {\small$\n$};}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $M_1(\cos x\pv-\sin x)$, \quad $M_2(-\cos x\pv\sin x)$, \quad $M_3(-\cos x\pv-\sin x)$.
+\item $M_1$ est l'image de $-x$, $M_2$ celle de $\pi-x$ et $M_3$ celle de $\pi+x$.
+\item $\cos(-x)=\cos x$ ; \quad $\sin(\pi-x)=\sin x$ ; \quad $\cos(\pi+x)=-\cos x$.
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}[s : à savoir restituer]
+Pour tout réel $x$ (et quand les tangentes existent) :
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|c|c|c|c|}\hline
+\textbf{Angles} & \textbf{Cosinus} & \textbf{Sinus} & \textbf{Tangente}\\\hline
+\textbf{opposés} : $x$ et $-x$ & $\cos(-x)=\cos x$ & $\sin(-x)=-\sin x$ & $\tan(-x)=-\tan x$\\\hline
+\textbf{supplémentaires} : $x$ et $\pi-x$ & $\cos(\pi-x)=-\cos x$ & $\sin(\pi-x)=\sin x$ & $\tan(\pi-x)=-\tan x$\\\hline
+\textbf{complémentaires} : $x$ et $\fpi{}2-x$ & $\cos\left(\fpi{}2-x\right)=\sin x$ & $\sin\left(\fpi{}2-x\right)=\cos x$ & $\tan\left(\fpi{}2-x\right)=\frac1{\tan x}$\\\hline
+$x$ et $\pi+x$ & $\cos(\pi+x)=-\cos x$ & $\sin(\pi+x)=-\sin x$ & $\tan(\pi+x)=\tan x$\\\hline
+$x$ et $\fpi{}2+x$ & $\cos\left(\fpi{}2+x\right)=-\sin x$ & $\sin\left(\fpi{}2+x\right)=\cos x$ & $\tan\left(\fpi{}2+x\right)=-\frac1{\tan x}$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\begin{methode}[ : retrouver une formule avec le cercle trigonométrique]
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\begin{scope}
+\ctrigo\draw[dashed,vert] (35:1)--(-35:1);\foreach \l/\a in {x/35,-x/-35} {\node[pt] at (\a:1) {};\node at (\a:1.32) {\small$\l$};}
+\node[align=center,font=\small] at (0,-1.75) {opposés :\\axe des abscisses};
+\end{scope}
+\begin{scope}[xshift=3.9cm]
+\ctrigo\draw[dashed,vert] (35:1)--(145:1);\foreach \l/\a in {x/35,\pi-x/145} {\node[pt] at (\a:1) {};\node at (\a:1.38) {\small$\l$};}
+\node[align=center,font=\small] at (0,-1.75) {supplémentaires :\\axe des ordonnées};
+\end{scope}
+\begin{scope}[xshift=7.8cm]
+\ctrigo\draw[orangef] (-0.85,-0.85)--(1,1) node[right,font=\scriptsize]{$y=x$};\draw[dashed,vert] (20:1)--(70:1);\foreach \l/\a in {x/20,\frac\pi2-x/70} {\node[pt] at (\a:1) {};\node at (\a:1.4) {\small$\l$};}
+\node[align=center,font=\small] at (0,-1.75) {complémentaires :\\droite $y=x$};
+\end{scope}
+\begin{scope}[xshift=11.7cm]
+\ctrigo\draw[dashed,vert] (35:1)--(215:1);\foreach \l/\a in {x/35,\pi+x/215} {\node[pt] at (\a:1) {};\node at (\a:1.38) {\small$\l$};}
+\node[align=center,font=\small] at (0,-1.75) {différence $\pi$ :\\centre $O$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+On fait un croquis avec $x$ petit et positif, on place l'image de l'angle associé, puis on compare les abscisses (cosinus) et les ordonnées (sinus).
+\end{methode}
+
+\begin{application}
+Simplifier les expressions suivantes :
+\begin{enumerate}
+\item $A(x)=\cos(-x)+\sin(-x)+\sin(\pi-x)-\cos(\pi-x)$
+\item $B(x)=\sin x+\sin\left(\fpi{}2-x\right)+\cos\left(\fpi{}2-x\right)-\cos\left(x-\fpi{}2\right)$
+\item $C(x)=\cos(\pi+x)+\sin\left(\fpi{}2+x\right)+\sin(x+4\pi)$
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+A(x)&=\cos x-\sin x+\sin x-(-\cos x)\\
+&=2\cos x
+\end{aligned}$
+\item $\cos\left(x-\fpi{}2\right)=\cos\left(-\left(\fpi{}2-x\right)\right)=\cos\left(\fpi{}2-x\right)=\sin x$, donc :\\*[4pt]
+$\begin{aligned}[t]
+B(x)&=\sin x+\cos x+\sin x-\sin x\\
+&=\sin x+\cos x
+\end{aligned}$
+\item
+$\begin{aligned}[t]
+C(x)&=-\cos x+\cos x+\sin x\\
+&=\sin x
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+Calculer sans calculatrice :
+\begin{enumerate}
+\item $S=\cos\fpi{}5+\cos\fpi25+\cos\fpi35+\cos\fpi45$
+\item $T=\sin^2\fpi{}8+\sin^2\fpi38$
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item On regroupe les angles supplémentaires : $\fpi45=\pi-\fpi{}5$ et $\fpi35=\pi-\fpi25$.\\*[4pt]
+$\begin{aligned}[t]
+S&=\left(\cos\fpi{}5-\cos\fpi{}5\right)+\left(\cos\fpi25-\cos\fpi25\right)\\
+&=0
+\end{aligned}$
+\item $\fpi{}8+\fpi38=\fpi{}2$ : les angles sont complémentaires, donc $\sin\fpi38=\cos\fpi{}8$.\\*[4pt]
+$\begin{aligned}[t]
+T&=\sin^2\fpi{}8+\cos^2\fpi{}8\\
+&=1
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Calculer un cosinus, un sinus, une tangente \duree{1 h 30}}
+
+\begin{methode}[ : valeur exacte]
+\begin{enumerate}
+\item Déterminer la \textbf{mesure principale}.
+\item L'écrire à l'aide d'un \textbf{angle remarquable} ($\fpi{}6$, $\fpi{}4$ ou $\fpi{}3$) : $-\alpha$, $\pi-\alpha$ ou $\pi+\alpha$.
+\item Appliquer la formule d'\textbf{angles associés}, puis \textbf{contrôler le signe} sur le cercle trigonométrique.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}
+Calcul de $\cos\left(-\fpi{19}6\right)$. \; $-\fpi{19}6=\fpi56-\fpi{24}6=\fpi56-2\times2\pi$ : la mesure principale est $\fpi56=\pi-\fpi{}6$.
+\[\begin{aligned}
+\cos\left(-\fpi{19}6\right)&=\cos\left(\pi-\fpi{}6\right)\\
+&=-\cos\fpi{}6\\
+&=-\frac{\sqrt3}2
+\end{aligned}\]
+Contrôle : $\fpi56$ est entre $\fpi{}2$ et $\pi$, donc le cosinus est bien négatif.
+\end{exemple}
+
+\begin{application}
+Calculer la valeur exacte de :
+\[\cos\fpi{97}4\qquad\sin\fpi{31}3\qquad\sin\left(-\fpi23\right)\qquad\tan\fpi34\qquad\cos\fpi76\]
+\end{application}
+\begin{corrige}
+\begin{itemize}
+\item $\fpi{97}4=\fpi{}4+\fpi{96}4=\fpi{}4+2\times12\pi$, donc $\cos\fpi{97}4=\cos\fpi{}4=\frac{\sqrt2}2$.
+\item $\fpi{31}3=\fpi{}3+\fpi{30}3=\fpi{}3+2\times5\pi$, donc $\sin\fpi{31}3=\sin\fpi{}3=\frac{\sqrt3}2$.
+\item
+$\begin{aligned}[t]
+\sin\left(-\fpi23\right)&=-\sin\fpi23\\
+&=-\sin\left(\pi-\fpi{}3\right)\\
+&=-\sin\fpi{}3\\
+&=-\frac{\sqrt3}2
+\end{aligned}$
+\item $\fpi34=\pi-\fpi{}4$, donc $\tan\fpi34=-\tan\fpi{}4=-1$.
+\item $\fpi76=\pi+\fpi{}6$, donc $\cos\fpi76=-\cos\fpi{}6=-\frac{\sqrt3}2$.
+\end{itemize}
+\end{corrige}
+
+\begin{methode}[ : avec la calculatrice]
+\begin{itemize}
+\item \textbf{Vérifier l'unité avant tout calcul} : mode \textsf{RAD} pour des radians, mode \textsf{DEG} pour des degrés. Test : $\cos\pi$ doit donner $-1$ en mode \textsf{RAD}.
+\item Les touches $\cos^{-1}$, $\sin^{-1}$ et $\tan^{-1}$ donnent \textbf{un seul} angle : $\cos^{-1}$ dans $[0\pv\pi]$, $\sin^{-1}$ dans $\left[-\fpi{}2\pv\fpi{}2\right]$. On utilise ensuite les angles associés pour trouver celui qui convient.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+Les résultats seront arrondis à $10^{-3}$.
+\begin{enumerate}
+\item Calculer $\cos1{,}2$ ; \; $\sin(-2)$ ; \; $\tan\fpi{}5$ (angles en radians).
+\item Déterminer $x$, en radians, sachant que $\sin x=0{,}4$ et $x\in\left]\fpi{}2\pv\pi\right[$.
+\item Déterminer $x$, en radians, sachant que $\cos x=-0{,}7$ et $x\in\left]-\pi\pv0\right[$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item En mode \textsf{RAD} : $\cos1{,}2\approx0{,}362$ ; \; $\sin(-2)\approx-0{,}909$ ; \; $\tan\fpi{}5\approx0{,}727$.
+\item La calculatrice donne $\sin^{-1}(0{,}4)\approx0{,}412$, qui est dans $\left]0\pv\fpi{}2\right[$. Or $\sin(\pi-x)=\sin x$, donc l'angle cherché est $x=\pi-\sin^{-1}(0{,}4)\approx2{,}730$.
+\item La calculatrice donne $\cos^{-1}(-0{,}7)\approx2{,}346$, qui est positif. Or $\cos(-x)=\cos x$, donc l'angle cherché est $x\approx-2{,}346$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{12cm}
+\section*{À retenir}
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!5,arc=3pt,boxrule=1pt]
+\begin{itemize}[itemsep=4pt]
+\item \textbf{Radian} : $180^\circ=\pi\rad$ \quad\textbullet\quad \textbf{Arc} : $\ell=r\alpha$ ($\alpha$ en radians).
+\item \textbf{Angle au centre} $=2\,\times$ angle inscrit \quad\textbullet\quad \textbf{Convexe inscriptible} $\Leftrightarrow\geo A+\geo C=180^\circ$.
+\item \textbf{Mesure principale} : l'unique mesure dans $\left]-\pi\pv\pi\right]$ ; les autres sont $\alpha+2k\pi$.
+\item \textbf{Cercle trigonométrique} : centre $O$, rayon $1$, sens direct ; \; $M(\cos x\pv\sin x)$.
+\item \textbf{Tangente} : $\tan x=\dfrac{\sin x}{\cos x}$, si $\cos x\neq0$.
+\item \textbf{Relation fondamentale} : $\cos^2x+\sin^2x=1$ ; \quad $1+\tan^2x=\dfrac1{\cos^2x}$.
+\item \textbf{Opposés} : $\cos(-x)=\cos x$, $\sin(-x)=-\sin x$.
+\item \textbf{Supplémentaires} : $\cos(\pi-x)=-\cos x$, $\sin(\pi-x)=\sin x$.
+\item \textbf{Complémentaires} : $\cos\left(\fpi{}2-x\right)=\sin x$, $\sin\left(\fpi{}2-x\right)=\cos x$.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}
