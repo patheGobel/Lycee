@@ -1,0 +1,752 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C9 : Produit scalaire}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,breakable=false,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,breakable=false,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,breakable=false,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,breakable=false,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\newcommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\newcommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités géométriques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 10 h}\\[6pt]
+{\Large\bfseries\color{vert} C9 : PRODUIT SCALAIRE}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt]
+\item restituer la définition du produit scalaire de deux vecteurs, de la norme d'un vecteur ;
+\item utiliser le produit scalaire pour calculer des distances et des normes ;
+\item utiliser le produit scalaire pour développer des expressions vectorielles ;
+\item utiliser le produit scalaire pour déterminer des mesures d'angles géométriques ;
+\item utiliser le produit scalaire pour établir des relations métriques dans un triangle rectangle ;
+\item utiliser le produit scalaire pour démontrer des propriétés géométriques (alignement, parallélisme, orthogonalité) ;
+\item déterminer une équation de droite connaissant un point de cette droite et un vecteur normal à cette droite ;
+\item déterminer une équation de cercle.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|c|c|}\hline
+\textbf{Semaine} & \textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+Semaine 1 (5 h) & I. Norme et produit scalaire & 1 & 1 h 45\\
+ & II. Règles de calcul, distances et normes & 2 et 3 & 1 h 45\\
+ & III. Avec les coordonnées & 2 et 4 & 1 h 30\\\hline
+Semaine 2 (5 h) & IV. Relations métriques dans le triangle & 2, 4 et 5 & 2 h\\
+ & V. Démontrer avec le produit scalaire & 6 & 1 h\\
+ & VI. Équations de droites et de cercles & 7 et 8 & 2 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\par\Needspace{13cm}
+\section{Norme et produit scalaire \duree{1 h 45}}
+\subsection{Définitions}
+
+\begin{activite}
+$ABC$ est un triangle tel que $AB=5$ et $AC=4$. $H$ est le \textbf{projeté orthogonal} de $C$ sur la droite $(AB)$, c'est-à-dire le pied de la perpendiculaire à $(AB)$ passant par $C$.
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\coordinate (A) at (0,0);\coordinate (B) at (5,0);\coordinate (C) at (60:4);\coordinate (H) at (2,0);
+\draw[vect,vert] (A)--(B);\draw[vect,orangef] (A)--(C);\draw[dashed] (C)--(H);\droit{H}{C}{B}
+\draw (0.7,0) arc (0:60:0.7);\node at (30:1.2) {\scriptsize$60^\circ$};
+\node[below] at (A) {\small$A$};\node[below] at (B) {\small$B$};\node[above] at (C) {\small$C$};\node[below] at (H) {\small$H$};\node at (2.5,-1.4) {\small Cas 1};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\coordinate (A) at (0,0);\coordinate (B) at (5,0);\coordinate (C) at (90:4);
+\draw[vect,vert] (A)--(B);\draw[vect,orangef] (A)--(C);\droit{A}{B}{C}
+\node[below] at (A) {\small$A=H$};\node[below] at (B) {\small$B$};\node[above] at (C) {\small$C$};\node at (2.5,-1.4) {\small Cas 2};
+\end{scope}
+\begin{scope}[xshift=18.5cm]
+\coordinate (A) at (0,0);\coordinate (B) at (5,0);\coordinate (C) at (120:4);\coordinate (H) at (-2,0);
+\draw[vect,vert] (A)--(B);\draw[vect,orangef] (A)--(C);\draw[dashed] (C)--(H)--(A);\droit{H}{C}{A}
+\draw (0.7,0) arc (0:120:0.7);\node at (60:1.15) {\scriptsize$120^\circ$};
+\node[below] at (A) {\small$A$};\node[below] at (B) {\small$B$};\node[above] at (C) {\small$C$};\node[below] at (H) {\small$H$};\node at (1.5,-1.4) {\small Cas 3};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Dans chaque cas, calculer $AH$, puis le nombre $p=AB\times AC\times\cos\widehat{BAC}$.
+\item On compte $AB\times AH$ positivement si $\vc{AB}$ et $\vc{AH}$ sont de même sens, négativement sinon. Comparer ce nombre à $p$.
+\item Que nous apprend le signe de $p$ sur l'angle $\widehat{BAC}$ ?
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item \textbf{Cas 1} : $AH=4\cos60^\circ=2$ et $p=5\times4\times\frac12=10$. \quad \textbf{Cas 2} : $AH=0$ et $p=5\times4\times0=0$.\\
+\textbf{Cas 3} : dans le triangle rectangle $AHC$, $\widehat{HAC}=60^\circ$, donc $AH=2$ ; \; $p=5\times4\times\left(-\frac12\right)=-10$.
+\item On trouve $5\times2=10$, $0$ et $-(5\times2)=-10$ : c'est toujours le nombre $p$.
+\item $p>0$ : angle aigu ; \quad $p=0$ : angle droit ; \quad $p<0$ : angle obtus.
+\end{enumerate}
+\end{corrige}
+
+\begin{definition}[ : norme]
+La \textbf{norme} du vecteur $\vec u=\vc{AB}$ est la distance $AB$ : \; $\norme{\vec u}=\norme{\vc{AB}}=AB$.
+\end{definition}
+
+\begin{definition}[ : produit scalaire]
+Soit $\vec u=\vc{AB}$ et $\vec v=\vc{AC}$ deux vecteurs \textbf{non nuls}. Le \textbf{produit scalaire} de $\vec u$ et $\vec v$, noté $\vec u\ps\vec v$ (lire « $\vec u$ scalaire $\vec v$ »), est le \textbf{réel}
+\[\boxed{\vec u\ps\vec v=\norme{\vec u}\times\norme{\vec v}\times\cos\widehat{BAC}}\qquad\text{soit}\qquad\vc{AB}\ps\vc{AC}=AB\times AC\times\cos\widehat{BAC}\]
+Si $\vec u=\nul$ ou $\vec v=\nul$, on pose $\vec u\ps\vec v=0$.
+\end{definition}
+
+\begin{remarque}
+Le produit scalaire de deux vecteurs est un \textbf{nombre}, pas un vecteur. L'angle utilisé est celui des deux vecteurs ramenés à la \textbf{même origine}.
+\end{remarque}
+
+\begin{propriete}[ : avec le projeté orthogonal]
+Si $H$ est le projeté orthogonal de $C$ sur $(AB)$, alors $\boxed{\vc{AB}\ps\vc{AC}=\vc{AB}\ps\vc{AH}}$, c'est-à-dire :
+\begin{itemize}
+\item $\vc{AB}\ps\vc{AC}=AB\times AH$ si $\vc{AB}$ et $\vc{AH}$ sont de même sens ;
+\item $\vc{AB}\ps\vc{AC}=-AB\times AH$ s'ils sont de sens contraires.
+\end{itemize}
+\end{propriete}
+\textbf{Preuve.} Si $\widehat{BAC}$ est aigu, $AH=AC\cos\widehat{BAC}$ dans le triangle rectangle $AHC$ ; en multipliant par $AB$, on obtient la première égalité. S'il est obtus, $AH=AC\cos(180^\circ-\widehat{BAC})=-AC\cos\widehat{BAC}$, d'où le signe moins. S'il est droit, $H=A$ et les deux nombres sont nuls.
+
+\par\Needspace{6cm}
+\subsection{Cas particuliers}
+
+\begin{definition}[ : vecteurs orthogonaux]
+Deux vecteurs non nuls sont \textbf{orthogonaux} lorsque leurs directions sont perpendiculaires. Le vecteur nul est orthogonal à tous les vecteurs. On note $\vec u\perp\vec v$.
+\end{definition}
+
+\begin{propriete}[s]
+\begin{itemize}
+\item \textbf{Orthogonalité} : \; $\boxed{\vec u\perp\vec v\;\Leftrightarrow\;\vec u\ps\vec v=0}$
+\item \textbf{Vecteurs colinéaires} : $\vec u\ps\vec v=\norme{\vec u}\times\norme{\vec v}$ s'ils sont de même sens ; $\vec u\ps\vec v=-\norme{\vec u}\times\norme{\vec v}$ s'ils sont de sens contraires.
+\item \textbf{Carré scalaire} : $\vec u^{\,2}=\vec u\ps\vec u$ vérifie $\boxed{\vec u^{\,2}=\norme{\vec u}^2}$ ; en particulier $\vc{AB}^{\,2}=AB^2$.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}[ : quelle formule choisir pour calculer $\vc{AB}\ps\vc{AC}$ ?]
+\begin{itemize}
+\item On connaît deux longueurs et l'angle : on utilise le \textbf{cosinus}.
+\item La figure contient des angles droits : on utilise un \textbf{projeté orthogonal}.
+\item Les vecteurs n'ont pas la même origine : on en remplace un par un vecteur égal ou opposé.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item $ABC$ est un triangle équilatéral de côté $4$ et $I$ est le milieu de $[BC]$. Calculer $\vc{AB}\ps\vc{AC}$, $\vc{AB}\ps\vc{BC}$, $\vc{AI}\ps\vc{BC}$ et $\vc{AB}\ps\vc{AI}$.
+\item $ABCD$ est un carré de côté $3$ et de centre $O$. Calculer $\vc{AB}\ps\vc{AC}$, $\vc{AB}\ps\vc{CD}$, $\vc{OA}\ps\vc{OB}$ et $\vc{OA}\ps\vc{OC}$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\vc{AB}\ps\vc{AC}=4\times4\times\cos60^\circ=8$.\\
+$\vc{AB}\ps\vc{BC}=-\vc{BA}\ps\vc{BC}=-4\times4\times\cos60^\circ=-8$.\\
+$(AI)$ est la médiane issue de $A$, donc aussi la hauteur : $\vc{AI}\ps\vc{BC}=0$.\\
+$I$ est le projeté orthogonal de $B$ sur $(AI)$ : $\vc{AB}\ps\vc{AI}=AI^2=4^2-2^2=12$.
+\item $B$ est le projeté orthogonal de $C$ sur $(AB)$ : $\vc{AB}\ps\vc{AC}=AB^2=9$.\\
+$\vc{CD}=-\vc{AB}$ : $\vc{AB}\ps\vc{CD}=-AB^2=-9$.\\
+Les diagonales sont perpendiculaires : $\vc{OA}\ps\vc{OB}=0$.\\
+$\vc{OC}=-\vc{OA}$ et $OA=\frac{3\sqrt2}2$ : $\vc{OA}\ps\vc{OC}=-OA^2=-\frac92$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Règles de calcul, distances et normes \duree{1 h 45}}
+\subsection{Développer une expression vectorielle}
+
+\begin{propriete}[s]
+Pour tous vecteurs $\vec u$, $\vec v$, $\vec w$ et tous réels $a$, $b$ :
+\[\vec u\ps\vec v=\vec v\ps\vec u\qquad\qquad\vec u\ps(\vec v+\vec w)=\vec u\ps\vec v+\vec u\ps\vec w\qquad\qquad(a\vec u)\ps(b\vec v)=ab\,(\vec u\ps\vec v)\]
+\end{propriete}
+
+\begin{propriete}[ : identités remarquables]
+\[\begin{aligned}
+(\vec u+\vec v)^2&=\norme{\vec u+\vec v}^2=\norme{\vec u}^2+2\,\vec u\ps\vec v+\norme{\vec v}^2\\
+(\vec u-\vec v)^2&=\norme{\vec u-\vec v}^2=\norme{\vec u}^2-2\,\vec u\ps\vec v+\norme{\vec v}^2\\
+(\vec u+\vec v)\ps(\vec u-\vec v)&=\norme{\vec u}^2-\norme{\vec v}^2
+\end{aligned}\]
+\end{propriete}
+\textbf{Preuve de la première égalité.}
+\[\begin{aligned}
+(\vec u+\vec v)\ps(\vec u+\vec v)&=\vec u\ps\vec u+\vec u\ps\vec v+\vec v\ps\vec u+\vec v\ps\vec v\\
+&=\norme{\vec u}^2+2\,\vec u\ps\vec v+\norme{\vec v}^2
+\end{aligned}\]
+
+\begin{remarque}
+On développe comme avec des nombres, mais \textbf{on ne simplifie pas} comme avec des nombres : $\vec u\ps\vec v=\vec u\ps\vec w$ n'entraîne pas $\vec v=\vec w$ ; et $\vec u\ps\vec v=0$ n'entraîne pas que l'un des vecteurs est nul.
+\end{remarque}
+
+\begin{application}
+On donne $\norme{\vec u}=2$, $\norme{\vec v}=3$ et $\vec u\ps\vec v=-1$. Calculer $(2\vec u-\vec v)\ps(\vec u+3\vec v)$, puis $\norme{\vec u+\vec v}$ et $\norme{2\vec u-3\vec v}$.
+\end{application}
+\begin{corrige}
+$\begin{aligned}[t]
+(2\vec u-\vec v)\ps(\vec u+3\vec v)&=2\vec u^{\,2}+6\,\vec u\ps\vec v-\vec v\ps\vec u-3\vec v^{\,2}\\
+&=2\norme{\vec u}^2+5\,\vec u\ps\vec v-3\norme{\vec v}^2\\
+&=2\times4+5\times(-1)-3\times9\\
+&=-24
+\end{aligned}$\\[6pt]
+$\begin{aligned}[t]
+\norme{\vec u+\vec v}^2&=\norme{\vec u}^2+2\,\vec u\ps\vec v+\norme{\vec v}^2\\
+&=4-2+9\\
+&=11
+\end{aligned}\qquad\qquad\begin{aligned}[t]
+\norme{2\vec u-3\vec v}^2&=4\norme{\vec u}^2-12\,\vec u\ps\vec v+9\norme{\vec v}^2\\
+&=16+12+81\\
+&=109
+\end{aligned}$\\[4pt]
+Donc $\norme{\vec u+\vec v}=\sqrt{11}$ et $\norme{2\vec u-3\vec v}=\sqrt{109}$.
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Produit scalaire et longueurs}
+
+\begin{propriete}
+Pour tous points $A$, $B$ et $C$ : \; $\boxed{\vc{AB}\ps\vc{AC}=\frac12\left(AB^2+AC^2-BC^2\right)}$
+\end{propriete}
+\textbf{Preuve.}
+\[\begin{aligned}
+BC^2&=\left(\vc{AC}-\vc{AB}\right)^2\\
+&=AC^2-2\,\vc{AC}\ps\vc{AB}+AB^2
+\end{aligned}\qquad\text{donc}\qquad2\,\vc{AB}\ps\vc{AC}=AB^2+AC^2-BC^2\]
+
+\begin{methode}[ : calculer une distance]
+Écrire le carré de la distance comme un carré scalaire, $AB^2=\vc{AB}^{\,2}$, décomposer $\vc{AB}$ avec la relation de Chasles suivant des vecteurs \textbf{connus}, puis développer.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item $ABC$ est un triangle tel que $AB=4$, $AC=3$ et $\widehat{BAC}=60^\circ$. Calculer $BC$.
+\item $ABC$ est un triangle tel que $AB=5$, $AC=6$ et $BC=7$. Calculer $\vc{AB}\ps\vc{AC}$.
+\item $ABCD$ est un parallélogramme tel que $AB=4$, $AD=3$ et $\vc{AB}\ps\vc{AD}=6$. Calculer $AC$ et $BD$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+BC^2&=\left(\vc{AC}-\vc{AB}\right)^2\\
+&=AC^2-2\,\vc{AB}\ps\vc{AC}+AB^2\\
+&=9-2\times\left(4\times3\times\tfrac12\right)+16\\
+&=13
+\end{aligned}$\\*[4pt]
+Donc $BC=\sqrt{13}$.
+\item $\vc{AB}\ps\vc{AC}=\frac12(25+36-49)=6$.
+\item $\vc{AC}=\vc{AB}+\vc{AD}$ et $\vc{BD}=\vc{AD}-\vc{AB}$ :\\*[4pt]
+$\begin{aligned}[t]
+AC^2&=AB^2+2\,\vc{AB}\ps\vc{AD}+AD^2\\
+&=16+12+9\\
+&=37
+\end{aligned}\qquad\qquad\begin{aligned}[t]
+BD^2&=AD^2-2\,\vc{AB}\ps\vc{AD}+AB^2\\
+&=9-12+16\\
+&=13
+\end{aligned}$\\[4pt]
+Donc $AC=\sqrt{37}$ et $BD=\sqrt{13}$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Avec les coordonnées \duree{1 h 30}}
+\subsection{Expression analytique}
+
+\begin{propriete}[s]
+Dans une base \textbf{orthonormée} $(\vec\imath,\,\vec\jmath)$, soit $\vec u\coo xy$ et $\vec v\coo{x'}{y'}$ :
+\[\boxed{\vec u\ps\vec v=xx'+yy'}\qquad\qquad\norme{\vec u}=\sqrt{x^2+y^2}\qquad\qquad\vec u\perp\vec v\Leftrightarrow xx'+yy'=0\]
+Pour $A(x_A\pv y_A)$ et $B(x_B\pv y_B)$ : \; $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.
+\end{propriete}
+\textbf{Preuve.} La base est orthonormée : $\vec\imath^{\,2}=\vec\jmath^{\,2}=1$ et $\vec\imath\ps\vec\jmath=0$. Donc :
+\[\begin{aligned}
+\vec u\ps\vec v&=(x\vec\imath+y\vec\jmath)\ps(x'\vec\imath+y'\vec\jmath)\\
+&=xx'\,\vec\imath^{\,2}+(xy'+x'y)\,\vec\imath\ps\vec\jmath+yy'\,\vec\jmath^{\,2}\\
+&=xx'+yy'
+\end{aligned}\]
+
+\begin{remarque}
+Ne pas confondre : $xx'+yy'=0$ signifie \textbf{orthogonaux}, alors que $xy'-x'y=0$ (déterminant nul) signifie \textbf{colinéaires}.
+\end{remarque}
+
+\par\Needspace{6cm}
+\subsection{Déterminer la mesure d'un angle}
+
+\begin{methode}[ : calculer un angle géométrique $\widehat{BAC}$]
+\begin{enumerate}
+\item Calculer $\vc{AB}\ps\vc{AC}$ sans utiliser l'angle (coordonnées ou longueurs).
+\item Calculer $AB$ et $AC$.
+\item Utiliser la formule \; $\boxed{\cos\widehat{BAC}=\dfrac{\vc{AB}\ps\vc{AC}}{AB\times AC}}$, \; puis la touche $\cos^{-1}$ de la calculatrice.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Le plan est muni d'un repère orthonormé $\rep$.
+\begin{enumerate}
+\item On donne $\vec u=\sqrt3\,\vec\imath+\vec\jmath$ et $\vec v=-\vec\imath+\vec\jmath$. Calculer $\vec u\ps\vec v$, puis une mesure en degrés de l'angle géométrique des vecteurs $\vec u$ et $\vec v$.
+\item Les vecteurs $\vec n=2\vec\imath+3\vec\jmath$ et $\vec m=3\vec\imath-2\vec\jmath$ sont-ils orthogonaux ?
+\item On donne $A(1\pv2)$, $B(4\pv3)$ et $C(2\pv-1)$. Démontrer que le triangle $ABC$ est rectangle et isocèle en $A$.
+\item On donne $E(-1\pv1)$, $F(3\pv3)$ et $G(1\pv5)$. Calculer $\widehat{FEG}$ à $0{,}1^\circ$ près.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\vec u\ps\vec v=\sqrt3\times(-1)+1\times1=1-\sqrt3$. \; $\norme{\vec u}=\sqrt{3+1}=2$ et $\norme{\vec v}=\sqrt{1+1}=\sqrt2$.\\
+Le cosinus de l'angle est $\frac{1-\sqrt3}{2\sqrt2}\approx-0{,}259$, donc l'angle mesure $105^\circ$.
+\item $\vec n\ps\vec m=2\times3+3\times(-2)=0$ : oui, ils sont orthogonaux.
+\item $\vc{AB}\coo31$ et $\vc{AC}\coo1{-3}$ : $\vc{AB}\ps\vc{AC}=3-3=0$, donc $ABC$ est rectangle en $A$. De plus, $AB=\sqrt{9+1}=\sqrt{10}$ et $AC=\sqrt{1+9}=\sqrt{10}$ : il est isocèle en $A$.
+\item $\vc{EF}\coo42$ et $\vc{EG}\coo24$ : $\vc{EF}\ps\vc{EG}=8+8=16$ et $EF=EG=\sqrt{20}$.\\
+$\cos\widehat{FEG}=\frac{16}{20}=0{,}8$, donc $\widehat{FEG}\approx36{,}9^\circ$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{10cm}
+\section{Relations métriques dans le triangle \duree{2 h}}
+\subsection{Triangle rectangle}
+
+\begin{activite}
+$ABC$ est un triangle rectangle en $A$ et $H$ est le pied de la hauteur issue de $A$.
+
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item Calculer $\vc{BA}\ps\vc{BC}$ de deux façons : en projetant $C$ sur $(AB)$, puis en projetant $A$ sur $(BC)$. Quelle égalité obtient-on ?
+\item Développer $\vc{HB}\ps\vc{HC}=\left(\vc{HA}+\vc{AB}\right)\ps\left(\vc{HA}+\vc{AC}\right)$ et en déduire une relation entre $AH$, $HB$ et $HC$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.95]
+\coordinate (B) at (0,0);\coordinate (C) at (5,0);\coordinate (H) at (1.8,0);\coordinate (A) at (1.8,2.4);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[orangef,thick] (A)--(H);\droit{A}{B}{C}\droit{H}{A}{C}
+\node[above] at (A) {$A$};\node[below] at (B) {$B$};\node[below] at (C) {$C$};\node[below] at (H) {$H$};
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $A$ est le projeté orthogonal de $C$ sur $(AB)$ : $\vc{BA}\ps\vc{BC}=BA^2$. \; $H$ est celui de $A$ sur $(BC)$, avec $\vc{BH}$ et $\vc{BC}$ de même sens : $\vc{BA}\ps\vc{BC}=BH\times BC$. \; Donc $BA^2=BH\times BC$.
+\item On utilise $\vc{AB}\ps\vc{AC}=0$. En projetant $B$ et $C$ sur $(AH)$ : $\vc{HA}\ps\vc{AB}=\vc{HA}\ps\vc{AH}=-AH^2$ et, de même, $\vc{HA}\ps\vc{AC}=-AH^2$. Donc :\\*[4pt]
+$\begin{aligned}[t]
+\vc{HB}\ps\vc{HC}&=HA^2+\vc{HA}\ps\vc{AC}+\vc{AB}\ps\vc{HA}+\vc{AB}\ps\vc{AC}\\
+&=AH^2-AH^2-AH^2+0\\
+&=-AH^2
+\end{aligned}$\\[4pt]
+Or $H$ est entre $B$ et $C$ : $\vc{HB}\ps\vc{HC}=-HB\times HC$. Donc $AH^2=HB\times HC$.
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}[s : relations métriques dans le triangle rectangle]
+Si $ABC$ est rectangle en $A$ et si $H$ est le pied de la hauteur issue de $A$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|}\hline
+$BC^2=AB^2+AC^2$ \quad (Pythagore) & $AB\times AC=AH\times BC$\\\hline
+$AB^2=BH\times BC$ \; et \; $AC^2=CH\times CB$ & $AH^2=HB\times HC$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\textbf{Preuves restantes.} \textbf{Pythagore} : $\vc{AB}\ps\vc{AC}=\frac12(AB^2+AC^2-BC^2)$ est nul si, et seulement si, $BC^2=AB^2+AC^2$ ; cela prouve aussi la réciproque. \; \textbf{Hauteur} : les nombres $\frac{AB\times AC}2$ et $\frac{AH\times BC}2$ sont deux expressions de l'aire du triangle.
+
+\begin{application}
+\begin{enumerate}
+\item $ABC$ est rectangle en $A$, avec $AB=6$ cm et $AC=8$ cm. $H$ est le pied de la hauteur issue de $A$. Calculer $BC$, $BH$, $CH$ et $AH$.
+\item $EFG$ est rectangle en $E$ et $K$ est le pied de la hauteur issue de $E$, avec $KF=4$ cm et $KG=9$ cm. Calculer $EK$, $EF$ et $EG$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $BC=\sqrt{36+64}=10$ cm. \; $BH=\frac{AB^2}{BC}=\frac{36}{10}=3{,}6$ cm. \; $CH=\frac{AC^2}{BC}=\frac{64}{10}=6{,}4$ cm.\\
+$AH=\frac{AB\times AC}{BC}=\frac{48}{10}=4{,}8$ cm. \; Contrôle : $3{,}6\times6{,}4=23{,}04=4{,}8^2$.
+\item $EK^2=4\times9=36$, donc $EK=6$ cm. \; $FG=4+9=13$ cm.\\
+$EF^2=FK\times FG=4\times13=52$, donc $EF=2\sqrt{13}$ cm. \; $EG^2=9\times13=117$, donc $EG=3\sqrt{13}$ cm.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Triangle quelconque}
+
+\begin{propriete}[ : théorème d'Al-Kashi]
+Dans tout triangle $ABC$ : \; $\boxed{BC^2=AB^2+AC^2-2\,AB\times AC\times\cos\widehat{BAC}}$
+\end{propriete}
+\textbf{Preuve.} $BC^2=\left(\vc{AC}-\vc{AB}\right)^2=AC^2-2\,\vc{AB}\ps\vc{AC}+AB^2$, et $\vc{AB}\ps\vc{AC}=AB\times AC\times\cos\widehat{BAC}$.
+
+\begin{propriete}[ : théorème de la médiane]
+Si $A'$ est le milieu de $[BC]$ : \; $\boxed{AB^2+AC^2=2\,AA'^2+\dfrac{BC^2}2}$
+\end{propriete}
+\textbf{Preuve.} $\vc{A'B}+\vc{A'C}=\nul$ et $A'B=A'C=\frac{BC}2$, donc :
+\[\begin{aligned}
+AB^2+AC^2&=\left(\vc{AA'}+\vc{A'B}\right)^2+\left(\vc{AA'}+\vc{A'C}\right)^2\\
+&=2\,AA'^2+2\,\vc{AA'}\ps\left(\vc{A'B}+\vc{A'C}\right)+A'B^2+A'C^2\\
+&=2\,AA'^2+\frac{BC^2}4+\frac{BC^2}4\\
+&=2\,AA'^2+\frac{BC^2}2
+\end{aligned}\]
+
+\begin{application}
+$ABC$ est un triangle tel que $AB=4$ cm, $AC=7$ cm et $\widehat{BAC}=60^\circ$. $A'$ est le milieu de $[BC]$.
+\begin{enumerate}
+\item Calculer $BC$.
+\item Calculer $\widehat{ABC}$ à $0{,}1^\circ$ près, puis en déduire $\widehat{ACB}$.
+\item Calculer la longueur de la médiane $[AA']$ à $0{,}01$ cm près.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+BC^2&=4^2+7^2-2\times4\times7\times\cos60^\circ\\
+&=16+49-28\\
+&=37
+\end{aligned}$\\*[4pt]
+Donc $BC=\sqrt{37}\approx6{,}08$ cm.
+\item $AC^2=BA^2+BC^2-2\,BA\times BC\times\cos\widehat{ABC}$, donc :\\*[4pt]
+$\begin{aligned}[t]
+\cos\widehat{ABC}&=\frac{16+37-49}{2\times4\times\sqrt{37}}\\
+&=\frac1{2\sqrt{37}}
+\end{aligned}$\\*[4pt]
+$\widehat{ABC}\approx85{,}3^\circ$, puis $\widehat{ACB}\approx180-60-85{,}3=34{,}7^\circ$.
+\item
+$\begin{aligned}[t]
+2\,AA'^2&=AB^2+AC^2-\tfrac{BC^2}2\\
+&=16+49-18{,}5\\
+&=46{,}5
+\end{aligned}$\\*[4pt]
+$AA'^2=23{,}25$ et $AA'\approx4{,}82$ cm.
+\end{enumerate}
+\end{corrige}
+
+\begin{remarque}
+\textbf{Pour aller plus loin (loi des sinus).} Dans un triangle $ABC$ d'aire $S$, dont le cercle circonscrit a pour rayon $R$ : \; $\dfrac{BC}{\sin\widehat A}=\dfrac{AC}{\sin\widehat B}=\dfrac{AB}{\sin\widehat C}=2R$ \; et \; $S=\frac12\,AB\times AC\times\sin\widehat A$.
+\end{remarque}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Démontrer avec le produit scalaire \duree{1 h}}
+
+\begin{methode}[ : que faut-il établir ?]
+\begin{itemize}
+\item \textbf{Orthogonalité} : $(AB)\perp(CD)\Leftrightarrow\vc{AB}\ps\vc{CD}=0$. On décompose les deux vecteurs suivant des vecteurs de produit scalaire connu, ou on utilise des coordonnées.
+\item \textbf{Parallélisme} : si $\vec u$ et $\vec v$ sont orthogonaux à un \textbf{même} vecteur non nul, alors $\vec u$ et $\vec v$ sont colinéaires. Les droites correspondantes sont donc parallèles.
+\item \textbf{Alignement} : si $\vc{HA}\neq\nul$, $\vc{HA}\ps\vc{HB}=0$ et $\vc{HA}\ps\vc{HC}=0$, alors $\vc{HB}$ et $\vc{HC}$ sont colinéaires : $H$, $B$ et $C$ sont alignés.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item $ABCD$ est un carré, $I$ est le milieu de $[AB]$ et $J$ celui de $[BC]$. Démontrer que $(AJ)$ et $(DI)$ sont perpendiculaires.
+\item $ABC$ est un triangle qui n'est pas rectangle. Les cercles de diamètres $[AB]$ et $[AC]$ se coupent en $A$ et en un second point $H$. Démontrer que $B$, $H$ et $C$ sont alignés.
+\item $ABCD$ est un quadrilatère tel que $\vc{AB}\ps\vc{BC}=0$ et $\vc{BC}\ps\vc{CD}=0$. Démontrer que $(AB)$ et $(CD)$ sont parallèles.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}
+\coordinate (A) at (0,0);\coordinate (B) at (3,0);\coordinate (C) at (3,3);\coordinate (D) at (0,3);\coordinate (I) at (1.5,0);\coordinate (J) at (3,1.5);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\draw[vert,thick] (A)--(J);\draw[orangef,thick] (D)--(I);
+\coordinate (X) at (1.2,0.6);\droit{X}{J}{D}
+\foreach \n/\d in {A/below left,B/below right,C/above right,D/above left,I/below,J/right} {\node[pt] at (\n) {};\node[\d] at (\n) {\small$\n$};}
+\node at (1.5,-1.3) {\small Question 1};
+\end{scope}
+\begin{scope}[xshift=7.5cm]
+\coordinate (B) at (0,0);\coordinate (C) at (5,0);\coordinate (A) at (1.8,2.6);\coordinate (H) at (1.8,0);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[vert] (0.9,1.3) circle ({sqrt(1.8*1.8+2.6*2.6)/2});\draw[orangef] (3.4,1.3) circle ({sqrt(3.2*3.2+2.6*2.6)/2});
+\draw[dashed] (A)--(H);\droit{H}{A}{C}
+\foreach \n/\d in {A/above,B/left,C/right,H/below} {\node[pt] at (\n) {};\node[\d] at (\n) {\small$\n$};}
+\node at (2.5,-1.6) {\small Question 2};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item $\vc{AJ}=\vc{AB}+\frac12\vc{BC}=\vc{AB}+\frac12\vc{AD}$ \; et \; $\vc{DI}=\vc{DA}+\vc{AI}=\frac12\vc{AB}-\vc{AD}$. Comme $\vc{AB}\ps\vc{AD}=0$ :\\*[4pt]
+$\begin{aligned}[t]
+\vc{AJ}\ps\vc{DI}&=\left(\vc{AB}+\tfrac12\vc{AD}\right)\ps\left(\tfrac12\vc{AB}-\vc{AD}\right)\\
+&=\tfrac12AB^2-\tfrac12AD^2\\
+&=0\qquad(\text{car }AB=AD)
+\end{aligned}$\\*[4pt]
+Donc $(AJ)\perp(DI)$.
+\item $H$ est sur le cercle de diamètre $[AB]$ : $\vc{HA}\ps\vc{HB}=0$. $H$ est sur celui de diamètre $[AC]$ : $\vc{HA}\ps\vc{HC}=0$. Comme $\vc{HA}\neq\nul$, $\vc{HB}$ et $\vc{HC}$ sont colinéaires : $B$, $H$ et $C$ sont alignés.
+\item $\vc{AB}$ et $\vc{CD}$ sont orthogonaux au même vecteur non nul $\vc{BC}$, donc ils sont colinéaires : $(AB)\parallel(CD)$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Équations de droites et de cercles \duree{2 h}}
+
+Dans toute cette partie, le plan est muni d'un repère \textbf{orthonormé} $\rep$.
+
+\subsection{Droite définie par un point et un vecteur normal}
+
+\begin{definition}
+Un \textbf{vecteur normal} à une droite $(D)$ est un vecteur \textbf{non nul} orthogonal à un vecteur directeur de $(D)$.
+\end{definition}
+
+\begin{propriete}[s]
+\begin{itemize}
+\item Si $(D)$ passe par $A$ et a pour vecteur normal $\vec n$ : \; $\boxed{M\in(D)\Leftrightarrow\vc{AM}\ps\vec n=0}$
+\item La droite d'équation $ax+by+c=0$ a pour vecteur normal $\boxed{\vec n\coo ab}$ (et pour vecteur directeur $\coo{-b}a$).
+\item $(D)$ : $ax+by+c=0$ et $(D')$ : $a'x+b'y+c'=0$ sont perpendiculaires $\Leftrightarrow aa'+bb'=0$.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}[ : équation de la droite passant par $A$ et de vecteur normal $\vec n\coo ab$]
+\textbf{Méthode 1.} Écrire $\vc{AM}\ps\vec n=0$, c'est-à-dire $a(x-x_A)+b(y-y_A)=0$, puis développer.\\
+\textbf{Méthode 2.} Écrire $ax+by+c=0$ et calculer $c$ avec les coordonnées de $A$.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Déterminer une équation de la droite $(D)$ passant par $E(2\pv-1)$ et de vecteur normal $\vec n\coo34$.
+\item On donne $A(-2\pv4)$, $B(6\pv-1)$ et $C(3\pv1)$. Déterminer une équation de la hauteur issue de $A$ dans le triangle $ABC$.
+\item Déterminer une équation de la médiatrice de $[AB]$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+\vc{EM}\ps\vec n=0&\Leftrightarrow3(x-2)+4(y+1)=0\\
+&\Leftrightarrow3x+4y-2=0
+\end{aligned}$
+\item La hauteur issue de $A$ est perpendiculaire à $(BC)$ : elle passe par $A$ et a pour vecteur normal $\vc{BC}\coo{-3}2$.\\*[4pt]
+$\begin{aligned}[t]
+-3(x+2)+2(y-4)=0&\Leftrightarrow-3x+2y-14=0\\
+&\Leftrightarrow3x-2y+14=0
+\end{aligned}$
+\item La médiatrice passe par le milieu $I\left(2\pv\frac32\right)$ de $[AB]$ et a pour vecteur normal $\vc{AB}\coo8{-5}$.\\*[4pt]
+$\begin{aligned}[t]
+8(x-2)-5\left(y-\tfrac32\right)=0&\Leftrightarrow8x-5y-\tfrac{17}2=0\\
+&\Leftrightarrow16x-10y-17=0
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Distance d'un point à une droite}
+
+\begin{definition}
+La \textbf{distance} d'un point $A$ à une droite $(D)$ est la distance $AH$, où $H$ est le projeté orthogonal de $A$ sur $(D)$. On la note $d(A,(D))$.
+\end{definition}
+
+\begin{propriete}
+Si $(D)$ a pour équation $ax+by+c=0$ : \; $\boxed{d(A,(D))=\dfrac{\abs{ax_A+by_A+c}}{\sqrt{a^2+b^2}}}$
+\end{propriete}
+\textbf{Preuve.} $\vc{AH}$ et $\vec n\coo ab$ sont colinéaires, donc $\abs{\vc{AH}\ps\vec n}=AH\times\sqrt{a^2+b^2}$. D'autre part :
+\[\begin{aligned}
+\vc{AH}\ps\vec n&=a(x_H-x_A)+b(y_H-y_A)\\
+&=(ax_H+by_H)-(ax_A+by_A)\\
+&=-c-(ax_A+by_A)\qquad(\text{car }H\in(D))
+\end{aligned}\]
+On obtient $AH\times\sqrt{a^2+b^2}=\abs{ax_A+by_A+c}$.
+
+\begin{exemple}
+Distance de $A(-2\pv4)$ à la droite $(D)$ : $2x+3y-9=0$ : \; $d(A,(D))=\dfrac{\abs{2\times(-2)+3\times4-9}}{\sqrt{4+9}}=\dfrac1{\sqrt{13}}=\dfrac{\sqrt{13}}{13}$.
+\end{exemple}
+
+\par\Needspace{6cm}
+\subsection{Équation d'un cercle}
+
+\begin{propriete}[s]
+\begin{itemize}
+\item \textbf{Centre et rayon.} Le cercle de centre $\Omega(x_0\pv y_0)$ et de rayon $r$ a pour équation
+\[\boxed{(x-x_0)^2+(y-y_0)^2=r^2}\]
+\item \textbf{Diamètre.} Le cercle de diamètre $[AB]$ est l'ensemble des points $M$ tels que $\boxed{\vc{MA}\ps\vc{MB}=0}$.
+\end{itemize}
+\end{propriete}
+\textbf{Preuve.} $M$ appartient au premier cercle $\Leftrightarrow\Omega M^2=r^2$. Pour le second, soit $I$ le milieu de $[AB]$ ; $\vc{IB}=-\vc{IA}$, donc :
+\[\begin{aligned}
+\vc{MA}\ps\vc{MB}&=\left(\vc{MI}+\vc{IA}\right)\ps\left(\vc{MI}-\vc{IA}\right)\\
+&=MI^2-IA^2
+\end{aligned}\]
+Ce nombre est nul si, et seulement si, $MI=IA$, c'est-à-dire si $M$ est sur le cercle de centre $I$ passant par $A$.
+
+\begin{application}
+Déterminer une équation :
+\begin{enumerate}
+\item du cercle de centre $\Omega(2\pv-1)$ et de rayon $3$ ;
+\item du cercle de diamètre $[AB]$, avec $A(-2\pv4)$ et $B(6\pv-1)$ ; en déduire son centre et son rayon ;
+\item de la tangente en $E(4\pv6)$ au cercle $(\mathcal C)$ d'équation $(x-1)^2+(y-2)^2=25$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $(x-2)^2+(y+1)^2=9$.
+\item $\vc{MA}\coo{-2-x}{4-y}$ et $\vc{MB}\coo{6-x}{-1-y}$ :\\*[4pt]
+$\begin{aligned}[t]
+\vc{MA}\ps\vc{MB}=0&\Leftrightarrow(-2-x)(6-x)+(4-y)(-1-y)=0\\
+&\Leftrightarrow x^2-4x-12+y^2-3y-4=0\\
+&\Leftrightarrow x^2+y^2-4x-3y-16=0\\
+&\Leftrightarrow(x-2)^2-4+\left(y-\tfrac32\right)^2-\tfrac94-16=0\\
+&\Leftrightarrow(x-2)^2+\left(y-\tfrac32\right)^2=\tfrac{89}4
+\end{aligned}$\\*[4pt]
+Le centre est $I\left(2\pv\frac32\right)$ (c'est bien le milieu de $[AB]$) et le rayon $\frac{\sqrt{89}}2$.
+\item Le centre est $\Omega(1\pv2)$ et $(4-1)^2+(6-2)^2=9+16=25$ : $E$ est bien sur $(\mathcal C)$. La tangente en $E$ est perpendiculaire au rayon $[\Omega E]$ : elle a pour vecteur normal $\vc{\Omega E}\coo34$.\\*[4pt]
+$\begin{aligned}[t]
+3(x-4)+4(y-6)=0&\Leftrightarrow3x+4y-36=0
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\begin{methode}[ : reconnaître l'ensemble d'équation $x^2+y^2+\alpha x+\beta y+\gamma=0$]
+\begin{enumerate}
+\item Regrouper les termes en $x$ et les termes en $y$, puis compléter les carrés : \; $x^2+\alpha x=\left(x+\frac\alpha2\right)^2-\left(\frac\alpha2\right)^2$.
+\item Se ramener à $(x-x_0)^2+(y-y_0)^2=k$ et conclure :
+\begin{itemize}
+\item $k>0$ : cercle de centre $(x_0\pv y_0)$ et de rayon $\sqrt k$ ;
+\item $k=0$ : un seul point, $(x_0\pv y_0)$ ;
+\item $k<0$ : ensemble vide.
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Déterminer la nature et les éléments caractéristiques des ensembles d'équations :
+\begin{enumerate}
+\item $x^2+y^2-6x+4y-3=0$
+\item $x^2+y^2+2x-2y+2=0$
+\item $x^2+y^2-4x+5=0$
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+x^2-6x+y^2+4y-3=0&\Leftrightarrow(x-3)^2-9+(y+2)^2-4-3=0\\
+&\Leftrightarrow(x-3)^2+(y+2)^2=16
+\end{aligned}$\\*[4pt]
+C'est le cercle de centre $(3\pv-2)$ et de rayon $4$.
+\item
+$\begin{aligned}[t]
+x^2+2x+y^2-2y+2=0&\Leftrightarrow(x+1)^2-1+(y-1)^2-1+2=0\\
+&\Leftrightarrow(x+1)^2+(y-1)^2=0
+\end{aligned}$\\*[4pt]
+C'est le seul point $(-1\pv1)$.
+\item
+$\begin{aligned}[t]
+x^2-4x+y^2+5=0&\Leftrightarrow(x-2)^2-4+y^2+5=0\\
+&\Leftrightarrow(x-2)^2+y^2=-1
+\end{aligned}$\\*[4pt]
+Une somme de carrés ne peut pas être négative : l'ensemble est vide.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{9.3cm}
+\section*{À retenir}
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!5,arc=3pt,boxrule=1pt]
+\begin{itemize}[itemsep=4pt]
+\item \textbf{Quatre expressions de} $\vc{AB}\ps\vc{AC}$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|l|}\hline
+avec l'angle & $AB\times AC\times\cos\widehat{BAC}$\\\hline
+avec le projeté $H$ de $C$ sur $(AB)$ & $\vc{AB}\ps\vc{AH}$ \; ($\pm AB\times AH$)\\\hline
+avec les longueurs & $\frac12\left(AB^2+AC^2-BC^2\right)$\\\hline
+avec les coordonnées (repère orthonormé) & $xx'+yy'$\\\hline
+\end{tabular}
+\end{center}
+\item \textbf{Orthogonalité} : $\vec u\perp\vec v\Leftrightarrow\vec u\ps\vec v=0$ \quad\textbullet\quad \textbf{Norme} : $\norme{\vec u}^2=\vec u^{\,2}$.
+\item \textbf{Triangle rectangle en $A$}, hauteur $[AH]$ : $AB^2=BH\times BC$ ; \; $AH^2=HB\times HC$ ; \; $AB\times AC=AH\times BC$.
+\item \textbf{Al-Kashi} : $BC^2=AB^2+AC^2-2\,AB\times AC\times\cos\widehat{BAC}$.
+\item \textbf{Droite} $ax+by+c=0$ : vecteur normal $(a\pv b)$ \quad\textbullet\quad \textbf{Cercle} : $(x-x_0)^2+(y-y_0)^2=r^2$.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}
