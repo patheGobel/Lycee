@@ -1,0 +1,204 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees,calc,arrows,babel}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+
+\setlength{\emergencystretch}{6em}
+%---------- Notations ----------
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\repere}[4]{%
+  \draw[gray!45,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.8pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (3pt);}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+
+%---------- Espaces de réponse ----------
+\newlength{\pas}\setlength{\pas}{0.95cm} % écart entre deux lignes de réponse
+\newcounter{ligne}
+\newcommand{\bl}[1]{\underline{\hspace{#1}}}
+\makeatletter
+\newcommand{\lig}[1]{\setcounter{ligne}{0}\loop\ifnum\value{ligne}<#1\relax
+  \stepcounter{ligne}\par\nointerlineskip\vspace{\pas}\noindent\hbox to\linewidth{\dotfill}\repeat\par}
+\makeatother
+\newcommand{\cadre}[1]{\par\smallskip\noindent\fbox{\parbox[c][#1]{0.97\linewidth}{~}}\par}
+\newcommand{\sujet}[1]{#1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pts}[1]{\hspace{0.3em}\mbox{\textbf{\small(#1)}}}
+\usepackage{needspace}
+\newcommand{\besoin}{6cm}
+\newcounter{exer}
+\newcommand{\exercice}[2]{\par\vspace{0.3cm}\needspace{\besoin}\refstepcounter{exer}\noindent\fbox{\textbf{Exercice \theexer}}\; \textbf{#1} \; (#2)\par\nopagebreak\smallskip}
+\begin{document}
+\renewcommand{\arraystretch}{1.3}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} p{5cm} p{5cm} @{}}
+        Lycée Dindéfélo & \quad\quad Devoir surveillé & \textbf{CORRIGÉ} \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Chapitre C3 : Intervalles et calcul approché} \\[0.2cm]
+    \textbf{Professeur : M. BA \qquad Classe : 2\textsuperscript{nde} S \qquad Barème : 20 points}
+\end{center}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\renewcommand{\besoin}{2.5cm}
+\exercice{Restitution du cours}{3 points}
+\begin{enumerate}
+\item $E(x)$ est le plus grand entier relatif inférieur ou égal à $x$ ; c'est l'unique entier relatif tel que $E(x)\leq x<E(x)+1$.
+\item Cela signifie que $\abs{x-\alpha}\leq\varepsilon$, c'est-à-dire $\alpha-\varepsilon\leq x\leq\alpha+\varepsilon$.
+\item Il affirme que $x-y=1$. Or, pour $x=3$ et $y=1$, $x-y=2$. On ne soustrait pas des encadrements membre à membre.
+\end{enumerate}
+
+\exercice{Intervalles}{7 points}
+\begin{enumerate}
+\item $I$ : centre $\frac{-5+3}2=-1$, rayon $\frac{3-(-5)}2=4$. \quad $J$ : centre $\frac{-1+7}2=3$, rayon $\frac{7-(-1)}2=4$.
+\item $I$ : $\begin{cases}x\geq-5\\x\leq3\end{cases}$ et $\abs{x+1}\leq4$. \qquad $J$ : $\begin{cases}x>-1\\x<7\end{cases}$ et $\abs{x-3}<4$.
+\item $I\cap J=\;]{-}1\,;\,3]$ \; et \; $I\cup J=[-5\,;\,7[$.
+\item $\displaystyle\begin{aligned}[t]
+\begin{cases}4x-3\leq9\\2-3x<11\end{cases}&\Leftrightarrow\begin{cases}4x\leq12\\-3x<9\end{cases}\\
+&\Leftrightarrow\begin{cases}x\leq3\\x>-3\end{cases}
+\end{aligned}$
+
+$S=\;]{-}3\,;\,3]$. Non : cet intervalle est semi-ouvert, alors que les solutions de $\abs{x-c}\leq r$ forment un intervalle fermé et celles de $\abs{x-c}<r$ un intervalle ouvert.
+\end{enumerate}
+
+\exercice{Encadrements}{5 points}
+\begin{enumerate}
+\item[a)] $3-2\leq x+y\leq4-1$, donc $1\leq x+y\leq3$.
+\item[b)] $1\leq-y\leq2$, donc $4\leq x-y\leq6$.
+\item[c)] $x$ et $-y$ sont positifs : $3\times1\leq x\times(-y)\leq4\times2$, donc $3\leq-xy\leq8$, soit $-8\leq xy\leq-3$.
+\item[d)] $9\leq3x\leq12$ et $2\leq-2y\leq4$, donc $11\leq3x-2y\leq16$.
+\end{enumerate}
+
+\exercice{Calcul approché}{5 points}
+\begin{enumerate}
+\item 
+\begin{enumerate}
+\item[a)] $3\leq\sqrt{13}<4$ : $E(\sqrt{13})=3$. \; $-4\leq-\sqrt{13}<-3$ : $E(-\sqrt{13})=-4$.
+\item[b)] Par défaut : $3{,}60$ ; par excès : $3{,}61$ ; arrondi : $3{,}61$.
+\end{enumerate}
+\item $\displaystyle\begin{aligned}[t]
+E(x+2)=6&\Leftrightarrow6\leq x+2<7\\
+&\Leftrightarrow4\leq x<5
+\end{aligned}$
+
+$S=[4\,;\,5[$.
+\item 
+\begin{enumerate}
+\item[a)] $L+l\approx37{,}9$ m à $0{,}1+0{,}1=0{,}2$ m près. Le périmètre est $2(L+l)\approx75{,}8$ m, à $0{,}4$ m près.
+\item[b)] $25{,}2\leq L\leq25{,}4$ et $12{,}5\leq l\leq12{,}7$, donc $25{,}2\times12{,}5\leq L\times l\leq25{,}4\times12{,}7$, soit $315\leq L\times l\leq322{,}58$ (en m$^2$).
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

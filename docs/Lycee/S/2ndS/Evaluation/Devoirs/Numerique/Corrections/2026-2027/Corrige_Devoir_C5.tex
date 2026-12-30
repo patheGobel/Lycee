@@ -1,0 +1,227 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees,calc,arrows,babel}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+
+\setlength{\emergencystretch}{6em}
+%---------- Notations ----------
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\repere}[4]{%
+  \draw[gray!45,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.8pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (3pt);}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+
+%---------- Espaces de réponse ----------
+\newlength{\pas}\setlength{\pas}{0.95cm} % écart entre deux lignes de réponse
+\newcounter{ligne}
+\newcommand{\bl}[1]{\underline{\hspace{#1}}}
+\makeatletter
+\newcommand{\lig}[1]{\setcounter{ligne}{0}\loop\ifnum\value{ligne}<#1\relax
+  \stepcounter{ligne}\par\nointerlineskip\vspace{\pas}\noindent\hbox to\linewidth{\dotfill}\repeat\par}
+\makeatother
+\newcommand{\cadre}[1]{\par\smallskip\noindent\fbox{\parbox[c][#1]{0.97\linewidth}{~}}\par}
+\newcommand{\sujet}[1]{#1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pts}[1]{\hspace{0.3em}\mbox{\textbf{\small(#1)}}}
+\usepackage{needspace}
+\newcommand{\besoin}{6cm}
+\newcounter{exer}
+\newcommand{\exercice}[2]{\par\vspace{0.3cm}\needspace{\besoin}\refstepcounter{exer}\noindent\fbox{\textbf{Exercice \theexer}}\; \textbf{#1} \; (#2)\par\nopagebreak\smallskip}
+\begin{document}
+\renewcommand{\arraystretch}{1.3}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} p{5cm} p{5cm} @{}}
+        Lycée Dindéfélo & \quad\quad Devoir surveillé & \textbf{CORRIGÉ} \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Chapitre C5 : Systèmes d'équations et d'inéquations} \\[0.2cm]
+    \textbf{Professeur : M. BA \qquad Classe : 2\textsuperscript{nde} S \qquad Barème : 20 points}
+\end{center}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\renewcommand{\besoin}{2.5cm}
+\exercice{Restitution du cours}{3 points}
+\begin{enumerate}
+\item $\Delta=ab'-a'b$ ; \; $\Delta_x=cb'-c'b$ ; \; $\Delta_y=ac'-a'c$.
+\item Si $\Delta_x\neq0$ ou $\Delta_y\neq0$, $(S)$ n'a aucune solution. Si $\Delta_x=\Delta_y=0$, $(S)$ a une infinité de solutions, celles de l'une des deux équations.
+\end{enumerate}
+
+\exercice{Systèmes d'équations}{6 points}
+\begin{enumerate}
+\item[a)] $\Delta=5+6=11$ ; \; $\Delta_x=4+18=22$ ; \; $\Delta_y=45-12=33$. Donc $x=2$ et $y=3$ : $S=\{(2\,;\,3)\}$.
+\item[b)] $\Delta=6-6=0$ et $\Delta_x=1\times6-3\times(-3)=15\neq0$ : $S=\varnothing$.
+\item[c)] Avec les deux premières équations : $\Delta=-3$, $\Delta_x=-6$, $\Delta_y=3$, donc $x=2$ et $y=-1$. Troisième : $2+3=5$, vérifiée. $S=\{(2\,;\,-1)\}$.
+\item[d)] $\Delta=m^2-4$ \; et \; $\Delta_x=\Delta_y=4m-8=4(m-2)$.
+\begin{itemize}
+\item Si $m\neq2$ et $m\neq-2$ : $x=y=\frac{4(m-2)}{(m-2)(m+2)}=\frac4{m+2}$, donc $S=\left\{\left(\frac4{m+2}\,;\,\frac4{m+2}\right)\right\}$.
+\item Si $m=2$ : les deux équations deviennent $x+y=2$, donc $S=\{(x\,;\,2-x)\;/\;x\in\R\}$.
+\item Si $m=-2$ : $\Delta=0$ et $\Delta_x=-16\neq0$, donc $S=\varnothing$.
+\end{itemize}
+\end{enumerate}
+
+\exercice{Systèmes d'inéquations}{6 points}
+\begin{enumerate}
+\item $(D_1)$ : $2x+y-4=0$ passe par $(2\,;\,0)$ et $(0\,;\,4)$ ; test de $O$ : $-4\leq0$, vrai. $(D_1)$ est comprise.\\
+$(D_2)$ : $x-y+1=0$ passe par $(-1\,;\,0)$ et $(0\,;\,1)$ ; test de $O$ : $1>0$, vrai. $(D_2)$ est exclue.
+\needspace{4cm}
+\item $(D_3)$ : $y=-2$ ; test de $O$ : $2\geq0$, vrai. Les trois droites sont comprises.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\begin{scope}
+\begin{scope}\clip (-5,-4) rectangle (5,5);
+\fill[pattern=north east lines,pattern color=blue!55] (-1,6)--(5,-6)--(20,-6)--(20,20)--(-1,20)--cycle;
+\fill[pattern=north east lines,pattern color=red!55] (-6,-5)--(6,7)--(-20,20)--(-20,-5)--cycle;\end{scope}
+\repere{-5}{5}{-4}{5}
+\begin{scope}\clip (-5,-4) rectangle (5,5);\draw[thick,blue] (-1,6)--(5,-6);\draw[thick,red,dashed] (-6,-5)--(6,7);\end{scope}
+\node[blue,fill=white,inner sep=1pt] at (3.4,-3.4) {\scriptsize$(D_1)$};\node[red,fill=white,inner sep=1pt] at (-4,-1.8) {\scriptsize$(D_2)$};
+\node at (0,-5) {Question 1};
+\end{scope}
+\begin{scope}[xshift=13cm]
+\begin{scope}\clip (-5,-4) rectangle (5,5);
+\fill[pattern=north east lines,pattern color=blue!55] (-1,6)--(5,-6)--(20,-6)--(20,20)--(-1,20)--cycle;
+\fill[pattern=north east lines,pattern color=red!55] (-6,-5)--(6,7)--(-20,20)--(-20,-5)--cycle;
+\fill[pattern=north east lines,pattern color=black!50] (-9,-2) rectangle (9,-9);\end{scope}
+\repere{-5}{5}{-4}{5}
+\begin{scope}\clip (-5,-4) rectangle (5,5);\draw[thick,blue] (-1,6)--(5,-6);\draw[thick,red] (-6,-5)--(6,7);\draw[thick] (-5,-2)--(5,-2);\end{scope}
+\foreach \x/\y in {1/2,3/-2,-3/-2} \fill (\x,\y) circle (4pt);
+\node[fill=white,inner sep=1pt] at (1.7,2.3) {\scriptsize$A$};\node[fill=white,inner sep=1pt] at (3.4,-1.4) {\scriptsize$B$};\node[fill=white,inner sep=1pt] at (-3.4,-1.4) {\scriptsize$C$};
+\node at (0,-5) {Question 2};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\item C'est un triangle, côtés compris.\\
+$A$ : $\begin{cases}2x+y=4\\x-y=-1\end{cases}$ donne $x=1$ et $y=2$ : $A(1\,;\,2)$.\\
+$B$ : $y=-2$ et $2x=4-y=6$ : $B(3\,;\,-2)$. \qquad $C$ : $y=-2$ et $x=y-1=-3$ : $C(-3\,;\,-2)$.
+\end{enumerate}
+
+\exercice{Problème : au marché}{5 points}
+\begin{enumerate}
+\item Soit $x$ le prix d'un kg d'oignons et $y$ celui d'un kg de pommes de terre : $\begin{cases}3x+2y=2300\\2x+5y=3000\end{cases}$
+\[\begin{aligned}[t]
+\Delta&=15-4\\
+&=11
+\end{aligned}\qquad\begin{aligned}[t]
+\Delta_x&=2300\times5-3000\times2\\
+&=5500
+\end{aligned}\qquad\begin{aligned}[t]
+\Delta_y&=3\times3000-2\times2300\\
+&=4400
+\end{aligned}\]
+$x=500$ et $y=400$ : les oignons coûtent $500$ F le kg et les pommes de terre $400$ F le kg.
+\item $\begin{cases}a\geq2\\b\geq2\\500a+400b\leq4000\end{cases}\Leftrightarrow\begin{cases}a\geq2\\b\geq2\\5a+4b\leq40\end{cases}$
+\item $5\times4+4\times5=40\leq40$ : oui, elle dépense exactement $4000$ F. \; $5\times5+4\times4=41>40$ : non, il lui faudrait $4100$ F.
+\end{enumerate}
+
+\end{document}

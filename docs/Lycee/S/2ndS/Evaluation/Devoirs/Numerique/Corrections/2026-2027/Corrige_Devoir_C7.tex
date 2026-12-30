@@ -1,0 +1,249 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees,calc,arrows,babel}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+
+\setlength{\emergencystretch}{6em}
+%---------- Notations ----------
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\repere}[4]{%
+  \draw[gray!45,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.8pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (3pt);}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+
+%---------- Espaces de réponse ----------
+\newlength{\pas}\setlength{\pas}{0.95cm} % écart entre deux lignes de réponse
+\newcounter{ligne}
+\newcommand{\bl}[1]{\underline{\hspace{#1}}}
+\makeatletter
+\newcommand{\lig}[1]{\setcounter{ligne}{0}\loop\ifnum\value{ligne}<#1\relax
+  \stepcounter{ligne}\par\nointerlineskip\vspace{\pas}\noindent\hbox to\linewidth{\dotfill}\repeat\par}
+\makeatother
+\newcommand{\cadre}[1]{\par\smallskip\noindent\fbox{\parbox[c][#1]{0.97\linewidth}{~}}\par}
+\newcommand{\sujet}[1]{#1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pts}[1]{\hspace{0.3em}\mbox{\textbf{\small(#1)}}}
+\usepackage{needspace}
+\newcommand{\besoin}{6cm}
+\newcounter{exer}
+\newcommand{\exercice}[2]{\par\vspace{0.3cm}\needspace{\besoin}\refstepcounter{exer}\noindent\fbox{\textbf{Exercice \theexer}}\; \textbf{#1} \; (#2)\par\nopagebreak\smallskip}
+\begin{document}
+\renewcommand{\arraystretch}{1.3}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} p{5cm} p{5cm} @{}}
+        Lycée Dindéfélo & \quad\quad Devoir surveillé & \textbf{CORRIGÉ} \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Chapitre C7 : Polynômes et fractions rationnelles} \\[0.2cm]
+    \textbf{Professeur : M. BA \qquad Classe : 2\textsuperscript{nde} S \qquad Barème : 20 points}
+\end{center}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+\renewcommand{\besoin}{2.5cm}
+\exercice{Restitution du cours}{3 points}
+\begin{enumerate}
+\item $\deg(P\times Q)=\deg P+\deg Q$.
+\item « \ldots\ $P(x)=(x-a)Q(x)$, où $Q$ est un polynôme (de degré $\deg P-1$). »
+\item $0{,}5$ point par réponse justifiée.
+\begin{enumerate}
+\item[a)] \textbf{Faux} : $x+3=x-(-3)$, le reste est $P(-3)$.
+\item[b)] \textbf{Faux} : $\sqrt x$ n'est pas un polynôme.
+\item[c)] \textbf{Faux} : il doit aussi ne pas annuler le dénominateur. Par exemple, $1$ n'est pas un zéro de $\frac{x^2-1}{x-1}$.
+\end{enumerate}
+\end{enumerate}
+
+\exercice{Étude d'un polynôme}{7 points}
+\begin{enumerate}
+\item Degré : $3$ ; \; coefficient de $x^2$ : $1$ ; \; terme constant : $6$.
+\item $P(2)=16+4-26+6=0$.
+\item $\renewcommand{\arraystretch}{1.25}\begin{array}[t]{rrrr|l}
+2x^3&+x^2&-13x&+6&\;x-2\\\cline{5-5}
+-2x^3&+4x^2&&&\;2x^2+5x-3\\\cline{1-2}
+0&+5x^2&-13x&+6&\\
+&-5x^2&+10x&&\\\cline{2-3}
+&0&-3x&+6&\\
+&&+3x&-6&\\\cline{3-4}
+&&&0&
+\end{array}$
+
+Le quotient est $2x^2+5x-3$ et le reste est $0$.
+\needspace{4cm}
+\item \textbf{Horner :}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}\hline
+ & $2$ & $1$ & $-13$ & $6$\\\hline
+$2$ & $\downarrow$ & $4$ & $10$ & $-6$\\\hline
+ & $2$ & $5$ & $-3$ & $\boxed{0}$\\\hline
+\end{tabular}
+\end{center}
+\textbf{Identification :} $(x-2)(ax^2+bx+c)=ax^3+(b-2a)x^2+(c-2b)x-2c$, donc $a=2$ ; $b-2a=1$, soit $b=5$ ; $c-2b=-13$, soit $c=-3$ ; et $-2c=6$ est bien vérifié.
+\item Pour $2x^2+5x-3$ : $\Delta=25+24=49$, racines $-3$ et $\frac12$. \; $P(x)=(x-2)(x+3)(2x-1)$ et $S=\left\{-3\,;\,\frac12\,;\,2\right\}$.
+\needspace{4cm}
+\item On obtient le tableau suivant :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=1.8,espcl=1.8]{$x$/0.9,$x+3$/0.6,$2x-1$/0.6,$x-2$/0.6,$P(x)$/0.8}{$-\infty$,$-3$,$\frac12$,$2$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+$P(x)>0$ : \; $S=\;\left]{-}3\,;\,\frac12\right[\;\cup\;]2\,;\,+\infty[$.
+\end{enumerate}
+
+\exercice{Polynôme de degré 4}{3 points}
+\begin{enumerate}
+\item $A(-1)=1+2-7-8+12=0$ et $A(2)=16-16-28+16+12=0$.
+\needspace{4cm}
+\item Par la méthode de Horner, avec $-1$ puis $2$ :
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+ & $1$ & $-2$ & $-7$ & $8$ & $12$\\\hline
+$-1$ & $\downarrow$ & $-1$ & $3$ & $4$ & $-12$\\\hline
+ & $1$ & $-3$ & $-4$ & $12$ & $\boxed{0}$\\\hline
+$2$ & $\downarrow$ & $2$ & $-2$ & $-12$ & \\\hline
+ & $1$ & $-1$ & $-6$ & $\boxed{0}$ & \\\hline
+\end{tabular}
+\end{center}
+$A(x)=(x+1)(x-2)(x^2-x-6)$. Pour $x^2-x-6$ : $\Delta=25$, racines $-2$ et $3$.\\
+$A(x)=(x+1)(x-2)(x+2)(x-3)$ \; et \; $S=\{-2\,;\,-1\,;\,2\,;\,3\}$.
+\end{enumerate}
+
+\clearpage
+\exercice{Étude d'une fraction rationnelle}{7 points}
+\begin{enumerate}
+\item $x^2-4=0\Leftrightarrow x=2$ ou $x=-2$ : $D_f=\R\setminus\{-2\,;\,2\}$.
+\item $\displaystyle\begin{aligned}[t]
+f(x)&=\frac{(x-2)(2x^2+5x-3)}{(x-2)(x+2)}\\
+&=\frac{2x^2+5x-3}{x+2}
+\end{aligned}$
+\item $2x^2+5x-3=0\Leftrightarrow x=-3$ ou $x=\frac12$, qui sont dans $D_f$. Les zéros de $f$ sont $-3$ et $\frac12$ ($2$ n'en est pas un, car $2\notin D_f$).
+\needspace{4cm}
+\item On obtient le tableau suivant :
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=1.7]{$x$/0.9,$2x^2+5x-3$/0.7,$x+2$/0.7,$f(x)$/0.8}{$-\infty$,$-3$,$-2$,$\frac12$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,t,+,}
+\tkzTabLine{,-,z,+,d,-,z,+,d,+,}
+\end{tikzpicture}
+\end{center}
+$f(x)\geq0$ : \; $S=[-3\,;\,-2[\;\cup\;\left[\frac12\,;\,2\right[\;\cup\;]2\,;\,+\infty[$.
+\item La division euclidienne de $2x^2+5x-3$ par $x+2$ donne le quotient $2x+1$ et le reste $-5$, car $(x+2)(2x+1)=2x^2+5x+2$. Donc $f(x)=2x+1-\frac5{x+2}$ : $a=2$, $b=1$ et $c=-5$.
+\item $2x+1$ est entier, donc il faut et il suffit que $x+2$ divise $5$ : $x+2\in\{-5\,;\,-1\,;\,1\,;\,5\}$, soit $x\in\{-7\,;\,-3\,;\,-1\,;\,3\}$. Ces entiers sont dans $D_f$.
+\end{enumerate}
+
+\end{document}
