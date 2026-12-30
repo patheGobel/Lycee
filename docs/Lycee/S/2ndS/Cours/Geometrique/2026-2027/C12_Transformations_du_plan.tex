@@ -1,0 +1,757 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C12 : Transformations du plan}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,breakable=false,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,breakable=false,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,breakable=false,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,breakable=false,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\newcommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\newcommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+\newcommand{\pts}[1]{\foreach \n/\d in {#1} {\node[pt] at (\n) {};\node[\d,font=\small,inner sep=3pt] at (\n) {$\n$};}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités géométriques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 9 h}\\[6pt]
+{\Large\bfseries\color{vert} C12 : TRANSFORMATIONS DU PLAN}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=-1pt,topsep=1pt]
+\item construire par une homothétie l'image d'un point, d'un segment, d'une demi-droite, d'une droite, d'un cercle et d'une figure simple ;
+\item construire par une rotation l'image d'un point, d'un segment, d'une demi-droite, d'une droite, d'un cercle et d'une figure simple ;
+\item reconnaître les éléments caractéristiques d'une homothétie ;
+\item trouver les éléments caractéristiques d'une homothétie ;
+\item reconnaître les éléments caractéristiques d'une rotation ;
+\item trouver les éléments caractéristiques d'une rotation ;
+\item déterminer une homothétie par : le centre, un point et son image ; deux points et leurs images ;
+\item restituer les propriétés des transformations étudiées concernant : les distances, l'alignement, le parallélisme, l'orthogonalité, l'intersection ;
+\item utiliser ces propriétés pour démontrer : l'égalité de longueurs, l'égalité de mesures d'angles, l'alignement de points, le parallélisme et l'orthogonalité de droites ;
+\item utiliser ces propriétés pour justifier une construction ;
+\item utiliser ces propriétés pour construire une figure ;
+\item utiliser ces propriétés pour déterminer des lieux géométriques.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|l|c|c|}\hline
+\textbf{Semaine} & \textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+Semaine 3 (4 h) & I. Homothétie : définition, propriétés, images & 1, 3 et 8 & 2 h 15\\
+ & II. Déterminer une homothétie & 4 et 7 & 1 h 45\\\hline
+Semaine 4 (5 h) & III. Rotation & 2, 5, 6 et 8 & 2 h\\
+ & IV. Démontrer avec une transformation & 9 & 1 h 15\\
+ & V. Construire une figure, trouver un lieu & 10, 11 et 12 & 1 h 45\\\hline
+\end{tabular}
+\end{center}
+
+\begin{remarque}
+Une \textbf{transformation} du plan associe à chaque point $M$ un unique point $M'$, appelé son \textbf{image}, de sorte que chaque point du plan est l'image d'un seul point. Les symétries et la translation, vues au collège, sont des transformations. Un point est \textbf{invariant} s'il est sa propre image.
+\end{remarque}
+
+%=====================================================
+\par\Needspace{12cm}
+\section{Homothétie : définition, propriétés, images \duree{2 h 15}}
+\subsection{Définition}
+
+\begin{activite}
+On a placé un point $O$ et un triangle $ABC$ sur un quadrillage.
+
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+\item Reproduire la figure et placer les points $A'$, $B'$ et $C'$ tels que $\vc{OA'}=2\,\vc{OA}$, $\vc{OB'}=2\,\vc{OB}$ et $\vc{OC'}=2\,\vc{OC}$.
+\item Comparer les triangles $ABC$ et $A'B'C'$ : longueurs, directions des côtés, angles.
+\item Placer $A''$, $B''$ et $C''$ tels que $\vc{OA''}=-\frac12\vc{OA}$, $\vc{OB''}=-\frac12\vc{OB}$ et $\vc{OC''}=-\frac12\vc{OC}$. Qu'est-ce qui change ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\draw[gray!35,very thin] (-2,-2) grid (7,5);
+\coordinate (O) at (0,0);\coordinate (A) at (1,0);\coordinate (B) at (3,1);\coordinate (C) at (1,2);
+\draw[thick] (A)--(B)--(C)--cycle;\pts{O/below left,A/below,B/right,C/above}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+\item Voir la figure (en vert).
+\item Les longueurs sont multipliées par $2$ ; les côtés correspondants sont parallèles ; les angles sont les mêmes. $A'B'C'$ est un agrandissement de $ABC$.
+\item Voir la figure (en orange). Les longueurs sont divisées par $2$ : c'est une réduction. Les images sont \textbf{de l'autre côté} de $O$, et les côtés sont encore parallèles.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\draw[gray!35,very thin] (-2,-2) grid (7,5);
+\coordinate (O) at (0,0);\coordinate (A) at (1,0);\coordinate (B) at (3,1);\coordinate (C) at (1,2);
+\coordinate (A') at (2,0);\coordinate (B') at (6,2);\coordinate (C') at (2,4);\coordinate (A'') at (-0.5,0);\coordinate (B'') at (-1.5,-0.5);\coordinate (C'') at (-0.5,-1);
+\draw[gray,dashed] (B'')--(B') (C'')--(C') (A'')--(A');
+\draw[thick] (A)--(B)--(C)--cycle;\draw[thick,vert] (A')--(B')--(C')--cycle;\draw[thick,orangef] (A'')--(B'')--(C'')--cycle;
+\pts{O/below right,A/above right,B/below right,C/left,A'/below right,B'/right,C'/above}
+\node[orangef,above,font=\scriptsize] at (A'') {$A''$};\node[orangef,left,font=\scriptsize] at (B'') {$B''$};\node[orangef,below,font=\scriptsize] at (C'') {$C''$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\begin{definition}[ : homothétie]
+Soit $O$ un point et $k$ un réel \textbf{non nul}. L'\textbf{homothétie} de centre $O$ et de rapport $k$, notée $h(O\pv k)$, est la transformation qui à tout point $M$ associe le point $M'$ tel que
+\[\boxed{\vc{OM'}=k\,\vc{OM}}\]
+\end{definition}
+
+\begin{propriete}[s : reconnaître une homothétie de centre $O$]
+\begin{itemize}
+\item $O$ est invariant ; si $k\neq1$, c'est le \textbf{seul} point invariant.
+\item $O$, $M$ et $M'$ sont \textbf{alignés} et $OM'=\abs k\,OM$.
+\item Si $k>0$, $M$ et $M'$ sont du même côté de $O$ ; si $k<0$, ils sont de part et d'autre de $O$.
+\item Si $\abs k>1$, c'est un agrandissement ; si $\abs k<1$, une réduction.
+\item Si $k=1$, tous les points sont invariants ; si $k=-1$, c'est la \textbf{symétrie de centre $O$}.
+\end{itemize}
+\end{propriete}
+
+\par\Needspace{6cm}
+\subsection{Propriétés}
+
+\begin{propriete}[ fondamentale]
+Si $M'$ et $N'$ sont les images de $M$ et $N$ par une homothétie de rapport $k$, alors :
+\[\boxed{\vc{M'N'}=k\,\vc{MN}}\qquad\text{donc}\qquad M'N'=\abs k\,MN\]
+\end{propriete}
+\textbf{Preuve.}
+\[\begin{aligned}
+\vc{M'N'}&=\vc{ON'}-\vc{OM'}\\
+&=k\,\vc{ON}-k\,\vc{OM}\\
+&=k\left(\vc{ON}-\vc{OM}\right)\\
+&=k\,\vc{MN}
+\end{aligned}\]
+
+\begin{propriete}[s : ce que fait une homothétie de rapport $k$]
+\begin{itemize}
+\item \textbf{Distances} : multipliées par $\abs k$ ; \; \textbf{aires} : multipliées par $k^2$.
+\item \textbf{Alignement, milieu, parallélisme, orthogonalité, mesures d'angles} : conservés.
+\item \textbf{Intersection} : si $I$ est un point commun à deux figures, son image est commune aux images de ces figures.
+\end{itemize}
+\end{propriete}
+
+\begin{propriete}[s : images des figures usuelles]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{4.6cm}|p{10cm}|}\hline
+\textbf{Figure} & \textbf{Image par $h(O\pv k)$}\\\hline
+droite $(AB)$ & la droite $(A'B')$, \textbf{parallèle} à $(AB)$ ; si la droite passe par $O$, elle est sa propre image\\\hline
+segment $[AB]$ & le segment $[A'B']$, avec $A'B'=\abs k\,AB$\\\hline
+demi-droite $[AB)$ & la demi-droite $[A'B')$\\\hline
+cercle de centre $A$, de rayon $r$ & le cercle de centre $A'$ et de rayon $\abs k\,r$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\begin{methode}[ : construire une image par $h(O\pv k)$]
+\begin{itemize}
+\item \textbf{Un point $M$} : tracer $(OM)$ et placer $M'$ tel que $\vc{OM'}=k\,\vc{OM}$ (règle graduée, compas, ou partage en parts égales).
+\item \textbf{Un point $N$, quand on connaît déjà $M$ et $M'$} : tracer la parallèle à $(MN)$ passant par $M'$ ; elle coupe $(ON)$ en $N'$.
+\item \textbf{Une figure} : construire les images des points qui la définissent (sommets, extrémités, centre), puis tracer l'image de même nature.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+$O$, $A$ et $B$ sont trois points non alignés tels que $AB=4$ cm. $(\mathcal C)$ est le cercle de centre $A$ et de rayon $2$ cm. On considère l'homothétie $h\left(O\pv\frac32\right)$.
+\begin{enumerate}
+\item Construire l'image $A'$ de $A$, puis l'image $B'$ de $B$ \textbf{sans mesurer} $OB$.
+\item Construire les images du segment $[AB]$, de la demi-droite $[AB)$, de la droite $(OA)$ et du cercle $(\mathcal C)$.
+\item Calculer $A'B'$ et le rayon du cercle image. Par combien l'aire du disque est-elle multipliée ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+\item On place $A'$ sur $[OA)$ tel que $OA'=\frac32OA$. On trace la parallèle à $(AB)$ passant par $A'$ : elle coupe $(OB)$ en $B'$.
+\item $[AB]$ a pour image $[A'B']$ et $[AB)$ a pour image $[A'B')$. $(OA)$ passe par le centre : elle est sa propre image. L'image de $(\mathcal C)$ est le cercle $(\mathcal C')$ de centre $A'$.
+\item $A'B'=\frac32\times4=6$ cm. Le rayon de $(\mathcal C')$ est $\frac32\times2=3$ cm. L'aire est multipliée par $\left(\frac32\right)^2=2{,}25$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (O) at (0,0);\coordinate (A) at (4,-0.4);\coordinate (B) at (2.6,3.35);
+\coordinate (A') at ($(O)!1.5!(A)$);\coordinate (B') at ($(O)!1.5!(B)$);
+\draw[gray] (O)--($(O)!1.65!(A)$) (O)--($(O)!1.65!(B)$);
+\draw[thick] (A)--(B);\draw[thick,vert] (A')--(B');\draw[vert,dashed] (B')--($(A')!1.15!(B')$);\draw[dashed] (B)--($(A)!1.2!(B)$);
+\draw[thick] (A) circle (2);\draw[thick,vert] (A') circle (3);
+\pts{O/left,A/below left,B/left,A'/below right,B'/left}
+\node at (2.3,-1.9) {\small$(\mathcal C)$};\node[vert] at (8.9,1.7) {\small$(\mathcal C')$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Déterminer une homothétie \duree{1 h 45}}
+\subsection{Connaissant le centre, un point et son image}
+
+\begin{methode}
+Si $O$, $A$ et $A'$ sont alignés, avec $A\neq O$ et $A'\neq O$, il existe une unique homothétie de centre $O$ qui transforme $A$ en $A'$. Son rapport est le réel $k$ tel que $\vc{OA'}=k\,\vc{OA}$ :
+\begin{itemize}
+\item sa valeur absolue est $\frac{OA'}{OA}$ ;
+\item il est positif si $A$ et $A'$ sont du même côté de $O$, négatif sinon.
+\end{itemize}
+Si l'homothétie est donnée par une relation vectorielle, on la transforme pour obtenir $\vc{\Omega M'}=k\,\vc{\Omega M}$.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item $ABC$ est un triangle ; $I$ est le milieu de $[AB]$, $J$ celui de $[AC]$ et $G$ le centre de gravité. $A'$ est le milieu de $[BC]$. Donner le rapport de l'homothétie :
+\begin{enumerate}
+\item de centre $A$ qui transforme $B$ en $I$ ; quelle est l'image de $C$ ?
+\item de centre $A$ qui transforme $I$ en $B$ ;
+\item de centre $G$ qui transforme $A$ en $A'$.
+\end{enumerate}
+\item Dans chaque cas, $M'$ est l'image de $M$ et $\Omega$ est un point fixe. Reconnaître la transformation :
+\[\text{a) }2\,\vc{\Omega M'}+3\,\vc{\Omega M}=\nul\qquad\qquad\text{b) }\vc{MM'}=3\,\vc{M\Omega}\]
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item $\vc{AI}=\frac12\vc{AB}$ : le rapport est $\frac12$. Comme $\vc{AJ}=\frac12\vc{AC}$, l'image de $C$ est $J$.
+\item $\vc{AB}=2\,\vc{AI}$ : le rapport est $2$.
+\item $\vc{AG}=\frac23\vc{AA'}$, donc $GA=2\,GA'$, et $G$ est entre $A$ et $A'$ : $\vc{GA'}=-\frac12\vc{GA}$. Le rapport est $-\frac12$.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item $\vc{\Omega M'}=-\frac32\vc{\Omega M}$ : homothétie de centre $\Omega$ et de rapport $-\frac32$.
+\item
+$\begin{aligned}[t]
+\vc{M\Omega}+\vc{\Omega M'}=3\,\vc{M\Omega}&\Leftrightarrow\vc{\Omega M'}=2\,\vc{M\Omega}\\
+&\Leftrightarrow\vc{\Omega M'}=-2\,\vc{\Omega M}
+\end{aligned}$\\*[4pt]
+C'est l'homothétie de centre $\Omega$ et de rapport $-2$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{8cm}
+\subsection{Connaissant deux points et leurs images}
+
+\begin{activite}
+$ABCD$ est un trapèze de bases $[AB]$ et $[CD]$, avec $DC=2\,AB$. Les droites $(AD)$ et $(BC)$ se coupent en $S$ ; les diagonales se coupent en $I$.
+
+\begin{minipage}{0.58\linewidth}
+\begin{enumerate}
+\item Quelle homothétie de centre $S$ transforme $A$ en $D$ et $B$ en $C$ ?
+\item Quelle homothétie de centre $I$ transforme $A$ en $C$ et $B$ en $D$ ?
+\item Comparer les vecteurs $\vc{DC}$ et $\vc{AB}$, puis $\vc{CD}$ et $\vc{AB}$. Que retrouve-t-on ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (D) at (0,0);\coordinate (C) at (5,0);\coordinate (A) at (1,1.7);\coordinate (B) at (3.5,1.7);\coordinate (S) at (2,3.4);\coordinate (I) at ($(A)!0.3333!(C)$);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\draw[vert] (A)--(S)--(B);\draw[orangef] (A)--(C) (B)--(D);
+\pts{D/below left,C/below right,A/left,B/right,S/above,I/below}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $(AB)\parallel(DC)$ : d'après le théorème de Thalès, $\frac{SD}{SA}=\frac{SC}{SB}=\frac{DC}{AB}=2$. $A$ et $D$ sont du même côté de $S$ : c'est $h(S\pv2)$.
+\item De même, $\frac{IC}{IA}=\frac{ID}{IB}=\frac{DC}{AB}=2$, mais $I$ est entre $A$ et $C$ : c'est $h(I\pv-2)$.
+\item $\vc{DC}=2\,\vc{AB}$ et $\vc{CD}=-2\,\vc{AB}$ : on retrouve les rapports, avec la formule $\vc{A'B'}=k\,\vc{AB}$. Les centres sont les intersections des droites qui joignent chaque point à son image.
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}
+Soit $A$, $B$, $A'$ et $B'$ des points tels que $A\neq B$ et $\vc{A'B'}=k\,\vc{AB}$, avec $\boldsymbol{k\neq0}$ et $\boldsymbol{k\neq1}$. Il existe une \textbf{unique} homothétie qui transforme $A$ en $A'$ et $B$ en $B'$ : son rapport est $k$ et son centre $\Omega$ est défini par $\boxed{\vc{A\Omega}=\dfrac1{1-k}\,\vc{AA'}}$.
+\end{propriete}
+\textbf{Preuve.} Le rapport est $k$ d'après la propriété fondamentale. Le centre doit vérifier $\vc{\Omega A'}=k\,\vc{\Omega A}$ :
+\[\begin{aligned}
+\vc{\Omega A}+\vc{AA'}=k\,\vc{\Omega A}&\Leftrightarrow\vc{AA'}=(k-1)\,\vc{\Omega A}\\
+&\Leftrightarrow\vc{AA'}=(1-k)\,\vc{A\Omega}\\
+&\Leftrightarrow\vc{A\Omega}=\frac1{1-k}\,\vc{AA'}
+\end{aligned}\]
+Il y a donc un seul centre possible. L'homothétie obtenue transforme $A$ en $A'$. Elle transforme $B$ en un point $B_1$ tel que $\vc{A'B_1}=k\,\vc{AB}=\vc{A'B'}$, donc $B_1=B'$.
+
+\begin{methode}[ : trouver le centre et le rapport]
+\begin{enumerate}
+\item Vérifier que $\vc{A'B'}$ et $\vc{AB}$ sont colinéaires et calculer $k$.
+\item Le centre est sur $(AA')$ et sur $(BB')$. Si ces droites sont \textbf{sécantes}, leur point d'intersection est le centre. Sinon, on utilise $\vc{A\Omega}=\frac1{1-k}\vc{AA'}$.
+\end{enumerate}
+Si $k=1$, c'est-à-dire $\vc{A'B'}=\vc{AB}$, la transformation est une \textbf{translation}, pas une homothétie.
+\end{methode}
+
+\begin{application}
+Dans un repère, on donne $A(2\pv3)$, $B(0\pv2)$, $A'(-1\pv-3)$ et $B'(3\pv-1)$.
+\begin{enumerate}
+\item Démontrer qu'il existe une unique homothétie qui transforme $A$ en $A'$ et $B$ en $B'$. Donner son rapport.
+\item Calculer les coordonnées de son centre $\Omega$.
+\item Soit $M(x\pv y)$ et $M'(x'\pv y')$ son image. Exprimer $x'$ et $y'$ en fonction de $x$ et $y$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\vc{AB}\coo{-2}{-1}$ et $\vc{A'B'}\coo42$ : $\vc{A'B'}=-2\,\vc{AB}$. Comme $-2\neq0$ et $-2\neq1$, il existe une unique homothétie, de rapport $k=-2$.
+\item $\vc{A\Omega}=\frac1{1-(-2)}\vc{AA'}=\frac13\vc{AA'}$ et $\vc{AA'}\coo{-3}{-6}$, donc $\vc{A\Omega}\coo{-1}{-2}$ : $\Omega(1\pv1)$.
+\item $\vc{\Omega M'}=-2\,\vc{\Omega M}$ :\\*[4pt]
+$\begin{aligned}[t]
+\begin{cases}x'-1=-2(x-1)\\y'-1=-2(y-1)\end{cases}&\Leftrightarrow\begin{cases}x'=-2x+3\\y'=-2y+3\end{cases}
+\end{aligned}$\\*[4pt]
+Contrôle avec $A(2\pv3)$ : $x'=-1$ et $y'=-3$, on retrouve $A'$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{12cm}
+\section{Rotation \duree{2 h}}
+
+Dans cette partie, le plan est orienté dans le sens direct.
+
+\subsection{Définition et propriétés}
+
+\begin{activite}
+Dans un repère orthonormé d'origine $O$, on donne $A(3\pv1)$ et $B(1\pv2)$. On fait tourner $A$ et $B$ d'un quart de tour autour de $O$, dans le sens \textbf{direct}.
+
+\begin{minipage}{0.55\linewidth}
+\begin{enumerate}
+\item Placer les points $A'$ et $B'$ obtenus et lire leurs coordonnées.
+\item Comparer $OA$ et $OA'$, puis $AB$ et $A'B'$.
+\item Que peut-on dire des droites $(AB)$ et $(A'B')$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.72]
+\draw[gray!35,very thin] (-3,-1) grid (4,4);\draw[->] (-3,0)--(4.4,0);\draw[->] (0,-1)--(0,4.4);
+\coordinate (O) at (0,0);\coordinate (A) at (3,1);\coordinate (B) at (1,2);\coordinate (A') at (-1,3);\coordinate (B') at (-2,1);
+\draw[thick] (A)--(B);\draw[thick,vert] (A')--(B');\draw[gray] (A)--(O)--(A');\draw[orangef,->] (18.43:1.1) arc (18.43:108.43:1.1);
+\pts{O/below left,A/right,B/above,A'/above,B'/left}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $A'(-1\pv3)$ et $B'(-2\pv1)$.
+\item $OA=OA'=\sqrt{10}$ et $AB=A'B'=\sqrt5$ : les distances sont conservées.
+\item $\vc{AB}\coo{-2}1$ et $\vc{A'B'}\coo{-1}{-2}$ : $\vc{AB}\ps\vc{A'B'}=2-2=0$. Les droites sont perpendiculaires : elles ont aussi tourné d'un quart de tour.
+\end{enumerate}
+\end{corrige}
+
+\begin{definition}[ : rotation]
+Soit $O$ un point et $\theta$ un réel. La \textbf{rotation} de centre $O$ et d'angle $\theta$, notée $r(O\pv\theta)$, laisse $O$ invariant et associe à tout point $M\neq O$ le point $M'$ tel que
+\[\boxed{OM'=OM\qquad\text{et}\qquad\av{OM}{OM'}=\theta}\]
+(l'égalité des angles est vraie à $2k\pi$ près, $k\in\Z$).
+\end{definition}
+
+\begin{remarque}
+Si $\theta=\pi$, c'est la symétrie de centre $O$. Si $\theta>0$ (mesure principale), on tourne dans le sens direct ; si $\theta<0$, dans le sens indirect. Si $\theta\neq2k\pi$, $O$ est le seul point invariant.
+\end{remarque}
+
+\begin{propriete}[s de la rotation $r(O\pv\theta)$]
+Si $A$ et $B$ sont deux points distincts d'images $A'$ et $B'$ :
+\begin{itemize}
+\item \textbf{Distances} conservées : \; $\boxed{A'B'=AB}$ ; \; \textbf{aires} conservées.
+\item \textbf{Angle des vecteurs} : \; $\boxed{\av{AB}{A'B'}=\theta}$
+\item \textbf{Alignement, milieu, parallélisme, orthogonalité, mesures d'angles, intersection} : conservés.
+\item \textbf{Images} : une droite a pour image une droite, un segment un segment \textbf{de même longueur}, une demi-droite une demi-droite, et le cercle de centre $A$ et de rayon $r$ a pour image le cercle de centre $A'$ et de \textbf{même rayon} $r$.
+\end{itemize}
+\end{propriete}
+\textbf{Preuve de $A'B'=AB$} (si $A\neq O$ et $B\neq O$). Par Chasles, pour les angles orientés :
+\[\begin{aligned}
+\av{OA'}{OB'}&=\av{OA'}{OA}+\av{OA}{OB}+\av{OB}{OB'}\\
+&=-\theta+\av{OA}{OB}+\theta\\
+&=\av{OA}{OB}
+\end{aligned}\]
+Donc $\widehat{A'OB'}=\widehat{AOB}$. Comme $OA'=OA$ et $OB'=OB$, le théorème d'Al-Kashi donne $A'B'^2=AB^2$.
+
+\begin{remarque}
+\textbf{Attention} : contrairement à l'homothétie, une rotation ne transforme pas en général une droite en une droite \textbf{parallèle}. En revanche, deux droites parallèles entre elles ont des images parallèles entre elles.
+\end{remarque}
+
+\par\Needspace{6cm}
+\subsection{Construire une image}
+
+\begin{methode}[ : construire l'image de $M$ par $r(O\pv\theta)$]
+\begin{enumerate}
+\item Tracer un arc de cercle de centre $O$ passant par $M$.
+\item Construire l'angle $\theta$ à partir de $[OM)$, dans le bon sens, avec le rapporteur.
+\item $M'$ est l'intersection de l'arc et de la demi-droite obtenue.
+\end{enumerate}
+\textbf{Au compas seul} : pour $\theta=\pm\fpi{}3$, $OMM'$ est un triangle \textbf{équilatéral}. Pour $\theta=\pm\fpi{}2$, $OMM'$ est rectangle isocèle en $O$ (équerre et compas).
+\end{methode}
+
+\begin{application}
+$O$ est un point, $ABC$ un triangle et $(\mathcal C)$ le cercle de centre $B$ passant par $C$. Construire les images par $r\left(O\pv-\fpi{}3\right)$ du triangle $ABC$, de la droite $(AB)$, de la demi-droite $[AC)$ et du cercle $(\mathcal C)$. Justifier l'image du cercle.
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.52\linewidth}
+On construit $A'$, $B'$ et $C'$ dans le sens \textbf{indirect}, avec des triangles équilatéraux $OAA'$, $OBB'$ et $OCC'$.
+\begin{itemize}
+\item L'image de $ABC$ est le triangle $A'B'C'$.
+\item $(AB)$ a pour image $(A'B')$ ; $[AC)$ a pour image $[A'C')$.
+\item $(\mathcal C)$ a pour image le cercle de centre $B'$ et de même rayon $BC$. Comme $B'C'=BC$, il passe par $C'$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (O) at (0,0);\coordinate (A) at (100:3);\coordinate (B) at (75:5);\coordinate (C) at (55:3.8);
+\coordinate (A') at (40:3);\coordinate (B') at (15:5);\coordinate (C') at (-5:3.8);
+\draw[gray,dashed,->] (100:3) arc (100:42:3);\draw[gray,dashed,->] (75:5) arc (75:17:5);\draw[gray,dashed,->] (55:3.8) arc (55:-3:3.8);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[thick,vert] (A')--(B')--(C')--cycle;
+\draw (B) circle (1.96);\draw[vert] (B') circle (1.96);
+\pts{O/below left,A/left,B/above,C/below left,A'/below left,B'/right,C'/below left}
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Trouver le centre et l'angle}
+
+\begin{methode}[ : éléments caractéristiques d'une rotation]
+\begin{itemize}
+\item \textbf{Centre $O$, un point $A$ et son image $A'$} connus (avec $OA=OA'$) : l'angle est $\theta=\av{OA}{OA'}$.
+\item \textbf{Deux points $A$, $B$ et leurs images $A'$, $B'$} connus, avec $AB=A'B'\neq0$ et $\vc{AB}\neq\vc{A'B'}$ :
+\begin{itemize}
+\item l'angle est $\theta=\av{AB}{A'B'}$ ;
+\item le centre est à égale distance de chaque point et de son image : c'est l'intersection des \textbf{médiatrices} de $[AA']$ et $[BB']$, si elles sont sécantes.
+\end{itemize}
+\end{itemize}
+Si $\vc{AB}=\vc{A'B'}$, la transformation est une translation.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item $ABCD$ est un carré de sens direct et de centre $O$. Donner l'angle de la rotation :
+\begin{enumerate}
+\item de centre $O$ qui transforme $A$ en $B$ ;
+\item de centre $A$ qui transforme $B$ en $D$ ;
+\item de centre $C$ qui transforme $B$ en $D$.
+\end{enumerate}
+\item $EFG$ est un triangle équilatéral de sens direct, de centre $I$. Donner l'angle de la rotation de centre $E$ qui transforme $F$ en $G$, puis de celle de centre $I$ qui transforme $E$ en $F$.
+\item Une rotation transforme $A(3\pv1)$ en $A'(-1\pv3)$ et $B(1\pv2)$ en $B'(-2\pv1)$. Retrouver son centre à l'aide de médiatrices.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item a) $\av{OA}{OB}=\fpi{}2$ ; \qquad b) $\av{AB}{AD}=\fpi{}2$ ; \qquad c) $\av{CB}{CD}=-\fpi{}2$.
+\item $\av{EF}{EG}=\fpi{}3$. \; Les angles $\widehat{EIF}$, $\widehat{FIG}$ et $\widehat{GIE}$ sont égaux et ont pour somme $2\pi$ : $\av{IE}{IF}=\fpi23$.
+\item La médiatrice de $[AA']$ passe par $(1\pv2)$ et a pour vecteur normal $\vc{AA'}\coo{-4}2$ :\\*[4pt]
+$\begin{aligned}[t]
+-4(x-1)+2(y-2)=0&\Leftrightarrow-2x+y=0
+\end{aligned}$\\*[4pt]
+La médiatrice de $[BB']$ passe par $\left(-\frac12\pv\frac32\right)$ et a pour vecteur normal $\vc{BB'}\coo{-3}{-1}$ :\\*[4pt]
+$\begin{aligned}[t]
+-3\left(x+\tfrac12\right)-\left(y-\tfrac32\right)=0&\Leftrightarrow3x+y=0
+\end{aligned}$\\*[4pt]
+$\begin{cases}-2x+y=0\\3x+y=0\end{cases}$ donne $x=0$ et $y=0$ : le centre est l'origine $O$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Démontrer avec une transformation \duree{1 h 15}}
+
+\begin{methode}[ : quelle propriété utiliser ?]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{5.4cm}|p{9.2cm}|}\hline
+\textbf{Pour démontrer\ldots} & \textbf{on peut montrer que\ldots}\\\hline
+$AB=CD$ & une rotation transforme $A$ en $C$ et $B$ en $D$\\\hline
+$CD=\abs k\,AB$ et $(AB)\parallel(CD)$ & une homothétie de rapport $k$ transforme $A$ en $C$ et $B$ en $D$ (si $(AB)\neq(CD)$)\\\hline
+$(AB)\perp(CD)$ & une rotation d'angle $\pm\fpi{}2$ transforme $A$ en $C$ et $B$ en $D$\\\hline
+l'égalité de deux angles & l'un est l'image de l'autre par une homothétie ou une rotation\\\hline
+l'alignement de trois points & l'un est le centre d'une homothétie qui transforme le deuxième en le troisième ; ou ce sont les images de points alignés\\\hline
+\end{tabular}
+\end{center}
+\textbf{Rédaction} : nommer la transformation (centre, rapport ou angle), donner l'image de chaque point utile \textbf{en la justifiant}, puis citer la propriété de conservation.
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle de centre de gravité $G$. $A'$, $B'$ et $C'$ sont les milieux de $[BC]$, $[CA]$ et $[AB]$. $H$ est l'orthocentre et $O$ le centre du cercle circonscrit. On considère $h=h\left(G\pv-\frac12\right)$.
+\begin{enumerate}
+\item Déterminer les images de $A$, $B$ et $C$ par $h$.
+\item Démontrer que l'image de la hauteur issue de $A$ est la médiatrice de $[BC]$.
+\item En déduire l'image de $H$, puis démontrer que $H$, $G$ et $O$ sont alignés et que $GH=2\,GO$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.58\linewidth}
+\begin{enumerate}
+\item $\vc{GA'}=-\frac12\vc{GA}$, donc $h(A)=A'$. De même, $h(B)=B'$ et $h(C)=C'$.
+\item L'image de la hauteur issue de $A$ est une droite \textbf{parallèle} à cette hauteur, donc perpendiculaire à $(BC)$, et elle passe par $h(A)=A'$, milieu de $[BC]$. C'est la médiatrice de $[BC]$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.82]
+\coordinate (A) at (1,4);\coordinate (B) at (0,0);\coordinate (C) at (5.4,0);\coordinate (G) at ($(A)!0.6667!(2.7,0)$);\coordinate (A') at (2.7,0);
+\coordinate (O) at (2.7,1.45);\coordinate (H) at (1,1.1);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[vert] (A)--(1,0);\draw[orangef] (2.7,-0.4)--(2.7,3.2);\draw[gray] (A)--(A');\draw[thick,blue!60!black] ($(H)!-0.3!(O)$)--($(H)!1.35!(O)$);
+\pts{A/above,B/below left,C/below right,G/above right,A'/below right,O/right,H/below left}
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[start=3]
+\item De même, l'image de la hauteur issue de $B$ est la médiatrice de $[CA]$. $H$ est l'intersection des deux hauteurs, donc son image est l'intersection des deux médiatrices : $h(H)=O$. Ainsi $\vc{GO}=-\frac12\vc{GH}$ : $H$, $G$ et $O$ sont \textbf{alignés} et $GH=2\,GO$. (Quand elle existe, la droite $(OH)$ s'appelle la \textbf{droite d'Euler}.)
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+$ABC$ est un triangle de sens direct. On construit à l'extérieur les carrés $ABDE$ et $ACFG$. À l'aide de la rotation $r\left(A\pv\fpi{}2\right)$, démontrer que $EC=BG$ et que $(EC)\perp(BG)$.
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.58\linewidth}
+$ABDE$ est un carré extérieur au triangle : $AE=AB$ et $\av{AE}{AB}=\fpi{}2$, donc $r(E)=B$.
+
+$ACFG$ est un carré extérieur au triangle : $AC=AG$ et $\av{AC}{AG}=\fpi{}2$, donc $r(C)=G$.
+
+Le segment $[EC]$ a pour image $[BG]$. La rotation conserve les distances, donc $EC=BG$.
+
+L'angle de la rotation est $\fpi{}2$, donc $\av{EC}{BG}=\fpi{}2$ : $(EC)\perp(BG)$.
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0);\coordinate (B) at (2.4,-0.4);\coordinate (C) at (1,2.1);
+\coordinate (E) at (-0.4,-2.4);\coordinate (D) at (2,-2.8);\coordinate (G) at (-2.1,1);\coordinate (F) at (-1.1,3.1);
+\draw[thick] (A)--(B)--(C)--cycle;\draw (A)--(E)--(D)--(B) (A)--(G)--(F)--(C);
+\draw[vert,thick] (E)--(C);\draw[orangef,thick] (B)--(G);
+\pts{A/above left,B/right,C/right,D/below right,E/below left,F/above,G/left}
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\begin{application}
+$ABC$ est un triangle équilatéral de sens direct et de centre $O$. $D$ est un point de $[BC]$ et $E$ un point de $[CA]$ tels que $BD=CE$. On considère $r=r\left(O\pv\fpi23\right)$.
+\begin{enumerate}
+\item Donner les images de $A$, $B$ et $C$, puis démontrer que $r(D)=E$.
+\item En déduire que $AD=BE$ et que $\widehat{BAD}=\widehat{CBE}$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item $OA=OB=OC$ et $\av{OA}{OB}=\av{OB}{OC}=\av{OC}{OA}=\fpi23$ : $r(A)=B$, $r(B)=C$ et $r(C)=A$.\\
+L'image de $[BC]$ est $[CA]$, donc $r(D)$ est un point de $[CA]$. De plus, la distance de $r(D)$ à $r(B)=C$ est égale à $BD=CE$. Sur $[CA]$, un seul point est à cette distance de $C$ : $r(D)=E$.
+\item $r(A)=B$ et $r(D)=E$, donc $AD=BE$. L'angle $\widehat{BAD}$ a pour image $\widehat{CBE}$, et la rotation conserve les mesures d'angles : $\widehat{BAD}=\widehat{CBE}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (90:2.2);\coordinate (B) at (210:2.2);\coordinate (C) at (330:2.2);\coordinate (O) at (0,0);
+\coordinate (D) at ($(B)!0.3!(C)$);\coordinate (E) at ($(C)!0.3!(A)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[vert,thick] (A)--(D);\draw[orangef,thick] (B)--(E);
+\pts{A/above,B/below left,C/below right,D/below,E/right,O/above right}
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Construire une figure, trouver un lieu \duree{1 h 45}}
+\subsection{Problèmes de construction}
+
+\begin{methode}[ : résoudre un problème de construction]
+\begin{enumerate}
+\item \textbf{Analyse} : supposer la figure construite et chercher une homothétie ou une rotation qui relie les points cherchés aux données.
+\item \textbf{Construction} : en déduire le point cherché, souvent comme \textbf{intersection} d'une figure donnée et de l'image d'une autre.
+\item \textbf{Justification} : vérifier, avec les propriétés de la transformation, que la figure obtenue convient.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle dont les angles en $B$ et en $C$ sont aigus. On veut construire un carré $MNPQ$ avec $M\in[AB]$, $N\in[AC]$, et $P$ et $Q$ sur $[BC]$.
+\begin{enumerate}
+\item On choisit un point $M_0$ de $[AB]$, assez proche de $B$, et on construit le carré $M_0N_0P_0Q_0$, avec $P_0$ et $Q_0$ sur $(BC)$ et $N_0$ du côté de $(AC)$. Construire le point $N$, intersection de $(BN_0)$ et $(AC)$.
+\item Terminer la construction et la justifier à l'aide d'une homothétie de centre $B$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.6\linewidth}
+\textbf{Construction.} On trace $(BN_0)$, qui coupe $(AC)$ en $N$. La parallèle à $(BC)$ passant par $N$ coupe $(AB)$ en $M$. $P$ et $Q$ sont les projetés orthogonaux de $N$ et $M$ sur $(BC)$.
+
+\textbf{Justification.} Soit $h$ l'homothétie de centre $B$ qui transforme $N_0$ en $N$. L'image de $(M_0N_0)$ est la parallèle passant par $N$, et $(BA)$ est sa propre image : donc $h(M_0)=M$. De même, $(BC)$ est sa propre image et les perpendiculaires à $(BC)$ ont pour images des perpendiculaires à $(BC)$ : $h(P_0)=P$ et $h(Q_0)=Q$. Une homothétie transforme un carré en un carré, donc $MNPQ$ est un carré.
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.88]
+\coordinate (B) at (0,0);\coordinate (C) at (6,0);\coordinate (A) at (2,4);
+\coordinate (M) at (1.2,2.4);\coordinate (N) at (3.6,2.4);\coordinate (P) at (3.6,0);\coordinate (Q) at (1.2,0);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[vert] (0.6,0)--(0.6,1.2)--(1.8,1.2)--(1.8,0);\draw[orangef,thick] (M)--(N)--(P)--(Q)--cycle;
+\draw[dashed,gray] (B)--($(B)!1.15!(N)$);
+\pts{A/above,B/below left,C/below right,M/left,N/right,P/below,Q/below}
+\node[vert,left,font=\scriptsize] at (0.6,1.3) {$M_0$};\node[vert,above,font=\scriptsize] at (1.75,1.2) {$N_0$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\begin{application}
+$(d_1)$ et $(d_2)$ sont deux droites parallèles et $A$ est un point situé entre elles. Construire un triangle équilatéral $ABC$ de sens direct tel que $B\in(d_1)$ et $C\in(d_2)$.
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.56\linewidth}
+\textbf{Analyse.} Si $ABC$ convient, alors $AB=AC$ et $\av{AB}{AC}=\fpi{}3$ : $C$ est l'image de $B$ par $r\left(A\pv\fpi{}3\right)$. Comme $B\in(d_1)$, $C$ appartient à l'image $(d_1')$ de $(d_1)$. Donc $C$ est l'intersection de $(d_1')$ et $(d_2)$.
+
+\textbf{Construction.} On construit $(d_1')$, qui coupe $(d_2)$ en $C$. Puis $B$ est l'image de $C$ par $r\left(A\pv-\fpi{}3\right)$.
+
+\textbf{Justification.} $C\in(d_1')$, donc $B\in(d_1)$. De plus, $AB=AC$ et $\av{AB}{AC}=\fpi{}3$ : $ABC$ est équilatéral de sens direct. $(d_1')$ fait un angle de $60^\circ$ avec $(d_1)$, donc avec $(d_2)$ : elles sont sécantes et la solution est unique.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=1.05]
+\coordinate (A) at (0,0);\coordinate (B) at (-1.6166,1.2);\coordinate (C) at (-1.8475,-0.8);
+\draw[thick] (-3.6,1.2)--(1.8,1.2) node[above left]{\small$(d_1)$};\draw[thick] (-3.6,-0.8)--(1.8,-0.8) node[below left]{\small$(d_2)$};
+\draw[vert,thick] ($(C)+(60:-0.8)$)--($(C)+(60:3.2)$) node[right]{\small$(d_1')$};
+\draw[orangef,thick] (A)--(B)--(C)--cycle;\pts{A/right,B/above,C/below right}
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Lieux géométriques}
+
+\begin{definition}
+Quand un point $M$ décrit une figure $(\mathcal F)$, le \textbf{lieu géométrique} d'un point $N$ lié à $M$ est l'ensemble de toutes les positions prises par $N$.
+\end{definition}
+
+\begin{methode}[ : déterminer un lieu avec une transformation]
+\begin{enumerate}
+\item Repérer les points \textbf{fixes} et le point \textbf{variable} $M$.
+\item Montrer que $N$ est l'image de $M$ par une homothétie ou une rotation \textbf{fixe} (centre, rapport ou angle qui ne dépendent pas de $M$).
+\item Conclure : quand $M$ décrit $(\mathcal F)$, $N$ décrit l'image de $(\mathcal F)$.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item $B$ et $C$ sont deux points fixes et $I$ est le milieu de $[BC]$. $(\Gamma)$ est un cercle de centre $\Omega$ et de rayon $r$, qui ne coupe pas $(BC)$. Quel est le lieu du centre de gravité $G$ du triangle $MBC$ quand $M$ décrit $(\Gamma)$ ?
+\item $A$ est un point fixe et $(d)$ une droite qui ne passe pas par $A$. À tout point $M$ de $(d)$, on associe le point $N$ tel que $AMN$ est équilatéral de sens direct. Quel est le lieu de $N$ quand $M$ décrit $(d)$ ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\item $[MI]$ est une médiane de $MBC$, donc $\vc{IG}=\frac13\vc{IM}$ : $G$ est l'image de $M$ par l'homothétie fixe $h\left(I\pv\frac13\right)$. Le lieu de $G$ est l'image de $(\Gamma)$ : le cercle $(\Gamma')$ de rayon $\frac r3$, dont le centre $\Omega'$ est défini par $\vc{I\Omega'}=\frac13\vc{I\Omega}$.
+\item $AM=AN$ et $\av{AM}{AN}=\fpi{}3$ : $N$ est l'image de $M$ par la rotation fixe $r\left(A\pv\fpi{}3\right)$. Le lieu de $N$ est la droite $(d')$, image de $(d)$ par cette rotation. Pour la tracer, il suffit de construire les images de deux points de $(d)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.88]
+\coordinate (B) at (0,0);\coordinate (C) at (4.4,0);\coordinate (I) at (2.2,0);\coordinate (w) at (3,3.3);\coordinate (M) at ($(w)+(160:1.3)$);
+\coordinate (G) at ($(I)!0.3333!(M)$);\coordinate (v) at ($(I)!0.3333!(w)$);
+\draw[thick] (B)--(C)--(M)--cycle;\draw[thick] (w) circle (1.3);\draw[vert,very thick] (v) circle (0.4333);\draw[gray,dashed] (I)--(M) (I)--(w);
+\pts{B/below left,C/below right,I/below,M/left,G/left}
+\node[pt] at (w) {};\node[right,font=\small] at (w) {$\Omega$};\node[pt] at (v) {};\node[vert,right,font=\small] at ($(v)+(0.3,-0.45)$) {$(\Gamma')$};\node at (4.4,4.3) {\small$(\Gamma)$};
+\end{tikzpicture}\\
+{\small Question 1}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{11cm}
+\section*{À retenir}
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!5,arc=3pt,boxrule=1pt]
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{|p{3.6cm}|p{5.4cm}|p{5.4cm}|}\hline
+ & \textbf{Homothétie $h(O\pv k)$, $k\neq0$} & \textbf{Rotation $r(O\pv\theta)$}\\\hline
+\textbf{Définition} & $\vc{OM'}=k\,\vc{OM}$ & $OM'=OM$ et $\av{OM}{OM'}=\theta$\\\hline
+\textbf{Deux points} & $\vc{A'B'}=k\,\vc{AB}$ & $A'B'=AB$ et $\av{AB}{A'B'}=\theta$\\\hline
+\textbf{Distances} & multipliées par $\abs k$ & conservées\\\hline
+\textbf{Image d'une droite} & une droite \textbf{parallèle} & une droite\\\hline
+\textbf{Image d'un cercle} & un cercle de rayon $\abs k\,r$ & un cercle de même rayon\\\hline
+\textbf{Conservés par les deux} & \multicolumn{2}{p{11.2cm}|}{alignement, milieu, parallélisme, orthogonalité, mesures d'angles, intersection}\\\hline
+\textbf{Trouver le centre} & intersection de $(AA')$ et $(BB')$, ou $\vc{A\Omega}=\frac1{1-k}\vc{AA'}$ & intersection des médiatrices de $[AA']$ et $[BB']$\\\hline
+\end{tabular}
+\end{center}
+\end{tcolorbox}
+
+\end{document}
