@@ -1,0 +1,200 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees,calc,arrows,babel}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+
+\setlength{\emergencystretch}{6em}
+%---------- Notations ----------
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\repere}[4]{%
+  \draw[gray!45,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.8pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (3pt);}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+
+%---------- Espaces de réponse ----------
+\newlength{\pas}\setlength{\pas}{0.95cm} % écart entre deux lignes de réponse
+\newcounter{ligne}
+\newcommand{\bl}[1]{\underline{\hspace{#1}}}
+\makeatletter
+\newcommand{\lig}[1]{\setcounter{ligne}{0}\loop\ifnum\value{ligne}<#1\relax
+  \stepcounter{ligne}\par\nointerlineskip\vspace{\pas}\noindent\hbox to\linewidth{\dotfill}\repeat\par}
+\makeatother
+\newcommand{\cadre}[1]{\par\smallskip\noindent\fbox{\parbox[c][#1]{0.97\linewidth}{~}}\par}
+\newcommand{\sujet}[1]{#1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\pts}[1]{\hspace{0.3em}\mbox{\textbf{\small(#1)}}}
+\usepackage{needspace}
+\newcommand{\besoin}{6cm}
+\newcounter{exer}
+\newcommand{\exercice}[2]{\par\vspace{0.3cm}\needspace{\besoin}\refstepcounter{exer}\noindent\fbox{\textbf{Exercice \theexer}}\; \textbf{#1} \; (#2)\par\nopagebreak\smallskip}
+\begin{document}
+\renewcommand{\arraystretch}{1.3}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} p{5cm} p{5cm} @{}}
+        Lycée Dindéfélo & \quad\quad Devoir surveillé & Date : \dotfill \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Chapitre C4 : Équations et inéquations du second degré} \\[0.2cm]
+    \textbf{Professeur : M. BA \qquad Classe : 2\textsuperscript{nde} S \qquad Durée : 2 heures}
+\end{center}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+
+\textit{La clarté de la rédaction et la justification des réponses sont prises en compte. Le barème est sur 20 points.}
+
+\exercice{Restitution du cours}{3 points}
+\begin{enumerate}
+\item Donner, suivant le signe de $\Delta$, le nombre de solutions de l'équation $ax^2+bx+c=0$ ($a\neq0$). \pts{1 pt}
+\item Quel est le signe de $ax^2+bx+c$ lorsque $\Delta<0$ ? \pts{0{,}5 pt}
+\item Répondre par \textbf{vrai} ou \textbf{faux} en justifiant. \pts{1{,}5 pt}
+\begin{enumerate}
+\item[a)] Si $a$ et $c$ sont de signes contraires, l'équation $ax^2+bx+c=0$ a deux solutions.
+\item[b)] L'équation $x^2=x$ a une seule solution.
+\item[c)] $x^2+x+1$ peut se factoriser dans $\R$.
+\end{enumerate}
+\end{enumerate}
+
+\exercice{Étude d'un trinôme}{6 points}
+Soit $P(x)=2x^2-5x-3$.
+\begin{enumerate}
+\item Mettre $P(x)$ sous forme canonique. \pts{1{,}5 pt}
+\item Résoudre l'équation $P(x)=0$ par la méthode du discriminant. \pts{1{,}5 pt}
+\item Factoriser $P(x)$. \pts{1 pt}
+\item Dresser le tableau de signes de $P(x)$. \pts{1 pt}
+\item En déduire l'ensemble des solutions de $P(x)\leq0$. \pts{1 pt}
+\end{enumerate}
+
+\exercice{Équations, systèmes et inéquations}{6 points}
+\begin{enumerate}
+\item Trouver deux réels dont la somme est $3$ et le produit $-10$. \pts{1 pt}
+\item Résoudre dans $\R^2$ le système $\begin{cases}x+y=7\\x^2+y^2=25\end{cases}$ \pts{1{,}5 pt}
+\item Résoudre dans $\R$ :
+\begin{enumerate}
+\item[a)] $x^4-3x^2-4=0$ \pts{1{,}5 pt}
+\item[b)] $\frac{12}{x+1}=x$ \pts{1 pt}
+\item[c)] $\frac{x^2-9}{x-1}\geq0$ \pts{1 pt}
+\end{enumerate}
+\end{enumerate}
+
+\exercice{Problème : le jardin}{5 points}
+Un terrain rectangulaire mesure $30$ m sur $20$ m. On aménage, à l'intérieur et tout autour, une allée de largeur $x$ mètres. Le reste du terrain est un jardin rectangulaire.
+\begin{enumerate}
+\item Exprimer les dimensions du jardin en fonction de $x$. À quel intervalle appartient $x$ ? \pts{1 pt}
+\item L'aire du jardin est $416$ m$^2$. Montrer que $x^2-25x+46=0$. \pts{1{,}5 pt}
+\item En déduire la largeur de l'allée. \pts{1 pt}
+\item Pour quelles valeurs de $x$ l'aire du jardin est-elle au moins égale à $416$ m$^2$ ? \pts{1{,}5 pt}
+\end{enumerate}
+
+\end{document}
