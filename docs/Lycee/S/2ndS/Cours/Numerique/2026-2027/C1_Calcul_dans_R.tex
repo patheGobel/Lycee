@@ -1,0 +1,1280 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C1 : Calcul dans $\R$}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. Diatta}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+%==================== DOCUMENT ====================
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités numériques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 13 h}\\[6pt]
+{\Huge\bfseries\color{vert} C1 : CALCUL DANS $\R$}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. Diatta \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt]
+\item calculer avec des puissances et des radicaux : comparer, réduire, donner une valeur numérique ;
+\item restituer la définition de la valeur absolue d'un nombre réel ;
+\item reconnaître, pour $b\geq 0$, la relation $\sqrt{x^2b}=\abs{x}\sqrt b$ ;
+\item utiliser cette relation ;
+\item utiliser la valeur absolue pour calculer une distance sur une droite ;
+\item résoudre une équation du type $\abs{ax+b}=cx+d$ ;
+\item résoudre une inéquation du type $\abs{x-a}<b$ ou $\abs{x-a}\leq b$ ;
+\item interpréter les solutions de ces inéquations.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|c|}\hline
+\textbf{Semaine} & \textbf{Contenu} & \textbf{Durée}\\\hline
+Semaine 2 (5 h) & I. Puissances et identités remarquables & 3 h\\
+ & II. Radicaux & 2 h\\\hline
+Semaine 3 (5 h) & III. Ordre, comparaison et encadrement & 1 h 30\\
+ & IV. Valeur absolue & 2 h\\
+ & V. Distance et intervalles & 1 h 30\\\hline
+Semaine 4 (3 h) & VI. Équations $\abs{ax+b}=cx+d$ & 1 h 30\\
+ & VII. Inéquations $\abs{x-a}<b$ et $\abs{x-a}\leq b$ & 1 h 30\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{7cm}
+\section{Puissances et identités remarquables \duree{3 h}}
+
+\begin{activite}
+Une feuille de papier a une épaisseur de $0{,}1$ mm. On la plie en deux, puis encore en deux, et ainsi de suite (on imagine que c'est toujours possible).
+\begin{enumerate}
+\item Combien d'épaisseurs de papier obtient-on après 1, 2, 3 pliages ? après $n$ pliages ?
+\item Calculer l'épaisseur totale après 10 pliages.
+\item On fait encore 5 pliages. Écrire le nombre d'épaisseurs de deux façons, puis calculer l'épaisseur totale en mètres.
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item On obtient $2$, puis $2\times2=4$, puis $2\times2\times2=8$ épaisseurs. Après $n$ pliages : $2^n$ épaisseurs.
+\item $2^{10}\times0{,}1=1024\times0{,}1=102{,}4$ mm, soit environ 10 cm.
+\item Le nombre d'épaisseurs est $2^{10}\times2^5$ ; c'est aussi $2^{15}$, car il y a eu 15 pliages. L'épaisseur totale est :
+\[\begin{aligned}[t]
+2^{15}\times0{,}1&=32\,768\times0{,}1\\
+&=3276{,}8\text{ mm}\\
+&\approx3{,}28\text{ m}.
+\end{aligned}\]
+\end{enumerate}
+On retient : $2^{10}\times2^5=2^{10+5}$.
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Définition}
+\begin{definition}
+Soit $a$ un réel et $n$ un entier naturel non nul.
+\begin{itemize}
+\item $a^n=\underbrace{a\times a\times\cdots\times a}_{n\text{ facteurs}}$ ; \quad $a^1=a$.
+\item Si $a\neq0$ : $a^0=1$ \quad et \quad $a^{-n}=\dfrac1{a^n}$.
+\end{itemize}
+\end{definition}
+
+\begin{exemple}
+$(-2)^4=16$ ; \quad $-2^4=-16$ ; \quad $5^{-2}=\dfrac1{25}=0{,}04$ ; \quad $\left(\dfrac23\right)^{-1}=\dfrac32$.
+\end{exemple}
+
+\needspace{5.5cm}
+\subsection{Règles de calcul}
+\begin{propriete}[s]
+Pour tous réels non nuls $a$ et $b$ et tous entiers relatifs $m$ et $n$ :
+\[a^m\times a^n=a^{m+n}\qquad \frac{a^m}{a^n}=a^{m-n}\qquad (a^m)^n=a^{mn}\]
+\[(ab)^n=a^nb^n\qquad \left(\frac ab\right)^n=\frac{a^n}{b^n}\]
+\[(-a)^n=\begin{cases}\phantom{-}a^n&\text{si $n$ est pair}\\-a^n&\text{si $n$ est impair}\end{cases}\]
+\end{propriete}
+
+\begin{remarque}
+Il n'existe pas de règle pour une somme : $2^3+2^2=8+4=12$, alors que $2^5=32$. De même, $(a+b)^2\neq a^2+b^2$ en général.
+\end{remarque}
+
+\needspace{5.5cm}
+\subsection{Écriture scientifique}
+\begin{definition}
+L'écriture scientifique d'un nombre décimal non nul est l'écriture $\pm\,a\times10^n$, où $a$ est un décimal tel que $1\leq a<10$ et $n\in\Z$.
+\end{definition}
+\begin{exemple}
+$45\,300=4{,}53\times10^4$ \quad et \quad $0{,}0071=7{,}1\times10^{-3}$.
+\end{exemple}
+
+\begin{application}
+\begin{enumerate}
+\item Simplifier, où $a$ et $b$ sont des réels non nuls :
+\[A=\frac{2^5\times2^{-3}\times(2^2)^3}{2^4}\qquad B=\frac{3^4\times9^{-2}\times27}{3^2}\qquad C=\frac{6^3\times4^2}{3^2\times2^5}\qquad D=\frac{(a^3b^{-2})^2}{a^{-1}b^3}\]
+\item Donner l'écriture scientifique de $E=\dfrac{3\times10^5\times8\times10^{-2}}{6\times10^{-4}}$ et de $F=0{,}00052$.
+\item En écrivant $2^{30}$ et $3^{20}$ comme des puissances d'exposant 10, comparer ces deux nombres.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item On ramène tout à des puissances de mêmes bases.
+\[\begin{aligned}[t]
+A&=\frac{2^{5}\times2^{-3}\times2^6}{2^4}\\
+&=2^{5-3+6-4}\\
+&=2^4\\
+&=16
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+B&=\frac{3^4\times(3^2)^{-2}\times3^3}{3^2}\\
+&=3^{4-4+3-2}\\
+&=3^1\\
+&=3
+\end{aligned}\]
+\[\begin{aligned}[t]
+C&=\frac{(2\times3)^3\times(2^2)^2}{3^2\times2^5}\\
+&=\frac{2^3\times3^3\times2^4}{3^2\times2^5}\\
+&=2^{3+4-5}\times3^{3-2}\\
+&=2^2\times3\\
+&=12
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+D&=\frac{a^6b^{-4}}{a^{-1}b^3}\\
+&=a^{6-(-1)}\,b^{-4-3}\\
+&=a^7b^{-7}\\
+&=\frac{a^7}{b^7}
+\end{aligned}\]
+\item
+$\begin{aligned}[t]
+E&=\frac{3\times8}{6}\times10^{5-2-(-4)}\\
+&=4\times10^7
+\end{aligned}$
+\qquad et \qquad $F=5{,}2\times10^{-4}$.
+\item $2^{30}=(2^3)^{10}=8^{10}$ et $3^{20}=(3^2)^{10}=9^{10}$. Comme $0<8<9$, on a $8^{10}<9^{10}$, donc $2^{30}<3^{20}$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Identités remarquables}
+\begin{propriete}[s : rappels]
+Pour tous réels $a$ et $b$ :
+\[(a+b)^2=a^2+2ab+b^2\qquad(a-b)^2=a^2-2ab+b^2\qquad(a-b)(a+b)=a^2-b^2\]
+\end{propriete}
+
+\begin{propriete}[s : compléments]
+Pour tous réels $a$, $b$ et $c$ :
+\begin{itemize}
+\item \textbf{Développements}
+\[\begin{aligned}
+(a+b)^3&=a^3+3a^2b+3ab^2+b^3\\
+(a-b)^3&=a^3-3a^2b+3ab^2-b^3\\
+(a+b+c)^2&=a^2+b^2+c^2+2(ab+bc+ac)
+\end{aligned}\]
+\item \textbf{Factorisations}
+\[\begin{aligned}
+a^3+b^3&=(a+b)(a^2-ab+b^2)\\
+a^3-b^3&=(a-b)(a^2+ab+b^2)
+\end{aligned}\]
+\end{itemize}
+\end{propriete}
+
+\textbf{Démonstration} (cube d'une somme).
+\[\begin{aligned}
+(a+b)^3&=(a+b)(a+b)^2\\
+&=(a+b)(a^2+2ab+b^2)\\
+&=a^3+2a^2b+ab^2+a^2b+2ab^2+b^3\\
+&=a^3+3a^2b+3ab^2+b^3
+\end{aligned}\]
+
+\begin{application}
+\begin{enumerate}
+\item Développer, réduire et ordonner : \quad $A=(x+1)^3-x(x-2)^2$ ; \quad $B=(x+y+2)^2+(2x-y)^3$.
+\item Factoriser : \quad $C=x^3+27+2(x+3)(x+1)$ ; \quad $D=x^6-64$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+A&=x^3+3x^2+3x+1-x(x^2-4x+4)\\
+&=x^3+3x^2+3x+1-x^3+4x^2-4x\\
+&=7x^2-x+1
+\end{aligned}$
+
+Pour $B$, on développe chaque terme :
+\[\begin{aligned}
+(x+y+2)^2&=x^2+y^2+4+2(xy+2y+2x)\\
+&=x^2+y^2+2xy+4x+4y+4\\
+(2x-y)^3&=(2x)^3-3(2x)^2y+3(2x)y^2-y^3\\
+&=8x^3-12x^2y+6xy^2-y^3
+\end{aligned}\]
+Donc $B=8x^3-12x^2y+6xy^2-y^3+x^2+2xy+y^2+4x+4y+4$.
+\item On remarque que $27=3^3$ et $64=8^2$.
+\[\begin{aligned}[t]
+C&=(x^3+3^3)+2(x+3)(x+1)\\
+&=(x+3)(x^2-3x+9)+2(x+3)(x+1)\\
+&=(x+3)\left[x^2-3x+9+2x+2\right]\\
+&=(x+3)(x^2-x+11)
+\end{aligned}
+\;\;
+\begin{aligned}[t]
+D&=(x^3)^2-8^2\\
+&=(x^3-8)(x^3+8)\\
+&=(x^3-2^3)(x^3+2^3)\\
+&=(x-2)(x^2+2x+4)(x+2)(x^2-2x+4)
+\end{aligned}\]
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Complément : triangle de Pascal}
+Le \textbf{triangle de Pascal} donne les coefficients du développement de $(a+b)^n$, pour $n\in\N$. Chaque ligne commence et se termine par $1$ ; chacun des autres nombres est la somme du nombre situé juste au-dessus de lui et de celui qui est à gauche de ce dernier.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|*{7}{>{\centering\arraybackslash}p{0.55cm}}}
+$n$ &\multicolumn{7}{l}{coefficients de $(a+b)^n$}\\\hline
+$0$&1\\
+$1$&1&1\\
+$2$&1&2&1\\
+$3$&1&\textcolor{orangef}{\textbf{3}}&\textcolor{orangef}{\textbf{3}}&1\\
+$4$&1&4&\textcolor{vert}{\textbf{6}}&4&1\\
+$5$&1&5&10&10&5&1\\
+$6$&1&6&15&20&15&6&1
+\end{tabular}
+\qquad
+\begin{minipage}{4.6cm}
+En couleur :\\ $\textcolor{orangef}{\mathbf3}+\textcolor{orangef}{\mathbf3}=\textcolor{vert}{\mathbf6}$.
+\end{minipage}
+\end{center}
+
+\begin{exemple}
+La ligne $n=4$ donne $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$.
+\end{exemple}
+
+\begin{remarque}
+Pour tout entier $n\geq2$ : \quad $a^n-b^n=(a-b)\left(a^{n-1}+a^{n-2}b+\cdots+ab^{n-2}+b^{n-1}\right)$.
+
+Par exemple, $a^4-b^4=(a-b)(a^3+a^2b+ab^2+b^3)$.
+\end{remarque}
+
+%=====================================================
+\needspace{7cm}
+\section{Radicaux \duree{2 h}}
+
+\begin{activite}
+Deux jardins carrés ont pour aires respectives $18$ m$^2$ et $8$ m$^2$. On les place côte à côte le long d'une route.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[thick,fill=vert!15] (0,0) rectangle (4.243,4.243);
+\draw[thick,fill=orangef!15] (4.243,0) rectangle (7.071,2.828);
+\node at (2.12,2.12) {$18$ m$^2$};
+\node at (5.66,1.41) {$8$ m$^2$};
+\draw[<->] (0,-0.5)--(7.071,-0.5) node[midway,below]{$L$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Exprimer la longueur $L$ occupée au bord de la route à l'aide de deux racines carrées.
+\item En remarquant que $18=9\times2$ et $8=4\times2$, montrer que $L=5\sqrt2$.
+\item Vérifier que $L=\sqrt{50}$. A-t-on $\sqrt{18}+\sqrt8=\sqrt{18+8}$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item Les côtés mesurent $\sqrt{18}$ m et $\sqrt8$ m, donc $L=\sqrt{18}+\sqrt8$.
+\item
+$\begin{aligned}[t]
+L&=\sqrt{9\times2}+\sqrt{4\times2}\\
+&=3\sqrt2+2\sqrt2\\
+&=5\sqrt2
+\end{aligned}$
+\item $\left(5\sqrt2\right)^2=25\times2=50$ et $5\sqrt2>0$, donc $L=\sqrt{50}$. Comme $\sqrt{50}\neq\sqrt{26}$, on a $\sqrt{18}+\sqrt8\neq\sqrt{18+8}$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Définition}
+\begin{definition}
+Soit $a$ un réel positif. La \textbf{racine carrée} de $a$, notée $\sqrt a$, est l'unique réel \textbf{positif} dont le carré est $a$ :
+\[\sqrt a\geq0\qquad\text{et}\qquad\left(\sqrt a\right)^2=a.\]
+Le symbole $\sqrt{\phantom{a}}$ s'appelle un \textbf{radical}.
+\end{definition}
+
+\needspace{5.5cm}
+\subsection{Règles de calcul}
+\begin{propriete}[s]
+Pour tous réels $a\geq0$ et $b\geq0$ :
+\[\sqrt{ab}=\sqrt a\times\sqrt b\qquad\text{et, si }b\neq0,\qquad\sqrt{\frac ab}=\frac{\sqrt a}{\sqrt b}.\]
+En particulier, si $k\geq0$ : $\sqrt{k^2a}=k\sqrt a$. De plus, pour tout $n\in\N^*$ : $\left(\sqrt a\right)^n=\sqrt{a^n}$.
+\end{propriete}
+
+\textbf{Démonstration} (produit). $\sqrt a\times\sqrt b$ est positif, et $\left(\sqrt a\times\sqrt b\right)^2=\left(\sqrt a\right)^2\times\left(\sqrt b\right)^2=ab$. Par définition, $\sqrt a\times\sqrt b$ est donc la racine carrée de $ab$.
+
+\begin{remarque}
+Si $a>0$ et $b>0$, alors $\sqrt{a+b}\neq\sqrt a+\sqrt b$ (voir l'activité 2).
+\end{remarque}
+
+\needspace{5.5cm}
+\subsection{Rendre rationnel un dénominateur}
+\begin{methode}
+\begin{itemize}
+\item Dénominateur $\sqrt b$ : on multiplie le numérateur et le dénominateur par $\sqrt b$.
+\item Dénominateur $\sqrt a-\sqrt b$ (ou $\sqrt a+\sqrt b$) : on multiplie par l'\textbf{expression conjuguée} $\sqrt a+\sqrt b$ (ou $\sqrt a-\sqrt b$), car
+\[\left(\sqrt a-\sqrt b\right)\left(\sqrt a+\sqrt b\right)=a-b.\]
+\end{itemize}
+\end{methode}
+
+\begin{exemple}
+\[\begin{aligned}[t]
+\frac{4}{\sqrt7+\sqrt3}&=\frac{4\left(\sqrt7-\sqrt3\right)}{\left(\sqrt7+\sqrt3\right)\left(\sqrt7-\sqrt3\right)}\\
+&=\frac{4\left(\sqrt7-\sqrt3\right)}{7-3}\\
+&=\sqrt7-\sqrt3
+\end{aligned}\]
+\end{exemple}
+
+\begin{application}
+\begin{enumerate}
+\item Réduire :\\[2pt] $A=\sqrt{12}+5\sqrt{27}-\sqrt{75}$ ; \quad $B=\sqrt{50}\times\sqrt8$ ; \quad $C=\left(\sqrt5-2\right)^2$ ; \quad $D=\left(3\sqrt2+1\right)\left(3\sqrt2-1\right)$.
+\item Écrire sans radical au dénominateur : \quad $E=\dfrac6{\sqrt3}$ ; \quad $F=\dfrac1{\sqrt5-2}$ ; \quad $G=\dfrac{\sqrt3+1}{\sqrt3-1}$.
+\item Calculer la valeur numérique de $P=x^2-2x-1$ pour $x=1+\sqrt2$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\[\begin{aligned}[t]
+A&=\sqrt{4\times3}+5\sqrt{9\times3}-\sqrt{25\times3}\\
+&=2\sqrt3+15\sqrt3-5\sqrt3\\
+&=12\sqrt3
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+B&=\sqrt{50\times8}\\
+&=\sqrt{400}\\
+&=20
+\end{aligned}\]
+\[\begin{aligned}[t]
+C&=\left(\sqrt5\right)^2-2\times2\sqrt5+2^2\\
+&=5-4\sqrt5+4\\
+&=9-4\sqrt5
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+D&=\left(3\sqrt2\right)^2-1^2\\
+&=18-1\\
+&=17
+\end{aligned}\]
+\item
+\[\begin{aligned}[t]
+E&=\frac{6\sqrt3}{\sqrt3\times\sqrt3}\\
+&=\frac{6\sqrt3}3\\
+&=2\sqrt3
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+F&=\frac{\sqrt5+2}{\left(\sqrt5-2\right)\left(\sqrt5+2\right)}\\
+&=\frac{\sqrt5+2}{5-4}\\
+&=\sqrt5+2
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+G&=\frac{\left(\sqrt3+1\right)^2}{\left(\sqrt3-1\right)\left(\sqrt3+1\right)}\\
+&=\frac{4+2\sqrt3}{3-1}\\
+&=2+\sqrt3
+\end{aligned}\]
+\item
+$\begin{aligned}[t]
+P&=\left(1+\sqrt2\right)^2-2\left(1+\sqrt2\right)-1\\
+&=1+2\sqrt2+2-2-2\sqrt2-1\\
+&=0
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Équation $x^2=a$}
+\begin{propriete}
+\begin{itemize}
+\item Si $a\geq0$ : $x^2=a\Leftrightarrow x=\sqrt a$ ou $x=-\sqrt a$.
+\item Si $a<0$ : l'équation $x^2=a$ n'a pas de solution dans $\R$.
+\end{itemize}
+\end{propriete}
+
+\textbf{Démonstration} (cas $a\geq0$).
+\[\begin{aligned}
+x^2=a&\Leftrightarrow x^2-\left(\sqrt a\right)^2=0\\
+&\Leftrightarrow\left(x-\sqrt a\right)\left(x+\sqrt a\right)=0\\
+&\Leftrightarrow x=\sqrt a\text{ ou }x=-\sqrt a
+\end{aligned}\]
+
+\begin{application}
+\begin{enumerate}
+\item Écrire sans radical : $A=\sqrt{\dfrac{3^5\times0{,}001}{2\times15}}$.
+\item Résoudre dans $\R$ : \quad a)~$(x+1)^2=4$ ; \quad b)~$x^2=7$ ; \quad c)~$(x+5)^2=-1$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+A&=\sqrt{\frac{3^5\times10^{-3}}{2\times3\times5}}\\
+&=\sqrt{\frac{3^5\times2^{-3}\times5^{-3}}{2\times3\times5}}\\
+&=\sqrt{3^4\times2^{-4}\times5^{-4}}\\
+&=\sqrt{\left(3^2\times2^{-2}\times5^{-2}\right)^2}\\
+&=3^2\times2^{-2}\times5^{-2}\\
+&=\frac9{100}
+\end{aligned}$
+\item
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+(x+1)^2=4&\Leftrightarrow x+1=2\text{ ou }x+1=-2\\
+&\Leftrightarrow x=1\text{ ou }x=-3
+\end{aligned}$ \qquad $S=\{-3\,;\,1\}$.
+\item $x^2=7\Leftrightarrow x=\sqrt7$ ou $x=-\sqrt7$ : $S=\left\{-\sqrt7\,;\,\sqrt7\right\}$.
+\item Un carré n'est jamais strictement négatif : $S=\varnothing$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Ordre, comparaison et encadrement \duree{1 h 30}}
+
+\begin{activite}
+On veut comparer $4\sqrt3$ et $7$ sans calculatrice.
+\begin{enumerate}
+\item Calculer $\left(4\sqrt3\right)^2$ et $7^2$.
+\item Ranger ces deux carrés, puis les nombres $4\sqrt3$ et $7$. Justifier.
+\item Quel est le signe de $4\sqrt3-7$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $\left(4\sqrt3\right)^2=16\times3=48$ et $7^2=49$.
+\item $48<49$. Les nombres $4\sqrt3$ et $7$ sont positifs, donc ils sont rangés comme leurs carrés : $4\sqrt3<7$.
+\item $4\sqrt3-7$ est strictement négatif.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Relation d'ordre dans $\R$}
+\begin{definition}
+Soit $x$ et $y$ deux réels.
+\[x\leq y\Leftrightarrow x-y\leq0\qquad\text{et}\qquad x\geq y\Leftrightarrow x-y\geq0.\]
+\end{definition}
+
+\begin{propriete}[s]
+Pour tous réels $a$, $b$ et $c$ :
+\begin{itemize}
+\item $a\leq a$ ;
+\item si $a\leq b$ et $b\leq a$, alors $a=b$ ;
+\item si $a\leq b$ et $b\leq c$, alors $a\leq c$.
+\end{itemize}
+\end{propriete}
+
+\needspace{5.5cm}
+\subsection{Ordre et opérations}
+\begin{propriete}[s]
+Soit $a$, $b$, $c$ et $d$ des réels.
+\begin{itemize}
+\item Si $a\leq b$, alors $a+c\leq b+c$. \quad Si $a\leq b$ et $c\leq d$, alors $a+c\leq b+d$.
+\item Si $a\leq b$ et $c\geq0$, alors $ac\leq bc$. \quad Si $a\leq b$ et $c\leq0$, alors $ac\geq bc$ (l'ordre change).
+\item Si $0<a\leq b$ ou si $a\leq b<0$ (même signe), alors $\dfrac1a\geq\dfrac1b$.
+\item Si $0\leq a\leq b$, alors $a^2\leq b^2$ ; \quad $\sqrt a\leq\sqrt b$ ; \quad $a^n\leq b^n$ pour $n\in\N^*$.
+\item Si $a\leq b\leq0$, alors $a^2\geq b^2$.
+\end{itemize}
+Avec des inégalités strictes (et $c\neq0$ pour les produits), les conclusions sont strictes.
+\end{propriete}
+
+\textbf{Démonstration} (carrés). On écrit $b^2-a^2=(b-a)(b+a)$.
+\begin{itemize}
+\item Si $0\leq a\leq b$, alors $b-a\geq0$ et $b+a\geq0$, donc $b^2-a^2\geq0$, soit $a^2\leq b^2$.
+\item Si $a\leq b\leq0$, alors $b-a\geq0$ et $b+a\leq0$, donc $b^2-a^2\leq0$, soit $a^2\geq b^2$.
+\end{itemize}
+
+\textbf{Démonstration} (racines carrées). Soit $0\leq a\leq b$. Si $b=0$, alors $a=b=0$ et le résultat est évident. Si $b>0$ :
+\[\begin{aligned}
+\sqrt b-\sqrt a&=\frac{\left(\sqrt b-\sqrt a\right)\left(\sqrt b+\sqrt a\right)}{\sqrt b+\sqrt a}\\
+&=\frac{b-a}{\sqrt b+\sqrt a}
+\end{aligned}\]
+Or $b-a\geq0$ et $\sqrt b+\sqrt a>0$, donc $\sqrt b-\sqrt a\geq0$, soit $\sqrt a\leq\sqrt b$.
+
+\begin{methode}[ : comparer deux nombres]
+\begin{itemize}
+\item Étudier le signe de leur différence ; ou bien,
+\item s'ils sont positifs, comparer leurs carrés.
+\end{itemize}
+S'ils sont négatifs, on compare d'abord leurs opposés.
+\end{methode}
+
+\begin{exemple}
+Comparer $3\sqrt2$ et $2\sqrt3$ par le signe de leur différence.
+\[\begin{aligned}
+3\sqrt2-2\sqrt3&=\frac{\left(3\sqrt2-2\sqrt3\right)\left(3\sqrt2+2\sqrt3\right)}{3\sqrt2+2\sqrt3}\\
+&=\frac{18-12}{3\sqrt2+2\sqrt3}\\
+&=\frac6{3\sqrt2+2\sqrt3}
+\end{aligned}\]
+Ce quotient est strictement positif, donc $3\sqrt2>2\sqrt3$.
+\end{exemple}
+
+\begin{propriete}[ : comparaison de $a$, $a^2$, $a^3$ et $\sqrt a$]
+\begin{itemize}
+\item Si $0<a<1$, alors $a^3<a^2<a<\sqrt a$.
+\item Si $a>1$, alors $\sqrt a<a<a^2<a^3$.
+\end{itemize}
+\end{propriete}
+
+\textbf{Démonstration} (cas $0<a<1$). On multiplie $a<1$ par $a>0$ : $a^2<a$. On recommence : $a^3<a^2$. Enfin, $a^2<a$ donne $\sqrt{a^2}<\sqrt a$, soit $a<\sqrt a$.
+
+\needspace{5.5cm}
+\subsection{Encadrement et valeur approchée}
+\begin{definition}
+Encadrer un réel $x$, c'est trouver deux réels $m$ et $M$ tels que $m\leq x\leq M$. Le nombre $M-m$ est l'\textbf{amplitude} de l'encadrement.
+\end{definition}
+
+\begin{application}
+\begin{enumerate}
+\item Comparer :
+\begin{enumerate}
+\item $5\sqrt3$ et $6\sqrt2$ ;
+\item $-4\sqrt2$ et $-\sqrt{31}$ ;
+\item $\sqrt2+\sqrt5$ et $\sqrt{13}$.
+\end{enumerate}
+\item Sans calculatrice, ranger dans l'ordre croissant $0{,}7$ ; $0{,}7^2$ ; $\sqrt{0{,}7}$ ; $0{,}7^3$.
+\item Sachant que $1{,}414<\sqrt2<1{,}415$, encadrer $5-3\sqrt2$ et en donner une valeur approchée à $10^{-2}$ près.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item $\left(5\sqrt3\right)^2=75$ et $\left(6\sqrt2\right)^2=72$. Les deux nombres sont positifs et $75>72$, donc $5\sqrt3>6\sqrt2$.
+\item $\left(4\sqrt2\right)^2=32$ et $\left(\sqrt{31}\right)^2=31$, donc $4\sqrt2>\sqrt{31}$. En multipliant par $-1$, l'ordre change : $-4\sqrt2<-\sqrt{31}$.
+\item $\left(\sqrt2+\sqrt5\right)^2=7+2\sqrt{10}$ et $\left(\sqrt{13}\right)^2=13=7+6$. Il suffit de comparer $2\sqrt{10}$ et $6$ : $\left(2\sqrt{10}\right)^2=40$ et $6^2=36$, donc $2\sqrt{10}>6$.\\
+Ainsi $7+2\sqrt{10}>13$, et comme les nombres sont positifs, $\sqrt2+\sqrt5>\sqrt{13}$.
+\end{enumerate}
+\item Comme $0<0{,}7<1$ : \quad $0{,}7^3<0{,}7^2<0{,}7<\sqrt{0{,}7}$.
+\item
+$\begin{aligned}[t]
+1{,}414<\sqrt2<1{,}415&\Leftrightarrow-3\times1{,}415<-3\sqrt2<-3\times1{,}414\\
+&\Leftrightarrow-4{,}245<-3\sqrt2<-4{,}242\\
+&\Leftrightarrow5-4{,}245<5-3\sqrt2<5-4{,}242\\
+&\Leftrightarrow0{,}755<5-3\sqrt2<0{,}758
+\end{aligned}$
+
+Donc $5-3\sqrt2\approx0{,}76$ à $10^{-2}$ près.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Valeur absolue d'un nombre réel \duree{2 h}}
+
+\begin{activite}
+\begin{enumerate}
+\item Recopier et compléter le tableau.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1cm}|}}\hline
+$x$ & $5$ & $-5$ & $3$ & $-3$ & $0$ & $-1{,}2$\\\hline
+$x^2$ &&&&&&\\\hline
+$\sqrt{x^2}$ &&&&&&\\\hline
+\end{tabular}
+\end{center}
+\item Pour quelles valeurs de $x$ du tableau a-t-on $\sqrt{x^2}=x$ ? Et $\sqrt{x^2}=-x$ ?
+\item Un élève écrit : « $\sqrt{x^2}=x$ pour tout réel $x$ ». Que lui répondre ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{1cm}|}}\hline
+$x$ & $5$ & $-5$ & $3$ & $-3$ & $0$ & $-1{,}2$\\\hline
+$x^2$ & $25$ & $25$ & $9$ & $9$ & $0$ & $1{,}44$\\\hline
+$\sqrt{x^2}$ & $5$ & $5$ & $3$ & $3$ & $0$ & $1{,}2$\\\hline
+\end{tabular}
+\end{center}
+\item $\sqrt{x^2}=x$ pour $x\in\{5\,;\,3\,;\,0\}$, et $\sqrt{x^2}=-x$ pour $x\in\{-5\,;\,-3\,;\,0\,;\,-1{,}2\}$.
+\item C'est faux : pour $x=-5$, $\sqrt{x^2}=5\neq-5$. L'égalité n'est vraie que pour $x\geq0$ ; si $x\leq0$, alors $\sqrt{x^2}=-x$. Une racine carrée est toujours positive.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Définition}
+\begin{definition}[ (à connaître par cœur)]
+La \textbf{valeur absolue} d'un réel $x$, notée $\abs x$, est le réel défini par :
+\[\abs x=\begin{cases}\phantom{-}x&\text{si }x\geq0\\-x&\text{si }x\leq0\end{cases}\]
+\end{definition}
+
+\begin{remarque}
+Si $x$ est négatif, $-x$ est positif. Une valeur absolue est donc \textbf{toujours positive}.
+\end{remarque}
+
+\begin{exemple}
+$\abs{8}=8$ ; \quad $\abs{-6}=-(-6)=6$ ; \quad $\abs0=0$ ; \quad $\abs{4\sqrt3-7}=7-4\sqrt3$, car $4\sqrt3-7<0$ (activité 3).
+\end{exemple}
+
+\needspace{5.5cm}
+\subsection{Écrire une expression sans valeur absolue}
+\begin{methode}
+\begin{enumerate}
+\item Chercher les valeurs de $x$ qui annulent chaque expression placée entre les barres.
+\item Dresser un tableau de signes.
+\item Sur chaque intervalle, garder l'expression si elle est positive ; prendre son opposé si elle est négative.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}
+Écrire $f(x)=\abs{-2x+3}$ sans valeur absolue. On a $-2x+3=0\Leftrightarrow x=\dfrac32$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.6,espcl=2.8]{$x$/0.9,$-2x+3$/0.7,$\abs{-2x+3}$/0.9}{$-\infty$,$\frac32$,$+\infty$}
+\tkzTabLine{,+,z,-,}
+\tkzTabLine{,-2x+3,z,2x-3,}
+\end{tikzpicture}
+\end{center}
+Donc $f(x)=\begin{cases}-2x+3&\text{si }x\leq\frac32\\\phantom{-}2x-3&\text{si }x\geq\frac32\end{cases}$
+\end{exemple}
+
+\begin{application}
+Écrire sans le symbole de la valeur absolue, pour tout réel $x$ :
+\begin{enumerate}
+\item $f(x)=\abs{3x+2}$
+\item $g(x)=\abs{x-4}+3x+5$
+\item $h(x)=\abs{2x-3}-\abs{x+4}+3x-1$
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $3x+2\geq0\Leftrightarrow x\geq-\dfrac23$, donc $f(x)=\begin{cases}-3x-2&\text{si }x\leq-\frac23\\\phantom{-}3x+2&\text{si }x\geq-\frac23\end{cases}$
+\item $x-4\geq0\Leftrightarrow x\geq4$.
+\begin{itemize}
+\item Si $x\leq4$ : $g(x)=-x+4+3x+5=2x+9$.
+\item Si $x\geq4$ : $g(x)=x-4+3x+5=4x+1$.
+\end{itemize}
+\item $2x-3$ s'annule en $\dfrac32$ et $x+4$ s'annule en $-4$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.2,espcl=2.9]{$x$/0.9,$\abs{2x-3}$/0.7,$\abs{x+4}$/0.7,$h(x)$/0.7}{$-\infty$,$-4$,$\frac32$,$+\infty$}
+\tkzTabLine{,-2x+3,t,-2x+3,z,2x-3,}
+\tkzTabLine{,-x-4,z,x+4,t,x+4,}
+\tkzTabLine{,2x+6,t,-2,t,4x-8,}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item Si $x\leq-4$ : $h(x)=(-2x+3)-(-x-4)+3x-1=2x+6$.
+\item Si $-4\leq x\leq\dfrac32$ : $h(x)=(-2x+3)-(x+4)+3x-1=-2$.
+\item Si $x\geq\dfrac32$ : $h(x)=(2x-3)-(x+4)+3x-1=4x-8$.
+\end{itemize}
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Propriétés}
+\begin{propriete}[s]
+Pour tous réels $x$ et $y$ :
+\begin{itemize}
+\item $\abs x\geq0$ ; \quad $\abs x=0\Leftrightarrow x=0$ ; \quad $\abs{-x}=\abs x$ ; \quad $-\abs x\leq x\leq\abs x$.
+\item $\abs x^2=\abs{x^2}=x^2$ \quad et, pour tout $n\in\N^*$, \quad $\abs{x^n}=\abs x^n$.
+\item $\abs{xy}=\abs x\times\abs y$ \quad et, si $y\neq0$, \quad $\abs{\dfrac xy}=\dfrac{\abs x}{\abs y}$.
+\item $\abs x=\abs y\Leftrightarrow x=y\text{ ou }x=-y$.
+\item \textbf{Inégalité triangulaire} : \quad $\big|\abs x-\abs y\big|\leq\abs{x+y}\leq\abs x+\abs y$ \quad et \quad $\big|\abs x-\abs y\big|\leq\abs{x-y}\leq\abs x+\abs y$.
+\end{itemize}
+\end{propriete}
+
+\textbf{Démonstration} ($\abs{x+y}\leq\abs x+\abs y$). Les deux membres sont positifs, on compare leurs carrés :
+\[\begin{aligned}
+\left(\abs x+\abs y\right)^2-\abs{x+y}^2&=x^2+2\abs{xy}+y^2-\left(x^2+2xy+y^2\right)\\
+&=2\left(\abs{xy}-xy\right)
+\end{aligned}\]
+Or $xy\leq\abs{xy}$, donc cette différence est positive, d'où le résultat.
+
+\needspace{5.5cm}
+\subsection{Valeur absolue et radicaux}
+\begin{propriete}[ fondamentale]
+Pour tout réel $x$ et tout réel $b\geq0$ :
+\[\boxed{\sqrt{x^2}=\abs x}\qquad\text{et}\qquad\boxed{\sqrt{x^2b}=\abs x\sqrt b}\]
+\end{propriete}
+
+\textbf{Démonstration.} $\abs x$ est positif et $\abs x^2=x^2$ ; par définition de la racine carrée, $\sqrt{x^2}=\abs x$. Comme $x^2\geq0$ et $b\geq0$, on a $\sqrt{x^2b}=\sqrt{x^2}\times\sqrt b=\abs x\sqrt b$.
+
+\begin{exemple}
+Pour tout réel $x$, $\sqrt{5x^2}=\abs x\sqrt5$. \quad Pour $x=-2$ : $\sqrt{5\times(-2)^2}=\abs{-2}\sqrt5=2\sqrt5$.
+
+De même, $\sqrt{3\left(1-\sqrt2\right)^2}=\abs{1-\sqrt2}\sqrt3=\left(\sqrt2-1\right)\sqrt3=\sqrt6-\sqrt3$, car $1-\sqrt2<0$.
+\end{exemple}
+
+\begin{application}
+\begin{enumerate}
+\item Écrire sans barres de valeur absolue :\\[2pt] $\abs{-7{,}2}$ ; \quad $\abs{\pi-4}$ ; \quad $\abs{\sqrt5-2}$ ; \quad $\abs{2\sqrt3-4}$ ; \quad $\abs{x-3}$.
+\item Simplifier, $x$ étant un réel : \quad $A=\sqrt{5\left(\sqrt3-2\right)^2}$ ; \quad $B=\sqrt{18x^2}$ ; \quad $C=\sqrt{12(x-1)^2}$.
+\item Développer $\left(2-\sqrt3\right)^2$, puis simplifier $D=\sqrt{7-4\sqrt3}$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item On cherche d'abord le signe du nombre placé entre les barres.
+\begin{itemize}
+\item $\abs{-7{,}2}=7{,}2$.
+\item $\pi<4$, donc $\abs{\pi-4}=4-\pi$.
+\item $\sqrt5>\sqrt4=2$, donc $\abs{\sqrt5-2}=\sqrt5-2$.
+\item $\left(2\sqrt3\right)^2=12<16=4^2$, donc $2\sqrt3<4$ et $\abs{2\sqrt3-4}=4-2\sqrt3$.
+\item $\abs{x-3}=x-3$ si $x\geq3$, et $\abs{x-3}=-(x-3)=3-x$ si $x\leq3$.
+\end{itemize}
+\item
+\[\begin{aligned}[t]
+A&=\abs{\sqrt3-2}\sqrt5\\
+&=\left(2-\sqrt3\right)\sqrt5\\
+&=2\sqrt5-\sqrt{15}
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+B&=\sqrt{(3x)^2\times2}\\
+&=\abs{3x}\sqrt2\\
+&=3\abs x\sqrt2
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+C&=\abs{x-1}\sqrt{12}\\
+&=2\sqrt3\,\abs{x-1}
+\end{aligned}\]
+\item $\left(2-\sqrt3\right)^2=4-4\sqrt3+3=7-4\sqrt3$. Donc :
+\[\begin{aligned}[t]
+D&=\sqrt{\left(2-\sqrt3\right)^2}\\
+&=\abs{2-\sqrt3}\\
+&=2-\sqrt3\qquad\text{car }2>\sqrt3.
+\end{aligned}\]
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+\textbf{(Approfondissement)} Soit $a$ et $b$ deux réels tels que $a\geq b\geq0$.
+\begin{enumerate}
+\item Démontrer que $\left(\sqrt{a+\sqrt{a^2-b^2}}+\sqrt{a-\sqrt{a^2-b^2}}\right)^2=2(a+b)$.
+\item En déduire une écriture simple de $Y=\sqrt{3+\sqrt8}+\sqrt{3-\sqrt8}$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item Comme $0\leq a^2-b^2\leq a^2$, on a $\sqrt{a^2-b^2}\leq a$ : tous les radicaux ont un sens. Notons $X$ le premier membre.
+\[\begin{aligned}
+X&=a+\sqrt{a^2-b^2}+2\sqrt{\left(a+\sqrt{a^2-b^2}\right)\left(a-\sqrt{a^2-b^2}\right)}+a-\sqrt{a^2-b^2}\\
+&=2a+2\sqrt{a^2-\left(a^2-b^2\right)}\\
+&=2a+2\sqrt{b^2}\\
+&=2a+2\abs b\\
+&=2(a+b)\qquad\text{car }b\geq0
+\end{aligned}\]
+\item On prend $a=3$ et $b=1$, car $3^2-1^2=8$. Alors $Y^2=2(3+1)=8$ et $Y>0$, donc $Y=\sqrt8=2\sqrt2$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Distance sur une droite et intervalles \duree{1 h 30}}
+
+\begin{activite}
+Sur une route droite graduée en kilomètres, un dispensaire $O$ est au point d'abscisse $0$, une école $A$ au point d'abscisse $-3$, un marché $B$ au point d'abscisse $5$ et un puits $C$ au point d'abscisse $2$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[->,thick] (-4.6,0)--(6.6,0);
+\foreach \x in {-4,...,6} \draw (\x,0.09)--(\x,-0.09) node[below]{\small$\x$};
+\foreach \x/\n in {-3/A,0/O,2/C,5/B} {\fill[orangef] (\x,0) circle (2.4pt); \node[above=3pt,vert] at (\x,0) {$\n$};}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Lire sur la figure les distances $AB$, $AC$ et $CB$.
+\item Calculer $\abs{5-(-3)}$, $\abs{2-(-3)}$, $\abs{5-2}$ et $\abs{2-5}$. Que constate-t-on ?
+\item Où peut se trouver une boutique située à $2$ km du marché ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $AB=8$ km, $AC=5$ km et $CB=3$ km.
+\item $\abs{5-(-3)}=8$ ; $\abs{2-(-3)}=5$ ; $\abs{5-2}=3$ ; $\abs{2-5}=3$. La valeur absolue de la différence des abscisses donne la distance, quel que soit l'ordre choisi.
+\item Il y a deux positions possibles : $5-2=3$ et $5+2=7$. Ce sont les deux solutions de $\abs{x-5}=2$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Distance de deux réels}
+\begin{definition}
+Sur une droite graduée, soit $A$ le point d'abscisse $a$ et $B$ le point d'abscisse $b$. La \textbf{distance} de $A$ à $B$, appelée aussi distance des réels $a$ et $b$, est :
+\[AB=d(a\,;\,b)=\abs{b-a}=\abs{a-b}.\]
+\end{definition}
+
+\begin{remarque}
+En particulier, $\abs x=\abs{x-0}$ est la distance de $x$ à $0$. Attention au signe : $\abs{x+2}=\abs{x-(-2)}$ est la distance de $x$ à $-2$.
+\end{remarque}
+
+\begin{propriete}[s de la distance]
+Pour tous réels $x$, $y$ et $z$ :
+\begin{itemize}
+\item $d(x\,;\,y)=0\Leftrightarrow x=y$ ;
+\item $d(x\,;\,y)=d(y\,;\,x)$ ;
+\item $d(x\,;\,y)\leq d(x\,;\,z)+d(z\,;\,y)$.
+\end{itemize}
+\end{propriete}
+
+\textbf{Démonstration} (troisième point). On écrit $x-y=(x-z)+(z-y)$ et on applique l'inégalité triangulaire :
+\[\begin{aligned}
+d(x\,;\,y)&=\abs{(x-z)+(z-y)}\\
+&\leq\abs{x-z}+\abs{z-y}\\
+&=d(x\,;\,z)+d(z\,;\,y)
+\end{aligned}\]
+
+\needspace{5.5cm}
+\subsection{Centre et rayon d'un intervalle}
+\begin{definition}
+Soit $a$ et $b$ deux réels tels que $a<b$. Pour les intervalles d'extrémités $a$ et $b$ :
+\[\text{centre : }c=\frac{a+b}2\qquad\qquad\text{rayon : }r=\frac{b-a}2\qquad\qquad\text{amplitude : }b-a.\]
+On a alors $a=c-r$ et $b=c+r$.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}
+\draw[->] (-0.8,0)--(9,0);
+\draw[very thick,vert] (1,0)--(7,0);
+\node[vert] at (1,0) {\Large$\boldsymbol[$}; \node[vert] at (7,0) {\Large$\boldsymbol]$};
+\fill[orangef] (4,0) circle (2.2pt);
+\node[below=6pt] at (1,0) {$a=c-r$}; \node[below=6pt] at (4,0) {$c$}; \node[below=6pt] at (7,0) {$b=c+r$};
+\draw[<->,orangef] (1,0.45)--(4,0.45) node[midway,above]{$r$};
+\draw[<->,orangef] (4,0.45)--(7,0.45) node[midway,above]{$r$};
+\end{tikzpicture}
+\end{center}
+
+\begin{exemple}
+L'intervalle $[-1\,;\,5]$ a pour centre $\dfrac{-1+5}2=2$, pour rayon $\dfrac{5-(-1)}2=3$ et pour amplitude $6$.
+\end{exemple}
+
+\begin{application}[label=app:centre]
+\begin{enumerate}
+\item Calculer la distance de $-4$ à $3$, puis celle de $\sqrt2$ à $3$.
+\item Traduire par une distance : $\abs{x-1}$ ; $\abs{x+6}$.
+\item Déterminer le centre et le rayon de $[2\,;\,10]$ et de $]{-}3\,;\,4[$.
+\item À l'aide de la droite graduée, résoudre $\abs{x-1}=4$, puis $\abs{x+2}=\abs{x-4}$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $d(-4\,;\,3)=\abs{3-(-4)}=7$ et $d(\sqrt2\,;\,3)=\abs{3-\sqrt2}=3-\sqrt2$, car $\sqrt2<3$.
+\item $\abs{x-1}=d(x\,;\,1)$ et $\abs{x+6}=\abs{x-(-6)}=d(x\,;\,-6)$.
+\item $[2\,;\,10]$ : centre $\dfrac{2+10}2=6$ et rayon $\dfrac{10-2}2=4$.\\[4pt]
+$]{-}3\,;\,4[$ : centre $\dfrac{-3+4}2=\dfrac12$ et rayon $\dfrac{4-(-3)}2=\dfrac72$.
+\item $\abs{x-1}=4$ signifie que $x$ est à la distance $4$ de $1$ : $x=1-4=-3$ ou $x=1+4=5$. Donc $S=\{-3\,;\,5\}$.
+
+$\abs{x+2}=\abs{x-4}$ signifie que $x$ est à égale distance de $-2$ et de $4$ : c'est le milieu, $x=\dfrac{-2+4}2=1$. Donc $S=\{1\}$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Équations du type $\abs{ax+b}=cx+d$ \duree{1 h 30}}
+
+\begin{activite}
+On considère l'équation $(E)$ : $\abs{x-4}=2x+1$.
+\begin{enumerate}
+\item Les nombres $1$ et $-5$ sont-ils solutions de $(E)$ ?
+\item Pour $x=-5$, quel est le signe de $2x+1$ ? Pourquoi $-5$ ne pouvait-il pas être solution ?
+\item Quelle condition un réel $x$ doit-il vérifier pour pouvoir être solution de $(E)$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item Pour $x=1$ : $\abs{1-4}=3$ et $2\times1+1=3$, donc $1$ est solution.\\
+Pour $x=-5$ : $\abs{-5-4}=9$ et $2\times(-5)+1=-9$, donc $-5$ n'est pas solution.
+\item $2x+1=-9$ est négatif, alors qu'une valeur absolue est toujours positive.
+\item Il faut $2x+1\geq0$, c'est-à-dire $x\geq-\dfrac12$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Cas où le second membre est un nombre}
+\begin{propriete}
+Soit $k$ un réel et $X$ une expression.
+\begin{itemize}
+\item Si $k>0$ : $\abs X=k\Leftrightarrow X=k$ ou $X=-k$.
+\item Si $k=0$ : $\abs X=0\Leftrightarrow X=0$.
+\item Si $k<0$ : l'équation $\abs X=k$ n'a pas de solution.
+\end{itemize}
+\end{propriete}
+
+\needspace{5.5cm}
+\subsection{Cas général}
+\begin{propriete}
+\[\abs{ax+b}=cx+d\;\Leftrightarrow\;\begin{cases}cx+d\geq0\\ax+b=cx+d\quad\text{ou}\quad ax+b=-(cx+d)\end{cases}\]
+\end{propriete}
+
+\begin{methode}[ : résoudre $\abs{ax+b}=cx+d$]
+\begin{enumerate}
+\item Écrire la condition $cx+d\geq0$ et la résoudre.
+\item Résoudre $ax+b=cx+d$, puis $ax+b=-(cx+d)$.
+\item Ne garder que les valeurs trouvées qui vérifient la condition, puis conclure.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}
+Résoudre dans $\R$ l'équation $(E)$ : $\abs{x-4}=2x+1$.
+
+Condition : $2x+1\geq0\Leftrightarrow x\geq-\dfrac12$.
+\[\begin{aligned}[t]
+x-4&=2x+1\\
+\Leftrightarrow\;-x&=5\\
+\Leftrightarrow\;\phantom{-}x&=-5
+\end{aligned}
+\qquad\text{ou}\qquad
+\begin{aligned}[t]
+x-4&=-(2x+1)\\
+\Leftrightarrow\;x-4&=-2x-1\\
+\Leftrightarrow\;3x&=3\\
+\Leftrightarrow\;x&=1
+\end{aligned}\]
+$-5<-\dfrac12$, donc $-5$ est rejeté ; $1\geq-\dfrac12$, donc $1$ convient. Ainsi $S=\{1\}$.
+\end{exemple}
+
+\begin{application}
+Résoudre dans $\R$ les équations suivantes.
+\begin{multicols}{2}
+\begin{enumerate}
+\item $\abs{3x-2}=4$
+\item $\abs{x+5}=-2$
+\item $\abs{2x-3}=x+1$
+\item $\abs{2x+1}=x-3$
+\item $\abs{3x-1}=x+5$
+\end{enumerate}
+\end{multicols}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $4>0$, donc :
+$\begin{aligned}[t]
+\abs{3x-2}=4&\Leftrightarrow3x-2=4\text{ ou }3x-2=-4\\
+&\Leftrightarrow3x=6\text{ ou }3x=-2\\
+&\Leftrightarrow x=2\text{ ou }x=-\tfrac23
+\end{aligned}$\\[4pt]
+$S=\left\{-\dfrac23\,;\,2\right\}$.
+\item Une valeur absolue n'est jamais strictement négative : $S=\varnothing$.
+\item Condition : $x+1\geq0\Leftrightarrow x\geq-1$.
+\[\begin{aligned}[t]
+2x-3&=x+1\\
+\Leftrightarrow\;x&=4
+\end{aligned}
+\qquad\text{ou}\qquad
+\begin{aligned}[t]
+2x-3&=-x-1\\
+\Leftrightarrow\;3x&=2\\
+\Leftrightarrow\;x&=\tfrac23
+\end{aligned}\]
+Les deux valeurs sont supérieures à $-1$ : $S=\left\{\dfrac23\,;\,4\right\}$.
+\item Condition : $x-3\geq0\Leftrightarrow x\geq3$.
+\[\begin{aligned}[t]
+2x+1&=x-3\\
+\Leftrightarrow\;x&=-4
+\end{aligned}
+\qquad\text{ou}\qquad
+\begin{aligned}[t]
+2x+1&=-x+3\\
+\Leftrightarrow\;3x&=2\\
+\Leftrightarrow\;x&=\tfrac23
+\end{aligned}\]
+Aucune des deux valeurs n'est supérieure ou égale à $3$ : $S=\varnothing$.
+\item Condition : $x+5\geq0\Leftrightarrow x\geq-5$.
+\[\begin{aligned}[t]
+3x-1&=x+5\\
+\Leftrightarrow\;2x&=6\\
+\Leftrightarrow\;x&=3
+\end{aligned}
+\qquad\text{ou}\qquad
+\begin{aligned}[t]
+3x-1&=-x-5\\
+\Leftrightarrow\;4x&=-4\\
+\Leftrightarrow\;x&=-1
+\end{aligned}\]
+Les deux valeurs conviennent : $S=\{-1\,;\,3\}$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Équations du type $\abs{ax+b}=\abs{cx+d}$}
+\begin{propriete}
+\[\abs{ax+b}=\abs{cx+d}\Leftrightarrow ax+b=cx+d\quad\text{ou}\quad ax+b=-(cx+d)\]
+Les deux membres sont positifs : il n'y a \textbf{pas de condition} à écrire.
+\end{propriete}
+
+\begin{application}
+Résoudre dans $\R$ : \quad a)~$\abs{2x+5}=0$ ; \quad b)~$\abs{x+3}=\abs{2x+4}$ ; \quad c)~$\abs{2x-3}=-x+4$.
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}[label=\alph*)]
+\item $\abs{2x+5}=0\Leftrightarrow2x+5=0\Leftrightarrow x=-\dfrac52$ : $S=\left\{-\dfrac52\right\}$.
+\item
+$\begin{aligned}[t]
+x+3&=2x+4\\
+\Leftrightarrow\;-x&=1\\
+\Leftrightarrow\;x&=-1
+\end{aligned}
+\qquad\text{ou}\qquad
+\begin{aligned}[t]
+x+3&=-2x-4\\
+\Leftrightarrow\;3x&=-7\\
+\Leftrightarrow\;x&=-\tfrac73
+\end{aligned}$\\[4pt]
+$S=\left\{-\dfrac73\,;\,-1\right\}$.
+\item Condition : $-x+4\geq0\Leftrightarrow x\leq4$.
+\[\begin{aligned}[t]
+2x-3&=-x+4\\
+\Leftrightarrow\;3x&=7\\
+\Leftrightarrow\;x&=\tfrac73
+\end{aligned}
+\qquad\text{ou}\qquad
+\begin{aligned}[t]
+2x-3&=x-4\\
+\Leftrightarrow\;x&=-1
+\end{aligned}\]
+Les deux valeurs sont inférieures à $4$ : $S=\left\{-1\,;\,\dfrac73\right\}$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Inéquations $\abs{x-a}<b$ et $\abs{x-a}\leq b$ \duree{1 h 30}}
+
+\begin{activite}
+Une antenne placée au point d'abscisse $2$ d'une route graduée en kilomètres a une portée de $3$ km.
+\begin{enumerate}
+\item Quels sont les points de la route situés à exactement $3$ km de l'antenne ?
+\item Hachurer sur une droite graduée les points situés à $3$ km au plus de l'antenne.
+\item Traduire « $x$ est à $3$ km au plus de l'antenne » avec une valeur absolue, puis avec un encadrement et un intervalle.
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item Les points d'abscisses $2-3=-1$ et $2+3=5$.
+\item Les points situés à $3$ km au plus sont ceux du segment en vert :
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[->] (-2.6,0)--(6.6,0);
+\foreach \x in {-2,...,6} \draw (\x,0.07)--(\x,-0.07) node[below=2pt]{\small$\x$};
+\draw[line width=2pt,vert] (-1,0)--(5,0);
+\node[vert] at (-1,0) {\Large$\boldsymbol[$}; \node[vert] at (5,0) {\Large$\boldsymbol]$};
+\fill[orangef] (2,0) circle (2.4pt);
+\draw[<->,orangef] (-1,0.4)--(2,0.4) node[midway,above]{\small$3$};
+\draw[<->,orangef] (2,0.4)--(5,0.4) node[midway,above]{\small$3$};
+\end{tikzpicture}
+\end{center}
+\item $\abs{x-2}\leq3$, \quad soit $-1\leq x\leq5$, \quad soit $x\in[-1\,;\,5]$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Résolution}
+\begin{propriete}
+Soit $a$ un réel et $b$ un réel \textbf{strictement positif}.
+\[\begin{aligned}[t]
+\abs{x-a}\leq b&\Leftrightarrow-b\leq x-a\leq b\\
+&\Leftrightarrow a-b\leq x\leq a+b\\
+&\Leftrightarrow x\in[a-b\,;\,a+b]
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+\abs{x-a}<b&\Leftrightarrow-b<x-a<b\\
+&\Leftrightarrow a-b<x<a+b\\
+&\Leftrightarrow x\in\;]a-b\,;\,a+b[
+\end{aligned}\]
+\end{propriete}
+
+\begin{remarque}
+Cas particuliers :
+\begin{itemize}
+\item si $b<0$, les deux inéquations n'ont aucune solution ;
+\item si $b=0$, $\abs{x-a}\leq0$ a pour unique solution $a$, et $\abs{x-a}<0$ n'a pas de solution.
+\end{itemize}
+\end{remarque}
+
+\needspace{5.5cm}
+\subsection{Interprétation des solutions}
+\begin{propriete}[ : quatre façons de dire la même chose]
+Pour $b>0$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|c|}\hline
+\textbf{Valeur absolue} & \textbf{Distance} & \textbf{Encadrement} & \textbf{Intervalle}\\\hline
+$\abs{x-a}\leq b$ & $d(x\,;\,a)\leq b$ & $a-b\leq x\leq a+b$ & $[a-b\,;\,a+b]$\\\hline
+$\abs{x-a}<b$ & $d(x\,;\,a)<b$ & $a-b<x<a+b$ & $]a-b\,;\,a+b[$\\\hline
+\end{tabular}
+\end{center}
+L'ensemble des solutions est l'intervalle de \textbf{centre} $a$ et de \textbf{rayon} $b$ ; il est fermé pour $\leq$ et ouvert pour $<$.
+\end{propriete}
+
+\begin{remarque}
+$\abs{x-a}\leq b$ signifie aussi que $a$ est une \textbf{valeur approchée de $x$ à $b$ près}. Par exemple, $\abs{\pi-3{,}14}\leq0{,}01$ : $3{,}14$ est une valeur approchée de $\pi$ à $0{,}01$ près.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Résoudre dans $\R$ et interpréter à l'aide d'une distance : \quad a)~$\abs{x-2}<3$ \qquad b)~$\abs{x+1}\leq4$.
+\item Résoudre dans $\R$ : \quad a)~$\abs{x-5}<-1$ \qquad b)~$\abs{x-5}\leq0$ \qquad c)~$\abs{2x-3}\leq5$.
+\item Écrire à l'aide d'une valeur absolue : \quad a)~$x\in[2\,;\,10]$ \qquad b)~$-3<x<4$.
+\item Une tige métallique doit mesurer $25$ cm, à $0{,}2$ cm près. Traduire cette condition sur sa longueur $L$ par une valeur absolue, puis par un intervalle. Une tige de $25{,}15$ cm est-elle acceptée ? Une tige de $25{,}3$ cm ?
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+\abs{x-2}<3&\Leftrightarrow-3<x-2<3\\
+&\Leftrightarrow-1<x<5
+\end{aligned}$\\[3pt]
+$S=\;]{-}1\,;\,5[$ : ce sont les réels dont la distance à $2$ est strictement inférieure à $3$.
+\item
+$\begin{aligned}[t]
+\abs{x+1}\leq4&\Leftrightarrow-4\leq x+1\leq4\\
+&\Leftrightarrow-5\leq x\leq3
+\end{aligned}$\\[3pt]
+$S=[-5\,;\,3]$ : ce sont les réels dont la distance à $-1$ est inférieure ou égale à $4$.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item Une valeur absolue est positive : $S=\varnothing$.
+\item $\abs{x-5}\leq0\Leftrightarrow\abs{x-5}=0\Leftrightarrow x=5$, donc $S=\{5\}$.
+\item
+$\begin{aligned}[t]
+\abs{2x-3}\leq5&\Leftrightarrow-5\leq2x-3\leq5\\
+&\Leftrightarrow-2\leq2x\leq8\\
+&\Leftrightarrow-1\leq x\leq4
+\end{aligned}$\\[3pt]
+$S=[-1\,;\,4]$.
+\end{enumerate}
+\item On utilise le centre et le rayon calculés dans l'exercice d'application \ref{app:centre}.
+\begin{enumerate}
+\item Centre $6$, rayon $4$ : $x\in[2\,;\,10]\Leftrightarrow\abs{x-6}\leq4$.
+\item Centre $\dfrac12$, rayon $\dfrac72$ : $-3<x<4\Leftrightarrow\abs{x-\dfrac12}<\dfrac72$.
+\end{enumerate}
+\item $\abs{L-25}\leq0{,}2$, soit $L\in[24{,}8\,;\,25{,}2]$. La tige de $25{,}15$ cm est acceptée ; celle de $25{,}3$ cm est refusée.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Complément : inéquations $\abs X\geq r$ et $\abs X>r$}
+\begin{propriete}
+Soit $r>0$ et $X$ une expression.
+\[\abs X\geq r\Leftrightarrow X\leq-r\text{ ou }X\geq r\qquad\qquad\abs X>r\Leftrightarrow X<-r\text{ ou }X>r\]
+\end{propriete}
+
+\begin{remarque}
+Si $r<0$, l'inéquation $\abs X\geq r$ est toujours vérifiée. L'ensemble des solutions de $\abs{x-a}\geq r$ est formé des réels dont la distance à $a$ est au moins égale à $r$.
+\end{remarque}
+
+\begin{application}
+Résoudre dans $\R$ : \quad a)~$\abs{2x+3}\leq9$ ; \quad b)~$\abs{-x+4}>5$ ; \quad c)~$\abs{2x+3}\leq0$ ;\\[3pt]
+d)~$\abs{-x+5}\geq-5$ ; \quad e)~$\abs{3x+4}\leq-1$.
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}[label=\alph*)]
+\item
+$\begin{aligned}[t]
+\abs{2x+3}\leq9&\Leftrightarrow-9\leq2x+3\leq9\\
+&\Leftrightarrow-12\leq2x\leq6\\
+&\Leftrightarrow-6\leq x\leq3
+\end{aligned}$\\[3pt]
+$S=[-6\,;\,3]$.
+\item
+$\begin{aligned}[t]
+\abs{-x+4}>5&\Leftrightarrow-x+4<-5\text{ ou }-x+4>5\\
+&\Leftrightarrow-x<-9\text{ ou }-x>1\\
+&\Leftrightarrow x>9\text{ ou }x<-1
+\end{aligned}$\\[3pt]
+$S=\;]{-}\infty\,;\,-1[\;\cup\;]9\,;\,+\infty[$.
+\item Une valeur absolue est positive, donc $\abs{2x+3}\leq0\Leftrightarrow2x+3=0\Leftrightarrow x=-\dfrac32$ : $S=\left\{-\dfrac32\right\}$.
+\item Une valeur absolue est positive, donc toujours supérieure à $-5$ : $S=\R$.
+\item Une valeur absolue n'est jamais inférieure à $-1$ : $S=\varnothing$.
+\end{enumerate}
+\end{corrige}
+
+\end{document}
