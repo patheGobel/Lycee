@@ -1,0 +1,574 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,patterns}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C5 : Systèmes d'équations et d'inéquations}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+% ---------- Graphiques ----------
+% \repere{xmin}{xmax}{ymin}{ymax} : axes gradués
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw (1,0.1)--(1,-0.1) node[below]{\scriptsize$1$};
+  \draw (0.1,1)--(-0.1,1) node[left]{\scriptsize$1$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+% \hach{contour}{couleur} : hachures de la partie qui ne convient pas
+\newcommand{\hach}[2]{\fill[pattern=north east lines,pattern color=#2!55] #1--cycle;}
+
+%==================== DOCUMENT ====================
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités numériques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 4 h}\\[6pt]
+{\Large\bfseries\color{vert} C5 : SYSTÈMES D'ÉQUATIONS ET D'INÉQUATIONS\\[2pt] DU PREMIER DEGRÉ À DEUX INCONNUES}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt]
+\item utiliser la méthode de Cramer pour résoudre des systèmes de 2 équations à deux inconnues ;
+\item résoudre un système de 3 équations du premier degré à deux inconnues ;
+\item résoudre graphiquement un système de 2 inéquations du premier degré à deux inconnues ;
+\item résoudre graphiquement un système de 3 inéquations du premier degré à deux inconnues ;
+\item résoudre des problèmes concrets se ramenant à des systèmes d'équations ou d'inéquations.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée (semaine 2).}}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}\hline
+\textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Systèmes de 2 équations : méthode de Cramer & 1 & 1 h 15\\\hline
+II. Systèmes de 3 équations à deux inconnues & 2 & 30 min\\\hline
+III. Systèmes d'inéquations : résolution graphique & 3 et 4 & 1 h 15\\\hline
+IV. Problèmes concrets & 5 & 1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{7cm}
+\section{Systèmes de 2 équations : méthode de Cramer \duree{1 h 15}}
+
+\begin{activite}
+À la boutique, $3$ cahiers et $2$ stylos coûtent $1200$ F ; $2$ cahiers et $5$ stylos coûtent $1350$ F. On note $x$ le prix d'un cahier et $y$ celui d'un stylo.
+\begin{enumerate}
+\item Écrire un système de deux équations vérifié par $x$ et $y$.
+\item Multiplier la première équation par $5$ et la seconde par $2$, puis soustraire. En déduire $x$.
+\item Éliminer $x$ de la même façon et en déduire $y$.
+\item Le nombre qui multiplie $x$, puis $y$, est le même. Comment l'obtient-on à partir des coefficients $3$, $2$, $2$ et $5$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $\begin{cases}3x+2y=1200\\2x+5y=1350\end{cases}$
+\item
+$\begin{aligned}[t]
+(3\times5-2\times2)x&=1200\times5-1350\times2\\
+11x&=3300\\
+x&=300
+\end{aligned}$
+\item On multiplie la seconde équation par $3$, la première par $2$, puis on soustrait :
+\[\begin{aligned}
+(3\times5-2\times2)y&=3\times1350-2\times1200\\
+11y&=1650\\
+y&=150
+\end{aligned}\]
+Un cahier coûte $300$ F et un stylo $150$ F.
+\item $11=3\times5-2\times2$ : c'est la différence des « produits en croix » des coefficients.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Déterminants d'un système}
+On considère, dans $\R^2$, le système
+\[(S)\;:\;\begin{cases}ax+by=c\\a'x+b'y=c'\end{cases}\qquad\text{avec }(a\,;\,b)\neq(0\,;\,0)\text{ et }(a'\,;\,b')\neq(0\,;\,0).\]
+Une \textbf{solution} de $(S)$ est un couple $(x\,;\,y)$ qui vérifie les deux équations à la fois.
+
+\begin{definition}[s]
+\begin{itemize}
+\item Le \textbf{déterminant} de $(S)$ est : \quad $\Delta=\begin{vmatrix}a&b\\a'&b'\end{vmatrix}=ab'-a'b$.
+\item On définit aussi :
+\[\Delta_x=\begin{vmatrix}c&b\\c'&b'\end{vmatrix}=cb'-c'b\qquad\text{et}\qquad\Delta_y=\begin{vmatrix}a&c\\a'&c'\end{vmatrix}=ac'-a'c.\]
+\end{itemize}
+\end{definition}
+
+\begin{remarque}
+Pour $\Delta_x$, on remplace la colonne des coefficients de $x$ par celle des seconds membres ; pour $\Delta_y$, on remplace la colonne des coefficients de $y$. Le système doit d'abord être ordonné : les $x$, puis les $y$, puis les constantes au second membre.
+\end{remarque}
+
+\needspace{5.5cm}
+\subsection{Théorème de Cramer}
+\begin{propriete}[ : théorème]
+\begin{itemize}
+\item Si $\Delta\neq0$, $(S)$ a \textbf{une solution unique} $(x\,;\,y)$ avec :
+\[\boxed{x=\frac{\Delta_x}\Delta}\qquad\text{et}\qquad\boxed{y=\frac{\Delta_y}\Delta}\]
+\item Si $\Delta=0$ et si $\Delta_x\neq0$ ou $\Delta_y\neq0$, $(S)$ n'a \textbf{aucune solution}.
+\item Si $\Delta=\Delta_x=\Delta_y=0$, les deux équations sont équivalentes : $(S)$ a \textbf{une infinité de solutions}, qui sont celles de l'une des deux équations.
+\end{itemize}
+\end{propriete}
+
+\textbf{Démonstration} (cas $\Delta\neq0$). Si $(x\,;\,y)$ est solution, on multiplie la première équation par $b'$, la seconde par $b$, et on soustrait :
+\[\begin{aligned}
+(ab'-a'b)x&=cb'-c'b\\
+\Leftrightarrow\;\Delta\,x&=\Delta_x\\
+\Leftrightarrow\;x&=\frac{\Delta_x}\Delta
+\end{aligned}\]
+De même, en éliminant $x$ : $\Delta\,y=\Delta_y$, donc $y=\dfrac{\Delta_y}\Delta$. Réciproquement, on vérifie que ce couple est solution des deux équations.
+
+\begin{remarque}
+\textbf{Interprétation graphique.} Chaque équation est celle d'une droite. Si $\Delta\neq0$, les droites sont sécantes et la solution est le couple des coordonnées de leur point commun. Si $\Delta=0$, elles sont parallèles : strictement (aucune solution) ou confondues (une infinité de solutions).
+\end{remarque}
+
+\begin{application}
+Résoudre dans $\R^2$ :\\[3pt]
+1)~$\begin{cases}2x-3y=-7\\x+4y=2\end{cases}$ \qquad
+2)~$\begin{cases}3x+\sqrt3\,y=\sqrt3\\\sqrt3\,x+y=1\end{cases}$ \qquad
+3)~$\begin{cases}\sqrt2\,x+y=2\\2x+\sqrt2\,y=1\end{cases}$
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+\Delta&=\begin{vmatrix}2&-3\\1&4\end{vmatrix}\\
+&=8-(-3)\\
+&=11
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+\Delta_x&=\begin{vmatrix}-7&-3\\2&4\end{vmatrix}\\
+&=-28-(-6)\\
+&=-22
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+\Delta_y&=\begin{vmatrix}2&-7\\1&2\end{vmatrix}\\
+&=4-(-7)\\
+&=11
+\end{aligned}$
+
+$\Delta\neq0$, donc $x=\dfrac{-22}{11}=-2$ et $y=\dfrac{11}{11}=1$. \quad $S=\{(-2\,;\,1)\}$.
+\item $\Delta=3\times1-\sqrt3\times\sqrt3=0$ ; \quad $\Delta_x=\sqrt3\times1-1\times\sqrt3=0$ ; \quad $\Delta_y=3\times1-\sqrt3\times\sqrt3=0$.\\
+Les deux équations sont équivalentes. De $\sqrt3\,x+y=1$, on tire $y=1-\sqrt3\,x$ :
+\[S=\left\{\left(x\,;\,1-\sqrt3\,x\right)\;/\;x\in\R\right\}.\]
+\item $\Delta=\sqrt2\times\sqrt2-2\times1=0$ \quad et \quad $\Delta_x=2\times\sqrt2-1\times1=2\sqrt2-1\neq0$. Donc $S=\varnothing$.
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+\textbf{(Approfondissement)} Discuter, suivant les valeurs du réel $m$, les solutions du système
+\[\begin{cases}(m-1)x+2y=1\\x+(m+1)y=-1\end{cases}\]
+\end{application}
+
+\begin{corrige}
+\[\begin{aligned}[t]
+\Delta&=(m-1)(m+1)-2\\
+&=m^2-3
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+\Delta_x&=(m+1)-(-1)\times2\\
+&=m+3
+\end{aligned}
+\qquad
+\begin{aligned}[t]
+\Delta_y&=(m-1)\times(-1)-1\\
+&=-m
+\end{aligned}\]
+$\Delta=0\Leftrightarrow m^2=3\Leftrightarrow m=\sqrt3$ ou $m=-\sqrt3$.
+\begin{itemize}
+\item Si $m\neq\sqrt3$ et $m\neq-\sqrt3$ : $S=\left\{\left(\dfrac{m+3}{m^2-3}\,;\,\dfrac{-m}{m^2-3}\right)\right\}$.
+\item Si $m=\sqrt3$ ou $m=-\sqrt3$ : $\Delta=0$ et $\Delta_y=-m\neq0$, donc $S=\varnothing$.
+\end{itemize}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Systèmes de 3 équations à deux inconnues \duree{30 min}}
+
+\begin{activite}
+On considère le système $(S)$ : $\begin{cases}x+y=5&(1)\\2x-y=1&(2)\\3x+2y=12&(3)\end{cases}$
+\begin{enumerate}
+\item Résoudre le système formé par les équations (1) et (2).
+\item Le couple trouvé vérifie-t-il l'équation (3) ? Conclure.
+\item Que devient la conclusion si l'équation (3) est remplacée par $x-3y=0$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $\Delta=1\times(-1)-2\times1=-3$ ; \quad $\Delta_x=5\times(-1)-1\times1=-6$ ; \quad $\Delta_y=1\times1-2\times5=-9$.\\
+Donc $x=2$ et $y=3$.
+\item $3\times2+2\times3=12$ : l'équation (3) est vérifiée. Donc $S=\{(2\,;\,3)\}$.
+\item $2-3\times3=-7\neq0$ : la troisième équation n'est pas vérifiée. Le système n'a pas de solution : $S=\varnothing$.
+\end{enumerate}
+\end{corrige}
+
+\begin{methode}[ : résoudre un système de 3 équations à deux inconnues]
+\begin{enumerate}
+\item Choisir deux équations et résoudre le système qu'elles forment.
+\item Conclure :
+\begin{itemize}
+\item si ce système a une solution unique, la reporter dans la troisième équation : si elle la vérifie, c'est la solution ; sinon, $S=\varnothing$ ;
+\item s'il n'a pas de solution, alors $S=\varnothing$ ;
+\item si les deux équations sont équivalentes, on garde l'une d'elles et on la résout avec la troisième.
+\end{itemize}
+\end{enumerate}
+\end{methode}
+
+\begin{remarque}
+\textbf{Interprétation graphique.} Un couple est solution si ses coordonnées sont celles d'un point commun aux trois droites. La solution est unique, par exemple, quand les trois droites sont distinctes et concourantes.
+\end{remarque}
+
+\begin{application}
+Résoudre dans $\R^2$ :\\[3pt]
+1)~$\begin{cases}x+2y=4\\3x-y=5\\5x+3y=13\end{cases}$ \qquad
+2)~$\begin{cases}x-y=1\\2x+y=8\\x+y=6\end{cases}$ \qquad
+3)~$\begin{cases}x-2y=1\\2x-4y=2\\x+y=4\end{cases}$
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item Avec les deux premières équations : $\Delta=-1-6=-7$ ; $\Delta_x=-4-10=-14$ ; $\Delta_y=5-12=-7$. Donc $x=2$ et $y=1$.\\
+Troisième équation : $5\times2+3\times1=13$, vérifiée. \quad $S=\{(2\,;\,1)\}$.
+\item Avec les deux premières équations : $\Delta=1+2=3$ ; $\Delta_x=1+8=9$ ; $\Delta_y=8-2=6$. Donc $x=3$ et $y=2$.\\
+Troisième équation : $3+2=5\neq6$, non vérifiée. \quad $S=\varnothing$.
+\item La deuxième équation est la première multipliée par $2$ : elles sont équivalentes. On résout donc le système formé par la première et la troisième.\\
+$\Delta=1+2=3$ ; $\Delta_x=1+8=9$ ; $\Delta_y=4-1=3$. Donc $x=3$ et $y=1$. \quad $S=\{(3\,;\,1)\}$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Systèmes d'inéquations : résolution graphique \duree{1 h 15}}
+
+Dans cette partie, le plan est muni d'un repère orthonormé.
+
+\begin{activite}
+On considère la droite $(D)$ d'équation $x+y-4=0$ et on pose $E=x+y-4$.
+\begin{enumerate}
+\item Tracer $(D)$ en utilisant ses points d'abscisses $0$ et $4$.
+\item Calculer $E$ pour les points $O(0\,;\,0)$, $A(1\,;\,2)$, $B(3\,;\,3)$ et $C(5\,;\,1)$.
+\item Placer ces points. Que remarque-t-on ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $(D)$ passe par $(0\,;\,4)$ et $(4\,;\,0)$.
+\item
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{-6pt}
+\begin{itemize}
+\item $O$ : $E=-4<0$ ;
+\item $A$ : $E=1+2-4=-1<0$ ;
+\item $B$ : $E=3+3-4=2>0$ ;
+\item $C$ : $E=5+1-4=2>0$.
+\end{itemize}
+\end{minipage}
+\begin{minipage}[t]{0.4\linewidth}
+\vspace{-14pt}
+\begin{tikzpicture}[scale=0.55]
+\repere{-1}{6}{-1}{5}
+\draw[thick,vert] (-0.9,4.9)--(4.9,-0.9) node[right]{\small$(D)$};
+\foreach \x/\y/\n/\p in {1/2/A/left,3/3/B/right,5/1/C/above} \fill[orangef] (\x,\y) circle (3pt) node[\p]{\small$\n$};
+\fill[orangef] (0,0) circle (3pt);
+\end{tikzpicture}
+\end{minipage}
+\item $O$ et $A$, pour lesquels $E<0$, sont du même côté de $(D)$ ; $B$ et $C$, pour lesquels $E>0$, sont de l'autre côté.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Inéquation du premier degré à deux inconnues}
+\begin{propriete}
+La droite $(D)$ d'équation $ax+by+c=0$ partage le plan en deux demi-plans de frontière $(D)$. Le nombre $ax+by+c$ garde un signe constant dans chacun d'eux : il est strictement positif d'un côté et strictement négatif de l'autre.
+\end{propriete}
+
+\begin{methode}[ : résoudre graphiquement un système d'inéquations]
+\begin{enumerate}
+\item Tracer la droite associée à chaque inéquation.
+\item Pour chaque droite, tester un point qui n'est pas sur elle : l'origine $O(0\,;\,0)$ si c'est possible. S'il vérifie l'inéquation, son demi-plan convient ; sinon, c'est l'autre.
+\item \textbf{Hachurer le demi-plan qui ne convient pas.}
+\item L'ensemble des solutions est la partie \textbf{non hachurée}.
+\end{enumerate}
+La droite frontière est comprise si l'inégalité est large ($\leq$, $\geq$) : trait plein. Elle est exclue si l'inégalité est stricte ($<$, $>$) : trait en pointillés.
+\end{methode}
+
+\needspace{9cm}
+\subsection{Système de 2 inéquations}
+\begin{exemple}
+Résoudre graphiquement $\begin{cases}x+y-4\leq0\\x-2y+2>0\end{cases}$
+
+\begin{minipage}{0.52\linewidth}
+\begin{itemize}
+\item $(D_1)$ : $x+y-4=0$ passe par $(0\,;\,4)$ et $(4\,;\,0)$.\\
+Test de $O$ : $-4\leq0$, vrai. Le demi-plan de frontière $(D_1)$ contenant $O$ convient, $(D_1)$ comprise.
+\item $(D_2)$ : $x-2y+2=0$ passe par $(-2\,;\,0)$ et $(0\,;\,1)$.\\
+Test de $O$ : $2>0$, vrai. Le demi-plan de frontière $(D_2)$ contenant $O$ convient, $(D_2)$ exclue.
+\end{itemize}
+Les solutions sont les couples de coordonnées des points de la partie non hachurée, $(D_1)$ comprise et $(D_2)$ exclue.
+\end{minipage}\hfill
+\begin{minipage}{0.44\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\clip (-3,-2) rectangle (6,5);
+\hach{(-3,7)--(8,-4)--(20,20)--(-3,20)}{vert}
+\hach{(-7,-2.5)--(8,5)--(8,20)--(-20,20)--(-20,-2.5)}{orangef}
+\end{scope}
+\repere{-3}{6}{-2}{5}
+\begin{scope}\clip (-3,-2) rectangle (6,5);
+\draw[thick,vert] (-3,7)--(8,-4);
+\draw[thick,orangef,dashed] (-7,-2.5)--(8,5);
+\end{scope}
+\node[vert,fill=white,inner sep=1pt] at (4.9,-1.5) {\small$(D_1)$};
+\node[orangef,fill=white,inner sep=1pt] at (5.2,4.3) {\small$(D_2)$};
+\end{tikzpicture}
+\end{minipage}
+\end{exemple}
+
+\begin{application}
+Résoudre graphiquement le système $\begin{cases}2x-y-1<0\\x+y-2\geq0\end{cases}$\\[3pt] Le couple $(0\,;\,3)$ est-il solution ? Et le couple $(1\,;\,1)$ ?
+\end{application}
+
+\begin{corrige}
+\begin{minipage}{0.54\linewidth}
+\begin{itemize}
+\item $(D_1)$ : $2x-y-1=0$ passe par $(0\,;\,-1)$ et $(2\,;\,3)$.\\
+Test de $O$ : $-1<0$, vrai. Le demi-plan contenant $O$ convient, $(D_1)$ exclue.
+\item $(D_2)$ : $x+y-2=0$ passe par $(0\,;\,2)$ et $(2\,;\,0)$.\\
+Test de $O$ : $-2\geq0$, faux. Le demi-plan ne contenant pas $O$ convient, $(D_2)$ comprise.
+\end{itemize}
+Les solutions sont les couples de coordonnées des points de la partie non hachurée, $(D_1)$ exclue et $(D_2)$ comprise.
+\end{minipage}\hfill
+\begin{minipage}{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\clip (-3,-2) rectangle (5,5);
+\hach{(-1,-3)--(4,7)--(20,7)--(20,-3)}{vert}
+\hach{(-4,6)--(5,-3)--(-20,-20)}{orangef}
+\end{scope}
+\repere{-3}{5}{-2}{5}
+\begin{scope}\clip (-3,-2) rectangle (5,5);
+\draw[thick,vert,dashed] (-1,-3)--(4,7);
+\draw[thick,orangef] (-4,6)--(5,-3);
+\end{scope}
+\node[vert,fill=white,inner sep=1pt] at (3.8,4.5) {\small$(D_1)$};
+\node[orangef,fill=white,inner sep=1pt] at (4.3,-1.4) {\small$(D_2)$};
+\fill (0,3) circle (3pt); \draw[fill=white] (1,1) circle (3pt);
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+$(0\,;\,3)$ : $0-3-1=-4<0$ et $0+3-2=1\geq0$, donc $(0\,;\,3)$ est solution.\\
+$(1\,;\,1)$ : $2-1-1=0$ n'est pas strictement négatif, donc $(1\,;\,1)$ n'est pas solution.
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Système de 3 inéquations}
+La méthode est la même, avec trois droites.
+
+\begin{application}
+Résoudre graphiquement le système $\begin{cases}x-y+1\geq0\\x+y-3\leq0\\y+1\geq0\end{cases}$\\[3pt] Préciser la nature de l'ensemble des points solutions et les coordonnées de ses sommets.
+\end{application}
+
+\begin{corrige}
+\begin{minipage}{0.5\linewidth}
+\begin{itemize}
+\item $(D_1)$ : $x-y+1=0$ passe par $(-1\,;\,0)$ et $(0\,;\,1)$. Test de $O$ : $1\geq0$, vrai.
+\item $(D_2)$ : $x+y-3=0$ passe par $(0\,;\,3)$ et $(3\,;\,0)$. Test de $O$ : $-3\leq0$, vrai.
+\item $(D_3)$ : $y=-1$, parallèle à l'axe des abscisses. Test de $O$ : $1\geq0$, vrai.
+\end{itemize}
+Dans les trois cas, le demi-plan contenant $O$ convient, frontière comprise.
+\end{minipage}\hfill
+\begin{minipage}{0.47\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\clip (-4,-3) rectangle (6,4);
+\hach{(-5,-4)--(4,5)--(-20,5)--(-20,-4)}{vert}
+\hach{(-3,6)--(8,-5)--(20,20)}{orangef}
+\hach{(-20,-1)--(20,-1)--(20,-9)--(-20,-9)}{gray}
+\end{scope}
+\repere{-4}{6}{-3}{4}
+\begin{scope}\clip (-4,-3) rectangle (6,4);
+\draw[thick,vert] (-5,-4)--(4,5);
+\draw[thick,orangef] (-3,6)--(8,-5);
+\draw[thick,gray!70!black] (-20,-1)--(20,-1);
+\end{scope}
+\node[vert,fill=white,inner sep=1pt] at (3.6,3.5) {\small$(D_1)$};
+\node[orangef,fill=white,inner sep=1pt] at (-1.7,3.5) {\small$(D_2)$};
+\node[gray!50!black,fill=white,inner sep=1pt] at (5.2,-1.6) {\small$(D_3)$};
+\foreach \x/\y in {1/2,-2/-1,4/-1} \fill (\x,\y) circle (3pt);
+\node[fill=white,inner sep=1pt] at (1,2.65) {\small$A$};
+\node[fill=white,inner sep=1pt] at (-2,-1.65) {\small$B$};
+\node[fill=white,inner sep=1pt] at (3.6,-1.65) {\small$C$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+L'ensemble des points solutions est un \textbf{triangle} $ABC$, côtés compris. On calcule ses sommets :
+\begin{itemize}
+\item $A$, commun à $(D_1)$ et $(D_2)$ : $\begin{cases}x-y=-1\\x+y=3\end{cases}$ donne $x=1$ et $y=2$ : $A(1\,;\,2)$.
+\item $B$, commun à $(D_1)$ et $(D_3)$ : $y=-1$ et $x=y-1=-2$ : $B(-2\,;\,-1)$.
+\item $C$, commun à $(D_2)$ et $(D_3)$ : $y=-1$ et $x=3-y=4$ : $C(4\,;\,-1)$.
+\end{itemize}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Problèmes concrets \duree{1 h}}
+
+\begin{methode}
+\begin{enumerate}
+\item Choisir les inconnues $x$ et $y$ et préciser les valeurs possibles (entiers, nombres positifs, \ldots).
+\item Traduire chaque information par une équation ou une inéquation.
+\item Résoudre le système, par le calcul ou graphiquement.
+\item Vérifier, puis répondre à la question par une phrase.
+\end{enumerate}
+\end{methode}
+
+\begin{remarque}
+« Au moins $5$ » se traduit par $\geq5$ ; « au plus $5$ » ou « ne pas dépasser $5$ » se traduit par $\leq5$.
+\end{remarque}
+
+\begin{application}
+Pour la fête du lycée, on a vendu $120$ tickets : $500$ F pour un adulte et $200$ F pour un élève. La recette est de $36\,000$ F. Combien de tickets de chaque sorte a-t-on vendus ?
+\end{application}
+
+\begin{corrige}
+Soit $x$ le nombre de tickets « adulte » et $y$ le nombre de tickets « élève » ($x$ et $y$ sont des entiers naturels).
+\[\begin{cases}x+y=120\\500x+200y=36\,000\end{cases}\Leftrightarrow\begin{cases}x+y=120\\5x+2y=360\end{cases}\]
+$\Delta=2-5=-3$ ; \quad $\Delta_x=240-360=-120$ ; \quad $\Delta_y=360-600=-240$. \quad Donc $x=40$ et $y=80$.\\[2pt]
+Vérification : $40+80=120$ et $500\times40+200\times80=36\,000$.\\
+On a vendu $40$ tickets « adulte » et $80$ tickets « élève ».
+\end{corrige}
+
+\needspace{6cm}
+\begin{application}
+Awa dispose de $3000$ F pour acheter des cahiers à $500$ F et des stylos à $250$ F. Elle veut au moins $2$ cahiers et au moins $3$ stylos. On note $x$ le nombre de cahiers et $y$ le nombre de stylos.
+\begin{enumerate}
+\item Traduire les contraintes par un système de trois inéquations.
+\item Résoudre graphiquement ce système.
+\item Donner tous les achats possibles.
+\item Quel est le plus grand nombre d'articles qu'elle peut acheter ? Quelle est alors la dépense ?
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $\begin{cases}x\geq2\\y\geq3\\500x+250y\leq3000\end{cases}\Leftrightarrow\begin{cases}x\geq2\\y\geq3\\2x+y\leq12\end{cases}$ \qquad avec $x$ et $y$ entiers naturels.
+\item
+\begin{minipage}[t]{0.42\linewidth}
+On trace $x=2$, $y=3$ et la droite d'équation $2x+y=12$, qui passe par $(6\,;\,0)$ et $(2\,;\,8)$.
+
+Les points qui conviennent sont ceux du triangle non hachuré, côtés compris. Les achats possibles correspondent aux points à \textbf{coordonnées entières}, marqués sur la figure.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}
+\vspace{-8pt}
+\centering
+\begin{tikzpicture}[scale=0.58]
+\begin{scope}
+\clip (0,0) rectangle (8,10);
+\hach{(-5,-5)--(2,-5)--(2,20)--(-5,20)}{vert}
+\hach{(-5,-5)--(20,-5)--(20,3)--(-5,3)}{gray}
+\hach{(0.5,11)--(6.5,-1)--(20,-1)--(20,11)}{orangef}
+\end{scope}
+\repere{0}{8}{0}{10}
+\begin{scope}\clip (0,0) rectangle (8,10);
+\draw[thick,vert] (2,0)--(2,10);
+\draw[thick,gray!70!black] (0,3)--(8,3);
+\draw[thick,orangef] (0.5,11)--(6.5,-1);
+\end{scope}
+\node[vert,fill=white,inner sep=1pt] at (2.05,9.5) {\small$x=2$};
+\node[gray!50!black,fill=white,inner sep=1pt] at (7.1,3) {\small$y=3$};
+\node[orangef,fill=white,inner sep=1pt] at (5.3,6) {\small$2x+y=12$};
+\foreach \y in {3,...,8} \fill (2,\y) circle (3.2pt);
+\foreach \y in {3,...,6} \fill (3,\y) circle (3.2pt);
+\foreach \y in {3,4} \fill (4,\y) circle (3.2pt);
+\end{tikzpicture}
+\end{minipage}
+\item On lit les points marqués, colonne par colonne :
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|}\hline
+\textbf{Nombre de cahiers} & $2$ & $3$ & $4$\\\hline
+\textbf{Nombre de stylos} & de $3$ à $8$ & de $3$ à $6$ & $3$ ou $4$\\\hline
+\end{tabular}
+\end{center}
+Il y a $6+4+2=12$ achats possibles.
+\item Le total $x+y$ est le plus grand pour $x=2$ et $y=8$ : $10$ articles. La dépense est $2\times500+8\times250=3000$ F.
+\end{enumerate}
+\end{corrige}
+
+\end{document}
