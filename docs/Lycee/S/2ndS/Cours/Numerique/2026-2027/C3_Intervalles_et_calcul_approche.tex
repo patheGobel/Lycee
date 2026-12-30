@@ -1,0 +1,607 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C3 : Intervalles et calcul approché}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. Diatta}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+%==================== DOCUMENT ====================
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités numériques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 5 h}\\[6pt]
+{\LARGE\bfseries\color{vert} C3 : INTERVALLES ET CALCUL APPROCHÉ}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. Diatta \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt]
+\item déterminer, pour un intervalle : le centre, le rayon, l'inéquation associée, le système associé ;
+\item déterminer l'encadrement d'une somme, d'une différence, d'un produit ;
+\item déterminer, pour un réel : une valeur approchée, un arrondi, la partie entière, une approximation décimale.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|c|}\hline
+\textbf{Semaine} & \textbf{Contenu} & \textbf{Durée}\\\hline
+Semaine 2 (2 h) & I. Intervalles de $\R$ & 2 h\\\hline
+Semaine 3 (3 h) & II. Encadrements et opérations & 1 h 30\\
+ & III. Calcul approché & 1 h 30\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{7cm}
+\section{Intervalles de $\R$ \duree{2 h}}
+
+\begin{activite}
+Dans un poste de santé, la température $x$ d'un réfrigérateur (en °C) doit rester comprise entre $2$ et $8$, bornes comprises.
+\begin{enumerate}
+\item Traduire cette condition par deux inégalités, puis représenter sur une droite graduée les températures autorisées.
+\item Quelle température est située exactement au milieu ? De combien peut-on s'en écarter au maximum ?
+\item Traduire la condition par une seule inéquation avec une valeur absolue.
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item On doit avoir à la fois $x\geq2$ et $x\leq8$.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (-0.6,0)--(10,0);
+\foreach \x in {0,...,9} \draw (\x,0.07)--(\x,-0.07) node[below=2pt]{\small$\x$};
+\draw[line width=2pt,vert] (2,0)--(8,0);
+\node[vert] at (2,0) {\Large$\boldsymbol[$}; \node[vert] at (8,0) {\Large$\boldsymbol]$};
+\fill[orangef] (5,0) circle (2.4pt);
+\draw[<->,orangef] (2,0.4)--(5,0.4) node[midway,above]{\small$3$};
+\draw[<->,orangef] (5,0.4)--(8,0.4) node[midway,above]{\small$3$};
+\end{tikzpicture}
+\end{center}
+\item Le milieu est $\dfrac{2+8}2=5$ °C. On peut s'en écarter de $3$ °C au maximum.
+\item La distance de $x$ à $5$ est au plus égale à $3$ : $\abs{x-5}\leq3$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Définition et notations}
+\begin{definition}
+Une partie $I$ de $\R$ est un \textbf{intervalle} si, dès qu'elle contient deux réels, elle contient tous les réels compris entre eux :
+\[\text{si }u\in I,\ v\in I\text{ et }u\leq t\leq v,\text{ alors }t\in I.\]
+\end{definition}
+
+\begin{exemple}
+$[2\,;\,6]$ est un intervalle. L'ensemble $\{2\,;\,3\,;\,5\,;\,6\}$ n'en est pas un : il contient $3$ et $5$, mais pas $4$.
+\end{exemple}
+
+Soit $a$ et $b$ deux réels tels que $a<b$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c||c|c|}\hline
+\multicolumn{2}{|c||}{\textbf{Intervalles bornés}}&\multicolumn{2}{c|}{\textbf{Intervalles non bornés}}\\\hline
+$[a\,;\,b]$ (fermé) & $a\leq x\leq b$ & $[a\,;\,+\infty[$ & $x\geq a$\\\hline
+$]a\,;\,b[$ (ouvert) & $a<x<b$ & $]a\,;\,+\infty[$ & $x>a$\\\hline
+$[a\,;\,b[$ & $a\leq x<b$ & $]{-}\infty\,;\,b]$ & $x\leq b$\\\hline
+$]a\,;\,b]$ & $a<x\leq b$ & $]{-}\infty\,;\,b[$ & $x<b$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{remarque}
+$\R=\;]{-}\infty\,;\,+\infty[$ et $\varnothing$ sont aussi des intervalles. Du côté de $-\infty$ et de $+\infty$, le crochet est toujours ouvert.
+\end{remarque}
+
+\needspace{5.5cm}
+\subsection{Centre, rayon et amplitude}
+\begin{definition}
+Soit $I$ un intervalle borné, de bornes $a$ et $b$ avec $a<b$.
+\[\text{centre : }c=\frac{a+b}2\qquad\qquad\text{rayon : }r=\frac{b-a}2\qquad\qquad\text{amplitude (ou longueur) : }b-a=2r\]
+\end{definition}
+
+\begin{propriete}
+Si $I$ a pour centre $c$ et pour rayon $r$, alors ses bornes sont $a=c-r$ et $b=c+r$.
+\end{propriete}
+
+\textbf{Démonstration.} On a $\begin{cases}a+b=2c\\b-a=2r\end{cases}$ \quad En ajoutant : $2b=2c+2r$, donc $b=c+r$. En retranchant : $2a=2c-2r$, donc $a=c-r$.
+
+\needspace{5.5cm}
+\subsection{Inéquation associée et système associé}
+\begin{propriete}
+Soit $I$ un intervalle de bornes $a$ et $b$, de centre $c$ et de rayon $r$.
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|}\hline
+\textbf{Intervalle} & \textbf{Système associé} & \textbf{Inéquation associée}\\\hline
+$x\in[a\,;\,b]$ & $\begin{cases}x\geq a\\x\leq b\end{cases}$ & $\abs{x-c}\leq r$\\\hline
+$x\in\;]a\,;\,b[$ & $\begin{cases}x>a\\x<b\end{cases}$ & $\abs{x-c}<r$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\textbf{Démonstration} (intervalle fermé).
+\[\begin{aligned}
+x\in[a\,;\,b]&\Leftrightarrow a\leq x\leq b\\
+&\Leftrightarrow c-r\leq x\leq c+r\\
+&\Leftrightarrow-r\leq x-c\leq r\\
+&\Leftrightarrow\abs{x-c}\leq r
+\end{aligned}\]
+
+\begin{remarque}
+Un intervalle semi-ouvert, comme $[a\,;\,b[$, a un centre, un rayon et un système associé, mais il ne se traduit pas par une seule inéquation de ce type.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Pour chacun des intervalles $I=[2\,;\,4]$ et $J=\;]{-}5\,;\,2[$, déterminer le centre, le rayon, l'amplitude, le système associé et l'inéquation associée.
+\item $K$ est l'intervalle fermé de centre $1$ et de rayon $4$. Déterminer $K$ et son inéquation associée.
+\item Quel intervalle est associé à l'inéquation $\abs{x+2}<3$ ?
+\item Résoudre le système $\begin{cases}2x-1\geq3\\3-x\geq-4\end{cases}$ et donner l'inéquation associée à l'ensemble des solutions.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+& \textbf{Centre} & \textbf{Rayon} & \textbf{Amplitude} & \textbf{Système} & \textbf{Inéquation}\\\hline
+$I=[2\,;\,4]$ & $\dfrac{2+4}2=3$ & $\dfrac{4-2}2=1$ & $2$ & $\begin{cases}x\geq2\\x\leq4\end{cases}$ & $\abs{x-3}\leq1$\\\hline
+$J=\;]{-}5\,;\,2[$ & $\dfrac{-5+2}2=-\dfrac32$ & $\dfrac{2-(-5)}2=\dfrac72$ & $7$ & $\begin{cases}x>-5\\x<2\end{cases}$ & $\abs{x+\dfrac32}<\dfrac72$\\\hline
+\end{tabular}
+\end{center}
+\item $a=1-4=-3$ et $b=1+4=5$, donc $K=[-3\,;\,5]$. Inéquation associée : $\abs{x-1}\leq4$.
+\item $\abs{x+2}=\abs{x-(-2)}$ : le centre est $-2$ et le rayon est $3$. Les bornes sont $-2-3=-5$ et $-2+3=1$. L'inégalité est stricte, donc l'intervalle est $]{-}5\,;\,1[$.
+\item
+$\begin{aligned}[t]
+\begin{cases}2x-1\geq3\\3-x\geq-4\end{cases}&\Leftrightarrow\begin{cases}2x\geq4\\-x\geq-7\end{cases}\\
+&\Leftrightarrow\begin{cases}x\geq2\\x\leq7\end{cases}
+\end{aligned}$
+
+Donc $S=[2\,;\,7]$, de centre $\dfrac92$ et de rayon $\dfrac52$. Inéquation associée : $\abs{x-\dfrac92}\leq\dfrac52$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Intersection et réunion}
+\begin{definition}
+Soit $A$ et $B$ deux parties de $\R$.
+\begin{itemize}
+\item L'\textbf{intersection} $A\cap B$ (« $A$ inter $B$ ») est l'ensemble des réels qui appartiennent à $A$ \textbf{et} à $B$.
+\item La \textbf{réunion} $A\cup B$ (« $A$ union $B$ ») est l'ensemble des réels qui appartiennent à $A$ \textbf{ou} à $B$ (ou aux deux).
+\end{itemize}
+\end{definition}
+
+\begin{application}
+Déterminer $A\cap B$ et $A\cup B$ dans chaque cas.
+\begin{enumerate}
+\item $A=[-3\,;\,4]$ et $B=\;]1\,;\,6]$.
+\item $A=\;]{-}\infty\,;\,-1]\cup[2\,;\,7]$ et $B=\;]{-}2\,;\,0]\;\cup\;]3\,;\,5[\;\cup\;[7\,;\,+\infty[$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $A\cap B=\;]1\,;\,4]$ \quad et \quad $A\cup B=[-3\,;\,6]$.
+\item On représente $A$ et $B$ l'un au-dessous de l'autre.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\draw[->] (-4,0)--(9.4,0);
+\foreach \x in {-3,...,8} \draw (\x,0.07)--(\x,-0.07) node[above=5pt]{\small$\x$};
+\foreach \x in {-2,-1,0,2,3,5,7} \draw[gray!50,densely dotted] (\x,-0.1)--(\x,-1.7);
+\begin{scope}[line width=1.6pt,vert]
+\draw (-4,-0.7)--(-1,-0.7); \draw (2,-0.7)--(7,-0.7);
+\node at (-1,-0.7) {$\boldsymbol]$}; \node at (2,-0.7) {$\boldsymbol[$}; \node at (7,-0.7) {$\boldsymbol]$};
+\node[left] at (-4.1,-0.7) {$A$};
+\end{scope}
+\begin{scope}[line width=1.6pt,orangef]
+\draw (-2,-1.4)--(0,-1.4); \draw (3,-1.4)--(5,-1.4); \draw (7,-1.4)--(9.2,-1.4);
+\node at (-2,-1.4) {$\boldsymbol]$}; \node at (0,-1.4) {$\boldsymbol]$};
+\node at (3,-1.4) {$\boldsymbol]$}; \node at (5,-1.4) {$\boldsymbol[$}; \node at (7,-1.4) {$\boldsymbol[$};
+\node[left] at (-4.1,-1.4) {$B$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+$A\cap B=\;]{-}2\,;\,-1]\;\cup\;]3\,;\,5[\;\cup\;\{7\}$ \quad et \quad $A\cup B=\;]{-}\infty\,;\,0]\cup[2\,;\,+\infty[$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Encadrements et opérations \duree{1 h 30}}
+
+\begin{activite}
+Un champ rectangulaire a une longueur $L$ et une largeur $l$, en mètres, telles que $12\leq L\leq13$ et $7\leq l\leq8$.
+\begin{enumerate}
+\item Encadrer $L+l$, puis l'aire $L\times l$.
+\item Moussa affirme : « $L-l$ est compris entre $12-7$ et $13-8$, donc $L-l=5$. » Le vérifier avec $L=13$ et $l=7$. Que peut-on en conclure ?
+\item Encadrer $-l$, puis $L-l$.
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $12+7\leq L+l\leq13+8$, soit $19\leq L+l\leq21$ (en m).\\
+Les nombres sont positifs, donc $12\times7\leq L\times l\leq13\times8$, soit $84\leq L\times l\leq104$ (en m$^2$).
+\item Avec $L=13$ et $l=7$, on trouve $L-l=6\neq5$. Moussa a tort : \textbf{on ne soustrait pas des encadrements membre à membre}.
+\item
+$\begin{aligned}[t]
+7\leq l\leq8&\Leftrightarrow-8\leq-l\leq-7
+\end{aligned}$ \quad donc \quad $12-8\leq L+(-l)\leq13-7$, \quad soit $4\leq L-l\leq6$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Encadrement d'un réel}
+\begin{definition}
+Encadrer un réel $x$, c'est trouver deux réels $a$ et $b$ tels que $a\leq x\leq b$. Le nombre $b-a$ est l'\textbf{amplitude} de l'encadrement ; on dit que $x$ est encadré à $b-a$ près.
+\end{definition}
+\begin{exemple}
+$1{,}732\leq\sqrt3\leq1{,}733$ est un encadrement de $\sqrt3$ d'amplitude $10^{-3}$.
+\end{exemple}
+
+\needspace{5.5cm}
+\subsection{Somme et différence}
+\begin{propriete}
+Si $a\leq x\leq b$ et $c\leq y\leq d$, alors :
+\[a+c\leq x+y\leq b+d\qquad\text{et}\qquad a-d\leq x-y\leq b-c.\]
+\end{propriete}
+
+\begin{methode}[ : encadrer une différence]
+\begin{enumerate}
+\item Encadrer $-y$ : \quad $c\leq y\leq d\Leftrightarrow-d\leq-y\leq-c$.
+\item Encadrer la somme $x+(-y)$.
+\end{enumerate}
+\end{methode}
+
+\begin{remarque}
+Les amplitudes s'ajoutent, pour la somme comme pour la différence : l'encadrement obtenu est toujours moins précis.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item On donne $2\leq x\leq4$ et $-1\leq y\leq2$. Encadrer $x+y$ et $x-y$, puis donner l'amplitude de chaque encadrement.
+\item On donne $2{,}23<\sqrt5<2{,}24$ et $1{,}41<\sqrt2<1{,}42$. Encadrer $\sqrt5+\sqrt2$ et $2\sqrt5-3\sqrt2$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\[\begin{aligned}[t]
+&2+(-1)\leq x+y\leq4+2\\
+\Leftrightarrow\;&1\leq x+y\leq6
+\end{aligned}
+\qquad\text{et}\qquad
+\begin{aligned}[t]
+&-2\leq-y\leq1\\
+\text{donc}\;\;&2-2\leq x-y\leq4+1\\
+\Leftrightarrow\;&0\leq x-y\leq5
+\end{aligned}\]
+Chaque encadrement a pour amplitude $5$, c'est-à-dire $2+3$.
+\item $2{,}23+1{,}41<\sqrt5+\sqrt2<2{,}24+1{,}42$, donc $3{,}64<\sqrt5+\sqrt2<3{,}66$.
+
+Pour la différence : $4{,}46<2\sqrt5<4{,}48$ \quad et \quad $-3\times1{,}42<-3\sqrt2<-3\times1{,}41$, soit $-4{,}26<-3\sqrt2<-4{,}23$.
+\[\begin{aligned}
+&4{,}46-4{,}26<2\sqrt5-3\sqrt2<4{,}48-4{,}23\\
+\Leftrightarrow\;&0{,}20<2\sqrt5-3\sqrt2<0{,}25
+\end{aligned}\]
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Produit}
+\begin{propriete}[ : cas des réels positifs]
+Si $0\leq a\leq x\leq b$ et $0\leq c\leq y\leq d$, alors $ac\leq xy\leq bd$.
+\end{propriete}
+
+\textbf{Démonstration.} Comme $x\geq0$ et $c\leq y\leq d$ : $xc\leq xy\leq xd$. Comme $c\geq0$ et $a\leq x$ : $ac\leq xc$. Comme $d\geq0$ et $x\leq b$ : $xd\leq bd$. Donc $ac\leq xy\leq bd$.
+
+\begin{methode}[ : se ramener à des réels positifs]
+\begin{itemize}
+\item \textbf{$x$ et $y$ négatifs} : on encadre $-x$ et $-y$, puis $(-x)(-y)=xy$.
+\item \textbf{Un seul est négatif}, par exemple $x$ : on encadre $-x$, puis $(-x)y=-xy$, et enfin $xy$.
+\item \textbf{Les bornes de $x$ sont de signes contraires} : on sépare les cas $x\leq0$ et $x\geq0$, puis on réunit les résultats.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+Encadrer $xy$ dans chaque cas.
+\begin{multicols}{2}
+\begin{enumerate}
+\item $2\leq x\leq3$ et $7\leq y\leq8$
+\item $-5\leq x\leq-3$ et $-8\leq y\leq-5$
+\item $-10\leq x\leq-7$ et $1\leq y\leq2$
+\item $-2\leq x\leq5$ et $2\leq y\leq7$
+\end{enumerate}
+\end{multicols}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item Les réels sont positifs : $2\times7\leq xy\leq3\times8$, donc $14\leq xy\leq24$.
+\item $3\leq-x\leq5$ et $5\leq-y\leq8$, donc $15\leq(-x)(-y)\leq40$, soit $15\leq xy\leq40$.
+\item $7\leq-x\leq10$ et $1\leq y\leq2$, donc :
+$\begin{aligned}[t]
+&7\leq-xy\leq20\\
+\Leftrightarrow\;&-20\leq xy\leq-7
+\end{aligned}$
+\item On sépare deux cas.
+\begin{itemize}
+\item Si $-2\leq x\leq0$ : $0\leq-x\leq2$ et $2\leq y\leq7$, donc $0\leq-xy\leq14$, soit $-14\leq xy\leq0$.
+\item Si $0\leq x\leq5$ : $2\leq y\leq7$, donc $0\leq xy\leq35$.
+\end{itemize}
+Dans tous les cas : $-14\leq xy\leq35$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Complément : carré et quotient}
+\begin{propriete}[s]
+\begin{itemize}
+\item Si $0\leq a\leq x\leq b$, alors $a^2\leq x^2\leq b^2$. \quad Si $a\leq x\leq b\leq0$, alors $b^2\leq x^2\leq a^2$.
+\item Si $a\leq0\leq b$ et $a\leq x\leq b$, alors $0\leq x^2\leq M$, où $M$ est le plus grand des nombres $a^2$ et $b^2$.
+\item Si $c\leq y\leq d$, avec $c$ et $d$ non nuls \textbf{de même signe}, alors $\dfrac1d\leq\dfrac1y\leq\dfrac1c$.
+\end{itemize}
+Pour encadrer $\dfrac xy$, on écrit $\dfrac xy=x\times\dfrac1y$.
+\end{propriete}
+
+\begin{remarque}
+Si les bornes de $y$ sont de signes contraires, $y$ peut être aussi proche de $0$ que l'on veut : on ne peut pas encadrer $\dfrac1y$.
+\end{remarque}
+
+\begin{application}
+\begin{enumerate}
+\item Encadrer $x^2$ : \quad a)~$1\leq x\leq2$ ; \quad b)~$-7\leq x\leq-3$ ; \quad c)~$-2\leq x\leq3$.
+\item Encadrer $\dfrac xy$ : \quad a)~$1\leq x\leq2$ et $3\leq y\leq7$ ; \quad b)~$-5\leq x\leq-3$ et $-3\leq y\leq-1$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item $1\leq x^2\leq4$.
+\item $(-3)^2\leq x^2\leq(-7)^2$, soit $9\leq x^2\leq49$.
+\item Les bornes sont de signes contraires, $(-2)^2=4$ et $3^2=9$, donc $0\leq x^2\leq9$.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item $\dfrac17\leq\dfrac1y\leq\dfrac13$ et $1\leq x\leq2$, donc $\dfrac17\leq\dfrac xy\leq\dfrac23$.
+\item $3\leq-x\leq5$ et $1\leq-y\leq3$, donc $\dfrac13\leq\dfrac1{-y}\leq1$. Comme $\dfrac{-x}{-y}=\dfrac xy$, on obtient :
+\[\begin{aligned}
+&3\times\frac13\leq\frac xy\leq5\times1\\
+\Leftrightarrow\;&1\leq\frac xy\leq5
+\end{aligned}\]
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Calcul approché \duree{1 h 30}}
+
+\begin{activite}
+\begin{enumerate}
+\item Entre quels entiers consécutifs se trouve $\sqrt3$ ?
+\item Calculer $1{,}73^2$ et $1{,}74^2$. En déduire un encadrement de $\sqrt3$ d'amplitude $0{,}01$.
+\item Calculer $1{,}735^2$. Lequel des nombres $1{,}73$ et $1{,}74$ est le plus proche de $\sqrt3$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $1^2<3<2^2$, donc $1<\sqrt3<2$.
+\item $1{,}73^2=2{,}9929$ et $1{,}74^2=3{,}0276$. Donc $1{,}73^2<3<1{,}74^2$, soit $1{,}73<\sqrt3<1{,}74$.
+\item $1{,}735^2=3{,}010225>3$, donc $\sqrt3<1{,}735$. Or $1{,}735$ est le milieu de $1{,}73$ et $1{,}74$ : le plus proche de $\sqrt3$ est donc $1{,}73$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Valeur approchée}
+\begin{definition}[s]
+Soit $x$ et $\alpha$ deux réels et $\varepsilon$ un réel strictement positif.
+\begin{itemize}
+\item $\alpha$ est une \textbf{valeur approchée} (ou une approximation) de $x$ à $\varepsilon$ près si $\abs{x-\alpha}\leq\varepsilon$, c'est-à-dire si $\alpha-\varepsilon\leq x\leq\alpha+\varepsilon$. Le nombre $\varepsilon$ s'appelle l'\textbf{incertitude}.
+\item Si $\alpha\leq x\leq\alpha+\varepsilon$, l'approximation est \textbf{par défaut}.
+\item Si $\alpha-\varepsilon\leq x\leq\alpha$, l'approximation est \textbf{par excès}.
+\end{itemize}
+\end{definition}
+
+\begin{exemple}
+$3{,}14\leq\pi\leq3{,}15$ : $3{,}14$ est une valeur approchée de $\pi$ à $0{,}01$ près par défaut, et $3{,}15$ une valeur approchée de $\pi$ à $0{,}01$ près par excès.
+\end{exemple}
+
+\begin{propriete}[s]
+\begin{itemize}
+\item Si $a\leq x\leq b$, le \textbf{centre} $\dfrac{a+b}2$ est une valeur approchée de $x$ avec pour incertitude le \textbf{rayon} $\dfrac{b-a}2$.
+\item Si $\alpha$ est une valeur approchée de $x$ à $\varepsilon$ près et $\beta$ une valeur approchée de $y$ à $\varepsilon'$ près, alors $\alpha+\beta$ est une valeur approchée de $x+y$, et $\alpha-\beta$ une valeur approchée de $x-y$, à $\varepsilon+\varepsilon'$ près.
+\end{itemize}
+\end{propriete}
+
+\textbf{Démonstration} (somme). D'après l'inégalité triangulaire :
+\[\begin{aligned}
+\abs{(x+y)-(\alpha+\beta)}&=\abs{(x-\alpha)+(y-\beta)}\\
+&\leq\abs{x-\alpha}+\abs{y-\beta}\\
+&\leq\varepsilon+\varepsilon'
+\end{aligned}\]
+
+\begin{application}
+On donne $1{,}32\leq x\leq1{,}33$ et $-2{,}2\leq y\leq-2{,}1$.
+\begin{enumerate}
+\item Donner une valeur approchée de $x$, puis de $y$, en précisant l'incertitude.
+\item En déduire une valeur approchée de $x+y$ et de $x-y$, en précisant l'incertitude.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item Pour $x$ : $\alpha=\dfrac{1{,}32+1{,}33}2=1{,}325$ et $\varepsilon=\dfrac{1{,}33-1{,}32}2=0{,}005$.\\[4pt]
+Pour $y$ : $\beta=\dfrac{-2{,}2-2{,}1}2=-2{,}15$ et $\varepsilon'=\dfrac{-2{,}1+2{,}2}2=0{,}05$.
+\item L'incertitude est $\varepsilon+\varepsilon'=0{,}055$ dans les deux cas.\\
+$\alpha+\beta=1{,}325-2{,}15=-0{,}825$ : valeur approchée de $x+y$ à $0{,}055$ près.\\
+$\alpha-\beta=1{,}325+2{,}15=3{,}475$ : valeur approchée de $x-y$ à $0{,}055$ près.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Partie entière}
+\begin{definition}
+La \textbf{partie entière} d'un réel $x$, notée $E(x)$, est le plus grand entier relatif inférieur ou égal à $x$. C'est l'unique entier relatif tel que :
+\[E(x)\leq x<E(x)+1.\]
+\end{definition}
+
+\begin{exemple}
+$E(3{,}4)=3$ ; \quad $E(2)=2$ ; \quad $E(-3{,}4)=-4$, car $-4\leq-3{,}4<-3$.
+\end{exemple}
+
+\begin{remarque}
+Pour un nombre négatif non entier, la partie entière n'est pas « le nombre écrit avant la virgule ».
+\end{remarque}
+
+\begin{propriete}[s]
+Pour tout réel $x$ et tout $n\in\Z$ : \quad $x-1<E(x)\leq x$ \quad et \quad $E(x+n)=E(x)+n$.
+\end{propriete}
+
+\begin{application}
+\begin{enumerate}
+\item Donner la partie entière de : \quad $5{,}8$ ; \quad $-2{,}3$ ; \quad $-4$ ; \quad $\sqrt{30}$ ; \quad $-\pi$.
+\item Résoudre dans $\R$ : \quad a)~$E(x)=2$ ; \quad b)~$E(x-2)=3$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $E(5{,}8)=5$ ; \quad $E(-2{,}3)=-3$ ; \quad $E(-4)=-4$.\\
+$5^2<30<6^2$, donc $5<\sqrt{30}<6$ et $E(\sqrt{30})=5$.\\
+$3<\pi<4$, donc $-4<-\pi<-3$ et $E(-\pi)=-4$.
+\item
+\begin{enumerate}
+\item $E(x)=2\Leftrightarrow2\leq x<3$ : $S=[2\,;\,3[$.
+\item
+$\begin{aligned}[t]
+E(x-2)=3&\Leftrightarrow3\leq x-2<4\\
+&\Leftrightarrow5\leq x<6
+\end{aligned}$ \qquad $S=[5\,;\,6[$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Approximation décimale et arrondi}
+\begin{definition}[ : approximations décimales d'ordre $n$]
+Soit $x$ un réel, $n\in\N$ et $p=E(10^n\times x)$. On a l'encadrement :
+\[\frac p{10^n}\leq x<\frac{p+1}{10^n}.\]
+\begin{itemize}
+\item $\dfrac p{10^n}$ est l'\textbf{approximation décimale d'ordre $n$ par défaut} de $x$.
+\item $\dfrac{p+1}{10^n}$ est l'\textbf{approximation décimale d'ordre $n$ par excès} de $x$.
+\end{itemize}
+\end{definition}
+
+\begin{definition}[ : arrondi]
+L'\textbf{arrondi d'ordre $n$} de $x$ est celle de ces deux approximations qui est \textbf{la plus proche} de $x$. Si $x$ est exactement au milieu, on choisit par convention l'approximation par excès.
+\end{definition}
+
+\begin{methode}[ : arrondir un nombre positif]
+On regarde le chiffre qui suit la $n$\textsuperscript{e} décimale : s'il est $0$, $1$, $2$, $3$ ou $4$, on prend la valeur par défaut ; s'il est $5$, $6$, $7$, $8$ ou $9$, on prend la valeur par excès.
+\end{methode}
+
+\begin{exemple}
+$\sqrt3=1{,}7320\ldots$ et $n=2$ : $100\sqrt3=173{,}20\ldots$, donc $p=173$. Les approximations d'ordre $2$ sont $1{,}73$ par défaut et $1{,}74$ par excès. L'arrondi d'ordre $2$ est $1{,}73$.
+\end{exemple}
+
+\begin{application}
+À l'aide d'une calculatrice, compléter le tableau.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|*{4}{>{\centering\arraybackslash}p{2.4cm}|}}\hline
+\textbf{Réel $x$} & \textbf{Ordre $n$} & \textbf{Partie entière} & \textbf{Par défaut} & \textbf{Par excès} & \textbf{Arrondi}\\\hline
+$\sqrt7$ & $2$ &&&&\\\hline
+$\frac{22}7$ & $2$ &&&&\\\hline
+$\frac{22}7$ & $3$ &&&&\\\hline
+$-\sqrt2$ & $1$ &&&&\\\hline
+\end{tabular}
+\end{center}
+\end{application}
+
+\begin{corrige}
+$\sqrt7=2{,}6457\ldots$ ; \quad $\dfrac{22}7=3{,}14285\ldots$ ; \quad $-\sqrt2=-1{,}4142\ldots$
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|*{4}{>{\centering\arraybackslash}p{2.4cm}|}}\hline
+\textbf{Réel $x$} & \textbf{Ordre $n$} & \textbf{Partie entière} & \textbf{Par défaut} & \textbf{Par excès} & \textbf{Arrondi}\\\hline
+$\sqrt7$ & $2$ & $2$ & $2{,}64$ & $2{,}65$ & $2{,}65$\\\hline
+$\frac{22}7$ & $2$ & $3$ & $3{,}14$ & $3{,}15$ & $3{,}14$\\\hline
+$\frac{22}7$ & $3$ & $3$ & $3{,}142$ & $3{,}143$ & $3{,}143$\\\hline
+$-\sqrt2$ & $1$ & $-2$ & $-1{,}5$ & $-1{,}4$ & $-1{,}4$\\\hline
+\end{tabular}
+\end{center}
+Pour $-\sqrt2$ : $-1{,}5\leq-\sqrt2<-1{,}4$, donc la valeur par défaut est $-1{,}5$, et $-1{,}4$ est la plus proche.
+\end{corrige}
+
+\end{document}
