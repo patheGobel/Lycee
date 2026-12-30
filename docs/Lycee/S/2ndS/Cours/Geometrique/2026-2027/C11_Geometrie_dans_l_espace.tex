@@ -1,0 +1,822 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C11 : Géométrie dans l'espace}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,breakable=false,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,breakable=false,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,breakable=false,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,breakable=false,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\newcommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\newcommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+% ---------- Figures de l'espace ----------
+% perspective cavalière : fuyantes à 30 degrés, coefficient 0,5
+\tikzset{cav/.style={x={(1cm,0cm)},y={(0.433cm,0.25cm)},z={(0cm,1cm)},line join=round},
+  cache/.style={dashed,gray!80!black},plein/.style={fill=orangef!25,fill opacity=0.6,draw=orangef,thick}}
+% \cube{arête} : cube ABCDEFGH
+\newcommand{\cube}[1]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#1,0);\coordinate (D) at (0,#1,0);
+  \coordinate (E) at (0,0,#1);\coordinate (F) at (#1,0,#1);\coordinate (G) at (#1,#1,#1);\coordinate (H) at (0,#1,#1);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+  \foreach \n/\d in {A/below left,B/below right,C/right,D/above left,E/left,F/below left,G/above right,H/above left} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités géométriques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 10 h}\\[6pt]
+{\Large\bfseries\color{vert} C11 : GÉOMÉTRIE DANS L'ESPACE}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=-1pt,topsep=1pt]
+\item restituer les règles de la perspective cavalière ;
+\item représenter en perspective cavalière des solides de l'espace (cube, pyramide, prisme, cylindre, cône) ;
+\item restituer les propriétés de base de la géométrie dans l'espace ;
+\item extraire une figure plane d'une figure de l'espace (faire une coupe) pour utiliser un raisonnement de géométrie plane dans l'espace ;
+\item démontrer que deux droites sont parallèles ;
+\item démontrer qu'un plan et une droite sont parallèles ;
+\item démontrer que deux plans sont parallèles ;
+\item démontrer que deux droites sont orthogonales ;
+\item démontrer qu'un plan et une droite sont perpendiculaires ;
+\item démontrer que deux plans sont perpendiculaires ;
+\item démontrer que deux droites sont non coplanaires ;
+\item déterminer l'intersection de certains solides usuels avec un plan.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|l|c|c|}\hline
+\textbf{Semaine} & \textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+Semaine 1 (4 h) & I. Représenter des solides & 1 et 2 & 2 h\\
+ & II. Propriétés de base et positions relatives & 3 et 11 & 2 h\\\hline
+Semaine 2 (5 h) & III. Extraire une figure plane & 4 & 1 h\\
+ & IV. Parallélisme & 5, 6 et 7 & 2 h\\
+ & V. Orthogonalité & 8, 9 et 10 & 2 h\\\hline
+Semaine 3 (1 h) & VI. Sections de solides par un plan & 12 & 1 h\\\hline
+\end{tabular}
+\end{center}
+
+Dans tout le chapitre, sauf indication contraire, $ABCDEFGH$ désigne un cube représenté comme dans l'activité 1.
+
+%=====================================================
+\par\Needspace{12cm}
+\section{Représenter des solides \duree{2 h}}
+\subsection{Règles de la perspective cavalière}
+
+\begin{activite}
+Voici un cube $ABCDEFGH$ d'arête $3$ cm, dessiné en perspective cavalière.
+
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\item Quelles faces sont représentées par des carrés ? Avec quelle longueur de côté ?
+\item Mesurer $[BC]$ sur le dessin et comparer à la longueur réelle.
+\item Dans la réalité, $\widehat{ABC}$ est un angle droit. L'est-il sur le dessin ?
+\item Les arêtes parallèles dans la réalité sont-elles parallèles sur le dessin ? Pourquoi trois arêtes sont-elles en pointillés ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[cav]
+\cube{3}
+\begin{scope}[shift={(B)},x={(1cm,0cm)},y={(0cm,1cm)}]\draw[orangef,thick] (0,0)--(1.5,0);\draw[orangef] (0.85,0) arc (0:30:0.85);\node[orangef,font=\scriptsize] at (15:1.2) {$30^\circ$};\end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item La face avant $ABFE$ et la face arrière $DCGH$, avec leur longueur réelle : $3$ cm.
+\item $[BC]$ mesure $1{,}5$ cm sur le dessin, soit la moitié de la longueur réelle.
+\item Non. Sur le dessin, l'angle $\widehat{ABC}$ mesure $150^\circ$.
+\item Oui, le parallélisme est conservé. Les arêtes $[AD]$, $[DC]$ et $[DH]$ sont \textbf{cachées} par les faces visibles.
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}[s : règles de la perspective cavalière]
+\begin{enumerate}
+\item Toute figure située dans un plan \textbf{de face} (vu de face) est représentée en \textbf{vraie grandeur}, sans déformation.
+\item Les droites perpendiculaires au plan de face, appelées \textbf{fuyantes}, sont représentées par des droites \textbf{parallèles entre elles}, qui font le même angle $\alpha$ avec l'horizontale (angle de fuite).
+\item Les longueurs portées par les fuyantes sont multipliées par un même nombre $k$, avec $0<k<1$ (coefficient de réduction).
+\item Les arêtes visibles sont en \textbf{traits pleins}, les arêtes cachées en \textbf{pointillés}.
+\end{enumerate}
+\end{propriete}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{7.6cm}|p{7.6cm}|}\hline
+\textbf{\textcolor{vert}{La perspective conserve}} & \textbf{\textcolor{orangef}{La perspective ne conserve pas en général}}\\\hline
+le parallélisme, l'alignement, les milieux, les rapports de longueurs sur une même droite ou sur des droites parallèles & les longueurs, les angles (un angle droit peut paraître aigu ou obtus), la nature des figures : un carré peut devenir un parallélogramme\\\hline
+\end{tabular}
+\end{center}
+
+\begin{remarque}
+Deux droites qui se coupent \textbf{sur le dessin} ne se coupent pas forcément \textbf{dans l'espace}. Sur le cube, $(BF)$ et $(DC)$ se croisent sur le dessin, mais elles n'ont aucun point commun.
+\end{remarque}
+
+\par\Needspace{7cm}
+\subsection{Représenter les solides usuels}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}[cav]
+\cube{2.2}\node at (1.4,0,-1) {\small Cube};
+\end{scope}
+\begin{scope}[cav,xshift=4.6cm]
+\coordinate (A) at (0,0,0);\coordinate (B) at (2.6,0,0);\coordinate (C) at (0.7,2,0);
+\coordinate (D) at (0,0,2.4);\coordinate (E) at (2.6,0,2.4);\coordinate (F) at (0.7,2,2.4);
+\draw[cache] (A)--(C)--(B) (C)--(F);\draw[thick] (A)--(B)--(E)--(D)--cycle (D)--(F)--(E);
+\foreach \n/\d in {A/below left,B/below right,C/above right,D/left,E/right,F/above} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};
+\node at (1.3,0,-1) {\small Prisme droit};
+\end{scope}
+\begin{scope}[cav,xshift=9cm]
+\coordinate (A) at (0,0,0);\coordinate (B) at (2.6,0,0);\coordinate (C) at (2.6,2.6,0);\coordinate (D) at (0,2.6,0);\coordinate (O) at (1.3,1.3,0);\coordinate (S) at (1.3,1.3,2.8);
+\draw[cache] (A)--(D)--(C) (S)--(D) (A)--(C) (B)--(D) (S)--(O);\draw[thick] (A)--(B)--(C)--(S)--cycle (S)--(B);
+\foreach \n/\d in {A/below left,B/below right,C/right,D/left,S/above,O/below} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};
+\node at (1.5,0,-1) {\small Pyramide};
+\end{scope}
+\begin{scope}[xshift=14.3cm]
+\draw[thick] (-1,0) arc (180:360:1 and 0.3);\draw[cache] (1,0) arc (0:180:1 and 0.3);\draw[thick] (0,2.5) ellipse (1 and 0.3);
+\draw[thick] (-1,0)--(-1,2.5) (1,0)--(1,2.5);\draw[cache] (0,0)--(0,2.5);\node[pt] at (0,0) {};\node[pt] at (0,2.5) {};
+\node[right,font=\small,inner sep=2pt] at (0,0) {$O$};\node[above,font=\small,inner sep=2pt] at (0,2.5) {$O'$};\node at (0,-1) {\small Cylindre};
+\end{scope}
+\begin{scope}[xshift=17.6cm]
+\draw[thick] (-1.1,0) arc (180:360:1.1 and 0.32);\draw[cache] (1.1,0) arc (0:180:1.1 and 0.32);
+\draw[thick] (-1.09,0.06)--(0,2.8)--(1.09,0.06);\draw[cache] (0,0)--(0,2.8);\node[pt] at (0,0) {};\node[right,font=\small,inner sep=2pt] at (0,0) {$O$};\node[above,font=\small] at (0,2.8) {$S$};\node at (0,-1) {\small Cône};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{methode}[ : construire les solides]
+\begin{itemize}
+\item \textbf{Cube, pavé droit} : tracer la face avant en vraie grandeur, puis les quatre fuyantes parallèles et réduites, puis la face arrière.
+\item \textbf{Prisme droit} : tracer une base, puis des arêtes latérales parallèles et de même longueur, puis l'autre base.
+\item \textbf{Pyramide} : tracer la base (un carré horizontal devient un parallélogramme), placer le pied $O$ de la hauteur, tracer la hauteur $[OS]$ verticale en vraie grandeur, puis joindre $S$ aux sommets. Si la pyramide est \textbf{régulière}, $O$ est le centre de la base.
+\item \textbf{Cylindre et cône} : un cercle horizontal est représenté par une \textbf{ellipse} ; la moitié arrière du cercle de base est en pointillés.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item On veut représenter un pavé droit $ABCDEFGH$ de face avant $ABFE$, avec $AB=6$ cm, $AE=3$ cm et $BC=4$ cm ($\alpha=45^\circ$ et $k=0{,}5$). Quelles longueurs et quel angle faut-il tracer ? Quelles arêtes sont en pointillés ?
+\item $SABCD$ est une pyramide régulière à base carrée, de centre $O$, avec $AB=4$ cm et $SO=5$ cm. $[AB]$ est de face. Décrire la construction ($\alpha=45^\circ$, $k=0{,}5$).
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item La face $ABFE$ est un rectangle de $6$ cm sur $3$ cm. Les fuyantes $[BC]$, $[AD]$, $[EH]$ et $[FG]$ mesurent $4\times0{,}5=2$ cm et font un angle de $45^\circ$ avec l'horizontale. $[AD]$, $[DC]$ et $[DH]$ sont en pointillés.
+\item On trace $[AB]$ horizontal de $4$ cm, puis les fuyantes $[AD]$ et $[BC]$ de $2$ cm à $45^\circ$ : $ABCD$ est représenté par un parallélogramme. On trace ses diagonales : leur point d'intersection est $O$, car les milieux sont conservés. On trace $[OS]$ vertical de $5$ cm et on joint $S$ aux quatre sommets. $[AD]$, $[DC]$ et $[SD]$ sont en pointillés.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Propriétés de base et positions relatives \duree{2 h}}
+\subsection{Propriétés de base}
+
+\begin{propriete}[s de base (admises)]
+\begin{enumerate}
+\item Par deux points distincts passe une seule droite. Par \textbf{trois points non alignés} $A$, $B$, $C$ passe un seul plan, noté $(ABC)$.
+\item Si deux points distincts $A$ et $B$ appartiennent à un plan, alors toute la droite $(AB)$ est contenue dans ce plan.
+\item Si deux plans \textbf{distincts} ont un point commun, alors leur intersection est une \textbf{droite} passant par ce point.
+\item \textbf{Dans chaque plan de l'espace}, tous les théorèmes de géométrie plane s'appliquent (Pythagore, Thalès, droite des milieux\ldots).
+\end{enumerate}
+\end{propriete}
+
+\begin{propriete}[ : comment déterminer un plan]
+Un plan est déterminé par :
+\begin{center}
+trois points non alignés \;\textbullet\; une droite et un point extérieur \;\textbullet\; deux droites sécantes \;\textbullet\; deux droites strictement parallèles.
+\end{center}
+\end{propriete}
+
+\begin{definition}
+Des points (ou des droites) sont \textbf{coplanaires} lorsqu'il existe un plan qui les contient tous.
+\end{definition}
+
+\par\Needspace{6cm}
+\subsection{Positions relatives}
+
+\begin{activite}
+Sur le cube $ABCDEFGH$ :
+
+\begin{minipage}{0.63\linewidth}
+\begin{enumerate}
+\item Citer une droite sécante à $(AB)$, une droite parallèle à $(AB)$ et une droite qui n'est ni sécante ni parallèle à $(AB)$.
+\item Quelle est l'intersection de $(AB)$ et du plan $(BCG)$ ? de $(AB)$ et du plan $(EFG)$ ?
+\item Quelle est l'intersection des plans $(ABC)$ et $(BCG)$ ? des plans $(ABC)$ et $(EFG)$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.33\linewidth}\centering
+\begin{tikzpicture}[cav,scale=0.85]
+\cube{2.8}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item Par exemple : $(BC)$ est sécante à $(AB)$ ; $(HG)$ est parallèle à $(AB)$ ; $(CG)$ n'est ni sécante ni parallèle à $(AB)$.
+\item $(AB)\cap(BCG)=\{B\}$. \; $(AB)$ et $(EFG)$ n'ont aucun point commun.
+\item $(ABC)\cap(BCG)=(BC)$. \; $(ABC)$ et $(EFG)$ n'ont aucun point commun.
+\end{enumerate}
+\end{corrige}
+
+\begin{definition}[s : positions relatives]
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{3.1cm}|p{3.7cm}|p{4.3cm}|p{3.4cm}|}\hline
+\textbf{Deux droites} & \textbf{sécantes} : un seul point commun & \textbf{parallèles} : coplanaires et non sécantes (ou confondues) & \textbf{non coplanaires} : aucun plan ne les contient\\\hline
+\textbf{Une droite et un plan} & \textbf{sécants} : un seul point commun & \textbf{strictement parallèles} : aucun point commun & droite \textbf{contenue} dans le plan (aussi dite parallèle)\\\hline
+\textbf{Deux plans} & \textbf{sécants} : une droite commune & \textbf{strictement parallèles} : aucun point commun & \textbf{confondus} (aussi dits parallèles)\\\hline
+\end{tabular}
+\end{center}
+\end{definition}
+
+\begin{remarque}
+Dans l'espace, deux droites \textbf{sans point commun ne sont pas forcément parallèles} : il faut aussi qu'elles soient coplanaires.
+\end{remarque}
+
+\begin{methode}[s]
+\begin{itemize}
+\item \textbf{Démontrer que deux droites $(d)$ et $(d')$ ne sont pas coplanaires.} Trouver un plan $(P)$ qui contient $(d')$ et qui coupe $(d)$ en un seul point $A$, avec $A\notin(d')$. Alors $(d)$ et $(d')$ ne sont pas coplanaires.
+\item \textbf{Trouver l'intersection de deux plans.} Chercher deux points communs aux deux plans : la droite cherchée passe par ces points.
+\item \textbf{Trouver l'intersection d'une droite et d'un plan.} Chercher, dans le plan, une droite coplanaire avec la première et sécante à elle.
+\end{itemize}
+\end{methode}
+\textbf{Justification de la première méthode.} Si un plan $(Q)$ contenait $(d)$ et $(d')$, il contiendrait $(d')$ et le point $A$ extérieur à $(d')$. Ce serait donc le plan $(P)$, et $(d)$ serait contenue dans $(P)$ : c'est impossible, car $(d)$ coupe $(P)$ en un seul point.
+
+\begin{application}
+Sur le cube $ABCDEFGH$ :
+\begin{enumerate}
+\item Donner la position relative de $(AF)$ et $(BE)$ ; de $(AE)$ et $(CG)$ ; de $(AE)$ et du plan $(BCG)$ ; des plans $(ABC)$ et $(ACG)$.
+\item Démontrer que les droites $(AB)$ et $(CG)$ ne sont pas coplanaires.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $(AF)$ et $(BE)$ sont les diagonales du carré $ABFE$ : elles sont sécantes. \; $(AE)$ et $(CG)$ sont parallèles. \; $(AE)$ et $(BCG)$ sont strictement parallèles. \; $(ABC)$ et $(ACG)$ sont sécants suivant $(AC)$, car $A$ et $C$ appartiennent aux deux plans.
+\item Le plan $(BCG)$ contient $(CG)$. La droite $(AB)$ coupe ce plan en un seul point, $B$, et $B\notin(CG)$. Donc $(AB)$ et $(CG)$ ne sont pas coplanaires.
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+$ABCD$ est un tétraèdre. $I$ est le point de $[AB]$ tel que $AI=\frac23AB$ et $J$ le point de $[AC]$ tel que $AJ=\frac13AC$.
+\begin{enumerate}
+\item Démontrer que $(AD)$ et $(BC)$ ne sont pas coplanaires.
+\item Expliquer pourquoi $(IJ)$ et $(BC)$ sont sécantes. On note $K$ leur point d'intersection. En déduire l'intersection de $(IJ)$ et du plan $(BCD)$.
+\item Déterminer l'intersection des plans $(DIJ)$ et $(BCD)$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.58\linewidth}
+\begin{enumerate}
+\item Le plan $(BCD)$ contient $(BC)$. La droite $(AD)$ le coupe en un seul point, $D$, qui n'est pas sur $(BC)$. Donc $(AD)$ et $(BC)$ ne sont pas coplanaires.
+\item $(IJ)$ et $(BC)$ sont dans le plan $(ABC)$. Comme $\frac{AI}{AB}\neq\frac{AJ}{AC}$, elles ne sont pas parallèles (Thalès), donc elles sont sécantes en $K$.\\
+$K\in(BC)$, donc $K\in(BCD)$ : $(IJ)\cap(BCD)=\{K\}$.
+\item $D$ appartient aux deux plans. $K\in(IJ)$, donc $K\in(DIJ)$, et $K\in(BCD)$. L'intersection est la droite $(DK)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (B) at (0,0);\coordinate (C) at (3.6,-1);\coordinate (D) at (5,0.9);\coordinate (A) at (2.2,3.7);
+\coordinate (I) at ($(A)!0.6667!(B)$);\coordinate (J) at ($(A)!0.3333!(C)$);\coordinate (K) at ($(B)!-0.3333!(C)$);
+\draw[cache] (B)--(D);\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);
+\draw[vert,thick] (K)--(J);\draw[vert,dashed] (K)--(B);\draw[orangef,thick,dashed] (K)--(D);
+\foreach \n/\d in {A/above,B/below,C/below,D/right,I/above left,J/right,K/left} {\node[pt] at (\n) {};\node[\d,font=\small] at (\n) {$\n$};}
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{10cm}
+\section{Extraire une figure plane \duree{1 h}}
+
+\begin{methode}[ : raisonner dans un plan]
+\begin{enumerate}
+\item Repérer un plan qui contient les points ou les droites utiles.
+\item Dessiner \textbf{à part}, en vraie grandeur ou à l'échelle, la figure contenue dans ce plan, avec ses angles droits et ses longueurs réelles.
+\item Appliquer les théorèmes de géométrie plane sur cette figure, et non sur le dessin en perspective.
+\end{enumerate}
+\end{methode}
+
+\begin{activite}
+Le cube $ABCDEFGH$ a pour arête $4$ cm. On admet que $ACGE$ est un rectangle.
+
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\item Extraire la face $ABCD$ et calculer $AC$.
+\item Extraire le rectangle $ACGE$, puis calculer $AG$ et l'angle $\widehat{CAG}$ à $0{,}1^\circ$ près.
+\item Sur la perspective, le quadrilatère $ACGE$ semble-t-il être un rectangle ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.36\linewidth}\centering
+\begin{tikzpicture}[cav,scale=0.85]
+\cube{2.8}\draw[plein] (A)--(C)--(G)--(E)--cycle;\draw[vert,thick] (A)--(G);
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\begin{corrige}
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item $ABC$ est rectangle en $B$ : $AC=\sqrt{16+16}=4\sqrt2$ cm.
+\item $ACG$ est rectangle en $C$ :\\*[4pt]
+$\begin{aligned}[t]
+AG^2&=AC^2+CG^2\\
+&=32+16\\
+&=48
+\end{aligned}$\\*[4pt]
+Donc $AG=4\sqrt3$ cm.\\
+$\tan\widehat{CAG}=\frac{CG}{AC}=\frac4{4\sqrt2}=\frac1{\sqrt2}$, donc $\widehat{CAG}\approx35{,}3^\circ$.
+\item Non : les angles droits n'apparaissent pas. C'est la raison pour laquelle on dessine la figure à part.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\coordinate (A) at (0,0);\coordinate (C) at (5.657,0);\coordinate (G) at (5.657,4);\coordinate (E) at (0,4);
+\draw[plein] (A)--(C)--(G)--(E)--cycle;\draw[vert,thick] (A)--(G);\droit{C}{A}{G}
+\foreach \n/\d in {A/below left,C/below right,G/above right,E/above left} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};
+\node[below,font=\small] at (2.8,0) {$4\sqrt2$};\node[right,font=\small] at (5.657,2) {$4$};
+\end{tikzpicture}\\
+{\small Le plan $(ACG)$, à l'échelle}
+\end{minipage}
+\end{corrige}
+
+\begin{application}
+$SABCD$ est une pyramide régulière à base carrée de centre $O$, avec $AB=6$ cm et $SO=4$ cm. $I$ est le milieu de $[AB]$ ; $M$ et $N$ sont les milieux respectifs de $[SA]$ et $[SC]$.
+\begin{enumerate}
+\item Quelle est la nature du triangle $SAC$ ? Calculer $AC$ et $SA$.
+\item Calculer $SI$.
+\item Démontrer que $(MN)$ est parallèle à $(AC)$ et calculer $MN$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\item $SAC$ est isocèle en $S$, de hauteur $[SO]$. $AC=6\sqrt2$ cm et $OA=3\sqrt2$ cm. Dans le triangle $SOA$, rectangle en $O$ :\\*[4pt]
+$\begin{aligned}[t]
+SA^2&=SO^2+OA^2\\
+&=16+18\\
+&=34
+\end{aligned}$\\*[4pt]
+Donc $SA=\sqrt{34}$ cm.
+\item $OI=\frac12BC=3$ cm et le triangle $SOI$ est rectangle en $O$, donc $SI=\sqrt{16+9}=5$ cm.
+\item Dans le triangle $SAC$, $(MN)$ est la droite des milieux : $(MN)\parallel(AC)$ et $MN=\frac{AC}2=3\sqrt2$ cm.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[cav,scale=0.95]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3.4,0,0);\coordinate (C) at (3.4,3.4,0);\coordinate (D) at (0,3.4,0);\coordinate (O) at (1.7,1.7,0);\coordinate (S) at (1.7,1.7,3);\coordinate (I) at (1.7,0,0);
+\coordinate (M) at ($(S)!0.5!(A)$);\coordinate (N) at ($(S)!0.5!(C)$);
+\fill[orangef!20] (S)--(A)--(C)--cycle;\draw[cache] (A)--(D)--(C) (S)--(D) (A)--(C) (B)--(D) (S)--(O);\draw[thick] (A)--(B)--(C)--(S)--cycle (S)--(B);
+\draw[vert,thick] (M)--(N);\draw[blue!60!black] (S)--(I);
+\foreach \n/\d in {A/below left,B/below right,C/right,D/left,S/above,O/right,I/below,M/left,N/right} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Parallélisme \duree{2 h}}
+\subsection{Droite parallèle à un plan}
+
+\begin{propriete}
+Si une droite $(d)$ est parallèle à une droite $(d')$ contenue dans un plan $(P)$, alors $(d)$ est \textbf{parallèle à $(P)$}.
+\end{propriete}
+\textbf{Preuve.} Si $(d)$ est contenue dans $(P)$, c'est terminé. Sinon, $(d)$ et $(d')$ sont strictement parallèles et déterminent un plan $(Q)$, avec $(P)\cap(Q)=(d')$. Un point commun à $(d)$ et $(P)$ serait dans $(Q)$ et dans $(P)$, donc sur $(d')$ : c'est impossible, car $(d)$ et $(d')$ n'ont pas de point commun.
+
+\par\Needspace{6cm}
+\subsection{Plans parallèles}
+
+\begin{propriete}[s]
+\begin{itemize}
+\item Si \textbf{deux droites sécantes} d'un plan $(P)$ sont respectivement parallèles à deux droites d'un plan $(Q)$, alors $(P)$ et $(Q)$ sont parallèles.
+\item Deux plans parallèles à un même troisième sont parallèles entre eux.
+\end{itemize}
+\end{propriete}
+
+\begin{remarque}
+Les deux droites de $(P)$ doivent être \textbf{sécantes}. Une seule droite, ou deux droites parallèles entre elles, ne suffisent pas.
+\end{remarque}
+
+\par\Needspace{7cm}
+\subsection{Droites parallèles}
+
+\begin{propriete}[s]
+\begin{enumerate}
+\item Deux droites parallèles à une même troisième sont parallèles entre elles.
+\item Si deux plans \textbf{parallèles} sont coupés par un troisième plan, les droites d'intersection sont parallèles.
+\item \textbf{Théorème du toit.} Si deux plans sécants $(P)$ et $(Q)$ contiennent respectivement deux droites $(d)$ et $(d')$ \textbf{parallèles}, alors leur droite d'intersection $(\Delta)$ est parallèle à $(d)$ et à $(d')$.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}
+\fill[vert!20] (0,0)--(5,0)--(6,1.1)--(1,1.1)--cycle;\draw (0,0)--(5,0)--(6,1.1)--(1,1.1)--cycle;
+\fill[vert!20] (0,1.9)--(5,1.9)--(6,3)--(1,3)--cycle;\draw (0,1.9)--(5,1.9)--(6,3)--(1,3)--cycle;
+\fill[orangef,opacity=0.3] (2,0)--(3,1.1)--(3,3)--(2,1.9)--cycle;
+\draw[orangef,very thick] (2,0)--(3,1.1);\draw[orangef,very thick] (2,1.9)--(3,3);\draw[orangef,dashed] (3,1.1)--(3,3);\draw[orangef] (2,0)--(2,1.9);
+\node at (3,-0.6) {\small Propriété 2};
+\end{scope}
+\begin{scope}[xshift=8.5cm]
+\fill[orangef!25] (2.4,0.8)--(6.8,0.8)--(5.4,3)--(1,3)--cycle;\draw (2.4,0.8)--(6.8,0.8)--(5.4,3);\draw[dashed] (2.4,0.8)--(1,3);
+\fill[vert,opacity=0.25] (0,0)--(4.4,0)--(5.4,3)--(1,3)--cycle;\draw (0,0)--(4.4,0)--(5.4,3)--(1,3)--cycle;
+\draw[very thick,vert] (0,0)--(4.4,0) node[midway,above]{\small$(d)$};\draw[very thick,orangef] (2.4,0.8)--(6.8,0.8);\node[orangef,above] at (5.5,0.8) {\small$(d')$};
+\draw[very thick] (1,3)--(5.4,3) node[midway,above]{\small$(\Delta)$};\node at (3.2,-0.6) {\small Théorème du toit};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{propriete}
+
+\begin{application}
+$ABCD$ est un tétraèdre ; $I$, $J$ et $K$ sont les milieux respectifs de $[AB]$, $[AC]$ et $[AD]$.
+\begin{enumerate}
+\item Démontrer que $(IJ)\parallel(BC)$, puis que $(IJ)$ est parallèle au plan $(BCD)$.
+\item Démontrer que les plans $(IJK)$ et $(BCD)$ sont parallèles.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item Dans le plan $(ABC)$, $I$ et $J$ sont les milieux de $[AB]$ et $[AC]$ : d'après le théorème de la droite des milieux, $(IJ)\parallel(BC)$.\\
+$(IJ)$ est parallèle à $(BC)$, qui est contenue dans $(BCD)$ : donc $(IJ)\parallel(BCD)$.
+\item De même, dans le plan $(ACD)$, $(JK)\parallel(CD)$. Les droites $(IJ)$ et $(JK)$ sont \textbf{sécantes} en $J$ et contenues dans $(IJK)$. Elles sont parallèles à $(BC)$ et $(CD)$, contenues dans $(BCD)$. Donc $(IJK)\parallel(BCD)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (B) at (0,0);\coordinate (C) at (3,-1);\coordinate (D) at (4.8,0.7);\coordinate (A) at (2.3,3.7);
+\coordinate (I) at ($(A)!0.5!(B)$);\coordinate (J) at ($(A)!0.5!(C)$);\coordinate (K) at ($(A)!0.5!(D)$);
+\fill[orangef!25] (I)--(J)--(K)--cycle;\draw[cache] (B)--(D);\draw[orangef,dashed] (I)--(K);\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);\draw[orangef,thick] (I)--(J)--(K);
+\foreach \n/\d in {A/above,B/left,C/below,D/right,I/left,J/below left,K/right} {\node[pt] at (\n) {};\node[\d,font=\small] at (\n) {$\n$};}
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\begin{application}
+$SABCD$ est une pyramide dont la base $ABCD$ est un parallélogramme. $M$ est le milieu de $[SA]$.
+\begin{enumerate}
+\item Déterminer l'intersection $(\Delta)$ des plans $(SAB)$ et $(SCD)$.
+\item Le plan $(MCD)$ coupe $(SB)$ en $N$. Démontrer que $(MN)\parallel(AB)$, puis préciser la position de $N$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.6\linewidth}
+\begin{enumerate}
+\item $S$ est commun aux deux plans, qui sont distincts : ils sont sécants. $(AB)\subset(SAB)$, $(CD)\subset(SCD)$ et $(AB)\parallel(CD)$. D'après le théorème du toit, $(\Delta)$ est la droite passant par $S$ et parallèle à $(AB)$.
+\item Les plans $(SAB)$ et $(MCD)$ se coupent suivant $(MN)$. Ils contiennent respectivement $(AB)$ et $(CD)$, qui sont parallèles. D'après le théorème du toit, $(MN)\parallel(AB)$.\\
+Dans le triangle $SAB$, $M$ est le milieu de $[SA]$ et $(MN)\parallel(AB)$ : $N$ est le milieu de $[SB]$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[cav,scale=0.95]
+\coordinate (A) at (0,0,0);\coordinate (B) at (3.4,0,0);\coordinate (C) at (3.4,3,0);\coordinate (D) at (0,3,0);\coordinate (S) at (1.2,1.5,3);
+\coordinate (M) at ($(S)!0.5!(A)$);\coordinate (N) at ($(S)!0.5!(B)$);
+\fill[orangef!25] (M)--(N)--(C)--(D)--cycle;\draw[cache] (A)--(D)--(C) (S)--(D);\draw[thick] (A)--(B)--(C)--(S)--cycle (S)--(B);
+\draw[orangef,thick] (M)--(N)--(C);\draw[orangef,dashed] (M)--(D);
+\draw[vert,thick] ($(S)+(-1.3,0,0)$)--($(S)+(2.2,0,0)$) node[right]{\small$(\Delta)$};
+\foreach \n/\d in {A/below left,B/below right,C/right,D/below right,S/above,M/left,N/above right} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Orthogonalité \duree{2 h}}
+\subsection{Droites orthogonales}
+
+\begin{definition}
+Deux droites de l'espace sont \textbf{orthogonales} si leurs parallèles menées par un même point sont perpendiculaires. Deux droites \textbf{perpendiculaires} sont deux droites orthogonales \textbf{et} sécantes.
+\end{definition}
+
+\begin{exemple}
+Dans le cube, $(AB)$ et $(CG)$ sont orthogonales mais ne sont pas perpendiculaires : $(BF)\parallel(CG)$ et $(AB)\perp(BF)$, mais $(AB)$ et $(CG)$ ne sont pas sécantes.
+\end{exemple}
+
+\begin{propriete}
+Si deux droites sont parallèles, toute droite orthogonale à l'une est orthogonale à l'autre.
+\end{propriete}
+
+\begin{remarque}
+Dans l'espace, deux droites orthogonales à une même troisième \textbf{ne sont pas forcément parallèles} : dans le cube, $(AB)$ et $(AD)$ sont toutes deux orthogonales à $(AE)$.
+\end{remarque}
+
+\par\Needspace{6cm}
+\subsection{Droite perpendiculaire à un plan}
+
+\begin{definition}
+Une droite est \textbf{perpendiculaire à un plan} si elle est orthogonale à \textbf{toutes} les droites de ce plan.
+\end{definition}
+
+\begin{propriete}[s]
+\begin{enumerate}
+\item \textbf{Théorème de la porte.} Si une droite est orthogonale à \textbf{deux droites sécantes} d'un plan, alors elle est perpendiculaire à ce plan, donc orthogonale à toutes les droites de ce plan.
+\item Deux droites perpendiculaires à un même plan sont parallèles.
+\item Deux plans perpendiculaires à une même droite sont parallèles.
+\item Si deux droites sont parallèles, tout plan perpendiculaire à l'une est perpendiculaire à l'autre.
+\end{enumerate}
+\end{propriete}
+
+\begin{methode}[ : démontrer que deux droites sont orthogonales]
+Montrer que l'une est \textbf{perpendiculaire à un plan qui contient l'autre}. Pour cela, chercher dans ce plan deux droites sécantes orthogonales à la première.
+\end{methode}
+
+\begin{application}
+On considère le cube $ABCDEFGH$.
+\begin{enumerate}
+\item Démontrer que $(BD)$ est perpendiculaire au plan $(ACG)$. En déduire que $(BD)$ et $(AG)$ sont orthogonales.
+\item Démontrer que $(BE)$ est perpendiculaire au plan $(ADF)$. En déduire que $(BE)$ et $(AG)$ sont orthogonales.
+\item Que peut-on en conclure pour la droite $(AG)$ et le plan $(BDE)$ ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.64\linewidth}
+\begin{enumerate}
+\item $(BD)\perp(AC)$ : ce sont les diagonales du carré $ABCD$. $(AE)$ est perpendiculaire au plan $(ABC)$, donc orthogonale à $(BD)$. $(AC)$ et $(AE)$ sont deux droites sécantes du plan $(ACG)$, qui contient aussi $E$. Donc $(BD)\perp(ACG)$.\\
+Or $(AG)\subset(ACG)$, donc $(BD)$ et $(AG)$ sont orthogonales.
+\item $(BE)\perp(AF)$ : ce sont les diagonales du carré $ABFE$. $(AD)$ est perpendiculaire au plan $(ABF)$, donc orthogonale à $(BE)$. $(AF)$ et $(AD)$ sont sécantes, donc $(BE)\perp(ADF)$.\\
+$ADGF$ est un rectangle, donc $G\in(ADF)$ et $(AG)\subset(ADF)$ : $(BE)$ et $(AG)$ sont orthogonales.
+\item $(AG)$ est orthogonale à $(BD)$ et à $(BE)$, deux droites sécantes du plan $(BDE)$ : donc $(AG)\perp(BDE)$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}\centering
+\begin{tikzpicture}[cav]
+\fill[orangef!25] (3,0,0)--(0,3,0)--(0,0,3)--cycle;
+\cube{3}\draw[orangef,thick,dashed] (B)--(D)--(E);\draw[orangef,thick] (B)--(E);\draw[vert,very thick,dashed] (A)--(G);
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Plans perpendiculaires}
+
+\begin{definition}[ et méthode]
+Deux plans sont \textbf{perpendiculaires} si l'un d'eux contient une droite perpendiculaire à l'autre. Pour le démontrer, il suffit de trouver \textbf{une} telle droite.
+\end{definition}
+
+\begin{remarque}
+Si deux plans sont perpendiculaires, une droite de l'un n'est pas toujours perpendiculaire à l'autre. Dans le cube, $(ABC)\perp(ABF)$, mais la droite $(AC)$ de $(ABC)$ n'est pas perpendiculaire à $(ABF)$.
+\end{remarque}
+
+\begin{application}
+$ABC$ est un triangle rectangle en $B$, avec $AB=3$ cm et $BC=4$ cm. $D$ est un point tel que $(AD)$ est perpendiculaire au plan $(ABC)$ et $AD=12$ cm.
+\begin{enumerate}
+\item Démontrer que $(BC)$ est perpendiculaire au plan $(ABD)$.
+\item En déduire que les plans $(BCD)$ et $(ABD)$ sont perpendiculaires et que $BCD$ est rectangle en $B$.
+\item Calculer $AC$, $CD$ et $BD$, puis contrôler la question 2 avec le théorème de Pythagore.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.66\linewidth}
+\begin{enumerate}
+\item $(BC)\perp(AB)$, car $ABC$ est rectangle en $B$. $(AD)\perp(ABC)$, donc $(AD)$ est orthogonale à $(BC)$. $(AB)$ et $(AD)$ sont deux droites sécantes du plan $(ABD)$ : donc $(BC)\perp(ABD)$.
+\item $(BCD)$ contient $(BC)$, qui est perpendiculaire à $(ABD)$ : donc $(BCD)\perp(ABD)$.\\
+$(BC)$ est orthogonale à toutes les droites de $(ABD)$, en particulier à $(BD)$ : $BCD$ est rectangle en $B$.
+\item $AC=\sqrt{9+16}=5$ cm. \; $ACD$ est rectangle en $A$ : $CD=\sqrt{25+144}=13$ cm. \; $ABD$ est rectangle en $A$ : $BD=\sqrt{9+144}=\sqrt{153}=3\sqrt{17}$ cm.\\
+Contrôle : $BD^2+BC^2=153+16=169=CD^2$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.31\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate (A) at (0,0);\coordinate (B) at (1.7,-0.9);\coordinate (C) at (4,0.1);\coordinate (D) at (0,4);
+\draw[cache] (A)--(C);\draw[thick] (D)--(A)--(B)--(C)--cycle (D)--(B);
+\draw (0,0.25)--(0.22,0.13)--(0.22,-0.117);\droit{B}{A}{C}
+\foreach \n/\d in {A/left,B/below,C/right,D/above} \node[\d,font=\small] at (\n) {$\n$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{8cm}
+\section{Sections de solides par un plan \duree{1 h}}
+
+\begin{definition}
+La \textbf{section} d'un solide par un plan est l'intersection du solide et de ce plan.
+\end{definition}
+
+\begin{propriete}[s : sections usuelles]
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|p{3.3cm}|p{5.1cm}|p{6cm}|}\hline
+\textbf{Solide} & \textbf{Plan de coupe} & \textbf{Section}\\\hline
+Cube, pavé droit & parallèle à une face & rectangle de mêmes dimensions que cette face\\\cline{2-3}
+ & parallèle à une arête & rectangle\\\hline
+Prisme droit & parallèle aux bases & polygone superposable aux bases\\\hline
+Cylindre (rayon $R$) & parallèle aux bases & disque de rayon $R$\\\cline{2-3}
+ & parallèle à l'axe, à la distance $d<R$ & rectangle, dont un côté est la hauteur\\\hline
+Pyramide, cône & parallèle à la base & \textbf{réduction} de la base, de rapport $k=\frac{SO'}{SO}$\\\cline{2-3}
+ & passant par le sommet et coupant la base & triangle\\\hline
+Boule (rayon $R$) & à la distance $d<R$ du centre & disque de rayon $r=\sqrt{R^2-d^2}$\\\hline
+\end{tabular}
+\end{center}
+Dans une réduction de rapport $k$ : longueurs $\times k$, aires $\times k^2$, volumes $\times k^3$.
+\end{propriete}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\begin{scope}
+\fill[orangef!30] (0,1.4) ellipse (1.2 and 0.34);
+\draw[thick] (-1.2,0) arc (180:360:1.2 and 0.34);\draw[cache] (1.2,0) arc (0:180:1.2 and 0.34);\draw[thick] (0,2.8) ellipse (1.2 and 0.34);\draw[thick] (-1.2,0)--(-1.2,2.8) (1.2,0)--(1.2,2.8);
+\draw[orangef,thick] (-1.2,1.4) arc (180:360:1.2 and 0.34);\draw[orangef,dashed] (1.2,1.4) arc (0:180:1.2 and 0.34);
+\node[font=\small,align=center] at (0,-1) {parallèle\\à la base};
+\end{scope}
+\begin{scope}[xshift=4.2cm]
+\coordinate (a) at (-0.6,-0.294);\coordinate (b) at (0.95,0.208);
+\fill[orangef!30] (a)--(b)--($(b)+(0,2.8)$)--($(a)+(0,2.8)$)--cycle;
+\draw[thick] (-1.2,0) arc (180:360:1.2 and 0.34);\draw[cache] (1.2,0) arc (0:180:1.2 and 0.34);\draw[thick] (0,2.8) ellipse (1.2 and 0.34);\draw[thick] (-1.2,0)--(-1.2,2.8) (1.2,0)--(1.2,2.8);
+\draw[orangef,thick] (a)--($(a)+(0,2.8)$)--($(b)+(0,2.8)$);\draw[orangef,dashed] (a)--(b)--($(b)+(0,2.8)$);
+\node[font=\small,align=center] at (0,-1) {parallèle\\à l'axe};
+\end{scope}
+\begin{scope}[xshift=8.6cm]
+\fill[orangef!30] (0,1.5) ellipse (0.7 and 0.2);
+\draw[thick] (-1.4,0) arc (180:360:1.4 and 0.4);\draw[cache] (1.4,0) arc (0:180:1.4 and 0.4);\draw[thick] (-1.38,0.07)--(0,3)--(1.38,0.07);\draw[cache] (0,0)--(0,3);
+\draw[orangef,thick] (-0.7,1.5) arc (180:360:0.7 and 0.2);\draw[orangef,dashed] (0.7,1.5) arc (0:180:0.7 and 0.2);
+\node[pt] at (0,0) {};\node[pt] at (0,1.5) {};\node[right,font=\small,inner sep=2pt] at (0,0) {$O$};\node[above right,font=\small,inner sep=1pt] at (0,1.5) {$O'$};\node[above,font=\small] at (0,3) {$S$};
+\node[font=\small,align=center] at (0,-1) {parallèle\\à la base};
+\end{scope}
+\begin{scope}[xshift=13cm]
+\coordinate (a) at (-0.7,-0.346);\coordinate (b) at (0.9,0.306);
+\fill[orangef!30] (a)--(b)--(0,3)--cycle;
+\draw[thick] (-1.4,0) arc (180:360:1.4 and 0.4);\draw[cache] (1.4,0) arc (0:180:1.4 and 0.4);\draw[thick] (-1.38,0.07)--(0,3)--(1.38,0.07);
+\draw[orangef,thick] (a)--(0,3);\draw[orangef,dashed] (a)--(b)--(0,3);\node[above,font=\small] at (0,3) {$S$};
+\node[font=\small,align=center] at (0,-1) {passant par\\le sommet};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{methode}[ : construire la section d'un cube ou d'une pyramide]
+\begin{enumerate}
+\item Joindre deux points du plan de coupe situés \textbf{dans une même face} : on obtient un côté de la section.
+\item Si deux faces sont \textbf{parallèles}, le plan les coupe suivant deux droites \textbf{parallèles}.
+\item S'il manque des points, prolonger un côté jusqu'à une arête prolongée de la même face.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+Le cube $ABCDEFGH$ a pour arête $6$ cm. $I$ est le milieu de $[AB]$ et $J$ celui de $[AD]$.
+\begin{enumerate}
+\item Construire la section du cube par le plan $(IJF)$.
+\item Démontrer que cette section est un trapèze isocèle et calculer les longueurs de ses côtés.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.64\linewidth}
+\begin{enumerate}
+\item $I$ et $F$ sont dans la face $ABFE$ : on trace $[IF]$. $I$ et $J$ sont dans la face $ABCD$ : on trace $[IJ]$.\\
+Les faces $ABCD$ et $EFGH$ sont parallèles : le plan coupe $(EFG)$ suivant la parallèle à $(IJ)$ passant par $F$. Or $(IJ)\parallel(BD)$ (droite des milieux dans $ABD$) et $(BD)\parallel(FH)$ : c'est donc la droite $(FH)$. On trace $[FH]$, puis $[HJ]$ dans la face $ADHE$.
+\item $(IJ)\parallel(FH)$ : la section $IJHF$ est un trapèze.\\
+$FH=6\sqrt2$ cm et $IJ=\frac{BD}2=3\sqrt2$ cm.\\
+$IBF$ et $JDH$ sont rectangles en $B$ et en $D$ : $IF=JH=\sqrt{3^2+6^2}=3\sqrt5$ cm. Le trapèze est isocèle.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}\centering
+\begin{tikzpicture}[cav]
+\fill[orangef!30] (1.5,0,0)--(0,1.5,0)--(0,3,3)--(3,0,3)--cycle;
+\cube{3}\coordinate (I) at (1.5,0,0);\coordinate (J) at (0,1.5,0);
+\draw[orangef,very thick] (I)--(F)--(H);\draw[orangef,very thick,dashed] (I)--(J)--(H);
+\node[pt] at (I) {};\node[below,font=\small] at (I) {$I$};\node[pt] at (J) {};\node[left,font=\small] at (J) {$J$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\begin{application}
+\begin{enumerate}
+\item Un cône de sommet $S$ a pour hauteur $SO=12$ cm et pour rayon de base $5$ cm. On le coupe par un plan parallèle à la base, à $4$ cm de $S$. Déterminer la nature et le rayon de la section, puis le volume du petit cône.
+\item Un cylindre de rayon $5$ cm et de hauteur $8$ cm est coupé par un plan parallèle à son axe, à $3$ cm de cet axe. Déterminer la nature et les dimensions de la section.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item La section est un disque, réduction de la base de rapport $k=\frac4{12}=\frac13$. Son rayon est $\frac53$ cm.\\
+Volume du grand cône : $\frac13\pi\times5^2\times12=100\pi$ cm$^3$. Volume du petit : $\left(\frac13\right)^3\times100\pi=\frac{100\pi}{27}\approx11{,}6$ cm$^3$.
+\item
+\begin{minipage}[t]{0.62\linewidth}
+La section est un rectangle dont un côté est la hauteur, $8$ cm. L'autre côté $[AB]$ est une corde du disque de base. On extrait ce disque : si $H$ est le milieu de $[AB]$, le triangle $OHA$ est rectangle en $H$, donc $HA=\sqrt{5^2-3^2}=4$ cm et $AB=8$ cm.\\
+La section est donc un \textbf{carré} de côté $8$ cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\centering
+\begin{tikzpicture}[scale=0.27,baseline={([yshift=-2.5ex]current bounding box.north)}]
+\coordinate (O) at (0,0);\coordinate (H) at (0,-3);\coordinate (A) at (-4,-3);\coordinate (B) at (4,-3);
+\draw[thick] (O) circle (5);\draw[orangef,thick] (A)--(B);\draw (O)--(H) (O)--(A);\droit{H}{O}{A}
+\node[pt] at (O) {};\node[above,font=\small] at (O) {$O$};\node[below,font=\small] at (H) {$H$};\node[left,font=\small] at (A) {$A$};\node[right,font=\small] at (B) {$B$};
+\node[right,font=\scriptsize] at (0,-1.4) {$3$};\node[above left,font=\scriptsize,inner sep=1pt] at (-2,-1.5) {$5$};
+\end{tikzpicture}
+\end{minipage}
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{12cm}
+\section*{À retenir}
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!5,arc=3pt,boxrule=1pt]
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|p{5cm}|p{9.9cm}|}\hline
+\textbf{Pour démontrer que\ldots} & \textbf{il suffit d'établir que\ldots}\\\hline
+deux droites sont parallèles & elles sont parallèles à une même troisième ; ou théorème du toit ; ou deux plans parallèles coupés par un troisième ; ou géométrie plane dans un même plan\\\hline
+une droite et un plan sont parallèles & la droite est parallèle à une droite du plan\\\hline
+deux plans sont parallèles & deux droites \textbf{sécantes} de l'un sont parallèles à deux droites de l'autre\\\hline
+une droite et un plan sont perpendiculaires & la droite est orthogonale à deux droites \textbf{sécantes} du plan\\\hline
+deux droites sont orthogonales & l'une est perpendiculaire à un plan qui contient l'autre\\\hline
+deux plans sont perpendiculaires & l'un contient une droite perpendiculaire à l'autre\\\hline
+deux droites sont non coplanaires & un plan contenant l'une coupe l'autre en un point qui n'est pas sur la première\\\hline
+\end{tabular}
+\end{center}
+\textbf{Perspective cavalière} : elle conserve le parallélisme, l'alignement et les milieux, mais pas les angles ni les longueurs. On ne calcule jamais sur la perspective : on \textbf{extrait une figure plane}.
+\end{tcolorbox}
+
+\end{document}
