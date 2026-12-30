@@ -1,0 +1,1590 @@
+\documentclass[11pt,a4paper]{article}
+%------------------ À adapter si besoin ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Terminale S}
+\newcommand{\annee}{2026--2027}
+%----------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,lastpage}
+\usepackage{booktabs,multirow}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz,pgfplots,tkz-tab}
+\pgfplotsset{compat=1.17}
+\usepackage[french]{babel}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,90,0}
+\definecolor{bleu}{RGB}{25,80,150}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cf}{\mathcal{C}_f}
+\newcommand{\rec}{f^{-1}}
+\newcommand{\dlim}{\displaystyle\lim}
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\usepackage{needspace}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*}
+\allowdisplaybreaks
+
+%---- titres
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{.5em}{}[{\color{orangec}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{.5em}{}
+
+%---- en-têtes et filigrane
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small C1 : Fonctions numériques}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage/\pageref{LastPage}}\rfoot{\small\annee}
+\renewcommand{\footrulewidth}{.4pt}
+\AddToHook{shipout/background}{\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=50,scale=6,text=black!5] at (current page.center) {\textbf{maths-mes-maths}};\end{tikzpicture}}
+
+%---- boîtes
+\tcbset{commun/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries,coltitle=white,toptitle=2pt,bottomtitle=2pt,parbox=false}}
+\newcommand{\boite}[3]{% env, couleur, titre
+  \newtcolorbox[auto counter]{#1}[1][]{commun,unbreakable,colframe=#2,colback=#2!5,
+  title={#3~\thetcbcounter\ifx\relax##1\relax\else\ : ##1\fi}}}
+\boite{definition}{bleu}{Définition}
+\boite{theoreme}{vert}{Théorème}
+\boite{propriete}{vert}{Propriété}
+\boite{activite}{Plum}{Activité}
+\boite{exo}{orangec}{Exercice d'application}
+\newtcolorbox{methode}[1][]{commun,unbreakable,colframe=BrickRed,colback=BrickRed!4,title={Méthode\ifx\relax#1\relax\else\ : #1\fi}}
+\newtcolorbox[auto counter]{exemple}[1][]{commun,colframe=gris,colback=white,coltitle=gris,colbacktitle=white,title={Exemple~\thetcbcounter\ifx\relax#1\relax\else\ : #1\fi}}
+\newtcolorbox{corrige}{commun,colframe=orangec!60,colback=orangec!3,coltitle=orangec,colbacktitle=orangec!3,title={Corrigé}}
+\newtcolorbox{remarque}{commun,colframe=gris!60,colback=gris!5,coltitle=gris,colbacktitle=gris!5,title={Remarque}}
+\newenvironment{preuve}{\par\textit{\textbf{Démonstration.}} }{\hfill$\blacksquare$\par}
+
+\pgfplotsset{repere/.style={axis lines=middle,xlabel=$x$,ylabel=$y$,
+  every axis x label/.style={at={(current axis.right of origin)},anchor=north},
+  every axis y label/.style={at={(current axis.above origin)},anchor=east},
+  tick label style={font=\scriptsize},samples=120,grid=major,grid style={gray!20},
+  axis equal image,no markers,restrict y to domain=-30:30}}
+
+\begin{document}
+\begin{tcolorbox}[enhanced,colback=vert!8,colframe=vert,boxrule=1.5pt,arc=5pt,before skip=0pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcr@{}}
+\etablissement & \textbf{Analyse} & \classe\\
+\professeur & Durée : 15 h (semaines 2, 3 et 4) & \annee
+\end{tabular*}
+\begin{center}
+{\LARGE\bfseries\color{vert} C1 : FONCTIONS NUMÉRIQUES}\\[4pt]
+{\color{orangec}\bfseries Limites, continuité, dérivées ; fonctions polynômes, rationnelles et trigonométriques}
+\end{center}
+\end{tcolorbox}
+
+\begin{tcolorbox}[commun,colframe=bleu,colback=bleu!4,title={Objectifs : à la fin du chapitre, l'élève doit être capable de}]
+\begin{multicols}{2}\small\raggedright
+\begin{enumerate}[itemsep=1pt,label=\arabic*.]
+\item calculer la limite d'une fonction composée ;
+\item justifier la continuité d'une composée ;
+\item déterminer l'image d'un intervalle ;
+\item utiliser le théorème des valeurs intermédiaires pour approcher un zéro ;
+\item justifier l'existence d'une réciproque ;
+\item justifier la continuité d'une réciproque ;
+\item justifier la monotonie d'une réciproque ;
+\item représenter une fonction réciproque ;
+\item justifier la dérivabilité d'une composée et la dériver ;
+\item calculer la dérivée d'une réciproque ;
+\item calculer les dérivées successives (jusqu'à $f'''$) et trouver les points d'inflexion ;
+\item utiliser l'inégalité des accroissements finis ;
+\item étudier et représenter des fonctions polynômes, rationnelles et trigonométriques.
+\end{enumerate}
+\end{multicols}
+\textbf{Prérequis :} limites, continuité, dérivation et étude de fonctions de 1\textsuperscript{re} S ; trigonométrie ; composition et bijection.
+\end{tcolorbox}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|c|}\hline
+\rowcolor{vert!15}\textbf{Semaine} & \textbf{Contenu} & \textbf{Objectifs}\\\hline
+Semaine 2 (5 h) & I. Limites et continuité ; II. Image d'un intervalle et valeurs intermédiaires & 1 à 4\\\hline
+Semaine 3 (5 h) & III. Fonction réciproque ; IV. Dérivation (interprétation, formules) & 5 à 10\\\hline
+Semaine 4 (5 h) & IV. Points d'inflexion, accroissements finis ; V. Étude de fonctions & 11 à 13\\\hline
+\end{tabular}
+\end{center}
+
+%==================================================================
+\Needspace{11cm}
+\section{Limites et continuité}
+\subsection{Rappels sur les limites}
+\begin{propriete}[limites à connaître]
+\begin{itemize}[itemsep=4pt]
+\item \textbf{À l'infini}, une fonction polynôme a la même limite que son terme de plus haut degré ; une fonction rationnelle a la même limite que le quotient des termes de plus haut degré.
+\item \textbf{Limites trigonométriques :}
+\[\lim_{x\to0}\frac{\sin x}{x}=1,\qquad \lim_{x\to0}\frac{\tan x}{x}=1,\qquad \lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12,\qquad \lim_{x\to0}\frac{1-\cos x}{x}=0.\]
+\item \textbf{Formes indéterminées :}\quad « $+\infty-\infty$ », « $0\times\infty$ », « $\frac{\infty}{\infty}$ », « $\frac00$ ».
+\end{itemize}
+\end{propriete}
+
+\Needspace{3cm}
+\begin{exemple}[calculs de limites]
+\textbf{a)} $\dlim_{x\to+\infty}(-2x^3+x-1)=\dlim_{x\to+\infty}(-2x^3)=-\infty$ \quad et \quad $\dlim_{x\to-\infty}\frac{3x^2-x+1}{x^2+4}=\dlim_{x\to-\infty}\frac{3x^2}{x^2}=3$.
+
+\textbf{b)} $\dlim_{x\to+\infty}\left(\sqrt{x+1}-\sqrt x\right)$ : forme indéterminée « $+\infty-\infty$ ». On utilise l'expression conjuguée :
+\[\begin{aligned}
+\sqrt{x+1}-\sqrt x&=\frac{(x+1)-x}{\sqrt{x+1}+\sqrt x}\\
+&=\frac1{\sqrt{x+1}+\sqrt x},
+\end{aligned}\]
+donc la limite est $0$.
+
+\textbf{c)} $\dlim_{x\to0}\frac{1-\cos x}{x\sin x}$ : forme indéterminée « $\frac00$ ». On fait apparaître les limites connues :
+\[\begin{aligned}
+\lim_{x\to0}\frac{1-\cos x}{x\sin x}&=\lim_{x\to0}\frac{1-\cos x}{x^2}\times\frac{x}{\sin x}\\
+&=\frac12\times1\\
+&=\frac12.
+\end{aligned}\]
+\end{exemple}
+
+\begin{propriete}[comparaison]
+Soit $\alpha$ un réel, $+\infty$ ou $-\infty$, et $\ell$ un réel. Au voisinage de $\alpha$ :
+\begin{itemize}
+\item si $u(x)\le f(x)\le v(x)$ et $\dlim_{x\to\alpha}u(x)=\dlim_{x\to\alpha}v(x)=\ell$, alors $\dlim_{x\to\alpha}f(x)=\ell$ ;
+\item si $f(x)\ge u(x)$ et $\dlim_{x\to\alpha}u(x)=+\infty$, alors $\dlim_{x\to\alpha}f(x)=+\infty$ ;
+\item si $f(x)\le v(x)$ et $\dlim_{x\to\alpha}v(x)=-\infty$, alors $\dlim_{x\to\alpha}f(x)=-\infty$.
+\end{itemize}
+\end{propriete}
+
+\Needspace{3cm}
+\begin{exemple}[comparaison et gendarmes]
+\textbf{a)} Limite en $+\infty$ de $f(x)=-x+\sin x$. Pour tout réel $x$, $\sin x\le1$, donc $f(x)\le1-x$. Or $\dlim_{x\to+\infty}(1-x)=-\infty$, donc $\dlim_{x\to+\infty}f(x)=-\infty$.
+
+\textbf{b)} Limite en $+\infty$ de $g(x)=\frac{x-\sin x}{x^2}$. Comme $-1\le-\sin x\le1$, on a pour $x>0$ :
+\[\frac{x-1}{x^2}\le g(x)\le\frac{x+1}{x^2}.\]
+Les deux fonctions qui encadrent $g$ tendent vers $0$, donc $\dlim_{x\to+\infty}g(x)=0$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Rappels sur la continuité}
+\begin{definition}[continuité]
+\begin{itemize}
+\item Une fonction $f$ définie sur un intervalle ouvert contenant $a$ est \textbf{continue en $a$} si $\dlim_{x\to a}f(x)=f(a)$, c'est-à-dire si $\dlim_{x\to a^-}f(x)=\dlim_{x\to a^+}f(x)=f(a)$.
+\item $f$ est \textbf{continue sur un intervalle ouvert} si elle est continue en tout point de cet intervalle. Sur $[a\,;b]$, on demande la continuité sur $]a\,;b[$, à droite en $a$ et à gauche en $b$.
+\end{itemize}
+\end{definition}
+
+\Needspace{3cm}
+\begin{exemple}[continuité en un point]
+\textbf{a)} $f(x)=\begin{cases}x^2+1&\text{si }x\le1\\3x-1&\text{si }x>1\end{cases}$\quad On a $f(1)=2$, $\dlim_{x\to1^-}f(x)=1^2+1=2$ et $\dlim_{x\to1^+}f(x)=3-1=2$. Donc $f$ est continue en $1$.
+
+\textbf{b)} $g(x)=\begin{cases}x+2&\text{si }x\le0\\x^2+1&\text{si }x>0\end{cases}$\quad On a $\dlim_{x\to0^-}g(x)=2$ et $\dlim_{x\to0^+}g(x)=1$. Les limites sont différentes : $g$ n'est pas continue en $0$.
+\end{exemple}
+
+\begin{propriete}[fonctions usuelles]
+Les fonctions polynômes, $\sin$ et $\cos$ sont continues sur $\R$ ; les fonctions rationnelles et $\tan$ sont continues sur tout intervalle de leur ensemble de définition ; $x\mapsto\sqrt x$ est continue sur $[0\,;+\infty[$.
+
+La somme et le produit de fonctions continues sont continus ; le quotient l'est partout où le dénominateur ne s'annule pas.
+\end{propriete}
+
+\begin{definition}[prolongement par continuité]
+Si $f$ n'est pas définie en $a$ mais admet en $a$ une limite \textbf{réelle} $\ell$, la fonction $g$ définie par
+$g(x)=f(x)$ si $x\ne a$ et $g(a)=\ell$ est continue en $a$. On l'appelle le \textbf{prolongement par continuité} de $f$ en $a$.
+\end{definition}
+
+\Needspace{3cm}
+\begin{exemple}[prolonger ou non]
+\textbf{a)} $f(x)=\frac{\sin x}x$ n'est pas définie en $0$, mais $\dlim_{x\to0}f(x)=1$ (réel). $f$ est prolongeable par continuité en $0$ par $g$ telle que $g(x)=\frac{\sin x}x$ si $x\neq0$ et $g(0)=1$.
+
+\textbf{b)} $h(x)=\frac1{x^2}$ : $\dlim_{x\to0}h(x)=+\infty$, qui n'est pas un réel. $h$ n'est pas prolongeable par continuité en $0$.
+\end{exemple}
+
+\Needspace{6cm}
+\begin{exemple}[prolongement d'une fonction rationnelle]
+Soit $f(x)=\frac{x^2+x-6}{x^2-4}$. On a $D_f=\R\setminus\{-2\,;2\}$. Étudions le prolongement de $f$ en $2$, puis en $-2$.
+
+\textbf{a) En $2$ :} le numérateur et le dénominateur s'annulent (forme « $\frac00$ »). On factorise par $x-2$. Pour $x\in D_f$ :
+\[\begin{aligned}
+f(x)&=\frac{(x-2)(x+3)}{(x-2)(x+2)}\\
+&=\frac{x+3}{x+2}.
+\end{aligned}\]
+Donc $\dlim_{x\to2}f(x)=\frac54$, limite réelle : $f$ est prolongeable par continuité en $2$. Son prolongement est la fonction $g$ définie par $g(x)=f(x)$ si $x\in D_f$ et $g(2)=\frac54$.
+
+\textbf{b) En $-2$ :} $x+3$ tend vers $1$ et $x+2$ tend vers $0$, donc $\dlim_{x\to-2^+}f(x)=+\infty$ et $\dlim_{x\to-2^-}f(x)=-\infty$. La limite n'est pas réelle : $f$ n'est pas prolongeable par continuité en $-2$, et la droite $x=-2$ est asymptote verticale à $\Cf$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Limite d'une fonction composée}
+\begin{activite}[vers la limite d'une composée]
+On considère $f(x)=\frac{x^2-1}{x-1}$ et $g(x)=\sqrt{x+2}$.
+\begin{enumerate}
+\item Calculer $b=\dlim_{x\to1}f(x)$. La fonction $f$ est-elle définie en $1$ ?
+\item Recopier et compléter le tableau (valeurs arrondies à $10^{-4}$) :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $0{,}9$ & $0{,}99$ & $1{,}01$ & $1{,}1$\\\hline
+$f(x)$ &&&&\\\hline
+$g(f(x))$ &&&&\\\hline
+\end{tabular}
+\end{center}
+\item Vers quel nombre $g(f(x))$ semble-t-il tendre quand $x$ tend vers $1$ ? Comparer avec $g(b)$.
+\end{enumerate}
+\end{activite}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f$ n'est pas définie en $1$. Pour $x\neq1$ :
+\[\begin{aligned}
+f(x)&=\frac{(x-1)(x+1)}{x-1}\\
+&=x+1,
+\end{aligned}\]
+donc $b=\dlim_{x\to1}(x+1)=2$.
+\item Tableau complété :
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x$ & $0{,}9$ & $0{,}99$ & $1{,}01$ & $1{,}1$\\\hline
+$f(x)$ &$1{,}9$&$1{,}99$&$2{,}01$&$2{,}1$\\\hline
+$g(f(x))$ &$1{,}9748$&$1{,}9975$&$2{,}0025$&$2{,}0248$\\\hline
+\end{tabular}
+\end{center}
+\item $g(f(x))$ semble tendre vers $2$. Or $g(b)=g(2)=\sqrt4=2$ : la limite semble être $g(b)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{theoreme}[limite d'une composée]
+Soit $a$ un réel, $+\infty$ ou $-\infty$. Si $\dlim_{x\to a}f(x)=b$ ($b$ réel) et si $g$ est \textbf{continue en $b$}, alors
+\[\lim_{x\to a}(g\circ f)(x)=g(b).\]
+Plus généralement, $b$ et $c$ étant réels ou infinis, si $g\circ f$ est définie au voisinage de $a$ avec $f(x)\neq b$, et si $\dlim_{x\to a}f(x)=b$ et $\dlim_{X\to b}g(X)=c$, alors $\dlim_{x\to a}(g\circ f)(x)=c$.
+\end{theoreme}
+
+\begin{methode}[calculer la limite de $g\circ f$ en $a$]
+\begin{enumerate}
+\item Identifier la fonction « intérieure » $f$ et la fonction « extérieure » $g$.
+\item Calculer $b=\dlim_{x\to a}f(x)$.
+\item Dire que $g$ est continue en $b$, puis conclure : la limite est $g(b)$.
+\end{enumerate}
+\end{methode}
+
+\Needspace{3cm}
+\begin{exemple}[limites de composées]
+\textbf{a)} $\dlim_{x\to+\infty}\sqrt{\frac{4x+1}{x+3}}$ : on a $\dlim_{x\to+\infty}\frac{4x+1}{x+3}=\dlim_{x\to+\infty}\frac{4x}{x}=4$ et $X\mapsto\sqrt X$ est continue en $4$. La limite est donc $\sqrt4=2$.
+
+\textbf{b)} $\dlim_{x\to0}\cos\left(\frac{\pi\sin x}{x}\right)$ : on a $\dlim_{x\to0}\frac{\pi\sin x}{x}=\pi$ et $\cos$ est continue en $\pi$. La limite est donc $\cos\pi=-1$.
+
+\textbf{c)} $\dlim_{x\to+\infty}x\sin\frac1x$ : on pose $X=\frac1x$. Quand $x\to+\infty$, $X\to0$, donc
+\[\begin{aligned}
+\lim_{x\to+\infty}x\sin\frac1x&=\lim_{X\to0}\frac{\sin X}{X}\\
+&=1.
+\end{aligned}\]
+
+\textbf{d)} $\dlim_{x\to2^+}\sqrt{\frac1{x-2}}$ : on a $\dlim_{x\to2^+}\frac1{x-2}=+\infty$ et $\dlim_{X\to+\infty}\sqrt X=+\infty$. La limite est donc $+\infty$.
+\end{exemple}
+
+\begin{exo}[limites de composées]
+Calculer les limites suivantes :
+\begin{multicols}{2}
+\begin{enumerate}
+\item $\dlim_{x\to+\infty}\sin\left(\frac{\pi x+1}{2x-3}\right)$
+\item $\dlim_{x\to2}\sqrt{\frac{x^2-4}{x-2}+5}$
+\item $\dlim_{x\to0}\cos\left(\pi\,\frac{1-\cos x}{x^2}\right)$
+\item $\dlim_{x\to0}\frac{\sin 3x}{5x}$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $\dlim_{x\to+\infty}\frac{\pi x+1}{2x-3}=\frac\pi2$ et $\sin$ est continue en $\frac\pi2$. La limite est $\sin\frac\pi2=1$.
+\item Pour $x\ne2$, $\frac{x^2-4}{x-2}+5=x+2+5=x+7$, qui tend vers $9$ quand $x\to 2$. La fonction racine carrée est continue en $9$, donc la limite est $\sqrt9=3$.
+\item $\dlim_{x\to0}\pi\,\frac{1-\cos x}{x^2}=\frac\pi2$ et $\cos$ est continue en $\frac\pi2$. La limite est $\cos\frac\pi2=0$.
+\item On pose $X=3x$ ; quand $x\to0$, $X\to0$ :
+\[\begin{aligned}
+\lim_{x\to0}\frac{\sin3x}{5x}&=\lim_{x\to0}\frac35\times\frac{\sin3x}{3x}\\
+&=\frac35\lim_{X\to0}\frac{\sin X}{X}\\
+&=\frac35.
+\end{aligned}\]
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Continuité d'une fonction composée}
+\begin{theoreme}[continuité d'une composée]
+Si $f$ est continue sur un intervalle $I$, si $g$ est continue sur un intervalle $J$ et si, pour tout $x\in I$, $f(x)\in J$, alors $g\circ f$ est \textbf{continue sur $I$}.
+\end{theoreme}
+\begin{preuve}
+Soit $a\in I$. Comme $f$ est continue en $a$, $\dlim_{x\to a}f(x)=f(a)$. Or $f(a)\in J$ et $g$ est continue en $f(a)$. D'après le théorème précédent, $\dlim_{x\to a}g(f(x))=g(f(a))$ : $g\circ f$ est continue en $a$. (Si $a$ est une borne de $I$, on raisonne avec la limite à droite ou à gauche.)
+\end{preuve}
+
+\begin{propriete}[conséquences]
+Si $u$ est continue sur $I$, alors $\sin u$, $\cos u$, $|u|$ et $u^n$ ($n\in\N^*$) sont continues sur $I$. Si de plus $u\ge0$ sur $I$, alors $\sqrt u$ est continue sur $I$.
+\end{propriete}
+
+\Needspace{3cm}
+\begin{exemple}[continuité par composition]
+\textbf{a)} $h(x)=\cos(x^2-3x+1)$ : $x\mapsto x^2-3x+1$ est continue sur $\R$ (polynôme), à valeurs dans $\R$, et $\cos$ est continue sur $\R$. Donc $h$ est continue sur $\R$.
+
+\textbf{b)} $k(x)=\sqrt{x^2-4}$ : $x\mapsto x^2-4$ est continue, et positive sur $]{-\infty}\,;-2]$ et sur $[2\,;+\infty[$ ; la fonction racine carrée est continue sur $[0\,;+\infty[$. Donc $k$ est continue sur $]{-\infty}\,;-2]$ et sur $[2\,;+\infty[$.
+\end{exemple}
+
+\begin{exo}[justifier une continuité]
+\begin{enumerate}
+\item Déterminer l'ensemble de définition de chaque fonction, puis justifier sa continuité sur chacun des intervalles de cet ensemble :
+\[F(x)=\sin\left(\frac{2x+1}{x-1}\right),\qquad H(x)=\sqrt{\frac{x-1}{x+2}}.\]
+\item Soit $\varphi(x)=\frac{\sqrt{x+4}-2}{x}$. Montrer que $\varphi$ est prolongeable par continuité en $0$ et définir ce prolongement.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $\bullet$ $D_F=\R\setminus\{1\}$. La fonction rationnelle $x\mapsto\frac{2x+1}{x-1}$ est continue sur $]{-\infty}\,;1[$ et sur $]1\,;+\infty[$, et $\sin$ est continue sur $\R$. Par composition, $F$ est continue sur chacun de ces deux intervalles.
+
+$\bullet$ $H(x)$ existe si $x\neq-2$ et $\frac{x-1}{x+2}\ge0$. Le tableau de signes donne $D_H=\,]{-\infty}\,;-2[\,\cup\,[1\,;+\infty[$. Sur chacun de ces intervalles, $x\mapsto\frac{x-1}{x+2}$ est continue et positive ; la fonction racine carrée est continue sur $[0\,;+\infty[$. Par composition, $H$ est continue sur $]{-\infty}\,;-2[$ et sur $[1\,;+\infty[$.
+\item $D_\varphi=[-4\,;0[\,\cup\,]0\,;+\infty[$. Pour $x\in D_\varphi$ :
+\[\begin{aligned}
+\varphi(x)&=\frac{(\sqrt{x+4}-2)(\sqrt{x+4}+2)}{x(\sqrt{x+4}+2)}\\
+&=\frac{x+4-4}{x(\sqrt{x+4}+2)}\\
+&=\frac{1}{\sqrt{x+4}+2}.
+\end{aligned}\]
+Donc $\dlim_{x\to0}\varphi(x)=\frac{1}{2+2}=\frac14$, limite réelle : $\varphi$ est prolongeable par continuité en $0$ par la fonction $\psi$ telle que $\psi(x)=\varphi(x)$ si $x\in D_\varphi$ et $\psi(0)=\frac14$.
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Image d'un intervalle et valeurs intermédiaires}
+\subsection{Image d'un intervalle par une fonction continue}
+\begin{activite}[lire l'image d'un intervalle]
+\begin{minipage}{.6\linewidth}
+La courbe ci-contre est celle de la fonction $f$ définie par $f(x)=x^2-4x+1$.
+\begin{enumerate}
+\item Déterminer graphiquement l'ensemble des valeurs prises par $f(x)$ lorsque $x$ décrit $[2\,;4]$.
+\item Même question lorsque $x$ décrit $[0\,;3]$. Obtient-on l'intervalle d'extrémités $f(0)$ et $f(3)$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[repere,width=6.2cm,xmin=-1,xmax=5,ymin=-3.8,ymax=2.8,xtick={1,...,4},ytick={-3,...,2}]
+\addplot[vert,very thick,domain=-.4:4.4]{x^2-4*x+1};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{activite}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item Sur $[2\,;4]$, $f$ est continue et croissante, de $f(2)=-3$ à $f(4)=1$ : $f([2\,;4])=[-3\,;1]$.
+\item Sur $[0\,;3]$, le minimum est $f(2)=-3$ et le maximum est $f(0)=1$ : $f([0\,;3])=[-3\,;1]$. Or $f(0)=1$ et $f(3)=-2$ : on n'obtient pas $[-2\,;1]$, car $f$ n'est pas monotone sur $[0\,;3]$.
+\end{enumerate}
+\end{corrige}
+
+\begin{theoreme}[image d'un intervalle]
+L'image d'un intervalle par une fonction continue est un \textbf{intervalle}. L'image d'un intervalle fermé borné $[a\,;b]$ est l'intervalle fermé borné $[m\,;M]$, où $m$ et $M$ sont le minimum et le maximum de $f$ sur $[a\,;b]$.
+\end{theoreme}
+
+\begin{propriete}[cas d'une fonction continue et strictement monotone]
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|c|c|c|}\hline
+\rowcolor{vert!15}Intervalle $I$ & $f$ strictement croissante & $f$ strictement décroissante\\\hline
+$[a\,;b]$ & $[f(a)\,;f(b)]$ & $[f(b)\,;f(a)]$\\\hline
+$[a\,;b[$ & $\big[f(a)\,;\lim_{b^-}f\big[$ & $\big]\lim_{b^-}f\,;f(a)\big]$\\\hline
+$]a\,;b]$ & $\big]\lim_{a^+}f\,;f(b)\big]$ & $\big[f(b)\,;\lim_{a^+}f\big[$\\\hline
+$]a\,;b[$ & $\big]\lim_{a^+}f\,;\lim_{b^-}f\big[$ & $\big]\lim_{b^-}f\,;\lim_{a^+}f\big[$\\\hline
+\end{tabular}
+\end{center}
+Le tableau reste valable si une borne ouverte est $-\infty$ ou $+\infty$.
+\end{propriete}
+
+\begin{methode}[déterminer $f(I)$]
+Justifier la continuité de $f$ sur $I$, dresser le tableau de variations de $f$ sur $I$, puis lire l'intervalle. Si $f$ n'est pas monotone, on utilise le minimum et le maximum, ou on réunit les images des intervalles où $f$ est monotone.
+\end{methode}
+
+\Needspace{3cm}
+\begin{exemple}[images par $f(x)=x^2-2x$]
+$f$ est continue sur $\R$ et $f'(x)=2(x-1)$ : $f$ est strictement décroissante sur $]{-\infty}\,;1]$ et strictement croissante sur $[1\,;+\infty[$. De plus $f(1)=-1$.
+\begin{itemize}
+\item Sur $[2\,;3]$, $f$ est strictement croissante : $f([2\,;3])=[f(2)\,;f(3)]=[0\,;3]$.
+\item Sur $]{-\infty}\,;1]$, $f$ est strictement décroissante et $\dlim_{x\to-\infty}f(x)=+\infty$ : $f(]{-\infty}\,;1])=[-1\,;+\infty[$.
+\item Sur $[0\,;3]$, $f$ n'est pas monotone : son minimum est $f(1)=-1$ et son maximum est $f(3)=3$, donc $f([0\,;3])=[-1\,;3]$.
+\end{itemize}
+\end{exemple}
+
+\begin{exo}[images d'intervalles]
+Soit $f(x)=\frac{2x+1}{x-1}$. Déterminer l'image par $f$ de $[2\,;4]$, de $]1\,;+\infty[$ et de $]{-\infty}\,;1[$.
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+$f$ est une fonction rationnelle définie, continue et dérivable sur $]{-\infty}\,;1[$ et sur $]1\,;+\infty[$, avec
+\[\begin{aligned}
+f'(x)&=\frac{2(x-1)-(2x+1)}{(x-1)^2}\\
+&=\frac{-3}{(x-1)^2}<0.
+\end{aligned}\]
+$f$ est donc continue et strictement décroissante sur chacun de ces intervalles.
+\begin{itemize}
+\item $f(2)=5$ et $f(4)=3$, donc $f([2\,;4])=[3\,;5]$.
+\item $\dlim_{x\to1^+}f(x)=+\infty$ et $\dlim_{x\to+\infty}f(x)=2$, donc $f(]1\,;+\infty[)=\,]2\,;+\infty[$.
+\item $\dlim_{x\to-\infty}f(x)=2$ et $\dlim_{x\to1^-}f(x)=-\infty$, donc $f(]{-\infty}\,;1[)=\,]{-\infty}\,;2[$.
+\end{itemize}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Théorème des valeurs intermédiaires}
+\begin{theoreme}[valeurs intermédiaires (TVI)]
+\begin{minipage}{.58\linewidth}
+Soit $f$ une fonction \textbf{continue} sur $[a\,;b]$. Pour tout réel $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet \textbf{au moins une} solution dans $[a\,;b]$.
+
+\medskip
+\textbf{Unicité.} Si de plus $f$ est \textbf{strictement monotone} sur $[a\,;b]$, cette solution est \textbf{unique}.
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\draw[->](-.4,0)--(4.8,0)node[below]{$x$};\draw[->](0,-.4)--(0,3.4)node[left]{$y$};
+\draw[vert,very thick](.7,.6)..controls(1.6,.7)and(2.3,2.8)..(4,2.9);
+\draw[dashed](.7,0)node[below]{$a$}--(.7,.6)--(0,.6)node[left]{$f(a)$};
+\draw[dashed](4,0)node[below]{$b$}--(4,2.9)--(0,2.9)node[left]{$f(b)$};
+\draw[orangec,thick,dashed](0,1.74)node[left]{$k$}--(2.115,1.74)--(2.115,0)node[below]{$\alpha$};
+\fill[orangec](2.115,1.74)circle(2pt);
+\end{tikzpicture}
+\end{minipage}
+\end{theoreme}
+
+\begin{propriete}[existence d'un zéro]
+Si $f$ est continue sur $[a\,;b]$ et si $f(a)\times f(b)<0$, alors l'équation $f(x)=0$ admet au moins une solution dans $]a\,;b[$. Si de plus $f$ est strictement monotone sur $[a\,;b]$, cette solution est unique.
+\end{propriete}
+
+\Needspace{3cm}
+\begin{exemple}[utiliser le TVI]
+Montrons que l'équation $\frac12x^3+x-5=5$ admet une unique solution dans $[-2\,;4]$.
+
+$f(x)=\frac12x^3+x-5$ est continue sur $[-2\,;4]$ (polynôme), $f(-2)=-11$ et $f(4)=31$. Comme $5$ est compris entre $-11$ et $31$, l'équation $f(x)=5$ admet au moins une solution dans $[-2\,;4]$. De plus $f'(x)=\frac32x^2+1>0$ : $f$ est strictement croissante, donc cette solution est unique.
+\end{exemple}
+
+\begin{methode}[trouver une valeur approchée d'un zéro $\alpha$]
+Après avoir prouvé que $\alpha$ est l'unique zéro de $f$ dans $[a\,;b]$ :
+\begin{itemize}
+\item \textbf{Balayage :} on calcule $f$ avec un pas de $0{,}1$, puis de $0{,}01$, etc. ; $\alpha$ se trouve entre les deux valeurs consécutives où $f$ change de signe.
+\item \textbf{Dichotomie :} on calcule $f(m)$ avec $m=\frac{a+b}2$. Si $f(a)\times f(m)<0$, alors $\alpha\in\,]a\,;m[$ ; si $f(m)\times f(b)<0$, alors $\alpha\in\,]m\,;b[$ (et si $f(m)=0$, $\alpha=m$). On recommence : à chaque étape, l'amplitude est divisée par $2$.
+\end{itemize}
+\end{methode}
+
+\Needspace{3cm}
+\begin{exemple}[balayage et dichotomie]
+Montrons que $x^3+x-1=0$ admet une unique solution $\alpha$ dans $[0\,;1]$ et encadrons $\alpha$.
+
+On pose $f(x)=x^3+x-1$. $f$ est continue et dérivable sur $[0\,;1]$ (polynôme) et $f'(x)=3x^2+1>0$ : $f$ est strictement croissante. De plus, $f(0)=-1$ et $f(1)=1$, donc $f(0)\times f(1)<0$. L'équation admet donc une unique solution $\alpha\in\,]0\,;1[$.
+
+\textbf{Balayage.} $f(0{,}6)=-0{,}184$ et $f(0{,}7)=0{,}043$, donc $0{,}6<\alpha<0{,}7$. Puis $f(0{,}68)\approx-0{,}006$ et $f(0{,}69)\approx0{,}019$, donc $0{,}68<\alpha<0{,}69$ : c'est un encadrement d'amplitude $10^{-2}$.
+
+\textbf{Dichotomie.}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|}\hline
+\rowcolor{gris!12}Intervalle & Milieu $m$ & $f(m)$ (arrondi) & Amplitude\\\hline
+$[0\,;1]$ & $0{,}5$ & $-0{,}375$ & $1$\\\hline
+$[0{,}5\,;1]$ & $0{,}75$ & $0{,}172$ & $0{,}5$\\\hline
+$[0{,}5\,;0{,}75]$ & $0{,}625$ & $-0{,}131$ & $0{,}25$\\\hline
+$[0{,}625\,;0{,}75]$ & $0{,}6875$ & $0{,}012$ & $0{,}125$\\\hline
+$[0{,}625\,;0{,}6875]$ & & & $0{,}0625$\\\hline
+\end{tabular}
+\end{center}
+Donc $0{,}625<\alpha<0{,}6875$ : l'amplitude est inférieure à $10^{-1}$ après quatre étapes.
+\end{exemple}
+
+\begin{exo}[nombre de solutions et encadrement]
+Soit $f(x)=x^3-3x+1$.
+\begin{enumerate}
+\item Dresser le tableau de variations de $f$ sur $\R$.
+\item Montrer que l'équation $f(x)=0$ admet exactement trois solutions dans $\R$.
+\item Donner un encadrement d'amplitude $10^{-2}$ de la plus grande solution $\alpha$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f'(x)=3x^2-3=3(x-1)(x+1)$, $f(-1)=3$, $f(1)=-1$.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.6,espcl=2.4]{$x$/.8,$f'(x)$/.8,$f$/1.7}{$-\infty$,$-1$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$3$,-/$-1$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\item $f$ est continue sur $\R$ et :
+\begin{itemize}
+\item strictement croissante sur $]{-\infty}\,;-1]$, avec $f(]{-\infty}\,;-1])=\,]{-\infty}\,;3]$ qui contient $0$ : une solution unique ;
+\item strictement décroissante sur $[-1\,;1]$, avec $f([-1\,;1])=[-1\,;3]$ qui contient $0$ : une solution unique ;
+\item strictement croissante sur $[1\,;+\infty[$, avec $f([1\,;+\infty[)=[-1\,;+\infty[$ qui contient $0$ : une solution unique.
+\end{itemize}
+Comme $f(-1)\ne0$ et $f(1)\neq0$, ces trois solutions sont distinctes : il y en a exactement trois.
+\item $\alpha>1$. $f(1{,}5)=-0{,}125$ et $f(1{,}6)=0{,}296$, donc $1{,}5<\alpha<1{,}6$. Puis $f(1{,}53)\approx-0{,}008$ et $f(1{,}54)\approx0{,}032$, donc $\boxed{1{,}53<\alpha<1{,}54}$.
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Fonction réciproque d'une fonction continue et strictement monotone}
+\subsection{Existence, continuité et monotonie}
+\begin{activite}[revenir en arrière]
+Soit $f$ la fonction définie sur $[1\,;+\infty[$ par $f(x)=x^2-2x+3$.
+\begin{enumerate}
+\item Étudier les variations de $f$ et déterminer $J=f([1\,;+\infty[)$.
+\item Soit $y\in J$. Résoudre dans $[1\,;+\infty[$ l'équation $f(x)=y$. Combien trouve-t-on de solutions ?
+\end{enumerate}
+\end{activite}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f'(x)=2(x-1)$, strictement positif sur $]1\,;+\infty[$ : $f$ est strictement croissante. Comme $f$ est continue, $f(1)=2$ et $\dlim_{x\to+\infty}f(x)=+\infty$, on a $J=[2\,;+\infty[$.
+\item Pour $x\ge1$ et $y\ge2$ :
+\[\begin{aligned}
+f(x)=y&\Leftrightarrow (x-1)^2+2=y\\
+&\Leftrightarrow (x-1)^2=y-2\\
+&\Leftrightarrow x-1=\sqrt{y-2}\quad(\text{car }x-1\ge0)\\
+&\Leftrightarrow x=1+\sqrt{y-2}.
+\end{aligned}\]
+Chaque $y$ de $J$ a un unique antécédent dans $[1\,;+\infty[$ : $f$ est une \textbf{bijection} de $[1\,;+\infty[$ sur $[2\,;+\infty[$.
+\end{enumerate}
+\end{corrige}
+
+\begin{theoreme}[théorème de la bijection]
+Si $f$ est \textbf{continue} et \textbf{strictement monotone} sur un intervalle $I$, alors :
+\begin{enumerate}
+\item $f$ réalise une \textbf{bijection} de $I$ sur l'intervalle $J=f(I)$ ; elle admet donc une fonction \textbf{réciproque} $\rec$, définie sur $J$ et à valeurs dans $I$ ;
+\item $\rec$ est \textbf{continue} sur $J$ ;
+\item $\rec$ est \textbf{strictement monotone} sur $J$, de \textbf{même sens de variation} que $f$.
+\end{enumerate}
+\end{theoreme}
+
+\begin{preuve}
+\emph{(point 1)} Tout $y\in J=f(I)$ a au moins un antécédent dans $I$. Si $x_1\neq x_2$, par exemple $x_1<x_2$, la stricte monotonie donne $f(x_1)\ne f(x_2)$ : l'antécédent est unique.
+
+\emph{(point 3, $f$ strictement croissante)} Soit $y_1<y_2$ dans $J$, $x_1=\rec(y_1)$ et $x_2=\rec(y_2)$. Si on avait $x_1\ge x_2$, on aurait $f(x_1)\ge f(x_2)$, c'est-à-dire $y_1\ge y_2$ : contradiction. Donc $x_1<x_2$ et $\rec$ est strictement croissante. La démarche est la même si $f$ est décroissante. Le point 2 est admis.
+\end{preuve}
+
+\begin{propriete}[relations entre $f$ et $\rec$]
+\begin{itemize}
+\item Pour $x\in I$ et $y\in J$ : $\quad y=f(x)\Leftrightarrow x=\rec(y)$.
+\item $\rec(f(x))=x$ pour tout $x\in I$, et $f(\rec(x))=x$ pour tout $x\in J$.
+\end{itemize}
+\end{propriete}
+
+\begin{remarque}
+Ne pas confondre $\rec(x)$, image de $x$ par la réciproque, avec $\frac{1}{f(x)}$, inverse de $f(x)$.
+\end{remarque}
+
+\Needspace{3cm}
+\begin{exemple}[trouver une réciproque]
+\textbf{a)} $f(x)=2x+3$ est continue et strictement croissante sur $\R$ : c'est une bijection de $\R$ sur $\R$.
+\[\begin{aligned}
+y=2x+3&\Leftrightarrow 2x=y-3\\
+&\Leftrightarrow x=\frac{y-3}2.
+\end{aligned}\]
+Donc $\rec(x)=\frac{x-3}2$ ; elle est continue et strictement croissante sur $\R$.
+
+\textbf{b)} $g(x)=x^2+1$ est continue et strictement décroissante sur $]{-\infty}\,;0]$ : c'est une bijection de $]{-\infty}\,;0]$ sur $[1\,;+\infty[$. Pour $x\le0$ et $y\ge1$ :
+\[\begin{aligned}
+y=x^2+1&\Leftrightarrow x^2=y-1\\
+&\Leftrightarrow x=-\sqrt{y-1}\quad(\text{car }x\le0).
+\end{aligned}\]
+Donc $g^{-1}(x)=-\sqrt{x-1}$ ; elle est continue et strictement décroissante sur $[1\,;+\infty[$.
+\end{exemple}
+
+\Needspace{6cm}
+\begin{exemple}[calculer $\rec(y_0)$ sans connaître $\rec$]
+$f(x)=x^2+3x-1$ est une bijection de $[0\,;+\infty[$ sur $[-1\,;+\infty[$. Pour calculer $\rec(3)$, on cherche $x\ge0$ tel que $f(x)=3$ :
+\[\begin{aligned}
+f(x)=3&\Leftrightarrow x^2+3x-4=0\\
+&\Leftrightarrow (x-1)(x+4)=0\\
+&\Leftrightarrow x=1\quad(\text{car }x\ge0).
+\end{aligned}\]
+Donc $\rec(3)=1$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Représentation graphique de la réciproque}
+\begin{propriete}[symétrie des courbes]
+Dans un repère \textbf{orthonormé}, les courbes de $f$ et de $\rec$ sont \textbf{symétriques par rapport à la droite d'équation $y=x$}.
+\end{propriete}
+\begin{preuve}
+$M(a\,;b)\in\Cf\Leftrightarrow b=f(a)\Leftrightarrow a=\rec(b)\Leftrightarrow M'(b\,;a)\in\mathcal C_{\rec}$. Or, en repère orthonormé, $M(a\,;b)$ et $M'(b\,;a)$ sont symétriques par rapport à la droite $y=x$.
+\end{preuve}
+
+\begin{methode}[tracer $\mathcal C_{\rec}$ à partir de $\Cf$]
+\begin{enumerate}
+\item Tracer la droite $y=x$ dans un repère orthonormé.
+\item Choisir des points $(a\,;b)$ de $\Cf$ et placer les points $(b\,;a)$.
+\item Transformer aussi les tangentes et asymptotes : une tangente horizontale devient verticale, l'asymptote $x=a$ devient $y=a$, l'asymptote $y=b$ devient $x=b$.
+\end{enumerate}
+\end{methode}
+
+\Needspace{3cm}
+\begin{exemple}[tracer la courbe de la réciproque]
+Pour $f(x)=x^2-2x+3$ sur $[1\,;+\infty[$ (activité 3), $\rec(x)=1+\sqrt{x-2}$ sur $[2\,;+\infty[$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=9.5cm,xmin=-.6,xmax=7,ymin=-.6,ymax=6.8,xtick={1,...,6},ytick={1,...,6}]
+\addplot[vert,very thick,domain=1:2.9]{x^2-2*x+3};
+\addplot[orangec,very thick,domain=0:2.1,variable=\t]({t^2+2},{1+t});
+\addplot[gray,dashed,domain=-.5:6.5]{x};
+\addplot[only marks,mark=*,mark size=1.6pt,vert]coordinates{(1,2)(2,3)(2.732,5)};
+\addplot[only marks,mark=*,mark size=1.6pt,orangec]coordinates{(2,1)(3,2)(5,2.732)};
+\node[vert]at(axis cs:2.2,5.6){$\Cf$};\node[orangec]at(axis cs:5.7,2.45){$\mathcal C_{\rec}$};
+\node[gray]at(axis cs:5.3,6.2){$y=x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+$\Cf$ a une demi-tangente horizontale en $(1\,;2)$ ; $\mathcal C_{\rec}$ a donc une demi-tangente verticale en $(2\,;1)$.
+\end{exemple}
+
+\begin{exo}[étude d'une réciproque]
+Soit $f$ la fonction définie sur $I=\,]{-1}\,;+\infty[$ par $f(x)=\frac{2x-1}{x+1}$.
+\begin{enumerate}
+\item Montrer que $f$ réalise une bijection de $I$ sur un intervalle $J$ à préciser.
+\item Justifier que $\rec$ est continue et donner son sens de variation, sans calculer $\rec(x)$.
+\item Déterminer $\rec(x)$ pour $x\in J$.
+\item Tracer $\Cf$, puis $\mathcal C_{\rec}$, dans un même repère orthonormé.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f$ est rationnelle, donc continue et dérivable sur $I$, et
+\[\begin{aligned}
+f'(x)&=\frac{2(x+1)-(2x-1)}{(x+1)^2}\\
+&=\frac{3}{(x+1)^2}>0.
+\end{aligned}\]
+$f$ est continue et strictement croissante sur $I$ : elle réalise une bijection de $I$ sur $J=f(I)$. Comme $\dlim_{x\to-1^+}f(x)=-\infty$ et $\dlim_{x\to+\infty}f(x)=2$, on a $J=\,]{-\infty}\,;2[$.
+\item $f$ étant continue et strictement croissante sur $I$, $\rec$ est continue et strictement croissante sur $J$.
+\item Pour $x\in J$ et $y\in I$ :
+\[\begin{aligned}
+y=\rec(x)&\Leftrightarrow x=\frac{2y-1}{y+1}\\
+&\Leftrightarrow xy+x=2y-1\\
+&\Leftrightarrow y(x-2)=-1-x\\
+&\Leftrightarrow y=\frac{x+1}{2-x}.
+\end{aligned}\]
+Donc $\rec(x)=\frac{x+1}{2-x}$ pour tout $x\in\,]{-\infty}\,;2[$.
+\item $\Cf$ a pour asymptotes $x=-1$ et $y=2$ ; $\mathcal C_{\rec}$ a donc pour asymptotes $y=-1$ et $x=2$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=9cm,xmin=-5,xmax=5.5,ymin=-5,ymax=5.3,xtick={-4,...,5},ytick={-4,...,4}]
+\addplot[vert,very thick,domain=-.57:5.2]{(2*x-1)/(x+1)};
+\addplot[orangec,very thick,domain=-5:1.49]{(x+1)/(2-x)};
+\addplot[gray,dashed,domain=-5:5]{x};
+\addplot[vert,dashed]coordinates{(-1,-5)(-1,5)};\addplot[vert,dashed]coordinates{(-5,2)(5.3,2)};
+\addplot[orangec,dashed]coordinates{(2,-5)(2,5)};\addplot[orangec,dashed]coordinates{(-5,-1)(5.3,-1)};
+\node[vert]at(axis cs:4.5,1.1){$\Cf$};\node[orangec]at(axis cs:.7,3.4){$\mathcal C_{\rec}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Dérivation}
+\subsection{Rappels}
+\begin{definition}[nombre dérivé]
+$f$ est \textbf{dérivable en $x_0$} si $\dlim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$ existe et est \textbf{réelle}. Cette limite est le nombre dérivé $f'(x_0)$, et la tangente à $\Cf$ au point d'abscisse $x_0$ a pour équation $y=f'(x_0)(x-x_0)+f(x_0)$.
+\end{definition}
+
+\Needspace{3cm}
+\begin{exemple}[nombre dérivé et tangente]
+Soit $f(x)=x^2-3x$ et $x_0=2$. On a $f(2)=-2$ et, pour $x\neq2$ :
+\[\begin{aligned}
+\frac{f(x)-f(2)}{x-2}&=\frac{x^2-3x+2}{x-2}\\
+&=\frac{(x-1)(x-2)}{x-2}\\
+&=x-1,
+\end{aligned}\]
+qui tend vers $1$. Donc $f$ est dérivable en $2$ et $f'(2)=1$. La tangente au point d'abscisse $2$ a pour équation $y=1\times(x-2)-2$, soit $y=x-4$.
+\end{exemple}
+
+\begin{propriete}[à retenir]
+\begin{itemize}
+\item Si $f$ est dérivable en $x_0$, alors $f$ est continue en $x_0$. \textbf{La réciproque est fausse} : $x\mapsto|x|$ est continue en $0$ mais n'y est pas dérivable.
+\item Si $f$ est continue en $x_0$ et si le taux $\frac{f(x)-f(x_0)}{x-x_0}$ tend vers $\pm\infty$ quand $x\to x_0^+$ (ou $x_0^-$), $f$ n'est pas dérivable en $x_0$ et $\Cf$ a une \textbf{demi-tangente verticale} au point d'abscisse $x_0$.
+\end{itemize}
+\end{propriete}
+
+\begin{definition}[dérivabilité à gauche, à droite]
+$f$ est \textbf{dérivable à droite} (resp. \textbf{à gauche}) en $x_0$ si le taux $\frac{f(x)-f(x_0)}{x-x_0}$ admet une limite \textbf{réelle} quand $x\to x_0^+$ (resp. $x\to x_0^-$). Cette limite est notée $f'_d(x_0)$ (resp. $f'_g(x_0)$).
+
+Si $f$ est définie sur un intervalle ouvert contenant $x_0$, alors $f$ est dérivable en $x_0$ si et seulement si $f'_g(x_0)$ et $f'_d(x_0)$ existent et sont \textbf{égaux}.
+\end{definition}
+
+\begin{center}
+\renewcommand{\arraystretch}{2.3}
+\begin{tabular}{|c|c|c||c|c|}\hline
+\rowcolor{vert!15}$f(x)$ & $f'(x)$ & Dérivable sur & Opération & Dérivée\\\hline
+$x^n\ (n\in\N^*)$ & $nx^{n-1}$ & $\R$ & $u+v$ & $u'+v'$\\\hline
+$\frac1x$ & $-\frac1{x^2}$ & $\R^*$ & $ku\ (k\in\R)$ & $ku'$\\\hline
+$\sqrt x$ & $\frac1{2\sqrt x}$ & $]0\,;+\infty[$ & $uv$ & $u'v+uv'$\\\hline
+$\sin x$ & $\cos x$ & $\R$ & $\frac1v$ & $-\frac{v'}{v^2}$\\\hline
+$\cos x$ & $-\sin x$ & $\R$ & $\frac uv$ & $\frac{u'v-uv'}{v^2}$\\\hline
+$\tan x$ & $1+\tan^2x=\frac1{\cos^2x}$ & $x\ne\frac\pi2+k\pi,\ k\in\Z$ & &\\\hline
+\end{tabular}
+\end{center}
+
+\Needspace{3cm}
+\begin{exemple}[utiliser le tableau]
+\textbf{a)} $f(x)=x^2\cos x$ sur $\R$ : $f'(x)=2x\cos x-x^2\sin x$.
+
+\textbf{b)} $g(x)=\frac{3x-1}{x+2}$ sur $\R\setminus\{-2\}$ :
+\[\begin{aligned}
+g'(x)&=\frac{3(x+2)-(3x-1)}{(x+2)^2}\\
+&=\frac7{(x+2)^2}.
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Interprétation géométrique de la dérivée}
+Soit $f$ une fonction continue en $x_0$ et $A(x_0\,;f(x_0))$ le point de $\Cf$ d'abscisse $x_0$. Le taux $\frac{f(x)-f(x_0)}{x-x_0}$ est le coefficient directeur de la sécante $(AM)$, où $M(x\,;f(x))$. Quand $x$ tend vers $x_0$, $M$ se rapproche de $A$ : si $f$ est dérivable en $x_0$, la sécante tend vers la \textbf{tangente} en $A$, de coefficient directeur $f'(x_0)$.
+
+\begin{propriete}[interprétation géométrique du nombre dérivé]
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|>{\centering\arraybackslash}m{5.6cm}|>{\centering\arraybackslash}m{2.9cm}|>{\centering\arraybackslash}m{6.3cm}|}\hline
+\rowcolor{vert!15}\textbf{La limite} & \textbf{Dérivabilité en $x_0$} & \textbf{Interprétation géométrique : $(\Cf)$ admet}\\\hline
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=a\ (a\neq0)$ & \multirow{2}{=}[-8pt]{\centering $f$ est dérivable en $x_0$} & Une tangente au point $A\left(x_0\,;f(x_0)\right)$ de~coefficient directeur~$a$\\
+\cline{1-1}\cline{3-3}
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=0$ & & Une tangente horizontale au point $A\left(x_0\,;f(x_0)\right)$\\\hline
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}=a\ (a\neq0)$ & \multirow{2}{=}[-8pt]{\centering $f$ est dérivable à droite en $x_0$} & Une demi-tangente à droite au point $A\left(x_0\,;f(x_0)\right)$ de~coefficient directeur~$a$\\
+\cline{1-1}\cline{3-3}
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}=0$ & & Une demi-tangente horizontale à droite au point $A\left(x_0\,;f(x_0)\right)$\\\hline
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}=-\infty$ & \multirow{2}{=}[-8pt]{\centering $f$ n'est pas dérivable à droite en $x_0$} & Une demi-tangente verticale à droite au point $A\left(x_0\,;f(x_0)\right)$ dirigée vers~le~bas\\
+\cline{1-1}\cline{3-3}
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}=+\infty$ & & Une demi-tangente verticale à droite au point $A\left(x_0\,;f(x_0)\right)$ dirigée vers~le~haut\\\hline
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0}=a\ (a\neq0)$ & \multirow{2}{=}[-8pt]{\centering $f$ est dérivable à gauche en $x_0$} & Une demi-tangente à gauche au point $A\left(x_0\,;f(x_0)\right)$ de~coefficient directeur~$a$\\
+\cline{1-1}\cline{3-3}
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0}=0$ & & Une demi-tangente horizontale à gauche au point $A\left(x_0\,;f(x_0)\right)$\\\hline
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0}=-\infty$ & \multirow{2}{=}[-8pt]{\centering $f$ n'est pas dérivable à gauche en $x_0$} & Une demi-tangente verticale à gauche au point $A\left(x_0\,;f(x_0)\right)$ dirigée vers~le~haut\\
+\cline{1-1}\cline{3-3}
+\rule[-17pt]{0pt}{40pt}$\lim_{x\to x_0^-}\frac{f(x)-f(x_0)}{x-x_0}=+\infty$ & & Une demi-tangente verticale à gauche au point $A\left(x_0\,;f(x_0)\right)$ dirigée vers~le~bas\\\hline
+\end{tabular}
+\end{center}
+Si $f'_g(x_0)$ et $f'_d(x_0)$ existent mais sont différents, $f$ n'est pas dérivable en $x_0$ et $A$ est un \textbf{point anguleux}.
+\end{propriete}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.92]
+\begin{scope}
+\draw[->](-.2,0)--(3.5,0);\draw[->](0,-.2)--(0,2.9);
+\draw[vert,very thick,domain=.3:3.1]plot(\x,{.3+.25*\x*\x});
+\draw[orangec,thick](.7,.12)--(2.9,2.1);
+\fill[bleu](1.8,1.11)circle(2pt)node[above left]{$A$};
+\node[font=\small,align=center]at(1.6,-.75){Tangente de\\coefficient $f'(x_0)$};
+\end{scope}
+\begin{scope}[xshift=4.5cm]
+\draw[->](-.2,0)--(3.5,0);\draw[->](0,-.2)--(0,2.9);
+\draw[vert,very thick,domain=.3:3]plot(\x,{2.2-.9*(\x-1.65)*(\x-1.65)});
+\draw[orangec,thick](.6,2.2)--(2.7,2.2);
+\fill[bleu](1.65,2.2)circle(2pt)node[above]{$A$};
+\node[font=\small,align=center]at(1.6,-.75){Tangente horizontale\\$f'(x_0)=0$};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\draw[->](-.2,0)--(3.5,0);\draw[->](0,-.2)--(0,2.9);
+\draw[vert,very thick](.4,2.2)--(1.6,.7);
+\draw[vert,very thick,domain=1.6:3.1]plot(\x,{.7+.75*(\x-1.6)*(\x-1.6)+.25*(\x-1.6)});
+\draw[orangec,thick,->](1.6,.7)--(.9,1.575);\draw[orangec,thick,->](1.6,.7)--(2.8,1);
+\fill[bleu](1.6,.7)circle(2pt)node[below]{$A$};
+\node[font=\small,align=center]at(1.6,-.75){Point anguleux\\$f'_g(x_0)\neq f'_d(x_0)$};
+\end{scope}
+\begin{scope}[xshift=13.5cm]
+\draw[->](-.2,0)--(3.5,0);\draw[->](0,-.2)--(0,2.9);
+\draw[vert,very thick,domain=0:1.45,samples=60]plot({.9+\x*\x},{.6+1.2*\x});
+\draw[orangec,thick,->](.9,.6)--(.9,1.9);
+\fill[bleu](.9,.6)circle(2pt)node[below left]{$A$};
+\node[font=\small,align=center]at(1.6,-.75){Demi-tangente verticale\\à droite, vers le haut};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{methode}[interpréter une dérivabilité]
+\begin{enumerate}
+\item Calculer la limite du taux $\frac{f(x)-f(x_0)}{x-x_0}$ en $x_0$ (à gauche et à droite si l'expression de $f$ change en $x_0$).
+\item Conclure sur la dérivabilité : la limite doit être un \textbf{réel}, le même des deux côtés.
+\item Traduire pour la courbe : tangente, demi-tangentes ou demi-tangente verticale au point $A(x_0\,;f(x_0))$.
+\end{enumerate}
+\end{methode}
+
+\Needspace{3cm}
+\begin{exemple}[trois situations en $x_0=0$]
+\textbf{a)} $f(x)=x^2+1$ : $\frac{f(x)-f(0)}x=x\to0$. $f$ est dérivable en $0$, $f'(0)=0$ : tangente \textbf{horizontale} au point $(0\,;1)$.
+
+\textbf{b)} $g(x)=|x|$ : le taux $\frac{|x|}x$ vaut $1$ si $x>0$ et $-1$ si $x<0$. $g'_d(0)=1$ et $g'_g(0)=-1$ : $g$ n'est pas dérivable en $0$ et $O$ est un \textbf{point anguleux}.
+
+\textbf{c)} $h(x)=\sqrt x$ : $\frac{h(x)-h(0)}x=\frac{\sqrt x}x=\frac1{\sqrt x}\to+\infty$ quand $x\to0^+$. $h$ n'est pas dérivable à droite en $0$ : \textbf{demi-tangente verticale} en $O$, dirigée vers le haut.
+\end{exemple}
+
+\begin{exo}[dérivabilité et interprétation]
+Étudier la dérivabilité de la fonction en $x_0$, puis interpréter géométriquement le résultat.
+\begin{enumerate}
+\item $f(x)=\frac{x}{2x+1}$ en $x_0=-1$.
+\item $g(x)=x|x-1|$ en $x_0=1$.
+\item $h(x)=\sqrt{2-x}$ en $x_0=2$, à gauche.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f(-1)=1$ et, pour $x\neq-1$ et $x\ne-\frac12$ :
+\[\begin{aligned}
+\frac{f(x)-f(-1)}{x-(-1)}&=\frac{x-(2x+1)}{(2x+1)(x+1)}\\
+&=\frac{-(x+1)}{(2x+1)(x+1)}\\
+&=\frac{-1}{2x+1},
+\end{aligned}\]
+qui tend vers $1$ quand $x\to-1$. Donc $f$ est dérivable en $-1$ et $f'(-1)=1$.
+
+\textbf{Interprétation :} $\Cf$ admet au point $(-1\,;1)$ une tangente de coefficient directeur $1$, d'équation $y=x+2$.
+\item $g(1)=0$ et, pour $x\neq1$, $\frac{g(x)-g(1)}{x-1}=\frac{x|x-1|}{x-1}$.
+\begin{itemize}
+\item Si $x>1$, ce taux est égal à $x$ : $g'_d(1)=1$.
+\item Si $x<1$, ce taux est égal à $-x$ : $g'_g(1)=-1$.
+\end{itemize}
+Comme $g'_g(1)\neq g'_d(1)$, $g$ n'est pas dérivable en $1$.
+
+\textbf{Interprétation :} $\mathcal C_g$ admet au point $(1\,;0)$ deux demi-tangentes, de coefficient directeur $-1$ à gauche et $1$ à droite. C'est un point anguleux.
+\item $h(2)=0$ et, pour $x<2$ :
+\[\begin{aligned}
+\frac{h(x)-h(2)}{x-2}&=\frac{\sqrt{2-x}}{-(2-x)}\\
+&=\frac{-1}{\sqrt{2-x}},
+\end{aligned}\]
+qui tend vers $-\infty$ quand $x\to2^-$. Donc $h$ n'est pas dérivable à gauche en $2$.
+
+\textbf{Interprétation :} $\mathcal C_h$ admet au point $(2\,;0)$ une demi-tangente verticale dirigée vers le haut.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Dérivée d'une fonction composée}
+\begin{activite}[conjecturer une formule]
+Soit $u(x)=3x+1$, $g(x)=x^2$ et $h=g\circ u$.
+\begin{enumerate}
+\item Développer $h(x)$ puis calculer $h'(x)$.
+\item Calculer $u'(x)\times g'(u(x))$. Que constate-t-on ?
+\end{enumerate}
+\end{activite}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $h(x)=(3x+1)^2=9x^2+6x+1$, donc $h'(x)=18x+6$.
+\item
+$\begin{aligned}[t]
+u'(x)\times g'(u(x))&=3\times2(3x+1)\\
+&=18x+6.
+\end{aligned}$
+
+On constate que $h'(x)=u'(x)\times g'(u(x))$.
+\end{enumerate}
+\end{corrige}
+
+\begin{theoreme}[dérivée d'une composée]
+Si $f$ est dérivable sur un intervalle $I$, si $g$ est dérivable sur un intervalle $J$ et si $f(x)\in J$ pour tout $x\in I$, alors $g\circ f$ est \textbf{dérivable sur $I$} et, pour tout $x\in I$,
+\[(g\circ f)'(x)=f'(x)\times g'\big(f(x)\big).\]
+\end{theoreme}
+\begin{preuve}
+Soit $a\in I$ et $b=f(a)$. On pose $\varphi(y)=\frac{g(y)-g(b)}{y-b}$ si $y\neq b$ et $\varphi(b)=g'(b)$. Comme $g$ est dérivable en $b$, $\varphi$ est continue en $b$. Pour tout $y\in J$, $g(y)-g(b)=\varphi(y)(y-b)$. Donc, pour $x\neq a$ :
+\[\frac{g(f(x))-g(f(a))}{x-a}=\varphi(f(x))\times\frac{f(x)-f(a)}{x-a}.\]
+$f$ est continue en $a$, donc $\dlim_{x\to a}\varphi(f(x))=\varphi(b)=g'(f(a))$ (limite d'une composée), et le second facteur tend vers $f'(a)$. Le produit tend donc vers $g'(f(a))\times f'(a)$.
+\end{preuve}
+
+\begin{propriete}[formules usuelles]
+$u$ étant une fonction dérivable sur $I$ :
+\begin{center}
+\renewcommand{\arraystretch}{2.3}
+\begin{tabular}{|c|c|c|}\hline
+\rowcolor{vert!15}Fonction & Dérivée & Condition sur $I$\\\hline
+$u^n\ (n\in\N,\ n\geq2)$ & $n\,u'\,u^{n-1}$ & aucune\\\hline
+$\frac1{u^n}\ (n\in\N^*)$ & $-\frac{n\,u'}{u^{n+1}}$ & $u\neq0$\\\hline
+$\sqrt u$ & $\frac{u'}{2\sqrt u}$ & $u>0$\\\hline
+$\sin u$ & $u'\cos u$ & aucune\\\hline
+$\cos u$ & $-u'\sin u$ & aucune\\\hline
+$\tan u$ & $u'(1+\tan^2u)$ & $\cos u\neq0$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\Needspace{3cm}
+\begin{exemple}[une composée de chaque type]
+\textbf{a)} $f(x)=(x^2+1)^5$ sur $\R$ : $u(x)=x^2+1$, $u'(x)=2x$, donc $f'(x)=5\times2x\,(x^2+1)^4=10x(x^2+1)^4$.
+
+\textbf{b)} $g(x)=\sqrt{3x+1}$ sur $\left]-\frac13\,;+\infty\right[$ : $u(x)=3x+1>0$, $u'(x)=3$, donc $g'(x)=\frac3{2\sqrt{3x+1}}$.
+
+\textbf{c)} $h(x)=\cos(3x^2+1)$ sur $\R$ : $u(x)=3x^2+1$, $u'(x)=6x$, donc $h'(x)=-6x\sin(3x^2+1)$.
+
+\textbf{d)} $k(x)=\frac1{(x^2+x+1)^2}$ sur $\R$ : $u(x)=x^2+x+1$ ne s'annule pas ($\Delta=-3$), $u'(x)=2x+1$, donc $k'(x)=-\frac{2(2x+1)}{(x^2+x+1)^3}$.
+\end{exemple}
+
+\begin{exo}[dériver une composée]
+\begin{enumerate}
+\item Justifier la dérivabilité de chaque fonction sur l'ensemble indiqué, puis calculer sa dérivée :
+\begin{multicols}{2}
+\begin{enumerate}
+\item $f(x)=(2x^3-x)^4$ sur $\R$
+\item $g(x)=\sqrt{x^2+4}$ sur $\R$
+\item $h(x)=\sin^3(2x)$ sur $\R$
+\item $k(x)=\left(\frac{x-1}{x+2}\right)^3$ sur $]{-2}\,;+\infty[$
+\end{enumerate}
+\end{multicols}
+\item Soit $p(x)=\sqrt{x^2-1}$ sur $[1\,;+\infty[$. Étudier la dérivabilité de $p$ à droite en $1$ et interpréter graphiquement.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item $u:x\mapsto2x^3-x$ est dérivable sur $\R$ (polynôme), ainsi que $X\mapsto X^4$ ; donc $f$ l'est aussi :
+\[f'(x)=4(6x^2-1)(2x^3-x)^3.\]
+\item $u:x\mapsto x^2+4$ est dérivable et strictement positive sur $\R$, donc $g=\sqrt u$ est dérivable sur $\R$ :
+\[\begin{aligned}
+g'(x)&=\frac{2x}{2\sqrt{x^2+4}}\\
+&=\frac{x}{\sqrt{x^2+4}}.
+\end{aligned}\]
+\item $u:x\mapsto\sin2x$ est dérivable sur $\R$, avec $u'(x)=2\cos2x$, donc $h=u^3$ est dérivable sur $\R$ :
+\[\begin{aligned}
+h'(x)&=3\times2\cos2x\times\sin^2(2x)\\
+&=6\cos(2x)\sin^2(2x).
+\end{aligned}\]
+\item $u:x\mapsto\frac{x-1}{x+2}$ est dérivable sur $]{-2}\,;+\infty[$, avec $u'(x)=\frac{(x+2)-(x-1)}{(x+2)^2}=\frac3{(x+2)^2}$, donc $k=u^3$ l'est aussi :
+\[\begin{aligned}
+k'(x)&=3\times\frac{3}{(x+2)^2}\times\left(\frac{x-1}{x+2}\right)^2\\
+&=\frac{9(x-1)^2}{(x+2)^4}.
+\end{aligned}\]
+\end{enumerate}
+\item Pour $x>1$ :
+\[\begin{aligned}
+\frac{p(x)-p(1)}{x-1}&=\frac{\sqrt{(x-1)(x+1)}}{x-1}\\
+&=\sqrt{\frac{x+1}{x-1}}.
+\end{aligned}\]
+Or $\dlim_{x\to1^+}\frac{x+1}{x-1}=+\infty$, donc le taux tend vers $+\infty$ : $p$ n'est pas dérivable à droite en $1$ et sa courbe a une demi-tangente verticale au point $(1\,;0)$.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Dérivée d'une fonction réciproque}
+\begin{theoreme}[dérivée de la réciproque]
+Soit $f$ une fonction dérivable et strictement monotone sur un intervalle $I$, et $J=f(I)$. Si $f'$ \textbf{ne s'annule pas} sur $I$, alors $\rec$ est \textbf{dérivable sur $J$} et, pour tout $x\in J$,
+\[(\rec)'(x)=\frac{1}{f'\big(\rec(x)\big)}.\]
+En particulier, si $b=f(a)$ avec $f'(a)\neq0$ : $\quad(\rec)'(b)=\frac1{f'(a)}$.
+\end{theoreme}
+\begin{preuve}
+Soit $b\in J$ et $a=\rec(b)$. Pour $y\in J$, $y\ne b$, on pose $x=\rec(y)$, donc $x\neq a$ et
+\[\begin{aligned}
+\frac{\rec(y)-\rec(b)}{y-b}&=\frac{x-a}{f(x)-f(a)}\\
+&=\frac{1}{\dfrac{f(x)-f(a)}{x-a}}.
+\end{aligned}\]
+$\rec$ étant continue en $b$, $x$ tend vers $a$ quand $y$ tend vers $b$. La limite est donc $\frac1{f'(a)}$.
+\end{preuve}
+\begin{remarque}
+Si $f'(a)=0$, $\rec$ n'est pas dérivable en $b=f(a)$ : $\Cf$ a une tangente horizontale au point $(a\,;b)$, donc $\mathcal C_{\rec}$ a une tangente verticale au point $(b\,;a)$.
+\end{remarque}
+
+\Needspace{3cm}
+\begin{exemple}[calculer $(\rec)'(b)$]
+Soit $f(x)=x^3+x+1$. $f$ est continue sur $\R$ et $f'(x)=3x^2+1>0$ : $f$ est une bijection de $\R$ sur $\R$. On ne sait pas exprimer simplement $\rec(x)$, mais $f(1)=3$, donc $\rec(3)=1$ et
+\[\begin{aligned}
+(\rec)'(3)&=\frac1{f'(1)}\\
+&=\frac14.
+\end{aligned}\]
+\end{exemple}
+
+\begin{exo}[dérivée d'une réciproque]
+Soit $f$ la fonction définie sur $I=\left]-\frac\pi2\,;\frac\pi2\right[$ par $f(x)=\tan x$.
+\begin{enumerate}
+\item Montrer que $f$ réalise une bijection de $I$ sur $\R$.
+\item Montrer que $\rec$ est dérivable sur $\R$ et que $(\rec)'(x)=\frac1{1+x^2}$.
+\item Écrire une équation de la tangente à $\mathcal C_{\rec}$ au point d'abscisse $1$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f$ est continue et dérivable sur $I$ et $f'(x)=1+\tan^2x>0$ : $f$ est strictement croissante. De plus $\dlim_{x\to-\frac\pi2^+}\tan x=-\infty$ et $\dlim_{x\to\frac\pi2^-}\tan x=+\infty$. Donc $f$ réalise une bijection de $I$ sur $\R$.
+\item $f'$ ne s'annule pas sur $I$, donc $\rec$ est dérivable sur $\R$ et
+\[\begin{aligned}
+(\rec)'(x)&=\frac1{1+\tan^2\big(\rec(x)\big)}\\
+&=\frac1{1+x^2}\qquad\text{car }\tan\big(\rec(x)\big)=x.
+\end{aligned}\]
+\item $\tan\frac\pi4=1$ et $\frac\pi4\in I$, donc $\rec(1)=\frac\pi4$ ; de plus $(\rec)'(1)=\frac12$. La tangente a pour équation $y=\frac12(x-1)+\frac\pi4$.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Dérivées successives et points d'inflexion}
+\begin{definition}[dérivée seconde, dérivée troisième]
+Soit $f$ une fonction dérivable sur un intervalle $I$.
+\begin{itemize}
+\item Si $f'$ est dérivable sur $I$, sa dérivée est la \textbf{dérivée seconde} de $f$, notée $f''$ : $\ f''=(f')'$.
+\item Si $f''$ est dérivable sur $I$, sa dérivée est la \textbf{dérivée troisième} de $f$, notée $f'''$ ou $f^{(3)}$ : $\ f'''=(f'')'$.
+\end{itemize}
+Les fonctions $f'$, $f''$ et $f'''$ sont des \textbf{dérivées successives} de $f$.
+\end{definition}
+
+\Needspace{3cm}
+\begin{exemple}[calculer des dérivées successives]
+\textbf{a)} $f(x)=x^3-2x^2+x$ : $f'(x)=3x^2-4x+1$, $f''(x)=6x-4$ et $f'''(x)=6$.
+
+\textbf{b)} $g(x)=\frac1x$ sur $\R^*$ : $g'(x)=-\frac1{x^2}$, $g''(x)=\frac2{x^3}$ et $g'''(x)=-\frac6{x^4}$.
+
+\textbf{c)} \textbf{En physique :} si un mobile a pour position $x(t)=5t^2+2t$ (en mètres, $t$ en secondes), sa vitesse est $x'(t)=10t+2$ (en m/s) et son accélération est $x''(t)=10$ (en m/s$^2$).
+\end{exemple}
+
+\begin{propriete}[interpréter les signes de $f'$ et de $f''$]
+Sur un intervalle $K$ où $f$ est deux fois dérivable :
+\begin{itemize}
+\item si $f'>0$, $f$ est strictement croissante : $\Cf$ \og monte \fg{} ; si $f'<0$, $f$ est strictement décroissante : $\Cf$ \og descend \fg{} ;
+\item si $f''>0$, $\Cf$ est \textbf{au-dessus} de ses tangentes ($f$ est convexe) ; si $f''<0$, $\Cf$ est \textbf{au-dessous} de ses tangentes ($f$ est concave).
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.9]
+\begin{scope}
+\draw[->](-.15,0)--(3.5,0);\draw[->](0,-.15)--(0,2.9);
+\draw[vert,very thick,domain=.25:2.95,samples=50]plot(\x,{.4+.24*\x*\x});
+\draw[orangec,thick](.8,.4)--(2.6,1.782);\fill[bleu](1.6,1.014)circle(1.5pt);
+\node[font=\small,align=center][below]at(1.65,-.15){$f'>0$\\$\Cf$ monte};
+\end{scope}
+\begin{scope}[xshift=4.5cm]
+\draw[->](-.15,0)--(3.5,0);\draw[->](0,-.15)--(0,2.9);
+\draw[vert,very thick,domain=.25:2.95,samples=50]plot(\x,{.4+.24*(3.2-\x)*(3.2-\x)});
+\draw[orangec,thick](2.4,.4)--(.6,1.782);\fill[bleu](1.6,1.014)circle(1.5pt);
+\node[font=\small,align=center][below]at(1.65,-.15){$f'<0$\\$\Cf$ descend};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\draw[->](-.15,0)--(3.5,0);\draw[->](0,-.15)--(0,2.9);
+\draw[vert,very thick,domain=.12:3.08,samples=50]plot(\x,{.55+.75*(\x-1.6)^2});
+\draw[orangec,thick](0.300,1.630)--(1.300,0.430);\fill[bleu](0.800,1.030)circle(1.5pt);\draw[orangec,thick](0.980,0.550)--(2.220,0.550);\fill[bleu](1.600,0.550)circle(1.5pt);\draw[orangec,thick](1.900,0.430)--(2.900,1.630);\fill[bleu](2.400,1.030)circle(1.5pt);
+\node[font=\small,align=center][below]at(1.65,-.15){$f''>0$ : convexe\\$\Cf$ au-dessus\\de ses tangentes};
+\end{scope}
+\begin{scope}[xshift=13.9cm]
+\draw[->](-.15,0)--(3.5,0);\draw[->](0,-.15)--(0,2.9);
+\draw[vert,very thick,domain=.12:3.08,samples=50]plot(\x,{2.2-.75*(\x-1.6)^2});
+\draw[orangec,thick](0.300,1.120)--(1.300,2.320);\fill[bleu](0.800,1.720)circle(1.5pt);\draw[orangec,thick](0.980,2.200)--(2.220,2.200);\fill[bleu](1.600,2.200)circle(1.5pt);\draw[orangec,thick](1.900,2.320)--(2.900,1.120);\fill[bleu](2.400,1.720)circle(1.5pt);
+\node[font=\small,align=center][below]at(1.65,-.15){$f''<0$ : concave\\$\Cf$ au-dessous\\de ses tangentes};
+\end{scope}
+\end{tikzpicture}
+
+\small En vert : la courbe $\Cf$ ; en orange : des tangentes.
+\end{center}
+\end{propriete}
+
+\begin{definition}[point d'inflexion]
+Le point $A(x_0\,;f(x_0))$ est un \textbf{point d'inflexion} de $\Cf$ si $\Cf$ \textbf{traverse} sa tangente en $A$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}
+\draw[->](-.2,0)--(4.6,0)node[below]{$x$};\draw[->](0,-.2)--(0,3.5)node[left]{$y$};
+\draw[bleu,very thick,domain=.5:2.2,samples=50]plot(\x,{1.7+.35*(\x-2.2)+.17*(\x-2.2)^3});
+\draw[vert,very thick,domain=2.2:3.9,samples=50]plot(\x,{1.7+.35*(\x-2.2)+.17*(\x-2.2)^3});
+\draw[orangec,thick](.3,1.035)--(4.3,2.435)node[right]{$(T)$};
+\draw[dashed](2.2,0)node[below]{$x_0$}--(2.2,1.7)--(0,1.7)node[left]{$f(x_0)$};
+\fill[red](2.2,1.7)circle(2.2pt)node[above left]{$A$};
+\node[bleu,font=\small]at(1.35,.45){$f''<0$};
+\node[vert,font=\small]at(3.05,3){$f''>0$};
+\node[font=\small,align=center]at(2.2,-1.05){\textbf{$A$ est un point d'inflexion}\\$\Cf$ passe de l'autre côté de $(T)$};
+\end{scope}
+\begin{scope}[xshift=8cm]
+\draw[->](-.2,0)--(4.6,0)node[below]{$x$};\draw[->](0,-.2)--(0,3.5)node[left]{$y$};
+\draw[vert,very thick,domain=.75:3.65,samples=60]plot(\x,{.9+.5*(\x-2.2)^4});
+\draw[orangec,thick](.4,.9)--(4.1,.9)node[right]{$(T)$};
+\draw[dashed](2.2,0)node[below]{$x_0$}--(2.2,.9);
+\fill[red](2.2,.9)circle(2.2pt)node[above]{$B$};
+\node[vert,font=\small]at(2.2,3.4){$f''\ge0$ des deux côtés};
+\node[font=\small,align=center]at(2.2,-1.05){\textbf{$B$ n'est pas un point d'inflexion}\\$\Cf$ reste du même côté de $(T)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{definition}
+
+\begin{propriete}[recherche des points d'inflexion]
+\begin{itemize}
+\item \textbf{Avec $f''$ :} si $f''$ \textbf{s'annule en $x_0$ en changeant de signe}, alors $A(x_0\,;f(x_0))$ est un point d'inflexion de $\Cf$.
+\item \textbf{Avec $f'''$ :} si $f''(x_0)=0$ et $f'''(x_0)\neq0$, alors $A(x_0\,;f(x_0))$ est un point d'inflexion de $\Cf$.
+\end{itemize}
+\end{propriete}
+
+\begin{remarque}
+$f''(x_0)=0$ ne suffit pas : pour $f(x)=x^4$, $f''(x)=12x^2$ s'annule en $0$ sans changer de signe ; il n'y a pas de point d'inflexion. Si $f'''(x_0)=0$ aussi, on ne peut pas conclure avec $f'''$ : on étudie le signe de $f''$.
+\end{remarque}
+
+\begin{methode}[déterminer les points d'inflexion de $\Cf$]
+\begin{enumerate}
+\item Calculer $f'(x)$, puis $f''(x)$.
+\item Résoudre l'équation $f''(x)=0$.
+\item Pour chaque solution $x_0$, vérifier que $f''$ change de signe en $x_0$, ou que $f'''(x_0)\neq0$.
+\item Calculer $f(x_0)$ et donner les coordonnées du point ; au besoin, écrire l'équation de la tangente.
+\end{enumerate}
+\end{methode}
+
+\Needspace{3cm}
+\begin{exemple}[point d'inflexion et position de la tangente]
+Soit $f(x)=x^3-3x^2+2x$. $f'(x)=3x^2-6x+2$ et $f''(x)=6x-6=6(x-1)$.
+
+$f''$ s'annule en $1$ en changeant de signe (on a aussi $f'''(1)=6\neq0$), et $f(1)=0$ : $A(1\,;0)$ est un point d'inflexion. Comme $f'(1)=-1$, la tangente en $A$ est $(T):y=-x+1$. Étudions la position de $\Cf$ :
+\[\begin{aligned}
+f(x)-(-x+1)&=x^3-3x^2+3x-1\\
+&=(x-1)^3.
+\end{aligned}\]
+$\Cf$ est au-dessous de $(T)$ si $x<1$ et au-dessus si $x>1$ : elle traverse bien sa tangente en $A$.
+\end{exemple}
+
+\begin{exo}[dérivées successives et points d'inflexion]
+\begin{enumerate}
+\item Soit $f(x)=x^4-2x^3+5x$.
+\begin{enumerate}
+\item Calculer $f'(x)$, $f''(x)$ et $f'''(x)$.
+\item Déterminer les points d'inflexion de $\Cf$.
+\item Écrire une équation de la tangente à $\Cf$ en chacun de ces points.
+\end{enumerate}
+\item Soit $g(x)=x+\frac1x$ sur $\R^*$. La courbe $\mathcal C_g$ admet-elle un point d'inflexion ?
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+f'(x)&=4x^3-6x^2+5\\
+f''(x)&=12x^2-12x\\
+f'''(x)&=24x-12.
+\end{aligned}$
+\item On résout $f''(x)=0$ :
+\[\begin{aligned}
+f''(x)=0&\Leftrightarrow12x(x-1)=0\\
+&\Leftrightarrow x=0\ \text{ ou }\ x=1.
+\end{aligned}\]
+$f'''(0)=-12\neq0$ et $f'''(1)=12\neq0$ : $f''$ s'annule en changeant de signe en $0$ et en $1$. Comme $f(0)=0$ et $f(1)=4$, les points d'inflexion sont $O(0\,;0)$ et $A(1\,;4)$.
+\item En $O$ : $f'(0)=5$, donc la tangente a pour équation $y=5x$.
+
+En $A$ : $f'(1)=3$, donc la tangente a pour équation $y=3(x-1)+4$, soit $y=3x+1$.
+\end{enumerate}
+\item $g'(x)=1-\frac1{x^2}$ et $g''(x)=\frac2{x^3}$, qui ne s'annule pas sur $\R^*$ : $\mathcal C_g$ n'a pas de point d'inflexion.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Inégalité des accroissements finis}
+\begin{theoreme}[inégalité des accroissements finis (IAF)]
+Soit $f$ une fonction dérivable sur un intervalle $I$, et $a$, $b$ deux réels de $I$.
+\begin{enumerate}
+\item S'il existe des réels $m$ et $M$ tels que $m\le f'(x)\le M$ pour tout $x\in I$, et si $a\le b$, alors
+\[m(b-a)\le f(b)-f(a)\le M(b-a).\]
+\item S'il existe un réel $k\geq0$ tel que $|f'(x)|\le k$ pour tout $x\in I$, alors
+\[|f(b)-f(a)|\le k\,|b-a|.\]
+\end{enumerate}
+\end{theoreme}
+\begin{preuve}
+\emph{(1)} Soit $\varphi(x)=f(x)-mx$. $\varphi'(x)=f'(x)-m\ge0$ : $\varphi$ est croissante sur $I$, donc $\varphi(a)\le\varphi(b)$, c'est-à-dire $f(a)-ma\le f(b)-mb$, d'où $m(b-a)\le f(b)-f(a)$. L'autre inégalité s'obtient de même avec $x\mapsto Mx-f(x)$.
+
+\emph{(2)} $|f'(x)|\le k$ signifie $-k\le f'(x)\le k$. Si $a\le b$, le point 1 donne $-k(b-a)\le f(b)-f(a)\le k(b-a)$, d'où le résultat. Si $a>b$, on échange les rôles de $a$ et $b$.
+\end{preuve}
+
+\begin{remarque}
+\textbf{Interprétation :} sur une route, si la vitesse reste comprise entre $m$ et $M$ (en km/h) pendant $b-a$ heures, la distance parcourue est comprise entre $m(b-a)$ et $M(b-a)$ kilomètres.
+\end{remarque}
+
+\Needspace{3cm}
+\begin{exemple}[utiliser l'IAF]
+\textbf{a)} Encadrons $\sqrt{101}$. Soit $f(x)=\sqrt x$ sur $[100\,;101]$. On a $f'(x)=\frac1{2\sqrt x}$ et, comme $10\le\sqrt x\le11$ sur cet intervalle, $\frac1{22}\le f'(x)\le\frac1{20}$. L'IAF donne
+\[\frac1{22}\times(101-100)\le\sqrt{101}-\sqrt{100}\le\frac1{20}\times(101-100).\]
+Or $\frac1{22}>0{,}045$ et $\frac1{20}=0{,}05$, donc $10{,}045\le\sqrt{101}\le10{,}05$.
+
+\textbf{b)} Pour tous réels $a$ et $b$, $|\cos b-\cos a|\le|b-a|$. En effet, $\cos$ est dérivable sur $\R$ et $|\cos'(x)|=|-\sin x|\le1$ : on applique l'IAF avec $k=1$.
+\end{exemple}
+
+\begin{exo}[utiliser l'IAF]
+\begin{enumerate}
+\item Soit $g(x)=\frac1{x+1}$ sur $[0\,;+\infty[$. Démontrer que, pour tous réels positifs $a$ et $b$, $|g(a)-g(b)|\le|a-b|$.
+\item En appliquant l'IAF à la fonction racine carrée sur $[49\,;50]$, donner un encadrement de $\sqrt{50}$.
+\item Soit $f(x)=\sqrt{x+2}$ sur $I=[1\,;2]$.
+\begin{enumerate}
+\item Calculer $f(2)$ et montrer que $|f'(x)|\le\frac12$ pour tout $x\in I$.
+\item En déduire que, pour tout $x\in I$, $|f(x)-2|\le\frac12|x-2|$.
+\item En prenant $x=1{,}9$, donner un encadrement de $\sqrt{3{,}9}$.
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $g$ est dérivable sur $[0\,;+\infty[$ et $g'(x)=\frac{-1}{(x+1)^2}$. Pour $x\ge0$, $(x+1)^2\ge1$, donc $|g'(x)|=\frac1{(x+1)^2}\le1$. L'IAF avec $k=1$ donne $|g(a)-g(b)|\le|a-b|$.
+\item Soit $h(x)=\sqrt x$ sur $[49\,;50]$ : $h'(x)=\frac1{2\sqrt x}$. Sur cet intervalle, $7\le\sqrt x\le8$, donc $\frac1{16}\le h'(x)\le\frac1{14}$. L'IAF donne
+\[\begin{aligned}
+\frac1{16}(50-49)\le\sqrt{50}-\sqrt{49}\le\frac1{14}(50-49)
+&\Leftrightarrow7+\frac1{16}\le\sqrt{50}\le7+\frac1{14}.
+\end{aligned}\]
+Or $\frac1{16}>0{,}06$ et $\frac1{14}<0{,}08$, donc $7{,}06\le\sqrt{50}\le7{,}08$.
+\item
+\begin{enumerate}
+\item $f(2)=\sqrt4=2$. Pour $x\in[1\,;2]$, $f'(x)=\frac1{2\sqrt{x+2}}>0$ et $\sqrt{x+2}\geq\sqrt3\ge1$, donc $|f'(x)|\le\frac12$.
+\item Soit $x\in I$. Comme $x$ et $2$ appartiennent à $I$, l'IAF avec $k=\frac12$ donne $|f(x)-f(2)|\le\frac12|x-2|$, soit $|f(x)-2|\le\frac12|x-2|$.
+\item Pour $x=1{,}9$, $f(1{,}9)=\sqrt{3{,}9}$, donc
+\[\begin{aligned}
+\left|\sqrt{3{,}9}-2\right|&\le\frac12\times|1{,}9-2|\\
+&\le0{,}05.
+\end{aligned}\]
+Donc $1{,}95\le\sqrt{3{,}9}\le2{,}05$. Comme $3{,}9<4$, on a même $1{,}95\le\sqrt{3{,}9}<2$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Étude et représentation de fonctions}
+\subsection{Outils de l'étude}
+\begin{propriete}[réduire l'intervalle d'étude]
+\begin{itemize}
+\item \textbf{Parité} ($D_f$ symétrique par rapport à $0$) : si $f(-x)=f(x)$, $f$ est paire et l'axe $(Oy)$ est axe de symétrie de $\Cf$ (repère orthogonal) ; si $f(-x)=-f(x)$, $f$ est impaire et $O$ est centre de symétrie de $\Cf$.
+\item \textbf{Périodicité :} si $f(x+T)=f(x)$, on étudie $f$ sur un intervalle de longueur $T$, puis on complète la courbe par les translations de vecteurs $kT\,\vec\imath$ ($k\in\Z$).
+\item \textbf{Axe $x=a$ :} $f(2a-x)=f(x)$. \qquad\textbf{Centre $\Omega(a\,;b)$ :} $f(2a-x)+f(x)=2b$.
+\end{itemize}
+\end{propriete}
+
+\Needspace{3cm}
+\begin{exemple}[parité, période, axe et centre]
+\textbf{a)} $f(x)=x^4-3x^2+1$ est paire ; $g(x)=x^3-x$ est impaire. $h(x)=x^2+x$ n'est ni paire ni impaire, car $h(1)=2$ et $h(-1)=0$.
+
+\textbf{b)} $f(x)=\cos3x$ a pour période $\frac{2\pi}3$ : $\cos\left(3\left(x+\frac{2\pi}3\right)\right)=\cos(3x+2\pi)=\cos3x$.
+
+\textbf{c)} La droite $x=\frac12$ est axe de symétrie de la courbe de $f(x)=2x^2-2x+1$, car
+\[\begin{aligned}
+f(1-x)&=2(1-x)^2-2(1-x)+1\\
+&=2-4x+2x^2-2+2x+1\\
+&=2x^2-2x+1\\
+&=f(x).
+\end{aligned}\]
+
+\textbf{d)} $I\left(3\,;\frac32\right)$ est centre de symétrie de la courbe de $g(x)=\frac{3x+1}{2x-6}$, car, pour $x\neq3$ :
+\[\begin{aligned}
+g(6-x)+g(x)&=\frac{19-3x}{6-2x}+\frac{3x+1}{2x-6}\\
+&=\frac{(3x-19)+(3x+1)}{2x-6}\\
+&=\frac{6x-18}{2x-6}\\
+&=3=2\times\frac32.
+\end{aligned}\]
+\end{exemple}
+
+\begin{propriete}[branches infinies]
+\begin{itemize}
+\item $\dlim_{x\to a^\pm}f(x)=\pm\infty$ : \textbf{asymptote verticale} $x=a$.
+\item $\dlim_{x\to\pm\infty}f(x)=b\in\R$ : \textbf{asymptote horizontale} $y=b$.
+\item $\dlim_{x\to\pm\infty}f(x)=\pm\infty$ : on étudie $\dlim_{x\to\pm\infty}\frac{f(x)}x$.
+\end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|c|c|}\hline
+\rowcolor{vert!15}$\lim\frac{f(x)}x$ & Conclusion\\\hline
+$\pm\infty$ & branche parabolique de direction $(Oy)$\\\hline
+$0$ & branche parabolique de direction $(Ox)$\\\hline
+$a\neq0$ et $\lim\,[f(x)-ax]=b\in\R$ & \textbf{asymptote oblique} $y=ax+b$\\\hline
+$a\neq0$ et $\lim\,[f(x)-ax]=\pm\infty$ & branche parabolique de direction la droite $y=ax$\\\hline
+\end{tabular}
+\end{center}
+La position de $\Cf$ par rapport à l'asymptote $y=ax+b$ est donnée par le signe de $f(x)-(ax+b)$.
+\end{propriete}
+
+\Needspace{3cm}
+\begin{exemple}[un exemple de chaque branche]
+\textbf{a)} $f(x)=\frac{2x^2}{x^2+1}$ : $\dlim_{x\to\pm\infty}f(x)=2$. Asymptote \textbf{horizontale} $y=2$.
+
+\textbf{b)} $f(x)=2x+\frac1x$ : $\dlim_{x\to0^+}f(x)=+\infty$ et $\dlim_{x\to0^-}f(x)=-\infty$, donc asymptote \textbf{verticale} $x=0$. De plus $f(x)-2x=\frac1x\to0$ en $\pm\infty$, donc asymptote \textbf{oblique} $y=2x$. Le signe de $\frac1x$ montre que $\Cf$ est au-dessus de cette droite si $x>0$ et au-dessous si $x<0$.
+
+\textbf{c)} $f(x)=x^2$ : $\frac{f(x)}x=x\to\pm\infty$ en $\pm\infty$. Branche parabolique de direction $(Oy)$.
+
+\textbf{d)} $f(x)=\sqrt x$ : $f(x)\to+\infty$ et $\frac{f(x)}x=\frac1{\sqrt x}\to0$ en $+\infty$. Branche parabolique de direction $(Ox)$.
+
+\textbf{e)} $f(x)=x+\sqrt x$ : $\frac{f(x)}x=1+\frac1{\sqrt x}\to1$ et $f(x)-x=\sqrt x\to+\infty$ en $+\infty$. Branche parabolique de direction la droite $y=x$.
+\end{exemple}
+
+\begin{methode}[plan d'étude d'une fonction]
+\begin{enumerate}
+\item Ensemble de définition ; parité, périodicité ; intervalle d'étude.
+\item Limites aux bornes ; branches infinies.
+\item Dérivabilité, calcul et signe de $f'(x)$ ; tableau de variations.
+\item Points d'inflexion, points d'intersection avec les axes, tangentes utiles.
+\item Tracé : repère, asymptotes, points et tangentes remarquables, puis courbe.
+\end{enumerate}
+\end{methode}
+
+\Needspace{5cm}
+\subsection{Une fonction polynôme}
+\Needspace{3cm}
+\begin{exemple}[étude complète]
+Étudions $f(x)=x^3-3x^2+4$.
+
+\textbf{Définition et limites.} $D_f=\R$ ; $\dlim_{x\to-\infty}f(x)=\dlim_{x\to-\infty}x^3=-\infty$ et $\dlim_{x\to+\infty}f(x)=+\infty$.
+
+\textbf{Branches infinies.} $\dlim_{x\to\pm\infty}\frac{f(x)}x=\dlim_{x\to\pm\infty}x^2=+\infty$ : $\Cf$ a une branche parabolique de direction $(Oy)$ en $-\infty$ et en $+\infty$.
+
+\textbf{Variations.} $f'(x)=3x^2-6x=3x(x-2)$, $f(0)=4$ et $f(2)=0$.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.6,espcl=2.4]{$x$/.8,$f'(x)$/.8,$f$/1.7}{$-\infty$,$0$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$4$,-/$0$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\textbf{Point d'inflexion.} $f''(x)=6x-6$ s'annule en $1$ en changeant de signe : $A(1\,;2)$ est un point d'inflexion. Comme $f'(1)=-3$, la tangente en $A$ a pour équation $y=-3x+5$. De plus $A$ est centre de symétrie :
+\[\begin{aligned}
+f(2-x)+f(x)&=(2-x)^3-3(2-x)^2+4+x^3-3x^2+4\\
+&=(8-12x+6x^2-x^3)-(12-12x+3x^2)+x^3-3x^2+8\\
+&=4\\
+&=2\times2.
+\end{aligned}\]
+\textbf{Intersection avec $(Ox)$.} $f(x)=(x+1)(x-2)^2$ : $\Cf$ coupe $(Ox)$ en $-1$ et lui est tangente en $2$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=8.6cm,xmin=-2.6,xmax=4.4,ymin=-2.6,ymax=5.6,xtick={-2,...,4},ytick={-2,...,5}]
+\addplot[vert,very thick,domain=-1.4:3.25]{x^3-3*x^2+4};
+\addplot[orangec,dashed,thick,domain=-.1:2.4]{-3*x+5};
+\addplot[only marks,mark=*,mark size=1.8pt,bleu]coordinates{(1,2)};
+\node[bleu,right]at(axis cs:1.05,2.3){$A$};\node[vert]at(axis cs:3.6,3.3){$\Cf$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+\begin{exo}[fonction polynôme]
+Étudier et représenter la fonction $f$ définie par $f(x)=x^4-2x^2$ (parité, limites, variations, branches infinies, points d'inflexion).
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+$D_f=\R$ et $f(-x)=f(x)$ : $f$ est paire, on l'étudie sur $[0\,;+\infty[$ ; $(Oy)$ est axe de symétrie.
+
+$\dlim_{x\to+\infty}f(x)=+\infty$ et $\dlim_{x\to+\infty}\frac{f(x)}x=\dlim_{x\to+\infty}(x^3-2x)=+\infty$ : branche parabolique de direction $(Oy)$.
+
+$f'(x)=4x^3-4x=4x(x-1)(x+1)$ ; sur $[0\,;+\infty[$, $f'(x)$ a le signe de $x-1$ (et $f'(0)=0$).
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.6,espcl=2.8]{$x$/.8,$f'(x)$/.8,$f$/1.7}{$0$,$1$,$+\infty$}
+\tkzTabLine{z,-,z,+,}
+\tkzTabVar{+/$0$,-/$-1$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+$f''(x)=12x^2-4=4(3x^2-1)$ s'annule en changeant de signe en $\frac{\sqrt3}3$ et $-\frac{\sqrt3}3$, avec
+\[\begin{aligned}
+f\left(\pm\tfrac{\sqrt3}3\right)&=\frac19-\frac23\\
+&=-\frac59.
+\end{aligned}\]
+Les points d'inflexion sont $A\left(\frac{\sqrt3}3\,;-\frac59\right)$ et $B\left(-\frac{\sqrt3}3\,;-\frac59\right)$.
+
+$f(x)=x^2(x^2-2)$ : $\Cf$ coupe $(Ox)$ en $-\sqrt2$ et $\sqrt2$, et lui est tangente en $0$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=8cm,xmin=-2.4,xmax=2.6,ymin=-1.5,ymax=2.9,xtick={-2,-1,1,2},ytick={-1,1,2}]
+\addplot[vert,very thick,domain=-1.65:1.65]{x^4-2*x^2};
+\addplot[only marks,mark=*,mark size=1.8pt,bleu]coordinates{(.577,-.556)(-.577,-.556)};
+\node[bleu]at(axis cs:.36,-.72){$A$};\node[bleu]at(axis cs:-.36,-.72){$B$};
+\node[vert]at(axis cs:1.95,1.8){$\Cf$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Une fonction rationnelle}
+\Needspace{3cm}
+\begin{exemple}[étude complète]
+Étudions $f(x)=\frac{x^2-x+1}{x-1}$.
+
+\textbf{Définition et écriture.} $D_f=\R\setminus\{1\}$. Comme $x^2-x+1=x(x-1)+1$, on a $f(x)=x+\frac1{x-1}$.
+
+\textbf{Limites.} $\dlim_{x\to-\infty}f(x)=-\infty$, $\dlim_{x\to+\infty}f(x)=+\infty$, $\dlim_{x\to1^-}f(x)=-\infty$ et $\dlim_{x\to1^+}f(x)=+\infty$.
+
+\textbf{Asymptotes.} La droite $x=1$ est asymptote verticale. De plus $f(x)-x=\frac1{x-1}$ tend vers $0$ en $\pm\infty$ : la droite $\Delta:y=x$ est asymptote oblique. $\Cf$ est au-dessus de $\Delta$ sur $]1\,;+\infty[$ et au-dessous sur $]{-\infty}\,;1[$.
+
+\textbf{Variations.} $f$ est dérivable sur $D_f$ et
+\[\begin{aligned}
+f'(x)&=1-\frac1{(x-1)^2}\\
+&=\frac{(x-1)^2-1}{(x-1)^2}\\
+&=\frac{x(x-2)}{(x-1)^2}.
+\end{aligned}\]
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.6,espcl=2.3]{$x$/.8,$f'(x)$/.8,$f$/1.9}{$-\infty$,$0$,$1$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,d,-,z,+,}
+\tkzTabVar{-/$-\infty$,+/$-1$,-D+/$-\infty$/$+\infty$,-/$3$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\textbf{Centre de symétrie.} Soit $\Omega(1\,;1)$, intersection des asymptotes. Pour $x\neq1$ :
+\[\begin{aligned}
+f(2-x)+f(x)&=2-x+\frac1{1-x}+x+\frac1{x-1}\\
+&=2\\
+&=2\times1,
+\end{aligned}\]
+donc $\Omega$ est centre de symétrie de $\Cf$. Enfin $f''(x)=\frac2{(x-1)^3}$ ne s'annule pas : aucun point d'inflexion.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=8.4cm,xmin=-4.4,xmax=6.4,ymin=-4.6,ymax=6.6,xtick={-4,...,6},ytick={-4,...,6}]
+\addplot[vert,very thick,domain=-4.2:.77]{x+1/(x-1)};
+\addplot[vert,very thick,domain=1.21:6.1]{x+1/(x-1)};
+\addplot[orangec,dashed,thick,domain=-4.4:6.2]{x};
+\addplot[orangec,dashed,thick]coordinates{(1,-4.6)(1,6.5)};
+\addplot[only marks,mark=*,mark size=1.8pt,bleu]coordinates{(1,1)};
+\node[bleu]at(axis cs:1.5,.8){$\Omega$};\node[orangec]at(axis cs:5.3,4.4){$\Delta$};\node[vert]at(axis cs:3.2,4.5){$\Cf$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+\begin{exo}[fonction rationnelle]
+Étudier et représenter la fonction $f$ définie par $f(x)=\frac{2x}{x^2+1}$. On montrera que $\Cf$ admet trois points d'inflexion.
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+$D_f=\R$ et $f(-x)=-f(x)$ : $f$ est impaire, on l'étudie sur $[0\,;+\infty[$ ; $O$ est centre de symétrie.
+
+$\dlim_{x\to+\infty}f(x)=\dlim_{x\to+\infty}\frac{2x}{x^2}=0$ : l'axe $(Ox)$ est asymptote horizontale (en $-\infty$ aussi).
+\[\begin{aligned}
+f'(x)&=\frac{2(x^2+1)-2x\times2x}{(x^2+1)^2}\\
+&=\frac{2(1-x^2)}{(x^2+1)^2}.
+\end{aligned}\]
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.6,espcl=2.8]{$x$/.8,$f'(x)$/.8,$f$/1.7}{$0$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,}
+\tkzTabVar{-/$0$,+/$1$,-/$0$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points d'inflexion.}
+\[\begin{aligned}
+f''(x)&=\frac{-4x(x^2+1)^2-2(1-x^2)\times4x(x^2+1)}{(x^2+1)^4}\\
+&=\frac{-4x(x^2+1)-8x(1-x^2)}{(x^2+1)^3}\\
+&=\frac{4x(x^2-3)}{(x^2+1)^3}.
+\end{aligned}\]
+$f''$ s'annule en changeant de signe en $-\sqrt3$, $0$ et $\sqrt3$. Comme $f(\sqrt3)=\frac{2\sqrt3}4=\frac{\sqrt3}2$, les points d'inflexion sont $B\left(-\sqrt3\,;-\frac{\sqrt3}2\right)$, $O(0\,;0)$ et $A\left(\sqrt3\,;\frac{\sqrt3}2\right)$. La tangente en $O$ a pour équation $y=2x$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=13cm,xmin=-5.4,xmax=5.6,ymin=-1.6,ymax=1.7,xtick={-5,...,5},ytick={-1,1}]
+\addplot[vert,very thick,domain=-5.3:5.3]{2*x/(x^2+1)};
+\addplot[orangec,dashed,thick,domain=-.7:.7]{2*x};
+\addplot[only marks,mark=*,mark size=1.8pt,bleu]coordinates{(1.732,.866)(-1.732,-.866)(0,0)};
+\node[bleu,above right]at(axis cs:1.7,.85){$A$};\node[bleu,below left]at(axis cs:-1.7,-.85){$B$};
+\node[vert]at(axis cs:4,.75){$\Cf$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Une fonction trigonométrique}
+\Needspace{3cm}
+\begin{exemple}[étude complète]
+Étudions $f(x)=2\sin x+\sin2x$.
+
+\textbf{Intervalle d'étude.} $D_f=\R$. $f(x+2\pi)=f(x)$ : $f$ est périodique de période $2\pi$, on l'étudie sur $[-\pi\,;\pi]$. $f(-x)=-f(x)$ : $f$ est impaire, l'étude sur $[0\,;\pi]$ suffit.
+
+\textbf{Dérivée.}
+\[\begin{aligned}
+f'(x)&=2\cos x+2\cos2x\\
+&=2(2\cos^2x+\cos x-1)\\
+&=2(2\cos x-1)(\cos x+1).
+\end{aligned}\]
+Sur $[0\,;\pi]$, $\cos x+1\ge0$ et ne s'annule qu'en $\pi$. Donc $f'(x)$ a le signe de $2\cos x-1$ : positif sur $\left[0\,;\frac\pi3\right]$, négatif sur $\left[\frac\pi3\,;\pi\right]$. De plus
+\[\begin{aligned}
+f\left(\tfrac\pi3\right)&=2\times\frac{\sqrt3}2+\frac{\sqrt3}2\\
+&=\frac{3\sqrt3}2\approx2{,}6.
+\end{aligned}\]
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.6,espcl=2.8]{$x$/1,$f'(x)$/.8,$f$/1.9}{$0$,$\frac\pi3$,$\pi$}
+\tkzTabLine{,+,z,-,z}
+\tkzTabVar{-/$0$,+/$\frac{3\sqrt3}2$,-/$0$}
+\end{tikzpicture}
+\end{center}
+\textbf{Points d'inflexion.}
+\[\begin{aligned}
+f''(x)&=-2\sin x-4\sin2x\\
+&=-2\sin x-8\sin x\cos x\\
+&=-2\sin x(1+4\cos x).
+\end{aligned}\]
+Sur $[0\,;\pi]$, $f''$ s'annule en $0$, en $\pi$ et en $x_0$ tel que $\cos x_0=-\frac14$ ($x_0\approx1{,}82$), en changeant de signe chaque fois. $\Cf$ a donc des points d'inflexion aux abscisses $0$, $x_0$ et $\pi$, et par symétrie en $-x_0$ et $-\pi$.
+
+\textbf{Tangentes.} $f'(0)=4$ : la tangente en $O$ a pour équation $y=4x$. $f'(\pi)=0$ : la tangente au point d'abscisse $\pi$ est horizontale.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=15cm,xmin=-6.8,xmax=7,ymin=-3.1,ymax=3.3,
+ xtick={-6.2832,-3.1416,-1.0472,1.0472,3.1416,6.2832},
+ xticklabels={$-2\pi$,$-\pi$,$-\frac\pi3$,$\frac\pi3$,$\pi$,$2\pi$},ytick={-2,-1,1,2},samples=200]
+\addplot[vert,very thick,domain=-3.1416:3.1416]{2*sin(deg(x))+sin(deg(2*x))};
+\addplot[vert,thick,densely dashed,domain=3.1416:6.6]{2*sin(deg(x))+sin(deg(2*x))};
+\addplot[vert,thick,densely dashed,domain=-6.6:-3.1416]{2*sin(deg(x))+sin(deg(2*x))};
+\addplot[orangec,dashed,thick,domain=-.6:.6]{4*x};
+\addplot[only marks,mark=*,mark size=1.6pt,bleu]coordinates{(1.823,1.452)(-1.823,-1.452)(0,0)(3.1416,0)(-3.1416,0)};
+\node[vert]at(axis cs:2.2,2.2){$\Cf$};
+\end{axis}
+\end{tikzpicture}
+
+\small En trait plein : une période ; en pointillés : la courbe complétée par périodicité ; points bleus : points d'inflexion.
+\end{center}
+\end{exemple}
+
+\begin{exo}[fonction trigonométrique]
+Soit $f(x)=\frac{\sin x}{2+\cos x}$.
+\begin{enumerate}
+\item Justifier que $D_f=\R$ et que l'on peut étudier $f$ sur $[0\,;\pi]$.
+\item Montrer que $f'(x)=\frac{2\cos x+1}{(2+\cos x)^2}$ et dresser le tableau de variations de $f$ sur $[0\,;\pi]$.
+\item Tracer $\Cf$ sur $[-\pi\,;\pi]$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $\cos x\geq-1$, donc $2+\cos x\ge1>0$ : le dénominateur ne s'annule pas et $D_f=\R$. $f(x+2\pi)=f(x)$ : $f$ a pour période $2\pi$, on se ramène à $[-\pi\,;\pi]$. $f(-x)=\frac{-\sin x}{2+\cos x}=-f(x)$ : $f$ est impaire, on se ramène à $[0\,;\pi]$.
+\item $f$ est dérivable sur $\R$ (quotient de fonctions dérivables, dénominateur non nul) et
+\[\begin{aligned}
+f'(x)&=\frac{\cos x(2+\cos x)-\sin x(-\sin x)}{(2+\cos x)^2}\\
+&=\frac{2\cos x+\cos^2x+\sin^2x}{(2+\cos x)^2}\\
+&=\frac{2\cos x+1}{(2+\cos x)^2}.
+\end{aligned}\]
+Sur $[0\,;\pi]$, $2\cos x+1\ge0\Leftrightarrow\cos x\geq-\frac12\Leftrightarrow x\le\frac{2\pi}3$, et
+\[\begin{aligned}
+f\left(\tfrac{2\pi}3\right)&=\frac{\frac{\sqrt3}2}{2-\frac12}\\
+&=\frac{\sqrt3}3.
+\end{aligned}\]
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.6,espcl=2.8]{$x$/1,$f'(x)$/.8,$f$/1.9}{$0$,$\frac{2\pi}3$,$\pi$}
+\tkzTabLine{,+,z,-,}
+\tkzTabVar{-/$0$,+/$\frac{\sqrt3}3$,-/$0$}
+\end{tikzpicture}
+\end{center}
+\item $f'(0)=\frac39=\frac13$ et $f'(\pi)=-1$ donnent les tangentes aux points d'abscisses $0$ et $\pi$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=12.5cm,xmin=-3.7,xmax=3.9,ymin=-1.1,ymax=1.2,
+ xtick={-3.1416,-2.0944,2.0944,3.1416},xticklabels={$-\pi$,$-\frac{2\pi}3$,$\frac{2\pi}3$,$\pi$},ytick={-1,1}]
+\addplot[vert,very thick,domain=-3.1416:3.1416]{sin(deg(x))/(2+cos(deg(x)))};
+\addplot[orangec,dashed,thick,domain=-1.3:1.3]{x/3};
+\addplot[orangec,dashed,thick,domain=2.6:3.6]{-(x-3.1416)};
+\addplot[orangec,dashed,thick,domain=-3.6:-2.6]{-(x+3.1416)};
+\addplot[gray,densely dotted,thick]coordinates{(2.0944,0)(2.0944,.577)(0,.577)};
+\node[left,font=\scriptsize]at(axis cs:0,.6){$\frac{\sqrt3}3$};
+\node[vert]at(axis cs:1.6,.75){$\Cf$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{corrige}
+
+\begin{tcolorbox}[enhanced,breakable,colback=vert!6,colframe=vert,arc=5pt,title={\bfseries L'essentiel du chapitre}]
+\begin{itemize}
+\item \textbf{Composée :} si $\lim_{a}f=b$ et $g$ continue en $b$, alors $\lim_a g\circ f=g(b)$ ; et $(g\circ f)'=f'\times(g'\circ f)$.
+\item \textbf{TVI :} $f$ continue et $f(a)f(b)<0$ donnent \emph{au moins} un zéro ; la stricte monotonie donne l'unicité.
+\item \textbf{Bijection :} $f$ continue et strictement monotone sur $I$ ; $\rec$ est continue et de même sens de variation sur $f(I)$ ; courbes symétriques par rapport à $y=x$.
+\item \textbf{Réciproque :} $(\rec)'(b)=\frac1{f'(a)}$ avec $b=f(a)$ et $f'(a)\ne0$.
+\item \textbf{Interprétation :} $f'(x_0)$ est le coefficient directeur de la tangente en $A(x_0\,;f(x_0))$ ; un taux qui tend vers $\pm\infty$ donne une demi-tangente verticale ; $f'_g(x_0)\ne f'_d(x_0)$ donne un point anguleux.
+\item \textbf{IAF :} $|f'|\le k$ sur $I$ donne $|f(b)-f(a)|\le k|b-a|$.
+\item \textbf{Inflexion :} $f''$ s'annule en $x_0$ \emph{en changeant de signe} (c'est le cas si $f''(x_0)=0$ et $f'''(x_0)\neq0$).
+\end{itemize}
+\end{tcolorbox}
+\end{document}
