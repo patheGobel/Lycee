@@ -1,0 +1,879 @@
+\documentclass[12pt,a4paper]{article}
+
+% -----------------------------------------------------
+% PACKAGES
+% -----------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows,shapes.geometric,fit,babel}
+
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{times}
+\usepackage{pifont}
+
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,hooks}
+
+\usepackage{float}
+\usepackage{needspace}
+\usepackage{eso-pic}
+\usepackage{tkz-tab}
+
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% -----------------------------------------------------
+% TEXTE EN ARRIÈRE-PLAN
+% -----------------------------------------------------
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.88}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+
+% -----------------------------------------------------
+% COMMANDES PERSONNALISÉES
+% -----------------------------------------------------
+
+% Items
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\raggedcolumns
+
+% Hauteur des lignes de tableau contenant une fraction
+\newcommand{\haut}{\rule[-2.6ex]{0pt}{6.6ex}}
+
+% EXEMPLES
+\newcounter{exemple}
+\newcommand{\exemple}{%
+  \refstepcounter{exemple}%
+  \textbf{\textcolor{green!60!black}{Exemple \theexemple :}} \ignorespaces
+}
+
+% EXERCICES D'APPLICATION
+\definecolor{myorange}{rgb}{1.0, 0.55, 0.0}
+
+\newcounter{exerciceapp}
+\newcommand{\exerciceapp}{%
+  \refstepcounter{exerciceapp}%
+  \textbf{\textcolor{myorange}{Exercice d'application \theexerciceapp :}} \ignorespaces
+}
+
+% CORRECTIONS
+\newcounter{correction}
+\newcommand{\correction}{%
+  \refstepcounter{correction}%
+  \textbf{\textcolor{myorange}{Correction \thecorrection :}} \ignorespaces
+}
+
+% Forme indéterminée
+\newcommand{\FI}{\textbf{\textcolor{red}{F.I.}}}
+
+% -----------------------------------------------------
+% SYSTÈMES ET DEMI-PLANS
+% -----------------------------------------------------
+\usetikzlibrary{calc}
+
+% Système d'équations : \sys{ x & +y & +z & 6 & (L_1) \\ ... }
+\newcommand{\sys}[1]{\left\{\begin{array}{@{\,}r@{\,}r@{\,}r@{\;=\;}r@{\quad}l@{}} #1 \end{array}\right.}
+\newcommand{\sysd}[1]{\left\{\begin{array}{@{\,}r@{\,}r@{\;=\;}r@{\quad}l@{}} #1 \end{array}\right.}
+\newcommand{\ineq}[1]{\left\{\begin{array}{@{\,}r@{\;}l@{}} #1 \end{array}\right.}
+
+% \hachure{couleur}{motif}{A}{B} : hachure le demi-plan situé à gauche quand on va de A vers B
+\newcommand{\hachure}[4]{%
+  \coordinate (hA) at #3; \coordinate (hB) at #4;
+  \coordinate (hP) at ($(hA)!-20cm!(hB)$); \coordinate (hQ) at ($(hA)!20cm!(hB)$);
+  \fill[pattern=#2,pattern color=#1!55] (hP) -- (hQ) -- ($(hQ)!15cm!90:(hP)$) -- ($(hP)!15cm!-90:(hQ)$) -- cycle;}
+
+% -----------------------------------------------------
+% DOCUMENT
+% -----------------------------------------------------
+\begin{document}
+
+\begin{center}
+    \Large\textbf{\underline{Systèmes d'équations et d'inéquations}}\\[-0.1cm]
+    \normalsize\textbf{Prof : M. BA} \hfill \textbf{Classe : 1erL}\\[-0.1cm]
+    \textbf{Année scolaire : 2026 -- 2027}
+\end{center}
+
+\section*{Introduction}
+Trouver plusieurs prix inconnus à partir de quelques factures, ou choisir la production qui rapporte le plus avec un budget limité : ces problèmes conduisent à des systèmes d'équations ou d'inéquations.
+
+\medskip
+\textbf{À la fin de ce chapitre, l'élève doit être capable de :}
+\begin{itemize}[label=\ding{228}]
+    \item résoudre un système simple de $3$ équations à $3$ inconnues par la méthode du pivot de Gauss ;
+    \item résoudre graphiquement un système d'inéquations du premier degré à deux inconnues ;
+    \item utiliser la méthode graphique pour résoudre des problèmes simples d'optimisation.
+\end{itemize}
+
+% =====================================================
+\section*{\underline{\textbf{\textcolor{red}{I. Système de 3 équations à 3 inconnues}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Rappel : système de 2 équations à 2 inconnues}}}}
+\underline{\textbf{\textcolor{red}{Activité 1}}} \\
+À la boutique, un cahier et un stylo coûtent ensemble $450$ F. Deux cahiers et trois stylos coûtent $1\,050$ F. On note $x$ le prix d'un cahier et $y$ le prix d'un stylo.
+\begin{enumerate}
+    \item Traduire ces informations par un système de deux équations.
+    \item Éliminer $x$ dans la deuxième équation en utilisant la première.
+    \item En déduire le prix d'un stylo, puis celui d'un cahier.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item $\sysd{x & {}+y & 450 & (L_1) \\ 2x & {}+3y & 1\,050 & (L_2)}$
+    \item On multiplie $(L_1)$ par $2$ et on soustrait le résultat de $(L_2)$ : \quad
+    $\begin{aligned}[t]
+    (2x + 3y) - 2(x + y) &= 1\,050 - 2 \times 450 \\
+    y &= 150
+    \end{aligned}$ \\[0.1cm]
+    On note cette opération : $L_2 \leftarrow L_2 - 2L_1$.
+    \item Un stylo coûte $150$ F. Comme $x + y = 450$, on a $x = 450 - 150 = 300$ : un cahier coûte $300$ F.
+\end{enumerate}
+La méthode du pivot de Gauss utilise la même idée avec trois inconnues : on \textbf{élimine} les inconnues l'une après l'autre.
+
+\needspace{9\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Définitions}}}}
+\begin{itemize}[label=\ding{228}]
+    \item Un \textbf{système de 3 équations à 3 inconnues} $x$, $y$ et $z$ est formé de trois équations du premier degré qui doivent être vérifiées \textbf{en même temps}.
+    \item Une \textbf{solution} du système est un \textbf{triplet} $(x\,; y\,; z)$ qui vérifie les trois équations.
+    \item \textbf{Résoudre} le système, c'est trouver tous ses triplets solutions.
+\end{itemize}
+
+\needspace{12\baselineskip}
+\underline{\exemple}
+Soit le système $(S) : \; \sys{x & {}+y & {}+z & 6 & (L_1) \\ 2x & {}-y & {}+z & 3 & (L_2) \\ x & {}+2y & {}-z & 2 & (L_3)}$
+\begin{itemize}[label=\ding{228}]
+    \item Pour $(1\,;2\,;3)$ : \; $1 + 2 + 3 = 6$ ; \; $2(1) - 2 + 3 = 3$ ; \; $1 + 2(2) - 3 = 2$. Les trois équations sont vérifiées, donc $(1\,;2\,;3)$ est une solution de $(S)$.
+    \item Pour $(2\,;2\,;2)$ : \; $2 + 2 + 2 = 6$, mais $2(2) - 2 + 2 = 4 \neq 3$. Donc $(2\,;2\,;2)$ n'est pas une solution de $(S)$.
+\end{itemize}
+
+\needspace{17\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Système triangulaire}}}}
+\underline{\textbf{\textcolor{red}{Définition}}} \\
+Un système est \textbf{triangulaire} lorsque la première équation contient $x$, $y$ et $z$, la deuxième seulement $y$ et $z$, et la troisième seulement $z$.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Méthode}}} \\
+On résout un système triangulaire \textbf{en remontant} : on calcule $z$, puis $y$, puis $x$.
+
+\medskip
+\underline{\exemple}
+Résoudre $\sys{x & {}+2y & {}-z & 3 & (L_1) \\ & y & {}+3z & 7 & (L_2) \\ & & 2z & 4 & (L_3)}$
+
+\smallskip
+\begin{multicols}{3}
+Avec $(L_3)$ : \\
+$\begin{aligned}[t]
+2z &= 4 \\
+z &= 2
+\end{aligned}$
+
+\columnbreak
+Avec $(L_2)$ : \\
+$\begin{aligned}[t]
+y + 3(2) &= 7 \\
+y &= 7 - 6 \\
+y &= 1
+\end{aligned}$
+
+\columnbreak
+Avec $(L_1)$ : \\
+$\begin{aligned}[t]
+x + 2(1) - 2 &= 3 \\
+x &= 3
+\end{aligned}$
+\end{multicols}
+L'ensemble des solutions est $S = \{(3\,;1\,;2)\}$.
+
+\needspace{8\baselineskip}
+\medskip
+\exerciceapp \\
+Résoudre les systèmes triangulaires suivants :
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\sys{2x & {}-y & {}+z & 6 & \\ & 3y & {}-z & 4 & \\ & & z & 2 &}$
+    \item $\sys{x & {}-y & {}+2z & 1 & \\ & 2y & {}+z & 1 & \\ & & -3z & 9 &}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{13\baselineskip}
+\correction
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $z = 2$ \\[0.1cm]
+    $\begin{aligned}[t]
+    3y - 2 &= 4 \\
+    3y &= 6 \\
+    y &= 2
+    \end{aligned}
+    \qquad
+    \begin{aligned}[t]
+    2x - 2 + 2 &= 6 \\
+    2x &= 6 \\
+    x &= 3
+    \end{aligned}$ \\[0.1cm]
+    $S = \{(3\,;2\,;2)\}$
+
+    \columnbreak
+    \item $-3z = 9$, donc $z = -3$ \\[0.1cm]
+    $\begin{aligned}[t]
+    2y + (-3) &= 1 \\
+    2y &= 4 \\
+    y &= 2
+    \end{aligned}
+    \qquad
+    \begin{aligned}[t]
+    x - 2 + 2(-3) &= 1 \\
+    x - 8 &= 1 \\
+    x &= 9
+    \end{aligned}$ \\[0.1cm]
+    $S = \{(9\,;2\,;-3)\}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{16\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{4. Méthode du pivot de Gauss}}}}
+\underline{\textbf{\textcolor{red}{Principe}}} \\
+On transforme le système en un \textbf{système triangulaire} qui a les \textbf{mêmes solutions}. Pour cela, on peut :
+\begin{itemize}[label=\ding{228}]
+    \item échanger deux lignes : $L_2 \leftrightarrow L_3$ ;
+    \item multiplier une ligne par un nombre \textbf{non nul} : $L_2 \leftarrow -L_2$ ;
+    \item ajouter à une ligne un multiple d'une autre ligne : $L_2 \leftarrow L_2 - 2L_1$.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{enumerate}
+    \item Choisir comme première ligne une équation où le coefficient de $x$ est simple ($1$ si possible). Cette ligne s'appelle la \textbf{ligne pivot} et le coefficient de $x$ est le \textbf{pivot}.
+    \item Avec $(L_1)$, éliminer $x$ dans $(L_2)$ et dans $(L_3)$.
+    \item Avec la nouvelle ligne $(L_2)$, éliminer $y$ dans $(L_3)$. Le système est alors triangulaire.
+    \item Résoudre en remontant, puis vérifier le triplet dans le système de départ.
+\end{enumerate}
+
+\needspace{23\baselineskip}
+\underline{\exemple}
+Résoudre le système $(S)$ de l'exemple 1 par la méthode du pivot de Gauss. \\[0.15cm]
+\textbf{Étape 1 : on élimine $x$ dans $(L_2)$ et $(L_3)$.}
+$$\sys{x & {}+y & {}+z & 6 & (L_1) \\ 2x & {}-y & {}+z & 3 & (L_2) \\ x & {}+2y & {}-z & 2 & (L_3)}
+\quad \Longleftrightarrow \quad
+\sys{x & {}+y & {}+z & 6 & \\ & -3y & {}-z & -9 & L_2 \leftarrow L_2 - 2L_1 \\ & y & {}-2z & -4 & L_3 \leftarrow L_3 - L_1}$$
+\textbf{Étape 2 : on échange $(L_2)$ et $(L_3)$ pour avoir le pivot $1$, puis on élimine $y$ dans $(L_3)$.}
+$$\sys{x & {}+y & {}+z & 6 & \\ & y & {}-2z & -4 & L_2 \leftrightarrow L_3 \\ & -3y & {}-z & -9 &}
+\quad \Longleftrightarrow \quad
+\sys{x & {}+y & {}+z & 6 & \\ & y & {}-2z & -4 & \\ & & -7z & -21 & L_3 \leftarrow L_3 + 3L_2}$$
+\textbf{Étape 3 : on remonte.} \\[0.1cm]
+$\begin{aligned}[t]
+-7z &= -21 \\
+z &= 3
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+y - 2(3) &= -4 \\
+y &= 2
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+x + 2 + 3 &= 6 \\
+x &= 1
+\end{aligned}$ \\[0.2cm]
+Donc $S = \{(1\,;2\,;3)\}$. (La vérification a été faite à l'exemple 1.)
+
+\needspace{20\baselineskip}
+\medskip
+\underline{\exemple}
+Résoudre $\sys{2x & {}+3y & {}-z & 0 & (L_1) \\ x & {}+y & {}+z & 2 & (L_2) \\ 3x & {}-y & {}+2z & 9 & (L_3)}$ \\[0.15cm]
+Dans $(L_2)$, le coefficient de $x$ est $1$ : on commence par échanger $(L_1)$ et $(L_2)$.
+$$\sys{x & {}+y & {}+z & 2 & L_1 \leftrightarrow L_2 \\ 2x & {}+3y & {}-z & 0 & \\ 3x & {}-y & {}+2z & 9 &}
+\quad \Longleftrightarrow \quad
+\sys{x & {}+y & {}+z & 2 & \\ & y & {}-3z & -4 & L_2 \leftarrow L_2 - 2L_1 \\ & -4y & {}-z & 3 & L_3 \leftarrow L_3 - 3L_1}$$
+$$\Longleftrightarrow \quad
+\sys{x & {}+y & {}+z & 2 & \\ & y & {}-3z & -4 & \\ & & -13z & -13 & L_3 \leftarrow L_3 + 4L_2}$$
+On remonte : \;
+$z = 1$ ; \quad $y = -4 + 3(1) = -1$ ; \quad $x = 2 - (-1) - 1 = 2$. \\[0.1cm]
+\textbf{Vérification :} $2(2) + 3(-1) - 1 = 0$ ; \; $2 + (-1) + 1 = 2$ ; \; $3(2) - (-1) + 2(1) = 9$. \; Donc $S = \{(2\,;-1\,;1)\}$.
+
+\needspace{12\baselineskip}
+\medskip
+\exerciceapp \\
+Résoudre par la méthode du pivot de Gauss :
+\begin{multicols}{2}
+\begin{enumerate}
+    \item $\sys{x & {}+y & {}+z & 4 & \\ x & {}+2y & {}+3z & 7 & \\ 2x & {}-y & {}+z & 4 &}$
+    \item $\sys{x & {}-2y & {}+z & 7 & \\ 2x & {}+y & {}+3z & 11 & \\ 3x & {}-y & {}-z & 8 &}$
+\end{enumerate}
+\end{multicols}
+
+\needspace{20\baselineskip}
+\correction
+\begin{enumerate}
+    \item $\sys{x & {}+y & {}+z & 4 & \\ & y & {}+2z & 3 & L_2 \leftarrow L_2 - L_1 \\ & -3y & {}-z & -4 & L_3 \leftarrow L_3 - 2L_1}
+    \; \Longleftrightarrow \;
+    \sys{x & {}+y & {}+z & 4 & \\ & y & {}+2z & 3 & \\ & & 5z & 5 & L_3 \leftarrow L_3 + 3L_2}$ \\[0.2cm]
+    $z = 1$ ; \quad $y = 3 - 2(1) = 1$ ; \quad $x = 4 - 1 - 1 = 2$. \quad Donc $S = \{(2\,;1\,;1)\}$.
+
+    \medskip
+    \item $\sys{x & {}-2y & {}+z & 7 & \\ & 5y & {}+z & -3 & L_2 \leftarrow L_2 - 2L_1 \\ & 5y & {}-4z & -13 & L_3 \leftarrow L_3 - 3L_1}
+    \; \Longleftrightarrow \;
+    \sys{x & {}-2y & {}+z & 7 & \\ & 5y & {}+z & -3 & \\ & & -5z & -10 & L_3 \leftarrow L_3 - L_2}$ \\[0.2cm]
+    $z = 2$ ; \quad $5y = -3 - 2 = -5$, donc $y = -1$ ; \quad $x = 7 + 2(-1) - 2 = 3$. \quad Donc $S = \{(3\,;-1\,;2)\}$.
+\end{enumerate}
+
+\needspace{12\baselineskip}
+\underline{\textbf{\textcolor{red}{Remarque : cas particuliers}}} \\
+À la fin de l'élimination, il arrive que $x$, $y$ et $z$ disparaissent tous de la dernière ligne.
+\begin{itemize}[label=\ding{228}]
+    \item Si on obtient une égalité \textbf{fausse}, par exemple $0 = 2$, le système n'a \textbf{aucune solution} : $S = \varnothing$.
+    \item Si on obtient $0 = 0$ et que les deux autres lignes permettent d'exprimer $x$ et $y$ en fonction de $z$, le système a une \textbf{infinité de solutions}.
+\end{itemize}
+
+\needspace{9\baselineskip}
+\medskip
+\underline{\exemple}
+$\sys{x & {}+y & {}+z & 2 & \\ x & {}+2y & {}+3z & 5 & \\ 2x & {}+3y & {}+4z & 9 &}
+\; \Longleftrightarrow \;
+\sys{x & {}+y & {}+z & 2 & \\ & y & {}+2z & 3 & \\ & y & {}+2z & 5 &}
+\; \Longleftrightarrow \;
+\sys{x & {}+y & {}+z & 2 & \\ & y & {}+2z & 3 & \\ & & 0 & 2 & }$ \\[0.15cm]
+L'égalité $0 = 2$ est fausse, donc $S = \varnothing$.
+
+\needspace{11\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{5. Résolution d'un problème}}}}
+\underline{\textbf{\textcolor{red}{Méthode}}} \\
+\textbf{1)} Choisir les inconnues. \quad \textbf{2)} Écrire le système. \quad \textbf{3)} Résoudre le système. \quad \textbf{4)} Vérifier et conclure par une phrase.
+
+\medskip
+\exerciceapp \\
+Au marché, trois clients achètent du riz, de l'huile et du sucre chez le même commerçant.
+\begin{itemize}[label=\ding{228}]
+    \item Fatou prend $1$ kg de riz, $1$ L d'huile et $1$ kg de sucre : elle paie $2\,200$ F.
+    \item Moussa prend $3$ kg de riz, $1$ L d'huile et $2$ kg de sucre : il paie $3\,600$ F.
+    \item Awa prend $2$ kg de riz, $3$ L d'huile et $1$ kg de sucre : elle paie $5\,000$ F.
+\end{itemize}
+Déterminer le prix d'un kilogramme de riz, d'un litre d'huile et d'un kilogramme de sucre.
+
+\needspace{17\baselineskip}
+\correction \\
+Soit $x$ le prix d'un kg de riz, $y$ celui d'un litre d'huile et $z$ celui d'un kg de sucre, en francs.
+$$\sys{x & {}+y & {}+z & 2\,200 & \\ 3x & {}+y & {}+2z & 3\,600 & \\ 2x & {}+3y & {}+z & 5\,000 &}
+\quad \Longleftrightarrow \quad
+\sys{x & {}+y & {}+z & 2\,200 & \\ & -2y & {}-z & -3\,000 & L_2 \leftarrow L_2 - 3L_1 \\ & y & {}-z & 600 & L_3 \leftarrow L_3 - 2L_1}$$
+$$\Longleftrightarrow \quad
+\sys{x & {}+y & {}+z & 2\,200 & \\ & y & {}-z & 600 & L_2 \leftrightarrow L_3 \\ & -2y & {}-z & -3\,000 & }
+\quad \Longleftrightarrow \quad
+\sys{x & {}+y & {}+z & 2\,200 & \\ & y & {}-z & 600 & \\ & & -3z & -1\,800 & L_3 \leftarrow L_3 + 2L_2}$$
+On remonte : \; $z = 600$ ; \quad $y = 600 + 600 = 1\,200$ ; \quad $x = 2\,200 - 1\,200 - 600 = 400$. \\[0.1cm]
+Le kg de riz coûte $400$ F, le litre d'huile $1\,200$ F et le kg de sucre $600$ F.
+
+% =====================================================
+\needspace{24\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{II. Système d'inéquations du premier degré à deux inconnues}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Inéquation à deux inconnues}}}}
+\underline{\textbf{\textcolor{red}{Activité 2}}} \\
+Le plan est muni d'un repère orthonormé. Soit la droite $(D)$ d'équation $x + y - 4 = 0$.
+\begin{enumerate}
+    \item Tracer $(D)$ et placer les points $O(0\,;0)$, $A(1\,;1)$, $B(1\,;3)$, $C(3\,;3)$ et $E(5\,;2)$.
+    \item Calculer $x + y - 4$ avec les coordonnées de chaque point.
+    \item Que remarque-t-on pour les points situés d'un même côté de $(D)$ ?
+\end{enumerate}
+
+\needspace{17\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}} \\[0.1cm]
+\begin{minipage}[c]{0.43\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-1,-1) grid (6,5);
+\draw[->,thick] (-1,0) -- (6.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,5.4) node[left] {$y$};
+\foreach \i in {1,2,3,4,5} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \j in {1,2,3,4} {\node[left,fill=white,inner sep=1pt,xshift=-2pt] at (0,\j) {\small $\j$};}
+\draw[red,very thick] (-1,5) -- (5,-1) node[pos=0.13,above right] {$(D)$};
+\foreach \a/\b/\n/\p in {0/0/O/below left,1/1/A/above right,1/3/B/above right,3/3/C/above right,5/2/E/above right}
+  {\fill[blue] (\a,\b) circle (2.5pt) node[\p] {$\n$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\textwidth}
+\centering
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+Point & $O$ & $A$ & $B$ & $C$ & $E$ \\
+\hline
+$x + y - 4$ & $-4$ & $-2$ & $0$ & $2$ & $3$ \\
+\hline
+\end{tabular}
+
+\medskip
+\raggedright
+Du côté de $O$ et $A$, on a $x + y - 4 < 0$. \\
+Du côté de $C$ et $E$, on a $x + y - 4 > 0$. \\
+Sur la droite (point $B$), on a $x + y - 4 = 0$.
+\end{minipage}
+
+\needspace{11\baselineskip}
+\medskip
+\underline{\textbf{\textcolor{red}{Propriété (admise)}}} \\
+La droite $(D)$ d'équation $ax + by + c = 0$ partage le plan en \textbf{deux demi-plans}. Dans l'un, $ax + by + c$ est toujours \textbf{positif} ; dans l'autre, il est toujours \textbf{négatif}. Un \textbf{seul point test} suffit donc pour savoir quel demi-plan convient.
+
+\medskip
+\needspace{8\baselineskip}
+\underline{\textbf{\textcolor{red}{Méthode}}} : résoudre graphiquement une inéquation comme $ax + by + c \leq 0$
+\begin{enumerate}
+    \item Tracer la droite $(D) : ax + by + c = 0$ à l'aide de deux points.
+    \item Choisir un point test qui n'est pas sur $(D)$ : souvent $O(0\,;0)$.
+    \item Si ce point vérifie l'inéquation, les solutions sont \textbf{de son côté} ; sinon, elles sont \textbf{de l'autre côté}.
+    \item \textbf{Hachurer le demi-plan qui ne convient pas.} La partie non hachurée représente les solutions.
+\end{enumerate}
+
+\needspace{4\baselineskip}
+\underline{\textbf{\textcolor{red}{Remarque}}} \\
+Avec $\leq$ ou $\geq$, la droite \textbf{fait partie} des solutions : on la trace en trait plein. Avec $<$ ou $>$, elle \textbf{n'en fait pas partie} : on la trace en pointillés.
+
+\needspace{17\baselineskip}
+\medskip
+\underline{\exemple}
+Résoudre graphiquement $2x + y - 4 \leq 0$. \\[0.1cm]
+\begin{minipage}[c]{0.55\textwidth}
+\begin{itemize}[label=\ding{228}]
+    \item On trace $(D) : 2x + y - 4 = 0$.
+    \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|c|}
+    \hline
+    $x$ & $0$ & $2$ \\
+    \hline
+    $y$ & $4$ & $0$ \\
+    \hline
+    \end{tabular}
+    \end{center}
+    \item Point test $O(0\,;0)$ : \; $2(0) + 0 - 4 = -4 \leq 0$. \\
+    L'inéquation est vérifiée : les solutions sont du côté de $O$.
+    \item On hachure l'autre demi-plan.
+\end{itemize}
+Les solutions sont les coordonnées des points de la partie \textbf{non hachurée}, droite $(D)$ comprise.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-2,-1) grid (5,5);
+\begin{scope}\clip (-2,-1) rectangle (5,5);
+\hachure{red}{north east lines}{(2,0)}{(0,4)}
+\draw[red,very thick] (-1,6) -- (3,-2);
+\end{scope}
+\draw[->,thick] (-2,0) -- (5.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,5.4) node[left] {$y$};
+\foreach \i in {1,2,3,4} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \j in {1,2,3,4} {\node[left,fill=white,inner sep=1pt,xshift=-2pt] at (0,\j) {\small $\j$};}
+\node[below left] at (0,0) {$O$};
+\node[red,fill=white,inner sep=2pt] at (1.5,2.4) {$(D)$};
+\node[blue] at (-1,2.5) {\textbf{\small solutions}};
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{26\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Système d'inéquations}}}}
+\underline{\textbf{\textcolor{red}{Méthode}}} \\
+On représente \textbf{dans un même repère} chaque inéquation en hachurant ce qui ne convient pas. Les solutions du système sont les coordonnées des points de la partie du plan qui \textbf{reste non hachurée}.
+
+\medskip
+\underline{\exemple}
+Résoudre graphiquement $\ineq{x + y - 4 & \leq 0 \\ x - y + 2 & \geq 0 \\ y + 1 & \geq 0}$ \\[0.2cm]
+\begin{minipage}[c]{0.44\textwidth}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Droite} & \textbf{Deux points} \\
+\hline
+$(D_1) : x + y - 4 = 0$ & $(0\,;4)$ et $(4\,;0)$ \\
+\hline
+$(D_2) : x - y + 2 = 0$ & $(0\,;2)$ et $(-2\,;0)$ \\
+\hline
+$(D_3) : y = -1$ & droite horizontale \\
+\hline
+\end{tabular}
+
+\medskip
+\textbf{Point test $O(0\,;0)$ :}
+\begin{itemize}[label=\ding{228}]
+    \item $0 + 0 - 4 = -4 \leq 0$ : vrai ;
+    \item $0 - 0 + 2 = 2 \geq 0$ : vrai ;
+    \item $0 + 1 = 1 \geq 0$ : vrai.
+\end{itemize}
+Le point $O$ convient à chaque fois : on hachure le côté qui ne contient pas $O$. \\[0.15cm]
+Les solutions sont représentées par le \textbf{triangle non hachuré}, bords compris.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.88]
+\draw[very thin,gray!50] (-4,-2) grid (6,5);
+\begin{scope}\clip (-4,-2) rectangle (6,5);
+\hachure{red}{north east lines}{(4,0)}{(0,4)}
+\hachure{blue}{north west lines}{(0,2)}{(-2,0)}
+\hachure{green!50!black}{vertical lines}{(0,-1)}{(1,-1)}
+\draw[red,very thick] (-2,6) -- (7,-3);
+\draw[blue,very thick] (-5,-3) -- (4,6);
+\draw[green!50!black,very thick] (-4,-1) -- (6,-1);
+\end{scope}
+\draw[->,thick] (-4,0) -- (6.4,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,5.4) node[left] {$y$};
+\foreach \i in {1,2,3,4} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \i in {-1,-2} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \j in {1,2} {\node[left,fill=white,inner sep=1pt,xshift=-2pt] at (0,\j) {\small $\j$};}
+\node[below left] at (0,0) {$O$};
+\node[red,fill=white,inner sep=2pt] at (3.4,1.6) {$(D_1)$};
+\node[blue,fill=white,inner sep=2pt] at (-2.3,0.8) {$(D_2)$};
+\node[green!50!black,fill=white,inner sep=2pt] at (2.5,-1.5) {$(D_3)$};
+\node[blue] at (1.3,1.2) {\textbf{\small solutions}};
+\end{tikzpicture}
+\end{minipage}
+
+\needspace{9\baselineskip}
+\medskip
+\exerciceapp
+\begin{enumerate}
+    \item Résoudre graphiquement l'inéquation $x - 2y + 2 > 0$.
+    \item Résoudre graphiquement le système $\ineq{x + 2y - 6 & \leq 0 \\ 2x - y - 2 & \leq 0 \\ x & \geq 0 \\ y & \geq 0}$
+    \item Par le calcul, dire si les couples $(1\,;1)$ et $(3\,;1)$ sont des solutions de ce système. Vérifier sur le graphique.
+\end{enumerate}
+
+\needspace{30\baselineskip}
+\correction
+\begin{enumerate}
+    \item $(D) : x - 2y + 2 = 0$ passe par $(0\,;1)$ et $(-2\,;0)$. Le signe est $>$, donc on la trace en pointillés. \\
+    Point test $O(0\,;0)$ : $0 - 2(0) + 2 = 2 > 0$, vrai. Les solutions sont du côté de $O$, droite $(D)$ \textbf{non comprise}.
+    \item $(D_1) : x + 2y - 6 = 0$ passe par $(0\,;3)$ et $(6\,;0)$. Test avec $O$ : $-6 \leq 0$, vrai. \\
+    $(D_2) : 2x - y - 2 = 0$ passe par $(1\,;0)$ et $(0\,;-2)$. Test avec $O$ : $-2 \leq 0$, vrai. \\
+    $x \geq 0$ et $y \geq 0$ : on garde la partie à droite de l'axe $(Oy)$ et au-dessus de l'axe $(Ox)$. \\
+    Les solutions sont représentées par le quadrilatère non hachuré, bords compris.
+\end{enumerate}
+\begin{minipage}[t]{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[very thin,gray!50] (-4,-2) grid (4,4);
+\begin{scope}\clip (-4,-2) rectangle (4,4);
+\hachure{red}{north east lines}{(0,1)}{(-2,0)}
+\draw[red,very thick,dashed] (-6,-2) -- (6,4);
+\end{scope}
+\draw[->,thick] (-4,0) -- (4.4,0) node[below] {$x$};
+\draw[->,thick] (0,-2) -- (0,4.4) node[left] {$y$};
+\foreach \i in {-3,-2,-1,1,2,3} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \j in {-1,2,3} {\node[left,fill=white,inner sep=1pt,xshift=-2pt] at (0,\j) {\small $\j$};}
+\node[below left] at (0,0) {$O$};
+\node[red,fill=white,inner sep=2pt] at (2.6,3) {$(D)$};
+\node[blue] at (2.2,0.9) {\textbf{\small solutions}};
+\end{tikzpicture} \\
+Question 1
+\end{minipage}\hfill
+\begin{minipage}[t]{0.53\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.92]
+\draw[very thin,gray!50] (-1,-1) grid (7,4);
+\begin{scope}\clip (-1,-1) rectangle (7,4);
+\hachure{red}{north east lines}{(6,0)}{(0,3)}
+\hachure{blue}{north west lines}{(1,0)}{(2,2)}
+\fill[pattern=vertical lines,pattern color=gray!80] (-1,-1) rectangle (0,4);
+\fill[pattern=vertical lines,pattern color=gray!80] (0,-1) rectangle (7,0);
+\draw[red,very thick] (-2,4) -- (8,-1);
+\draw[blue,very thick] (0,-2) -- (3.5,5);
+\end{scope}
+\draw[->,thick] (-1,0) -- (7.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,4.4) node[left] {$y$};
+\foreach \i in {1,2,3,4,5,6} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \j in {1,2,3} {\node[left,fill=white,inner sep=1pt,xshift=-2pt] at (0,\j) {\small $\j$};}
+\node[red,fill=white,inner sep=2pt] at (4.6,1.25) {$(D_1)$};
+\node[blue,fill=white,inner sep=2pt] at (2.95,3.2) {$(D_2)$};
+\fill (1,1) circle (2pt) node[above] {\small $(1\,;1)$};
+\fill (3,1) circle (2pt) node[right,fill=white,inner sep=1pt,xshift=2pt,yshift=-5pt] {\small $(3\,;1)$};
+\end{tikzpicture} \\
+Question 2
+\end{minipage}
+
+\needspace{6\baselineskip}
+\medskip
+\begin{enumerate}[start=3]
+    \item Pour $(1\,;1)$ : $1 + 2(1) - 6 = -3 \leq 0$ ; \; $2(1) - 1 - 2 = -1 \leq 0$ ; \; $1 \geq 0$ ; \; $1 \geq 0$. C'est une \textbf{solution}. \\
+    Pour $(3\,;1)$ : $3 + 2(1) - 6 = -1 \leq 0$, mais $2(3) - 1 - 2 = 3 > 0$. Ce \textbf{n'est pas une solution}. \\
+    Sur le graphique, $(1\,;1)$ est dans la partie non hachurée et $(3\,;1)$ dans la partie hachurée.
+\end{enumerate}
+
+% =====================================================
+\needspace{20\baselineskip}
+\section*{\underline{\textbf{\textcolor{red}{III. Problèmes simples d'optimisation}}}}
+
+\subsection*{\underline{\textbf{\textcolor{red}{1. Activité}}}}
+\textbf{Optimiser}, c'est chercher la \textbf{meilleure} solution parmi toutes celles qui sont possibles : le plus grand bénéfice, ou la plus petite dépense.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Activité 3}}} \\
+Un groupement de femmes fabrique des sacs et des paniers. Chaque semaine, il dispose de $10$ heures de travail et de $8$ rouleaux de raphia.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|}
+\hline
+ & \textbf{Travail} & \textbf{Raphia} & \textbf{Bénéfice} \\
+\hline
+\textbf{Un sac} & $2$ heures & $1$ rouleau & $3\,000$ F \\
+\hline
+\textbf{Un panier} & $1$ heure & $2$ rouleaux & $2\,000$ F \\
+\hline
+\end{tabular}
+\end{center}
+On note $x$ le nombre de sacs et $y$ le nombre de paniers fabriqués en une semaine.
+\begin{enumerate}
+    \item Traduire les contraintes par un système d'inéquations.
+    \item Représenter graphiquement les solutions de ce système.
+    \item Exprimer le bénéfice $B$ en fonction de $x$ et de $y$. Tracer les droites correspondant à $B = 6\,000$ et à $B = 12\,000$. Que remarque-t-on ?
+    \item Combien de sacs et de paniers faut-il fabriquer pour que le bénéfice soit le plus grand possible ?
+\end{enumerate}
+
+\needspace{29\baselineskip}
+\underline{\textbf{\textcolor{red}{Exploitation de l'activité}}}
+\begin{enumerate}
+    \item Travail : $2x + y \leq 10$. \quad Raphia : $x + 2y \leq 8$. \quad Nombres d'objets : $x \geq 0$ et $y \geq 0$. \\[0.1cm]
+    On obtient $\ineq{2x + y & \leq 10 \\ x + 2y & \leq 8 \\ x \geq 0 & ,\; y \geq 0}$
+\end{enumerate}
+\begin{minipage}[c]{0.46\textwidth}\raggedright
+\begin{enumerate}[start=2]
+    \item $(D_1) : 2x + y = 10$ passe par $(5\,;0)$ et $(3\,;4)$. \\
+    $(D_2) : x + 2y = 8$ passe par $(8\,;0)$ et $(0\,;4)$. \\
+    Le point $O$ vérifie les deux inéquations. \\
+    La partie non hachurée contient toutes les fabrications possibles.
+    \item $B = 3\,000x + 2\,000y$. \\
+    $B = 6\,000$ : droite passant par $(2\,;0)$ et $(0\,;3)$. \\
+    $B = 12\,000$ : droite passant par $(4\,;0)$ et $(2\,;3)$. \\
+    Ces droites sont \textbf{parallèles}. Plus on s'éloigne de $O$, plus le bénéfice est grand.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.92]
+\draw[very thin,gray!50] (-1,-1) grid (8,6);
+\begin{scope}\clip (-1,-1) rectangle (8,6);
+\hachure{red}{north east lines}{(5,0)}{(3,4)}
+\hachure{blue}{north west lines}{(8,0)}{(0,4)}
+\fill[pattern=vertical lines,pattern color=gray!80] (-1,-1) rectangle (0,6);
+\fill[pattern=vertical lines,pattern color=gray!80] (0,-1) rectangle (8,0);
+\draw[red,very thick] (2,6) -- (5.5,-1);
+\draw[blue,very thick] (-2,5) -- (10,-1);
+\draw[green!50!black,thick,dashed] (-1,4.5) -- (2.667,-1);
+\draw[green!50!black,thick,dashed] (0,6) -- (4.667,-1);
+\draw[green!50!black,very thick,dashed] (1.333,6) -- (6,-1);
+\end{scope}
+\draw[->,thick] (-1,0) -- (8.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,6.4) node[left] {$y$};
+\foreach \i in {1,...,7} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \j in {1,...,5} {\node[left,fill=white,inner sep=1pt,xshift=-2pt] at (0,\j) {\small $\j$};}
+\node[red,fill=white,inner sep=1.5pt] at (3.15,5.4) {$(D_1)$};
+\node[blue,fill=white,inner sep=1.5pt] at (6.6,1.2) {$(D_2)$};
+\node[green!50!black,fill=white,inner sep=1pt] at (1,1.1) {\footnotesize $6\,000$};
+\node[green!50!black,fill=white,inner sep=1pt] at (2.9,1.1) {\footnotesize $12\,000$};
+\node[green!50!black,fill=white,inner sep=1pt] at (1.45,4.85) {\footnotesize $16\,000$};
+\fill (4,2) circle (3pt) node[above right,fill=white,inner sep=1.5pt,xshift=4pt,yshift=2pt] {$A(4\,;2)$};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[start=4]
+    \item On déplace la droite du bénéfice parallèlement à elle-même en s'éloignant de $O$. Le \textbf{dernier point} de la partie non hachurée qu'elle touche est le sommet $A$, intersection de $(D_1)$ et $(D_2)$. On lit $A(4\,;2)$. \\
+    \textbf{Vérification :} $2(4) + 2 = 10$ et $4 + 2(2) = 8$. \\
+    \textbf{Bénéfice :} $B = 3\,000 \times 4 + 2\,000 \times 2 = 16\,000$. \\
+    Il faut fabriquer $4$ sacs et $2$ paniers. Le bénéfice maximal est de $16\,000$ F par semaine.
+\end{enumerate}
+
+\needspace{17\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{2. Méthode}}}}
+\underline{\textbf{\textcolor{red}{Propriété (admise)}}} \\
+Lorsque la plus grande (ou la plus petite) valeur de $ax + by$ existe sur la partie non hachurée, elle est atteinte en \textbf{un sommet} de cette partie.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Méthode}}}
+\begin{enumerate}
+    \item Choisir les inconnues $x$ et $y$.
+    \item Traduire les contraintes par un système d'inéquations.
+    \item Résoudre graphiquement ce système.
+    \item Exprimer la quantité à optimiser en fonction de $x$ et de $y$.
+    \item Lire les coordonnées des sommets et calculer cette quantité en chaque sommet.
+    \item Choisir la valeur la plus grande (ou la plus petite), puis conclure par une phrase.
+\end{enumerate}
+
+\needspace{15\baselineskip}
+\underline{\exemple}
+Reprenons l'activité 3 avec les sommets de la partie non hachurée :
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Sommet} & $(0\,;0)$ & $(5\,;0)$ & $(4\,;2)$ & $(0\,;4)$ \\
+\hline
+$B = 3\,000x + 2\,000y$ & $0$ & $15\,000$ & $\boldsymbol{16\,000}$ & $8\,000$ \\
+\hline
+\end{tabular}
+\end{center}
+Le plus grand bénéfice est $16\,000$ F, obtenu au sommet $(4\,;2)$. On retrouve le résultat de l'activité.
+
+\medskip
+\underline{\textbf{\textcolor{red}{Attention}}} \\
+Lorsque $x$ et $y$ sont des nombres d'objets, ils doivent être \textbf{entiers}. Dans nos exercices, le sommet cherché aura toujours des coordonnées entières.
+
+\needspace{12\baselineskip}
+\subsection*{\underline{\textbf{\textcolor{red}{3. Applications}}}}
+\exerciceapp \textbf{(chercher un maximum)} \\
+Un cultivateur dispose de $7$ hectares pour l'arachide et le mil, et de $100\,000$ F pour les semences. Les semences coûtent $20\,000$ F par hectare d'arachide et $10\,000$ F par hectare de mil. Un hectare rapporte $150\,000$ F avec l'arachide et $100\,000$ F avec le mil. On note $x$ le nombre d'hectares d'arachide et $y$ le nombre d'hectares de mil.
+\begin{enumerate}
+    \item Montrer que les contraintes se traduisent par $\ineq{x + y & \leq 7 \\ 2x + y & \leq 10 \\ x \geq 0 & ,\; y \geq 0}$
+    \item Résoudre graphiquement ce système.
+    \item Exprimer le revenu $R$ en fonction de $x$ et de $y$.
+    \item Comment le cultivateur doit-il répartir son champ pour avoir le plus grand revenu ? Quel est ce revenu ?
+\end{enumerate}
+
+\needspace{27\baselineskip}
+\correction
+\begin{enumerate}
+    \item Surface : $x + y \leq 7$. \quad Semences : $20\,000x + 10\,000y \leq 100\,000$, soit $2x + y \leq 10$ (en divisant par $10\,000$). \\
+    Une surface n'est pas négative : $x \geq 0$ et $y \geq 0$.
+\end{enumerate}
+\begin{minipage}[c]{0.5\textwidth}\raggedright
+\begin{enumerate}[start=2]
+    \item $(D_1) : x + y = 7$ passe par $(7\,;0)$ et $(0\,;7)$. \\
+    $(D_2) : 2x + y = 10$ passe par $(5\,;0)$ et $(2\,;6)$. \\
+    Le point $O$ vérifie les deux inéquations. \\
+    La partie non hachurée a pour sommets $(0\,;0)$, $(5\,;0)$, $(3\,;4)$ et $(0\,;7)$.
+    \item $R = 150\,000x + 100\,000y$.
+    \item On calcule $R$ en chaque sommet :
+    \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|}
+    \hline
+    \textbf{Sommet} & \textbf{Revenu $R$ (F)} \\
+    \hline
+    $(0\,;0)$ & $0$ \\
+    \hline
+    $(5\,;0)$ & $750\,000$ \\
+    \hline
+    $(3\,;4)$ & $\boldsymbol{850\,000}$ \\
+    \hline
+    $(0\,;7)$ & $700\,000$ \\
+    \hline
+    \end{tabular}
+    \end{center}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[very thin,gray!50] (-1,-1) grid (8,8);
+\begin{scope}\clip (-1,-1) rectangle (8,8);
+\hachure{red}{north east lines}{(7,0)}{(0,7)}
+\hachure{blue}{north west lines}{(5,0)}{(2,6)}
+\fill[pattern=vertical lines,pattern color=gray!80] (-1,-1) rectangle (0,8);
+\fill[pattern=vertical lines,pattern color=gray!80] (0,-1) rectangle (8,0);
+\draw[red,very thick] (-1,8) -- (8,-1);
+\draw[blue,very thick] (1,8) -- (5.5,-1);
+\end{scope}
+\draw[->,thick] (-1,0) -- (8.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,8.4) node[left] {$y$};
+\foreach \i in {1,...,7} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \j in {1,...,7} {\node[left,fill=white,inner sep=1pt,xshift=-2pt] at (0,\j) {\small $\j$};}
+\node[red,fill=white,inner sep=1.5pt] at (5.9,1.9) {$(D_1)$};
+\node[blue,fill=white,inner sep=1.5pt] at (2.35,7.1) {$(D_2)$};
+\fill (3,4) circle (3pt) node[right,fill=white,inner sep=1.5pt,xshift=5pt,yshift=5pt] {$(3\,;4)$};
+\fill (0,0) circle (2.5pt) (5,0) circle (2.5pt) (0,7) circle (2.5pt);
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+Il doit cultiver $3$ hectares d'arachide et $4$ hectares de mil. Son revenu sera alors de $850\,000$ F, le plus grand possible.
+
+\needspace{14\baselineskip}
+\medskip
+\exerciceapp \textbf{(chercher un minimum)} \\
+Pour une sortie pédagogique, un lycée doit transporter $80$ élèves et $70$ caisses de matériel. Il peut louer deux types de véhicules :
+\begin{itemize}[label=\ding{228}]
+    \item le type A transporte $20$ élèves et $10$ caisses, pour $40\,000$ F ;
+    \item le type B transporte $10$ élèves et $20$ caisses, pour $30\,000$ F.
+\end{itemize}
+On note $x$ le nombre de véhicules de type A et $y$ le nombre de véhicules de type B.
+\begin{enumerate}
+    \item Traduire les contraintes par un système d'inéquations.
+    \item Résoudre graphiquement ce système.
+    \item Combien de véhicules de chaque type faut-il louer pour payer le moins possible ? Quelle est alors la dépense ?
+\end{enumerate}
+
+\needspace{27\baselineskip}
+\correction
+\begin{enumerate}
+    \item Élèves : $20x + 10y \geq 80$, soit $2x + y \geq 8$. \quad Caisses : $10x + 20y \geq 70$, soit $x + 2y \geq 7$. \\
+    On obtient $\ineq{2x + y & \geq 8 \\ x + 2y & \geq 7 \\ x \geq 0 & ,\; y \geq 0}$
+\end{enumerate}
+\begin{minipage}[c]{0.5\textwidth}\raggedright
+\begin{enumerate}[start=2]
+    \item $(D_1) : 2x + y = 8$ passe par $(4\,;0)$ et $(0\,;8)$. \\
+    $(D_2) : x + 2y = 7$ passe par $(7\,;0)$ et $(1\,;3)$. \\
+    Le point $O$ \textbf{ne vérifie pas} ces deux inéquations ($0 \geq 8$ et $0 \geq 7$ sont faux) : on hachure donc \textbf{le côté de $O$}. \\
+    La partie non hachurée a pour sommets $(0\,;8)$, $(3\,;2)$ et $(7\,;0)$.
+    \item La dépense est $C = 40\,000x + 30\,000y$.
+    \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|}
+    \hline
+    \textbf{Sommet} & \textbf{Dépense $C$ (F)} \\
+    \hline
+    $(0\,;8)$ & $240\,000$ \\
+    \hline
+    $(3\,;2)$ & $\boldsymbol{180\,000}$ \\
+    \hline
+    $(7\,;0)$ & $280\,000$ \\
+    \hline
+    \end{tabular}
+    \end{center}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+\draw[very thin,gray!50] (-1,-1) grid (8,9);
+\begin{scope}\clip (-1,-1) rectangle (8,9);
+\hachure{red}{north east lines}{(0,8)}{(4,0)}
+\hachure{blue}{north west lines}{(1,3)}{(7,0)}
+\fill[pattern=vertical lines,pattern color=gray!80] (-1,-1) rectangle (0,9);
+\fill[pattern=vertical lines,pattern color=gray!80] (0,-1) rectangle (8,0);
+\draw[red,very thick] (-0.5,9) -- (4.5,-1);
+\draw[blue,very thick] (-1,4) -- (9,-1);
+\end{scope}
+\draw[->,thick] (-1,0) -- (8.4,0) node[below] {$x$};
+\draw[->,thick] (0,-1) -- (0,9.4) node[left] {$y$};
+\foreach \i in {1,...,7} {\node[below,fill=white,inner sep=1pt,yshift=-2pt] at (\i,0) {\small $\i$};}
+\foreach \j in {1,...,8} {\node[left,fill=white,inner sep=1pt,xshift=-2pt] at (0,\j) {\small $\j$};}
+\node[red,fill=white,inner sep=1.5pt] at (1.9,5.6) {$(D_1)$};
+\node[blue,fill=white,inner sep=1.5pt] at (5.7,1.25) {$(D_2)$};
+\fill (3,2) circle (3pt) node[above right,fill=white,inner sep=1.5pt,xshift=3pt,yshift=3pt] {$(3\,;2)$};
+\fill (0,8) circle (2.5pt) (7,0) circle (2.5pt);
+\node[blue] at (5,5) {\textbf{\small solutions}};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+Il faut louer $3$ véhicules de type A et $2$ véhicules de type B. La dépense minimale est de $180\,000$ F.
+
+\end{document}
