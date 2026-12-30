@@ -1,0 +1,243 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage{amsmath,amssymb,mathrsfs,tikz,times,pifont}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usetikzlibrary{trees,calc,arrows,babel}
+\newcommand\circitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[circle,draw=gray, fill=red!55,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\newcommand\boxitem[1]{%
+\tikz[baseline=(char.base)]{
+\node[fill=cyan,
+minimum size=1.2em,inner sep=0] (char) {#1};}}
+\setlist[enumerate,1]{label=\protect\circitem{\arabic*}}
+\setlist{itemsep=2pt,topsep=3pt,parsep=2pt}
+\setlist[enumerate,2]{label=\protect\boxitem{\alph*}}
+%%%::::::by chnini ameur :::::::%%%
+\everymath{\displaystyle}
+\usepackage[left=1cm,right=1cm,top=1cm,bottom=1.7cm]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{varwidth}
+\usepackage{float} %pour utiliser l'option [H] qui force l'image à apparaître exactement à l'endroit où elle est placée dans le code.
+\tcbuselibrary{skins,hooks}
+\usetikzlibrary{patterns}
+%%%::::::by chnini ameur :::::::%%%
+\newtcolorbox{exa}[2][]{enhanced,breakable,before skip=2mm,after skip=5mm,
+colback=yellow!20!white,colframe=black!20!blue,boxrule=0.5mm,
+attach boxed title to top left ={xshift=0.6cm,yshift*=1mm-\tcboxedtitleheight},
+fonttitle=\bfseries,
+title={#2},#1,
+% varwidth boxed title*=-3cm,
+boxed title style={frame code={
+\path[fill=tcbcolback!30!black]
+([yshift=-1mm,xshift=-1mm]frame.north west)
+arc[start angle=0,end angle=180,radius=1mm]
+([yshift=-1mm,xshift=1mm]frame.north east)
+arc[start angle=180,end angle=0,radius=1mm];
+\path[left color=tcbcolback!60!black,right color = tcbcolback!60!black,
+middle color = tcbcolback!80!black]
+([xshift=-2mm]frame.north west) -- ([xshift=2mm]frame.north east)
+[rounded corners=1mm]-- ([xshift=1mm,yshift=-1mm]frame.north east)
+-- (frame.south east) -- (frame.south west)
+-- ([xshift=-1mm,yshift=-1mm]frame.north west)
+[sharp corners]-- cycle;
+},interior engine=empty,
+},interior style={top color=yellow!5}}
+%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancyhdr}
+\usepackage{eso-pic}         % Pour ajouter des éléments en arrière-plan
+% Commande pour ajouter du texte en arrière-plan
+\usepackage{tkz-tab}
+\usepackage{tikz}
+\AddToShipoutPicture{
+    \AtTextCenter{%
+        \makebox[0pt]{\rotatebox{80}{\textcolor[gray]{0.9}{\fontsize{5cm}{5cm}\selectfont PGB}}}
+    }
+}
+\usepackage{lastpage}
+\fancyhf{}
+\pagestyle{fancy}
+\renewcommand{\footrulewidth}{1pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footruleskip}{10pt}
+\fancyfoot[R]{
+\color{blue}\ding{45}\ \textbf{2026}
+}
+\fancyfoot[L]{
+\color{blue}\ding{45}\ \textbf{Prof:M. BA}
+}
+\cfoot{\bf
+\thepage /
+\pageref{LastPage}}
+% Création du compteur pour les exercices
+\newcounter{question}
+\renewcommand{\thequestion}{\arabic{question}}  % Définit l'affichage du compteur en chiffres arabes
+
+% Définir la commande \exo
+\newcommand{\exo}{\refstepcounter{question}\textbf{Question \thequestion} }
+
+\setlength{\emergencystretch}{6em}
+%---------- Notations ----------
+\newcommand{\ii}[4]{\mathopen{#1}#2\,;\,#3\mathclose{#4}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\limi}[1]{\lim_{x\to #1}}
+\newcommand{\pinf}{+\infty}
+\newcommand{\minf}{-\infty}
+\newcommand{\Card}{\operatorname{Card}}
+\newcommand{\Cnp}[2]{\mathrm{C}_{#1}^{#2}}
+\newcommand{\Anp}[2]{\mathrm{A}_{#1}^{#2}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\xb}{\overline{x}}
+\newcommand{\yb}{\overline{y}}
+\newcommand{\repere}[4]{%
+  \draw[gray!45,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[above,font=\small]{$y$};}
+\newcommand{\plein}[1]{\fill[blue] #1 circle (2.8pt);}
+\newcommand{\vide}[1]{\filldraw[blue,fill=white,thick] #1 circle (3pt);}
+\newcommand{\sagittal}[7][]{%
+\begin{tikzpicture}[scale=0.8,>=latex,baseline=(current bounding box.north)]
+  \fill[blue!6] (0,0) ellipse (0.8 and 1.75);
+  \fill[orange!12] (3,0) ellipse (0.8 and 1.75);
+  \draw[thick,blue!60!black] (0,0) ellipse (0.8 and 1.75);
+  \draw[thick,orange!80!black] (3,0) ellipse (0.8 and 1.75);
+  \node at (0,2.1) {$#2$}; \node at (3,2.1) {$#4$};
+  \foreach \v/\y in {#3} {\fill (0.2,\y) circle (1.6pt); \node[left,inner sep=2pt] (E\v) at (0.12,\y) {$\v$}; \coordinate (D\v) at (0.2,\y);}
+  \foreach \v/\y in {#5} {\fill (2.8,\y) circle (1.6pt); \node[right,inner sep=2pt] (F\v) at (2.88,\y) {$\v$}; \coordinate (A\v) at (2.8,\y);}
+  \foreach \a/\b in {#6} \draw[->,thick,shorten >=2.5pt,shorten <=2.5pt] (D\a)--(A\b);
+  #1
+  \node[text width=4.3cm,align=center,below,font=\small] at (1.5,-1.85) {#7};
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+
+%---------- Espaces de réponse ----------
+\newlength{\pas}\setlength{\pas}{0.95cm} % écart entre deux lignes de réponse
+\newcounter{ligne}
+\newcommand{\bl}[1]{\underline{\hspace{#1}}}
+\makeatletter
+\newcommand{\lig}[1]{\setcounter{ligne}{0}\loop\ifnum\value{ligne}<#1\relax
+  \stepcounter{ligne}\par\nointerlineskip\vspace{\pas}\noindent\hbox to\linewidth{\dotfill}\repeat\par}
+\makeatother
+\newcommand{\cadre}[1]{\par\smallskip\noindent\fbox{\parbox[c][#1]{0.97\linewidth}{~}}\par}
+\newcommand{\sujet}[1]{#1}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\bareme}[1]{\hspace{0.3em}\mbox{\textbf{\small(#1)}}}
+\usepackage{needspace}
+\newcommand{\besoin}{6cm}
+\newcounter{exer}
+\newcommand{\exercice}[2]{\par\vspace{0.3cm}\needspace{\besoin}\refstepcounter{exer}\noindent\fbox{\textbf{Exercice \theexer}}\; \textbf{#1} \; (#2)\par\nopagebreak\smallskip}
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+\usetikzlibrary{babel,arrows.meta,calc}
+% ---------- Raccourcis ----------
+\providecommand{\vc}[1]{\overrightarrow{#1}}
+\providecommand{\nul}{\vec{0}}
+\providecommand{\norme}[1]{\left\lVert#1\right\rVert}
+\providecommand{\pv}{\,;\,}
+\providecommand{\pvb}{\,;\allowbreak\,}
+\providecommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\providecommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\providecommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\providecommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\providecommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\providecommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\providecommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\providecommand{\rad}{\text{ rad}}
+\providecommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\providecommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\providecommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\providecommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\providecommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+% ---------- Figures de l'espace ----------
+% perspective cavalière : fuyantes à 30 degrés, coefficient 0,5
+\tikzset{cav/.style={x={(1cm,0cm)},y={(0.433cm,0.25cm)},z={(0cm,1cm)},line join=round},
+  cache/.style={dashed,gray!80!black},plein/.style={fill=orangef!25,fill opacity=0.6,draw=orangef,thick}}
+% \cube{arête} : cube ABCDEFGH
+\providecommand{\cube}[1]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#1,0);\coordinate (D) at (0,#1,0);
+  \coordinate (E) at (0,0,#1);\coordinate (F) at (#1,0,#1);\coordinate (G) at (#1,#1,#1);\coordinate (H) at (0,#1,#1);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+  \foreach \n/\d in {A/below left,B/below right,C/right,D/above left,E/left,F/below left,G/above right,H/above left} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};}
+\providecommand{\pts}[1]{\foreach \n/\d in {#1} {\node[pt] at (\n) {};\node[\d,font=\small,inner sep=3pt] at (\n) {$\n$};}}
+\begin{document}
+\renewcommand{\arraystretch}{1.3}
+\hrule
+\begin{center}
+    \begin{tabular}{@{} p{5cm} p{5cm} p{5cm} @{}}
+        Lycée Dindéfélo & \quad\quad Devoir surveillé & Date : \dotfill \\
+    \end{tabular}
+    \\[-0.01cm]
+    \hrule
+\end{center}
+\begin{center}
+    \textbf{\Large Chapitre C8 : Angles et trigonométrie} \\[0.2cm]
+    \textbf{Professeur : M. BA \qquad Classe : 2\textsuperscript{nde} S \qquad Durée : 2 heures}
+\end{center}
+\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}
+
+\textit{La clarté de la rédaction et la justification des réponses sont prises en compte. Le barème est sur 20 points.}
+
+\exercice{Restitution du cours}{3 points}
+\begin{enumerate}
+\item Donner la définition du radian, puis la longueur d'un arc intercepté par un angle au centre de $\alpha$ radians sur un cercle de rayon $r$. \bareme{1 pt}
+\item Répondre par \textbf{vrai} ou \textbf{faux} en justifiant. \bareme{2 pts}
+\begin{enumerate}
+\item[a)] Pour tout réel $x$, $\cos(\pi-x)=\cos x$.
+\item[b)] La mesure principale d'un angle de mesure $-\fpi94$ est $-\fpi{}4$.
+\item[c)] Dans un quadrilatère convexe inscrit dans un cercle, deux angles opposés sont supplémentaires.
+\item[d)] Si $x\in\left]\fpi{}2\pv\pi\right[$, alors $\sin x<0$.
+\end{enumerate}
+\end{enumerate}
+
+\exercice{Radian, arcs et angles inscrits}{5 points}
+\begin{enumerate}
+\item Convertir $75^\circ$ en radians et $\fpi79\rad$ en degrés. \bareme{1 pt}
+\item Sur un cercle de rayon $9$ cm, calculer la longueur de l'arc intercepté par un angle au centre de $40^\circ$. \bareme{1 pt}
+\item $A$, $B$, $C$ et $D$ sont, dans cet ordre, sur un cercle de centre $O$ ; $\geo{AOB}=100^\circ$ et $\geo{BAC}=55^\circ$. Calculer $\geo{ACB}$, $\geo{ADC}$ et $\geo{ABC}$. \bareme{2 pts}
+\item $EFG$ est un triangle dont les angles sont aigus. $K$ et $L$ sont les pieds des hauteurs issues de $F$ et de $G$, qui se coupent en $H$. Démontrer que $E$, $K$, $H$ et $L$ sont sur un même cercle. \bareme{1 pt}
+\end{enumerate}
+
+\exercice{Angles orientés}{5 points}
+\begin{enumerate}
+\item Déterminer la mesure principale de $\fpi{47}6$ et de $-\fpi{29}4$. \bareme{1 pt}
+\item $\ang uv=\fpi23$ et $\ang uw=-\fpi{}2$. Déterminer la mesure principale de $\ang vw$, puis de $\left(-\vec v,\,\vec u\right)$. \bareme{2 pts}
+\item Construire $A$, $B$ et $C$ sur un cercle de centre $O$ et de rayon $3$ cm tels que $\av{OA}{OB}=\fpi23$ et $\av{OA}{OC}=-\fpi{}3$. \bareme{1 pt}
+\item Démontrer que $O$, $B$ et $C$ sont alignés. \bareme{1 pt}
+\end{enumerate}
+
+\exercice{Trigonométrie}{7 points}
+\begin{enumerate}
+\item $x\in\left]{-}\pi\pv-\fpi{}2\right[$ et $\cos x=-\frac5{13}$. Calculer $\sin x$ et $\tan x$. \bareme{2 pts}
+\item Démontrer que, pour tout réel $x$, $(\cos x-\sin x)^2+(\cos x+\sin x)^2=2$. \bareme{1 pt}
+\item Simplifier $A=\sin(\pi-x)+\cos\left(\fpi{}2-x\right)-2\sin(-x)$. \bareme{1 pt}
+\item Calculer la valeur exacte de $\sin\fpi56$, $\cos\left(-\fpi34\right)$ et $\tan\fpi{17}3$. \bareme{1{,}5 pt}
+\item Démontrer que $\cos^2\fpi{}8+\cos^2\fpi38=1$. \bareme{1 pt}
+\item À la calculatrice, donner à $10^{-2}$ près le réel $x$ de $\left]0\pv\fpi{}2\right[$ tel que $\cos x=0{,}35$. \bareme{0{,}5 pt}
+\end{enumerate}
+
+\end{document}
