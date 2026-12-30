@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C13 : Statistiques}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+%==================== DOCUMENT ====================
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Organisation de données \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 5 h}\\[6pt]
+{\LARGE\bfseries\color{vert} C13 : STATISTIQUES}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt]
+\item représenter un diagramme cumulatif, un histogramme ;
+\item utiliser un diagramme cumulatif des effectifs et des fréquences ;
+\item déterminer graphiquement les quartiles ;
+\item interpréter les caractéristiques de position : mode, moyenne, médiane et quartiles ;
+\item restituer la définition des paramètres de dispersion : variance, écart-type ;
+\item calculer les paramètres de dispersion ;
+\item interpréter les paramètres de dispersion.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée (semaine 1).}}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|c|c|}\hline
+\textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+I. Histogramme et diagrammes cumulatifs & 1 et 2 & 1 h 45\\\hline
+II. Caractéristiques de position & 3 et 4 & 1 h 30\\\hline
+III. Paramètres de dispersion & 5, 6 et 7 & 1 h 45\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{7cm}
+\section{Histogramme et diagrammes cumulatifs \duree{1 h 45}}
+
+\begin{activite}
+On a demandé à $40$ élèves du lycée leur temps de trajet pour venir en classe.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\textbf{Temps (en min)} & $[0\,;\,10[$ & $[10\,;\,20[$ & $[20\,;\,30[$ & $[30\,;\,40[$ & $[40\,;\,50[$\\\hline
+\textbf{Effectif} & $4$ & $10$ & $12$ & $8$ & $6$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Quelle est la population étudiée ? le caractère étudié ? Est-il qualitatif ou quantitatif ?
+\item Calculer la fréquence de chaque classe, en pourcentage.
+\item Combien d'élèves mettent moins de $10$ min ? moins de $20$ min ? moins de $30$ min ? moins de $40$ min ? moins de $50$ min ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item La population est l'ensemble des $40$ élèves interrogés. Le caractère est le temps de trajet ; il est quantitatif, et continu car il est donné par classes.
+\item On divise chaque effectif par $40$ : $10\,\%$ ; $25\,\%$ ; $30\,\%$ ; $20\,\%$ ; $15\,\%$ (total : $100\,\%$).
+\item On additionne les effectifs au fur et à mesure : $4$ ; $4+10=14$ ; $14+12=26$ ; $26+8=34$ ; $34+6=40$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Vocabulaire (rappels)}
+\begin{definition}[s]
+Une série statistique porte sur une \textbf{population} d'effectif total $N$. On étudie un \textbf{caractère} :
+\begin{itemize}
+\item \textbf{qualitatif} (langue parlée, couleur, \ldots) ou \textbf{quantitatif} (il prend des valeurs numériques) ;
+\item un caractère quantitatif est \textbf{discret} s'il prend des valeurs isolées $x_1,x_2,\ldots,x_p$, et \textbf{continu} si ses valeurs sont regroupées en \textbf{classes} $[a\,;\,b[$.
+\end{itemize}
+L'\textbf{effectif} $n_i$ est le nombre d'individus ayant la valeur $x_i$ (ou appartenant à la classe). La \textbf{fréquence} est $f_i=\dfrac{n_i}N$.\\
+Pour une classe $[a\,;\,b[$ : l'\textbf{amplitude} est $b-a$ et le \textbf{centre} est $\dfrac{a+b}2$.
+\end{definition}
+
+\begin{remarque}
+$N=n_1+n_2+\cdots+n_p=\displaystyle\sum_{i=1}^pn_i$ (on lit « somme des $n_i$ pour $i$ allant de $1$ à $p$ »), et $\displaystyle\sum_{i=1}^pf_i=1$.
+\end{remarque}
+
+\needspace{5.5cm}
+\subsection{Histogramme}
+\begin{definition}
+Un \textbf{histogramme} représente une série dont les valeurs sont regroupées en classes. Chaque classe est représentée par un rectangle dont la base est l'amplitude de la classe et dont l'\textbf{aire est proportionnelle à l'effectif} (ou à la fréquence).
+\end{definition}
+
+\begin{methode}[ : construire un histogramme]
+\begin{itemize}
+\item \textbf{Classes de même amplitude} : les hauteurs sont proportionnelles aux effectifs.
+\item \textbf{Classes d'amplitudes différentes} : on choisit une amplitude de référence $u$ et on calcule pour chaque classe l'\textbf{effectif corrigé}, proportionnel à la hauteur :
+\[h_i=n_i\times\frac u{\text{amplitude de la classe}}.\]
+\end{itemize}
+On indique toujours à côté du graphique ce que représente un rectangle unité.
+\end{methode}
+
+\begin{exemple}
+Histogramme de la série de l'activité 1 (classes de même amplitude) :
+\begin{center}
+\begin{tikzpicture}[xscale=1.25,yscale=0.27]
+\foreach \y in {2,4,...,12} {\draw[gray!35,very thin] (0,\y)--(5,\y);\node[left] at (0,\y) {\scriptsize$\y$};}
+\foreach \i/\n in {0/4,1/10,2/12,3/8,4/6} {\draw[vert,thick,fill=vert!20] (\i,0) rectangle (\i+1,\n); \node at (\i+0.5,\n/2) {\small$\n$};}
+\foreach \i/\t in {0/0,1/10,2/20,3/30,4/40,5/50} \node[below] at (\i,0) {\scriptsize$\t$};
+\draw[->] (0,0)--(5.6,0) node[right]{\small temps (min)};
+\draw[->] (0,0)--(0,13.8) node[right]{\small effectif};
+\draw[orangef,thick,fill=orangef!20] (6.2,9) rectangle (7.2,11); \node[right] at (7.3,10) {\small $2$ élèves};
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+\begin{application}[label=app:notes]
+Voici les notes de $50$ élèves à un devoir commun.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\textbf{Note} & $[0\,;\,4[$ & $[4\,;\,8[$ & $[8\,;\,10[$ & $[10\,;\,12[$ & $[12\,;\,20[$\\\hline
+\textbf{Effectif} & $8$ & $16$ & $14$ & $8$ & $4$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item En prenant $u=2$ comme amplitude de référence, calculer les effectifs corrigés.
+\item Construire l'histogramme. Quel rectangle est le plus haut ? Est-ce la classe de plus grand effectif ?
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{minipage}[t]{0.9\linewidth}\vspace{-8pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\textbf{Note} & $[0\,;\,4[$ & $[4\,;\,8[$ & $[8\,;\,10[$ & $[10\,;\,12[$ & $[12\,;\,20[$\\\hline
+\textbf{Effectif} $n_i$ & $8$ & $16$ & $14$ & $8$ & $4$\\\hline
+\textbf{Amplitude} & $4$ & $4$ & $2$ & $2$ & $8$\\\hline
+\textbf{Effectif corrigé} & $8\times\frac24=4$ & $16\times\frac24=8$ & $14$ & $8$ & $4\times\frac28=1$\\\hline
+\end{tabular}
+\end{center}
+\end{minipage}
+\item Le rectangle le plus haut est celui de $[8\,;\,10[$, alors que la classe de plus grand effectif est $[4\,;\,8[$ : c'est l'aire, et non la hauteur, qui représente l'effectif.
+\begin{center}
+\begin{tikzpicture}[xscale=0.42,yscale=0.24]
+\foreach \y in {2,4,...,14} {\draw[gray!35,very thin] (0,\y)--(20,\y);}
+\foreach \a/\b/\h/\n in {0/4/4/8,4/8/8/16,8/10/14/14,10/12/8/8,12/20/1/4} \draw[vert,thick,fill=vert!20] (\a,0) rectangle (\b,\h);
+\foreach \x/\y/\n in {2/2/8,6/4/16,9/7/14,11/4/8,16/2.1/4} \node at (\x,\y) {\small$\n$};
+\foreach \t in {0,4,8,10,12,20} \node[below] at (\t,0) {\scriptsize$\t$};
+\draw[->] (0,0)--(21.5,0) node[right]{\small note};
+\draw (0,0)--(0,14.8);
+\draw[orangef,thick,fill=orangef!20] (14.5,9) rectangle (16.5,11); \node[right] at (16.8,10) {\small $2$ élèves};
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Effectifs et fréquences cumulés}
+\begin{definition}[s]
+\begin{itemize}
+\item L'\textbf{effectif cumulé croissant} (ECC) est le nombre d'individus dont la valeur est inférieure ou égale à $x_i$ (cas discret), ou strictement inférieure à la borne supérieure de la classe (cas continu).
+\item L'\textbf{effectif cumulé décroissant} (ECD) est le nombre d'individus dont la valeur est supérieure ou égale à $x_i$, ou à la borne inférieure de la classe.
+\item En divisant par $N$, on obtient les \textbf{fréquences cumulées} croissantes (FCC) et décroissantes (FCD).
+\end{itemize}
+\end{definition}
+
+\begin{exemple}
+Pour la série de l'activité 1 :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\textbf{Temps (en min)} & $[0\,;\,10[$ & $[10\,;\,20[$ & $[20\,;\,30[$ & $[30\,;\,40[$ & $[40\,;\,50[$\\\hline
+\textbf{Effectif} & $4$ & $10$ & $12$ & $8$ & $6$\\\hline
+\textbf{ECC} & $4$ & $14$ & $26$ & $34$ & $40$\\\hline
+\textbf{ECD} & $40$ & $36$ & $26$ & $14$ & $6$\\\hline
+\textbf{FCC (en \%)} & $10$ & $35$ & $65$ & $85$ & $100$\\\hline
+\end{tabular}
+\end{center}
+\end{exemple}
+
+\needspace{5.5cm}
+\subsection{Diagrammes cumulatifs}
+\begin{methode}[ : construire un diagramme cumulatif]
+\begin{itemize}
+\item \textbf{Cas continu.} On place les points (borne supérieure ; ECC), en partant du point (première borne ; $0$), et on les joint par des segments : c'est le \textbf{polygone des effectifs cumulés croissants}. Pour les ECD, on place les points (borne inférieure ; ECD) et on finit au point (dernière borne ; $0$).
+\item \textbf{Cas discret.} Le diagramme est \textbf{en escalier} : l'ECC reste constant entre deux valeurs et augmente de $n_i$ en $x_i$.
+\end{itemize}
+On construit de la même façon les diagrammes des fréquences cumulées.
+\end{methode}
+
+\begin{application}[label=app:cumul]
+On reprend les temps de trajet de l'activité 1.
+\begin{enumerate}
+\item Construire sur le même graphique les polygones des ECC et des ECD.
+\item Lire le nombre d'élèves qui mettent moins de $35$ min, puis le pourcentage de ceux qui mettent $35$ min ou plus.
+\item En dessous de quelle durée se trouvent les $10$ trajets les plus courts ?
+\item On ajoute à droite une graduation en fréquences cumulées ($40$ élèves correspondent à $100\,\%$). Lire le pourcentage d'élèves qui mettent moins de $25$ min.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item En vert, les ECC ; en orange, les ECD. L'axe de droite donne les fréquences cumulées.
+\begin{center}
+\begin{tikzpicture}[xscale=0.19,yscale=0.135]
+\foreach \x in {0,5,...,50} \draw[gray!35,very thin] (\x,0)--(\x,40);
+\foreach \y in {5,10,...,40} \draw[gray!35,very thin] (0,\y)--(50,\y);
+\foreach \x in {0,10,...,50} \node[below] at (\x,0) {\scriptsize$\x$};
+\foreach \y in {10,20,30,40} \node[left] at (0,\y) {\scriptsize$\y$};
+\draw[->] (0,0)--(56,0) node[right]{\small temps (min)}; \draw[->] (0,0)--(0,44) node[right]{\small effectifs cumulés};
+\draw[very thick,vert] (0,0)--(10,4)--(20,14)--(30,26)--(40,34)--(50,40);
+\draw[very thick,orangef] (0,40)--(10,36)--(20,26)--(30,14)--(40,6)--(50,0);
+\draw[dashed,->] (35,0)--(35,30)--(0,30);
+\draw[dashed,->] (0,10)--(16,10)--(16,0);
+\draw (50,0)--(50,41);
+\foreach \y/\f in {10/25,20/50,30/75,40/100} {\draw (50,\y)--(50.8,\y); \node[right] at (50.6,\y) {\scriptsize$\f\,\%$};}
+\draw[dashed,gray!70!black] (25,0)--(25,20); \draw[dashed,gray!70!black,->] (25,20)--(50,20); \node[below] at (25,0) {\scriptsize$25$};
+\node[below] at (35,0) {\scriptsize$35$}; \node[below] at (16,0) {\scriptsize$16$};
+\node[vert,fill=white,inner sep=1pt] at (44.5,33) {\small ECC};
+\node[orangef,fill=white,inner sep=1pt] at (44.5,7.5) {\small ECD};
+\end{tikzpicture}
+\end{center}
+\item Pour $x=35$, on lit $30$ : $30$ élèves mettent moins de $35$ min. Il en reste $10$, soit $\dfrac{10}{40}=25\,\%$, qui mettent $35$ min ou plus.
+\item L'ECC vaut $10$ pour $x=16$ : les $10$ trajets les plus courts durent moins de $16$ min.
+\item Pour $x=25$, on lit $50\,\%$ sur l'axe de droite : la moitié des élèves met moins de $25$ min.
+\end{enumerate}
+\end{corrige}
+
+\needspace{4.5cm}
+\begin{application}[label=app:freres]
+Le tableau donne le nombre de frères et sœurs de $20$ élèves. Calculer les ECC et construire le diagramme cumulatif.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+\textbf{Nombre} $x_i$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$\\\hline
+\textbf{Effectif} $n_i$ & $2$ & $3$ & $6$ & $5$ & $3$ & $1$\\\hline
+\end{tabular}
+\end{center}
+\end{application}
+
+\begin{corrige}
+\begin{minipage}{0.45\linewidth}
+Les ECC sont : $2$ ; $5$ ; $11$ ; $16$ ; $19$ ; $20$.
+
+Le caractère est discret : le diagramme est en escalier. Par exemple, $11$ élèves ont au plus $2$ frères et sœurs.
+\end{minipage}\hfill
+\begin{minipage}{0.5\linewidth}\centering
+\begin{tikzpicture}[xscale=0.85,yscale=0.19]
+\foreach \y in {5,10,15,20} {\draw[gray!35,very thin] (0,\y)--(6,\y); \node[left] at (-0.1,\y) {\scriptsize$\y$};}
+\foreach \x in {0,...,5} \node[below] at (\x,0) {\scriptsize$\x$};
+\draw[->] (-0.3,0)--(6.5,0) node[below]{\small$x$}; \draw[->] (0,0)--(0,22.5) node[right]{\small ECC};
+\foreach \a/\b/\n in {0/1/2,1/2/5,2/3/11,3/4/16,4/5/19,5/6/20} \draw[very thick,vert] (\a,\n)--(\b,\n);
+\foreach \x/\u/\v in {0/0/2,1/2/5,2/5/11,3/11/16,4/16/19,5/19/20} \draw[dashed,vert] (\x,\u)--(\x,\v);
+\foreach \x/\n in {0/2,1/5,2/11,3/16,4/19,5/20} \fill[orangef] (\x,\n) ellipse (0.06 and 0.27);
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Caractéristiques de position \duree{1 h 30}}
+
+\begin{activite}
+Les notes de neuf élèves sont : \quad $3$ ; $5$ ; $7$ ; $8$ ; $8$ ; $9$ ; $10$ ; $12$ ; $19$.
+\begin{enumerate}
+\item Quelle note est la plus fréquente ?
+\item Calculer la moyenne.
+\item Quelle note partage le groupe en deux moitiés de même effectif ?
+\item Le dernier élève obtient en fait $10$ au lieu de $19$. Que deviennent la moyenne et la note du milieu ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item C'est $8$ (deux fois).
+\item $\dfrac{3+5+7+8+8+9+10+12+19}9=\dfrac{81}9=9$.
+\item La cinquième note, $8$ : il y a quatre notes avant elle et quatre après.
+\item Le total devient $72$ et la moyenne $\dfrac{72}9=8$. La série rangée est $3$ ; $5$ ; $7$ ; $8$ ; $8$ ; $9$ ; $10$ ; $10$ ; $12$ : la note du milieu reste $8$. La moyenne est sensible aux valeurs extrêmes, la note du milieu ne l'est pas ici.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Mode et moyenne}
+\begin{definition}[s]
+\begin{itemize}
+\item Le \textbf{mode} d'une série discrète est la valeur de plus grand effectif. Pour une série par classes, la \textbf{classe modale} est celle du rectangle le plus haut de l'histogramme (plus grand effectif corrigé).
+\item La \textbf{moyenne} de la série $(x_i\,;\,n_i)$ est :
+\[\boxed{\overline x=\frac{n_1x_1+n_2x_2+\cdots+n_px_p}N=\frac1N\sum_{i=1}^pn_ix_i=\sum_{i=1}^pf_ix_i}\]
+Pour une série par classes, $x_i$ désigne le \textbf{centre} de la classe ; la moyenne obtenue est alors approchée.
+\end{itemize}
+\end{definition}
+
+\needspace{5.5cm}
+\subsection{Médiane et quartiles}
+\begin{definition}[s]
+La série est rangée dans l'ordre \textbf{croissant}.
+\begin{itemize}
+\item La \textbf{médiane} $M_e$ partage la série en deux groupes de même effectif. Si $N$ est impair, c'est la valeur du milieu ; si $N$ est pair, c'est la demi-somme des deux valeurs du milieu.
+\item Le \textbf{premier quartile} $Q_1$ est la plus petite valeur de la série telle qu'au moins $25\,\%$ des valeurs lui sont inférieures ou égales.
+\item Le \textbf{troisième quartile} $Q_3$ est la plus petite valeur de la série telle qu'au moins $75\,\%$ des valeurs lui sont inférieures ou égales.
+\end{itemize}
+Pour une série \textbf{par classes}, $Q_1$, $M_e$ et $Q_3$ sont les valeurs pour lesquelles l'ECC vaut $\dfrac N4$, $\dfrac N2$ et $\dfrac{3N}4$ (ou la FCC vaut $25\,\%$, $50\,\%$ et $75\,\%$).
+\end{definition}
+
+\begin{methode}[ : déterminer la médiane et les quartiles d'une série par classes]
+\begin{itemize}
+\item \textbf{Graphiquement.} Sur le polygone des ECC, on trace les droites d'équations $y=\dfrac N4$, $y=\dfrac N2$ et $y=\dfrac{3N}4$. On lit les abscisses des points d'intersection.
+\item \textbf{Par le calcul (interpolation linéaire).} On repère la classe $[a\,;\,b[$ où l'ECC atteint la valeur cherchée, puis on écrit une proportionnalité.
+\end{itemize}
+La médiane est aussi l'abscisse du point d'intersection des polygones des ECC et des ECD.
+\end{methode}
+
+\begin{application}[label=app:pos]
+On reprend les temps de trajet de l'activité 1 ($N=40$).
+\begin{enumerate}
+\item Déterminer la classe modale et la moyenne.
+\item Déterminer graphiquement $Q_1$, $M_e$ et $Q_3$, puis retrouver $M_e$ par interpolation linéaire.
+\item Interpréter ces résultats.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item Les classes ont la même amplitude : la classe modale est $[20\,;\,30[$.\\
+Les centres sont $5$ ; $15$ ; $25$ ; $35$ ; $45$ :
+\[\begin{aligned}
+\overline x&=\frac{4\times5+10\times15+12\times25+8\times35+6\times45}{40}\\
+&=\frac{1020}{40}\\
+&=25{,}5\text{ min}
+\end{aligned}\]
+\item $\dfrac N4=10$, $\dfrac N2=20$ et $\dfrac{3N}4=30$.
+\begin{center}
+\begin{tikzpicture}[xscale=0.19,yscale=0.135]
+\foreach \x in {0,5,...,50} \draw[gray!35,very thin] (\x,0)--(\x,40);
+\foreach \y in {5,10,...,40} \draw[gray!35,very thin] (0,\y)--(50,\y);
+\foreach \x in {0,10,20,30,40,50} \node[below] at (\x,0) {\scriptsize$\x$};
+\foreach \y in {10,20,30,40} \node[left] at (0,\y) {\scriptsize$\y$};
+\draw[->] (0,0)--(54,0) node[right]{\small temps (min)}; \draw[->] (0,0)--(0,44) node[right]{\small ECC};
+\draw[very thick,vert] (0,0)--(10,4)--(20,14)--(30,26)--(40,34)--(50,40);
+\foreach \y/\x/\n in {10/16/Q_1,20/25/M_e,30/35/Q_3} {\draw[orangef,thick,dashed,->] (0,\y)--(\x,\y)--(\x,0); \fill[orangef] (\x,\y) ellipse (0.45 and 0.63); \node[below=9pt,orangef] at (\x,0) {\small$\n=\x$};}
+\end{tikzpicture}
+\end{center}
+On lit $Q_1=16$ min, $M_e=25$ min et $Q_3=35$ min.
+
+\textbf{Calcul de $M_e$.} L'ECC passe de $14$ à $26$ dans la classe $[20\,;\,30[$, et $14\leq20\leq26$ :
+\[\begin{aligned}
+\frac{M_e-20}{30-20}&=\frac{20-14}{26-14}\\
+\Leftrightarrow\;M_e&=20+10\times\frac6{12}\\
+\Leftrightarrow\;M_e&=25
+\end{aligned}\]
+\item
+\begin{itemize}
+\item Si tous les élèves avaient le même temps de trajet, pour le même total, ce temps serait de $25{,}5$ min.
+\item La moitié des élèves met moins de $25$ min.
+\item Un quart des élèves met moins de $16$ min ; un quart met $35$ min ou plus ; la moitié « centrale » met entre $16$ et $35$ min.
+\end{itemize}
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+Pour la série de l'exercice d'application \ref{app:freres} (nombre de frères et sœurs), déterminer le mode, la moyenne, la médiane et les quartiles.
+\end{application}
+
+\begin{corrige}
+\begin{itemize}
+\item Mode : $2$ (effectif $6$).
+\item $\overline x=\dfrac{0\times2+1\times3+2\times6+3\times5+4\times3+5\times1}{20}=\dfrac{47}{20}=2{,}35$.
+\item $N=20$ est pair : la médiane est la demi-somme des 10\textsuperscript{e} et 11\textsuperscript{e} valeurs. D'après les ECC ($2$ ; $5$ ; $11$ ; \ldots), elles valent toutes deux $2$, donc $M_e=2$.
+\item $25\,\%$ de $20$ font $5$ : $Q_1$ est la 5\textsuperscript{e} valeur, $Q_1=1$. \; $75\,\%$ de $20$ font $15$ : $Q_3$ est la 15\textsuperscript{e} valeur, $Q_3=3$.
+\end{itemize}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Paramètres de dispersion \duree{1 h 45}}
+
+\begin{activite}
+Voici les cinq notes d'Awa et de Moussa.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|*{5}{>{\centering\arraybackslash}p{0.8cm}|}}\hline
+\textbf{Awa} & $9$ & $10$ & $10$ & $11$ & $10$\\\hline
+\textbf{Moussa} & $4$ & $16$ & $10$ & $6$ & $14$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Comparer leurs moyennes, puis leurs médianes. Ces deux élèves ont-ils des résultats semblables ?
+\item Pour chacun, calculer les écarts à la moyenne $x_i-\overline x$, puis leur somme. Que remarque-t-on ?
+\item Calculer pour chacun la moyenne des carrés de ces écarts. Que mesure ce nombre ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item Les deux moyennes sont égales à $\dfrac{50}5=10$, et les deux médianes à $10$. Pourtant, Awa est régulière et Moussa très irrégulier : la position ne suffit pas pour décrire une série.
+\item Awa : $-1$ ; $0$ ; $0$ ; $1$ ; $0$. \quad Moussa : $-6$ ; $6$ ; $0$ ; $-4$ ; $4$. \quad Les deux sommes sont nulles : elles n'apportent aucune information.
+\item Awa : $\dfrac{1+0+0+1+0}5=0{,}4$. \quad Moussa : $\dfrac{36+36+0+16+16}5=20{,}8$.\\
+Ce nombre mesure la dispersion des notes autour de la moyenne.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Variance et écart-type}
+\begin{definition}[s (à connaître par cœur)]
+Soit une série $(x_i\,;\,n_i)$ d'effectif total $N$ et de moyenne $\overline x$.
+\begin{itemize}
+\item La \textbf{variance} est la moyenne des carrés des écarts à la moyenne :
+\[\boxed{V=\frac1N\sum_{i=1}^pn_i\left(x_i-\overline x\right)^2}\]
+\item L'\textbf{écart-type} est la racine carrée de la variance : \quad $\boxed{\sigma=\sqrt V}$
+\end{itemize}
+Pour une série par classes, $x_i$ est le centre de la classe.
+\end{definition}
+
+\begin{remarque}
+$V\geq0$, et $V=0$ seulement si toutes les valeurs sont égales. L'écart-type s'exprime dans la \textbf{même unité} que le caractère (des minutes, par exemple), alors que la variance s'exprime dans cette unité au carré.
+\end{remarque}
+
+\begin{propriete}[ : formule pratique]
+\[\boxed{V=\frac1N\sum_{i=1}^pn_ix_i^2-\overline x^{\,2}}\]
+La variance est « la moyenne des carrés moins le carré de la moyenne ».
+\end{propriete}
+
+\textbf{Démonstration.} On développe $\left(x_i-\overline x\right)^2$ :
+\[\begin{aligned}
+V&=\frac1N\sum n_i\left(x_i^2-2x_i\overline x+\overline x^{\,2}\right)\\
+&=\frac1N\sum n_ix_i^2-2\overline x\times\frac1N\sum n_ix_i+\overline x^{\,2}\times\frac1N\sum n_i\\
+&=\frac1N\sum n_ix_i^2-2\overline x\times\overline x+\overline x^{\,2}\\
+&=\frac1N\sum n_ix_i^2-\overline x^{\,2}
+\end{aligned}\]
+
+\begin{methode}[ : calculer la variance et l'écart-type]
+\begin{enumerate}
+\item Dresser un tableau avec les lignes $x_i$, $n_i$, $n_ix_i$ et $n_ix_i^2$, et une colonne « Total ».
+\item Calculer $\overline x$, puis $V$ avec la formule pratique, et enfin $\sigma=\sqrt V$.
+\end{enumerate}
+\end{methode}
+
+\begin{application}[label=app:var]
+Calculer la variance et l'écart-type de la série des temps de trajet de l'activité 1.
+\end{application}
+
+\begin{corrige}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+\textbf{Classe} & $[0\,;\,10[$ & $[10\,;\,20[$ & $[20\,;\,30[$ & $[30\,;\,40[$ & $[40\,;\,50[$ & \textbf{Total}\\\hline
+\textbf{Centre} $x_i$ & $5$ & $15$ & $25$ & $35$ & $45$ & \\\hline
+\textbf{Effectif} $n_i$ & $4$ & $10$ & $12$ & $8$ & $6$ & $40$\\\hline
+$n_ix_i$ & $20$ & $150$ & $300$ & $280$ & $270$ & $1020$\\\hline
+$n_ix_i^2$ & $100$ & $2250$ & $7500$ & $9800$ & $12\,150$ & $31\,800$\\\hline
+\end{tabular}
+\end{center}
+\[\begin{aligned}[t]
+\overline x&=\frac{1020}{40}\\
+&=25{,}5
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+V&=\frac{31\,800}{40}-25{,}5^2\\
+&=795-650{,}25\\
+&=144{,}75
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+\sigma&=\sqrt{144{,}75}\\
+&\approx12{,}0\text{ min}
+\end{aligned}\]
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Interprétation}
+\begin{propriete}[ : interpréter l'écart-type]
+\begin{itemize}
+\item Plus $\sigma$ est \textbf{petit}, plus les valeurs sont regroupées autour de la moyenne : la série est \textbf{homogène}.
+\item Plus $\sigma$ est \textbf{grand}, plus les valeurs sont \textbf{dispersées}.
+\end{itemize}
+On compare les écarts-types de deux séries de même nature, dans la même unité et de moyennes voisines.
+\end{propriete}
+
+\begin{remarque}
+L'\textbf{écart interquartile} $Q_3-Q_1$ mesure aussi la dispersion : c'est la longueur de l'intervalle $[Q_1\,;\,Q_3]$, qui contient environ la moitié des valeurs. Contrairement à $\sigma$, il dépend peu des valeurs extrêmes.
+\end{remarque}
+
+\begin{application}
+On a fait la même enquête sur les temps de trajet auprès de $40$ élèves d'un autre lycée, $B$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|}\hline
+\textbf{Temps (en min)} & $[0\,;\,10[$ & $[10\,;\,20[$ & $[20\,;\,30[$ & $[30\,;\,40[$ & $[40\,;\,50[$\\\hline
+\textbf{Effectif} & $2$ & $8$ & $18$ & $10$ & $2$\\\hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item Calculer la moyenne, la variance et l'écart-type de cette série.
+\item Comparer avec l'exercice d'application \ref{app:var} et interpréter.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $\sum n_ix_i=10+120+450+350+90=1020$ \quad et \quad $\sum n_ix_i^2=50+1800+11\,250+12\,250+4050=29\,400$.
+\[\begin{aligned}[t]
+\overline x_B&=\frac{1020}{40}\\
+&=25{,}5
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+V_B&=\frac{29\,400}{40}-25{,}5^2\\
+&=735-650{,}25\\
+&=84{,}75
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+\sigma_B&=\sqrt{84{,}75}\\
+&\approx9{,}2\text{ min}
+\end{aligned}\]
+\item Les moyennes sont égales ($25{,}5$ min), mais $\sigma_B\approx9{,}2<12{,}0$. Les temps de trajet sont plus homogènes au lycée $B$ : ils sont davantage regroupés autour de $25{,}5$ min.
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+On reprend les notes des $50$ élèves de l'exercice d'application \ref{app:notes}.
+\begin{enumerate}
+\item Quelle est la classe modale ?
+\item Calculer la moyenne et l'écart-type.
+\item Quel est le pourcentage d'élèves ayant une note supérieure ou égale à $10$ ?
+\item Rédiger une phrase pour présenter ces résultats au conseil de classe.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item C'est la classe de plus grand effectif corrigé : $[8\,;\,10[$.
+\item Les centres sont $2$ ; $6$ ; $9$ ; $11$ ; $16$.\\
+$\sum n_ix_i=16+96+126+88+64=390$ \quad et \quad $\sum n_ix_i^2=32+576+1134+968+1024=3734$.
+\[\begin{aligned}[t]
+\overline x&=\frac{390}{50}\\
+&=7{,}8
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+V&=\frac{3734}{50}-7{,}8^2\\
+&=74{,}68-60{,}84\\
+&=13{,}84
+\end{aligned}
+\qquad\qquad
+\begin{aligned}[t]
+\sigma&=\sqrt{13{,}84}\\
+&\approx3{,}7
+\end{aligned}\]
+\item $\dfrac{8+4}{50}=\dfrac{12}{50}=24\,\%$.
+\item Par exemple : « La moyenne est faible ($7{,}8$ sur $20$) et seulement $24\,\%$ des élèves ont au moins $10$ ; les notes s'écartent de la moyenne de $3{,}7$ points environ, ce qui montre un niveau assez hétérogène. »
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{10cm}
+\section*{À retenir}
+\begin{center}
+\renewcommand{\arraystretch}{2.4}
+\small
+\begin{tabular}{|c|c|p{8.2cm}|}\hline
+\textbf{Paramètre} & \textbf{Comment l'obtenir} & \textbf{Ce qu'il indique}\\\hline
+Mode & plus grand effectif (corrigé) & la valeur, ou la classe, la plus représentée\\\hline
+Moyenne $\overline x$ & $\dfrac1N\sum n_ix_i$ & la valeur commune qu'auraient les individus à total égal\\\hline
+Médiane $M_e$ & ECC $=\dfrac N2$ & une moitié de la population est au-dessous, l'autre au-dessus\\\hline
+Quartiles $Q_1$, $Q_3$ & ECC $=\dfrac N4$ et $\dfrac{3N}4$ & un quart au-dessous de $Q_1$, un quart au-dessus de $Q_3$\\\hline
+Variance $V$ & $\dfrac1N\sum n_ix_i^2-\overline x^{\,2}$ & la dispersion autour de la moyenne (unité au carré)\\\hline
+Écart-type $\sigma$ & $\sqrt V$ & la dispersion autour de la moyenne (même unité que le caractère)\\\hline
+\end{tabular}
+
+\smallskip
+Les égalités avec « ECC » concernent les séries regroupées en classes.
+\end{center}
+
+\end{document}
