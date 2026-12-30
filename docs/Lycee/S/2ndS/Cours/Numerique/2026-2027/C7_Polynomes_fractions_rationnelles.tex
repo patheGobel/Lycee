@@ -1,0 +1,781 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C7 : Polynômes et fractions rationnelles}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+%==================== DOCUMENT ====================
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités numériques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 10 h}\\[6pt]
+{\Large\bfseries\color{vert} C7 : POLYNÔMES ET FRACTIONS RATIONNELLES}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt]
+\item identifier un polynôme, ses coefficients, son degré ;
+\item vérifier qu'un nombre réel est racine d'un polynôme ;
+\item diviser un polynôme par $(x-a)$ ;
+\item factoriser un polynôme de degré inférieur ou égal à $4$ par identification des coefficients, par la méthode de Horner ou par division euclidienne ;
+\item étudier le signe d'un polynôme ;
+\item reconnaître une fraction rationnelle ;
+\item établir la condition d'existence d'une fraction rationnelle ;
+\item simplifier une fraction rationnelle ;
+\item trouver les zéros d'une fraction rationnelle ;
+\item étudier le signe d'une fraction rationnelle ;
+\item décomposer par division une fraction rationnelle donnée.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|c|c|}\hline
+\textbf{Semaine} & \textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+Semaine 3 (5 h) & I. Polynômes & 1 et 2 & 1 h 30\\
+ & II. Division par $(x-a)$ et factorisation & 3 et 4 & 3 h 30\\\hline
+Semaine 4 (5 h) & III. Signe d'un polynôme & 5 & 1 h 15\\
+ & IV. Fractions rationnelles & 6 à 9 & 1 h 45\\
+ & V. Signe d'une fraction rationnelle & 10 & 1 h\\
+ & VI. Décomposition par division & 11 & 1 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\needspace{7cm}
+\section{Polynômes \duree{1 h 30}}
+
+\begin{activite}
+On découpe un carré de côté $x$ cm à chaque coin d'une feuille de carton carrée de $12$ cm de côté, puis on plie pour obtenir une boîte sans couvercle.
+\begin{center}
+\begin{tikzpicture}[scale=0.3]
+\draw[thick,fill=vert!10] (0,0) rectangle (12,12);
+\foreach \x/\y in {0/0,9.5/0,0/9.5,9.5/9.5} \draw[fill=orangef!30] (\x,\y) rectangle ++(2.5,2.5);
+\draw[dashed] (2.5,2.5) rectangle (9.5,9.5);
+\draw[<->] (0,-0.9)--(12,-0.9) node[midway,below]{\small$12$};
+\draw[<->] (12.8,0)--(12.8,2.5) node[midway,right]{\small$x$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Exprimer en fonction de $x$ le côté du fond, puis le volume $V(x)$ de la boîte.
+\item Développer et ordonner $V(x)$ suivant les puissances décroissantes de $x$.
+\item Calculer $V(2)$ et $V(6)$. Interpréter $V(6)$.
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item Le fond a pour côté $12-2x$ et la hauteur est $x$, donc $V(x)=x(12-2x)^2$ (en cm$^3$).
+\item
+$\begin{aligned}[t]
+V(x)&=x(144-48x+4x^2)\\
+&=4x^3-48x^2+144x
+\end{aligned}$
+\item $V(2)=2\times8^2=128$ cm$^3$ et $V(6)=6\times0^2=0$ : si $x=6$, on enlève tout le carton, il n'y a plus de boîte.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Définitions}
+\begin{definition}[s]
+\begin{itemize}
+\item Un \textbf{monôme} de la variable $x$ est une expression de la forme $a\,x^n$, où $a\in\R$ et $n\in\N$. Le réel $a$ est son \textbf{coefficient} ; si $a\neq0$, l'entier $n$ est son \textbf{degré}.
+\item Un \textbf{polynôme} est une somme de monômes. Tout polynôme non nul s'écrit, une fois réduit et ordonné :
+\[P(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\qquad\text{avec }a_n\neq0.\]
+\item L'entier $n$ est le \textbf{degré} de $P$, noté $\deg P$. Les réels $a_n$, $a_{n-1}$, \ldots, $a_0$ sont ses \textbf{coefficients} ; $a_0$ est le \textbf{terme constant}.
+\end{itemize}
+\end{definition}
+
+\begin{exemple}
+$P(x)=-5x^6+4x^4+x+4$ est un polynôme de degré $6$. Ses coefficients sont, dans l'ordre : $-5$ ; $0$ ; $4$ ; $0$ ; $0$ ; $1$ ; $4$.
+\end{exemple}
+
+\begin{remarque}
+Une constante non nulle est un polynôme de degré $0$. Le polynôme nul (tous ses coefficients sont nuls) n'a pas de degré ; on convient parfois que son degré est $-\infty$.
+\end{remarque}
+
+\begin{propriete}[ : égalité de deux polynômes]
+Deux polynômes non nuls sont égaux si, et seulement si, ils ont le même degré et si leurs coefficients des termes de même degré sont égaux.
+\end{propriete}
+
+\needspace{5.5cm}
+\subsection{Somme et produit}
+\begin{propriete}
+Soit $P$ et $Q$ deux polynômes non nuls.
+\begin{itemize}
+\item $P+Q$ est un polynôme et, s'il n'est pas nul, son degré est \textbf{inférieur ou égal} au plus grand des degrés de $P$ et de $Q$.
+\item $P\times Q$ est un polynôme et $\deg(P\times Q)=\deg P+\deg Q$.
+\end{itemize}
+\end{propriete}
+
+\begin{application}
+\begin{enumerate}
+\item Parmi les expressions suivantes, lesquelles sont des polynômes ? Préciser alors le degré et le terme constant.\\[3pt]
+$A(x)=3x^2-\sqrt2\,x+1$ ; \quad $B(x)=x^2+\dfrac1x$ ; \quad $C(x)=2\sqrt x-3$ ; \quad $D(x)=(x-1)(x^2+4)$.
+\item On donne $P(x)=-2x^4+3x^3+x^2-4$ et $Q(x)=2x^4+x^3-2x+1$. Calculer $P(x)+Q(x)$ et donner son degré.
+\item Développer et ordonner $(2x^3-x^2+x+1)(x^2+x+3)$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{itemize}
+\item $A$ est un polynôme de degré $2$ et de terme constant $1$ (un coefficient peut être irrationnel).
+\item $B$ et $C$ ne sont pas des polynômes, à cause de $\dfrac1x$ et de $\sqrt x$.
+\item $D(x)=x^3-x^2+4x-4$ : $D$ est un polynôme de degré $3$ et de terme constant $-4$.
+\end{itemize}
+\item $P(x)+Q(x)=4x^3+x^2-2x-3$. Son degré est $3$ : les termes en $x^4$ s'annulent.
+\item
+$\begin{aligned}[t]
+(2x^3-x^2+x+1)(x^2+x+3)&=2x^5+2x^4+6x^3-x^4-x^3-3x^2\\
+&\quad+x^3+x^2+3x+x^2+x+3\\
+&=2x^5+x^4+6x^3-x^2+4x+3
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Racine d'un polynôme}
+\begin{definition}
+Un réel $\alpha$ est une \textbf{racine} (ou un zéro) du polynôme $P$ si $P(\alpha)=0$.
+\end{definition}
+
+\begin{application}
+\begin{enumerate}
+\item Soit $P(x)=3x^3-2x^2+4x-5$. Les nombres $1$ et $-1$ sont-ils racines de $P$ ?
+\item Pour quelle valeur du réel $m$ le nombre $2$ est-il racine de $R(x)=x^3+mx^2-4$ ?
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $P(1)=3-2+4-5=0$, donc $1$ est racine de $P$.\\
+$P(-1)=-3-2-4-5=-14\neq0$, donc $-1$ n'est pas racine de $P$.
+\item
+$\begin{aligned}[t]
+R(2)=0&\Leftrightarrow8+4m-4=0\\
+&\Leftrightarrow4m=-4\\
+&\Leftrightarrow m=-1
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Division par $(x-a)$ et factorisation \duree{3 h 30}}
+
+\begin{activite}
+Soit $P(x)=2x^3-5x^2-x+6$.
+\begin{enumerate}
+\item Vérifier que $2$ est racine de $P$.
+\item Développer $(x-2)(ax^2+bx+c)$ et ordonner le résultat.
+\item Trouver $a$, $b$ et $c$ pour que $P(x)=(x-2)(ax^2+bx+c)$.
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $P(2)=2\times8-5\times4-2+6=16-20-2+6=0$ : $2$ est racine de $P$.
+\item
+$\begin{aligned}[t]
+(x-2)(ax^2+bx+c)&=ax^3+bx^2+cx-2ax^2-2bx-2c\\
+&=ax^3+(b-2a)x^2+(c-2b)x-2c
+\end{aligned}$
+\item On identifie les coefficients des termes de même degré :
+\[\begin{cases}a=2\\b-2a=-5\\c-2b=-1\\-2c=6\end{cases}\Leftrightarrow\begin{cases}a=2\\b=-5+4=-1\\c=-1+2b=-3\\c=-3\end{cases}\]
+Les quatre égalités sont compatibles, donc $P(x)=(x-2)(2x^2-x-3)$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Division euclidienne par $(x-a)$}
+\begin{propriete}[ : théorème]
+Soit $P$ un polynôme de degré $n\geq1$ et $a$ un réel. Il existe un unique polynôme $Q$, de degré $n-1$, et un unique réel $r$ tels que, pour tout $x$ :
+\[P(x)=(x-a)\,Q(x)+r.\]
+$Q$ est le \textbf{quotient} et $r$ le \textbf{reste} de la division de $P$ par $(x-a)$. De plus, $\boxed{r=P(a)}$.
+\end{propriete}
+
+\textbf{Démonstration} (valeur du reste). On remplace $x$ par $a$ : $P(a)=(a-a)Q(a)+r=0+r=r$.
+
+\begin{propriete}[ : factorisation par $(x-a)$]
+Un réel $a$ est racine de $P$ si, et seulement si, $P(x)$ peut s'écrire $P(x)=(x-a)\,Q(x)$, où $Q$ est un polynôme avec $\deg Q=\deg P-1$. On dit que $P$ est \textbf{divisible} par $(x-a)$.
+\end{propriete}
+
+\textbf{Démonstration.} Le reste de la division de $P$ par $(x-a)$ est $P(a)$ ; il est nul si, et seulement si, $a$ est racine de $P$.
+
+\needspace{8cm}
+\subsection{Trois méthodes pour trouver le quotient}
+On reprend $P(x)=2x^3-5x^2-x+6$, divisible par $(x-2)$ car $P(2)=0$.
+
+\begin{methode}[ 1 : identification des coefficients]
+On écrit $P(x)=(x-2)(ax^2+bx+c)$, on développe et on identifie les coefficients (voir l'activité 2) : $Q(x)=2x^2-x-3$.
+\end{methode}
+
+\needspace{10cm}
+\begin{methode}[ 2 : division euclidienne]
+\begin{enumerate}
+\item On pose la division comme pour les nombres, avec des polynômes ordonnés (écrire $0x^k$ s'il manque un terme).
+\item On divise le terme de plus haut degré du dividende par $x$ : $2x^3\div x=2x^2$.
+\item On multiplie $2x^2$ par $(x-2)$, on soustrait (on ajoute l'opposé), puis on recommence avec le reste obtenu.
+\end{enumerate}
+\[\renewcommand{\arraystretch}{1.25}\begin{array}{rrrr|l}
+2x^3&-5x^2&-x&+6&\;x-2\\\cline{5-5}
+-2x^3&+4x^2&&&\;2x^2-x-3\\\cline{1-2}
+0&-x^2&-x&+6&\\
+&+x^2&-2x&&\\\cline{2-3}
+&0&-3x&+6&\\
+&&+3x&-6&\\\cline{3-4}
+&&&0&
+\end{array}\]
+Le reste est $0$ et le quotient est $Q(x)=2x^2-x-3$.
+\end{methode}
+
+\begin{methode}[ 3 : méthode de Horner]
+\begin{enumerate}
+\item Écrire sur la première ligne \textbf{tous} les coefficients de $P$, dans l'ordre des puissances décroissantes (mettre $0$ s'il manque un terme).
+\item Abaisser le premier coefficient, le multiplier par $a$ et écrire le résultat dans la colonne suivante, sur la deuxième ligne.
+\item Additionner la colonne, puis recommencer.
+\end{enumerate}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|*{4}{>{\centering\arraybackslash}p{1.1cm}|}}\hline
+Coefficients de $P$ & $2$ & $-5$ & $-1$ & $6$\\\hline
+$a=2$ & $\downarrow$ & $4$ & $-2$ & $-6$\\\hline
+Coefficients de $Q$ & $2$ & $-1$ & $-3$ & $\boxed{0}$\\\hline
+\end{tabular}
+\end{center}
+La dernière case donne le reste, $P(2)=0$ ; les autres donnent $Q(x)=2x^2-x-3$.
+\end{methode}
+
+\begin{exemple}
+\textbf{Factorisation complète.} Pour $2x^2-x-3$ : $\Delta=1+24=25$, les racines sont $-1$ et $\dfrac32$. Donc $2x^2-x-3=2(x+1)\left(x-\dfrac32\right)=(x+1)(2x-3)$ et :
+\[P(x)=(x-2)(x+1)(2x-3).\]
+\end{exemple}
+
+\begin{application}
+Soit $P(x)=x^3-2x^2+5$.
+\begin{enumerate}
+\item Sans faire la division, donner le reste de la division de $P(x)$ par $(x-3)$.
+\item Effectuer cette division par la division euclidienne, puis par la méthode de Horner.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item Le reste est $P(3)=27-18+5=14$.
+\item Il n'y a pas de terme en $x$ : on écrit $P(x)=x^3-2x^2+0x+5$.
+\[\renewcommand{\arraystretch}{1.25}\begin{array}{rrrr|l}
+x^3&-2x^2&+0x&+5&\;x-3\\\cline{5-5}
+-x^3&+3x^2&&&\;x^2+x+3\\\cline{1-2}
+0&+x^2&+0x&+5&\\
+&-x^2&+3x&&\\\cline{2-3}
+&0&+3x&+5&\\
+&&-3x&+9&\\\cline{3-4}
+&&&14&
+\end{array}
+\qquad\qquad
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{|c|c|c|c|c|}\hline
+&1&-2&0&5\\\hline
+3&\downarrow&3&3&9\\\hline
+&1&1&3&\boxed{14}\\\hline
+\end{array}\]
+Donc $x^3-2x^2+5=(x-3)(x^2+x+3)+14$.
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+Soit $P(x)=3x^3+x+4$.
+\begin{enumerate}
+\item Montrer que $-1$ est racine de $P$.
+\item Factoriser $P(x)$ par chacune des trois méthodes.
+\item Peut-on factoriser davantage ?
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $P(-1)=-3-1+4=0$. Donc $P(x)$ est divisible par $x-(-1)=x+1$.
+\item \textbf{Identification.} On cherche $P(x)=(x+1)(ax^2+bx+c)=ax^3+(a+b)x^2+(b+c)x+c$.
+\[\begin{cases}a=3\\a+b=0\\b+c=1\\c=4\end{cases}\Leftrightarrow\begin{cases}a=3\\b=-3\\c=4\end{cases}\]
+\textbf{Division euclidienne et méthode de Horner.}
+\[\renewcommand{\arraystretch}{1.25}\begin{array}{rrrr|l}
+3x^3&+0x^2&+x&+4&\;x+1\\\cline{5-5}
+-3x^3&-3x^2&&&\;3x^2-3x+4\\\cline{1-2}
+0&-3x^2&+x&+4&\\
+&+3x^2&+3x&&\\\cline{2-3}
+&0&+4x&+4&\\
+&&-4x&-4&\\\cline{3-4}
+&&&0&
+\end{array}
+\qquad\qquad
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{|c|c|c|c|c|}\hline
+&3&0&1&4\\\hline
+-1&\downarrow&-3&3&-4\\\hline
+&3&-3&4&\boxed{0}\\\hline
+\end{array}\]
+Dans les trois cas : $P(x)=(x+1)(3x^2-3x+4)$.
+\item Pour $3x^2-3x+4$ : $\Delta=9-48=-39<0$. On ne peut pas factoriser davantage dans $\R$.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Polynômes ayant plusieurs racines}
+\begin{propriete}
+Si $\alpha$ et $\beta$ sont deux racines \textbf{distinctes} de $P$, alors $P(x)=(x-\alpha)(x-\beta)\,Q(x)$, où $Q$ est un polynôme de degré $\deg P-2$. Un polynôme de degré $n$ a au plus $n$ racines.
+\end{propriete}
+
+\begin{methode}[ : chercher une racine évidente]
+Essayer $1$ ; $-1$ ; $2$ ; $-2$ ; $3$ ; $-3$. Si les coefficients sont entiers, une racine entière divise toujours le terme constant.
+\end{methode}
+
+\begin{application}[label=app:fact]
+\begin{enumerate}
+\item Trouver une racine évidente de $A(x)=x^3-7x+6$, factoriser $A(x)$, puis résoudre $A(x)=0$.
+\item Soit $B(x)=3x^4+x^3-11x^2-4x-4$. Montrer que $2$ et $-2$ sont racines de $B$, puis factoriser $B(x)$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $A(1)=1-7+6=0$ : $1$ est racine de $A$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+$\begin{array}{|c|c|c|c|c|}\hline
+&1&0&-7&6\\\hline
+1&\downarrow&1&1&-6\\\hline
+&1&1&-6&\boxed{0}\\\hline
+\end{array}$
+\end{center}
+$A(x)=(x-1)(x^2+x-6)$. Pour $x^2+x-6$ : $\Delta=25$, les racines sont $-3$ et $2$. Donc :
+\[A(x)=(x-1)(x-2)(x+3)\qquad\text{et}\qquad S=\{-3\,;\,1\,;\,2\}.\]
+\item $B(2)=48+8-44-8-4=0$ et $B(-2)=48-8-44+8-4=0$.\\
+On applique deux fois la méthode de Horner, d'abord avec $2$, puis avec $-2$ sur le quotient :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+$\begin{array}{|c|c|c|c|c|c|}\hline
+&3&1&-11&-4&-4\\\hline
+2&\downarrow&6&14&6&4\\\hline
+&3&7&3&2&\boxed{0}\\\hline
+-2&\downarrow&-6&-2&-2&\\\hline
+&3&1&1&\boxed{0}&\\\hline
+\end{array}$
+\end{center}
+Donc $B(x)=(x-2)(x+2)(3x^2+x+1)$. Pour $3x^2+x+1$ : $\Delta=1-12=-11<0$, donc on ne peut pas factoriser davantage.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Signe d'un polynôme \duree{1 h 15}}
+
+\begin{activite}
+On reprend $P(x)=(x-2)(x+1)(2x-3)$.
+\begin{enumerate}
+\item Pour quelles valeurs de $x$ chaque facteur s'annule-t-il ?
+\item Dresser un tableau donnant le signe de chaque facteur, puis celui de $P(x)$.
+\item En déduire les solutions de l'inéquation $P(x)>0$.
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $x-2$ s'annule en $2$, $x+1$ en $-1$ et $2x-3$ en $\dfrac32$.
+\item On range les racines : $-1<\dfrac32<2$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.2,espcl=1.9]{$x$/0.9,$x+1$/0.6,$2x-3$/0.6,$x-2$/0.6,$P(x)$/0.7}{$-\infty$,$-1$,$\frac32$,$2$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+\item $S=\;\left]{-}1\,;\,\dfrac32\right[\;\cup\;]2\,;\,+\infty[$.
+\end{enumerate}
+\end{corrige}
+
+\begin{methode}[ : étudier le signe d'un polynôme]
+\begin{enumerate}
+\item Factoriser le polynôme en produit de facteurs du premier et du second degré.
+\item Chercher les racines et les ranger dans l'ordre croissant.
+\item Dresser le tableau de signes : une ligne par facteur, puis la règle des signes pour le produit.
+\end{enumerate}
+\end{methode}
+
+\begin{application}
+On reprend $A(x)=x^3-7x+6$ et $B(x)=3x^4+x^3-11x^2-4x-4$, factorisés dans l'exercice d'application \ref{app:fact}.
+\begin{enumerate}
+\item Étudier le signe de $A(x)$, puis résoudre $A(x)\leq0$.
+\item Étudier le signe de $B(x)$, puis résoudre $B(x)<0$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $A(x)=(x-1)(x-2)(x+3)$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.2,espcl=1.9]{$x$/0.7,$x+3$/0.6,$x-1$/0.6,$x-2$/0.6,$A(x)$/0.7}{$-\infty$,$-3$,$1$,$2$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,t,-,z,+,}
+\tkzTabLine{,-,z,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+$A(x)\leq0$ : $S=\;]{-}\infty\,;\,-3]\cup[1\,;\,2]$.
+\item $B(x)=(x-2)(x+2)(3x^2+x+1)$. Comme $\Delta<0$ et $3>0$, $3x^2+x+1>0$ pour tout $x$ : $B(x)$ a le signe de $(x-2)(x+2)=x^2-4$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=2]{$x$/0.7,$x^2-4$/0.6,$3x^2+x+1$/0.6,$B(x)$/0.7}{$-\infty$,$-2$,$2$,$+\infty$}
+\tkzTabLine{,+,z,-,z,+,}
+\tkzTabLine{,+,t,+,t,+,}
+\tkzTabLine{,+,z,-,z,+,}
+\end{tikzpicture}
+\end{center}
+$B(x)<0$ : $S=\;]{-}2\,;\,2[$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Fractions rationnelles \duree{1 h 45}}
+
+\begin{activite}
+On pose $f(x)=\dfrac{x^2-1}{x^2-3x+2}$ et $g(x)=\dfrac{x+1}{x-2}$.
+\begin{enumerate}
+\item Calculer, si possible, $f(0)$, $f(3)$, $f(1)$ et $f(2)$.
+\item Pour quelles valeurs de $x$ ne peut-on pas calculer $f(x)$ ?
+\item Factoriser le numérateur et le dénominateur de $f(x)$, puis comparer $f(x)$ et $g(x)$. Peut-on calculer $g(1)$ ?
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $f(0)=-\dfrac12$ et $f(3)=\dfrac82=4$. On ne peut calculer ni $f(1)$ ni $f(2)$ : le dénominateur vaut $1-3+2=0$ et $4-6+2=0$.
+\item $x^2-3x+2=0$ a pour solutions $1$ et $2$ ($\Delta=1$) : ce sont les valeurs interdites.
+\item Pour $x\neq1$ et $x\neq2$ :
+$\begin{aligned}[t]
+f(x)&=\frac{(x-1)(x+1)}{(x-1)(x-2)}\\
+&=\frac{x+1}{x-2}\\
+&=g(x)
+\end{aligned}$
+
+On peut calculer $g(1)=-2$, mais $f(1)$ n'existe pas : $f$ et $g$ n'ont pas la même condition d'existence.
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Définition et condition d'existence}
+\begin{definition}
+Une \textbf{fraction rationnelle} est le quotient de deux polynômes : $f(x)=\dfrac{P(x)}{Q(x)}$, où $Q$ n'est pas le polynôme nul.
+\end{definition}
+
+\begin{propriete}[ : condition d'existence]
+$f(x)=\dfrac{P(x)}{Q(x)}$ existe si, et seulement si, $Q(x)\neq0$. L'ensemble des réels $x$ tels que $Q(x)\neq0$ est l'\textbf{ensemble de définition} de $f$ :
+\[D_f=\left\{x\in\R\;/\;Q(x)\neq0\right\}.\]
+\end{propriete}
+
+\begin{methode}
+On résout l'équation $Q(x)=0$, puis on enlève ses solutions à $\R$.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Les expressions $\dfrac{3x^2+4x+1}{x-4}$, \; $\dfrac{\sqrt x}{x+1}$ \; et \; $x^2-5$ sont-elles des fractions rationnelles ?
+\item Déterminer l'ensemble de définition de :\\[3pt]
+$f(x)=\dfrac{2x+1}{x-3}$ ; \qquad $g(x)=\dfrac{x-1}{x^2+4}$ ; \qquad $h(x)=\dfrac5{x^2-x-6}$ ; \qquad $k(x)=\dfrac x{x^3-7x+6}$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $\dfrac{3x^2+4x+1}{x-4}$ en est une. $\dfrac{\sqrt x}{x+1}$ n'en est pas une, car $\sqrt x$ n'est pas un polynôme. $x^2-5=\dfrac{x^2-5}1$ en est une : tout polynôme est une fraction rationnelle.
+\item
+\begin{itemize}
+\item $x-3=0\Leftrightarrow x=3$ : $D_f=\R\setminus\{3\}$.
+\item $x^2+4\geq4>0$, donc le dénominateur ne s'annule jamais : $D_g=\R$.
+\item $x^2-x-6=0$ : $\Delta=25$, les solutions sont $-2$ et $3$. $D_h=\R\setminus\{-2\,;\,3\}$.
+\item $x^3-7x+6=(x-1)(x-2)(x+3)$ (exercice d'application \ref{app:fact}) : $D_k=\R\setminus\{-3\,;\,1\,;\,2\}$.
+\end{itemize}
+\end{enumerate}
+\end{corrige}
+
+\needspace{5.5cm}
+\subsection{Simplification et zéros}
+\begin{methode}[ : simplifier une fraction rationnelle]
+\begin{enumerate}
+\item Déterminer l'ensemble de définition, \textbf{avant} toute simplification.
+\item Factoriser le numérateur et le dénominateur.
+\item Simplifier par les facteurs communs, en précisant que l'égalité est vraie pour $x\in D_f$.
+\end{enumerate}
+\end{methode}
+
+\begin{propriete}[ : zéros d'une fraction rationnelle]
+Un réel $x$ est un \textbf{zéro} de $f=\dfrac PQ$ si $f(x)=0$ :
+\[\frac{P(x)}{Q(x)}=0\Leftrightarrow P(x)=0\text{ et }Q(x)\neq0.\]
+\end{propriete}
+
+\begin{application}[label=app:simp]
+Soit $f(x)=\dfrac{3x^3+x^2+3x+5}{x^2+3x+2}$ \quad et \quad $g(x)=\dfrac{x^3-7x+6}{x^2-4}$.
+\begin{enumerate}
+\item Déterminer $D_f$ et $D_g$.
+\item Montrer que $-1$ est racine de $3x^3+x^2+3x+5$, puis simplifier $f(x)$. Simplifier $g(x)$.
+\item Trouver les zéros de $f$ et de $g$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item $x^2+3x+2=0$ : $\Delta=1$, les solutions sont $-2$ et $-1$. $D_f=\R\setminus\{-2\,;\,-1\}$.\\
+$x^2-4=0\Leftrightarrow x=2$ ou $x=-2$ : $D_g=\R\setminus\{-2\,;\,2\}$.
+\item $-3+1-3+5=0$ : $-1$ est racine. Par la méthode de Horner :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+$\begin{array}{|c|c|c|c|c|}\hline
+&3&1&3&5\\\hline
+-1&\downarrow&-3&2&-5\\\hline
+&3&-2&5&\boxed{0}\\\hline
+\end{array}$
+\end{center}
+\[\begin{aligned}[t]
+f(x)&=\frac{(x+1)(3x^2-2x+5)}{(x+1)(x+2)}\\
+&=\frac{3x^2-2x+5}{x+2}\quad(x\in D_f)
+\end{aligned}
+\qquad\quad
+\begin{aligned}[t]
+g(x)&=\frac{(x-1)(x-2)(x+3)}{(x-2)(x+2)}\\
+&=\frac{(x-1)(x+3)}{x+2}\quad(x\in D_g)
+\end{aligned}\]
+\item $3x^2-2x+5=0$ : $\Delta=4-60=-56<0$, donc $f$ n'a pas de zéro.\\
+$(x-1)(x+3)=0\Leftrightarrow x=1$ ou $x=-3$ ; ces réels sont dans $D_g$. Les zéros de $g$ sont $-3$ et $1$.\\
+Attention : $2$ annule le numérateur de départ, mais $2\notin D_g$ ; ce n'est pas un zéro de $g$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Signe d'une fraction rationnelle \duree{1 h}}
+
+\begin{propriete}
+Pour $x\in D_f$, le quotient $\dfrac{P(x)}{Q(x)}$ a le même signe que le produit $P(x)\times Q(x)$.
+\end{propriete}
+
+\begin{methode}
+\begin{enumerate}
+\item Déterminer l'ensemble de définition.
+\item Étudier le signe du numérateur et celui du dénominateur dans un même tableau.
+\item Appliquer la règle des signes. On met une \textbf{double barre} sous les valeurs interdites.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}
+Étudier le signe de $f(x)=\dfrac{(x-1)(x+3)}{x+2}$, avec $D_f=\R\setminus\{-2\}$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=3,espcl=1.9]{$x$/0.7,$(x-1)(x+3)$/0.7,$x+2$/0.6,$f(x)$/0.7}{$-\infty$,$-3$,$-2$,$1$,$+\infty$}
+\tkzTabLine{,+,z,-,t,-,z,+,}
+\tkzTabLine{,-,t,-,z,+,t,+,}
+\tkzTabLine{,-,z,+,d,-,z,+,}
+\end{tikzpicture}
+\end{center}
+Par exemple, $f(x)\geq0$ a pour ensemble de solutions $[-3\,;\,-2[\;\cup\;[1\,;\,+\infty[$.
+\end{exemple}
+
+\begin{application}
+Résoudre dans $\R$ :
+\begin{enumerate}
+\item $\dfrac{3x^3+x^2+3x+5}{x^2+3x+2}<0$ \quad (utiliser l'exercice d'application \ref{app:simp}) ;
+\item $\dfrac{2x+1}{x-3}\geq1$.
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item Pour $x\neq-2$ et $x\neq-1$, on résout $\dfrac{3x^2-2x+5}{x+2}<0$. Comme $\Delta<0$ et $3>0$, le numérateur est strictement positif : le quotient a le signe de $x+2$.
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.8,espcl=2]{$x$/0.7,$3x^2-2x+5$/0.6,$x+2$/0.6,Quotient/0.7}{$-\infty$,$-2$,$-1$,$+\infty$}
+\tkzTabLine{,+,t,+,t,+,}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,-,d,+,d,+,}
+\end{tikzpicture}
+\end{center}
+$S=\;]{-}\infty\,;\,-2[$.
+\item Condition : $x\neq3$. \textbf{On ne multiplie pas par $(x-3)$}, dont on ne connaît pas le signe : on ramène tout dans un même membre.
+\[\begin{aligned}
+\frac{2x+1}{x-3}\geq1&\Leftrightarrow\frac{2x+1}{x-3}-1\geq0\\
+&\Leftrightarrow\frac{2x+1-(x-3)}{x-3}\geq0\\
+&\Leftrightarrow\frac{x+4}{x-3}\geq0
+\end{aligned}\]
+\begin{center}
+\begin{tikzpicture}
+\tkzTabInit[lgt=2.2,espcl=2]{$x$/0.7,$x+4$/0.6,$x-3$/0.6,Quotient/0.7}{$-\infty$,$-4$,$3$,$+\infty$}
+\tkzTabLine{,-,z,+,t,+,}
+\tkzTabLine{,-,t,-,z,+,}
+\tkzTabLine{,+,z,-,d,+,}
+\end{tikzpicture}
+\end{center}
+$S=\;]{-}\infty\,;\,-4]\;\cup\;]3\,;\,+\infty[$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\needspace{7cm}
+\section{Décomposition par division \duree{1 h}}
+
+\begin{activite}
+\begin{enumerate}
+\item Effectuer la division euclidienne de $17$ par $5$, puis compléter : $\dfrac{17}5=\ldots+\dfrac{\ldots}5$.
+\item Effectuer la division euclidienne de $2x^2-3x+5$ par $x-1$.
+\item En déduire que, pour $x\neq1$, $\dfrac{2x^2-3x+5}{x-1}=2x-1+\dfrac4{x-1}$.
+\end{enumerate}
+\end{activite}
+
+\begin{corrige}
+\begin{enumerate}
+\item $17=5\times3+2$, donc $\dfrac{17}5=3+\dfrac25$.
+\item
+\renewcommand{\arraystretch}{1.25}$\begin{array}[t]{rrr|l}
+2x^2&-3x&+5&\;x-1\\\cline{4-4}
+-2x^2&+2x&&\;2x-1\\\cline{1-2}
+0&-x&+5&\\
+&+x&-1&\\\cline{2-3}
+&&4&
+\end{array}$ \qquad Donc $2x^2-3x+5=(x-1)(2x-1)+4$.
+\item
+$\begin{aligned}[t]
+\frac{2x^2-3x+5}{x-1}&=\frac{(x-1)(2x-1)+4}{x-1}\\
+&=2x-1+\frac4{x-1}
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}[ : division euclidienne de deux polynômes]
+Soit $A$ et $B$ deux polynômes, $B$ étant non nul. Il existe un unique couple de polynômes $(Q\,;\,R)$ tel que
+\[A(x)=B(x)\,Q(x)+R(x),\qquad\text{avec }R=0\text{ ou }\deg R<\deg B.\]
+Pour tout $x$ tel que $B(x)\neq0$, on a alors la \textbf{décomposition} :
+\[\boxed{\frac{A(x)}{B(x)}=Q(x)+\frac{R(x)}{B(x)}}\]
+\end{propriete}
+
+\begin{application}
+Décomposer par division, en précisant la condition d'existence :\\[3pt]
+$f(x)=\dfrac{3x+5}{x+2}$ \qquad et \qquad $g(x)=\dfrac{2x^4-x^3-2x^2+3x-1}{x^2-x+1}$.
+\end{application}
+
+\begin{corrige}
+\begin{itemize}
+\item \textbf{$f(x)$} : condition $x\neq-2$. \quad $3x+5=3(x+2)-1$, donc $f(x)=3-\dfrac1{x+2}$.
+\item \textbf{$g(x)$} : pour $x^2-x+1$, $\Delta=1-4=-3<0$ ; $g(x)$ existe pour tout réel $x$.
+\[\renewcommand{\arraystretch}{1.25}\begin{array}{rrrrr|l}
+2x^4&-x^3&-2x^2&+3x&-1&\;x^2-x+1\\\cline{6-6}
+-2x^4&+2x^3&-2x^2&&&\;2x^2+x-3\\\cline{1-3}
+0&+x^3&-4x^2&+3x&-1&\\
+&-x^3&+x^2&-x&&\\\cline{2-4}
+&0&-3x^2&+2x&-1&\\
+&&+3x^2&-3x&+3&\\\cline{3-5}
+&&0&-x&+2&
+\end{array}\]
+Le reste, $-x+2$, est de degré $1<2$ : la division est terminée. Donc :
+\[g(x)=2x^2+x-3+\frac{-x+2}{x^2-x+1}.\]
+\end{itemize}
+\end{corrige}
+
+\begin{application}
+\begin{enumerate}
+\item Trouver tous les entiers relatifs $x$ pour lesquels $\dfrac{2x^2-3x+5}{x-1}$ est un entier relatif.
+\item \textbf{(Approfondissement)} Les restes de la division d'un polynôme $P$ par $(x-1)$ et par $(x-2)$ sont $6$ et $18$. Quel est le reste de la division de $P$ par $(x-1)(x-2)$ ?
+\end{enumerate}
+\end{application}
+
+\begin{corrige}
+\begin{enumerate}
+\item D'après l'activité 5, l'expression vaut $2x-1+\dfrac4{x-1}$. Comme $2x-1$ est entier, il faut et il suffit que $x-1$ divise $4$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|c|*{6}{>{\centering\arraybackslash}p{0.9cm}|}}\hline
+$x-1$ & $-4$ & $-2$ & $-1$ & $1$ & $2$ & $4$\\\hline
+$x$ & $-3$ & $-1$ & $0$ & $2$ & $3$ & $5$\\\hline
+\end{tabular}
+\end{center}
+Les entiers cherchés sont $-3$ ; $-1$ ; $0$ ; $2$ ; $3$ et $5$.
+\item Le diviseur est de degré $2$, donc le reste s'écrit $ax+b$ : $P(x)=(x-1)(x-2)Q(x)+ax+b$.\\
+Or $P(1)=6$ et $P(2)=18$, donc :
+\[\begin{cases}a+b=6\\2a+b=18\end{cases}\Leftrightarrow\begin{cases}a=12\\b=-6\end{cases}\]
+Le reste est $12x-6$.
+\end{enumerate}
+\end{corrige}
+
+\end{document}
