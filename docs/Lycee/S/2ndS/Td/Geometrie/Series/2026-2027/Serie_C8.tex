@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.8cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C8 : Série}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=1pt,topsep=1pt,parsep=2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\allowdisplaybreaks
+
+% ---------- Exercices ----------
+\newcounter{exo}
+\newcommand{\exercice}[2]{\par\Needspace{3.4cm}\medskip\refstepcounter{exo}%
+  \noindent\colorbox{vert!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\textcolor{vert}{Exercice \theexo}} -- \textbf{#1}\hfill{\small\itshape\textcolor{orangef}{#2}}}}\par\nopagebreak\smallskip}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\newcommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\newcommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+% ---------- Figures de l'espace ----------
+% perspective cavalière : fuyantes à 30 degrés, coefficient 0,5
+\tikzset{cav/.style={x={(1cm,0cm)},y={(0.433cm,0.25cm)},z={(0cm,1cm)},line join=round},
+  cache/.style={dashed,gray!80!black},plein/.style={fill=orangef!25,fill opacity=0.6,draw=orangef,thick}}
+% \cube{arête} : cube ABCDEFGH
+\newcommand{\cube}[1]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#1,0);\coordinate (D) at (0,#1,0);
+  \coordinate (E) at (0,0,#1);\coordinate (F) at (#1,0,#1);\coordinate (G) at (#1,#1,#1);\coordinate (H) at (0,#1,#1);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+  \foreach \n/\d in {A/below left,B/below right,C/right,D/above left,E/left,F/below left,G/above right,H/above left} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};}
+\newcommand{\pts}[1]{\foreach \n/\d in {#1} {\node[pt] at (\n) {};\node[\d,font=\small,inner sep=3pt] at (\n) {$\n$};}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Classe de 2\textsuperscript{nde} S \quad--\quad Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad 2026--2027}\\[5pt]
+{\Large\bfseries\color{vert} C8 : Angles et trigonométrie}\\[4pt]
+{\large\bfseries\color{orangef} SÉRIE D'EXERCICES}
+\end{tcolorbox}
+
+\textit{Les objectifs indiqués sont ceux du chapitre, dans l'ordre de la progression.}
+
+\exercice{Le radian}{Objectifs 1 et 2}
+\begin{enumerate}
+\item Donner la définition du radian. Combien de radians mesure un tour complet ?
+\item Convertir en radians : \quad $15^\circ$ ; \quad $72^\circ$ ; \quad $225^\circ$ ; \quad $300^\circ$.
+\item Convertir en degrés : \quad $\fpi3{10}\rad$ ; \quad $\fpi59\rad$ ; \quad $\fpi{11}6\rad$ ; \quad $1{,}5\rad$ (à $0{,}1^\circ$ près).
+\end{enumerate}
+
+\exercice{Longueur d'un arc}{Objectif 3}
+\begin{enumerate}
+\item Calculer la longueur d'un arc de rayon $9$ cm et d'angle au centre $\fpi29\rad$.
+\item Un arc de $15$ cm est intercepté par un angle au centre de $100^\circ$. Calculer le rayon du cercle.
+\item Une roue de vélo a un rayon de $35$ cm. Quelle distance parcourt le vélo quand la roue tourne de $3\rad$ ? Combien de tours fait-elle en $1$ km ?
+\end{enumerate}
+
+\exercice{Angles inscrits}{Objectif 4}
+$A$, $B$ et $C$ sont sur un cercle de centre $O$ ; $\geo{BAC}=50^\circ$. $D$ est un point de l'arc $BC$ qui ne contient pas $A$.
+\begin{enumerate}
+\item Calculer $\geo{BOC}$, puis $\geo{OBC}$.
+\item Calculer $\geo{BDC}$.
+\end{enumerate}
+
+\exercice{Quadrilatères inscriptibles}{Objectif 4}
+\begin{enumerate}
+\item $ABCD$ est un quadrilatère convexe tel que $\geo A=110^\circ$, $\geo B=75^\circ$ et $\geo C=70^\circ$. Est-il inscriptible ? Calculer $\geo D$.
+\item $EFGH$ est un quadrilatère convexe tel que $\geo{EGF}=\geo{EHF}=32^\circ$. Que peut-on en conclure ?
+\item $ABC$ est un triangle rectangle en $A$. $M$ est un point de $[BC]$ ; la perpendiculaire à $(BC)$ en $M$ coupe $[AC]$ en $N$. Démontrer que $ABMN$ est inscriptible et préciser un diamètre du cercle.
+\end{enumerate}
+
+\exercice{Lire des angles orientés}{Objectif 5}
+\begin{minipage}{0.62\linewidth}
+$ABCDEF$ est un hexagone régulier de sens direct et de centre $O$. Donner la mesure principale de :
+\begin{enumerate}[label=\alph*)]
+\item $\av{OA}{OB}$, $\av{OA}{OC}$ et $\av{OA}{OD}$ ;
+\item $\av{OC}{OA}$ et $\av{OA}{OF}$ ;
+\item $\av{AB}{ED}$ et $\av{AB}{CD}$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=1.35]
+\foreach \n/\a in {A/0,B/60,C/120,D/180,E/240,F/300} \coordinate (\n) at (\a:1);
+\draw[thick] (A)--(B)--(C)--(D)--(E)--(F)--cycle;\draw[gray] (A)--(D) (B)--(E) (C)--(F);\draw[orangef,->] (0.35,0) arc (0:60:0.35);
+\foreach \n/\a in {A/0,B/60,C/120,D/180,E/240,F/300} \node at (\a:1.2) {\small$\n$};\node[below=2pt,font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{minipage}
+
+\exercice{Mesure principale}{Objectif 6}
+Déterminer la mesure principale des angles de mesure :
+\[\fpi{29}4\qquad-\fpi{23}6\qquad\fpi{47}5\qquad-\fpi{100}3\qquad\fpi{17}2\qquad2026\pi\]
+
+\exercice{Propriétés des angles orientés}{Objectif 6}
+On donne $\ang uv=\fpi25$ et $\ang vw=\fpi34$. Déterminer la mesure principale de :
+\begin{enumerate}[label=\alph*)]
+\item $\ang vu$
+\item $\ang uw$
+\item $\left(-\vec u,\,\vec v\right)$
+\item $\left(-\vec u,\,-\vec v\right)$
+\end{enumerate}
+
+\exercice{Construire un angle orienté}{Objectif 7}
+\begin{enumerate}
+\item Construire un triangle $ABC$ tel que $AB=AC=4$ cm et $\av{AB}{AC}=-\fpi{}4$.
+\item Calculer la mesure principale de $\av{BC}{BA}$.
+\end{enumerate}
+
+\exercice{Cercle trigonométrique}{Objectifs 8 et 9}
+\begin{enumerate}
+\item Donner la définition du cercle trigonométrique.
+\item Donner les coordonnées des images de : \quad $-\fpi{}6$ ; \quad $\fpi34$ ; \quad $\fpi73$ ; \quad $-\fpi52$.
+\item $M$, $N$, $P$ et $Q$ sont les images de $\fpi{}6$, $\pi-\fpi{}6$, $\pi+\fpi{}6$ et $-\fpi{}6$. Quelle est la nature de $MNPQ$ ? Calculer son aire.
+\end{enumerate}
+
+\exercice{Signe du cosinus et du sinus}{Objectif 14}
+\begin{enumerate}
+\item Donner le signe de $\cos x$ et de $\sin x$ pour : \quad $x=\fpi57$ ; \quad $x=-\fpi29$ ; \quad $x=\fpi{31}8$ ; \quad $x=-\fpi{13}5$.
+\item $x$ est une mesure principale. À quels intervalles appartient $x$ si $\cos x\times\sin x>0$ ?
+\end{enumerate}
+
+\exercice{La relation fondamentale}{Objectifs 10 et 11}
+\begin{enumerate}
+\item Écrire la relation fondamentale et la démontrer.
+\item Calculer $\sin x$ et $\tan x$, sachant que $\cos x=-\frac5{13}$ et $x\in\left]\fpi{}2\pv\pi\right[$.
+\item Calculer $\cos x$ et $\tan x$, sachant que $\sin x=-\frac13$ et $x\in\left]-\fpi{}2\pv0\right[$.
+\end{enumerate}
+
+\exercice{Démontrer des égalités}{Objectif 11}
+Démontrer, quand les expressions existent :
+\begin{enumerate}[label=\alph*)]
+\item $(1-\cos x)(1+\cos x)=\sin^2x$
+\item $\dfrac1{1+\sin x}+\dfrac1{1-\sin x}=\dfrac2{\cos^2x}$
+\item $\tan^2x-\sin^2x=\tan^2x\,\sin^2x$
+\end{enumerate}
+
+\exercice{Angles associés}{Objectifs 9 et 12}
+\begin{enumerate}
+\item Compléter : $\cos(-x)=\ldots$ ; \; $\sin(\pi-x)=\ldots$ ; \; $\cos(\pi-x)=\ldots$ ; \; $\sin\left(\fpi{}2-x\right)=\ldots$
+\item Simplifier : \quad $A=\cos(\pi-x)+\cos(\pi+x)+2\cos(-x)$ ; \quad $B=\sin(\pi+x)+\cos\left(\fpi{}2-x\right)+\sin(\pi-x)$.
+\item Calculer $C=\cos^2\fpi{}8+\cos^2\fpi38+\cos^2\fpi58+\cos^2\fpi78$.
+\end{enumerate}
+
+\exercice{Valeurs exactes et calculatrice}{Objectif 13}
+\begin{enumerate}
+\item Calculer la valeur exacte de : \quad $\sin\fpi{35}6$ ; \quad $\cos\left(-\fpi{22}3\right)$ ; \quad $\tan\fpi{13}4$ ; \quad $\sin\fpi54$.
+\item À la calculatrice, donner $\cos2{,}5$ à $10^{-3}$ près, puis le réel $x$ de $\left]-\pi\pv-\fpi{}2\right[$ tel que $\sin x=-0{,}6$.
+\end{enumerate}
+
+\end{document}

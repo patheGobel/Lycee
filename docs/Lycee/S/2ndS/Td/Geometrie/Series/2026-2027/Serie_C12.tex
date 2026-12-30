@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.8cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C12 : Série}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=1pt,topsep=1pt,parsep=2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\allowdisplaybreaks
+
+% ---------- Exercices ----------
+\newcounter{exo}
+\newcommand{\exercice}[2]{\par\Needspace{3.4cm}\medskip\refstepcounter{exo}%
+  \noindent\colorbox{vert!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\textcolor{vert}{Exercice \theexo}} -- \textbf{#1}\hfill{\small\itshape\textcolor{orangef}{#2}}}}\par\nopagebreak\smallskip}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\newcommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\newcommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+% ---------- Figures de l'espace ----------
+% perspective cavalière : fuyantes à 30 degrés, coefficient 0,5
+\tikzset{cav/.style={x={(1cm,0cm)},y={(0.433cm,0.25cm)},z={(0cm,1cm)},line join=round},
+  cache/.style={dashed,gray!80!black},plein/.style={fill=orangef!25,fill opacity=0.6,draw=orangef,thick}}
+% \cube{arête} : cube ABCDEFGH
+\newcommand{\cube}[1]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#1,0);\coordinate (D) at (0,#1,0);
+  \coordinate (E) at (0,0,#1);\coordinate (F) at (#1,0,#1);\coordinate (G) at (#1,#1,#1);\coordinate (H) at (0,#1,#1);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+  \foreach \n/\d in {A/below left,B/below right,C/right,D/above left,E/left,F/below left,G/above right,H/above left} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};}
+\newcommand{\pts}[1]{\foreach \n/\d in {#1} {\node[pt] at (\n) {};\node[\d,font=\small,inner sep=3pt] at (\n) {$\n$};}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Classe de 2\textsuperscript{nde} S \quad--\quad Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad 2026--2027}\\[5pt]
+{\Large\bfseries\color{vert} C12 : Transformations du plan}\\[4pt]
+{\large\bfseries\color{orangef} SÉRIE D'EXERCICES}
+\end{tcolorbox}
+
+\textit{Les objectifs indiqués sont ceux du chapitre, dans l'ordre de la progression.}
+
+\exercice{Images par une homothétie}{Objectifs 1 et 3}
+Dans un repère orthonormé d'origine $O$ : $A(1\pv2)$, $B(3\pv0)$ et $C(-1\pv0)$. $h$ est l'homothétie de centre $O$ et de rapport $2$.
+\begin{enumerate}
+\item Construire l'image $A'B'C'$ du triangle $ABC$ et donner les coordonnées des sommets.
+\item Quelle est l'image de la droite $(BC)$ ? de la demi-droite $[BA)$ ?
+\item $(\mathcal C)$ est le cercle de centre $A$ et de rayon $1$. Construire son image.
+\item Comparer les aires des triangles $ABC$ et $A'B'C'$.
+\end{enumerate}
+
+\exercice{Propriétés des transformations}{Objectif 8}
+Vrai ou faux ?
+\begin{enumerate}[label=\alph*)]
+\item Une homothétie de rapport $-3$ multiplie les distances par $-3$.
+\item Une rotation conserve les distances et les aires.
+\item L'image d'une droite par une rotation est toujours une droite parallèle.
+\item L'homothétie et la rotation conservent l'orthogonalité.
+\item Si $I$ est l'intersection de $(d)$ et $(d')$, son image est l'intersection des images de $(d)$ et $(d')$.
+\end{enumerate}
+
+\exercice{Reconnaître une homothétie}{Objectif 3}
+$\Omega$ est un point fixe et $M'$ est l'image de $M$. Donner le centre et le rapport :
+\begin{enumerate}[label=\alph*)]
+\item $2\,\vc{M'\Omega}=5\,\vc{M\Omega}$
+\item $\vc{MM'}=\frac12\vc{\Omega M}$
+\item $\vc{\Omega M}+\vc{\Omega M'}=\nul$
+\item $\vc{M'M}=4\,\vc{M'\Omega}$
+\end{enumerate}
+
+\exercice{Centre, point et image}{Objectifs 4 et 7}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick] (-6.6,0)--(4.6,0);\foreach \x in {-6,...,4} \draw (\x,0.1)--(\x,-0.1);
+\foreach \n/\x in {B/-6,O/0,A/3} {\node[pt] at (\x,0) {};\node[above=3pt] at (\x,0) {$\n$};}
+\end{tikzpicture}
+\end{center}
+Avec la droite graduée ci-dessus, déterminer le rapport de l'homothétie :
+\begin{enumerate}[label=\alph*)]
+\item de centre $O$ qui transforme $A$ en $B$ ;
+\item de centre $A$ qui transforme $O$ en $B$ ;
+\item de centre $B$ qui transforme $A$ en $O$.
+\end{enumerate}
+
+\exercice{Deux points et leurs images}{Objectifs 4 et 7}
+On donne $A(1\pv0)$, $B(3\pv-1)$, $A'(4\pv-3)$ et $B'(10\pv-6)$.
+\begin{enumerate}
+\item Démontrer qu'une seule homothétie transforme $A$ en $A'$ et $B$ en $B'$ ; donner son rapport.
+\item Calculer les coordonnées de son centre $\Omega$.
+\item Donner les coordonnées de l'image du point $M(x\pv y)$.
+\end{enumerate}
+
+\exercice{Images par une rotation}{Objectifs 2 et 5}
+Dans un repère orthonormé direct d'origine $O$ : $A(4\pv0)$ et $B(4\pv2)$. $r$ est la rotation de centre $O$ et d'angle $\fpi{}2$.
+\begin{enumerate}
+\item Construire les images $A'$ et $B'$ et donner leurs coordonnées.
+\item Quelle est l'image de la droite $(AB)$ ? du segment $[AB]$ ?
+\item Donner l'image du cercle de centre $A$ et de rayon $2$.
+\item Construire l'image $A''$ de $A$ par la rotation de centre $O$ et d'angle $-\fpi{}3$, au compas.
+\end{enumerate}
+
+\exercice{Reconnaître l'angle d'une rotation}{Objectif 5}
+$ABCDEF$ est un hexagone régulier de sens direct et de centre $O$. Donner l'angle de la rotation :
+\begin{enumerate}[label=\alph*)]
+\item de centre $O$ qui transforme $A$ en $B$ ;
+\item de centre $O$ qui transforme $A$ en $C$ ;
+\item de centre $O$ qui transforme $A$ en $D$ ;
+\item de centre $A$ qui transforme $B$ en $O$ ; quelle est alors l'image de $O$ ?
+\end{enumerate}
+
+\exercice{Trouver le centre d'une rotation}{Objectif 6}
+Une rotation transforme $A(3\pv1)$ en $A'(1\pv3)$ et $B(2\pv-1)$ en $B'(3\pv2)$.
+\begin{enumerate}
+\item Vérifier que $AB=A'B'$, puis calculer $\vc{AB}\ps\vc{A'B'}$.
+\item Déterminer les coordonnées du centre $\Omega$ à l'aide de deux médiatrices.
+\item Donner l'angle de la rotation.
+\end{enumerate}
+
+\exercice{Égalité de longueurs et angle}{Objectif 9}
+\begin{minipage}{0.6\linewidth}
+$B$ est un point de $[AC]$. $ABD$ et $BCE$ sont deux triangles équilatéraux situés du même côté de $(AC)$, comme sur la figure.
+\begin{enumerate}
+\item Déterminer les images de $C$ et de $D$ par la rotation de centre $B$ et d'angle $\fpi{}3$.
+\item Démontrer que $CD=EA$ et que $\geo{BCD}=\geo{BEA}$.
+\item Quel angle font les droites $(CD)$ et $(EA)$ ?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.37\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (A) at (0,0);\coordinate (B) at (2.4,0);\coordinate (C) at (6,0);\coordinate (D) at (60:2.4);\coordinate (E) at ($(B)+(60:3.6)$);
+\draw[thick] (A)--(C);\draw (A)--(D)--(B)--(E)--(C);\draw[vert,thick] (C)--(D);\draw[orangef,thick] (E)--(A);\pts{A/below left,B/below,C/below right,D/above left,E/above}
+\end{tikzpicture}
+\end{minipage}
+
+\exercice{Points alignés dans un trapèze}{Objectif 9}
+$ABCD$ est un trapèze de bases $[AB]$ et $[CD]$, avec $AB<CD$. $(AD)$ et $(BC)$ se coupent en $S$, les diagonales en $I$. $J$ et $K$ sont les milieux de $[AB]$ et $[CD]$.
+\begin{enumerate}
+\item Quelle homothétie de centre $S$ transforme $A$ en $D$ et $B$ en $C$ ? Quelle est l'image de $J$ ?
+\item Quelle homothétie de centre $I$ transforme $A$ en $C$ et $B$ en $D$ ? Quelle est l'image de $J$ ?
+\item En déduire que $S$, $J$, $I$ et $K$ sont alignés.
+\end{enumerate}
+
+\exercice{Parallélisme et cercles tangents}{Objectif 9}
+$(\mathcal C)$ et $(\mathcal C')$ sont deux cercles de centres $O$ et $O'$, de rayons $2$ et $5$, tangents intérieurement en $A$. Une droite passant par $A$ recoupe $(\mathcal C)$ en $M$ et $(\mathcal C')$ en $M'$ ; une autre les recoupe en $N$ et $N'$.
+\begin{enumerate}
+\item Déterminer l'homothétie de centre $A$ qui transforme $(\mathcal C)$ en $(\mathcal C')$.
+\item Démontrer que $(MN)\parallel(M'N')$ et exprimer $M'N'$ en fonction de $MN$.
+\item Démontrer que les tangentes en $M$ à $(\mathcal C)$ et en $M'$ à $(\mathcal C')$ sont parallèles.
+\end{enumerate}
+
+\exercice{Construction avec une homothétie}{Objectifs 10 et 11}
+$A$ est un point intérieur à un angle $\geo{xOy}$. Construire un point $B$ de $[Ox)$ et un point $C$ de $[Oy)$ tels que $A\in[BC]$ et $AC=2\,AB$.
+
+\exercice{Construction avec une rotation}{Objectifs 10 et 11}
+$(d)$ et $(d')$ sont deux droites sécantes, non perpendiculaires, et $A$ est un point extérieur à ces droites. Construire un carré $ABCD$ de sens direct tel que $B\in(d)$ et $D\in(d')$. Justifier.
+
+\exercice{Lieux géométriques}{Objectif 12}
+$(\mathcal C)$ est un cercle de centre $O$ et de rayon $4$ cm, et $A$ est un point fixe qui n'est pas sur $(\mathcal C)$. $M$ décrit $(\mathcal C)$. Déterminer le lieu :
+\begin{enumerate}[label=\alph*)]
+\item du milieu $I$ de $[AM]$ ;
+\item du point $N$ tel que $\vc{AN}=-\frac32\vc{AM}$ ;
+\item du point $P$ tel que $AMP$ est rectangle isocèle en $A$, de sens direct.
+\end{enumerate}
+
+\end{document}

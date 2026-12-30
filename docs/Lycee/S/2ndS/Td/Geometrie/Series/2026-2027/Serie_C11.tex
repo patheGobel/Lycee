@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.8cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C11 : Série}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=1pt,topsep=1pt,parsep=2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\allowdisplaybreaks
+
+% ---------- Exercices ----------
+\newcounter{exo}
+\newcommand{\exercice}[2]{\par\Needspace{3.4cm}\medskip\refstepcounter{exo}%
+  \noindent\colorbox{vert!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\textcolor{vert}{Exercice \theexo}} -- \textbf{#1}\hfill{\small\itshape\textcolor{orangef}{#2}}}}\par\nopagebreak\smallskip}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\newcommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\newcommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+% ---------- Figures de l'espace ----------
+% perspective cavalière : fuyantes à 30 degrés, coefficient 0,5
+\tikzset{cav/.style={x={(1cm,0cm)},y={(0.433cm,0.25cm)},z={(0cm,1cm)},line join=round},
+  cache/.style={dashed,gray!80!black},plein/.style={fill=orangef!25,fill opacity=0.6,draw=orangef,thick}}
+% \cube{arête} : cube ABCDEFGH
+\newcommand{\cube}[1]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#1,0);\coordinate (D) at (0,#1,0);
+  \coordinate (E) at (0,0,#1);\coordinate (F) at (#1,0,#1);\coordinate (G) at (#1,#1,#1);\coordinate (H) at (0,#1,#1);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+  \foreach \n/\d in {A/below left,B/below right,C/right,D/above left,E/left,F/below left,G/above right,H/above left} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};}
+\newcommand{\pts}[1]{\foreach \n/\d in {#1} {\node[pt] at (\n) {};\node[\d,font=\small,inner sep=3pt] at (\n) {$\n$};}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Classe de 2\textsuperscript{nde} S \quad--\quad Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad 2026--2027}\\[5pt]
+{\Large\bfseries\color{vert} C11 : Géométrie dans l'espace}\\[4pt]
+{\large\bfseries\color{orangef} SÉRIE D'EXERCICES}
+\end{tcolorbox}
+
+\textit{Les objectifs indiqués sont ceux du chapitre, dans l'ordre de la progression.}
+
+\exercice{Les règles de la perspective cavalière}{Objectif 1}
+\begin{enumerate}
+\item Énoncer les règles de la perspective cavalière.
+\item Vrai ou faux ? Dans une perspective cavalière :
+\begin{enumerate}[label=\alph*)]
+\item deux droites parallèles dans la réalité sont parallèles sur le dessin ;
+\item un angle droit est toujours représenté par un angle droit ;
+\item le milieu d'un segment est représenté par le milieu du segment dessiné ;
+\item deux droites qui se coupent sur le dessin sont sécantes dans la réalité.
+\end{enumerate}
+\end{enumerate}
+
+\exercice{Représenter des solides}{Objectif 2}
+\begin{enumerate}
+\item Représenter en perspective cavalière ($\alpha=45^\circ$, $k=0{,}5$) un cube d'arête $4$ cm. Quelle longueur donne-t-on aux fuyantes ?
+\item Représenter un prisme droit à base triangulaire, une pyramide à base carrée, un cylindre et un cône.
+\item Pour chaque solide de la question 2, indiquer ce qu'il faut tracer en pointillés.
+\end{enumerate}
+
+\exercice{Propriétés de base}{Objectif 3}
+Vrai ou faux ? Justifier ou donner un contre-exemple dans le cube $ABCDEFGH$.
+\begin{enumerate}[label=\alph*)]
+\item Par trois points passe toujours un seul plan.
+\item Si deux plans distincts ont un point commun, ils ont une droite commune.
+\item Deux droites sans point commun sont parallèles.
+\item Si $A\in(P)$ et $B\in(P)$, avec $A\neq B$, alors $(AB)\subset(P)$.
+\item Deux droites orthogonales à une même troisième sont parallèles.
+\end{enumerate}
+
+\exercice{Positions relatives dans un cube}{Objectifs 3 et 11}
+\begin{minipage}{0.64\linewidth}
+$ABCDEFGH$ est un cube.
+\begin{enumerate}
+\item Donner la position relative :\\
+a) des droites $(EF)$ et $(DC)$ ; \quad b) des droites $(AG)$ et $(CE)$ ;\\
+c) de $(FG)$ et du plan $(ADH)$ ; \quad d) des plans $(ABG)$ et $(CDE)$.
+\item Démontrer que $(AF)$ et $(DH)$ ne sont pas coplanaires.
+\item Démontrer que $(EG)$ et $(BD)$ ne sont pas coplanaires.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.33\linewidth}\centering
+\begin{tikzpicture}[cav,scale=0.85]
+\cube{2.8}
+\end{tikzpicture}
+\end{minipage}
+
+\exercice{Intersections de plans}{Objectif 3}
+$SABCD$ est une pyramide dont la base $ABCD$ est un quadrilatère où $(AB)$ et $(CD)$ ne sont pas parallèles.
+\begin{enumerate}
+\item Déterminer l'intersection des plans $(SAC)$ et $(SBD)$.
+\item Déterminer l'intersection des plans $(SAB)$ et $(SCD)$.
+\end{enumerate}
+
+\exercice{Extraire un triangle}{Objectif 4}
+Le cube $ABCDEFGH$ a pour arête $6$ cm et $I$ est le milieu de $[CG]$.
+\begin{enumerate}
+\item En extrayant $ACI$, rectangle en $C$, calculer $AI$.
+\item Calculer $BI$, puis démontrer que le triangle $ABI$ est rectangle.
+\item Calculer $\geo{BAI}$ à $0{,}1^\circ$ près.
+\end{enumerate}
+
+\exercice{Hauteur d'un tétraèdre régulier}{Objectif 4}
+$ABCD$ est un tétraèdre régulier d'arête $6$ cm. $G$ est le centre de gravité de $ABC$ et $(DG)$ est perpendiculaire au plan $(ABC)$.
+\begin{enumerate}
+\item Calculer la longueur d'une médiane de $ABC$, puis $AG$.
+\item En extrayant le triangle $AGD$, calculer $DG$.
+\item Calculer le volume du tétraèdre.
+\end{enumerate}
+
+\exercice{Droites et plans parallèles}{Objectifs 5, 6 et 7}
+$ABCDEFGH$ est un cube ; $I$ est le milieu de $[EF]$ et $J$ celui de $[FG]$.
+\begin{enumerate}
+\item Démontrer que $(IJ)\parallel(AC)$, puis que $(IJ)$ est parallèle au plan $(ABC)$.
+\item Démontrer que les plans $(BDE)$ et $(CFH)$ sont parallèles.
+\end{enumerate}
+
+\exercice{Un parallélogramme dans un tétraèdre}{Objectifs 5 et 12}
+\begin{minipage}{0.64\linewidth}
+$ABCD$ est un tétraèdre et $M$ un point de $[AC]$, distinct de $A$ et $C$. La parallèle à $(AB)$ passant par $M$ coupe $[BC]$ en $N$ ; la parallèle à $(CD)$ passant par $M$ coupe $[AD]$ en $Q$. Le plan $(MNQ)$ coupe $(BD)$ en $P$.
+\begin{enumerate}
+\item Démontrer que $(PQ)\parallel(AB)$ avec le théorème du toit.
+\item Démontrer que $(NP)\parallel(CD)$. En déduire la nature de la section $MNPQ$.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.33\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+\coordinate (B) at (0,0);\coordinate (C) at (1.6,-1.2);\coordinate (D) at (5,0.2);\coordinate (A) at (2.2,3.6);
+\coordinate (M) at ($(A)!0.6!(C)$);\coordinate (N) at ($(B)!0.6!(C)$);\coordinate (Q) at ($(A)!0.6!(D)$);\coordinate (P) at ($(B)!0.6!(D)$);
+\fill[orangef!25] (M)--(N)--(P)--(Q)--cycle;\draw[cache] (B)--(D);\draw[thick] (A)--(B)--(C)--(D)--cycle (A)--(C);
+\draw[orangef,thick] (N)--(M)--(Q);\draw[orangef,dashed] (N)--(P)--(Q);\pts{A/above,B/left,C/below,D/right,M/left,N/below,P/below,Q/right}
+\end{tikzpicture}
+\end{minipage}
+
+\exercice{Droites orthogonales}{Objectifs 8 et 9}
+$ABCD$ est un tétraèdre régulier d'arête $6$ cm et $I$ est le milieu de $[CD]$.
+\begin{enumerate}
+\item Démontrer que $(CD)$ est perpendiculaire au plan $(ABI)$.
+\item En déduire que $(AB)$ et $(CD)$ sont orthogonales.
+\item $J$ est le milieu de $[AB]$. Calculer $AI$, puis $IJ$.
+\end{enumerate}
+
+\exercice{Plans perpendiculaires}{Objectifs 9 et 10}
+$SABCD$ est une pyramide dont la base $ABCD$ est un carré et telle que $(SA)$ est perpendiculaire au plan $(ABC)$.
+\begin{enumerate}
+\item Démontrer que $(BD)\perp(SAC)$, puis que les plans $(SBD)$ et $(SAC)$ sont perpendiculaires.
+\item Démontrer que $(BC)\perp(SAB)$. Quelle est la nature du triangle $SBC$ ?
+\item On donne $AB=4$ cm et $SA=3$ cm. Calculer $SB$ et $SC$.
+\end{enumerate}
+
+\exercice{Sections d'un cube}{Objectif 12}
+Le cube $ABCDEFGH$ a pour arête $4$ cm. Donner la nature de la section et calculer son aire :
+\begin{enumerate}[label=\alph*)]
+\item par le plan parallèle à $(ABC)$ passant par le milieu de $[AE]$ ;
+\item par le plan $(ACF)$ ;
+\item par le plan $(ABG)$.
+\end{enumerate}
+
+\exercice{Sections d'autres solides}{Objectif 12}
+\begin{enumerate}
+\item $SABCD$ est une pyramide régulière à base carrée, avec $AB=6$ cm et une hauteur de $9$ cm. On la coupe par un plan parallèle à la base, à $3$ cm de $S$. Déterminer la section, puis le volume du tronc de pyramide situé sous le plan.
+\item Une boule de rayon $10$ cm est coupée par un plan situé à $6$ cm de son centre. Déterminer la section.
+\item Un cône de hauteur $8$ cm et de rayon de base $6$ cm est coupé par un plan qui contient son axe. Donner la nature et l'aire de la section.
+\end{enumerate}
+
+\end{document}

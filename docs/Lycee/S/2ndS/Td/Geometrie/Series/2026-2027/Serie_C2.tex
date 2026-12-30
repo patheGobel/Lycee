@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.8cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C2 : Série}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=1pt,topsep=1pt,parsep=2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}}
+\allowdisplaybreaks
+
+% ---------- Exercices ----------
+\newcounter{exo}
+\newcommand{\exercice}[2]{\par\Needspace{3.4cm}\medskip\refstepcounter{exo}%
+  \noindent\colorbox{vert!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\textcolor{vert}{Exercice \theexo}} -- \textbf{#1}\hfill{\small\itshape\textcolor{orangef}{#2}}}}\par\nopagebreak\smallskip}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\newcommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\newcommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+% ---------- Figures de l'espace ----------
+% perspective cavalière : fuyantes à 30 degrés, coefficient 0,5
+\tikzset{cav/.style={x={(1cm,0cm)},y={(0.433cm,0.25cm)},z={(0cm,1cm)},line join=round},
+  cache/.style={dashed,gray!80!black},plein/.style={fill=orangef!25,fill opacity=0.6,draw=orangef,thick}}
+% \cube{arête} : cube ABCDEFGH
+\newcommand{\cube}[1]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#1,0);\coordinate (D) at (0,#1,0);
+  \coordinate (E) at (0,0,#1);\coordinate (F) at (#1,0,#1);\coordinate (G) at (#1,#1,#1);\coordinate (H) at (0,#1,#1);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+  \foreach \n/\d in {A/below left,B/below right,C/right,D/above left,E/left,F/below left,G/above right,H/above left} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};}
+\newcommand{\pts}[1]{\foreach \n/\d in {#1} {\node[pt] at (\n) {};\node[\d,font=\small,inner sep=3pt] at (\n) {$\n$};}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Classe de 2\textsuperscript{nde} S \quad--\quad Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad 2026--2027}\\[5pt]
+{\Large\bfseries\color{vert} C2 : Calcul vectoriel et barycentre}\\[4pt]
+{\large\bfseries\color{orangef} SÉRIE D'EXERCICES}
+\end{tcolorbox}
+
+\textit{Les objectifs indiqués sont ceux du chapitre, dans l'ordre de la progression.}
+
+\exercice{Relation de Chasles}{Objectif 2}
+\begin{enumerate}
+\item Simplifier : \quad $\vec u=\vc{AB}-\vc{DC}+\vc{BC}-\vc{AD}$ ; \quad $\vec v=\vc{MA}-2\vc{MB}+\vc{MC}$ ; \quad $\vec w=\vc{AB}+3\vc{BC}+2\vc{CA}$.
+\item Démontrer que, pour tous points $A$, $B$, $C$ et $D$ : \; $\vc{AC}+\vc{BD}=\vc{AD}+\vc{BC}$.
+\end{enumerate}
+
+\exercice{Construire une combinaison linéaire}{Objectifs 1 et 2}
+Sur un quadrillage, on place $A(0\pv0)$, $B(4\pv0)$ et $C(1\pv2)$.
+\begin{enumerate}
+\item Construire $M$ et $N$ tels que \; $\vc{AM}=\frac12\vc{AB}+\vc{AC}$ \; et \; $\vc{CN}=\vc{AB}-2\vc{AC}$.
+\item Exprimer $\vc{AN}$, puis $\vc{MN}$, en fonction de $\vc{AB}$ et $\vc{AC}$.
+\end{enumerate}
+
+\exercice{Des vecteurs aux distances}{Objectif 3}
+On donne $AB=8$ cm, $\vc{AC}=-\frac34\vc{AB}$ et $\vc{AD}=\frac54\vc{AB}$.
+\begin{enumerate}
+\item Calculer $AC$ et $AD$, puis placer les points.
+\item Exprimer $\vc{CD}$ et $\vc{BD}$ en fonction de $\vc{AB}$ ; en déduire $CD$ et $BD$.
+\item $E$ est le point de $[AB]$ tel que $AE=3$ cm. Exprimer $\vc{AE}$ et $\vc{EB}$ en fonction de $\vc{AB}$.
+\item Un élève écrit : « $AM=2AB$, donc $\vc{AM}=2\vc{AB}$ ». A-t-il raison ?
+\end{enumerate}
+
+\exercice{Alignement}{Objectifs 2 et 4}
+$ABCD$ est un parallélogramme, $I$ est le milieu de $[AB]$ et $E$ est le point tel que $\vc{AE}=\frac13\vc{AC}$.
+\begin{enumerate}
+\item Exprimer $\vc{DE}$ et $\vc{DI}$ en fonction de $\vc{AB}$ et $\vc{AD}$.
+\item Démontrer que $D$, $E$ et $I$ sont alignés et préciser la position de $E$ sur $[DI]$.
+\end{enumerate}
+
+\exercice{Parallélisme et distance}{Objectifs 2, 3 et 4}
+$ABC$ est un triangle tel que $BC=9$ cm. $M$ et $N$ vérifient $\vc{AM}=\frac13\vc{AB}$ et $\vc{CN}=\frac23\vc{CA}$.
+\begin{enumerate}
+\item Exprimer $\vc{AN}$ en fonction de $\vc{AC}$.
+\item Démontrer que $(MN)\parallel(BC)$ et calculer $MN$.
+\end{enumerate}
+
+\exercice{Milieux des côtés d'un quadrilatère}{Objectif 4}
+$ABCD$ est un quadrilatère. $I$, $J$, $K$ et $L$ sont les milieux de $[AB]$, $[BC]$, $[CD]$ et $[DA]$.
+\begin{enumerate}
+\item Démontrer que $\vc{IJ}=\frac12\vc{AC}$ et $\vc{LK}=\frac12\vc{AC}$.
+\item En déduire que $[IK]$ et $[JL]$ ont le même milieu.
+\end{enumerate}
+
+\exercice{Définition du barycentre}{Objectif 5}
+\begin{enumerate}
+\item Donner la définition du barycentre de $(A\pv a)$ et $(B\pv b)$, sans oublier la condition.
+\item $A$ et $B$ sont distincts. Le barycentre existe-t-il ? Si oui, écrire la relation qui le définit.\\
+a) $(A\pv2)$ et $(B\pv-2)$ \qquad b) $(A\pv1)$ et $(B\pv-3)$ \qquad c) $(A\pv2)$, $(B\pv-3)$ et $(C\pv1)$
+\end{enumerate}
+
+\exercice{Reconnaître le barycentre de deux points}{Objectif 6}
+Dans chaque cas, écrire $G$ comme barycentre de $A$ et $B$ :
+\begin{enumerate}[label=\alph*)]
+\item $\vc{AG}=\frac25\vc{AB}$
+\item $3\vc{GA}=-4\vc{GB}$
+\item $\vc{BG}=-\frac12\vc{BA}$
+\item $G$ est le symétrique de $A$ par rapport à $B$.
+\end{enumerate}
+
+\exercice{Construire le barycentre de deux points}{Objectif 7}
+$[AB]$ est un segment de $6$ cm. Construire :
+\begin{enumerate}[label=\alph*)]
+\item $G=\bary{(A\pv1)\pvb(B\pv2)}$
+\item $H=\bary{(A\pv5)\pvb(B\pv-2)}$
+\item $K=\bary{(A\pv-2)\pvb(B\pv-4)}$
+\end{enumerate}
+
+\exercice{Barycentre de trois points}{Objectifs 6 et 7}
+$ABC$ est un triangle.
+\begin{enumerate}
+\item Soit $G=\bary{(A\pv2)\pvb(B\pv-1)\pvb(C\pv3)}$. Exprimer $\vc{AG}$ en fonction de $\vc{AB}$ et $\vc{AC}$.
+\item Construire $G$ à l'aide de $H=\bary{(A\pv2)\pvb(B\pv-1)}$.
+\item Écrire comme barycentre le point $K$ tel que $\vc{AK}=\frac12\vc{AB}+\frac16\vc{AC}$.
+\end{enumerate}
+
+\exercice{Droites concourantes}{Objectifs 6 et 8}
+$ABC$ est un triangle ; $\vc{BP}=\frac13\vc{BC}$, $\vc{AQ}=\frac14\vc{AC}$ et $\vc{AR}=\frac25\vc{AB}$.
+\begin{enumerate}
+\item Écrire $P$, $Q$ et $R$ comme barycentres de deux sommets.
+\item On pose $G=\bary{(A\pv3)\pvb(B\pv2)\pvb(C\pv1)}$. Démontrer que $(AP)$, $(BQ)$ et $(CR)$ sont concourantes en $G$.
+\end{enumerate}
+
+\exercice{Ensembles de points}{Objectif 8}
+$[AB]$ est un segment de $6$ cm. Déterminer l'ensemble des points $M$ tels que :
+\begin{enumerate}[label=\alph*)]
+\item $\norme{\vc{MA}+2\vc{MB}}=6$
+\item $\norme{\vc{MA}+2\vc{MB}}=\norme{2\vc{MA}+\vc{MB}}$
+\item $\norme{\vc{MA}+\vc{MB}}=\norme{\vc{MA}-\vc{MB}}$
+\end{enumerate}
+
+\exercice{Porter deux seaux}{Objectifs 5, 6 et 7}
+Fatou porte deux seaux aux extrémités $A$ et $B$ d'une perche légère de $1$ m : $12$ kg en $A$ et $8$ kg en $B$. Elle place son épaule au point d'équilibre $G$, défini par $12\,\vc{GA}+8\,\vc{GB}=\nul$.
+\begin{enumerate}
+\item Écrire $G$ comme barycentre, avec des coefficients entiers les plus petits possible.
+\item À quelle distance de $A$ doit-elle placer son épaule ?
+\item Elle retire de l'eau du seau $A$ et l'équilibre se fait au milieu. Combien pèse maintenant le seau $A$ ?
+\end{enumerate}
+
+\end{document}
