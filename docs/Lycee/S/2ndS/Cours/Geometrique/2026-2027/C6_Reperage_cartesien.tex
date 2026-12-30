@@ -1,0 +1,782 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C6 : Repérage cartésien}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,breakable=false,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,breakable=false,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,breakable=false,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,breakable=false,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités géométriques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 9 h}\\[6pt]
+{\Large\bfseries\color{vert} C6 : REPÉRAGE CARTÉSIEN}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt]
+\item reconnaître un repère cartésien ;
+\item déterminer les coordonnées d'un barycentre ;
+\item restituer les formules de changement d'origine ;
+\item utiliser les formules de changement d'origine ;
+\item utiliser le déterminant pour étudier la colinéarité de deux vecteurs ;
+\item déterminer une équation cartésienne d'une droite connaissant un vecteur directeur et un point de cette droite ;
+\item déterminer un système d'équations paramétriques d'une droite ;
+\item reconnaître qu'un système d'équations paramétriques est celui d'une droite ;
+\item déterminer une équation cartésienne d'une droite à partir d'un système d'équations paramétriques.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|c|c|}\hline
+\textbf{Semaine} & \textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+Semaine 1 (4 h) & I. Repères cartésiens & 1 & 1 h 30\\
+ & II. Coordonnées et barycentre & 2 & 1 h\\
+ & III. Changement d'origine & 3 et 4 & 1 h 30\\\hline
+Semaine 2 (5 h) & IV. Déterminant et colinéarité & 5 & 1 h 30\\
+ & V. Équation cartésienne d'une droite & 6 & 1 h 30\\
+ & VI. Équations paramétriques d'une droite & 7, 8 et 9 & 2 h\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Repères cartésiens \duree{1 h 30}}
+\subsection{Repère d'une droite}
+
+\begin{definition}
+Un \textbf{repère} d'une droite $(D)$ est un couple $(O\pv\vec\imath)$ où $O$ est un point de $(D)$, appelé \textbf{origine}, et $\vec\imath$ un vecteur non nul de même direction que $(D)$.\\
+Pour tout point $M$ de $(D)$, il existe un unique réel $x$ tel que $\vc{OM}=x\,\vec\imath$ : c'est l'\textbf{abscisse} de $M$, notée $x_M$.
+\end{definition}
+
+\begin{definition}[ : mesure algébrique]
+Soit $A$ et $B$ deux points de $(D)$. Le réel $k$ tel que $\vc{AB}=k\,\vec\imath$ est la \textbf{mesure algébrique} de $\vc{AB}$ relativement à $\vec\imath$ ; on la note $\overline{AB}$.
+\end{definition}
+
+\begin{propriete}[s]
+Pour tous points $A$, $B$ et $C$ de la droite $(D)$ munie du repère $(O\pv\vec\imath)$ :
+\[\boxed{\overline{AB}=x_B-x_A}\qquad\quad\overline{BA}=-\overline{AB}\qquad\quad\overline{AB}+\overline{BC}=\overline{AC}\]
+Si $\norme{\vec\imath}=1$, alors $AB=\abs{\overline{AB}}$ ; $\overline{AB}$ est positif quand $\vc{AB}$ et $\vec\imath$ sont de \textbf{même sens}, négatif quand ils sont de sens contraires.
+\end{propriete}
+
+\begin{exemple}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick] (-3.5,0)--(4.5,0);\foreach \x in {-3,...,4} {\draw (\x,0.1)--(\x,-0.1);\node[below=3pt,font=\scriptsize] at (\x,0) {$\x$};}
+\draw[vect,orangef] (0,0)--(1,0);\node[orangef,above] at (0.5,0) {\small$\vec\imath$};
+\foreach \n/\x in {D/-2,O/0,A/2,B/3} \node[above=3pt] at (\x,0) {$\n$};
+\foreach \x in {-2,0,2,3} \node[pt] at (\x,0) {};
+\end{tikzpicture}
+\end{center}
+$\overline{AB}=3-2=1$ ; \quad $\overline{AD}=-2-2=-4$, donc $AD=4$ ; \quad $\overline{DB}=3-(-2)=5$.
+\end{exemple}
+
+\par\Needspace{6cm}
+\subsection{Base et repère du plan}
+
+\begin{activite}
+$ABCD$ est un parallélogramme de centre $O$ ; $E$ est le point tel que $\vc{BE}=\frac12\vc{BC}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate[label=below left:$A$] (A) at (0,0);\coordinate[label=below right:$B$] (B) at (4,0);
+\coordinate[label=above right:$C$] (C) at (5,2);\coordinate[label=above left:$D$] (D) at (1,2);
+\coordinate[label=above:$O$] (O) at (2.5,1);\coordinate[label=right:$E$] (E) at (4.5,1);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\draw[gray] (A)--(C) (B)--(D);
+\draw[vect,vert] (A)--(B);\draw[vect,orangef] (A)--(D);
+\foreach \p in {A,B,C,D,O,E} \node[pt] at (\p) {};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Écrire $\vc{AC}$, $\vc{AO}$ et $\vc{AE}$ sous la forme $x\,\vc{AB}+y\,\vc{AD}$.
+\item Placer le point $F$ tel que $\vc{AF}=\frac12\vc{AB}-\frac12\vc{AD}$. Y a-t-il plusieurs positions possibles pour $F$ ?
+\item Peut-on écrire $\vc{AD}$ sous la forme $x\,\vc{AB}+y\,\vc{DC}$ ? Pourquoi ?
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $\vc{AC}=1\,\vc{AB}+1\,\vc{AD}$ ; \quad $\vc{AO}=\frac12\vc{AB}+\frac12\vc{AD}$ ; \quad $\vc{AE}=\vc{AB}+\vc{BE}=1\,\vc{AB}+\frac12\vc{AD}$.
+\item $F$ est le quatrième sommet du parallélogramme construit sur $\frac12\vc{AB}$ et $-\frac12\vc{AD}$. Il y a une seule position, d'après la propriété fondamentale des vecteurs.
+\item Non. $\vc{DC}=\vc{AB}$, donc $x\vc{AB}+y\vc{DC}=(x+y)\vc{AB}$ est toujours colinéaire à $\vc{AB}$, ce qui n'est pas le cas de $\vc{AD}$.
+\end{enumerate}
+Deux vecteurs \textbf{non colinéaires} permettent de repérer tous les points du plan ; deux vecteurs colinéaires ne le permettent pas.
+\end{corrige}
+
+\begin{definition}[s]
+\begin{itemize}
+\item Une \textbf{base} du plan est un couple $(\vec\imath,\,\vec\jmath)$ de vecteurs \textbf{non colinéaires}.
+\item Un \textbf{repère cartésien} du plan est un triplet $\rep$ où $O$ est un point (l'\textbf{origine}) et $(\vec\imath,\,\vec\jmath)$ une base.
+\item Le repère est \textbf{orthogonal} si $\vec\imath$ et $\vec\jmath$ ont des directions perpendiculaires ; il est \textbf{orthonormé} (ou orthonormal) si, de plus, $\norme{\vec\imath}=\norme{\vec\jmath}=1$.
+\end{itemize}
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\foreach \k in {-1,0,1,2,3} \draw[gray!35] ($(\k*1.5,0)+(-0.35,-0.9)$)--($(\k*1.5,0)+(1.05,2.7)$);
+\foreach \k in {-1,0,1,2,3} \draw[gray!35] ($(-1.5,0)+\k*(0.35,0.9)$)--($(4.5,0)+\k*(0.35,0.9)$);
+\draw[vect,vert] (0,0)--(1.5,0) node[midway,below]{\small$\vec\imath$};\draw[vect,orangef] (0,0)--(0.35,0.9) node[midway,left]{\small$\vec\jmath$};
+\node[below left] at (0,0) {\small$O$};\node at (1.5,-1.9) {\small quelconque};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\draw[gray!35,xstep=1.5,ystep=0.9] (-1.5,-0.9) grid (4.5,2.7);
+\draw[vect,vert] (0,0)--(1.5,0) node[midway,below]{\small$\vec\imath$};\draw[vect,orangef] (0,0)--(0,0.9) node[midway,left]{\small$\vec\jmath$};
+\node[below left] at (0,0) {\small$O$};\node at (1.5,-1.9) {\small orthogonal};
+\end{scope}
+\begin{scope}[xshift=17cm]
+\draw[gray!35] (-1,-1) grid (4,3);
+\draw[vect,vert] (0,0)--(1,0) node[midway,below]{\small$\vec\imath$};\draw[vect,orangef] (0,0)--(0,1) node[midway,left]{\small$\vec\jmath$};
+\node[below left] at (0,0) {\small$O$};\node at (1.5,-1.9) {\small orthonormé};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{propriete}[ et définition : coordonnées]
+Soit $\rep$ un repère du plan.
+\begin{itemize}
+\item Pour tout vecteur $\vec u$, il existe un unique couple $(x\pv y)$ de réels tel que $\vec u=x\,\vec\imath+y\,\vec\jmath$ : ce sont les \textbf{coordonnées} de $\vec u$ dans la base $(\vec\imath,\,\vec\jmath)$. On note $\vec u\coo xy$.
+\item Les coordonnées d'un \textbf{point} $M$ sont celles du vecteur $\vc{OM}$ : \; $\boxed{M(x\pv y)\;\Leftrightarrow\;\vc{OM}=x\,\vec\imath+y\,\vec\jmath}$\\
+$x$ est l'\textbf{abscisse} et $y$ l'\textbf{ordonnée} de $M$.
+\end{itemize}
+\end{propriete}
+
+\begin{methode}[ : reconnaître un repère cartésien]
+\begin{itemize}
+\item $(A\pv\vec u,\,\vec v)$ est un repère si, et seulement si, $\vec u$ et $\vec v$ ne sont \textbf{pas colinéaires}.
+\item Trois points $A$, $B$ et $C$ \textbf{non alignés} définissent le repère $(A\pv\vc{AB},\,\vc{AC})$, dans lequel $A(0\pv0)$, $B(1\pv0)$ et $C(0\pv1)$.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+$ABCD$ est un parallélogramme de centre $O$ et $I$ est le milieu de $[AB]$.
+\begin{enumerate}
+\item Parmi les triplets suivants, lesquels sont des repères du plan ? Justifier.
+\[(A\pv\vc{AB},\,\vc{AD})\qquad(A\pv\vc{AB},\,\vc{CD})\qquad(O\pv\vc{OA},\,\vc{OC})\qquad(O\pv\vc{OA},\,\vc{OB})\]
+\item Donner les coordonnées de $A$, $B$, $C$, $D$, $O$ et $I$ dans le repère $(A\pv\vc{AB},\,\vc{AD})$.
+\item Même question dans le repère $(O\pv\vc{OA},\,\vc{OB})$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $(A\pv\vc{AB},\,\vc{AD})$ est un repère, car $A$, $B$ et $D$ ne sont pas alignés. \; $(A\pv\vc{AB},\,\vc{CD})$ n'en est pas un : $\vc{CD}=-\vc{AB}$. \; $(O\pv\vc{OA},\,\vc{OC})$ non plus : $\vc{OC}=-\vc{OA}$. \; $(O\pv\vc{OA},\,\vc{OB})$ est un repère, car $O$, $A$ et $B$ ne sont pas alignés.
+\item $A(0\pv0)$, $B(1\pv0)$, $D(0\pv1)$, $C(1\pv1)$, $O\left(\frac12\pv\frac12\right)$ et $I\left(\frac12\pv0\right)$.
+\item $O(0\pv0)$, $A(1\pv0)$, $B(0\pv1)$. Comme $\vc{OC}=-\vc{OA}$ et $\vc{OD}=-\vc{OB}$ : $C(-1\pv0)$ et $D(0\pv-1)$. Enfin $\vc{OI}=\frac12\vc{OA}+\frac12\vc{OB}$ : $I\left(\frac12\pv\frac12\right)$.
+\end{enumerate}
+\end{corrige}
+
+\begin{remarque}
+Les coordonnées d'un point \textbf{dépendent du repère} : il faut toujours préciser le repère choisi.
+\end{remarque}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Coordonnées et barycentre \duree{1 h}}
+\subsection{Calculs avec les coordonnées}
+
+\begin{propriete}[s]
+Dans une base $(\vec\imath,\,\vec\jmath)$, soit $\vec u\coo xy$, $\vec v\coo{x'}{y'}$ et $k$ un réel :
+\[\vec u=\vec v\Leftrightarrow\begin{cases}x=x'\\y=y'\end{cases}\qquad\qquad\vec u+\vec v\coo{x+x'}{y+y'}\qquad\qquad k\vec u\coo{kx}{ky}\]
+Dans un repère $\rep$, pour $A(x_A\pv y_A)$ et $B(x_B\pv y_B)$ :
+\[\boxed{\vc{AB}\coo{x_B-x_A}{y_B-y_A}}\qquad\text{et le milieu de }[AB]\text{ a pour coordonnées }\left(\frac{x_A+x_B}2\pv\frac{y_A+y_B}2\right).\]
+\end{propriete}
+
+\begin{remarque}
+Si le repère est \textbf{orthonormé}, et seulement dans ce cas, on peut calculer une distance par la formule $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.
+\end{remarque}
+
+\par\Needspace{6cm}
+\subsection{Coordonnées d'un barycentre}
+
+\begin{propriete}
+\begin{itemize}
+\item Si $G=\bary{(A\pv a)\pvb(B\pv b)}$, avec $a+b\neq0$, alors :
+\[\boxed{x_G=\frac{ax_A+bx_B}{a+b}\qquad\text{et}\qquad y_G=\frac{ay_A+by_B}{a+b}}\]
+\item Si $G=\bary{(A\pv a)\pvb(B\pv b)\pvb(C\pv c)}$, avec $a+b+c\neq0$, alors :
+\[\boxed{x_G=\frac{ax_A+bx_B+cx_C}{a+b+c}\qquad\text{et}\qquad y_G=\frac{ay_A+by_B+cy_C}{a+b+c}}\]
+\end{itemize}
+\end{propriete}
+\textbf{Preuve} (trois points). Pour tout point $M$, $a\vc{MA}+b\vc{MB}+c\vc{MC}=(a+b+c)\vc{MG}$ (réduction, chapitre C2). Avec $M=O$ :
+\[\vc{OG}=\frac1{a+b+c}\left(a\,\vc{OA}+b\,\vc{OB}+c\,\vc{OC}\right).\]
+Les coordonnées de $\vc{OA}$, $\vc{OB}$, $\vc{OC}$ et $\vc{OG}$ étant celles de $A$, $B$, $C$ et $G$, on obtient les formules.
+
+\begin{methode}[ : déterminer les coordonnées d'un barycentre]
+\begin{enumerate}
+\item Vérifier que la somme des coefficients n'est pas nulle.
+\item Multiplier chaque coordonnée par le coefficient de \textbf{son} point, additionner, puis diviser par la somme des coefficients.
+\end{enumerate}
+Si $G$ est donné par une relation vectorielle, on l'écrit d'abord comme un barycentre.
+\end{methode}
+
+\begin{exemple}
+Soit $A(2\pv3)$, $B(-2\pv-1)$ et $G=\bary{(A\pv2)\pvb(B\pv3)}$. Comme $2+3=5\neq0$ :
+\[\begin{aligned}
+x_G&=\frac{2\times2+3\times(-2)}5\\
+&=-\frac25
+\end{aligned}\qquad\qquad\begin{aligned}
+y_G&=\frac{2\times3+3\times(-1)}5\\
+&=\frac35
+\end{aligned}\qquad\qquad G\left(-\frac25\pv\frac35\right)\]
+\end{exemple}
+
+\begin{application}
+On donne $A(1\pv2)$, $B(4\pv-1)$ et $C(-1\pv-4)$.
+\begin{enumerate}
+\item Calculer les coordonnées de $G=\bary{(A\pv1)\pvb(B\pv2)\pvb(C\pv1)}$.
+\item Calculer les coordonnées du centre de gravité $K$ du triangle $ABC$.
+\item Le point $H$ vérifie $\vc{AH}=\frac13\vc{AB}$. Écrire $H$ comme barycentre de $A$ et $B$, puis calculer ses coordonnées.
+\item Déterminer les coordonnées du point $E$ tel que $C=\bary{(A\pv2)\pvb(E\pv1)}$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $x_G=\frac{1+2\times4-1}4=2$ \; et \; $y_G=\frac{2+2\times(-1)-4}4=-1$ : \; $G(2\pv-1)$.
+\item $K$ est l'isobarycentre de $A$, $B$ et $C$ : $x_K=\frac{1+4-1}3=\frac43$ \; et \; $y_K=\frac{2-1-4}3=-1$ : \; $K\left(\frac43\pv-1\right)$.
+\item $\vc{AH}=\frac1{2+1}\vc{AB}$, donc $H=\bary{(A\pv2)\pvb(B\pv1)}$ : $x_H=\frac{2+4}3=2$ \; et \; $y_H=\frac{4-1}3=1$ : \; $H(2\pv1)$.
+\item
+$\begin{aligned}[t]
+\frac{2\times1+x_E}3=-1&\Leftrightarrow2+x_E=-3\\
+&\Leftrightarrow x_E=-5
+\end{aligned}\qquad\qquad\begin{aligned}[t]
+\frac{2\times2+y_E}3=-4&\Leftrightarrow4+y_E=-12\\
+&\Leftrightarrow y_E=-16
+\end{aligned}$\\[4pt]
+Donc $E(-5\pv-16)$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{12cm}
+\section{Changement d'origine \duree{1 h 30}}
+\subsection{Les formules}
+
+\begin{activite}
+Le plan est rapporté au repère $\rep$. On choisit une nouvelle origine $\Omega(3\pv2)$ en gardant les mêmes vecteurs $\vec\imath$ et $\vec\jmath$.
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+\repere{-1}{7}{-1}{5}
+\draw[orangef,thick,->] (-1,2)--(7.4,2) node[above]{\small$X$};\draw[orangef,thick,->] (3,-1)--(3,5.4) node[right]{\small$Y$};
+\foreach \n/\x/\y/\d in {\Omega/3/2/below right,M/5/3/above right,N/1/4/above left} {\node[pt] at (\x,\y) {};\node[\d] at (\x,\y) {$\n$};}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Lire les coordonnées $(x\pv y)$ de $M$ et de $N$ dans $\rep$, puis leurs coordonnées $(X\pv Y)$ dans $(\Omega\pv\vec\imath,\,\vec\jmath)$.
+\item Quel lien observe-t-on entre $x$, $X$ et l'abscisse de $\Omega$ ? entre $y$, $Y$ et l'ordonnée de $\Omega$ ?
+\item Le point $P$ a pour coordonnées $(-1\pv-3)$ dans le nouveau repère. Quelles sont ses coordonnées dans l'ancien ?
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item Dans $\rep$ : $M(5\pv3)$ et $N(1\pv4)$. \quad Dans $(\Omega\pv\vec\imath,\,\vec\jmath)$ : $M(2\pv1)$ et $N(-2\pv2)$.
+\item $5=2+3$ et $1=-2+3$ : $x=X+3$. \quad $3=1+2$ et $4=2+2$ : $y=Y+2$.
+\item $x=-1+3=2$ et $y=-3+2=-1$ : $P(2\pv-1)$ dans l'ancien repère.
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}[ : formules de changement d'origine]
+Soit $\Omega(x_0\pv y_0)$ dans le repère $\rep$. Si un point $M$ a pour coordonnées $(x\pv y)$ dans $\rep$ et $(X\pv Y)$ dans $(\Omega\pv\vec\imath,\,\vec\jmath)$, alors :
+\[\boxed{\begin{cases}x=X+x_0\\y=Y+y_0\end{cases}}\qquad\text{ou encore}\qquad\boxed{\begin{cases}X=x-x_0\\Y=y-y_0\end{cases}}\]
+\end{propriete}
+\textbf{Preuve.} D'après la relation de Chasles :
+\[\begin{aligned}
+\vc{OM}&=\vc{O\Omega}+\vc{\Omega M}\\
+x\,\vec\imath+y\,\vec\jmath&=\left(x_0\,\vec\imath+y_0\,\vec\jmath\right)+\left(X\,\vec\imath+Y\,\vec\jmath\right)\\
+x\,\vec\imath+y\,\vec\jmath&=(X+x_0)\,\vec\imath+(Y+y_0)\,\vec\jmath
+\end{aligned}\]
+L'unicité des coordonnées donne $x=X+x_0$ et $y=Y+y_0$.
+
+\begin{remarque}
+\textbf{Pour ne pas se tromper de signe} : ancienne coordonnée $=$ nouvelle coordonnée $+$ coordonnée de la nouvelle origine. On contrôle avec $\Omega$ : dans le nouveau repère, on doit trouver $\Omega(0\pv0)$.\\
+Les coordonnées d'un \textbf{vecteur} ne changent pas, car la base $(\vec\imath,\,\vec\jmath)$ reste la même.
+\end{remarque}
+
+\par\Needspace{6cm}
+\subsection{Utiliser les formules}
+
+\begin{methode}[ : que faut-il remplacer ?]
+\begin{itemize}
+\item \textbf{Nouvelles coordonnées d'un point} : on utilise $X=x-x_0$ et $Y=y-y_0$.
+\item \textbf{Nouvelle équation d'une droite ou d'une courbe} : dans l'ancienne équation, on remplace $x$ par $X+x_0$ et $y$ par $Y+y_0$, puis on simplifie.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+Le plan est muni d'un repère $\rep$.
+\begin{enumerate}
+\item On donne $\Omega(1\pv2)$, $M(-1\pv3)$ et $N(4\pv0)$. Calculer les coordonnées de $M$ et de $N$ dans $(\Omega\pv\vec\imath,\,\vec\jmath)$, puis vérifier que $\vc{MN}$ a les mêmes coordonnées dans les deux repères.
+\item Soit $(D)$ la droite d'équation $2x-3y+5=0$. Donner une équation de $(D)$ dans le repère d'origine $\Omega'(2\pv3)$. Que peut-on dire de $\Omega'$ ?
+\item Soit $(C)$ la courbe d'équation $y=x^2-4x+1$. Donner une équation de $(C)$ dans le repère d'origine $S(2\pv-3)$. Quelle courbe reconnaît-on ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $M$ : $X=-1-1=-2$ et $Y=3-2=1$, donc $M(-2\pv1)$. \; $N$ : $X=4-1=3$ et $Y=0-2=-2$, donc $N(3\pv-2)$.\\
+Ancien repère : $\vc{MN}\coo{4-(-1)}{0-3}=\coo5{-3}$. \; Nouveau repère : $\vc{MN}\coo{3-(-2)}{-2-1}=\coo5{-3}$.
+\item On remplace $x$ par $X+2$ et $y$ par $Y+3$ :\\*[4pt]
+$\begin{aligned}[t]
+2(X+2)-3(Y+3)+5=0&\Leftrightarrow2X+4-3Y-9+5=0\\
+&\Leftrightarrow2X-3Y=0
+\end{aligned}$\\[4pt]
+Le couple $(0\pv0)$ vérifie cette équation : $\Omega'$ appartient à $(D)$.
+\item On remplace $x$ par $X+2$ et $y$ par $Y-3$ :\\*[4pt]
+$\begin{aligned}[t]
+Y-3=(X+2)^2-4(X+2)+1&\Leftrightarrow Y-3=X^2+4X+4-4X-8+1\\
+&\Leftrightarrow Y-3=X^2-3\\
+&\Leftrightarrow Y=X^2
+\end{aligned}$\\[4pt]
+$(C)$ est la parabole de la fonction carré, tracée dans le nouveau repère ; son sommet est $S$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Déterminant et colinéarité \duree{1 h 30}}
+\subsection{Déterminant de deux vecteurs}
+
+\begin{definition}
+Dans une base $(\vec\imath,\,\vec\jmath)$, soit $\vec u\coo xy$ et $\vec v\coo{x'}{y'}$. Le \textbf{déterminant} de $\vec u$ et $\vec v$ est le réel
+\[\boxed{\det(\vec u,\,\vec v)=\dt x{x'}y{y'}=xy'-x'y}\]
+Chaque vecteur occupe une \textbf{colonne}.
+\end{definition}
+
+\begin{propriete}
+\[\boxed{\vec u\text{ et }\vec v\text{ sont colinéaires}\;\Leftrightarrow\;\det(\vec u,\,\vec v)=0}\]
+Donc $(\vec u,\,\vec v)$ est une base du plan si, et seulement si, $\det(\vec u,\,\vec v)\neq0$.
+\end{propriete}
+\textbf{Preuve.}
+\begin{itemize}
+\item Si $\vec v=k\vec u$, alors $x'=kx$ et $y'=ky$, donc $xy'-x'y=kxy-kxy=0$. On procède de même si $\vec u=k\vec v$.
+\item Réciproquement, supposons $xy'-x'y=0$. Si $\vec u=\nul$, les vecteurs sont colinéaires. Sinon, $x\neq0$ ou $y\neq0$. Si $x\neq0$, on pose $k=\frac{x'}x$ : alors $x'=kx$ et $y'=\frac{x'y}x=ky$, donc $\vec v=k\vec u$. Si $y\neq0$, on procède de même avec $k=\frac{y'}y$.
+\end{itemize}
+
+\begin{exemple}
+\begin{itemize}
+\item $\vec u\coo3{-2}$ et $\vec v\coo{-6}4$ : $\det(\vec u,\,\vec v)=3\times4-(-6)\times(-2)=0$. Ils sont colinéaires ($\vec v=-2\vec u$).
+\item $\vec u\coo25$ et $\vec w\coo13$ : $\det(\vec u,\,\vec w)=2\times3-1\times5=1\neq0$. Ils ne sont pas colinéaires.
+\end{itemize}
+\end{exemple}
+
+\par\Needspace{6cm}
+\subsection{Alignement et parallélisme}
+
+\begin{methode}[s]
+\begin{itemize}
+\item $A$, $B$ et $C$ sont alignés $\Leftrightarrow$ $\det(\vc{AB},\,\vc{AC})=0$.
+\item $(AB)\parallel(CD)$ $\Leftrightarrow$ $\det(\vc{AB},\,\vc{CD})=0$ \quad (avec $A\neq B$ et $C\neq D$).
+\end{itemize}
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Les vecteurs $\vec u\coo{\sqrt2}2$ et $\vec v\coo1{\sqrt2}$ sont-ils colinéaires ?
+\item Pour quelles valeurs du réel $m$ les vecteurs $\vec u\coo m2$ et $\vec v\coo8m$ sont-ils colinéaires ?
+\item On donne $A(1\pv2)$, $B(3\pv5)$, $C(-3\pv-4)$, $D(5\pv1)$ et $E(9\pv7)$. Démontrer que $A$, $B$ et $C$ sont alignés et que $(AB)$ et $(DE)$ sont strictement parallèles.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\det(\vec u,\,\vec v)=\sqrt2\times\sqrt2-1\times2=0$ : ils sont colinéaires (en effet, $\vec u=\sqrt2\,\vec v$).
+\item
+$\begin{aligned}[t]
+\det(\vec u,\,\vec v)=0&\Leftrightarrow m^2-16=0\\
+&\Leftrightarrow m=4\text{ ou }m=-4
+\end{aligned}$
+\item $\vc{AB}\coo23$ et $\vc{AC}\coo{-4}{-6}$ : $\det(\vc{AB},\,\vc{AC})=2\times(-6)-(-4)\times3=0$, donc $A$, $B$ et $C$ sont alignés.\\
+$\vc{DE}\coo46$ : $\det(\vc{AB},\,\vc{DE})=2\times6-4\times3=0$, donc $(AB)\parallel(DE)$.\\
+$\vc{AD}\coo4{-1}$ : $\det(\vc{AB},\,\vc{AD})=2\times(-1)-4\times3=-14\neq0$, donc $D\notin(AB)$ : les droites sont strictement parallèles.
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+Dans une base $(\vec\imath,\,\vec\jmath)$, on donne $\vec u=2\vec\imath-\vec\jmath$ et $\vec v=\vec\imath+3\vec\jmath$.
+\begin{enumerate}
+\item Démontrer que $(\vec u,\,\vec v)$ est une base du plan.
+\item Déterminer les coordonnées $(a\pv b)$ du vecteur $\vec w=-\vec\imath+3\vec\jmath$ dans la base $(\vec u,\,\vec v)$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\vec u\coo2{-1}$ et $\vec v\coo13$ : $\det(\vec u,\,\vec v)=2\times3-1\times(-1)=7\neq0$. Les vecteurs ne sont pas colinéaires : $(\vec u,\,\vec v)$ est une base.
+\item $\vec w=a\vec u+b\vec v\Leftrightarrow\begin{cases}2a+b=-1\\-a+3b=3\end{cases}$ \; On utilise la méthode de Cramer (chapitre C5) :\\[4pt]
+$\Delta=7$ ; \quad $\Delta_a=-1\times3-3\times1=-6$ ; \quad $\Delta_b=2\times3-(-1)\times(-1)=5$.\\[4pt]
+Donc $a=-\frac67$ et $b=\frac57$ : $\vec w=-\frac67\vec u+\frac57\vec v$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Équation cartésienne d'une droite \duree{1 h 30}}
+\subsection{Droite définie par un point et un vecteur directeur}
+
+\begin{definition}
+Un \textbf{vecteur directeur} d'une droite $(D)$ est un vecteur \textbf{non nul} qui a la même direction que $(D)$. Si $A$ et $B$ sont deux points distincts de $(D)$, $\vc{AB}$ est un vecteur directeur de $(D)$.
+\end{definition}
+
+\begin{activite}
+Dans un repère $\rep$, $(D)$ est la droite passant par $A(1\pv2)$ et de vecteur directeur $\vec u\coo31$.
+\begin{enumerate}
+\item À l'aide d'un déterminant, dire si les points $E(4\pv3)$, $F(-2\pv1)$ et $H(3\pv4)$ appartiennent à $(D)$.
+\item Soit $M(x\pv y)$. Quelle égalité doivent vérifier $x$ et $y$ pour que $M$ appartienne à $(D)$ ?
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $\vc{AE}\coo31$ : $\det(\vc{AE},\,\vec u)=3\times1-3\times1=0$, donc $E\in(D)$.\\
+$\vc{AF}\coo{-3}{-1}$ : $\det(\vc{AF},\,\vec u)=-3\times1-3\times(-1)=0$, donc $F\in(D)$.\\
+$\vc{AH}\coo22$ : $\det(\vc{AH},\,\vec u)=2\times1-3\times2=-4\neq0$, donc $H\notin(D)$.
+\item $\vc{AM}\coo{x-1}{y-2}$ doit être colinéaire à $\vec u$ :\\*[4pt]
+$\begin{aligned}[t]
+\det(\vc{AM},\,\vec u)=0&\Leftrightarrow(x-1)\times1-3(y-2)=0\\
+&\Leftrightarrow x-3y+5=0
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}
+Soit $(D)$ la droite passant par $A$ et de vecteur directeur $\vec u$. Pour tout point $M$ du plan :
+\[\boxed{M\in(D)\;\Leftrightarrow\;\det(\vc{AM},\,\vec u)=0}\]
+En développant, on obtient une équation de la forme $ax+by+c=0$ avec $(a\pv b)\neq(0\pv0)$, appelée \textbf{équation cartésienne} de $(D)$.
+\end{propriete}
+
+\begin{propriete}[ : réciproque]
+Si $(a\pv b)\neq(0\pv0)$, l'ensemble des points $M(x\pv y)$ tels que $ax+by+c=0$ est une \textbf{droite} de vecteur directeur $\boxed{\vec u\coo{-b}a}$.
+\end{propriete}
+
+\begin{remarque}
+Une droite a une \textbf{infinité} d'équations cartésiennes : $x-3y+5=0$ et $2x-6y+10=0$ représentent la même droite.
+\end{remarque}
+
+\begin{methode}[ : équation cartésienne connaissant un point $A$ et un vecteur directeur $\vec u$]
+\begin{enumerate}
+\item Prendre un point $M(x\pv y)$ quelconque et calculer les coordonnées de $\vc{AM}$.
+\item Écrire et développer $\det(\vc{AM},\,\vec u)=0$.
+\item Contrôler : les coordonnées de $A$ doivent vérifier l'équation obtenue.
+\end{enumerate}
+Si la droite est donnée par deux points $A$ et $B$, on prend $\vec u=\vc{AB}$. Si elle est parallèle à une droite connue, on prend un vecteur directeur de cette droite.
+\end{methode}
+
+\begin{application}
+Déterminer une équation cartésienne de chacune des droites suivantes :
+\begin{enumerate}
+\item $(AB)$, avec $A(2\pv1)$ et $B(1\pv2)$ ;
+\item $(D_1)$, passant par $C(1\pv2)$ et de vecteur directeur $\vec u\coo30$ ;
+\item $(D_2)$, passant par $E(-2\pv5)$ et de vecteur directeur $\vec v\coo04$ ;
+\item $(D_3)$, passant par $F(4\pv-1)$ et parallèle à la droite d'équation $2x+3y-1=0$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\vc{AM}\coo{x-2}{y-1}$ et $\vc{AB}\coo{-1}1$ :\\*[4pt]
+$\begin{aligned}[t]
+\det(\vc{AM},\,\vc{AB})=0&\Leftrightarrow(x-2)\times1-(-1)(y-1)=0\\
+&\Leftrightarrow x+y-3=0
+\end{aligned}$\\[4pt]
+Contrôle avec $B$ : $1+2-3=0$.
+\item $(x-1)\times0-3(y-2)=0\Leftrightarrow y-2=0$. C'est une droite parallèle à l'axe des abscisses.
+\item $(x+2)\times4-0\times(y-5)=0\Leftrightarrow x+2=0$. C'est une droite parallèle à l'axe des ordonnées.
+\item Un vecteur directeur est $\coo{-b}a=\coo{-3}2$ :\\*[4pt]
+$\begin{aligned}[t]
+(x-4)\times2-(-3)(y+1)=0&\Leftrightarrow2x-8+3y+3=0\\
+&\Leftrightarrow2x+3y-5=0
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Lire une équation de droite}
+
+\begin{propriete}[s]
+Soit $(D)$ : $ax+by+c=0$ et $(D')$ : $a'x+b'y+c'=0$ deux droites.
+\begin{itemize}
+\item $(D)\parallel(D')\Leftrightarrow ab'-a'b=0$.
+\item $(D)$ est parallèle à l'axe des abscisses $\Leftrightarrow a=0$ ; à l'axe des ordonnées $\Leftrightarrow b=0$.
+\item Si $b\neq0$, $(D)$ a une \textbf{équation réduite} $y=mx+p$, où $m=-\frac ab$ est le \textbf{coefficient directeur} et $p=-\frac cb$ l'\textbf{ordonnée à l'origine}. Le vecteur $\coo1m$ dirige $(D)$.
+\end{itemize}
+\end{propriete}
+
+\begin{application}
+Pour tout réel $m$, on note $(D_m)$ l'ensemble des points $M(x\pv y)$ tels que $(m-1)x+(2m+1)y+3=0$.
+\begin{enumerate}
+\item Démontrer que $(D_m)$ est une droite pour tout réel $m$.
+\item Démontrer que toutes les droites $(D_m)$ passent par un même point $A$, que l'on précisera.
+\item Pour quelle valeur de $m$ la droite $(D_m)$ est-elle parallèle à l'axe des abscisses ? à l'axe des ordonnées ? à la droite $(\Delta)$ : $x+2y+1=0$ ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $m-1=0\Leftrightarrow m=1$ et $2m+1=0\Leftrightarrow m=-\frac12$. Les deux coefficients ne sont jamais nuls en même temps, donc $(D_m)$ est une droite.
+\item On ordonne suivant $m$ : \; $m(x+2y)+(-x+y+3)=0$. Cette égalité est vraie pour tout $m$ si, et seulement si, $\begin{cases}x+2y=0\\-x+y+3=0\end{cases}$ En additionnant, $3y+3=0$, donc $y=-1$, puis $x=-2y=2$. Toutes les droites passent par $A(2\pv-1)$.
+\item Axe des abscisses : $m-1=0$, soit $m=1$. \; Axe des ordonnées : $2m+1=0$, soit $m=-\frac12$. \; Droite $(\Delta)$ : $(m-1)\times2-1\times(2m+1)=-3\neq0$, donc $(D_m)$ n'est jamais parallèle à $(\Delta)$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Équations paramétriques d'une droite \duree{2 h}}
+\subsection{Système d'équations paramétriques}
+
+\begin{activite}
+Une pirogue avance en ligne droite, à vitesse constante. À l'instant $t$ (en heures), sa position est le point $M$ de coordonnées $\begin{cases}x=1+2t\\y=4-t\end{cases}$ dans un repère $\rep$.
+\begin{enumerate}
+\item Donner sa position $A$ à l'instant $t=0$, puis ses positions pour $t=1$, $t=2$ et $t=3$. Les placer.
+\item Exprimer $\vc{AM}$ en fonction de $t$ et d'un vecteur $\vec u$ fixe. Que représente $\vec u$ ?
+\item La pirogue passera-t-elle par $E(9\pv0)$ ? par $F(6\pv2)$ ?
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{minipage}{0.52\linewidth}
+\begin{enumerate}
+\item $A(1\pv4)$, puis $(3\pv3)$, $(5\pv2)$ et $(7\pv1)$.
+\item $\vc{AM}\coo{2t}{-t}$, donc $\vc{AM}=t\,\vec u$ avec $\vec u\coo2{-1}$. $\vec u$ est un vecteur directeur de la trajectoire : c'est le déplacement en une heure.
+\item $E$ : $1+2t=9$ donne $t=4$, et $4-4=0$ : oui, au bout de $4$ h. \\ $F$ : $1+2t=6$ donne $t=2{,}5$, mais $4-2{,}5=1{,}5\neq2$ : non.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.46\linewidth}\centering
+\begin{tikzpicture}[scale=0.62]
+\repere{0}{9}{0}{5}
+\draw[thick,vert] (0,4.5)--(9,0);\draw[vect,orangef] (1,4)--(3,3) node[midway,above right]{\small$\vec u$};
+\foreach \x/\y in {1/4,3/3,5/2,7/1,9/0} \node[pt] at (\x,\y) {};
+\node[above] at (1,4) {\small$A$};\node[above right] at (8.6,0.1) {\small$E$};
+\node[pt,red] at (6,2) {};\node[red,above right] at (6,2) {\small$F$};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\begin{propriete}
+Soit $(D)$ la droite passant par $A(x_A\pv y_A)$ et de vecteur directeur $\vec u\coo\alpha\beta$. Un point $M(x\pv y)$ appartient à $(D)$ si, et seulement si, il existe un réel $t$ tel que
+\[\boxed{\begin{cases}x=x_A+\alpha t\\y=y_A+\beta t\end{cases}\qquad(t\in\R)}\]
+Ce système est un \textbf{système d'équations paramétriques} (ou représentation paramétrique) de $(D)$ ; $t$ est le \textbf{paramètre} du point $M$.
+\end{propriete}
+\textbf{Preuve.}
+\[\begin{aligned}
+M\in(D)&\Leftrightarrow\vc{AM}\text{ et }\vec u\text{ sont colinéaires}\\
+&\Leftrightarrow\text{il existe un réel }t\text{ tel que }\vc{AM}=t\,\vec u\qquad(\text{car }\vec u\neq\nul)\\
+&\Leftrightarrow\text{il existe un réel }t\text{ tel que }x-x_A=\alpha t\text{ et }y-y_A=\beta t
+\end{aligned}\]
+
+\begin{remarque}
+À chaque réel $t$ correspond un seul point de la droite, et inversement. Une droite a une infinité de représentations paramétriques : on peut changer de point ou de vecteur directeur.
+\end{remarque}
+
+\begin{methode}[ : déterminer un système d'équations paramétriques]
+Trouver un point $A$ et un vecteur directeur $\vec u$, puis écrire le système avec les coordonnées de $A$ et, devant $t$, celles de $\vec u$.\\
+\textbf{À partir d'une équation $ax+by+c=0$} : un vecteur directeur est $\coo{-b}a$ ; pour trouver un point, on choisit une valeur simple de $x$ (ou de $y$).
+\end{methode}
+
+\begin{application}
+Déterminer un système d'équations paramétriques :
+\begin{enumerate}
+\item de la droite $(AB)$, avec $A(2\pv-1)$ et $B(5\pv3)$ ;
+\item de la droite $(D)$ d'équation $3x-2y+6=0$ ;
+\item de la droite $(D')$ d'équation $x=4$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $\vc{AB}\coo34$ : \; $\begin{cases}x=2+3t\\y=-1+4t\end{cases}$ $(t\in\R)$.
+\item $a=3$ et $b=-2$ : $\vec u\coo23$. Pour $x=0$, $-2y+6=0$ donne $y=3$ : le point $(0\pv3)$ appartient à $(D)$. Donc $\begin{cases}x=2t\\y=3+3t\end{cases}$ $(t\in\R)$.
+\item $x-4=0$ : $a=1$, $b=0$, $\vec u\coo01$ et le point $(4\pv0)$ convient : \; $\begin{cases}x=4\\y=t\end{cases}$ $(t\in\R)$.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Reconnaître la représentation paramétrique d'une droite}
+
+\begin{methode}[ : ce système est-il celui d'une droite ?]
+Un système $\begin{cases}x=x_0+\alpha t\\y=y_0+\beta t\end{cases}$, où $t$ décrit \textbf{tout} $\R$, est celui d'une droite si, et seulement si, $(\alpha\pv\beta)\neq(0\pv0)$. On lit alors :
+\begin{itemize}
+\item un point : $(x_0\pv y_0)$, obtenu pour $t=0$ (les nombres \textbf{sans} $t$) ;
+\item un vecteur directeur : $\coo\alpha\beta$ (les nombres \textbf{devant} $t$).
+\end{itemize}
+Si $\alpha=\beta=0$, le système ne décrit qu'un point. Si $t$ ne décrit qu'un intervalle, on n'obtient qu'une partie de la droite : segment ou demi-droite.
+\end{methode}
+
+\begin{application}
+\begin{enumerate}
+\item Pour chaque système ($t\in\R$), dire s'il représente une droite. Si oui, donner un point et un vecteur directeur ; sinon, préciser l'ensemble obtenu.
+\[\text{a) }\begin{cases}x=1+4t\\y=2-6t\end{cases}\qquad\text{b) }\begin{cases}x=3-2t\\y=5\end{cases}\qquad\text{c) }\begin{cases}x=2\\y=-1\end{cases}\qquad\text{d) }\begin{cases}x=1+t^2\\y=3-2t^2\end{cases}\]
+\item Le système $\begin{cases}x=5-2k\\y=-4+3k\end{cases}$ $(k\in\R)$ représente-t-il la même droite que le système a) ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item Droite passant par $(1\pv2)$ et de vecteur directeur $\coo4{-6}$ (ou $\coo2{-3}$).
+\item Droite passant par $(3\pv5)$ et de vecteur directeur $\coo{-2}0$ : elle est parallèle à l'axe des abscisses.
+\item $\alpha=\beta=0$ : ce n'est pas une droite, mais le seul point $(2\pv-1)$.
+\item On pose $s=t^2$ : $x=1+s$ et $y=3-2s$, mais $s$ ne prend que les valeurs positives ou nulles. Ce n'est pas une droite : c'est la \textbf{demi-droite} d'origine $(1\pv3)$, dirigée par $\coo1{-2}$.
+\end{enumerate}
+\item Les vecteurs $\coo4{-6}$ et $\coo{-2}3$ sont colinéaires, car $4\times3-(-2)\times(-6)=0$ : les droites sont parallèles. Le point $(5\pv-4)$ de la seconde est sur la première : $1+4t=5$ donne $t=1$, et $2-6=-4$. Donc \textbf{oui}, c'est la même droite.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{D'un système paramétrique à une équation cartésienne}
+
+\begin{methode}[ : deux façons de faire]
+\begin{itemize}
+\item \textbf{Éliminer le paramètre} : on exprime $t$ dans l'une des équations et on remplace dans l'autre.
+\item \textbf{Utiliser le déterminant} : on lit un point $A$ et un vecteur directeur $\vec u$, puis on écrit $\det(\vc{AM},\,\vec u)=0$.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}
+Équation cartésienne de la droite suivie par la pirogue (activité 4), $\begin{cases}x=1+2t\\y=4-t\end{cases}$.
+
+\begin{minipage}[t]{0.47\linewidth}
+\textbf{Élimination.} $t=4-y$, donc :\\*[4pt]
+$\begin{aligned}[t]
+x=1+2(4-y)&\Leftrightarrow x=9-2y\\
+&\Leftrightarrow x+2y-9=0
+\end{aligned}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}
+\textbf{Déterminant.} $A(1\pv4)$ et $\vec u\coo2{-1}$ :\\*[4pt]
+$\begin{aligned}[t]
+-(x-1)-2(y-4)=0&\Leftrightarrow-x-2y+9=0\\
+&\Leftrightarrow x+2y-9=0
+\end{aligned}$
+\end{minipage}
+\end{exemple}
+
+\begin{application}
+On considère les droites $(D)$ : $\begin{cases}x=-1+2k\\y=-4k\end{cases}$ $(k\in\R)$ \; et \; $(D')$ : $\begin{cases}x=5-t\\y=2+3t\end{cases}$ $(t\in\R)$.
+\begin{enumerate}
+\item Donner les coordonnées du point $A$ de $(D)$ de paramètre $k=-1$. Le point $B(-1\pv4)$ appartient-il à $(D)$ ?
+\item Déterminer une équation cartésienne de $(D)$ et de $(D')$.
+\item Démontrer que $(D)$ et $(D')$ sont sécantes, puis calculer les coordonnées de leur point d'intersection $I$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $x=-1-2=-3$ et $y=4$ : $A(-3\pv4)$. \; Pour $B$ : $-1+2k=-1$ donne $k=0$, et $-4k=4$ donne $k=-1$. C'est impossible, donc $B\notin(D)$.
+\item $(D)$ : $k=-\frac y4$, donc :\\*[4pt]
+$\begin{aligned}[t]
+x=-1+2\times\left(-\frac y4\right)&\Leftrightarrow x=-1-\frac y2\\
+&\Leftrightarrow2x+y+2=0
+\end{aligned}$\\[4pt]
+$(D')$ : $t=5-x$, donc :\\*[4pt]
+$\begin{aligned}[t]
+y=2+3(5-x)&\Leftrightarrow y=17-3x\\
+&\Leftrightarrow3x+y-17=0
+\end{aligned}$
+\item $\vec u\coo2{-4}$ et $\vec u'\coo{-1}3$ : $\det(\vec u,\,\vec u')=2\times3-(-1)\times(-4)=2\neq0$, donc les droites sont sécantes.\\
+$I$ vérifie $\begin{cases}2x+y=-2\\3x+y=17\end{cases}$ En soustrayant, $x=19$, puis $y=-2-38=-40$. Donc $I(19\pv-40)$.\\
+Contrôle : $k=10$ donne bien $(19\pv-40)$ sur $(D)$, et $t=-14$ aussi sur $(D')$.
+\end{enumerate}
+\end{corrige}
+
+\begin{remarque}
+Quand on cherche l'intersection de deux droites à partir de leurs systèmes paramétriques, il faut garder \textbf{deux lettres différentes} ($k$ et $t$) : le point commun n'a pas forcément le même paramètre sur les deux droites.
+\end{remarque}
+
+%=====================================================
+\par\Needspace{8cm}
+\section*{À retenir}
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!5,arc=3pt,boxrule=1pt]
+\begin{itemize}[itemsep=4pt]
+\item \textbf{Repère} $(O\pv\vec\imath,\,\vec\jmath)$ : un point et deux vecteurs \textbf{non colinéaires} ; \; $M(x\pv y)\Leftrightarrow\vc{OM}=x\vec\imath+y\vec\jmath$.
+\item \textbf{Barycentre} : $x_G=\dfrac{ax_A+bx_B+cx_C}{a+b+c}$ \; et \; $y_G=\dfrac{ay_A+by_B+cy_C}{a+b+c}$.
+\item \textbf{Changement d'origine} $\Omega(x_0\pv y_0)$ : \; $x=X+x_0$ \; et \; $y=Y+y_0$.
+\item \textbf{Colinéarité} : $\det(\vec u,\,\vec v)=xy'-x'y=0$.
+\item \textbf{Droite} passant par $A$, dirigée par $\vec u\coo\alpha\beta$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}\hline
+\textbf{Équation cartésienne} & \textbf{Équations paramétriques}\\\hline
+$\det(\vc{AM},\,\vec u)=0$, soit $ax+by+c=0$ & $x=x_A+\alpha t$ \; et \; $y=y_A+\beta t$, \; $t\in\R$\\\hline
+vecteur directeur $(-b\pv a)$ & vecteur directeur $(\alpha\pv\beta)$\\\hline
+\end{tabular}
+\end{center}
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}
