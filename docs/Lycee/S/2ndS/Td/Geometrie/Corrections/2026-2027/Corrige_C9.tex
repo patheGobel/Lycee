@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C9 : Corrigé}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Exercices ----------
+\newcounter{exo}
+\newcommand{\exercice}[2]{\par\Needspace{3.4cm}\medskip\refstepcounter{exo}%
+  \noindent\colorbox{vert!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{\textcolor{vert}{Exercice \theexo}} -- \textbf{#1}\hfill{\small\itshape\textcolor{orangef}{#2}}}}\par\nopagebreak\smallskip}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\newcommand{\coo}[2]{\begin{pmatrix}#1\\#2\end{pmatrix}}
+\newcommand{\dt}[4]{\begin{vmatrix}#1&#2\\#3&#4\end{vmatrix}}
+\newcommand{\rep}{(O\pv\vec\imath,\,\vec\jmath)}
+% \repere{xmin}{xmax}{ymin}{ymax}
+\newcommand{\repere}[4]{%
+  \draw[gray!35,very thin] (#1,#3) grid (#2,#4);
+  \draw[->] (#1,0)--(#2+0.4,0) node[below]{\small$x$};
+  \draw[->] (0,#3)--(0,#4+0.4) node[left]{\small$y$};
+  \draw[vect] (0,0)--(1,0) node[midway,below]{\scriptsize$\vec\imath$};
+  \draw[vect] (0,0)--(0,1) node[midway,left]{\scriptsize$\vec\jmath$};
+  \node[below left] at (0,0) {\scriptsize$O$};}
+
+\newcommand{\ang}[2]{\left(\vec{#1},\,\vec{#2}\right)}
+\newcommand{\av}[2]{\left(\vc{#1},\,\vc{#2}\right)}
+\newcommand{\rad}{\text{ rad}}
+\newcommand{\fpi}[2]{\frac{#1\pi}{#2}}
+\newcommand{\geo}[1]{\widehat{#1}}
+% cercle trigonométrique (rayon 1)
+\newcommand{\ctrigo}{\draw[->,gray] (-1.25,0)--(1.35,0);\draw[->,gray] (0,-1.25)--(0,1.35);\draw[thick] (0,0) circle (1);}
+
+\newcommand{\ps}{\cdot}
+% marque d'angle droit : \droit{sommet}{direction 1}{direction 2}
+\newcommand{\droit}[3]{\draw ($(#1)!0.22cm!(#2)$)--($($(#1)!0.22cm!(#2)$)+($(#1)!0.22cm!(#3)$)-(#1)$)--($(#1)!0.22cm!(#3)$);}
+
+% ---------- Figures de l'espace ----------
+% perspective cavalière : fuyantes à 30 degrés, coefficient 0,5
+\tikzset{cav/.style={x={(1cm,0cm)},y={(0.433cm,0.25cm)},z={(0cm,1cm)},line join=round},
+  cache/.style={dashed,gray!80!black},plein/.style={fill=orangef!25,fill opacity=0.6,draw=orangef,thick}}
+% \cube{arête} : cube ABCDEFGH
+\newcommand{\cube}[1]{%
+  \coordinate (A) at (0,0,0);\coordinate (B) at (#1,0,0);\coordinate (C) at (#1,#1,0);\coordinate (D) at (0,#1,0);
+  \coordinate (E) at (0,0,#1);\coordinate (F) at (#1,0,#1);\coordinate (G) at (#1,#1,#1);\coordinate (H) at (0,#1,#1);
+  \draw[cache] (A)--(D)--(C) (D)--(H);
+  \draw[thick] (A)--(B)--(C)--(G)--(H)--(E)--cycle (B)--(F)--(E) (F)--(G);
+  \foreach \n/\d in {A/below left,B/below right,C/right,D/above left,E/left,F/below left,G/above right,H/above left} \node[\d,font=\small,inner sep=2pt] at (\n) {$\n$};}
+\newcommand{\pts}[1]{\foreach \n/\d in {#1} {\node[pt] at (\n) {};\node[\d,font=\small,inner sep=3pt] at (\n) {$\n$};}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Classe de 2\textsuperscript{nde} S \quad--\quad Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad 2026--2027}\\[5pt]
+{\Large\bfseries\color{vert} C9 : Produit scalaire}\\[4pt]
+{\large\bfseries\color{orangef} CORRIGÉ DE LA SÉRIE}
+\end{tcolorbox}
+
+\exercice{Définitions}{Objectif 1}
+\begin{enumerate}
+\item $\norme{\vc{AB}}=AB$ \; et \; $\vc{AB}\ps\vc{AC}=AB\times AC\times\cos\widehat{BAC}$.
+\item a) $5\times4\times\frac12=10$ ; \quad b) $3\times6\times\left(-\frac{\sqrt2}2\right)=-9\sqrt2$.
+\item $\cos\widehat{BAC}=\frac6{12}=\frac12$ : $\widehat{BAC}=60^\circ$.
+\end{enumerate}
+
+\exercice{Projeté orthogonal}{Objectif 1}
+$B$ est le projeté de $C$ sur $(AB)$ : $\vc{AB}\ps\vc{AC}=25$. \; $D$ est celui de $C$ sur $(AD)$ : $\vc{AD}\ps\vc{AC}=9$.\\
+$A$ est le projeté de $D$ sur $(AB)$ : $\vc{AB}\ps\vc{BD}=\vc{AB}\ps\vc{BA}=-25$. \; $B$ est celui de $A$ sur $(BC)$ : $\vc{CA}\ps\vc{CB}=CB^2=9$.\\[3pt]
+$\begin{aligned}[t]
+\vc{AC}\ps\vc{BD}&=\left(\vc{AB}+\vc{AD}\right)\ps\left(\vc{AD}-\vc{AB}\right)\\
+&=AD^2-AB^2\\
+&=-16
+\end{aligned}$
+
+\exercice{Développer}{Objectif 3}
+\begin{enumerate}
+\item $\norme{\vec u+2\vec v}^2=9+4\times4+4\times4=41$, donc $\norme{\vec u+2\vec v}=\sqrt{41}$.\\
+$(3\vec u-\vec v)\ps(\vec u+\vec v)=3\times9+2\times4-4=31$. \quad $(\vec u+\vec v)\ps(\vec u-\vec v)=9-4=5$.
+\item $\begin{aligned}[t]
+(\vec u+k\vec v)\ps\vec v=0&\Leftrightarrow4+4k=0\\
+&\Leftrightarrow k=-1
+\end{aligned}$
+\end{enumerate}
+
+\exercice{Calculer des distances}{Objectif 2}
+\begin{enumerate}
+\item $\vc{AB}\ps\vc{AC}=6\times5\times\left(-\frac12\right)=-15$. \; $BC^2=36+25-2\times(-15)=91$ : $BC=\sqrt{91}$.
+\item $\begin{aligned}[t]
+AM^2&=\tfrac14\left(AB^2+2\,\vc{AB}\ps\vc{AC}+AC^2\right)\\
+&=\tfrac14(36-30+25)\\
+&=\tfrac{31}4
+\end{aligned}$\\*[3pt]
+Donc $AM=\frac{\sqrt{31}}2$. Contrôle : $2\times\frac{31}4+\frac{91}2=61=36+25$.
+\end{enumerate}
+
+\exercice{Angles d'un triangle}{Objectifs 2 et 4}
+\begin{enumerate}
+\item $\vc{AB}\ps\vc{AC}=\frac12(49+64-169)=-28$. \; $\cos\widehat{BAC}=\frac{-28}{56}=-\frac12$ : $\widehat{BAC}=120^\circ$.
+\item $\vc{BA}\ps\vc{BC}=\frac12(49+169-64)=77$. \; $\cos\widehat{ABC}=\frac{77}{7\times13}=\frac{11}{13}$ : $\widehat{ABC}\approx32{,}2^\circ$.
+\end{enumerate}
+
+\exercice{Avec des coordonnées}{Objectifs 2 et 4}
+\begin{enumerate}
+\item $\vc{CA}\coo{-1}{-3}$ et $\vc{CB}\coo3{-1}$ : $\vc{CA}\ps\vc{CB}=-3+3=0$. $ABC$ est rectangle en $C$.
+\item $CA=CB=\sqrt{10}$ : le triangle est aussi isocèle, donc $\widehat{BAC}=45^\circ$.
+\item $\vc{AB}\coo42$ : $4m+6=0$, donc $m=-\frac32$.
+\end{enumerate}
+
+\exercice{Relations dans le triangle rectangle}{Objectif 5}
+\begin{enumerate}
+\item $AH^2=3\times12=36$ : $AH=6$. \; $AB^2=BH\times BC=3\times15=45$ : $AB=3\sqrt5$. \; $AC^2=12\times15=180$ : $AC=6\sqrt5$.
+\item $AC=\sqrt{169-25}=12$. \; $AH=\frac{AB\times AC}{BC}=\frac{60}{13}$. \; $BH=\frac{AB^2}{BC}=\frac{25}{13}$.
+\end{enumerate}
+
+\exercice{Établir une relation métrique}{Objectif 5}
+\begin{enumerate}
+\item $AB\times AC=AH\times BC$ \; et \; $BC^2=AB^2+AC^2$.
+\item $\begin{aligned}[t]
+\frac1{AB^2}+\frac1{AC^2}&=\frac{AC^2+AB^2}{AB^2\times AC^2}\\
+&=\frac{BC^2}{AH^2\times BC^2}\\
+&=\frac1{AH^2}
+\end{aligned}$
+\end{enumerate}
+
+\exercice{Démontrer une orthogonalité}{Objectif 6}
+$\vc{DI}=\frac12\vc{AB}-\vc{AD}$, \; $\vc{AC}=\vc{AB}+\vc{AD}$ \; et \; $\vc{AB}\ps\vc{AD}=0$ :\\[3pt]
+$\begin{aligned}[t]
+\vc{DI}\ps\vc{AC}&=\tfrac12AB^2-AD^2\\
+&=\tfrac12\times2a^2-a^2\\
+&=0
+\end{aligned}$\\[3pt]
+Donc $(DI)\perp(AC)$.
+
+\exercice{Alignement et parallélisme}{Objectif 6}
+\begin{enumerate}
+\item $\vc{AC}$ et $\vc{AD}$ sont orthogonaux au même vecteur non nul $\vc{AB}$ : ils sont colinéaires, donc $A$, $C$ et $D$ sont alignés.
+\item $\vc{AB}$ et $\vc{CD}$ sont orthogonaux à $\vc{AC}$, non nul : ils sont colinéaires, donc $(AB)\parallel(CD)$.
+\item $\vc{AB}\ps\left(\vc{AN}-\vc{AM}\right)=0\Leftrightarrow\vc{AB}\ps\vc{MN}=0$ : $(MN)\perp(AB)$.
+\end{enumerate}
+
+\exercice{Droites et vecteur normal}{Objectif 7}
+\begin{enumerate}
+\item $2(x-4)-3(y-1)=0\Leftrightarrow2x-3y-5=0$.
+\item Hauteur issue de $A$ : vecteur normal $\vc{BC}\coo62$, ou $\coo31$ : $3(x-1)+(y-5)=0\Leftrightarrow3x+y-8=0$.\\
+Hauteur issue de $B$ : vecteur normal $\vc{AC}\coo4{-4}$, ou $\coo1{-1}$ : $(x+1)-(y+1)=0\Leftrightarrow x-y=0$.
+\item $y=x$ et $4x-8=0$ : $H(2\pv2)$.
+\item $\vc{BC}\coo31$ est directeur, donc $\coo1{-3}$ est normal : $(x+1)-3(y+1)=0\Leftrightarrow x-3y-2=0$.\\
+$d=\frac{\abs{1-15-2}}{\sqrt{10}}=\frac{16}{\sqrt{10}}$ et $BC=\sqrt{40}=2\sqrt{10}$ : l'aire est $\frac12\times2\sqrt{10}\times\frac{16}{\sqrt{10}}=16$.
+\end{enumerate}
+
+\exercice{Équations de cercles}{Objectif 8}
+\begin{enumerate}
+\item $r^2=\Omega A^2=16+9=25$ : $(x+3)^2+(y-2)^2=25$.
+\item $\begin{aligned}[t]
+(x-1)(x+1)+(y-5)(y+1)=0&\Leftrightarrow x^2+y^2-4y-6=0\\
+&\Leftrightarrow x^2+(y-2)^2=10
+\end{aligned}$\\*[3pt]
+Centre $(0\pv2)$ et rayon $\sqrt{10}$.
+\item a) $(x+4)^2+(y-1)^2=9$ : cercle de centre $(-4\pv1)$ et de rayon $3$. \; b) $(x-1)^2+(y+3)^2=-1$ : ensemble vide. \; c) $x^2+y^2-2x+1=0\Leftrightarrow(x-1)^2+y^2=0$ : le point $(1\pv0)$.
+\end{enumerate}
+
+\exercice{Cercle et tangente}{Objectifs 7 et 8}
+\begin{enumerate}
+\item $(x-1)^2+(y+2)^2=10$. \; $(2-1)^2+(1+2)^2=1+9=10$ : $A\in(\mathcal C)$.
+\item Vecteur normal $\vc{\Omega A}\coo13$ : $(x-2)+3(y-1)=0\Leftrightarrow x+3y-5=0$.
+\item $y=0$ : $(x-1)^2=6$, donc $x=1-\sqrt6$ ou $x=1+\sqrt6$. Les points sont $(1-\sqrt6\pv0)$ et $(1+\sqrt6\pv0)$.
+\end{enumerate}
+
+\end{document}
