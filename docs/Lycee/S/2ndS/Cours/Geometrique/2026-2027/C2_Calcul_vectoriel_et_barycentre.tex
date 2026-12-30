@@ -1,0 +1,979 @@
+\documentclass[11pt,a4paper]{article}
+%==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,titlesec}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta,calc}
+\usepackage{tkz-tab}
+\usepackage{draftwatermark}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangef}{RGB}{205,95,0}
+
+\SetWatermarkText{maths-mes-maths}
+\SetWatermarkScale{0.5}
+\SetWatermarkColor[gray]{0.94}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\duree}[1]{\hfill{\normalfont\small\itshape(#1)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Lycée de Dindéfélo}
+\chead{\small C2 : Calcul vectoriel et barycentre}
+\rhead{\small 2\textsuperscript{nde} S}
+\lfoot{\small M. BA}
+\cfoot{\small\thepage}
+\rfoot{\small 2026--2027}
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{0.5em}{}[{\color{orangef}\titlerule[1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangef}}{\thesubsection)}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\lineskiplimit}{2pt}
+\setlength{\lineskip}{3pt}
+\setlist[enumerate,1]{label=\arabic*)}
+\setlist[enumerate,2]{label=\alph*)}
+\setlist{itemsep=2pt,topsep=3pt}
+\allowdisplaybreaks
+
+% ---------- Boîtes ----------
+\tcbset{cours/.style={enhanced jigsaw,breakable,arc=2pt,boxrule=0.7pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries,opacityback=0.8,
+  before skip=8pt,after skip=8pt}}
+\newtcolorbox{definition}[1][]{cours,colframe=vert,colback=vert!6,title={Définition#1}}
+\newtcolorbox{propriete}[1][]{cours,colframe=orangef,colback=orangef!6,title={Propriété#1}}
+\newtcolorbox{methode}[1][]{cours,breakable=false,colframe=vert!60!black,colback=white,title={Méthode#1}}
+\newtcolorbox{remarque}{enhanced jigsaw,breakable,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{orangef},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{orangef}{Remarque.}}\ }}
+\newtcolorbox{exemple}{enhanced jigsaw,frame hidden,opacityback=0,
+  borderline west={2.5pt}{0pt}{vert},left=8pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{vert}{Exemple.}}\ }}
+\newtcolorbox{corrige}{cours,colframe=gray!70,colback=gray!5,coltitle=black,
+  colbacktitle=gray!20,title={Corrigé}}
+\newtcolorbox[auto counter]{activite}{cours,colframe=vert,colback=white,
+  colbacktitle=vert!15,coltitle=vert!70!black,title={Activité \thetcbcounter}}
+\newtcolorbox[auto counter]{application}[1][]{cours,breakable=false,colframe=orangef,colback=white,
+  colbacktitle=orangef!15,coltitle=orangef!70!black,
+  title={Exercice d'application \thetcbcounter},#1}
+
+% ---------- Raccourcis ----------
+\newcommand{\vc}[1]{\overrightarrow{#1}}
+\newcommand{\nul}{\vec{0}}
+\newcommand{\norme}[1]{\left\lVert#1\right\rVert}
+\newcommand{\pv}{\,;\,}
+\newcommand{\pvb}{\,;\allowbreak\,}
+\newcommand{\bary}[1]{\mathrm{bar}\,\{#1\}}
+\tikzset{>=Stealth,pt/.style={circle,fill,inner sep=1.2pt},vect/.style={->,very thick}}
+
+\begin{document}
+
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!8,arc=4pt,boxrule=1.2pt,halign=center]
+{\large Activités géométriques \quad--\quad Classe de 2\textsuperscript{nde} S \quad--\quad Durée : 10 h}\\[6pt]
+{\Large\bfseries\color{vert} C2 : CALCUL VECTORIEL ET BARYCENTRE}\\[6pt]
+{Lycée de Dindéfélo \quad--\quad M. BA \quad--\quad Année scolaire 2026--2027}
+\end{tcolorbox}
+
+\textbf{\textcolor{vert}{Objectifs.}} À la fin du chapitre, l'élève doit être capable de :
+\begin{enumerate}[itemsep=0pt]
+\item construire une combinaison linéaire de vecteurs ;
+\item décomposer un vecteur à l'aide de la relation de Chasles ;
+\item passer de la relation vectorielle $\vc{AC}=\lambda\vc{AB}$ à la relation entre distances $AC=\abs\lambda AB$ ;
+\item utiliser les relations vectorielles pour démontrer des propriétés géométriques (distance, alignement, milieu, parallélisme) ;
+\item restituer la définition du barycentre ;
+\item reconnaître le barycentre de 2 ou 3 points ;
+\item construire le barycentre de 2 ou 3 points ;
+\item utiliser les propriétés du barycentre de 2 ou 3 points pour résoudre des problèmes de géométrie.
+\end{enumerate}
+
+\textbf{\textcolor{vert}{Répartition proposée.}}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|l|l|c|c|}\hline
+\textbf{Période} & \textbf{Contenu} & \textbf{Objectifs} & \textbf{Durée}\\\hline
+Semaine 4 (2 h) & I. Combinaisons linéaires de vecteurs & 1 et 2 & 2 h\\\hline
+Suite (8 h) & II. Colinéarité et démonstrations & 3 et 4 & 2 h 30\\
+ & III. Barycentre de deux points & 5, 6 et 7 & 2 h 30\\
+ & IV. Barycentre de trois points & 5, 6 et 7 & 1 h 45\\
+ & V. Utiliser le barycentre & 8 & 1 h 15\\\hline
+\end{tabular}
+\end{center}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Combinaisons linéaires de vecteurs \duree{2 h}}
+\subsection{Vecteurs : l'essentiel à retrouver}
+
+\begin{activite}
+$ABCD$ est un parallélogramme de centre $O$.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate[label=below left:$A$] (A) at (0,0);\coordinate[label=below right:$B$] (B) at (4,0);
+\coordinate[label=above right:$C$] (C) at (5,2);\coordinate[label=above left:$D$] (D) at (1,2);
+\coordinate[label=above:$O$] (O) at (2.5,1);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\draw[gray] (A)--(C) (B)--(D);
+\foreach \p in {A,B,C,D,O} \node[pt] at (\p) {};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Citer un vecteur égal à $\vc{AB}$, puis un vecteur opposé à $\vc{AD}$.
+\item Recopier et compléter : \quad $\vc{AB}+\vc{BC}=\ldots$ \qquad $\vc{AB}+\vc{AD}=\ldots$ \qquad $\vc{OA}+\vc{OC}=\ldots$
+\item Exprimer $\vc{AC}$, puis $\vc{OA}$, en fonction de $\vc{AO}$.
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $\vc{AB}=\vc{DC}$. \quad Les vecteurs $\vc{DA}$ et $\vc{CB}$ sont opposés à $\vc{AD}$.
+\item $\vc{AB}+\vc{BC}=\vc{AC}$ ; \qquad $\vc{AB}+\vc{AD}=\vc{AC}$ ; \qquad $\vc{OA}+\vc{OC}=\nul$.
+\item $\vc{AC}=2\vc{AO}$ \; et \; $\vc{OA}=-\vc{AO}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{definition}
+Un vecteur non nul $\vec u=\vc{AB}$ est caractérisé par :
+\begin{itemize}
+\item sa \textbf{direction} : celle de la droite $(AB)$ ;
+\item son \textbf{sens} : de $A$ vers $B$ ;
+\item sa \textbf{norme} : la distance $AB$. On note $\norme{\vec u}=\norme{\vc{AB}}=AB$.
+\end{itemize}
+Le \textbf{vecteur nul} est $\nul=\vc{AA}$ ; l'\textbf{opposé} de $\vc{AB}$ est $-\vc{AB}=\vc{BA}$.
+\end{definition}
+
+\begin{propriete}[s]
+\begin{itemize}
+\item \textbf{Propriété fondamentale.} Pour tout point $O$ et tout vecteur $\vec u$, il existe un \textbf{unique} point $M$ tel que $\vc{OM}=\vec u$.
+\item $\vc{AB}=\nul\Leftrightarrow A=B$ ; \qquad $\norme{\vec u}=0\Leftrightarrow\vec u=\nul$.
+\item $\vc{AB}=\vc{DC}$ $\Leftrightarrow$ $ABCD$ est un parallélogramme (éventuellement aplati) $\Leftrightarrow$ $[AC]$ et $[BD]$ ont le même milieu.
+\end{itemize}
+\end{propriete}
+
+\begin{remarque}
+Deux vecteurs de même norme ne sont pas forcément égaux : dans un carré $ABCD$, $AB=AD$ mais $\vc{AB}\neq\vc{AD}$, car leurs directions sont différentes.
+\end{remarque}
+
+\par\Needspace{6cm}
+\subsection{Somme de vecteurs et relation de Chasles}
+
+\begin{propriete}[s]
+\begin{itemize}
+\item \textbf{Relation de Chasles.} Pour tous points $A$, $B$ et $C$ : \quad $\boxed{\vc{AB}+\vc{BC}=\vc{AC}}$
+\item \textbf{Règle du parallélogramme.} $\vc{AB}+\vc{AD}=\vc{AC}$ équivaut à : $ABCD$ est un parallélogramme.
+\item \textbf{Différence.} Pour tout point $O$ : \quad $\vc{AB}=\vc{OB}-\vc{OA}$.
+\end{itemize}
+\end{propriete}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}
+\coordinate[label=left:$A$] (A) at (0,0);\coordinate[label=above:$B$] (B) at (2.2,1.5);\coordinate[label=right:$C$] (C) at (4,0.3);
+\draw[vect,vert] (A)--node[above left]{$\vec u$}(B);\draw[vect,orangef] (B)--node[above right]{$\vec v$}(C);
+\draw[vect] (A)--node[below]{$\vec u+\vec v$}(C);\node at (2,-1) {\small Bout à bout (Chasles)};
+\end{scope}
+\begin{scope}[xshift=7.5cm]
+\coordinate[label=left:$A$] (A) at (0,0);\coordinate[label=above:$B$] (B) at (2.2,1.5);\coordinate[label=below:$D$] (D) at (1.8,-1.2);\coordinate[label=right:$C$] (C) at (4,0.3);
+\draw[vect,vert] (A)--node[above left]{$\vec u$}(B);\draw[vect,orangef] (A)--node[below left]{$\vec v$}(D);
+\draw[dashed] (B)--(C)--(D);\draw[vect] (A)--node[above,sloped]{$\vec u+\vec v$}(C);
+\node at (2,-2.2) {\small Même origine (parallélogramme)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{remarque}
+$\norme{\vec u+\vec v}\leq\norme{\vec u}+\norme{\vec v}$ : c'est l'inégalité triangulaire $AC\leq AB+BC$. En général, la norme d'une somme n'est \textbf{pas} la somme des normes.
+\end{remarque}
+
+\begin{methode}[ : décomposer un vecteur]
+On intercale le point utile entre l'origine et l'extrémité : \; $\vc{AB}=\vc{A\,\textcolor{orangef}{M}}+\vc{\textcolor{orangef}{M}\,B}$. \; Pour simplifier une somme, on remplace d'abord chaque $-\vc{XY}$ par $\vc{YX}$, puis on regroupe les vecteurs qui s'enchaînent.
+\end{methode}
+
+\begin{exemple}
+Simplifier $\vec u=\vc{AB}+2\vc{BC}+3\vc{CA}+\vc{CB}$.
+\[\begin{aligned}
+\vec u&=\vc{AB}+\vc{BC}+\left(\vc{BC}+\vc{CB}\right)+3\vc{CA}\\
+&=\vc{AC}+\nul+3\vc{CA}\\
+&=-\vc{CA}+3\vc{CA}\\
+&=2\vc{CA}
+\end{aligned}\]
+\end{exemple}
+
+\begin{application}
+\begin{enumerate}
+\item Simplifier $\vec v=\vc{AB}-\vc{CB}+\vc{CD}-\vc{AD}$.
+\item $A$, $B$, $C$ et $D$ sont quatre points du plan. Démontrer que $\vc{AB}+\vc{CD}=\vc{AD}+\vc{CB}$.
+\item $A$, $B$, $C$ et $M$ sont tels que $\vc{AM}=\frac13\vc{BC}$ et $\vc{BM}=\frac23\vc{BC}$. Démontrer que $\vc{AB}=-\frac13\vc{BC}$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+\vec v&=\vc{AB}+\vc{BC}+\vc{CD}+\vc{DA}\\
+&=\vc{AC}+\vc{CA}\\
+&=\nul
+\end{aligned}$
+\item On fait apparaître $D$ dans $\vc{AB}$ et $B$ dans $\vc{CD}$ :\\[4pt]
+$\begin{aligned}[t]
+\vc{AB}+\vc{CD}&=\left(\vc{AD}+\vc{DB}\right)+\left(\vc{CB}+\vc{BD}\right)\\
+&=\vc{AD}+\vc{CB}+\left(\vc{DB}+\vc{BD}\right)\\
+&=\vc{AD}+\vc{CB}
+\end{aligned}$
+\item
+$\begin{aligned}[t]
+\vc{AB}&=\vc{AM}+\vc{MB}\\
+&=\vc{AM}-\vc{BM}\\
+&=\tfrac13\vc{BC}-\tfrac23\vc{BC}\\
+&=-\tfrac13\vc{BC}
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Produit d'un vecteur par un réel}
+
+\begin{definition}
+Soit $\vec u$ un vecteur non nul et $\lambda$ un réel non nul. Le vecteur $\lambda\vec u$ a :
+\begin{itemize}
+\item la même \textbf{direction} que $\vec u$ ;
+\item le même \textbf{sens} que $\vec u$ si $\lambda>0$, le sens contraire si $\lambda<0$ ;
+\item pour \textbf{norme} $\norme{\lambda\vec u}=\abs\lambda\,\norme{\vec u}$.
+\end{itemize}
+On pose de plus $0\,\vec u=\nul$ et $\lambda\,\nul=\nul$.
+\end{definition}
+
+\begin{exemple}
+$\norme{-4\vec u}=\abs{-4}\,\norme{\vec u}=4\norme{\vec u}$ : le vecteur $-4\vec u$ est quatre fois plus long que $\vec u$ et de sens contraire.
+\end{exemple}
+
+\begin{propriete}[ : règles de calcul]
+Pour tous vecteurs $\vec u$, $\vec v$ et tous réels $\lambda$, $\mu$ :
+\[\lambda(\vec u+\vec v)=\lambda\vec u+\lambda\vec v\qquad(\lambda+\mu)\vec u=\lambda\vec u+\mu\vec u\qquad\lambda(\mu\vec u)=(\lambda\mu)\vec u\]
+\[\lambda\vec u=\nul\;\Leftrightarrow\;\lambda=0\text{ ou }\vec u=\nul\]
+\end{propriete}
+
+\par\Needspace{6cm}
+\subsection{Construire une combinaison linéaire}
+
+\begin{definition}
+Soit $\vec u$ et $\vec v$ deux vecteurs, $a$ et $b$ deux réels. Le vecteur $a\vec u+b\vec v$ est une \textbf{combinaison linéaire} de $\vec u$ et $\vec v$, de coefficients respectifs $a$ et $b$.
+\end{definition}
+
+\begin{methode}[ : construire $\vec w=a\vec u+b\vec v$]
+\begin{enumerate}
+\item Choisir un point $A$ et construire $E$ tel que $\vc{AE}=a\vec u$.
+\item À partir de $E$, construire $F$ tel que $\vc{EF}=b\vec v$.
+\item D'après la relation de Chasles, $\vec w=\vc{AF}$.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}
+Construction de $\vec w=2\vec u-\frac12\vec v$.
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw[gray!35,very thin] (-4,-1) grid (6,4);
+\draw[vect,vert] (-4,2)--node[above]{$\vec u$}(-2,3);\draw[vect,orangef] (-3,1)--node[above right]{$\vec v$}(-1,-1);
+\coordinate[label=below left:$A$] (A) at (0,0);\coordinate[label=below right:$E$] (E) at (4,2);\coordinate[label=above:$F$] (F) at (3,3);
+\draw[vect,vert] (A)--node[below right]{$2\vec u$}(E);\draw[vect,orangef] (E)--node[above right]{$-\frac12\vec v$}(F);
+\draw[vect] (A)--node[above left]{$\vec w$}(F);
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+\begin{application}
+$ABC$ est un triangle. Construire les points $M$ et $N$ tels que \; $\vc{AM}=2\vc{AB}-\vc{AC}$ \; et \; $\vc{BN}=\vc{AC}+\frac12\vc{BA}$.
+\end{application}
+\begin{corrige}
+\textbf{Point $M$.} On place $E$ tel que $\vc{AE}=2\vc{AB}$, puis $M$ tel que $\vc{EM}=-\vc{AC}=\vc{CA}$.\\
+\textbf{Point $N$.} On place $D$ tel que $\vc{BD}=\vc{AC}$, puis $N$ tel que $\vc{DN}=\frac12\vc{BA}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[gray!35,very thin] (-1,-3) grid (7,3);
+\coordinate[label=left:$A$] (A) at (0,0);\coordinate[label=below:$B$] (B) at (3,0);\coordinate[label=above:$C$] (C) at (1,2);
+\coordinate[label=right:$E$] (E) at (6,0);\coordinate[label=below:$M$] (M) at (5,-2);\coordinate[label=right:$D$] (D) at (4,2);\coordinate[label=above:$N$] (N) at (2.5,2);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[vect,vert] (B)--(E);\draw[vect,vert] (E)--(M);\draw[vect] (A)--(M);
+\draw[vect,orangef] (B)--(D);\draw[vect,orangef] (D)--(N);\draw[vect,dashed] (B)--(N);
+\foreach \p in {A,B,C,D,E,M,N} \node[pt] at (\p) {};
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Colinéarité et démonstrations \duree{2 h 30}}
+\subsection{Vecteurs colinéaires}
+
+\begin{definition}
+Deux vecteurs sont \textbf{colinéaires} lorsque l'un est le produit de l'autre par un réel : il existe un réel $k$ tel que $\vec u=k\vec v$ \textbf{ou} $\vec v=k\vec u$.
+\end{definition}
+
+\begin{remarque}
+Le vecteur nul est colinéaire à tous les vecteurs, car $\nul=0\,\vec u$. Deux vecteurs non nuls sont colinéaires si, et seulement si, ils ont la même direction.
+\end{remarque}
+
+\begin{propriete}[s]
+\begin{itemize}
+\item $A$, $B$ et $C$ sont \textbf{alignés} $\Leftrightarrow$ $\vc{AB}$ et $\vc{AC}$ sont colinéaires.
+\item Si $A\neq B$ et $C\neq D$ : $(AB)$ et $(CD)$ sont \textbf{parallèles} $\Leftrightarrow$ $\vc{AB}$ et $\vc{CD}$ sont colinéaires.
+\end{itemize}
+\end{propriete}
+
+\par\Needspace{6cm}
+\subsection{D'une relation vectorielle à une relation entre distances}
+
+\begin{activite}
+Sur la droite graduée ci-dessous, l'unité est le centimètre.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[thick] (-3,0)--(7.5,0);\foreach \x in {-2,-1,...,7} \draw (\x,0.1)--(\x,-0.1);
+\foreach \n/\x in {D/-2,A/0,C/3,B/4,E/6} {\node[pt] at (\x,0) {};\node[above=3pt] at (\x,0) {$\n$};}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}
+\item Écrire $\vc{AC}$, $\vc{AD}$ et $\vc{AE}$ sous la forme $\lambda\vc{AB}$.
+\item Comparer chaque fois la distance ($AC$, $AD$, $AE$) à $\abs\lambda\times AB$.
+\item Un point $P$ du plan vérifie $AP=2$ cm. Peut-on affirmer que $\vc{AP}=\frac12\vc{AB}$ ?
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $\vc{AC}=\frac34\vc{AB}$ ; \quad $\vc{AD}=-\frac12\vc{AB}$ ; \quad $\vc{AE}=\frac32\vc{AB}$.
+\item $AC=3=\frac34\times4$ ; \quad $AD=2=\frac12\times4$ ; \quad $AE=6=\frac32\times4$. Chaque fois, la distance est $\abs\lambda\times AB$.
+\item Non. $P$ peut être n'importe quel point du cercle de centre $A$ et de rayon $2$ cm ; par exemple $P=D$, et $\vc{AD}=-\frac12\vc{AB}$.
+\end{enumerate}
+\end{corrige}
+
+\begin{propriete}
+Si $\vc{AC}=\lambda\vc{AB}$, alors les points $A$, $B$ et $C$ sont alignés et $\boxed{AC=\abs\lambda\,AB}$.
+\end{propriete}
+\textbf{Preuve.} $\vc{AC}$ et $\vc{AB}$ sont colinéaires, donc $A$, $B$ et $C$ sont alignés. De plus :
+\[\begin{aligned}
+AC&=\norme{\vc{AC}}\\
+&=\norme{\lambda\vc{AB}}\\
+&=\abs\lambda\,\norme{\vc{AB}}\\
+&=\abs\lambda\,AB
+\end{aligned}\]
+
+\textbf{Position de $C$ sur la droite $(AB)$, suivant $\lambda$} ($A\neq B$) :
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[very thick,blue!60!black] (-3,0)--(0,0);\draw[very thick,orangef] (0,0)--(3,0);\draw[very thick,vert] (3,0)--(6.5,0);
+\foreach \n/\x/\l in {A/0/{\lambda=0},B/3/{\lambda=1}} {\node[pt] at (\x,0) {};\node[above=3pt] at (\x,0) {$\n$};\node[below=3pt] at (\x,0) {\small$\l$};}
+\node[blue!60!black,below=3pt] at (-1.7,0) {\small$\lambda<0$};\node[orangef,below=3pt] at (1.5,0) {\small$0<\lambda<1$};\node[vert,below=3pt] at (4.9,0) {\small$\lambda>1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{remarque}
+\textbf{La réciproque est fausse} : $AC=\abs\lambda AB$ ne donne ni l'alignement ni le sens. Pour passer des distances aux vecteurs, il faut savoir que $A$, $B$ et $C$ sont alignés \textbf{et} connaître leur ordre sur la droite.
+\end{remarque}
+
+\begin{application}
+On donne $AB=6$ cm.
+\begin{enumerate}
+\item $C$ est le point tel que $\vc{AC}=-\frac23\vc{AB}$. Calculer $AC$, puis exprimer $\vc{BC}$ en fonction de $\vc{AB}$ et en déduire $BC$.
+\item $E$ est un point de la droite $(AB)$ tel que $B\in[AE]$ et $BE=3$ cm. Exprimer $\vc{AE}$, puis $\vc{EB}$, en fonction de $\vc{AB}$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $AC=\abs{-\frac23}\times6=4$ cm.
+\[\begin{aligned}
+\vc{BC}&=\vc{BA}+\vc{AC}\\
+&=-\vc{AB}-\tfrac23\vc{AB}\\
+&=-\tfrac53\vc{AB}
+\end{aligned}\qquad\text{donc}\qquad\begin{aligned}
+BC&=\tfrac53\times6\\
+&=10\text{ cm}
+\end{aligned}\]
+\item $AE=6+3=9$ cm et $\vc{AE}$ est de même sens que $\vc{AB}$, donc $\vc{AE}=\frac96\vc{AB}=\frac32\vc{AB}$.\\
+$EB=3$ cm et $\vc{EB}$ est de sens contraire à $\vc{AB}$, donc $\vc{EB}=-\frac36\vc{AB}=-\frac12\vc{AB}$.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Milieu d'un segment et centre de gravité}
+
+\begin{propriete}[ : milieu]
+$I$ est le milieu de $[AB]$ équivaut à chacune des relations suivantes :
+\[\vc{AI}=\vc{IB}\qquad\qquad\vc{IA}+\vc{IB}=\nul\qquad\qquad\vc{AI}=\tfrac12\vc{AB}\]
+et aussi à : pour tout point $M$ du plan, $\boxed{\vc{MA}+\vc{MB}=2\vc{MI}}$.
+\end{propriete}
+\textbf{Preuve de la dernière relation.}
+\[\begin{aligned}
+\vc{MA}+\vc{MB}&=\left(\vc{MI}+\vc{IA}\right)+\left(\vc{MI}+\vc{IB}\right)\\
+&=2\vc{MI}+\left(\vc{IA}+\vc{IB}\right)\\
+&=2\vc{MI}\quad\text{si }I\text{ est le milieu de }[AB].
+\end{aligned}\]
+Réciproquement, si la relation est vraie pour tout $M$, on choisit $M=I$ : $\vc{IA}+\vc{IB}=2\vc{II}=\nul$, donc $I$ est le milieu de $[AB]$.
+
+\begin{propriete}[ : triangle]
+Soit $ABC$ un triangle.
+\begin{itemize}
+\item \textbf{Droite des milieux.} Si $I$ est le milieu de $[AB]$ et $J$ celui de $[AC]$, alors $\vc{IJ}=\frac12\vc{BC}$.
+\item \textbf{Centre de gravité.} Si $A'$ est le milieu de $[BC]$, le centre de gravité $G$ de $ABC$ vérifie
+\[\vc{AG}=\tfrac23\vc{AA'}\qquad\text{et}\qquad\vc{GA}+\vc{GB}+\vc{GC}=\nul.\]
+\end{itemize}
+\end{propriete}
+
+\par\Needspace{7cm}
+\subsection{Démontrer avec les vecteurs}
+
+\begin{methode}[ : quelle relation chercher ?]
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|l|}\hline
+\textbf{Pour démontrer que\ldots} & \textbf{on établit que\ldots}\\\hline
+$A$, $B$ et $C$ sont alignés & $\vc{AC}=k\vc{AB}$\\\hline
+$(AB)$ et $(CD)$ sont parallèles & $\vc{CD}=k\vc{AB}$\\\hline
+$I$ est le milieu de $[AB]$ & $\vc{IA}+\vc{IB}=\nul$ \; ou \; $\vc{AI}=\frac12\vc{AB}$\\\hline
+$ABCD$ est un parallélogramme & $\vc{AB}=\vc{DC}$\\\hline
+$CD=\abs k\,AB$ (distances) & $\vc{CD}=k\vc{AB}$\\\hline
+$M$ et $N$ sont confondus & $\vc{MN}=\nul$ \; ou \; $\vc{AM}=\vc{AN}$\\\hline
+\end{tabular}
+\end{center}
+\textbf{Démarche.} On choisit une origine et deux vecteurs de base (souvent $\vc{AB}$ et $\vc{AC}$), on décompose les vecteurs utiles avec la relation de Chasles, puis on compare.
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle tel que $BC=6$ cm.
+\begin{enumerate}
+\item Construire $M$ et $N$ tels que $\vc{AM}=-\frac23\vc{AB}$ et $\vc{AN}=-\frac23\vc{AC}$.
+\item Démontrer que $(MN)$ et $(BC)$ sont parallèles, puis calculer $MN$.
+\item $S$ et $T$ sont les milieux respectifs de $[BC]$ et $[MN]$. Démontrer que $A$, $S$ et $T$ sont alignés.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item Les coefficients sont négatifs : $M$ et $N$ sont de l'autre côté de $A$ par rapport à $B$ et $C$.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate[label=below right:$A$] (A) at (0,0);\coordinate[label=right:$B$] (B) at (3,0);\coordinate[label=above:$C$] (C) at (1,2.5);
+\coordinate[label=left:$M$] (M) at ($(A)!-0.6667!(B)$);\coordinate[label=below:$N$] (N) at ($(A)!-0.6667!(C)$);
+\coordinate[label=above right:$S$] (S) at ($(B)!0.5!(C)$);\coordinate[label=below left:$T$] (T) at ($(M)!0.5!(N)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[thick,vert] (M)--(N);\draw (A)--(M) (A)--(N);\draw[dashed,orangef] (S)--(T);
+\foreach \p in {A,B,C,M,N,S,T} \node[pt] at (\p) {};
+\end{tikzpicture}
+\end{center}
+\item
+$\begin{aligned}[t]
+\vc{MN}&=\vc{MA}+\vc{AN}\\
+&=\tfrac23\vc{AB}-\tfrac23\vc{AC}\\
+&=\tfrac23\left(\vc{AB}+\vc{CA}\right)\\
+&=\tfrac23\vc{CB}=-\tfrac23\vc{BC}
+\end{aligned}$\\[4pt]
+$\vc{MN}$ et $\vc{BC}$ sont colinéaires, donc $(MN)\parallel(BC)$. De plus, $MN=\frac23\times6=4$ cm.
+\item $S$ est le milieu de $[BC]$, donc $\vc{AB}+\vc{AC}=2\vc{AS}$. $T$ est le milieu de $[MN]$, donc :\\[4pt]
+$\begin{aligned}[t]
+2\vc{AT}&=\vc{AM}+\vc{AN}\\
+&=-\tfrac23\left(\vc{AB}+\vc{AC}\right)\\
+&=-\tfrac23\times2\vc{AS}
+\end{aligned}$\\[4pt]
+D'où $\vc{AT}=-\frac23\vc{AS}$ : les points $A$, $S$ et $T$ sont alignés.
+\end{enumerate}
+\end{corrige}
+
+\begin{application}
+\begin{enumerate}
+\item $ABCD$ est un quadrilatère, $I$ le milieu de $[AB]$ et $J$ celui de $[CD]$. Démontrer que $\vc{AC}+\vc{BD}=2\vc{IJ}$.
+\item On suppose maintenant que $ABCD$ est un parallélogramme. $E$ et $F$ sont les points tels que $\vc{AE}=\frac32\vc{AB}$ et $\vc{AF}=3\vc{AD}$. Démontrer que $C$, $E$ et $F$ sont alignés et que $CF=2\,CE$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item On intercale $I$ et $J$ :\\[4pt]
+$\begin{aligned}[t]
+\vc{AC}+\vc{BD}&=\left(\vc{AI}+\vc{IJ}+\vc{JC}\right)+\left(\vc{BI}+\vc{IJ}+\vc{JD}\right)\\
+&=2\vc{IJ}+\left(\vc{AI}+\vc{BI}\right)+\left(\vc{JC}+\vc{JD}\right)\\
+&=2\vc{IJ}
+\end{aligned}$\\[4pt]
+car $I$ et $J$ sont les milieux de $[AB]$ et $[CD]$.
+\item $ABCD$ est un parallélogramme, donc $\vc{AC}=\vc{AB}+\vc{AD}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\coordinate[label=below left:$A$] (A) at (0,0);\coordinate[label=below:$B$] (B) at (3,0);\coordinate[label=left:$D$] (D) at (0.5,1.3);\coordinate[label=right:$C$] (C) at (3.5,1.3);
+\coordinate[label=below right:$E$] (E) at (4.5,0);\coordinate[label=above:$F$] (F) at (1.5,3.9);
+\draw[thick] (A)--(B)--(C)--(D)--cycle;\draw (B)--(E) (D)--(F);\draw[dashed,orangef,thick] (E)--(F);
+\foreach \p in {A,B,C,D,E,F} \node[pt] at (\p) {};
+\end{tikzpicture}
+\end{center}
+$\begin{aligned}[t]
+\vc{CE}&=\vc{AE}-\vc{AC}\\
+&=\tfrac32\vc{AB}-\vc{AB}-\vc{AD}\\
+&=\tfrac12\vc{AB}-\vc{AD}
+\end{aligned}\qquad\qquad\begin{aligned}[t]
+\vc{CF}&=\vc{AF}-\vc{AC}\\
+&=3\vc{AD}-\vc{AB}-\vc{AD}\\
+&=-\vc{AB}+2\vc{AD}
+\end{aligned}$\\[4pt]
+Donc $\vc{CF}=-2\left(\frac12\vc{AB}-\vc{AD}\right)=-2\vc{CE}$ : $C$, $E$ et $F$ sont alignés et $CF=\abs{-2}\,CE=2\,CE$.
+\end{enumerate}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Barycentre de deux points \duree{2 h 30}}
+\subsection{Définition}
+
+\begin{activite}
+Une barre légère $[AB]$ de $60$ cm porte une masse de $2$ kg en $A$ et une masse de $1$ kg en $B$. On cherche le point d'appui $G$ qui la met en équilibre.
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[very thick] (0,0)--(6,0);
+\draw[fill=vert!20] (-0.45,0) rectangle (0.45,0.9);\node at (0,0.45) {\small 2 kg};
+\draw[fill=orangef!20] (5.65,0) rectangle (6.35,0.6);\node at (6,0.3) {\small 1 kg};
+\draw[fill=gray!30] (2,0)--(1.75,-0.45)--(2.25,-0.45)--cycle;
+\node[below] at (0,0) {$A$};\node[below] at (6,0) {$B$};\node[above] at (2,0) {$G$};
+\end{tikzpicture}
+\end{center}
+La loi d'équilibre de la physique donne : \; $2\times GA=1\times GB$, avec $G$ entre $A$ et $B$.
+\begin{enumerate}
+\item Calculer $GA$ et $GB$.
+\item Traduire l'équilibre par une relation entre les vecteurs $\vc{GA}$ et $\vc{GB}$.
+\item Exprimer $\vc{AG}$ en fonction de $\vc{AB}$.
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $GB=2GA$ et $GA+GB=60$, donc $3GA=60$ : $GA=20$ cm et $GB=40$ cm.
+\item $\vc{GA}$ et $\vc{GB}$ sont de sens contraires et $GB=2GA$, donc $\vc{GB}=-2\vc{GA}$, soit $2\vc{GA}+1\vc{GB}=\nul$.
+\item $\vc{AG}=\frac{20}{60}\vc{AB}=\frac13\vc{AB}$.
+\end{enumerate}
+Le point $G$ est appelé le \textbf{barycentre} de $A$ et $B$ affectés des coefficients $2$ et $1$ ; il est plus près du point le plus « lourd ».
+\end{corrige}
+
+\begin{definition}[ : point pondéré]
+Un \textbf{point pondéré} est un couple $(A\pv a)$ formé d'un point $A$ et d'un réel $a$, appelé \textbf{coefficient} (ou masse) de $A$. En mathématiques, un coefficient peut être négatif.
+\end{definition}
+
+\begin{definition}[ (théorème) : barycentre de deux points]
+Soit $(A\pv a)$ et $(B\pv b)$ deux points pondérés tels que $\boldsymbol{a+b\neq0}$. Il existe un \textbf{unique} point $G$ tel que
+\[\boxed{a\,\vc{GA}+b\,\vc{GB}=\nul}\]
+$G$ est le \textbf{barycentre} des points pondérés $(A\pv a)$ et $(B\pv b)$. On note : \; $G=\bary{(A\pv a)\pvb(B\pv b)}$ \; ou \; $G=\mathrm{bar}\,\begin{array}{|c|c|}\hline A&B\\\hline a&b\\\hline\end{array}$
+\end{definition}
+
+\textbf{Preuve.}
+\[\begin{aligned}
+a\vc{GA}+b\vc{GB}=\nul&\Leftrightarrow a\vc{GA}+b\left(\vc{GA}+\vc{AB}\right)=\nul\\
+&\Leftrightarrow(a+b)\vc{GA}+b\vc{AB}=\nul\\
+&\Leftrightarrow(a+b)\vc{AG}=b\vc{AB}\\
+&\Leftrightarrow\vc{AG}=\frac b{a+b}\vc{AB}\qquad(\text{car }a+b\neq0)
+\end{aligned}\]
+Le vecteur $\frac b{a+b}\vc{AB}$ est connu : d'après la propriété fondamentale, il existe un unique point $G$ qui convient.
+
+\begin{remarque}
+Si $a+b=0$, la preuve ne marche plus : on obtient $b\vc{AB}=\nul$. Quand $A\neq B$ et $b\neq0$, c'est impossible : \textbf{il n'y a pas de barycentre}. Il faut donc toujours vérifier d'abord que la somme des coefficients n'est pas nulle.
+\end{remarque}
+
+\par\Needspace{6cm}
+\subsection{Position et construction}
+
+\begin{propriete}[s]
+Soit $G=\bary{(A\pv a)\pvb(B\pv b)}$, avec $a+b\neq0$.
+\begin{itemize}
+\item \textbf{Construction} : \; $\boxed{\vc{AG}=\dfrac b{a+b}\vc{AB}}$ \quad et \quad $\vc{BG}=\dfrac a{a+b}\vc{BA}$.
+\item \textbf{Alignement} : $G$ appartient à la droite $(AB)$ (si $A\neq B$).
+\item \textbf{Position} : si $a$ et $b$ sont de même signe, $G\in[AB]$ ; s'ils sont de signes contraires, $G$ est à l'extérieur de $[AB]$. Dans les deux cas, $G$ est plus près du point dont le coefficient a la plus grande valeur absolue.
+\item \textbf{Homogénéité} : on ne change pas le barycentre en multipliant tous les \textbf{coefficients} par un même réel non nul $k$ : $G=\bary{(A\pv ka)\pvb(B\pv kb)}$.
+\item \textbf{Isobarycentre} : si $a=b$, $G$ est le milieu de $[AB]$.
+\end{itemize}
+\end{propriete}
+
+\begin{remarque}
+Attention au croisement : dans $\vc{AG}=\frac b{a+b}\vc{AB}$, c'est le coefficient de $\boldsymbol B$ qui est au numérateur.
+\end{remarque}
+
+\begin{methode}[ : construire $G=\bary{(A\pv a)\pvb(B\pv b)}$]
+\begin{enumerate}
+\item Vérifier que $a+b\neq0$ ; simplifier les coefficients par homogénéité si c'est possible.
+\item Écrire $\vc{AG}=\frac b{a+b}\vc{AB}$.
+\item Placer $G$ : avec la règle si la longueur $AB$ s'y prête, sinon en partageant $[AB]$ en parts égales (théorème de Thalès).
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\coordinate[label=above left:$A$] (A) at (0,0);\coordinate[label=above right:$B$] (B) at (7,0);
+\draw[thick] (A)--(B);\draw (A)--(6,-2.4);
+\foreach \k in {1,...,5} \coordinate (P\k) at (\k*1.05,-\k*0.42);
+\foreach \k in {1,...,5} {\node[pt] at (P\k) {};\draw[dashed,gray] (P\k)--(\k*1.4,0);}
+\draw[thick,dashed,orangef] (P5)--(B);\draw[thick,vert] (P3)--(4.2,0);
+\node[pt,vert] at (4.2,0) {};\node[above,vert] at (4.2,0) {$G$};
+\node[below,font=\scriptsize,align=center] at (1.3,-1.2) {5 longueurs égales\\au compas};
+\end{tikzpicture}\\
+{\small Exemple : $G=\bary{(A\pv2)\pvb(B\pv3)}$, avec $\vc{AG}=\frac35\vc{AB}$.}
+\end{center}
+\end{methode}
+
+\begin{application}
+$[AB]$ est un segment de longueur $6$ cm. Construire les points :
+\begin{enumerate}
+\item $G=\bary{(A\pv2)\pvb(B\pv1)}$ ;
+\item $H=\bary{(A\pv-1)\pvb(B\pv3)}$ ;
+\item $K=\bary{(A\pv\frac12)\pvb(B\pv\frac14)}$ ;
+\item $L=\bary{(A\pv-3)\pvb(B\pv-3)}$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $2+1=3\neq0$ et $\vc{AG}=\frac13\vc{AB}$ : $G\in[AB]$ et $AG=2$ cm.
+\item $-1+3=2\neq0$ et $\vc{AH}=\frac32\vc{AB}$ : $H$ est à l'extérieur de $[AB]$, du côté de $B$, et $AH=9$ cm.
+\item On multiplie les coefficients par $4$ : $K=\bary{(A\pv2)\pvb(B\pv1)}$, donc $K=G$.
+\item Les coefficients sont égaux : $L$ est le milieu de $[AB]$, $AL=3$ cm.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (-0.5,0)--(10,0);\foreach \x in {0,...,9} \draw (\x,0.08)--(\x,-0.08);
+\foreach \n/\x in {A/0,{G=K}/2,L/3,B/6,H/9} {\node[pt] at (\x,0) {};\node[above=3pt] at (\x,0) {$\n$};}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Reconnaître un barycentre}
+
+\begin{methode}[ : trouver les coefficients]
+On transforme la relation donnée pour obtenir $a\vc{GA}+b\vc{GB}=\nul$, puis on vérifie que $a+b\neq0$.\\
+\textbf{Raccourci} : si $\vc{AG}=\frac pq\vc{AB}$, alors $G=\bary{(A\pv q-p)\pvb(B\pv p)}$.
+\end{methode}
+
+\begin{exemple}
+Si $\vc{AG}=\frac34\vc{AB}$, alors :
+\[\begin{aligned}
+4\vc{AG}=3\vc{AB}&\Leftrightarrow4\vc{AG}=3\left(\vc{AG}+\vc{GB}\right)\\
+&\Leftrightarrow\vc{AG}-3\vc{GB}=\nul\\
+&\Leftrightarrow\vc{GA}+3\vc{GB}=\nul
+\end{aligned}\]
+Comme $1+3\neq0$, $G=\bary{(A\pv1)\pvb(B\pv3)}$. Le raccourci donne bien $q-p=1$ et $p=3$.
+\end{exemple}
+
+\begin{application}
+Dans chaque cas, écrire $G$ comme barycentre de $A$ et $B$.
+\begin{enumerate}
+\item $2\vc{AG}=5\vc{BG}$
+\item $\vc{GA}=4\vc{AB}$
+\item $[AB]$ est partagé en quatre parts égales et $G$ est placé ainsi :
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[thick] (0,0)--(4,0);\foreach \x in {0,...,4} \draw (\x,0.1)--(\x,-0.1);
+\foreach \n/\x in {A/0,G/1,B/4} {\node[pt] at (\x,0) {};\node[above=3pt] at (\x,0) {$\n$};}
+\end{tikzpicture}
+\end{center}
+\item Avec la figure de la question 3, écrire $B$ comme barycentre de $A$ et $G$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $2\vc{AG}-5\vc{BG}=\nul\Leftrightarrow-2\vc{GA}+5\vc{GB}=\nul$. \; $-2+5=3\neq0$ : $G=\bary{(A\pv-2)\pvb(B\pv5)}$.
+\item
+$\begin{aligned}[t]
+\vc{GA}=4\vc{AB}&\Leftrightarrow\vc{GA}=4\left(\vc{AG}+\vc{GB}\right)\\
+&\Leftrightarrow\vc{GA}=-4\vc{GA}+4\vc{GB}\\
+&\Leftrightarrow5\vc{GA}-4\vc{GB}=\nul
+\end{aligned}$\\[4pt]
+$5-4=1\neq0$ : $G=\bary{(A\pv5)\pvb(B\pv-4)}$.
+\item $\vc{AG}=\frac14\vc{AB}$, donc $G=\bary{(A\pv3)\pvb(B\pv1)}$.
+\item $\vc{AB}=4\vc{AG}=\frac41\vc{AG}$. Le raccourci, avec $p=4$ et $q=1$, donne $B=\bary{(A\pv-3)\pvb(G\pv4)}$.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Réduire une somme $a\protect\vc{MA}+b\protect\vc{MB}$}
+
+\begin{propriete}[ : réduction]
+\begin{itemize}
+\item Si $a+b\neq0$ et $G=\bary{(A\pv a)\pvb(B\pv b)}$, alors pour tout point $M$ : \; $\boxed{a\,\vc{MA}+b\,\vc{MB}=(a+b)\,\vc{MG}}$
+\item Si $a+b=0$, le vecteur $a\vc{MA}+b\vc{MB}$ ne dépend pas de $M$ : il est égal à $b\vc{AB}$.
+\end{itemize}
+\end{propriete}
+\textbf{Preuve.}
+\[\begin{aligned}
+a\vc{MA}+b\vc{MB}&=a\left(\vc{MG}+\vc{GA}\right)+b\left(\vc{MG}+\vc{GB}\right)\\
+&=(a+b)\vc{MG}+\left(a\vc{GA}+b\vc{GB}\right)\\
+&=(a+b)\vc{MG}
+\end{aligned}\qquad\qquad\begin{aligned}
+&\text{Si }a=-b\text{ :}\\
+&-b\vc{MA}+b\vc{MB}=b\left(\vc{AM}+\vc{MB}\right)=b\vc{AB}
+\end{aligned}\]
+
+\begin{exemple}
+Avec $G=\bary{(A\pv2)\pvb(B\pv3)}$ : $2\vc{MA}+3\vc{MB}=5\vc{MG}$. \quad Par contre, $3\vc{MA}-3\vc{MB}=-3\vc{AB}=3\vc{BA}$.
+\end{exemple}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Barycentre de trois points \duree{1 h 45}}
+\subsection{Définition et propriétés}
+
+\begin{definition}[ (théorème) : barycentre de trois points]
+Soit $(A\pv a)$, $(B\pv b)$ et $(C\pv c)$ trois points pondérés tels que $\boldsymbol{a+b+c\neq0}$. Il existe un \textbf{unique} point $G$ tel que
+\[\boxed{a\,\vc{GA}+b\,\vc{GB}+c\,\vc{GC}=\nul}\]
+$G$ est le \textbf{barycentre} de ces points pondérés : \; $G=\bary{(A\pv a)\pvb(B\pv b)\pvb(C\pv c)}$.
+\end{definition}
+\textbf{Preuve.}
+\[\begin{aligned}
+a\vc{GA}+b\vc{GB}+c\vc{GC}=\nul&\Leftrightarrow a\vc{GA}+b\left(\vc{GA}+\vc{AB}\right)+c\left(\vc{GA}+\vc{AC}\right)=\nul\\
+&\Leftrightarrow(a+b+c)\vc{AG}=b\vc{AB}+c\vc{AC}\\
+&\Leftrightarrow\vc{AG}=\frac b{a+b+c}\vc{AB}+\frac c{a+b+c}\vc{AC}
+\end{aligned}\]
+Ce dernier vecteur est connu, donc $G$ existe et est unique.
+
+\begin{propriete}[s]
+Soit $G=\bary{(A\pv a)\pvb(B\pv b)\pvb(C\pv c)}$.
+\begin{itemize}
+\item \textbf{Construction} : \; $\vc{AG}=\dfrac b{a+b+c}\vc{AB}+\dfrac c{a+b+c}\vc{AC}$.
+\item \textbf{Homogénéité} : on ne change pas $G$ en multipliant tous les coefficients par un même réel non nul.
+\item \textbf{Réduction} : pour tout point $M$, \; $a\vc{MA}+b\vc{MB}+c\vc{MC}=(a+b+c)\vc{MG}$.
+\item \textbf{Isobarycentre} : si $a=b=c$ et si $ABC$ est un triangle, $G$ est son \textbf{centre de gravité}.
+\end{itemize}
+\end{propriete}
+
+\begin{propriete}[ : barycentre partiel (associativité)]
+Soit $G=\bary{(A\pv a)\pvb(B\pv b)\pvb(C\pv c)}$. Si $\boldsymbol{a+b\neq0}$ et $H=\bary{(A\pv a)\pvb(B\pv b)}$, alors
+\[\boxed{G=\bary{(H\pv a+b)\pvb(C\pv c)}}\]
+On remplace deux points par leur barycentre, affecté de la \textbf{somme} de leurs coefficients.
+\end{propriete}
+\textbf{Preuve.} D'après la réduction, avec $M=G$ : $a\vc{GA}+b\vc{GB}=(a+b)\vc{GH}$. La relation $a\vc{GA}+b\vc{GB}+c\vc{GC}=\nul$ s'écrit donc $(a+b)\vc{GH}+c\vc{GC}=\nul$, avec $(a+b)+c\neq0$.
+
+\par\Needspace{6cm}
+\subsection{Construire le barycentre de trois points}
+
+\begin{methode}[ : deux constructions possibles]
+\begin{itemize}
+\item \textbf{Avec la formule} : on construit la combinaison linéaire $\vc{AG}=\frac b{a+b+c}\vc{AB}+\frac c{a+b+c}\vc{AC}$.
+\item \textbf{Avec un barycentre partiel} (souvent plus rapide) : on construit d'abord le barycentre $H$ de deux des points, puis $G$ sur la droite qui joint $H$ au troisième point.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}
+Construire $G=\bary{(A\pv2)\pvb(B\pv1)\pvb(C\pv1)}$.
+
+\begin{minipage}{0.56\linewidth}
+\textbf{Formule :} $\vc{AG}=\frac14\left(\vc{AB}+\vc{AC}\right)$.
+
+\textbf{Barycentre partiel :} soit $I=\bary{(B\pv1)\pvb(C\pv1)}$ ; $I$ est le milieu de $[BC]$. Alors $G=\bary{(A\pv2)\pvb(I\pv2)}$ : $G$ est le milieu de $[AI]$.
+
+\textbf{Contrôle :} $\vc{AB}+\vc{AC}=2\vc{AI}$, donc la formule donne aussi $\vc{AG}=\frac12\vc{AI}$.
+\end{minipage}\hfill
+\begin{minipage}{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.85]
+\coordinate[label=above:$A$] (A) at (1.4,3);\coordinate[label=below left:$B$] (B) at (0,0);\coordinate[label=below right:$C$] (C) at (5,0);
+\coordinate[label=below:$I$] (I) at (2.5,0);\coordinate[label=right:$G$] (G) at ($(A)!0.5!(I)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[orangef,thick] (A)--(I);
+\foreach \p in {A,B,C,I,G} \node[pt] at (\p) {};
+\end{tikzpicture}
+\end{minipage}
+\end{exemple}
+
+\begin{application}
+$ABC$ est un triangle.
+\begin{enumerate}
+\item Construire $G=\bary{(A\pv1)\pvb(B\pv2)\pvb(C\pv3)}$ à l'aide d'un barycentre partiel.
+\item Soit $K=\bary{(A\pv1)\pvb(B\pv1)\pvb(C\pv-1)}$. Exprimer $\vc{AK}$ et en déduire la nature du quadrilatère $AKBC$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $1+2+3=6\neq0$. Soit $H=\bary{(B\pv2)\pvb(C\pv3)}$ : $\vc{BH}=\frac35\vc{BC}$. Alors $G=\bary{(A\pv1)\pvb(H\pv5)}$ : $\vc{AG}=\frac56\vc{AH}$ (figure de gauche).
+\item $1+1-1=1\neq0$ et $\vc{AK}=\vc{AB}-\vc{AC}=\vc{CB}$. Donc $AKBC$ est un parallélogramme (figure de droite).
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}
+\coordinate[label=above:$A$] (A) at (1,3);\coordinate[label=below left:$B$] (B) at (0,0);\coordinate[label=below right:$C$] (C) at (5,0);
+\coordinate[label=below:$H$] (H) at (3,0);\coordinate[label=right:$G$] (G) at ($(A)!0.8333!(H)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[orangef,thick] (A)--(H);
+\foreach \p in {A,B,C,H,G} \node[pt] at (\p) {};
+\end{scope}
+\begin{scope}[xshift=8.5cm]
+\coordinate[label=above:$A$] (A) at (1,2.4);\coordinate[label=below left:$B$] (B) at (0,0);\coordinate[label=below right:$C$] (C) at (4,0);
+\coordinate[label=above left:$K$] (K) at ($(A)+(B)-(C)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[orangef,thick,dashed] (A)--(K)--(B);
+\foreach \p in {A,B,C,K} \node[pt] at (\p) {};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Reconnaître le barycentre de trois points}
+
+\begin{methode}[ : à partir de $\vc{AG}=\beta\vc{AB}+\gamma\vc{AC}$]
+$G$ est le barycentre de $(A\pv1-\beta-\gamma)$, $(B\pv\beta)$ et $(C\pv\gamma)$. Si on veut des entiers, on multiplie ensuite tous les coefficients par un même réel.\\
+\textbf{Justification} : $\vc{AG}=\beta\left(\vc{AG}+\vc{GB}\right)+\gamma\left(\vc{AG}+\vc{GC}\right)\Leftrightarrow(1-\beta-\gamma)\vc{GA}+\beta\vc{GB}+\gamma\vc{GC}=\nul$, et la somme des coefficients vaut $1$.
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle. Écrire chaque point comme barycentre de $A$, $B$ et $C$ (ou de deux de ces points).
+\begin{enumerate}
+\item $G$ tel que $\vc{AG}=\frac13\vc{AB}+\frac14\vc{AC}$.
+\item $P$ tel que $\vc{PA}+2\vc{BP}-4\vc{PC}=\nul$.
+\item $M$ tel que $\vc{AM}=2\vc{AB}-\vc{AC}$. Que peut-on en déduire pour $M$, $B$ et $C$ ?
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{enumerate}
+\item $1-\frac13-\frac14=\frac5{12}$. En multipliant par $12$ : $G=\bary{(A\pv5)\pvb(B\pv4)\pvb(C\pv3)}$.
+\item $\vc{BP}=-\vc{PB}$, donc $\vc{PA}-2\vc{PB}-4\vc{PC}=\nul$. \; $1-2-4=-5\neq0$ : $P=\bary{(A\pv1)\pvb(B\pv-2)\pvb(C\pv-4)}$.
+\item $1-2+1=0$ : le coefficient de $A$ est nul, donc $M=\bary{(B\pv2)\pvb(C\pv-1)}$. Les points $M$, $B$ et $C$ sont alignés, ce que l'on peut contrôler sur la figure de l'exercice d'application 2.
+\end{enumerate}
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Coordonnées du barycentre}
+
+\begin{propriete}
+Dans un repère $(O\pv\vec\imath,\,\vec\jmath)$, si $G=\bary{(A\pv a)\pvb(B\pv b)\pvb(C\pv c)}$, alors
+\[x_G=\frac{ax_A+bx_B+cx_C}{a+b+c}\qquad\text{et}\qquad y_G=\frac{ay_A+by_B+cy_C}{a+b+c}\]
+Pour deux points, on supprime les termes en $c$. \; C'est la réduction avec $M=O$ : $\vc{OG}=\frac1{a+b+c}\left(a\vc{OA}+b\vc{OB}+c\vc{OC}\right)$.
+\end{propriete}
+
+\begin{application}
+On donne $A(2\pv3)$, $B(-2\pv-1)$ et $C(8\pv3)$. Calculer les coordonnées de $H=\bary{(A\pv2)\pvb(B\pv3)}$, puis de $G=\bary{(A\pv2)\pvb(B\pv3)\pvb(C\pv1)}$. Retrouver $G$ à partir de $H$.
+\end{application}
+\begin{corrige}
+$x_H=\frac{2\times2+3\times(-2)}5=-\frac25$ \; et \; $y_H=\frac{2\times3+3\times(-1)}5=\frac35$ : \; $H\left(-\frac25\pv\frac35\right)$.\\[3pt]
+$x_G=\frac{2\times2+3\times(-2)+1\times8}6=1$ \; et \; $y_G=\frac{2\times3+3\times(-1)+1\times3}6=1$ : \; $G(1\pv1)$.\\[3pt]
+$G=\bary{(H\pv5)\pvb(C\pv1)}$ : \; $x_G=\frac{5\times\left(-\frac25\right)+8}6=1$ \; et \; $y_G=\frac{5\times\frac35+3}6=1$. On retrouve bien $G$.
+\end{corrige}
+
+%=====================================================
+\par\Needspace{7cm}
+\section{Utiliser le barycentre \duree{1 h 15}}
+\subsection{Points alignés et droites concourantes}
+
+\begin{methode}[s]
+\begin{itemize}
+\item \textbf{Alignement.} Pour démontrer que trois points sont alignés, on montre que l'un est le barycentre des deux autres.
+\item \textbf{Concours.} Pour démontrer que trois droites sont concourantes, on choisit un barycentre $G$ de trois points et on montre, en regroupant les points de trois façons, que $G$ appartient à chaque droite.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+$ABC$ est un triangle, $I$ est le milieu de $[AC]$ ; $J$ et $K$ sont tels que $\vc{AJ}=\frac23\vc{AB}$ et $\vc{CK}=\frac34\vc{CJ}$.
+\begin{enumerate}
+\item Écrire $J$ comme barycentre de $A$ et $B$, puis $K$ comme barycentre de $C$ et $J$.
+\item En déduire que $K=\bary{(A\pv1)\pvb(B\pv2)\pvb(C\pv1)}$.
+\item Démontrer que $B$, $I$ et $K$ sont alignés et préciser la position de $K$ sur $[BI]$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item $\vc{AJ}=\frac23\vc{AB}$ donne $J=\bary{(A\pv1)\pvb(B\pv2)}$.\\
+$\vc{CK}=\frac34\vc{CJ}$ donne $K=\bary{(C\pv1)\pvb(J\pv3)}$.
+\item $J$, affecté de $3=1+2$, est le barycentre partiel de $(A\pv1)$ et $(B\pv2)$, donc $K=\bary{(A\pv1)\pvb(B\pv2)\pvb(C\pv1)}$.
+\item On regroupe $A$ et $C$ : $I=\bary{(A\pv1)\pvb(C\pv1)}$, donc $K=\bary{(I\pv2)\pvb(B\pv2)}$. Ainsi $K$ est le milieu de $[BI]$ : $B$, $I$ et $K$ sont alignés.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate[label=below left:$A$] (A) at (0,0);\coordinate[label=below right:$B$] (B) at (5,0);\coordinate[label=above:$C$] (C) at (1.4,3.4);
+\coordinate[label=left:$I$] (I) at ($(A)!0.5!(C)$);\coordinate[label=below:$J$] (J) at ($(A)!0.6667!(B)$);\coordinate[label=above right:$K$] (K) at ($(C)!0.75!(J)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[vert,thick] (C)--(J);\draw[orangef,thick] (B)--(I);
+\foreach \p in {A,B,C,I,J,K} \node[pt] at (\p) {};
+\end{tikzpicture}
+\end{minipage}
+\end{corrige}
+
+\begin{application}
+$ABC$ est un triangle ; $I$, $J$ et $K$ sont tels que $\vc{AI}=\frac13\vc{AB}$, $\vc{AJ}=\frac34\vc{AC}$ et $\vc{BK}=\frac67\vc{BC}$.
+\begin{enumerate}
+\item Montrer que $I=\bary{(A\pv2)\pvb(B\pv1)}$, $J=\bary{(A\pv2)\pvb(C\pv6)}$ et $K=\bary{(B\pv1)\pvb(C\pv6)}$.
+\item On pose $G=\bary{(A\pv2)\pvb(B\pv1)\pvb(C\pv6)}$. Démontrer que les droites $(AK)$, $(BJ)$ et $(CI)$ sont concourantes en $G$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+\begin{minipage}{0.62\linewidth}
+\begin{enumerate}
+\item $\vc{AI}=\frac13\vc{AB}$ : $I=\bary{(A\pv2)\pvb(B\pv1)}$.\\
+$\vc{AJ}=\frac34\vc{AC}$ : $J=\bary{(A\pv1)\pvb(C\pv3)}$, soit, en multipliant par $2$, $J=\bary{(A\pv2)\pvb(C\pv6)}$.\\
+$\vc{BK}=\frac67\vc{BC}$ : $K=\bary{(B\pv1)\pvb(C\pv6)}$.
+\item On utilise trois fois le barycentre partiel :
+\begin{itemize}
+\item $G=\bary{(A\pv2)\pvb(K\pv7)}$, donc $G\in(AK)$ ;
+\item $G=\bary{(J\pv8)\pvb(B\pv1)}$, donc $G\in(BJ)$ ;
+\item $G=\bary{(I\pv3)\pvb(C\pv6)}$, donc $G\in(CI)$.
+\end{itemize}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}{0.35\linewidth}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate[label=below left:$A$] (A) at (0,0);\coordinate[label=below right:$B$] (B) at (5.4,0);\coordinate[label=above:$C$] (C) at (2.6,4.6);
+\coordinate[label=below:$I$] (I) at ($(A)!0.3333!(B)$);\coordinate[label=left:$J$] (J) at ($(A)!0.75!(C)$);\coordinate[label=right:$K$] (K) at ($(B)!0.8571!(C)$);
+\coordinate (G) at ($(I)!0.6667!(C)$);
+\draw[thick] (A)--(B)--(C)--cycle;\draw[vert,thick] (A)--(K);\draw[orangef,thick] (B)--(J);\draw[blue!60!black,thick] (C)--(I);
+\foreach \p in {A,B,C,I,J,K,G} \node[pt] at (\p) {};\node[below right=1pt] at (G) {$G$};
+\end{tikzpicture}
+\end{minipage}\\[4pt]
+Ces trois droites sont distinctes et ont le point $G$ en commun : elles sont concourantes en $G$.
+\end{corrige}
+
+\par\Needspace{6cm}
+\subsection{Ensembles de points}
+
+\begin{methode}[ : ensemble des points $M$ définis par des normes]
+On réduit chaque somme vectorielle, puis on passe aux distances.
+\begin{itemize}
+\item $MG=r$ (avec $r>0$) : \textbf{cercle} de centre $G$ et de rayon $r$.
+\item $MG=MH$ (avec $G\neq H$) : \textbf{médiatrice} de $[GH]$.
+\end{itemize}
+\end{methode}
+
+\begin{application}
+$[AB]$ est un segment de longueur $5$ cm. Déterminer et construire l'ensemble des points $M$ du plan tels que :
+\begin{enumerate}
+\item $\norme{2\vc{MA}+3\vc{MB}}=\norme{3\vc{MA}-3\vc{MB}}$ ;
+\item $\norme{2\vc{MA}+3\vc{MB}}=\norme{3\vc{MA}+2\vc{MB}}$.
+\end{enumerate}
+\end{application}
+\begin{corrige}
+On pose $G=\bary{(A\pv2)\pvb(B\pv3)}$ : $\vc{AG}=\frac35\vc{AB}$, $AG=3$ cm. Pour tout point $M$, $2\vc{MA}+3\vc{MB}=5\vc{MG}$.
+\begin{enumerate}
+\item La somme des coefficients $3$ et $-3$ est nulle : $3\vc{MA}-3\vc{MB}=3\vc{BA}$. Donc :\\[4pt]
+$\begin{aligned}[t]
+\norme{5\vc{MG}}=\norme{3\vc{BA}}&\Leftrightarrow5MG=3\times5\\
+&\Leftrightarrow MG=3
+\end{aligned}$\\[4pt]
+L'ensemble est le cercle de centre $G$ et de rayon $3$ cm ; il passe par $A$, car $GA=3$ cm.
+\item On pose $H=\bary{(A\pv3)\pvb(B\pv2)}$ : $\vc{AH}=\frac25\vc{AB}$, $AH=2$ cm, et $3\vc{MA}+2\vc{MB}=5\vc{MH}$. Donc :\\[4pt]
+$\begin{aligned}[t]
+\norme{5\vc{MG}}=\norme{5\vc{MH}}&\Leftrightarrow5MG=5MH\\
+&\Leftrightarrow MG=MH
+\end{aligned}$\\[4pt]
+L'ensemble est la médiatrice de $[GH]$ ; c'est aussi celle de $[AB]$, car $AH=GB=2$ cm.
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\draw[thick] (0,0)--(5,0);\draw[vert,thick] (3,0) circle (3);\draw[orangef,thick] (2.5,-3.4)--(2.5,3.4);
+\foreach \n/\x/\d in {A/0/left,H/2/below left,G/3/below right,B/5/above} {\node[pt] at (\x,0) {};\node[\d] at (\x,0) {$\n$};}
+\end{tikzpicture}
+\end{center}
+\end{corrige}
+
+%=====================================================
+\par\Needspace{6.5cm}
+\section*{À retenir}
+\begin{tcolorbox}[enhanced,colframe=vert,colback=vert!5,arc=3pt,boxrule=1pt]
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Chasles} : $\vc{AB}+\vc{BC}=\vc{AC}$ \quad\textbullet\quad \textbf{Milieu} : $\vc{IA}+\vc{IB}=\nul$ et $\vc{MA}+\vc{MB}=2\vc{MI}$
+\item \textbf{Distances} : si $\vc{AC}=\lambda\vc{AB}$, alors $A$, $B$, $C$ sont alignés et $AC=\abs\lambda AB$ (réciproque fausse).
+\item \textbf{Barycentre} ($a+b\neq0$) : $a\vc{GA}+b\vc{GB}=\nul\;\Leftrightarrow\;\vc{AG}=\dfrac b{a+b}\vc{AB}$
+\item \textbf{Trois points} ($a+b+c\neq0$) : $a\vc{GA}+b\vc{GB}+c\vc{GC}=\nul\;\Leftrightarrow\;\vc{AG}=\dfrac{b\vc{AB}+c\vc{AC}}{a+b+c}$
+\item \textbf{Réduction} : $a\vc{MA}+b\vc{MB}=(a+b)\vc{MG}$ ; si $a+b=0$, le vecteur ne dépend pas de $M$.
+\item \textbf{Barycentre partiel} : on remplace $(A\pv a)$ et $(B\pv b)$ par $(H\pv a+b)$, avec $a+b\neq0$.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}
