@@ -1,0 +1,851 @@
+\documentclass[11pt,a4paper]{article}
+%------------------ À adapter si besoin ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Terminale S}
+\newcommand{\annee}{2026--2027}
+%----------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,lastpage}
+\usepackage{booktabs,multirow}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz,pgfplots,tkz-tab}
+\pgfplotsset{compat=1.17}
+\usepackage[french]{babel}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,90,0}
+\definecolor{bleu}{RGB}{25,80,150}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cf}{\mathcal{C}_f}
+\newcommand{\rec}{f^{-1}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\oo}{\mathopen{]}0\,;+\infty\mathclose{[}}
+\newcommand{\dlim}{\displaystyle\lim}
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\usepackage{needspace}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*}
+\allowdisplaybreaks
+
+%---- titres
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{.5em}{}[{\color{orangec}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{.5em}{}
+
+%---- en-têtes et filigrane
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small C4 : Fonction logarithme népérien}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage/\pageref{LastPage}}\rfoot{\small\annee}
+\renewcommand{\footrulewidth}{.4pt}
+\AddToHook{shipout/background}{\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=50,scale=6,text=black!5] at (current page.center) {\textbf{maths-mes-maths}};\end{tikzpicture}}
+
+%---- boîtes
+\tcbset{commun/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries,coltitle=white,toptitle=2pt,bottomtitle=2pt,parbox=false}}
+\newcommand{\boite}[3]{% env, couleur, titre
+  \newtcolorbox[auto counter]{#1}[1][]{commun,unbreakable,colframe=#2,colback=#2!5,
+  title={#3~\thetcbcounter\ifx\relax##1\relax\else\ : ##1\fi}}}
+\boite{definition}{bleu}{Définition}
+\boite{theoreme}{vert}{Théorème}
+\boite{propriete}{vert}{Propriété}
+\boite{activite}{Plum}{Activité}
+\boite{exo}{orangec}{Exercice d'application}
+\newtcolorbox{methode}[1][]{commun,unbreakable,colframe=BrickRed,colback=BrickRed!4,title={Méthode\ifx\relax#1\relax\else\ : #1\fi}}
+\newtcolorbox[auto counter]{exemple}[1][]{commun,colframe=gris,colback=white,coltitle=gris,colbacktitle=white,title={Exemple~\thetcbcounter\ifx\relax#1\relax\else\ : #1\fi}}
+\newtcolorbox{corrige}{commun,colframe=orangec!60,colback=orangec!3,coltitle=orangec,colbacktitle=orangec!3,title={Corrigé}}
+\newtcolorbox{remarque}{commun,colframe=gris!60,colback=gris!5,coltitle=gris,colbacktitle=gris!5,title={Remarque}}
+\newenvironment{preuve}{\par\textit{\textbf{Démonstration.}} }{\hfill$\blacksquare$\par}
+
+\tikzset{>=Stealth}
+\newcommand{\plan}[4]{% xmin,ymin,xmax,ymax : axes du plan complexe
+  \draw[gray!20](#1,#2)grid(#3,#4);
+  \draw[->](#1,0)--(#3,0);\draw[->](0,#2)--(0,#4);
+  \draw[->,very thick](0,0)--(1,0)node[midway,below,font=\scriptsize]{$\vec u$};
+  \draw[->,very thick](0,0)--(0,1)node[midway,left,font=\scriptsize]{$\vec v$};
+  \node[below left,font=\scriptsize]at(0,0){$O$};}
+\pgfplotsset{repere/.style={axis lines=middle,xlabel=$x$,ylabel=$y$,
+  every axis x label/.style={at={(current axis.right of origin)},anchor=north},
+  every axis y label/.style={at={(current axis.above origin)},anchor=east},
+  tick label style={font=\scriptsize},samples=120,grid=major,grid style={gray!20},
+  axis equal image,no markers,restrict y to domain=-30:30}}
+
+
+\makeatletter\def\@minipagerestore{\lineskiplimit3pt\lineskip4pt\parskip4pt}\makeatother
+\begin{document}
+\begin{tcolorbox}[enhanced,colback=vert!8,colframe=vert,boxrule=1.5pt,arc=5pt,before skip=0pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcr@{}}
+\etablissement & \textbf{Analyse} & \classe\\
+\professeur & Durée : 10 h & \annee
+\end{tabular*}
+\begin{center}
+{\LARGE\bfseries\color{vert} C4 : FONCTION LOGARITHME NÉPÉRIEN}\\[4pt]
+{\color{orangec}\bfseries Propriétés, limites, dérivées et primitives, équations, étude de fonctions}
+\end{center}
+\end{tcolorbox}
+
+\begin{tcolorbox}[commun,colframe=bleu,colback=bleu!4,title={Objectifs : à la fin du chapitre, l'élève doit être capable de}]
+\begin{enumerate}[itemsep=2pt,label=\arabic*.]
+\item connaître les limites usuelles ($\alpha$ rationnel strictement positif) : $\dlim_{x\to+\infty}\frac{\ln x}{x^\alpha}=0$ ; $\dlim_{x\to0^+}x^\alpha\ln x=0$ ; $\dlim_{x\to0}\frac{\ln(x+1)}x=1$ ;
+\item déterminer les primitives des fonctions du type $\frac{f'}f$ ;
+\item résoudre des équations et des inéquations faisant intervenir $\ln$ ;
+\item étudier et représenter des fonctions faisant intervenir $\ln$.
+\end{enumerate}
+\textbf{Prérequis :} limites, continuité, bijection, dérivée d'une composée et étude de fonctions (C1) ; primitives ; équations et inéquations du second degré.
+\end{tcolorbox}
+
+\begin{tcolorbox}[commun,colframe=Plum,colback=Plum!4,title={Introduction : un peu d'histoire}]
+En 1614, le mathématicien écossais \textbf{John Napier} (1550--1617), connu en français sous le nom de \textbf{Neper}, publie « Mirifici logarithmorum canonis descriptio », fruit de vingt ans de travail. Il y présente un outil pour simplifier les calculs : le \textbf{logarithme}, du grec « logos » (rapport, raison) et « arithmos » (nombre). Henry Briggs (1561--1630) et William Oughtred (1574--1660) prolongent ses travaux, et des tables de plus en plus précises sont établies.
+
+L'intérêt de ces tables est de remplacer une \textbf{multiplication} par une \textbf{addition}. À une époque sans calculatrice, c'était un progrès immense pour l'astronomie, la navigation et le commerce.
+\end{tcolorbox}
+
+%==================================================================
+\Needspace{10cm}
+\section{Définition et propriétés}
+\subsection{Définition}
+La fonction $x\mapsto\frac1x$ est continue sur $\oo$ : elle y admet des primitives, et une seule s'annule en $1$.
+
+\begin{definition}[fonction logarithme népérien]
+On appelle fonction \textbf{logarithme népérien}, notée $\ln$, l'unique primitive sur $\oo$ de la fonction $x\mapsto\frac1x$ qui s'annule en $1$. Ainsi :
+\[\ln\text{ est définie et dérivable sur }\oo,\qquad(\ln x)'=\frac1x\ \text{ pour tout }x>0,\qquad\ln1=0.\]
+\end{definition}
+
+\Needspace{5cm}
+\subsection{Conséquence : ensemble de définition}
+\begin{propriete}[existence d'une expression avec $\ln$]
+Soit $u$ une fonction.
+\begin{itemize}
+\item $\ln u(x)$ existe si et seulement si $u(x)$ existe et $u(x)>0$ ;
+\item $\ln|u(x)|$ existe si et seulement si $u(x)$ existe et $u(x)\neq0$ ;
+\item $\ln\big([u(x)]^2\big)$ existe si et seulement si $u(x)$ existe et $u(x)\neq0$, et alors $\ln\big([u(x)]^2\big)=2\ln|u(x)|$.
+\end{itemize}
+\end{propriete}
+
+\Needspace{4cm}
+\begin{exemple}[ensembles de définition]
+\textbf{a)} $f(x)=\ln(3-2x)$ existe $\Leftrightarrow3-2x>0\Leftrightarrow x<\frac32$. Donc $D_f=\left]{-\infty}\,;\frac32\right[$.
+
+\textbf{b)} $g(x)=\ln(x^2-4)$ existe $\Leftrightarrow x^2-4>0$. Donc $D_g=\,]{-\infty}\,;-2[\,\cup\,]2\,;+\infty[$ (signe du trinôme).
+
+\textbf{c)} $h(x)=\ln|x-1|$ existe $\Leftrightarrow x\neq1$. Donc $D_h=\R\setminus\{1\}$.
+
+\textbf{d)} $k(x)=\frac{1}{\ln x}$ existe $\Leftrightarrow x>0$ et $\ln x\neq0$. Donc $D_k=\,]0\,;1[\,\cup\,]1\,;+\infty[$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Propriétés algébriques}
+\begin{propriete}[propriétés algébriques]
+Pour tous réels $a>0$ et $b>0$ et tout rationnel $p$ :
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|c|c|c|}\hline
+$\ln(ab)=\ln a+\ln b$ & $\ln\left(\frac1a\right)=-\ln a$ & $\ln\left(\frac ab\right)=\ln a-\ln b$\\\hline
+$\ln(a^p)=p\ln a$ & \multicolumn{2}{c|}{$\ln\sqrt a=\frac12\ln a$}\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\Needspace{4cm}
+\begin{preuve}
+\emph{(produit)} Soit $a>0$ et $\varphi(x)=\ln(ax)-\ln x$ sur $\oo$. $\varphi$ est dérivable et
+\[\begin{aligned}
+\varphi'(x)&=\frac a{ax}-\frac1x\\
+&=0.
+\end{aligned}\]
+$\varphi$ est donc constante, égale à $\varphi(1)=\ln a-\ln 1=\ln a$. Pour $x=b$, on obtient $\ln(ab)-\ln b=\ln a$.
+
+\emph{(inverse et quotient)} $\ln a+\ln\frac1a=\ln\left(a\times\frac1a\right)=\ln1=0$, donc $\ln\frac1a=-\ln a$. Puis $\ln\frac ab=\ln a+\ln\frac1b=\ln a-\ln b$.
+\end{preuve}
+
+\begin{remarque}
+\begin{itemize}
+\item $\ln(a+b)\neq\ln a+\ln b$ en général : $\ln(1+1)=\ln2$, alors que $\ln1+\ln1=0$.
+\item Les propriétés s'utilisent avec des nombres \textbf{strictement positifs}. Par exemple, pour $x=-3$, $\ln\big((x+1)(x+2)\big)=\ln2$ existe, mais $\ln(x+1)+\ln(x+2)$ n'existe pas.
+\end{itemize}
+\end{remarque}
+
+\Needspace{4cm}
+\begin{exemple}[utiliser les propriétés algébriques]
+\textbf{a)} $\ln6-\ln2=\ln\frac62=\ln3$ ; \qquad $\ln8+\ln\frac12=3\ln2-\ln2=2\ln2$.
+
+\textbf{b)} $\begin{aligned}[t]
+\ln72&=\ln(2^3\times3^2)\\
+&=3\ln2+2\ln3.
+\end{aligned}$
+
+\textbf{c)} Pour $x>0$ : $\ \ln(x^3)-2\ln\sqrt x=3\ln x-\ln x=2\ln x$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Sens de variation et conséquences}
+\begin{propriete}[sens de variation]
+Pour tout $x>0$, $(\ln x)'=\frac1x>0$ : la fonction $\ln$ est \textbf{strictement croissante} sur $\oo$. Donc, pour tous $a>0$ et $b>0$ :
+\[a<b\Leftrightarrow\ln a<\ln b\qquad\text{et}\qquad a=b\Leftrightarrow\ln a=\ln b.\]
+Comme $\ln1=0$ : $\quad\ln x<0\Leftrightarrow0<x<1\ ;\qquad\ln x=0\Leftrightarrow x=1\ ;\qquad\ln x>0\Leftrightarrow x>1.$
+\end{propriete}
+
+\begin{definition}[nombre $\e$]
+L'équation $\ln x=1$ admet une \textbf{unique} solution dans $\oo$, notée $\e$ ($\e\approx2{,}718$). Ainsi $\ln\e=1$ et, pour tout rationnel $p$ :
+\[\ln(\e^p)=p,\qquad\text{donc}\qquad\ln x=p\Leftrightarrow x=\e^p.\]
+\end{definition}
+\begin{remarque}
+L'existence et l'unicité de $\e$ viennent du théorème de la bijection : $\ln$ est continue et strictement croissante sur $\oo$, et ses limites en $0^+$ et en $+\infty$ (partie II) sont $-\infty$ et $+\infty$. $\ln$ est donc une bijection de $\oo$ sur $\R$.
+\end{remarque}
+
+\Needspace{4cm}
+\begin{exemple}[utiliser le nombre $\e$ et le signe de $\ln$]
+\textbf{a)} $\ln(\e^2)=2$ ; \quad $\ln\frac1\e=-1$ ; \quad $\ln\sqrt\e=\frac12$ ; \quad $\ln(\e^3\sqrt\e)=3+\frac12=\frac72$.
+
+\textbf{b)} $\ln0{,}7<0$ car $0<0{,}7<1$ ; \quad $\ln5>0$ car $5>1$.
+
+\textbf{c)} Comparer $2\ln3$ et $3\ln2$ : $2\ln3=\ln9$ et $3\ln2=\ln8$. Comme $9>8$, $2\ln3>3\ln2$.
+\end{exemple}
+
+\begin{exo}[définition et propriétés de $\ln$]
+\begin{enumerate}
+\item Déterminer l'ensemble de définition de $f(x)=\ln\left(\frac{x-1}{x+2}\right)$ et de $g(x)=\ln(x-1)-\ln(x+2)$. A-t-on $f=g$ ?
+\item Exprimer en fonction de $\ln2$ et $\ln3$ : $A=\ln12$ ; \quad $B=\ln\frac{27}{16}$ ; \quad $C=\ln\sqrt6$.
+\item Simplifier : $D=\ln(\e^2\sqrt\e)$ \quad et \quad $E=\ln(2+\sqrt3)+\ln(2-\sqrt3)$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f(x)$ existe $\Leftrightarrow x\neq-2$ et $\frac{x-1}{x+2}>0$. Le tableau de signes donne $D_f=\,]{-\infty}\,;-2[\,\cup\,]1\,;+\infty[$.
+
+$g(x)$ existe $\Leftrightarrow x-1>0$ et $x+2>0$. Donc $D_g=\,]1\,;+\infty[$.
+
+Les ensembles de définition sont différents, donc $f\neq g$. On a seulement $f(x)=g(x)$ pour $x\in\,]1\,;+\infty[$.
+\item
+$\begin{aligned}[t]
+A&=\ln(2^2\times3)\\
+&=2\ln2+\ln3
+\end{aligned}$
+\qquad
+$\begin{aligned}[t]
+B&=\ln(3^3)-\ln(2^4)\\
+&=3\ln3-4\ln2
+\end{aligned}$
+\qquad
+$\begin{aligned}[t]
+C&=\frac12\ln(2\times3)\\
+&=\frac12\ln2+\frac12\ln3
+\end{aligned}$
+\item $\begin{aligned}[t]
+D&=\ln(\e^2)+\ln\sqrt\e\\
+&=2+\frac12\\
+&=\frac52
+\end{aligned}$
+\qquad\qquad
+$\begin{aligned}[t]
+E&=\ln\big[(2+\sqrt3)(2-\sqrt3)\big]\\
+&=\ln(4-3)\\
+&=0
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{10cm}
+\section{Limites, dérivées et primitives}
+\subsection{Limites usuelles}
+\begin{theoreme}[limites à connaître]
+\textbf{Aux bornes de l'ensemble de définition :}\quad $\dlim_{x\to0^+}\ln x=-\infty\qquad\text{et}\qquad\dlim_{x\to+\infty}\ln x=+\infty.$
+
+\textbf{Croissances comparées} ($\alpha$ rationnel strictement positif) :
+\[\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}=0\qquad\text{et}\qquad\lim_{x\to0^+}x^\alpha\ln x=0.\]
+En particulier, pour $\alpha=1$ : $\ \dlim_{x\to+\infty}\frac{\ln x}x=0$ \ et \ $\dlim_{x\to0^+}x\ln x=0$.
+
+\textbf{Limites liées au nombre dérivé en $1$ :}
+\[\lim_{x\to0}\frac{\ln(1+x)}x=1\qquad\text{et}\qquad\lim_{x\to1}\frac{\ln x}{x-1}=1.\]
+\end{theoreme}
+\begin{remarque}
+On retient : « en $+\infty$ et en $0^+$, la \textbf{puissance l'emporte} sur le logarithme ».
+\end{remarque}
+\Needspace{5cm}
+\begin{preuve}
+\textbf{1)} \emph{$\frac{\ln x}x$ en $+\infty$.} Soit $\varphi(x)=2\sqrt x-\ln x$ sur $[1\,;+\infty[$. $\varphi'(x)=\frac1{\sqrt x}-\frac1x=\frac{\sqrt x-1}x\ge0$ : $\varphi$ est croissante, donc $\varphi(x)\ge\varphi(1)=2>0$. D'où, pour $x\ge1$ : $0\le\ln x\le2\sqrt x$, puis $0\le\frac{\ln x}x\le\frac2{\sqrt x}$. Le théorème des gendarmes donne la limite $0$.
+
+\textbf{2)} \emph{$\frac{\ln x}{x^\alpha}$ en $+\infty$.} $\frac{\ln x}{x^\alpha}=\frac1\alpha\times\frac{\ln(x^\alpha)}{x^\alpha}$. On pose $X=x^\alpha$, qui tend vers $+\infty$ : la limite est $\frac1\alpha\times0=0$.
+
+\textbf{3)} \emph{$x^\alpha\ln x$ en $0^+$.} On pose $X=\frac1x$. Quand $x\to0^+$, $X\to+\infty$ et $x^\alpha\ln x=-\frac{\ln X}{X^\alpha}$, qui tend vers $0$.
+
+\textbf{4)} \emph{$\frac{\ln(1+x)}x$ en $0$.} $\ln$ est dérivable en $1$ et $\ln'(1)=\frac11=1$, donc $\dlim_{x\to0}\frac{\ln(1+x)-\ln1}x=1$. En posant $t=1+x$, on obtient $\dlim_{t\to1}\frac{\ln t}{t-1}=1$.
+\end{preuve}
+
+\Needspace{4cm}
+\begin{exemple}[lever une forme indéterminée avec $\ln$]
+\textbf{a)} $\dlim_{x\to+\infty}(x\ln x-x^2+1)$. On factorise par $x^2$, le terme qui l'emporte :
+\[x\ln x-x^2+1=x^2\left(\frac{\ln x}x-1+\frac1{x^2}\right).\]
+La parenthèse tend vers $-1$ et $x^2\to+\infty$ : la limite est $-\infty$.
+
+\textbf{b)} $\dlim_{x\to0^+}(x\ln x-x^2+1)$. Comme $\dlim_{x\to0^+}x\ln x=0$, la limite est $1$.
+
+\textbf{c)} $\dlim_{x\to+\infty}\frac{x\ln x}{x^2+1}$. On écrit
+\[\frac{x\ln x}{x^2+1}=\frac{\ln x}x\times\frac{x^2}{x^2+1},\]
+donc la limite est $0\times1=0$.
+
+\textbf{d)} $\dlim_{x\to0^+}x^3\ln x=0$ et $\dlim_{x\to+\infty}\frac{\ln x}{x^{\frac13}}=0$ : croissances comparées, avec $\alpha=3$ puis $\alpha=\frac13$.
+\end{exemple}
+
+\begin{propriete}[limite d'une composée $\ln u$]
+Soit $u$ une fonction strictement positive au voisinage de $a$ ($a$ réel ou infini).
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|}\hline
+\rowcolor{vert!15}Si $\lim_{x\to a}u(x)$ vaut & $\ell>0$ & $0^+$ & $+\infty$\\\hline
+alors $\lim_{x\to a}\ln[u(x)]$ vaut & $\ln\ell$ & $-\infty$ & $+\infty$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\Needspace{4cm}
+\begin{exemple}[limites de composées]
+\textbf{a)} $\dlim_{x\to+\infty}\ln\left(\frac{x^2}{2x^2-1}\right)$ : $\ \dlim_{x\to+\infty}\frac{x^2}{2x^2-1}=\dlim_{x\to+\infty}\frac{x^2}{2x^2}=\frac12$. Par composition, la limite est $\ln\frac12=-\ln2$.
+
+\textbf{b)} $\dlim_{x\to1^+}\ln\left(\frac{x-1}{x+1}\right)$ : quand $x\to1^+$, $\frac{x-1}{x+1}\to0^+$. La limite est donc $-\infty$.
+
+\textbf{c)} $\dlim_{x\to-\infty}\ln(x^2+x+1)$ : $\ x^2+x+1\to+\infty$, donc la limite est $+\infty$.
+\end{exemple}
+
+\begin{exo}[calculs de limites]
+Déterminer les limites suivantes :
+\begin{multicols}{2}
+\begin{enumerate}
+\item $\dlim_{x\to+\infty}(x+1-\ln x)$
+\item $\dlim_{x\to+\infty}\frac x2\ln\left(1+\frac1x\right)$
+\item $\dlim_{x\to+\infty}\frac{\ln x}{\sqrt x}$
+\item $\dlim_{x\to1^+}(x-1)\ln(x-1)$
+\item $\dlim_{x\to-1^+}\left[\frac x{x+1}-\ln(x+1)\right]$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $x+1-\ln x=x\left(1+\frac1x-\frac{\ln x}x\right)$. La parenthèse tend vers $1$, donc la limite est $+\infty$.
+\item On pose $X=\frac1x$ ; quand $x\to+\infty$, $X\to0^+$ :
+\[\begin{aligned}
+\lim_{x\to+\infty}\frac x2\ln\left(1+\frac1x\right)&=\lim_{X\to0^+}\frac12\times\frac{\ln(1+X)}X\\
+&=\frac12.
+\end{aligned}\]
+\item $\sqrt x=x^{\frac12}$ : croissances comparées avec $\alpha=\frac12$, la limite est $0$.
+\item On pose $X=x-1$ ; quand $x\to1^+$, $X\to0^+$ et $X\ln X\to0$. La limite est $0$.
+\item Forme « $-\infty+\infty$ ». On réduit au même dénominateur :
+\[\frac x{x+1}-\ln(x+1)=\frac{x-(x+1)\ln(x+1)}{x+1}.\]
+Quand $x\to-1^+$, $(x+1)\ln(x+1)\to0$, donc le numérateur tend vers $-1$ ; le dénominateur tend vers $0^+$. La limite est $-\infty$.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Dérivée d'une fonction composée avec $\ln$}
+\begin{theoreme}[dérivée de $\ln u$ et de $\ln|u|$]
+Soit $u$ et $v$ deux fonctions dérivables sur un intervalle $I$.
+\begin{itemize}
+\item Si $u>0$ sur $I$, alors $\ln u$ est dérivable sur $I$ et $\ (\ln u)'=\frac{u'}u$.
+\item Si $u$ ne s'annule pas sur $I$, alors $\ln|u|$ est dérivable sur $I$ et $\ (\ln|u|)'=\frac{u'}u$.
+\item Si $u>0$ et $v>0$ sur $I$ : $\ \left[\ln\left(\frac uv\right)\right]'=\frac{u'}u-\frac{v'}v$.
+\end{itemize}
+\end{theoreme}
+\begin{preuve}
+Si $u>0$ : dérivée d'une composée, $(\ln u)'=u'\times\frac1u$. Si $u<0$ : $|u|=-u>0$, donc $(\ln|u|)'=\frac{-u'}{-u}=\frac{u'}u$. Une fonction dérivable qui ne s'annule pas sur $I$ garde un signe constant (TVI) : les deux cas suffisent.
+\end{preuve}
+
+\Needspace{4cm}
+\begin{exemple}[dériver une fonction avec $\ln$]
+\textbf{a)} $f(x)=\frac{\ln(x^2+2x+9)}x$ sur $]0\,;+\infty[$ et sur $]{-\infty}\,;0[$. On a $x^2+2x+9>0$ pour tout $x$, car $\Delta=-32<0$.
+\[\begin{aligned}
+f'(x)&=\frac{\frac{2x+2}{x^2+2x+9}\times x-\ln(x^2+2x+9)}{x^2}\\
+&=\frac{2x+2}{x(x^2+2x+9)}-\frac{\ln(x^2+2x+9)}{x^2}.
+\end{aligned}\]
+
+\textbf{b)} $g(x)=\ln\left(\frac{x^2+2x+9}{x-2}\right)$ sur $]2\,;+\infty[$ : $\quad g'(x)=\frac{2x+2}{x^2+2x+9}-\frac1{x-2}$.
+
+\textbf{c)} $h(x)=\ln|2x-1|$ sur $\R\setminus\left\{\frac12\right\}$ : $\quad h'(x)=\frac2{2x-1}$.
+\end{exemple}
+
+\begin{exo}[calculs de dérivées]
+Calculer la dérivée de chaque fonction sur l'intervalle indiqué :
+\begin{multicols}{2}
+\begin{enumerate}
+\item $f(x)=x^2\ln x$ sur $\oo$
+\item $g(x)=(\ln x)^2$ sur $\oo$
+\item $h(x)=\ln\sqrt{x^2+1}$ sur $\R$
+\item $k(x)=\ln\left(\frac{x-1}{x+1}\right)$ sur $]1\,;+\infty[$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f'(x)=2x\ln x+x^2\times\frac1x=2x\ln x+x=x(2\ln x+1)$.
+\item $g=u^2$ avec $u=\ln x$ : $g'(x)=2\times\frac1x\times\ln x=\frac{2\ln x}x$.
+\item On simplifie d'abord : $h(x)=\frac12\ln(x^2+1)$, donc $h'(x)=\frac12\times\frac{2x}{x^2+1}=\frac x{x^2+1}$.
+\item $\begin{aligned}[t]
+k'(x)&=\frac1{x-1}-\frac1{x+1}\\
+&=\frac{(x+1)-(x-1)}{(x-1)(x+1)}\\
+&=\frac2{x^2-1}.
+\end{aligned}$
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Primitives des fonctions du type $\frac{u'}u$}
+\begin{theoreme}[primitives de $\frac{u'}u$]
+Soit $u$ une fonction dérivable, à dérivée continue, qui \textbf{ne s'annule pas} sur un intervalle $I$. Les primitives de $\frac{u'}u$ sur $I$ sont les fonctions
+\[\ln|u|+k,\qquad k\in\R.\]
+Si $u>0$ sur $I$, on écrit $\ln u+k$ ; si $u<0$ sur $I$, on écrit $\ln(-u)+k$.
+\end{theoreme}
+
+\begin{methode}[trouver une primitive avec $\ln$]
+\begin{enumerate}
+\item Poser $u(x)=$ le dénominateur et calculer $u'(x)$.
+\item Ajuster le coefficient pour faire apparaître $\frac{u'}u$ : $\ f=c\times\frac{u'}u$.
+\item Préciser le signe de $u$ sur $I$ pour enlever la valeur absolue.
+\end{enumerate}
+\end{methode}
+
+\Needspace{4cm}
+\begin{exemple}[primitives de la forme $\frac{u'}u$]
+\textbf{a)} $f(x)=\frac{2x}{x^2+1}$ sur $\R$ : $u(x)=x^2+1>0$ et $u'(x)=2x$. Primitives : $F(x)=\ln(x^2+1)+k$.
+
+\textbf{b)} $f(x)=\frac{x+1}{x^2+2x+5}$ sur $\R$ : $u(x)=x^2+2x+5>0$ et $u'(x)=2(x+1)$, donc $f=\frac12\times\frac{u'}u$. Primitives : $F(x)=\frac12\ln(x^2+2x+5)+k$.
+
+\textbf{c)} $f(x)=\frac1{x-3}$ sur $]{-\infty}\,;3[$ : $u(x)=x-3<0$ sur cet intervalle. Primitives : $F(x)=\ln(3-x)+k$.
+
+\textbf{d)} $f(x)=\tan x=\frac{\sin x}{\cos x}$ sur $\left]-\frac\pi2\,;\frac\pi2\right[$ : $u(x)=\cos x>0$ et $u'(x)=-\sin x$, donc $f=-\frac{u'}u$. Primitives : $F(x)=-\ln(\cos x)+k$.
+
+\textbf{e)} $f(x)=\frac1{x\ln x}$ sur $]1\,;+\infty[$ : $u(x)=\ln x>0$ et $u'(x)=\frac1x$, donc $f=\frac{u'}u$. Primitives : $F(x)=\ln(\ln x)+k$.
+\end{exemple}
+
+\begin{remarque}
+Ne pas confondre avec $\frac{\ln x}x=u'(x)\,u(x)$, où $u(x)=\ln x$ : ses primitives sur $\oo$ sont $\frac12(\ln x)^2+k$.
+\end{remarque}
+
+\begin{exo}[calculs de primitives]
+\begin{enumerate}
+\item Déterminer la primitive $F$ de $f(x)=\frac{x^2}{x^3+1}$ sur $]{-1}\,;+\infty[$ qui s'annule en $1$.
+\item Déterminer les primitives de $g(x)=\frac{\cos x}{2+\sin x}$ sur $\R$.
+\item Soit $h(x)=\frac{2x+1}{x-1}$ sur $]1\,;+\infty[$. Trouver deux réels $a$ et $b$ tels que $h(x)=a+\frac b{x-1}$, puis en déduire les primitives de $h$.
+\item Soit $m(x)=\frac1{x^2-1}$ sur $]1\,;+\infty[$. Vérifier que $m(x)=\frac12\left(\frac1{x-1}-\frac1{x+1}\right)$, puis en déduire les primitives de $m$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $u(x)=x^3+1>0$ sur $]{-1}\,;+\infty[$ et $u'(x)=3x^2$, donc $f=\frac13\times\frac{u'}u$ et $F(x)=\frac13\ln(x^3+1)+k$.
+\[\begin{aligned}
+F(1)=0&\Leftrightarrow\frac13\ln2+k=0\\
+&\Leftrightarrow k=-\frac13\ln2.
+\end{aligned}\]
+Donc $F(x)=\frac13\ln\left(\frac{x^3+1}2\right)$.
+\item $u(x)=2+\sin x\ge1>0$ et $u'(x)=\cos x$ : $G(x)=\ln(2+\sin x)+k$.
+\item $\begin{aligned}[t]
+h(x)&=\frac{2(x-1)+3}{x-1}\\
+&=2+\frac3{x-1},
+\end{aligned}$
+
+donc $a=2$, $b=3$. Comme $x-1>0$ : $H(x)=2x+3\ln(x-1)+k$.
+\item $\frac12\left(\frac1{x-1}-\frac1{x+1}\right)=\frac12\times\frac{(x+1)-(x-1)}{x^2-1}=\frac1{x^2-1}$. Donc
+\[\begin{aligned}
+M(x)&=\frac12\big[\ln(x-1)-\ln(x+1)\big]+k\\
+&=\frac12\ln\left(\frac{x-1}{x+1}\right)+k.
+\end{aligned}\]
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{10cm}
+\section{Étude de la fonction $\ln$}
+Soit $f(x)=\ln x$ ; $D_f=\oo$.
+\subsection{Limites et sens de variation}
+\begin{itemize}
+\item $\dlim_{x\to0^+}\ln x=-\infty$ : la droite d'équation $x=0$ est \textbf{asymptote verticale} à $\Cf$. \quad $\dlim_{x\to+\infty}\ln x=+\infty$.
+\item $f$ est dérivable sur $\oo$ et $f'(x)=\frac1x>0$ : $f$ est \textbf{strictement croissante}.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=.95]
+\tkzTabInit[lgt=1.8,espcl=8]{$x$/.8,$f'(x)$/.8,$f$/2}{$0$,$+\infty$}
+\tkzTabLine{d,+,}
+\tkzTabVar{D-/$-\infty$,+/$+\infty$}
+\tkzTabVal[draw]{1}{2}{.35}{$1$}{$0$}
+\tkzTabVal[draw]{1}{2}{.65}{$\e$}{$1$}
+\end{tikzpicture}
+\end{center}
+\Needspace{5cm}
+\subsection{Tangentes, concavité et branche infinie}
+\begin{itemize}
+\item \textbf{Tangente au point d'abscisse $1$ :} $f(1)=0$ et $f'(1)=1$, donc $y=x-1$.
+\item \textbf{Tangente au point d'abscisse $\e$ :} $f(\e)=1$ et $f'(\e)=\frac1\e$, donc $y=\frac1\e(x-\e)+1$, soit $y=\frac x\e$. Elle passe par l'origine $O$.
+\item \textbf{Concavité :} $f''(x)=-\frac1{x^2}<0$. La courbe est \textbf{au-dessous de ses tangentes} ; elle n'a pas de point d'inflexion. En particulier, pour tout $x>0$ : $\ \ln x\le x-1$.
+\item \textbf{Branche infinie :} $\dlim_{x\to+\infty}\ln x=+\infty$ et $\dlim_{x\to+\infty}\frac{\ln x}x=0$. $\Cf$ admet en $+\infty$ une \textbf{branche parabolique de direction $(Ox)$}.
+\end{itemize}
+\Needspace{5cm}
+\subsection{Courbe représentative}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=13cm,xmin=-1.3,xmax=7.8,ymin=-3.4,ymax=2.9,xtick={1,2.718,4,5,6,7},xticklabels={$1$,$\e$,$4$,$5$,$6$,$7$},ytick={-3,-2,-1,1,2},samples=250]
+\addplot[vert,very thick,domain=.034:7.6]{ln(x)};
+\addplot[orangec,thick,dashed,domain=-1.1:3.7]{x-1};
+\addplot[bleu,thick,dashed,domain=-1.1:7.4]{x/2.71828};
+\addplot[gray,densely dotted,thick]coordinates{(2.718,0)(2.718,1)(0,1)};
+\addplot[only marks,mark=*,mark size=1.8pt,vert]coordinates{(1,0)(2.718,1)};
+\node[vert]at(axis cs:6.8,1.5){$\mathcal C_{\ln}$};
+\node[orangec]at(axis cs:2.75,2.4){$y=x-1$};
+\node[bleu]at(axis cs:5.4,2.45){$y=\frac x\e$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\Needspace{4cm}
+\begin{exemple}[exploiter la courbe de $\ln$]
+\textbf{a)} Le signe se lit sur la courbe : $\mathcal C_{\ln}$ est au-dessous de $(Ox)$ sur $]0\,;1[$ et au-dessus sur $]1\,;+\infty[$.
+
+\textbf{b)} Courbes associées : la courbe de $x\mapsto\ln(x-2)$ s'obtient par la translation de vecteur $2\vec\imath$, et celle de $x\mapsto-\ln x$ par la symétrie d'axe $(Ox)$. La fonction $x\mapsto\ln|x|$ est paire : sa courbe est formée de $\mathcal C_{\ln}$ et de son symétrique par rapport à $(Oy)$.
+\end{exemple}
+
+%==================================================================
+\Needspace{10cm}
+\section{Applications}
+\subsection{Équations avec $\ln$}
+\begin{methode}[résoudre une équation avec $\ln$]
+\begin{enumerate}
+\item Déterminer l'ensemble de validité $D_v$ : tout ce qui est « dans un $\ln$ » doit être strictement positif.
+\item Se ramener à la forme $\ln a=\ln b\Leftrightarrow a=b$, ou $\ln a=p\Leftrightarrow a=\e^p$.
+\item Résoudre l'équation obtenue.
+\item Ne garder que les solutions qui appartiennent à $D_v$.
+\end{enumerate}
+\end{methode}
+
+\Needspace{4cm}
+\begin{exemple}[résoudre des équations]
+\textbf{a)} $\ln(x+1)=\ln(2x-1)$. Il faut $x+1>0$ et $2x-1>0$, donc $D_v=\left]\frac12\,;+\infty\right[$. Pour $x\in D_v$ :
+\[\begin{aligned}
+\ln(x+1)=\ln(2x-1)&\Leftrightarrow x+1=2x-1\\
+&\Leftrightarrow x=2.
+\end{aligned}\]
+$2\in D_v$, donc $S=\{2\}$.
+
+\textbf{b)} $\ln(x+1)-\ln(2x+1)=\ln(2x-1)$. Il faut $x+1>0$, $2x+1>0$ et $2x-1>0$, donc $D_v=\left]\frac12\,;+\infty\right[$. Pour $x\in D_v$ :
+\[\begin{aligned}
+\ln(x+1)-\ln(2x+1)=\ln(2x-1)&\Leftrightarrow\ln(x+1)=\ln\big[(2x-1)(2x+1)\big]\\
+&\Leftrightarrow x+1=4x^2-1\\
+&\Leftrightarrow4x^2-x-2=0.
+\end{aligned}\]
+$\Delta=33$ ; $x_1=\frac{1-\sqrt{33}}8<0$, donc $x_1\notin D_v$ ; $x_2=\frac{1+\sqrt{33}}8\approx0{,}84\in D_v$. Donc $S=\left\{\frac{1+\sqrt{33}}8\right\}$.
+
+\textbf{c)} $(\ln x)^2-\ln x-2=0$. $D_v=\oo$. On pose $X=\ln x$ :
+\[\begin{aligned}
+X^2-X-2=0&\Leftrightarrow X=-1\ \text{ ou }\ X=2\\
+&\Leftrightarrow\ln x=-1\ \text{ ou }\ \ln x=2\\
+&\Leftrightarrow x=\e^{-1}\ \text{ ou }\ x=\e^2.
+\end{aligned}\]
+Donc $S=\left\{\frac1\e\,;\e^2\right\}$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Inéquations avec $\ln$}
+\begin{methode}[résoudre une inéquation avec $\ln$]
+\begin{enumerate}
+\item Déterminer l'ensemble de validité $D_v$.
+\item Utiliser la \textbf{stricte croissance} de $\ln$ : pour $a>0$ et $b>0$, $\ \ln a\le\ln b\Leftrightarrow a\le b$ ; de même, $\ln a\le p\Leftrightarrow a\le\e^p$.
+\item Résoudre l'inéquation obtenue.
+\item Prendre l'\textbf{intersection} de l'ensemble trouvé avec $D_v$.
+\end{enumerate}
+\end{methode}
+
+\Needspace{4cm}
+\begin{exemple}[résoudre des inéquations]
+\textbf{a)} $\ln(x-4)\ge\ln(2x+4)$. Il faut $x-4>0$ et $2x+4>0$, donc $D_v=\,]4\,;+\infty[$. Pour $x\in D_v$ :
+\[\begin{aligned}
+\ln(x-4)\ge\ln(2x+4)&\Leftrightarrow x-4\ge2x+4\\
+&\Leftrightarrow x\le-8.
+\end{aligned}\]
+$S=\,]{-\infty}\,;-8]\,\cap\,]4\,;+\infty[\,=\emptyset$.
+
+\textbf{b)} $\ln(x-1)\le\ln(5x+5)-\ln(x-1)$. Il faut $x-1>0$ et $5x+5>0$, donc $D_v=\,]1\,;+\infty[$. Pour $x\in D_v$ :
+\[\begin{aligned}
+\ln(x-1)\le\ln(5x+5)-\ln(x-1)&\Leftrightarrow2\ln(x-1)\le\ln(5x+5)\\
+&\Leftrightarrow(x-1)^2\le5x+5\\
+&\Leftrightarrow x^2-7x-4\le0.
+\end{aligned}\]
+$\Delta=65$ ; les racines sont $\frac{7-\sqrt{65}}2<0$ et $\frac{7+\sqrt{65}}2\approx7{,}53$. Le trinôme est négatif ou nul entre les racines. En prenant l'intersection avec $D_v$ : $S=\left]1\,;\frac{7+\sqrt{65}}2\right]$.
+
+\textbf{c)} $\ln x\ge2$. $D_v=\oo$ et $\ln x\ge2\Leftrightarrow x\ge\e^2$. Donc $S=[\e^2\,;+\infty[$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Systèmes avec $\ln$}
+On détermine l'ensemble de validité, puis on utilise les propriétés de $\ln$ ou le changement de variables $X=\ln x$ et $Y=\ln y$.
+
+\Needspace{4cm}
+\begin{exemple}[résoudre des systèmes]
+\textbf{a)} $\begin{cases}x+y=7\\\ln x+\ln y=\ln12\end{cases}$\quad Il faut $x>0$ et $y>0$. Le système équivaut alors à $\begin{cases}x+y=7\\xy=12.\end{cases}$
+
+$x$ et $y$ sont les solutions de $t^2-7t+12=0$, c'est-à-dire $3$ et $4$, qui sont strictement positives. Donc $S=\{(3\,;4),(4\,;3)\}$.
+
+\textbf{b)} $\begin{cases}2\ln x+3\ln y=7\\\ln x-\ln y=1\end{cases}$\quad Il faut $x>0$ et $y>0$. On pose $X=\ln x$ et $Y=\ln y$ :
+\[\begin{aligned}
+\begin{cases}2X+3Y=7\\X-Y=1\end{cases}&\Leftrightarrow\begin{cases}2(Y+1)+3Y=7\\X=Y+1\end{cases}\\
+&\Leftrightarrow\begin{cases}Y=1\\X=2.\end{cases}
+\end{aligned}\]
+Donc $\ln x=2$ et $\ln y=1$, d'où $x=\e^2$ et $y=\e$. $S=\{(\e^2\,;\e)\}$.
+\end{exemple}
+
+\begin{exo}[équations, inéquations et systèmes]
+Résoudre dans $\R$, puis dans $\R^2$ pour le système :
+\begin{multicols}{2}
+\begin{enumerate}
+\item $\ln(x^2-3)=\ln(2x)$
+\item $\ln(2x-1)<0$
+\item $(\ln x)^2-\ln x-2\le0$
+\item $\begin{cases}\ln(xy)=4\\\ln x\times\ln y=3\end{cases}$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item Il faut $x^2-3>0$ et $2x>0$, donc $D_v=\,]\sqrt3\,;+\infty[$. Pour $x\in D_v$ :
+\[\begin{aligned}
+\ln(x^2-3)=\ln(2x)&\Leftrightarrow x^2-2x-3=0\\
+&\Leftrightarrow x=-1\ \text{ ou }\ x=3.
+\end{aligned}\]
+$-1\notin D_v$ et $3\in D_v$, donc $S=\{3\}$.
+\item $D_v=\left]\frac12\,;+\infty\right[$. Pour $x\in D_v$ : $\ln(2x-1)<\ln1\Leftrightarrow2x-1<1\Leftrightarrow x<1$. Donc $S=\left]\frac12\,;1\right[$.
+\item $D_v=\oo$. On pose $X=\ln x$. Le trinôme $X^2-X-2$ a pour racines $-1$ et $2$ ; il est négatif ou nul entre ces racines :
+\[\begin{aligned}
+X^2-X-2\le0&\Leftrightarrow-1\le\ln x\le2\\
+&\Leftrightarrow\e^{-1}\le x\le\e^2.
+\end{aligned}\]
+Donc $S=\left[\frac1\e\,;\e^2\right]$.
+\item $\ln x$ et $\ln y$ doivent exister : $x>0$ et $y>0$. On pose $X=\ln x$ et $Y=\ln y$ : $X+Y=4$ et $XY=3$. $X$ et $Y$ sont les solutions de $t^2-4t+3=0$, soit $1$ et $3$. Donc $S=\{(\e\,;\e^3),(\e^3\,;\e)\}$.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Étude de fonctions faisant intervenir $\ln$}
+\Needspace{4cm}
+\begin{exemple}[étude de $f(x)=\frac{\ln x}x$]
+\textbf{Définition et limites.} $D_f=\oo$. En $0^+$ : $\ln x\to-\infty$ et $\frac1x\to+\infty$, donc $\dlim_{x\to0^+}f(x)=-\infty$ : la droite $x=0$ est asymptote verticale. En $+\infty$ : $\dlim_{x\to+\infty}\frac{\ln x}x=0$ : la droite $y=0$ est asymptote horizontale.
+
+\textbf{Variations.} $f$ est dérivable sur $D_f$ :
+\[\begin{aligned}
+f'(x)&=\frac{\frac1x\times x-\ln x}{x^2}\\
+&=\frac{1-\ln x}{x^2}.
+\end{aligned}\]
+$f'(x)$ a le signe de $1-\ln x$ : $1-\ln x>0\Leftrightarrow\ln x<1\Leftrightarrow x<\e$. De plus $f(\e)=\frac1\e\approx0{,}37$.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.8,espcl=3]{$x$/.8,$f'(x)$/.8,$f$/1.8}{$0$,$\e$,$+\infty$}
+\tkzTabLine{d,+,z,-,}
+\tkzTabVar{D-/$-\infty$,+/$\frac1\e$,-/$0$}
+\end{tikzpicture}
+\end{center}
+\textbf{Point d'inflexion.}
+\[\begin{aligned}
+f''(x)&=\frac{-\frac1x\times x^2-2x(1-\ln x)}{x^4}\\
+&=\frac{2\ln x-3}{x^3}.
+\end{aligned}\]
+$f''$ s'annule en changeant de signe pour $\ln x=\frac32$, soit $x=\e^{\frac32}=\e\sqrt\e\approx4{,}48$. $\Cf$ a un point d'inflexion $A\left(\e\sqrt\e\,;\frac3{2\e\sqrt\e}\right)$.
+
+\textbf{Points utiles.} $f(x)=0\Leftrightarrow x=1$. La tangente au point $(1\,;0)$ a pour équation $y=x-1$, car $f'(1)=1$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,axis equal image=false,width=14cm,height=6.5cm,xmin=-.6,xmax=10.6,ymin=-1.6,ymax=.62,xtick={1,2.718,4.48,6,8,10},xticklabels={$1$,$\e$,$\e\sqrt\e$,$6$,$8$,$10$},ytick={-1.5,-1,-.5,.368},yticklabels={$-1{,}5$,$-1$,$-0{,}5$,$\frac1\e$},samples=250]
+\addplot[vert,very thick,domain=.5:10.4]{ln(x)/x};
+\addplot[orangec,thick,dashed,domain=-.3:1.5]{x-1};
+\addplot[orangec,thick]coordinates{(1.7,.368)(3.7,.368)};
+\addplot[gray,densely dotted,thick]coordinates{(2.718,0)(2.718,.368)(0,.368)};
+\addplot[only marks,mark=*,mark size=1.8pt,bleu]coordinates{(4.4817,.3347)};
+\node[bleu,above right]at(axis cs:4.45,.33){$A$};
+\node[vert]at(axis cs:9,.36){$\Cf$};
+\end{axis}
+\end{tikzpicture}
+
+{\small Repère orthogonal : l'unité est plus grande sur l'axe $(Oy)$.}
+\end{center}
+\end{exemple}
+
+\Needspace{4cm}
+\begin{exemple}[prolongement en $0$ : $f(x)=x\ln x$]
+Soit $f$ la fonction définie sur $[0\,;+\infty[$ par $f(0)=0$ et $f(x)=x\ln x$ si $x>0$.
+
+\textbf{Continuité en $0$.} $\dlim_{x\to0^+}x\ln x=0=f(0)$ : $f$ est continue en $0$.
+
+\textbf{Dérivabilité en $0$.} $\frac{f(x)-f(0)}{x-0}=\ln x\to-\infty$ quand $x\to0^+$ : $f$ n'est pas dérivable en $0$. \textbf{Interprétation :} $\Cf$ admet en $O$ une demi-tangente verticale dirigée vers le bas.
+
+\textbf{Variations.} Pour $x>0$, $f'(x)=\ln x+x\times\frac1x=\ln x+1$, et $f'(x)>0\Leftrightarrow\ln x>-1\Leftrightarrow x>\frac1\e$. De plus $f\left(\frac1\e\right)=\frac1\e\times(-1)=-\frac1\e$.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.8,espcl=3]{$x$/1,$f'(x)$/.8,$f$/1.8}{$0$,$\frac1\e$,$+\infty$}
+\tkzTabLine{d,-,z,+,}
+\tkzTabVar{+/$0$,-/$-\frac1\e$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\begin{minipage}{.5\linewidth}
+\textbf{Branche infinie.} $\dlim_{x\to+\infty}f(x)=+\infty$ et $\frac{f(x)}x=\ln x\to+\infty$ : branche parabolique de direction $(Oy)$.
+
+\textbf{Convexité.} $f''(x)=\frac1x>0$ : $\Cf$ est au-dessus de ses tangentes, sans point d'inflexion.
+
+\textbf{Intersection avec $(Ox)$.} $f(x)=0\Leftrightarrow x=0$ ou $x=1$.
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[repere,width=7cm,xmin=-.5,xmax=2.8,ymin=-.75,ymax=2.2,xtick={.368,1,2},xticklabels={$\frac1\e$,$1$,$2$},ytick={-.368,1,2},yticklabels={$-\frac1\e$,$1$,$2$},samples=200]
+\addplot[vert,very thick,domain=.0005:2.25]{x*ln(x)};
+\addplot[orangec,very thick,-{Stealth}]coordinates{(0,0)(0,-.62)};
+\addplot[orangec,thick]coordinates{(.05,-.368)(.75,-.368)};
+\node[vert]at(axis cs:2.35,1.2){$\Cf$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{exemple}
+
+\begin{exo}[fonction avec $\ln$ d'un quotient]
+Soit $f(x)=x+\ln\left(\frac{x-1}{x+1}\right)$.
+\begin{enumerate}
+\item Déterminer $D_f$ et montrer que $f$ est impaire. En déduire un intervalle d'étude.
+\item Calculer les limites de $f$ en $1^+$ et en $+\infty$. Montrer que la droite $\Delta:y=x$ est asymptote à $\Cf$ et étudier leur position sur $]1\,;+\infty[$.
+\item Étudier les variations de $f$ sur $]1\,;+\infty[$.
+\item Montrer que l'équation $f(x)=0$ admet une unique solution $\alpha$ dans $]1\,;+\infty[$ et que $1{,}5<\alpha<1{,}6$.
+\item Tracer $\Cf$ et $\Delta$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $f(x)$ existe $\Leftrightarrow x\neq-1$ et $\frac{x-1}{x+1}>0$. Donc $D_f=\,]{-\infty}\,;-1[\,\cup\,]1\,;+\infty[$, qui est symétrique par rapport à $0$. Pour $x\in D_f$ :
+\[\begin{aligned}
+f(-x)&=-x+\ln\left(\frac{-x-1}{-x+1}\right)\\
+&=-x+\ln\left(\frac{x+1}{x-1}\right)\\
+&=-x-\ln\left(\frac{x-1}{x+1}\right)\\
+&=-f(x).
+\end{aligned}\]
+$f$ est impaire : on l'étudie sur $]1\,;+\infty[$ et $O$ est centre de symétrie de $\Cf$.
+\item En $1^+$ : $\frac{x-1}{x+1}\to0^+$, donc $\dlim_{x\to1^+}f(x)=-\infty$ : la droite $x=1$ est asymptote verticale.
+
+En $+\infty$ : $\frac{x-1}{x+1}\to1$, donc $\ln\left(\frac{x-1}{x+1}\right)\to0$. Ainsi $\dlim_{x\to+\infty}f(x)=+\infty$ et $\dlim_{x\to+\infty}[f(x)-x]=0$ : $\Delta$ est asymptote oblique.
+
+Pour $x>1$, $0<\frac{x-1}{x+1}<1$, donc $f(x)-x<0$ : $\Cf$ est au-dessous de $\Delta$ sur $]1\,;+\infty[$.
+\item Pour $x>1$ (exercice sur les dérivées, question 4) :
+\[\begin{aligned}
+f'(x)&=1+\frac2{x^2-1}\\
+&=\frac{x^2+1}{x^2-1}>0.
+\end{aligned}\]
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.8,espcl=5]{$x$/.8,$f'(x)$/.8,$f$/1.6}{$1$,$+\infty$}
+\tkzTabLine{d,+,}
+\tkzTabVar{D-/$-\infty$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\item $f$ est continue et strictement croissante sur $]1\,;+\infty[$, et $f(]1\,;+\infty[)=\R$, qui contient $0$ : $\alpha$ existe et est unique. De plus $f(1{,}5)\approx-0{,}11<0$ et $f(1{,}6)\approx0{,}13>0$, donc $1{,}5<\alpha<1{,}6$.
+\item La partie de $\Cf$ sur $]{-\infty}\,;-1[$ s'obtient par symétrie de centre $O$.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=9.5cm,xmin=-5.3,xmax=5.6,ymin=-5,ymax=5.3,xtick={-5,-4,-3,-1,1,3,4,5},ytick={-4,...,4},samples=250]
+\addplot[vert,very thick,domain=1.005:5.2]{x+ln((x-1)/(x+1))};
+\addplot[vert,very thick,domain=-5.2:-1.005]{x+ln((x-1)/(x+1))};
+\addplot[orangec,dashed,thick,domain=-4.9:5.1]{x};
+\addplot[gray,dashed,thick]coordinates{(1,-5)(1,5.1)};\addplot[gray,dashed,thick]coordinates{(-1,-5)(-1,5.1)};
+\node[vert]at(axis cs:4.7,3.2){$\Cf$};\node[orangec]at(axis cs:3.4,4.3){$\Delta$};
+\node[font=\small]at(axis cs:1.75,-.42){$\alpha$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+\end{corrige}
+
+\begin{exo}[problème avec fonction auxiliaire]
+\textbf{Partie A.} Soit $g(x)=x^2-1+\ln x$ sur $\oo$. Étudier les variations de $g$, calculer $g(1)$ et en déduire le signe de $g(x)$.
+
+\textbf{Partie B.} Soit $f(x)=x-\frac{\ln x}x$ sur $\oo$.
+\begin{enumerate}
+\item Calculer les limites de $f$ en $0^+$ et en $+\infty$.
+\item Montrer que la droite $\Delta:y=x$ est asymptote à $\Cf$ et étudier la position de $\Cf$ par rapport à $\Delta$.
+\item Montrer que $f'(x)=\frac{g(x)}{x^2}$ et dresser le tableau de variations de $f$.
+\item Déterminer le point de $\Cf$ où la tangente $(T)$ est parallèle à $\Delta$, puis écrire l'équation de $(T)$.
+\item Tracer $\Delta$, $(T)$ et $\Cf$.
+\item Déterminer les primitives de $f$ sur $\oo$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\textbf{Partie A.} $g$ est dérivable sur $\oo$ et $g'(x)=2x+\frac1x>0$ : $g$ est strictement croissante. De plus $g(1)=1-1+0=0$. Donc $g(x)<0$ sur $]0\,;1[$, $g(1)=0$ et $g(x)>0$ sur $]1\,;+\infty[$.
+
+\textbf{Partie B.}
+\begin{enumerate}
+\item En $0^+$ : $\frac{\ln x}x\to-\infty$, donc $\dlim_{x\to0^+}f(x)=+\infty$ : la droite $x=0$ est asymptote verticale. En $+\infty$ : $\frac{\ln x}x\to0$, donc $\dlim_{x\to+\infty}f(x)=+\infty$.
+\item $f(x)-x=-\frac{\ln x}x\to0$ en $+\infty$ : $\Delta$ est asymptote oblique. Le signe de $f(x)-x$ est celui de $-\ln x$ : $\Cf$ est au-dessus de $\Delta$ sur $]0\,;1[$, au-dessous sur $]1\,;+\infty[$, et la coupe au point $(1\,;1)$.
+\item
+$\begin{aligned}[t]
+f'(x)&=1-\frac{1-\ln x}{x^2}\\
+&=\frac{x^2-1+\ln x}{x^2}\\
+&=\frac{g(x)}{x^2}.
+\end{aligned}$
+
+$f'(x)$ a donc le signe de $g(x)$, et $f(1)=1$.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\tkzTabInit[lgt=1.8,espcl=3]{$x$/.8,$f'(x)$/.8,$f$/1.7}{$0$,$1$,$+\infty$}
+\tkzTabLine{d,-,z,+,}
+\tkzTabVar{D+/$+\infty$,-/$1$,+/$+\infty$}
+\end{tikzpicture}
+\end{center}
+\item $(T)$ est parallèle à $\Delta$ si et seulement si son coefficient directeur est $1$ :
+\[\begin{aligned}
+f'(x)=1&\Leftrightarrow x^2-1+\ln x=x^2\\
+&\Leftrightarrow\ln x=1\\
+&\Leftrightarrow x=\e.
+\end{aligned}\]
+Le point est $B\left(\e\,;\e-\frac1\e\right)$ et $(T):y=(x-\e)+\e-\frac1\e$, soit $y=x-\frac1\e$.
+\item Tracé, avec l'asymptote verticale $x=0$ :
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[repere,width=9.5cm,xmin=-1,xmax=5.6,ymin=-1,ymax=5.4,xtick={1,2.718,4,5},xticklabels={$1$,$\e$,$4$,$5$},ytick={1,2,3,4,5},samples=250]
+\addplot[vert,very thick,domain=.36:5.3]{x-ln(x)/x};
+\addplot[orangec,dashed,thick,domain=-.8:5.2]{x};
+\addplot[bleu,dashed,thick,domain=-.6:5.3]{x-.36788};
+\addplot[only marks,mark=*,mark size=1.8pt,bleu]coordinates{(2.718,2.350)};
+\node[bleu,below right]at(axis cs:2.7,2.35){$B$};
+\node[vert]at(axis cs:.95,2.4){$\Cf$};\node[orangec]at(axis cs:4.3,4.9){$\Delta$};\node[bleu]at(axis cs:4.9,3.95){$(T)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\item $\frac{\ln x}x=u'(x)u(x)$ avec $u(x)=\ln x$, donc $F(x)=\frac{x^2}2-\frac12(\ln x)^2+k$, $k\in\R$.
+\end{enumerate}
+\end{corrige}
+
+\begin{tcolorbox}[enhanced,unbreakable,colback=vert!6,colframe=vert,arc=5pt,title={\bfseries L'essentiel du chapitre}]
+\begin{itemize}
+\item \textbf{Définition :} $\ln$ est définie sur $\oo$, $(\ln x)'=\frac1x$, $\ln1=0$, $\ln\e=1$ ; $\ \ln u(x)$ existe si $u(x)>0$.
+\item \textbf{Calcul} ($a>0$, $b>0$) : $\ln(ab)=\ln a+\ln b$ ; $\ \ln\frac ab=\ln a-\ln b$ ; $\ \ln(a^p)=p\ln a$.
+\item \textbf{Limites :} $\lim_{0^+}\ln=-\infty$ ; $\ \lim_{+\infty}\ln=+\infty$ ; $\ \lim_{+\infty}\frac{\ln x}{x^\alpha}=0$ ; $\ \lim_{0^+}x^\alpha\ln x=0$ ; $\ \lim_{x\to0}\frac{\ln(1+x)}x=1$.
+\item \textbf{Dérivée et primitive :} $(\ln|u|)'=\frac{u'}u$ ; les primitives de $\frac{u'}u$ sont $\ln|u|+k$.
+\item \textbf{Équations, inéquations :} ensemble de validité d'abord, puis $\ln a=\ln b\Leftrightarrow a=b$ et $\ln a\le\ln b\Leftrightarrow a\le b$.
+\end{itemize}
+\end{tcolorbox}
+\end{document}
