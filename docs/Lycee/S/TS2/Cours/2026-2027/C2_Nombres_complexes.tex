@@ -1,0 +1,1201 @@
+\documentclass[11pt,a4paper]{article}
+%------------------ À adapter si besoin ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Terminale S}
+\newcommand{\annee}{2026--2027}
+%----------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,lastpage}
+\usepackage{booktabs,multirow}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz,pgfplots,tkz-tab}
+\pgfplotsset{compat=1.17}
+\usepackage[french]{babel}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,90,0}
+\definecolor{bleu}{RGB}{25,80,150}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cf}{\mathcal{C}_f}
+\newcommand{\rec}{f^{-1}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\dlim}{\displaystyle\lim}
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\usepackage{needspace}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*}
+\allowdisplaybreaks
+
+%---- titres
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{.5em}{}[{\color{orangec}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{.5em}{}
+
+%---- en-têtes et filigrane
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small C2 : Nombres complexes}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage/\pageref{LastPage}}\rfoot{\small\annee}
+\renewcommand{\footrulewidth}{.4pt}
+\AddToHook{shipout/background}{\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=50,scale=6,text=black!5] at (current page.center) {\textbf{maths-mes-maths}};\end{tikzpicture}}
+
+%---- boîtes
+\tcbset{commun/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries,coltitle=white,toptitle=2pt,bottomtitle=2pt,parbox=false}}
+\newcommand{\boite}[3]{% env, couleur, titre
+  \newtcolorbox[auto counter]{#1}[1][]{commun,unbreakable,colframe=#2,colback=#2!5,
+  title={#3~\thetcbcounter\ifx\relax##1\relax\else\ : ##1\fi}}}
+\boite{definition}{bleu}{Définition}
+\boite{theoreme}{vert}{Théorème}
+\boite{propriete}{vert}{Propriété}
+\boite{activite}{Plum}{Activité}
+\boite{exo}{orangec}{Exercice d'application}
+\newtcolorbox{methode}[1][]{commun,unbreakable,colframe=BrickRed,colback=BrickRed!4,title={Méthode\ifx\relax#1\relax\else\ : #1\fi}}
+\newtcolorbox[auto counter]{exemple}[1][]{commun,colframe=gris,colback=white,coltitle=gris,colbacktitle=white,title={Exemple~\thetcbcounter\ifx\relax#1\relax\else\ : #1\fi}}
+\newtcolorbox{corrige}{commun,colframe=orangec!60,colback=orangec!3,coltitle=orangec,colbacktitle=orangec!3,title={Corrigé}}
+\newtcolorbox{remarque}{commun,colframe=gris!60,colback=gris!5,coltitle=gris,colbacktitle=gris!5,title={Remarque}}
+\newenvironment{preuve}{\par\textit{\textbf{Démonstration.}} }{\hfill$\blacksquare$\par}
+
+\tikzset{>=Stealth}
+\newcommand{\plan}[4]{% xmin,ymin,xmax,ymax : axes du plan complexe
+  \draw[gray!20](#1,#2)grid(#3,#4);
+  \draw[->](#1,0)--(#3,0);\draw[->](0,#2)--(0,#4);
+  \draw[->,very thick](0,0)--(1,0)node[midway,below,font=\scriptsize]{$\vec u$};
+  \draw[->,very thick](0,0)--(0,1)node[midway,left,font=\scriptsize]{$\vec v$};
+  \node[below left,font=\scriptsize]at(0,0){$O$};}
+\pgfplotsset{repere/.style={axis lines=middle,xlabel=$x$,ylabel=$y$,
+  every axis x label/.style={at={(current axis.right of origin)},anchor=north},
+  every axis y label/.style={at={(current axis.above origin)},anchor=east},
+  tick label style={font=\scriptsize},samples=120,grid=major,grid style={gray!20},
+  axis equal image,no markers,restrict y to domain=-30:30}}
+
+
+\makeatletter\def\@minipagerestore{\lineskiplimit3pt\lineskip4pt\parskip4pt}\makeatother
+\begin{document}
+\begin{tcolorbox}[enhanced,colback=vert!8,colframe=vert,boxrule=1.5pt,arc=5pt,before skip=0pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcr@{}}
+\etablissement & \textbf{Algèbre} & \classe\\
+\professeur & Durée : 15 h (semaines 1, 2 et 3) & \annee
+\end{tabular*}
+\begin{center}
+{\LARGE\bfseries\color{vert} C2 : NOMBRES COMPLEXES}\\[4pt]
+{\color{orangec}\bfseries Calcul dans $\C$, équations, géométrie et similitudes planes directes}
+\end{center}
+\end{tcolorbox}
+
+\begin{tcolorbox}[commun,colframe=bleu,colback=bleu!4,title={Objectifs : à la fin du chapitre, l'élève doit être capable de}]
+\begin{multicols}{2}\small\raggedright
+\begin{enumerate}[itemsep=1pt,label=\arabic*.]
+\item connaître les différentes formes d'un nombre complexe et leurs notations ;
+\item connaître les propriétés du conjugué ;
+\item utiliser les propriétés du conjugué ;
+\item connaître les propriétés du module ;
+\item utiliser les propriétés du module ;
+\item connaître les propriétés d'un argument ;
+\item utiliser les propriétés d'un argument ;
+\item connaître les formules d'Euler et de Moivre ;
+\item utiliser les formules d'Euler et de Moivre ;
+\item linéariser des expressions trigonométriques ;
+\item déterminer les racines $n$-ièmes de l'unité ;
+\item résoudre dans $\C$ les équations du second degré à coefficients complexes ;
+\item utiliser les complexes pour résoudre des problèmes de géométrie ;
+\item déterminer les éléments caractéristiques d'une similitude plane directe.
+\end{enumerate}
+\end{multicols}
+\textbf{Prérequis :} calcul littéral, équations du second degré dans $\R$, trigonométrie (valeurs remarquables, formules d'addition), vecteurs, angles orientés, transformations du plan.
+\end{tcolorbox}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|c|}\hline
+\rowcolor{vert!15}\textbf{Semaine} & \textbf{Contenu} & \textbf{Objectifs}\\\hline
+Semaine 1 (5 h) & I. Forme algébrique, conjugué, module ; II. Argument, autres formes & 1 à 7\\\hline
+Semaine 2 (5 h) & III. Formules de Moivre et d'Euler, linéarisation ; IV. Équations dans $\C$ & 8 à 12\\\hline
+Semaine 3 (5 h) & V. Nombres complexes et géométrie ; VI. Similitudes planes directes & 13 et 14\\\hline
+\end{tabular}
+\end{center}
+
+Dans tout le chapitre, le plan est muni d'un repère orthonormé direct $(O\,;\vec u,\vec v)$.
+
+%==================================================================
+\Needspace{11cm}
+\section{Forme algébrique, conjugué et module}
+\subsection{Ensemble des nombres complexes}
+\begin{activite}[un nombre dont le carré est négatif]
+\begin{enumerate}
+\item L'équation $x^2=-1$ a-t-elle des solutions dans $\R$ ? Pourquoi ?
+\item On imagine un nombre, noté $\ii$, tel que $\ii^2=-1$, avec lequel on calcule comme dans $\R$. Calculer $(2\ii)^2$, $(-2\ii)^2$ et $(1+\ii)(1-\ii)$.
+\item En déduire deux solutions de l'équation $x^2+4=0$.
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item Non : le carré d'un nombre réel est toujours positif ou nul.
+\item $(2\ii)^2=4\ii^2=-4$ ; $(-2\ii)^2=4\ii^2=-4$ ; $(1+\ii)(1-\ii)=1-\ii^2=1+1=2$.
+\item $x^2+4=0\Leftrightarrow x^2=-4$ : d'après la question 2, $2\ii$ et $-2\ii$ sont deux solutions.
+\end{enumerate}
+\end{corrige}
+
+\begin{definition}[forme algébrique]
+Un \textbf{nombre complexe} est un nombre qui s'écrit $z=x+\ii y$, où $x$ et $y$ sont réels et $\ii^2=-1$. L'ensemble des nombres complexes est noté $\C$, et $\R\subset\C$.
+
+L'écriture $z=x+\ii y$ est la \textbf{forme algébrique} de $z$ ; elle est unique.
+\begin{itemize}
+\item $x$ est la \textbf{partie réelle} de $z$, notée $\mathrm{Re}(z)$ ; $y$ est la \textbf{partie imaginaire} de $z$, notée $\mathrm{Im}(z)$.
+\item Si $\mathrm{Im}(z)=0$, $z$ est \textbf{réel}. Si $\mathrm{Re}(z)=0$, $z$ est \textbf{imaginaire pur}.
+\end{itemize}
+\end{definition}
+
+\begin{propriete}[égalité]
+Deux nombres complexes sont égaux si et seulement s'ils ont la même partie réelle et la même partie imaginaire. En particulier, $x+\ii y=0\Leftrightarrow x=0$ et $y=0$ ($x$, $y$ réels).
+\end{propriete}
+
+\begin{remarque}
+$\mathrm{Im}(z)$ est un nombre \textbf{réel} : pour $z=3-5\ii$, $\mathrm{Im}(z)=-5$ et non $-5\ii$. Dans $\C$, on n'écrit pas d'inégalités comme $z\ge0$.
+\end{remarque}
+
+\Needspace{4cm}
+\begin{exemple}[calculer sous forme algébrique]
+Soit $z_1=2+3\ii$ et $z_2=1-\ii$.
+
+\textbf{a)} $z_1+z_2=3+2\ii$ \quad et \quad $z_1-z_2=1+4\ii$.
+
+\textbf{b)} $\begin{aligned}[t]
+z_1z_2&=(2+3\ii)(1-\ii)\\
+&=2-2\ii+3\ii-3\ii^2\\
+&=5+\ii.
+\end{aligned}$
+
+\textbf{c)} Pour un quotient, on multiplie en haut et en bas par $1+\ii$ (on change le signe de la partie imaginaire du dénominateur) :
+\[\begin{aligned}
+\frac{z_1}{z_2}&=\frac{(2+3\ii)(1+\ii)}{(1-\ii)(1+\ii)}\\
+&=\frac{2+2\ii+3\ii+3\ii^2}{2}\\
+&=-\frac12+\frac52\ii.
+\end{aligned}\]
+
+\textbf{d)} Puissances de $\ii$ : $\ii^2=-1$, $\ii^3=-\ii$, $\ii^4=1$. Comme $2026=4\times506+2$, $\ii^{2026}=(\ii^4)^{506}\times\ii^2=-1$.
+\end{exemple}
+
+\begin{exo}[calculs dans $\C$]
+\begin{enumerate}
+\item Écrire sous forme algébrique :
+\[A=(3-2\ii)(1+4\ii),\qquad B=(2-\ii)^2,\qquad C=\frac{5+\ii}{2-3\ii},\qquad D=\ii^{2027}+\frac1\ii.\]
+\item Résoudre dans $\C$ l'équation $(1+\ii)z=3-\ii$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+A&=3+12\ii-2\ii-8\ii^2\\
+&=11+10\ii
+\end{aligned}$
+\qquad
+$\begin{aligned}[t]
+B&=4-4\ii+\ii^2\\
+&=3-4\ii
+\end{aligned}$
+\qquad
+$\begin{aligned}[t]
+C&=\frac{(5+\ii)(2+3\ii)}{(2-3\ii)(2+3\ii)}\\
+&=\frac{10+15\ii+2\ii+3\ii^2}{4+9}\\
+&=\frac7{13}+\frac{17}{13}\ii
+\end{aligned}$
+
+$2027=4\times506+3$, donc $\ii^{2027}=\ii^3=-\ii$ ; de plus $\frac1\ii=\frac{\ii}{\ii^2}=-\ii$. Donc $D=-2\ii$.
+\item
+$\begin{aligned}[t]
+(1+\ii)z=3-\ii&\Leftrightarrow z=\frac{3-\ii}{1+\ii}\\
+&\Leftrightarrow z=\frac{(3-\ii)(1-\ii)}2\\
+&\Leftrightarrow z=\frac{2-4\ii}2\\
+&\Leftrightarrow z=1-2\ii.
+\end{aligned}$\qquad $S=\{1-2\ii\}$.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Représentation géométrique}
+\begin{definition}[affixe, point image]
+\begin{minipage}{.6\linewidth}
+À tout nombre complexe $z=x+\ii y$ ($x$, $y$ réels), on associe le point $M(x\,;y)$ et le vecteur $\V{OM}=x\vec u+y\vec v$.
+\begin{itemize}
+\item $M$ est le \textbf{point image} de $z$ ; $z$ est l'\textbf{affixe} du point $M$ et du vecteur $\V{OM}$. On note $M(z)$ ou $z_M$.
+\item L'axe $(O\,;\vec u)$ est l'\textbf{axe réel} ; l'axe $(O\,;\vec v)$ est l'\textbf{axe imaginaire}.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\plan{-.6}{-.6}{4}{3}
+\draw[dashed](3,0)node[below]{$x$}--(3,2)--(0,2)node[left]{$y$};
+\draw[->,vert,very thick](0,0)--(3,2);\fill[orangec](3,2)circle(2pt)node[above]{$M(x+\ii y)$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{propriete}[affixes et vecteurs]
+Soit $A$ et $B$ d'affixes $z_A$ et $z_B$, $\vec w$ et $\vec{w}\,'$ deux vecteurs et $k$ un réel.
+\begin{itemize}
+\item $z_{\V{AB}}=z_B-z_A$ ; \qquad $z_{\vec w+\vec w\,'}=z_{\vec w}+z_{\vec w\,'}$ ; \qquad $z_{k\vec w}=k\,z_{\vec w}$.
+\item Le milieu $I$ de $[AB]$ a pour affixe $z_I=\frac{z_A+z_B}2$.
+\end{itemize}
+\end{propriete}
+
+\Needspace{4cm}
+\begin{exemple}[utiliser les affixes]
+\begin{minipage}{.6\linewidth}
+Soit $A(2+\ii)$, $B(5+3\ii)$ et $C(4+5\ii)$.
+
+\textbf{a)} $z_{\V{AB}}=z_B-z_A=3+2\ii$.
+
+\textbf{b)} Le milieu $I$ de $[AC]$ a pour affixe $\frac{6+6\ii}2=3+3\ii$.
+
+\textbf{c)} $ABCD$ est un parallélogramme si et seulement si $\V{AB}=\V{DC}$ :
+\[\begin{aligned}
+z_B-z_A=z_C-z_D&\Leftrightarrow z_D=z_A+z_C-z_B\\
+&\Leftrightarrow z_D=1+3\ii.
+\end{aligned}\]
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.72]
+\plan{-.6}{-.6}{6}{6}
+\draw[vert,very thick](2,1)--(5,3)--(4,5)--(1,3)--cycle;
+\draw[dashed](2,1)--(4,5)(5,3)--(1,3);
+\fill[orangec](2,1)circle(2.5pt)node[below]{$A$}(5,3)circle(2.5pt)node[right]{$B$}(4,5)circle(2.5pt)node[above]{$C$}(1,3)circle(2.5pt)node[left]{$D$}(3,3)circle(2.5pt)node[above left]{$I$};
+\end{tikzpicture}
+\end{minipage}
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Conjugué d'un nombre complexe}
+\begin{definition}[conjugué]
+\begin{minipage}{.6\linewidth}
+Le \textbf{conjugué} de $z=x+\ii y$ ($x$, $y$ réels) est le nombre complexe
+\[\cj z=x-\ii y.\]
+Les points $M(z)$ et $M'(\cj z)$ sont \textbf{symétriques par rapport à l'axe réel}. De même, $M(z)$ et $M_1(-z)$ sont symétriques par rapport à $O$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.75]
+\plan{-3}{-2}{3}{2}
+\draw[dashed](2.4,1.5)--(2.4,-1.5)(2.4,1.5)--(-2.4,-1.5);
+\fill[orangec](2.4,1.5)circle(2.5pt)node[above]{$M(z)$}(2.4,-1.5)circle(2.5pt)node[below]{$M'(\cj z)$}(-2.4,-1.5)circle(2.5pt)node[below]{$M_1(-z)$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{propriete}[propriétés du conjugué]
+Pour tous nombres complexes $z$ et $z'$ :
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{vert!15}\textbf{Opérations} & \textbf{Partie réelle, partie imaginaire ($z=x+\ii y$)}\\\hline
+$\cj{\cj z}=z$ \quad ; \quad $\cj{z+z'}=\cj z+\cj{z'}$ & $z+\cj z=2\,\mathrm{Re}(z)$ \quad ; \quad $z-\cj z=2\ii\,\mathrm{Im}(z)$\\\hline
+$\cj{zz'}=\cj z\times\cj{z'}$ \quad ; \quad $\cj{z^n}=(\cj z)^n$ ($n\in\N$) & $z\cj z=x^2+y^2$ (réel positif ou nul)\\\hline
+$\cj{\left(\frac{z}{z'}\right)}=\frac{\cj z}{\cj{z'}}$ ($z'\neq0$) & $z$ réel $\Leftrightarrow\cj z=z$ \quad ; \quad $z$ imaginaire pur $\Leftrightarrow\cj z=-z$\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+\Needspace{4cm}
+\begin{preuve}
+\emph{(produit)} Soit $z=x+\ii y$ et $z'=x'+\ii y'$. D'une part $zz'=(xx'-yy')+\ii(xy'+x'y)$, donc $\cj{zz'}=(xx'-yy')-\ii(xy'+x'y)$. D'autre part $\cj z\,\cj{z'}=(x-\ii y)(x'-\ii y')=(xx'-yy')-\ii(xy'+x'y)$. Les deux résultats sont égaux.
+\end{preuve}
+
+\Needspace{4cm}
+\begin{exemple}[utiliser le conjugué]
+\textbf{a)} $\cj{3-4\ii}=3+4\ii$ ; \quad $\cj{7\ii}=-7\ii$ ; \quad $\cj5=5$ ; \quad $\cj{\left(\frac{1-2\ii}{3+\ii}\right)}=\frac{1+2\ii}{3-\ii}$.
+
+\textbf{b)} $N=(2+\ii)^5+(2-\ii)^5$ est réel. En effet, comme $\cj{2+\ii}=2-\ii$,
+\[\begin{aligned}
+\cj N&=(\cj{2+\ii})^5+(\cj{2-\ii})^5\\
+&=(2-\ii)^5+(2+\ii)^5\\
+&=N.
+\end{aligned}\]
+
+\textbf{c)} Résolvons $2z+\cj z=6+\ii$. On pose $z=x+\ii y$ ($x$, $y$ réels) :
+\[\begin{aligned}
+2z+\cj z=6+\ii&\Leftrightarrow 2x+2\ii y+x-\ii y=6+\ii\\
+&\Leftrightarrow 3x+\ii y=6+\ii\\
+&\Leftrightarrow x=2\ \text{ et }\ y=1.
+\end{aligned}\]
+Donc $S=\{2+\ii\}$.
+\end{exemple}
+
+\begin{exo}[conjugué et ensemble de points]
+Pour $z\neq\ii$, on pose $Z=\frac{z+1}{z-\ii}$.
+\begin{enumerate}
+\item Exprimer $\cj Z$ en fonction de $\cj z$.
+\item Déterminer l'ensemble $(E)$ des points $M(z)$ tels que $Z$ soit réel.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $\cj Z=\frac{\cj z+1}{\cj z+\ii}$, car $\cj{-\ii}=\ii$.
+\item On pose $z=x+\ii y$ ($x$, $y$ réels), avec $z\neq\ii$ :
+\[\begin{aligned}
+Z\text{ réel}&\Leftrightarrow Z=\cj Z\\
+&\Leftrightarrow(z+1)(\cj z+\ii)=(\cj z+1)(z-\ii)\\
+&\Leftrightarrow z\cj z+\ii z+\cj z+\ii=z\cj z-\ii\cj z+z-\ii\\
+&\Leftrightarrow\ii(z+\cj z)-(z-\cj z)+2\ii=0\\
+&\Leftrightarrow 2\ii x-2\ii y+2\ii=0\\
+&\Leftrightarrow y=x+1.
+\end{aligned}\]
+$(E)$ est la droite d'équation $y=x+1$ privée du point d'affixe $\ii$, c'est-à-dire du point $(0\,;1)$.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Module d'un nombre complexe}
+\begin{definition}[module]
+\begin{minipage}{.6\linewidth}
+Le \textbf{module} de $z=x+\ii y$ ($x$, $y$ réels) est le réel positif ou nul
+\[|z|=\sqrt{x^2+y^2}=\sqrt{z\cj z}.\]
+Géométriquement, si $M$ a pour affixe $z$, alors $|z|=OM$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.85]
+\plan{-.6}{-.6}{4}{3}
+\draw[dashed](3,0)node[below]{$x$}--(3,2)--(0,2)node[left]{$y$};
+\draw[vert,very thick](0,0)--(3,2)node[midway,above,sloped]{$|z|=OM$};\fill[orangec](3,2)circle(2pt)node[right]{$M(z)$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{propriete}[propriétés du module]
+Pour tous nombres complexes $z$ et $z'$, et tout $n\in\N$ :
+\begin{itemize}
+\item $|z|=0\Leftrightarrow z=0$ \quad ; \quad $|z|^2=z\cj z$ \quad ; \quad $|\cj z|=|-z|=|z|$.
+\item $|zz'|=|z|\times|z'|$ \quad ; \quad $|z^n|=|z|^n$ \quad ; \quad $\left|\frac z{z'}\right|=\frac{|z|}{|z'|}$ ($z'\neq0$).
+\item \textbf{Inégalité triangulaire :} $|z+z'|\le|z|+|z'|$.
+\item \textbf{Distance :} $AB=|z_B-z_A|$.
+\end{itemize}
+\end{propriete}
+\begin{preuve}
+\emph{(produit)} $|zz'|^2=zz'\,\cj{zz'}=z\cj z\,z'\cj{z'}=|z|^2|z'|^2$. Les modules étant positifs, $|zz'|=|z||z'|$.
+\end{preuve}
+
+\begin{remarque}
+En général $|z+z'|\neq|z|+|z'|$ : $|1+\ii|=\sqrt2$, alors que $|1|+|\ii|=2$.
+\end{remarque}
+
+\Needspace{4cm}
+\begin{exemple}[calculer et interpréter un module]
+\textbf{a)} $|3+4\ii|=\sqrt{9+16}=5$ ; \quad $|-7|=7$ ; \quad $|-2\ii|=2$.
+
+\textbf{b)} $|(1+\ii)^6|=|1+\ii|^6=(\sqrt2)^6=8$ ; \quad $\left|\frac{3+4\ii}{1-\ii}\right|=\frac5{\sqrt2}=\frac{5\sqrt2}2$.
+
+\textbf{c)} $|z-2\ii|=3$ : avec $A(2\ii)$ et $M(z)$, cela signifie $AM=3$. L'ensemble des points $M$ est le \textbf{cercle} de centre $A$ et de rayon $3$.
+
+\textbf{d)} $|z-1|=|z+\ii|$ : avec $B(1)$ et $C(-\ii)$, cela signifie $BM=CM$, car $z+\ii=z-(-\ii)$. L'ensemble des points $M$ est la \textbf{médiatrice} de $[BC]$.
+\end{exemple}
+
+\begin{exo}[utiliser le module]
+\begin{enumerate}
+\item Calculer le module de $A=(2-\ii)(1+3\ii)$ et de $B=\frac{(1+\ii)^4}{3-4\ii}$.
+\item Déterminer l'ensemble des points $M(z)$ tels que : \textbf{a)} $|z-1+2\ii|=2$ ; \quad \textbf{b)} $|z+3|=|z-\ii|$.
+\item Soit $z\neq-1$ tel que $|z|=1$, et $Z=\frac{z-1}{z+1}$. Montrer que $\cj z=\frac1z$, puis que $Z$ est imaginaire pur.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $|A|=|2-\ii|\times|1+3\ii|=\sqrt5\times\sqrt{10}=5\sqrt2$ \quad et \quad $|B|=\frac{(\sqrt2)^4}{5}=\frac45$.
+\item \textbf{a)} $|z-(1-2\ii)|=2$ : c'est le cercle de centre $\Omega(1-2\ii)$ et de rayon $2$.
+
+\textbf{b)} $|z-(-3)|=|z-\ii|$ : c'est la médiatrice du segment $[AB]$, avec $A(-3)$ et $B(\ii)$.
+\item $z\cj z=|z|^2=1$, donc $\cj z=\frac1z$. Alors
+\[\begin{aligned}
+\cj Z&=\frac{\cj z-1}{\cj z+1}\\
+&=\frac{\frac1z-1}{\frac1z+1}\\
+&=\frac{1-z}{1+z}\\
+&=-Z,
+\end{aligned}\]
+donc $Z$ est imaginaire pur.
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Argument, formes trigonométrique et exponentielle}
+\subsection{Argument et forme trigonométrique}
+\begin{definition}[argument]
+\begin{minipage}{.6\linewidth}
+Soit $z$ un nombre complexe \textbf{non nul} d'image $M$. Un \textbf{argument} de $z$, noté $\arg(z)$, est une mesure en radians de l'angle orienté $(\vec u\,,\V{OM})$.
+
+Si $\theta$ est un argument de $z$, tous les autres sont $\theta+2k\pi$ ($k\in\Z$). On écrit $\arg(z)\equiv\theta\ [2\pi]$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.9]
+\plan{-.6}{-.6}{4}{3}
+\draw[dashed](2.6,0)node[below,font=\small]{$r\cos\theta$}--(2.6,2.1)--(0,2.1)node[left,font=\small]{$r\sin\theta$};
+\draw[vert,very thick](0,0)--(2.6,2.1)node[midway,above,sloped]{$r=|z|$};\fill[orangec](2.6,2.1)circle(2pt)node[right]{$M(z)$};
+\draw[->,bleu,thick](1.3,0)arc(0:39:1.3);\node[bleu]at(1.6,.5){$\theta$};
+\end{tikzpicture}
+\end{minipage}
+\end{definition}
+
+\begin{definition}[forme trigonométrique]
+Tout nombre complexe non nul $z=x+\ii y$ s'écrit sous \textbf{forme trigonométrique}
+\[z=r(\cos\theta+\ii\sin\theta),\qquad\text{avec } r=|z|>0\ \text{ et }\ \theta=\arg(z).\]
+On passe d'une forme à l'autre par : $\cos\theta=\frac xr$ et $\sin\theta=\frac yr$ ; $\quad x=r\cos\theta$ et $y=r\sin\theta$.
+\end{definition}
+
+\begin{methode}[écrire $z=x+\ii y$ sous forme trigonométrique]
+\begin{enumerate}
+\item Calculer $r=|z|=\sqrt{x^2+y^2}$.
+\item Écrire $z=r\left(\frac xr+\ii\,\frac yr\right)$.
+\item Trouver $\theta$ tel que $\cos\theta=\frac xr$ \textbf{et} $\sin\theta=\frac yr$, à l'aide du cercle trigonométrique.
+\end{enumerate}
+\end{methode}
+
+\Needspace{4cm}
+\begin{exemple}[formes trigonométriques]
+\textbf{a)} $z=1+\ii$ : $|z|=\sqrt2$ et $z=\sqrt2\left(\frac{\sqrt2}2+\ii\frac{\sqrt2}2\right)=\sqrt2\left(\cos\frac\pi4+\ii\sin\frac\pi4\right)$.
+
+\textbf{b)} $z=-1+\ii\sqrt3$ : $|z|=2$ et $z=2\left(-\frac12+\ii\frac{\sqrt3}2\right)=2\left(\cos\frac{2\pi}3+\ii\sin\frac{2\pi}3\right)$.
+
+\textbf{c)} $z=-3\ii$ : $|z|=3$ et $z=3\left(\cos\left(-\frac\pi2\right)+\ii\sin\left(-\frac\pi2\right)\right)$. \quad \textbf{d)} $-5=5(\cos\pi+\ii\sin\pi)$.
+
+\textbf{e)} De la forme trigonométrique à la forme algébrique : $4\left(\cos\frac\pi6+\ii\sin\frac\pi6\right)=4\left(\frac{\sqrt3}2+\frac12\ii\right)=2\sqrt3+2\ii$.
+\end{exemple}
+
+\begin{remarque}
+$-2\left(\cos\frac\pi3+\ii\sin\frac\pi3\right)$ \textbf{n'est pas} une forme trigonométrique, car $-2<0$. On écrit $-1=\cos\pi+\ii\sin\pi$, ce qui ajoute $\pi$ à l'argument : on obtient $2\left(\cos\frac{4\pi}3+\ii\sin\frac{4\pi}3\right)$.
+\end{remarque}
+
+\Needspace{5cm}
+\subsection{Propriétés des arguments}
+\begin{propriete}[opérations et arguments]
+Pour $z$ et $z'$ non nuls et $n\in\Z$, à $2\pi$ près :
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|c|c|c|}\hline
+$\arg(zz')\equiv\arg z+\arg z'$ & $\arg\left(\frac1z\right)\equiv-\arg z$ & $\arg\left(\frac z{z'}\right)\equiv\arg z-\arg z'$\\\hline
+$\arg(z^n)\equiv n\arg z$ & $\arg(\cj z)\equiv-\arg z$ & $\arg(-z)\equiv\arg z+\pi$\\\hline
+\end{tabular}
+\end{center}
+$z$ est réel $\Leftrightarrow z=0$ ou $\arg z\equiv0\ [\pi]$ ; \qquad $z$ est imaginaire pur $\Leftrightarrow z=0$ ou $\arg z\equiv\frac\pi2\ [\pi]$.
+\end{propriete}
+\Needspace{5cm}
+\begin{preuve}
+\emph{(produit)} Soit $z=r(\cos\theta+\ii\sin\theta)$ et $z'=r'(\cos\theta'+\ii\sin\theta')$. D'après les formules d'addition :
+\[\begin{aligned}
+zz'&=rr'\big[(\cos\theta\cos\theta'-\sin\theta\sin\theta')+\ii(\sin\theta\cos\theta'+\cos\theta\sin\theta')\big]\\
+&=rr'\big[\cos(\theta+\theta')+\ii\sin(\theta+\theta')\big].
+\end{aligned}\]
+Donc $|zz'|=rr'$ et $\arg(zz')\equiv\theta+\theta'\ [2\pi]$.
+\end{preuve}
+
+\Needspace{4cm}
+\begin{exemple}[calculer avec les arguments]
+Soit $z_1=1+\ii\sqrt3$ et $z_2=1+\ii$. On a $|z_1|=2$, $\arg z_1\equiv\frac\pi3$, $|z_2|=\sqrt2$ et $\arg z_2\equiv\frac\pi4$ (à $2\pi$ près).
+
+\textbf{a)} $|z_1z_2|=2\sqrt2$ et $\arg(z_1z_2)\equiv\frac\pi3+\frac\pi4\equiv\frac{7\pi}{12}\ [2\pi]$.
+
+\textbf{b)} $\left|\frac{z_1}{z_2}\right|=\sqrt2$ et $\arg\left(\frac{z_1}{z_2}\right)\equiv\frac\pi3-\frac\pi4\equiv\frac\pi{12}\ [2\pi]$.
+
+\textbf{c)} $|z_1^3|=8$ et $\arg(z_1^3)\equiv3\times\frac\pi3\equiv\pi\ [2\pi]$, donc $z_1^3=-8$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Notation exponentielle}
+\begin{definition}[forme exponentielle]
+Pour tout réel $\theta$, on pose $\e^{\ii\theta}=\cos\theta+\ii\sin\theta$ : c'est le nombre complexe de module $1$ et d'argument $\theta$.
+
+Tout nombre complexe non nul de module $r$ et d'argument $\theta$ s'écrit $z=r\,\e^{\ii\theta}$ : c'est une \textbf{forme exponentielle} de $z$.
+\end{definition}
+
+\begin{propriete}[règles de calcul]
+Pour tous réels $\theta$, $\theta'$ et tout $n\in\Z$ :
+\[\e^{\ii\theta}\times\e^{\ii\theta'}=\e^{\ii(\theta+\theta')},\qquad \frac{\e^{\ii\theta}}{\e^{\ii\theta'}}=\e^{\ii(\theta-\theta')},\qquad \left(\e^{\ii\theta}\right)^n=\e^{\ii n\theta},\qquad \cj{\e^{\ii\theta}}=\e^{-\ii\theta},\qquad \e^{\ii(\theta+2\pi)}=\e^{\ii\theta}.\]
+\end{propriete}
+
+\begin{center}
+\begin{tcolorbox}[commun,colframe=vert,colback=vert!4,halign title=left,title={Les trois formes d'un nombre complexe non nul}]
+\centering\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}\hline
+\rowcolor{vert!15}\textbf{Algébrique} & \textbf{Trigonométrique} & \textbf{Exponentielle}\\\hline
+$z=x+\ii y$ & $z=r(\cos\theta+\ii\sin\theta)$ & $z=r\,\e^{\ii\theta}$\\\hline
+pour $+$ et $-$ & pour lire module et argument & pour $\times$, $\div$ et les puissances\\\hline
+\end{tabular}
+\end{tcolorbox}
+\end{center}
+
+\Needspace{4cm}
+\begin{exemple}[forme exponentielle et valeurs exactes]
+\textbf{a)} $\e^{\ii\pi}=-1$ ; \quad $\e^{\ii\frac\pi2}=\ii$ ; \quad $1+\ii=\sqrt2\,\e^{\ii\frac\pi4}$ ; \quad $-1+\ii\sqrt3=2\,\e^{\ii\frac{2\pi}3}$.
+
+\textbf{b)} Calculons $\cos\frac\pi{12}$ et $\sin\frac\pi{12}$ à l'aide de $Z=\frac{1+\ii\sqrt3}{1+\ii}$.
+
+\emph{Forme exponentielle :} $Z=\frac{2\,\e^{\ii\frac\pi3}}{\sqrt2\,\e^{\ii\frac\pi4}}=\sqrt2\,\e^{\ii\frac\pi{12}}$.
+
+\emph{Forme algébrique :} $Z=\frac{(1+\ii\sqrt3)(1-\ii)}2=\frac{1+\sqrt3}2+\ii\,\frac{\sqrt3-1}2$.
+
+On identifie les parties réelles et les parties imaginaires :
+\[\cos\frac\pi{12}=\frac{1+\sqrt3}{2\sqrt2}=\frac{\sqrt6+\sqrt2}4\qquad\text{et}\qquad\sin\frac\pi{12}=\frac{\sqrt3-1}{2\sqrt2}=\frac{\sqrt6-\sqrt2}4.\]
+\end{exemple}
+
+\begin{exo}[passer d'une forme à l'autre]
+\begin{enumerate}
+\item Écrire sous forme trigonométrique, puis exponentielle : $z_1=\sqrt3-\ii$ ; \quad $z_2=-2-2\ii$ ; \quad $z_3=4\ii$.
+\item Soit $Z=\frac{\sqrt3+\ii}{1-\ii}$.
+\begin{enumerate}
+\item Écrire $Z$ sous forme exponentielle, puis sous forme algébrique.
+\item En déduire les valeurs exactes de $\cos\frac{5\pi}{12}$ et $\sin\frac{5\pi}{12}$.
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $|z_1|=2$ et $z_1=2\left(\frac{\sqrt3}2-\frac12\ii\right)=2\left(\cos\left(-\frac\pi6\right)+\ii\sin\left(-\frac\pi6\right)\right)=2\,\e^{-\ii\frac\pi6}$.
+
+$|z_2|=2\sqrt2$ et $z_2=2\sqrt2\left(-\frac{\sqrt2}2-\ii\frac{\sqrt2}2\right)=2\sqrt2\left(\cos\left(-\frac{3\pi}4\right)+\ii\sin\left(-\frac{3\pi}4\right)\right)=2\sqrt2\,\e^{-\ii\frac{3\pi}4}$.
+
+$z_3=4\left(\cos\frac\pi2+\ii\sin\frac\pi2\right)=4\,\e^{\ii\frac\pi2}$.
+\item
+\begin{enumerate}
+\item $\sqrt3+\ii=2\,\e^{\ii\frac\pi6}$ et $1-\ii=\sqrt2\,\e^{-\ii\frac\pi4}$, donc $Z=\frac2{\sqrt2}\,\e^{\ii\left(\frac\pi6+\frac\pi4\right)}=\sqrt2\,\e^{\ii\frac{5\pi}{12}}$. D'autre part :
+\[\begin{aligned}
+Z&=\frac{(\sqrt3+\ii)(1+\ii)}2\\
+&=\frac{\sqrt3-1}2+\ii\,\frac{\sqrt3+1}2.
+\end{aligned}\]
+\item $\cos\frac{5\pi}{12}=\frac{\sqrt3-1}{2\sqrt2}=\frac{\sqrt6-\sqrt2}4$ \quad et \quad $\sin\frac{5\pi}{12}=\frac{\sqrt3+1}{2\sqrt2}=\frac{\sqrt6+\sqrt2}4$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Formules de Moivre et d'Euler, linéarisation}
+\subsection{Formule de Moivre}
+\begin{theoreme}[formule de Moivre]
+Pour tout réel $\theta$ et tout $n\in\Z$ :
+\[(\cos\theta+\ii\sin\theta)^n=\cos(n\theta)+\ii\sin(n\theta),\qquad\text{c'est-à-dire}\qquad\left(\e^{\ii\theta}\right)^n=\e^{\ii n\theta}.\]
+\end{theoreme}
+\begin{preuve}
+$\cos\theta+\ii\sin\theta$ a pour module $1$ et pour argument $\theta$. Sa puissance $n$-ième a donc pour module $1^n=1$ et pour argument $n\theta$ (propriétés du module et des arguments) : c'est $\cos(n\theta)+\ii\sin(n\theta)$.
+\end{preuve}
+
+\Needspace{4cm}
+\begin{exemple}[utiliser la formule de Moivre]
+\textbf{a) Calculer une puissance.} $1+\ii=\sqrt2\,\e^{\ii\frac\pi4}$, donc
+\[\begin{aligned}
+(1+\ii)^{10}&=(\sqrt2)^{10}\,\e^{\ii\frac{10\pi}4}\\
+&=32\,\e^{\ii\frac{5\pi}2}\\
+&=32\,\e^{\ii\frac\pi2}\\
+&=32\ii.
+\end{aligned}\]
+
+\textbf{b) Exprimer $\cos3x$ et $\sin3x$ en fonction de $\cos x$ et $\sin x$.} On développe avec $(a+b)^3=a^3+3a^2b+3ab^2+b^3$ :
+\[\begin{aligned}
+\cos3x+\ii\sin3x&=(\cos x+\ii\sin x)^3\\
+&=\cos^3x+3\ii\cos^2x\sin x-3\cos x\sin^2x-\ii\sin^3x\\
+&=(\cos^3x-3\cos x\sin^2x)+\ii(3\cos^2x\sin x-\sin^3x).
+\end{aligned}\]
+On identifie, puis on utilise $\cos^2x+\sin^2x=1$ :
+\[\cos3x=\cos^3x-3\cos x(1-\cos^2x)=4\cos^3x-3\cos x,\]
+\[\sin3x=3(1-\sin^2x)\sin x-\sin^3x=3\sin x-4\sin^3x.\]
+\end{exemple}
+
+\begin{exo}[puissances et formule de Moivre]
+\begin{enumerate}
+\item Calculer $A=(1-\ii\sqrt3)^9$ et $B=(-1+\ii)^8$.
+\item Pour quels entiers naturels $n$ le nombre $(\sqrt3+\ii)^n$ est-il réel ?
+\item Exprimer $\cos4x$ en fonction de $\cos x$. On donne $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+A&=\left(2\,\e^{-\ii\frac\pi3}\right)^9\\
+&=2^9\,\e^{-3\ii\pi}\\
+&=-512
+\end{aligned}$
+\qquad\qquad
+$\begin{aligned}[t]
+B&=\left(\sqrt2\,\e^{\ii\frac{3\pi}4}\right)^8\\
+&=2^4\,\e^{6\ii\pi}\\
+&=16
+\end{aligned}$
+\item $\sqrt3+\ii=2\,\e^{\ii\frac\pi6}$, donc $(\sqrt3+\ii)^n=2^n\,\e^{\ii\frac{n\pi}6}$. Ce nombre est réel si et seulement si son argument est un multiple de $\pi$ :
+\[\begin{aligned}
+\frac{n\pi}6=k\pi\ (k\in\Z)&\Leftrightarrow n=6k.
+\end{aligned}\]
+Les entiers cherchés sont les multiples de $6$ : $0,\ 6,\ 12,\ldots$
+\item On développe $(\cos x+\ii\sin x)^4$ et on garde la partie réelle :
+\[\begin{aligned}
+\cos4x&=\cos^4x-6\cos^2x\sin^2x+\sin^4x\\
+&=\cos^4x-6\cos^2x(1-\cos^2x)+(1-\cos^2x)^2\\
+&=8\cos^4x-8\cos^2x+1.
+\end{aligned}\]
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Formules d'Euler}
+\begin{theoreme}[formules d'Euler]
+Pour tout réel $\theta$ :
+\[\cos\theta=\frac{\e^{\ii\theta}+\e^{-\ii\theta}}2\qquad\text{et}\qquad\sin\theta=\frac{\e^{\ii\theta}-\e^{-\ii\theta}}{2\ii}.\]
+Avec la formule de Moivre, pour tout $n\in\N$ : $\quad\e^{\ii n\theta}+\e^{-\ii n\theta}=2\cos(n\theta)$ \quad et \quad $\e^{\ii n\theta}-\e^{-\ii n\theta}=2\ii\sin(n\theta)$.
+\end{theoreme}
+\begin{preuve}
+$\e^{\ii\theta}=\cos\theta+\ii\sin\theta$ et $\e^{-\ii\theta}=\cos\theta-\ii\sin\theta$. En ajoutant, puis en soustrayant ces égalités, on obtient $2\cos\theta$ et $2\ii\sin\theta$.
+\end{preuve}
+
+\Needspace{4cm}
+\begin{exemple}[factoriser avec les formules d'Euler]
+Pour $\theta\in\,]{-\pi}\,;\pi[$, écrivons $1+\e^{\ii\theta}$ sous forme exponentielle. On met $\e^{\ii\frac\theta2}$ en facteur :
+\[\begin{aligned}
+1+\e^{\ii\theta}&=\e^{\ii\frac\theta2}\left(\e^{-\ii\frac\theta2}+\e^{\ii\frac\theta2}\right)\\
+&=2\cos\frac\theta2\,\e^{\ii\frac\theta2}.
+\end{aligned}\]
+Comme $\frac\theta2\in\left]-\frac\pi2\,;\frac\pi2\right[$, $2\cos\frac\theta2>0$ : le module est $2\cos\frac\theta2$ et un argument est $\frac\theta2$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Linéarisation}
+\begin{definition}[linéariser]
+\textbf{Linéariser} une expression comme $\cos^nx$, $\sin^nx$ ou $\cos^px\sin^qx$, c'est l'écrire comme une somme de termes en $\cos(kx)$ ou $\sin(kx)$, sans puissance ni produit.
+\end{definition}
+
+\begin{methode}[linéariser]
+\begin{enumerate}
+\item Remplacer $\cos x$ et $\sin x$ par les formules d'Euler.
+\item Développer (identités remarquables, formule du binôme).
+\item Regrouper les termes $\e^{\ii kx}$ et $\e^{-\ii kx}$, puis utiliser à nouveau les formules d'Euler.
+\end{enumerate}
+\end{methode}
+
+\Needspace{4cm}
+\begin{exemple}[linéariser $\cos^3x$ et $\sin^3x$]
+\[\begin{aligned}
+\cos^3x&=\left(\frac{\e^{\ii x}+\e^{-\ii x}}2\right)^3\\
+&=\frac18\left(\e^{3\ii x}+3\e^{\ii x}+3\e^{-\ii x}+\e^{-3\ii x}\right)\\
+&=\frac18\left[(\e^{3\ii x}+\e^{-3\ii x})+3(\e^{\ii x}+\e^{-\ii x})\right]\\
+&=\frac18\left(2\cos3x+6\cos x\right)\\
+&=\frac14\cos3x+\frac34\cos x.
+\end{aligned}\]
+\[\begin{aligned}
+\sin^3x&=\left(\frac{\e^{\ii x}-\e^{-\ii x}}{2\ii}\right)^3\\
+&=\frac1{-8\ii}\left(\e^{3\ii x}-3\e^{\ii x}+3\e^{-\ii x}-\e^{-3\ii x}\right)\qquad\text{car }(2\ii)^3=-8\ii\\
+&=-\frac1{8\ii}\left(2\ii\sin3x-6\ii\sin x\right)\\
+&=-\frac14\sin3x+\frac34\sin x.
+\end{aligned}\]
+\end{exemple}
+
+\begin{exo}[linéarisation]
+Linéariser $A(x)=\cos^4x$ et $B(x)=\sin^2x\cos x$.
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\[\begin{aligned}
+A(x)&=\frac1{16}\left(\e^{\ii x}+\e^{-\ii x}\right)^4\\
+&=\frac1{16}\left(\e^{4\ii x}+4\e^{2\ii x}+6+4\e^{-2\ii x}+\e^{-4\ii x}\right)\\
+&=\frac1{16}\left(2\cos4x+8\cos2x+6\right)\\
+&=\frac18\cos4x+\frac12\cos2x+\frac38.
+\end{aligned}\]
+\[\begin{aligned}
+B(x)&=\left(\frac{\e^{\ii x}-\e^{-\ii x}}{2\ii}\right)^2\times\frac{\e^{\ii x}+\e^{-\ii x}}2\\
+&=-\frac18\left(\e^{2\ii x}-2+\e^{-2\ii x}\right)\left(\e^{\ii x}+\e^{-\ii x}\right)\\
+&=-\frac18\left(\e^{3\ii x}-\e^{\ii x}-\e^{-\ii x}+\e^{-3\ii x}\right)\\
+&=-\frac18\left(2\cos3x-2\cos x\right)\\
+&=\frac14\cos x-\frac14\cos3x.
+\end{aligned}\]
+\emph{Vérification en $x=0$ :} $A(0)=\frac18+\frac12+\frac38=1$ et $B(0)=0$. C'est bien ce que l'on attend.
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Équations dans $\C$}
+\subsection{Racines carrées d'un nombre complexe}
+\begin{definition}[racine carrée]
+Une \textbf{racine carrée} du nombre complexe $Z$ est un nombre complexe $\delta$ tel que $\delta^2=Z$. Tout nombre complexe non nul a exactement \textbf{deux} racines carrées, qui sont opposées.
+\end{definition}
+\begin{remarque}
+Le symbole $\sqrt{\phantom x}$ est réservé aux réels positifs : on n'écrit pas $\sqrt{-3+4\ii}$ ni $\sqrt{-1}$.
+\end{remarque}
+
+\begin{methode}[racines carrées de $Z=a+\ii b$]
+On cherche $\delta=x+\ii y$ ($x$, $y$ réels) tel que $\delta^2=Z$. On compare les parties réelles, les modules et les parties imaginaires :
+\[\begin{cases}x^2-y^2=a\\x^2+y^2=|Z|\\2xy=b\end{cases}\]
+Les deux premières lignes donnent $x^2$ et $y^2$ ; le signe de $b$ indique si $x$ et $y$ sont de même signe ou de signes contraires.
+\end{methode}
+
+\Needspace{4cm}
+\begin{exemple}[racines carrées]
+\textbf{a)} Racines carrées de $-9$ : $3\ii$ et $-3\ii$, car $(3\ii)^2=-9$.
+
+\textbf{b)} Racines carrées de $Z=-3+4\ii$ : $|Z|=\sqrt{9+16}=5$.
+\[\begin{aligned}
+\begin{cases}x^2-y^2=-3\\x^2+y^2=5\\2xy=4\end{cases}
+&\Leftrightarrow\begin{cases}2x^2=2\\2y^2=8\\xy=2\end{cases}\\
+&\Leftrightarrow\begin{cases}x=1\text{ ou }x=-1\\y=2\text{ ou }y=-2\\x\text{ et }y\text{ de même signe.}\end{cases}
+\end{aligned}\]
+Les racines carrées de $-3+4\ii$ sont $1+2\ii$ et $-1-2\ii$. \emph{Vérification :} $(1+2\ii)^2=1+4\ii-4=-3+4\ii$.
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Équations du second degré}
+\begin{theoreme}[équation du second degré à coefficients complexes]
+Soit $a$, $b$, $c$ des nombres complexes, $a\neq0$, et l'équation $(E):az^2+bz+c=0$, de discriminant $\Delta=b^2-4ac$.
+\begin{itemize}
+\item Si $\Delta=0$, $(E)$ a une solution double $z_0=-\frac b{2a}$.
+\item Si $\Delta\neq0$, soit $\delta$ une racine carrée de $\Delta$. $(E)$ a deux solutions :
+\[z_1=\frac{-b-\delta}{2a}\qquad\text{et}\qquad z_2=\frac{-b+\delta}{2a}.\]
+\end{itemize}
+Dans tous les cas : $z_1+z_2=-\frac ba$, $\ z_1z_2=\frac ca$ \ et \ $az^2+bz+c=a(z-z_1)(z-z_2)$.
+\end{theoreme}
+\Needspace{4cm}
+\begin{preuve}
+\[\begin{aligned}
+az^2+bz+c=0&\Leftrightarrow\left(z+\frac b{2a}\right)^2=\frac{b^2-4ac}{4a^2}\\
+&\Leftrightarrow\left(z+\frac b{2a}\right)^2=\left(\frac\delta{2a}\right)^2\\
+&\Leftrightarrow z+\frac b{2a}=\frac\delta{2a}\ \text{ ou }\ z+\frac b{2a}=-\frac\delta{2a}.
+\end{aligned}\]
+On obtient les deux solutions annoncées.
+\end{preuve}
+
+\begin{remarque}
+\textbf{Coefficients réels et $\Delta<0$ :} on prend $\delta=\ii\sqrt{-\Delta}$ ; les deux solutions sont alors \textbf{conjuguées}.
+\end{remarque}
+
+\Needspace{4cm}
+\begin{exemple}[résoudre une équation du second degré]
+\textbf{a) Coefficients réels :} $z^2-2z+5=0$. $\Delta=4-20=-16=(4\ii)^2$, donc $z_1=\frac{2-4\ii}2=1-2\ii$ et $z_2=1+2\ii$.
+
+\textbf{b) Coefficients complexes :} $z^2-3z+3+\ii=0$.
+\[\begin{aligned}
+\Delta&=(-3)^2-4(3+\ii)\\
+&=-3-4\ii.
+\end{aligned}\]
+On cherche une racine carrée $\delta=x+\ii y$ de $\Delta$ : $|\Delta|=5$, donc $x^2-y^2=-3$, $x^2+y^2=5$ et $2xy=-4$. On trouve $x^2=1$, $y^2=4$, avec $x$ et $y$ de signes contraires : on prend $\delta=1-2\ii$.
+\[z_1=\frac{3-(1-2\ii)}2=1+\ii\qquad\text{et}\qquad z_2=\frac{3+(1-2\ii)}2=2-\ii.\]
+\emph{Vérification :} $z_1+z_2=3$ et $z_1z_2=(1+\ii)(2-\ii)=3+\ii$. Donc $S=\{1+\ii\,;2-\ii\}$.
+\end{exemple}
+
+\begin{exo}[équations dans $\C$]
+\begin{enumerate}
+\item Résoudre dans $\C$ : $z^2-(3+\ii)z+2+6\ii=0$.
+\item Soit $P(z)=z^3-(2+2\ii)z^2+(2+4\ii)z-4\ii$.
+\begin{enumerate}
+\item Montrer que l'équation $P(z)=0$ admet une solution imaginaire pure $z_0$.
+\item Déterminer les nombres $b$ et $c$ tels que $P(z)=(z-z_0)(z^2+bz+c)$.
+\item Résoudre $P(z)=0$.
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item
+$\begin{aligned}[t]
+\Delta&=(3+\ii)^2-4(2+6\ii)\\
+&=8+6\ii-8-24\ii\\
+&=-18\ii.
+\end{aligned}$
+
+On cherche $\delta=x+\ii y$ : $x^2-y^2=0$, $x^2+y^2=18$ et $2xy=-18$. Donc $x^2=y^2=9$, avec $x$ et $y$ de signes contraires : $\delta=3-3\ii$.
+\[z_1=\frac{3+\ii-(3-3\ii)}2=2\ii\qquad\text{et}\qquad z_2=\frac{3+\ii+(3-3\ii)}2=3-\ii.\]
+$S=\{2\ii\,;3-\ii\}$.
+\item
+\begin{enumerate}
+\item On pose $z_0=\ii y$ ($y$ réel). Comme $(\ii y)^2=-y^2$ et $(\ii y)^3=-\ii y^3$ :
+\[\begin{aligned}
+P(\ii y)=0&\Leftrightarrow-\ii y^3+(2+2\ii)y^2+(2+4\ii)\ii y-4\ii=0\\
+&\Leftrightarrow(2y^2-4y)+\ii(-y^3+2y^2+2y-4)=0\\
+&\Leftrightarrow\begin{cases}2y(y-2)=0\\-y^3+2y^2+2y-4=0.\end{cases}
+\end{aligned}\]
+La première équation donne $y=0$ ou $y=2$. Dans la seconde, $y=0$ donne $-4\neq0$ et $y=2$ donne $-8+8+4-4=0$. Donc $z_0=2\ii$.
+\item $(z-2\ii)(z^2+bz+c)=z^3+(b-2\ii)z^2+(c-2\ii b)z-2\ii c$. On identifie : $b-2\ii=-2-2\ii$ donne $b=-2$, et $-2\ii c=-4\ii$ donne $c=2$. On vérifie : $c-2\ii b=2+4\ii$. Donc $P(z)=(z-2\ii)(z^2-2z+2)$.
+\item $z^2-2z+2=0$ : $\Delta=-4=(2\ii)^2$, d'où $z=1-\ii$ ou $z=1+\ii$. Donc $S=\{2\ii\,;1-\ii\,;1+\ii\}$.
+\end{enumerate}
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Racines $n$-ièmes de l'unité}
+\begin{definition}[racine $n$-ième de l'unité]
+Soit $n$ un entier, $n\ge2$. Une \textbf{racine $n$-ième de l'unité} est un nombre complexe $z$ tel que $z^n=1$.
+\end{definition}
+
+\begin{theoreme}[racines $n$-ièmes de l'unité]
+Il y a exactement $n$ racines $n$-ièmes de l'unité :
+\[z_k=\e^{\ii\frac{2k\pi}n},\qquad k=0,\,1,\,2,\ldots,\,n-1.\]
+Pour $n\geq3$, leurs images sont les sommets d'un \textbf{polygone régulier} à $n$ côtés inscrit dans le cercle de centre $O$ et de rayon $1$, dont un sommet est le point d'affixe $1$.
+\end{theoreme}
+\begin{preuve}
+$0$ n'est pas solution. On pose $z=r\,\e^{\ii\theta}$ avec $r>0$. Alors $z^n=1\Leftrightarrow r^n\,\e^{\ii n\theta}=1\Leftrightarrow r^n=1$ et $n\theta=2k\pi$ ($k\in\Z$), soit $r=1$ et $\theta=\frac{2k\pi}n$. Augmenter $k$ de $n$ ajoute $2\pi$ à l'argument, ce qui redonne le même nombre : il suffit de prendre $k$ de $0$ à $n-1$.
+\end{preuve}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35]
+\foreach \n/\s/\t in {3/0/{Racines cubiques},4/3.6/{Racines quatrièmes},6/7.2/{Racines sixièmes}}{
+\begin{scope}[xshift=\s cm]
+\draw[->](-1.35,0)--(1.5,0);\draw[->](0,-1.35)--(0,1.4);
+\draw[gray](0,0)circle(1);
+\draw[vert,very thick](0:1)\foreach \k in {1,...,\n}{--({360*\k/\n}:1)};
+\foreach \k in {1,...,\n}{\fill[orangec]({360*\k/\n}:1)circle(1.4pt);}
+\node[below right,font=\scriptsize]at(1,0){$1$};
+\node[font=\small]at(0,-1.65){\t\ ($n=\n$)};
+\end{scope}}
+\node[above left,font=\scriptsize]at(120:1){$\mathrm j$};\node[below left,font=\scriptsize]at(240:1){$\cj{\mathrm j}$};
+\node[above right,font=\scriptsize]at(3.6,.97){$\ii$};\node[below right,font=\scriptsize]at(3.6,-.97){$-\ii$};\node[below left,font=\scriptsize]at(2.62,0){$-1$};
+\node[below left,font=\scriptsize]at(6.22,0){$-1$};
+\end{tikzpicture}
+\end{center}
+
+\Needspace{4cm}
+\begin{exemple}[racines cubiques et quatrièmes de l'unité]
+\textbf{a)} $n=3$ : $1$, $\ \mathrm j=\e^{\ii\frac{2\pi}3}=-\frac12+\ii\frac{\sqrt3}2$ \ et \ $\cj{\mathrm j}=\mathrm j^2=\e^{\ii\frac{4\pi}3}=-\frac12-\ii\frac{\sqrt3}2$.
+
+De $\mathrm j^3-1=(\mathrm j-1)(\mathrm j^2+\mathrm j+1)=0$ et $\mathrm j\neq1$, on déduit $1+\mathrm j+\mathrm j^2=0$.
+
+\textbf{b)} $n=4$ : $\e^0=1$, $\ \e^{\ii\frac\pi2}=\ii$, $\ \e^{\ii\pi}=-1$ \ et \ $\e^{\ii\frac{3\pi}2}=-\ii$.
+\end{exemple}
+
+\begin{exo}[racines $n$-ièmes]
+\begin{enumerate}
+\item Écrire sous forme algébrique les six racines sixièmes de l'unité.
+\item Résoudre dans $\C$ l'équation $z^3=8\ii$ et donner les solutions sous forme algébrique.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $z_k=\e^{\ii\frac{k\pi}3}$, pour $k$ de $0$ à $5$ :
+\[1,\quad \frac12+\ii\frac{\sqrt3}2,\quad -\frac12+\ii\frac{\sqrt3}2,\quad -1,\quad -\frac12-\ii\frac{\sqrt3}2,\quad \frac12-\ii\frac{\sqrt3}2.\]
+\item $8\ii=8\,\e^{\ii\frac\pi2}$. On pose $z=r\,\e^{\ii\theta}$ avec $r>0$ :
+\[\begin{aligned}
+z^3=8\ii&\Leftrightarrow r^3=8\ \text{ et }\ 3\theta=\frac\pi2+2k\pi\quad(k\in\Z)\\
+&\Leftrightarrow r=2\ \text{ et }\ \theta=\frac\pi6+\frac{2k\pi}3.
+\end{aligned}\]
+Pour $k=0$, $1$, $2$ : $\ z_0=2\,\e^{\ii\frac\pi6}=\sqrt3+\ii$, $\ z_1=2\,\e^{\ii\frac{5\pi}6}=-\sqrt3+\ii$, $\ z_2=2\,\e^{\ii\frac{3\pi}2}=-2\ii$.
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Nombres complexes et géométrie}
+\subsection{Distances, angles et configurations}
+\begin{theoreme}[interprétation d'un quotient]
+\begin{minipage}{.6\linewidth}
+Soit $A$, $B$, $C$ trois points, avec $B\neq A$ et $C\neq A$. Alors :
+\[\left|\frac{z_C-z_A}{z_B-z_A}\right|=\frac{AC}{AB}\]
+\[\arg\left(\frac{z_C-z_A}{z_B-z_A}\right)\equiv\left(\V{AB}\,,\V{AC}\right)\ [2\pi].\]
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\draw[->,vert,very thick](0,0)--(3.3,.5)node[right]{$B$};\draw[->,vert,very thick](0,0)--(1.4,2.2)node[above]{$C$};
+\draw[->,bleu,thick](8.6:1.1)arc(8.6:57.5:1.1);\node[bleu]at(1.35,.9){$\theta$};
+\fill[orangec](0,0)circle(2pt)node[left]{$A$};
+\node[font=\small]at(1.6,-.5){$\theta\equiv(\V{AB}\,,\V{AC})$};
+\end{tikzpicture}
+\end{minipage}
+\end{theoreme}
+\begin{preuve}
+$|z_C-z_A|=AC$ et $|z_B-z_A|=AB$. De plus $\arg\frac{z_C-z_A}{z_B-z_A}\equiv\arg(z_C-z_A)-\arg(z_B-z_A)\equiv(\vec u\,,\V{AC})-(\vec u\,,\V{AB})\equiv(\V{AB}\,,\V{AC})$.
+\end{preuve}
+
+\begin{propriete}[reconnaître une configuration]
+On pose $Z=\frac{z_C-z_A}{z_B-z_A}$ ($A$, $B$, $C$ deux à deux distincts).
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{vert!15}\textbf{Valeur de $Z$} & \textbf{Interprétation géométrique}\\\hline
+$Z$ réel & $A$, $B$, $C$ sont alignés\\\hline
+$Z$ imaginaire pur & $ABC$ est rectangle en $A$ : $(AB)\perp(AC)$\\\hline
+$|Z|=1$ & $ABC$ est isocèle en $A$ : $AB=AC$\\\hline
+$Z=\ii$ ou $Z=-\ii$ & $ABC$ est rectangle et isocèle en $A$\\\hline
+$Z=\e^{\ii\frac\pi3}$ ou $Z=\e^{-\ii\frac\pi3}$ & $ABC$ est équilatéral\\\hline
+\end{tabular}
+\end{center}
+\end{propriete}
+
+\Needspace{4cm}
+\begin{exemple}[nature d'un triangle, alignement]
+\begin{minipage}{.62\linewidth}
+\textbf{a)} Soit $A(1+\ii)$, $B(4+2\ii)$ et $C(4\ii)$.
+\[\begin{aligned}
+\frac{z_C-z_A}{z_B-z_A}&=\frac{-1+3\ii}{3+\ii}\\
+&=\frac{(-1+3\ii)(3-\ii)}{10}\\
+&=\frac{10\ii}{10}\\
+&=\ii.
+\end{aligned}\]
+Donc $AC=AB$ et $(\V{AB}\,,\V{AC})\equiv\frac\pi2$ : $ABC$ est rectangle et isocèle en $A$.
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[scale=.8]
+\plan{-.6}{-.6}{5}{5}
+\draw[vert,very thick](1,1)--(4,2)--(0,4)--cycle;
+\draw(1.28,1.095)--(1.185,1.38)--(.905,1.285);
+\fill[orangec](1,1)circle(2.5pt)node[below]{$A$}(4,2)circle(2.5pt)node[right]{$B$}(0,4)circle(2.5pt)node[above right]{$C$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{b)} Soit $E(1+2\ii)$, $F(3+3\ii)$ et $G(-3)$. $\frac{z_G-z_E}{z_F-z_E}=\frac{-4-2\ii}{2+\ii}=-2$, qui est réel : $E$, $F$, $G$ sont alignés.
+\end{exemple}
+
+\begin{exo}[triangle équilatéral]
+Soit $A(2)$, $B(-1+\ii\sqrt3)$ et $C(-1-\ii\sqrt3)$.
+\begin{enumerate}
+\item Montrer que $A$, $B$ et $C$ sont sur un même cercle de centre $O$, et préciser son rayon.
+\item Calculer $\frac{z_C-z_A}{z_B-z_A}$ et l'écrire sous forme exponentielle. En déduire la nature du triangle $ABC$.
+\item Déterminer l'affixe du point $D$ tel que $ABDC$ soit un parallélogramme. Quelle est la nature de $ABDC$ ?
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $|z_A|=2$, $|z_B|=\sqrt{1+3}=2$ et $|z_C|=2$, donc $OA=OB=OC=2$ : les points sont sur le cercle de centre $O$ et de rayon $2$.
+\item
+$\begin{aligned}[t]
+\frac{z_C-z_A}{z_B-z_A}&=\frac{-3-\ii\sqrt3}{-3+\ii\sqrt3}\\
+&=\frac{(-3-\ii\sqrt3)^2}{(-3+\ii\sqrt3)(-3-\ii\sqrt3)}\\
+&=\frac{6+6\ii\sqrt3}{12}\\
+&=\frac12+\ii\frac{\sqrt3}2\\
+&=\e^{\ii\frac\pi3}.
+\end{aligned}$
+
+Donc $AB=AC$ et $(\V{AB}\,,\V{AC})\equiv\frac\pi3$ : $ABC$ est équilatéral.
+\item $ABDC$ est un parallélogramme $\Leftrightarrow\V{AB}=\V{CD}\Leftrightarrow z_D=z_B+z_C-z_A=-2-2=-4$. Comme $AB=AC$, ce parallélogramme a deux côtés consécutifs égaux : $ABDC$ est un losange.
+\end{enumerate}
+\end{corrige}
+
+\Needspace{5cm}
+\subsection{Ensembles de points}
+\begin{propriete}[ensembles usuels]
+Soit $A$ et $B$ deux points distincts, $k>0$ et $\theta$ un réel. L'ensemble des points $M(z)$ tels que :
+\begin{itemize}
+\item $|z-z_A|=k$ est le \textbf{cercle} de centre $A$ et de rayon $k$ ;
+\item $|z-z_A|=|z-z_B|$ est la \textbf{médiatrice} de $[AB]$ ;
+\item $\arg(z-z_A)\equiv\theta\ [2\pi]$ est la \textbf{demi-droite} d'origine $A$, privée de $A$, dirigée par le vecteur d'affixe $\e^{\ii\theta}$ ;
+\item $\frac{z-z_A}{z-z_B}$ est réel : c'est la \textbf{droite} $(AB)$ privée de $B$ ;
+\item $\frac{z-z_A}{z-z_B}$ est imaginaire pur : c'est le \textbf{cercle de diamètre} $[AB]$ privé de $B$.
+\end{itemize}
+\end{propriete}
+
+\Needspace{4cm}
+\begin{exemple}[déterminer un ensemble de points]
+\textbf{a)} $\arg(z-1)\equiv\frac\pi4\ [2\pi]$ : c'est la demi-droite d'origine $A(1)$, privée de $A$, qui fait un angle de $\frac\pi4$ avec $\vec u$.
+
+\textbf{b)} $\frac{z-2}{z+2\ii}$ imaginaire pur : on pose $E(2)$ et $F(-2\ii)$. On cherche les points $M\neq F$ tels que $M=E$ ou $(ME)\perp(MF)$ : c'est le cercle de diamètre $[EF]$ privé de $F$. Son centre $K$ a pour affixe $1-\ii$ et son rayon est $\frac{EF}2=\frac{|2+2\ii|}2=\sqrt2$.
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\begin{scope}
+\plan{-1}{-1}{4}{3}
+\draw[vert,very thick](1,0)--(3.8,2.8);\draw[->,bleu,thick](1.9,0)arc(0:45:.9);\node[bleu,font=\small]at(2.2,.45){$\frac\pi4$};
+\draw[fill=white,draw=vert,thick](1,0)circle(2.5pt);\node[below right,font=\small]at(1,0){$A$};
+\node[font=\small]at(1.5,-1.4){Ensemble du a)};
+\end{scope}
+\begin{scope}[xshift=7.5cm,yshift=1.7cm]
+\plan{-1}{-3}{3}{1}
+\draw[dashed](2,0)--(0,-2);
+\draw[orangec,very thick](1,-1)circle(1.414);
+\fill[orangec](2,0)circle(2.5pt);\node[above right,font=\small]at(2,0){$E$};
+\draw[fill=white,draw=orangec,thick](0,-2)circle(2.5pt);\node[below left,font=\small]at(0,-2){$F$};
+\fill[gris](1,-1)circle(1.8pt)node[below right,font=\small]{$K$};
+\node[font=\small]at(1,-3.4){Ensemble du b)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{exemple}
+
+%==================================================================
+\Needspace{11cm}
+\section{Similitudes planes directes}
+\subsection{Définition et écriture complexe}
+\begin{definition}[similitude plane directe]
+Une \textbf{similitude plane directe} de rapport $k>0$ est une transformation du plan qui multiplie les distances par $k$ et conserve les angles orientés.
+\end{definition}
+
+\begin{theoreme}[écriture complexe]
+Une transformation du plan est une similitude plane directe si et seulement si elle associe à $M(z)$ le point $M'(z')$ tel que
+\[z'=az+b,\qquad a\in\C^*,\ b\in\C.\]
+Son \textbf{rapport} est $k=|a|$. Si $a\neq1$, son \textbf{angle} est $\theta\equiv\arg(a)\ [2\pi]$.
+\end{theoreme}
+\begin{preuve}
+\emph{(rapport)} Si $M_1$ et $M_2$ ont pour images $M_1'$ et $M_2'$, alors $z_2'-z_1'=a(z_2-z_1)$, donc $M_1'M_2'=|a|\times M_1M_2$. L'équivalence est admise.
+\end{preuve}
+
+\begin{propriete}[reconnaître la transformation $z'=az+b$]
+\begin{center}
+\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{|l|l|}\hline
+\rowcolor{vert!15}\textbf{Valeur de $a$} & \textbf{Transformation}\\\hline
+$a=1$ & \textbf{translation} de vecteur d'affixe $b$\\\hline
+$a$ réel, $a\neq0$ et $a\neq1$ & \textbf{homothétie} de centre $\Omega(\omega)$ et de rapport $a$\\\hline
+$|a|=1$ et $a\neq1$ & \textbf{rotation} de centre $\Omega(\omega)$ et d'angle $\arg(a)$\\\hline
+$a\ne0$ et $a\neq1$ (cas général) & \textbf{similitude directe} : centre $\Omega(\omega)$, rapport $|a|$, angle $\arg(a)$\\\hline
+\end{tabular}
+\end{center}
+Pour $a\neq1$, le \textbf{centre} $\Omega$ est l'unique point invariant ; son affixe est $\omega=\frac b{1-a}$.
+\end{propriete}
+\begin{preuve}
+\emph{(centre)} $\omega$ invariant $\Leftrightarrow\omega=a\omega+b\Leftrightarrow(1-a)\omega=b\Leftrightarrow\omega=\frac b{1-a}$, car $a\neq1$.
+\end{preuve}
+
+\begin{remarque}
+Une homothétie de rapport négatif, comme $z'=-2z+b$, est la similitude directe de rapport $|-2|=2$ et d'angle $\pi$.
+\end{remarque}
+
+\Needspace{4cm}
+\begin{exemple}[reconnaître une transformation]
+\textbf{a)} $z'=z+3-\ii$ : $a=1$, c'est la translation de vecteur d'affixe $3-\ii$.
+
+\textbf{b)} $z'=-2z+6\ii$ : $a=-2$ est réel, c'est une homothétie de rapport $-2$. Son centre a pour affixe $\omega=\frac{6\ii}{1+2}=2\ii$.
+
+\textbf{c)} $z'=\ii z+2$ : $|\ii|=1$ et $\ii\neq1$, c'est une rotation d'angle $\frac\pi2$. Son centre a pour affixe
+\[\omega=\frac2{1-\ii}=\frac{2(1+\ii)}2=1+\ii.\]
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Éléments caractéristiques}
+\begin{propriete}[forme réduite]
+\begin{minipage}{.6\linewidth}
+La similitude directe $s$ de centre $\Omega(\omega)$, de rapport $k$ et d'angle $\theta$ a pour écriture complexe
+\[z'-\omega=k\,\e^{\ii\theta}(z-\omega).\]
+Pour $M\neq\Omega$, $M'=s(M)$ est caractérisé par :
+\[\Omega M'=k\,\Omega M\quad\text{et}\quad(\V{\Omega M}\,,\V{\Omega M'})\equiv\theta\ [2\pi].\]
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\draw[vert,very thick](0,0)--(1.9,.35)node[midway,below]{$d$};\draw[orangec,very thick](0,0)--(1.5,2.7)node[midway,left]{$kd$};
+\draw[->,bleu,thick](10.4:.9)arc(10.4:61:.9);\node[bleu]at(1.05,.75){$\theta$};
+\fill(0,0)circle(2pt)node[below left]{$\Omega$}(1.9,.35)circle(2pt)node[right]{$M$}(1.5,2.7)circle(2pt)node[right]{$M'$};
+\end{tikzpicture}
+\end{minipage}
+\end{propriete}
+
+\begin{methode}[déterminer les éléments caractéristiques de $z'=az+b$, $a\neq1$]
+\begin{enumerate}
+\item \textbf{Rapport :} $k=|a|$. \qquad \textbf{Angle :} $\theta\equiv\arg(a)\ [2\pi]$.
+\item \textbf{Centre :} résoudre $\omega=a\omega+b$, c'est-à-dire $\omega=\frac b{1-a}$.
+\item Conclure en citant les trois éléments : centre, rapport, angle.
+\end{enumerate}
+\end{methode}
+
+\Needspace{4cm}
+\begin{exemple}[trouver les éléments caractéristiques]
+\begin{minipage}{.6\linewidth}
+Soit $s$ d'écriture complexe $z'=(1+\ii)z+2-\ii$.
+
+\textbf{Rapport et angle :} $1+\ii=\sqrt2\,\e^{\ii\frac\pi4}$, donc $k=\sqrt2$ et $\theta=\frac\pi4$.
+
+\textbf{Centre :}
+\[\begin{aligned}
+\omega&=\frac{2-\ii}{1-(1+\ii)}\\
+&=\frac{2-\ii}{-\ii}\\
+&=\ii(2-\ii)\\
+&=1+2\ii.
+\end{aligned}\]
+$s$ est la similitude directe de centre $\Omega(1+2\ii)$, de rapport $\sqrt2$ et d'angle $\frac\pi4$.
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[scale=.95]
+\plan{-.6}{-.6}{4}{5}
+\draw[vert,very thick](1,2)--(3,2);\draw[orangec,very thick](1,2)--(3,4);
+\draw[->,bleu,thick](1.8,2)arc(0:45:.8);\node[bleu,font=\small]at(2.1,2.4){$\frac\pi4$};
+\fill(1,2)circle(2pt)node[left]{$\Omega$}(3,2)circle(2pt)node[below]{$M$}(3,4)circle(2pt)node[above]{$M'$};
+\end{tikzpicture}
+
+{\small Image de $M(3+2\ii)$ : $M'(3+4\ii)$}
+\end{minipage}
+\end{exemple}
+
+\Needspace{4cm}
+\begin{exemple}[trouver l'écriture complexe]
+\textbf{a) À partir des éléments caractéristiques.} Soit $s$ de centre $\Omega(1+\ii)$, de rapport $2$ et d'angle $\frac\pi3$. On a $2\,\e^{\ii\frac\pi3}=1+\ii\sqrt3$, donc
+\[\begin{aligned}
+z'&=(1+\ii\sqrt3)\big(z-(1+\ii)\big)+1+\ii\\
+&=(1+\ii\sqrt3)z-\ii\sqrt3(1+\ii)\\
+&=(1+\ii\sqrt3)z+\sqrt3-\ii\sqrt3.
+\end{aligned}\]
+
+\textbf{b) À partir de deux points et de leurs images.} Soit $A(1)$, $B(2+\ii)$, $A'(3+\ii)$ et $B'(1+3\ii)$. Cherchons la similitude directe $s$ telle que $s(A)=A'$ et $s(B)=B'$ :
+\[\begin{aligned}
+\begin{cases}a z_A+b=z_{A'}\\a z_B+b=z_{B'}\end{cases}
+&\Rightarrow a=\frac{z_{B'}-z_{A'}}{z_B-z_A}=\frac{-2+2\ii}{1+\ii}=2\ii\\
+&\Rightarrow b=z_{A'}-a z_A=3+\ii-2\ii=3-\ii.
+\end{aligned}\]
+Donc $z'=2\ii z+3-\ii$. Son rapport est $2$, son angle est $\frac\pi2$ et son centre a pour affixe $\frac{3-\ii}{1-2\ii}=1+\ii$.
+\end{exemple}
+
+\begin{propriete}[effet d'une similitude directe de rapport $k$]
+\begin{itemize}
+\item Elle conserve l'alignement, le parallélisme, l'orthogonalité, les milieux et les angles orientés.
+\item Elle multiplie les longueurs par $k$ et les aires par $k^2$.
+\item L'image d'une droite est une droite ; l'image du cercle de centre $I$ et de rayon $R$ est le cercle de centre $s(I)$ et de rayon $kR$.
+\end{itemize}
+\end{propriete}
+
+\begin{exo}[étude d'une similitude directe]
+Soit $s$ la transformation d'écriture complexe $z'=(1-\ii\sqrt3)z+2\ii\sqrt3$.
+\begin{enumerate}
+\item Déterminer la nature et les éléments caractéristiques de $s$.
+\item Déterminer l'image par $s$ du cercle $(\mathcal C)$ de centre $I(2+\ii)$ et de rayon $3$.
+\item Soit $r$ la rotation de centre $O$ et d'angle $\frac\pi3$. Déterminer l'écriture complexe de $r\circ s$ et préciser sa nature et ses éléments caractéristiques.
+\end{enumerate}
+\end{exo}
+\Needspace{3cm}
+\begin{corrige}
+\begin{enumerate}
+\item $a=1-\ii\sqrt3=2\,\e^{-\ii\frac\pi3}$, donc $a\ne0$ et $a\neq1$. $s$ est une similitude directe de rapport $2$ et d'angle $-\frac\pi3$. Son centre a pour affixe
+\[\begin{aligned}
+\omega&=\frac{2\ii\sqrt3}{1-(1-\ii\sqrt3)}\\
+&=\frac{2\ii\sqrt3}{\ii\sqrt3}\\
+&=2.
+\end{aligned}\]
+\item Le centre de l'image est $I'=s(I)$ :
+\[\begin{aligned}
+z_{I'}&=(1-\ii\sqrt3)(2+\ii)+2\ii\sqrt3\\
+&=2+\ii-2\ii\sqrt3+\sqrt3+2\ii\sqrt3\\
+&=2+\sqrt3+\ii.
+\end{aligned}\]
+L'image de $(\mathcal C)$ est le cercle de centre $I'(2+\sqrt3+\ii)$ et de rayon $2\times3=6$.
+\item $r$ a pour écriture complexe $z'=\e^{\ii\frac\pi3}z$. Donc $r\circ s$ s'écrit
+\[\begin{aligned}
+z'&=\e^{\ii\frac\pi3}\left(2\,\e^{-\ii\frac\pi3}z+2\ii\sqrt3\right)\\
+&=2z+2\ii\sqrt3\left(\frac12+\ii\frac{\sqrt3}2\right)\\
+&=2z-3+\ii\sqrt3.
+\end{aligned}\]
+$a=2$ est réel et différent de $1$ : $r\circ s$ est l'homothétie de rapport $2$ dont le centre a pour affixe $\frac{-3+\ii\sqrt3}{1-2}=3-\ii\sqrt3$.
+\end{enumerate}
+\end{corrige}
+
+\begin{tcolorbox}[enhanced,unbreakable,colback=vert!6,colframe=vert,arc=5pt,title={\bfseries L'essentiel du chapitre}]
+\begin{itemize}
+\item \textbf{Trois formes :} $z=x+\ii y=r(\cos\theta+\ii\sin\theta)=r\,\e^{\ii\theta}$, avec $r=|z|$ et $\theta=\arg z$.
+\item \textbf{Conjugué :} $z\cj z=|z|^2$ ; $z$ réel $\Leftrightarrow\cj z=z$ ; $z$ imaginaire pur $\Leftrightarrow\cj z=-z$.
+\item \textbf{Produit :} les modules se multiplient, les arguments s'ajoutent.
+\item \textbf{Moivre :} $\left(\e^{\ii\theta}\right)^n=\e^{\ii n\theta}$. \quad \textbf{Euler :} $\cos\theta=\frac{\e^{\ii\theta}+\e^{-\ii\theta}}2$, $\ \sin\theta=\frac{\e^{\ii\theta}-\e^{-\ii\theta}}{2\ii}$.
+\item \textbf{Second degré :} $\Delta=b^2-4ac=\delta^2$ et $z=\frac{-b\pm\delta}{2a}$. \quad \textbf{Racines de l'unité :} $\e^{\ii\frac{2k\pi}n}$, $k=0,\ldots,n-1$.
+\item \textbf{Géométrie :} $AB=|z_B-z_A|$ et $(\V{AB}\,,\V{AC})\equiv\arg\frac{z_C-z_A}{z_B-z_A}\ [2\pi]$.
+\item \textbf{Similitude directe} $z'=az+b$ ($a\neq0$, $a\neq1$) : rapport $|a|$, angle $\arg a$, centre d'affixe $\frac b{1-a}$.
+\end{itemize}
+\end{tcolorbox}
+\end{document}
