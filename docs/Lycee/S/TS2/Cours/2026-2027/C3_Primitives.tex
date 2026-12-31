@@ -1,0 +1,698 @@
+\documentclass[11pt,a4paper]{article}
+%------------------ À adapter si besoin ------------------
+\newcommand{\etablissement}{Lycée de Dindéfélo}
+\newcommand{\professeur}{M. BA}
+\newcommand{\classe}{Terminale S}
+\newcommand{\annee}{2026--2027}
+%----------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{enumitem,array,multicol,fancyhdr,lastpage}
+\usepackage{booktabs,multirow}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tikz,pgfplots,tkz-tab}
+\pgfplotsset{compat=1.17}
+\usepackage[french]{babel}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{vert}{RGB}{0,110,70}
+\definecolor{orangec}{RGB}{205,90,0}
+\definecolor{bleu}{RGB}{25,80,150}
+\definecolor{gris}{RGB}{90,90,90}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cf}{\mathcal{C}_f}
+\newcommand{\rec}{f^{-1}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\V}[1]{\overrightarrow{#1}}
+\newcommand{\oo}{\mathopen{]}0\,;+\infty\mathclose{[}}
+\newcommand{\dlim}{\displaystyle\lim}
+\everymath{\displaystyle}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\usepackage{needspace}
+\AtBeginDocument{\setlength{\lineskiplimit}{3pt}\setlength{\lineskip}{4pt}}
+\setlist[enumerate,1]{label=\textbf{\arabic*.},leftmargin=*}
+\setlist[enumerate,2]{label=\textbf{\alph*)},leftmargin=*}
+\allowdisplaybreaks
+
+%---- titres
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\titleformat{\section}{\Large\bfseries\color{vert}}{\thesection.}{.5em}{}[{\color{orangec}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{orangec}}{\thesubsection.}{.5em}{}
+
+%---- en-têtes et filigrane
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\etablissement}\chead{\small C3 : Primitives}\rhead{\small\classe}
+\lfoot{\small\professeur}\cfoot{\small\thepage/\pageref{LastPage}}\rfoot{\small\annee}
+\renewcommand{\footrulewidth}{.4pt}
+\AddToHook{shipout/background}{\begin{tikzpicture}[remember picture,overlay]
+\node[rotate=50,scale=6,text=black!5] at (current page.center) {\textbf{maths-mes-maths}};\end{tikzpicture}}
+
+%---- boîtes
+\tcbset{commun/.style={enhanced,breakable,sharp corners,boxrule=0pt,leftrule=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=8pt,after skip=8pt,
+  fonttitle=\bfseries,coltitle=white,toptitle=2pt,bottomtitle=2pt,parbox=false}}
+\newcommand{\boite}[3]{% env, couleur, titre
+  \newtcolorbox[auto counter]{#1}[1][]{commun,unbreakable,colframe=#2,colback=#2!5,
+  title={#3~\thetcbcounter\ifx\relax##1\relax\else\ : ##1\fi}}}
+\boite{definition}{bleu}{Définition}
+\boite{theoreme}{vert}{Théorème}
+\boite{propriete}{vert}{Propriété}
+\boite{activite}{Plum}{Activité}
+\boite{exo}{orangec}{Exercice d'application}
+\newtcolorbox{methode}[1][]{commun,unbreakable,colframe=BrickRed,colback=BrickRed!4,title={Méthode\ifx\relax#1\relax\else\ : #1\fi}}
+\newtcolorbox[auto counter]{exemple}[1][]{commun,colframe=gris,colback=white,coltitle=gris,colbacktitle=white,title={Exemple~\thetcbcounter\ifx\relax#1\relax\else\ : #1\fi}}
+\newtcolorbox{corrige}{commun,colframe=orangec!60,colback=orangec!3,coltitle=orangec,colbacktitle=orangec!3,title={Corrigé}}
+\newtcolorbox{remarque}{commun,colframe=gris!60,colback=gris!5,coltitle=gris,colbacktitle=gris!5,title={Remarque}}
+\newenvironment{preuve}{\par\textit{\textbf{Démonstration.}} }{\hfill$\blacksquare$\par}
+
+\tikzset{>=Stealth}
+\newcommand{\plan}[4]{% xmin,ymin,xmax,ymax : axes du plan complexe
+  \draw[gray!20](#1,#2)grid(#3,#4);
+  \draw[->](#1,0)--(#3,0);\draw[->](0,#2)--(0,#4);
+  \draw[->,very thick](0,0)--(1,0)node[midway,below,font=\scriptsize]{$\vec u$};
+  \draw[->,very thick](0,0)--(0,1)node[midway,left,font=\scriptsize]{$\vec v$};
+  \node[below left,font=\scriptsize]at(0,0){$O$};}
+\pgfplotsset{repere/.style={axis lines=middle,xlabel=$x$,ylabel=$y$,
+  every axis x label/.style={at={(current axis.right of origin)},anchor=north},
+  every axis y label/.style={at={(current axis.above origin)},anchor=east},
+  tick label style={font=\scriptsize},samples=120,grid=major,grid style={gray!20},
+  axis equal image,no markers,restrict y to domain=-30:30}}
+
+
+\makeatletter\def\@minipagerestore{\lineskiplimit3pt\lineskip4pt\parskip4pt}\makeatother
+
+% ---- code couleur des primitives ----
+\definecolor{cu}{RGB}{0,84,190}
+\definecolor{cup}{RGB}{205,75,0}
+\definecolor{cn}{RGB}{150,20,140}
+\definecolor{cc}{RGB}{0,125,65}
+\newcommand{\cu}[1]{{\color{cu}#1}}   % u  (bleu)
+\newcommand{\du}[1]{{\color{cup}#1}}  % u' (orange)
+\newcommand{\cn}[1]{{\color{cn}#1}}   % exposant n (violet)
+\newcommand{\cc}[1]{{\color{cc}#1}}   % coefficient (vert)
+\newtcolorbox{formule}{enhanced,unbreakable,colback=yellow!12,colframe=orangec,boxrule=1pt,arc=4pt,
+ left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt,halign=center}
+\newcommand{\etape}[2]{\par\smallskip\noindent\tcbox[on line,colback=vert,colframe=vert,coltext=white,size=fbox,arc=2pt]{\bfseries #1}\ \textbf{#2}\par\nobreak}
+\newcommand{\etapel}[2]{\par\smallskip\noindent\tcbox[on line,colback=vert,colframe=vert,coltext=white,size=fbox,arc=2pt]{\bfseries #1}\ \textbf{#2}}
+\newtcbox{\formulel}{on line,colback=yellow!12,colframe=orangec,boxrule=.8pt,arc=3pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+% ---- formules (en couleurs) ----
+\newcommand{\Fp}{x^{\cn n}\ \longrightarrow\ \frac{x^{\cn n+1}}{\cn n+1}}
+\newcommand{\Fi}{\frac1{x^{\cn n}}\ \longrightarrow\ -\frac1{(\cn n-1)\,x^{\cn n-1}}}
+\newcommand{\Fun}{\du{u'}\,\cu u^{\,\cn n}\ \longrightarrow\ \frac{\cu u^{\,\cn n+1}}{\cn n+1}}
+\newcommand{\Fuq}{\frac{\du{u'}}{\cu u^{\,\cn n}}\ \longrightarrow\ -\frac1{(\cn n-1)\,\cu u^{\,\cn n-1}}}
+\newcommand{\Fur}{\frac{\du{u'}}{\sqrt{\cu u}}\ \longrightarrow\ 2\sqrt{\cu u}}
+\newcommand{\Fus}{\du{u'}\sqrt{\cu u}\ \longrightarrow\ \frac23\,\cu u\sqrt{\cu u}}
+\newcommand{\Fuc}{\du{u'}\cos\cu u\ \longrightarrow\ \sin\cu u}
+\newcommand{\Fuz}{\du{u'}\sin\cu u\ \longrightarrow\ -\cos\cu u}
+\begin{document}
+\begin{tcolorbox}[enhanced,colback=vert!8,colframe=vert,boxrule=1.5pt,arc=5pt,before skip=0pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcr@{}}
+\etablissement & \textbf{Analyse} & \classe\\
+\professeur & Durée : 3 h & \annee
+\end{tabular*}
+\begin{center}
+{\LARGE\bfseries\color{vert} C3 : PRIMITIVES}
+\end{center}
+\end{tcolorbox}
+
+\begin{tcolorbox}[commun,colframe=bleu,colback=bleu!4,title={Objectifs : à la fin du chapitre, l'élève doit être capable de}]
+\begin{enumerate}[itemsep=2pt,label=\arabic*.]
+\item connaître les primitives des fonctions usuelles ;
+\item déterminer les primitives des fonctions usuelles et des fonctions du type $(g'\circ f)\cdot f'$ et $f'\cdot f^{\,n}$, où $n\in\mathbb Q\setminus\{-1\}$.
+\end{enumerate}
+\textbf{Prérequis :} dérivées des fonctions usuelles, dérivée d'une fonction composée, sens de variation (C1).
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=vert,arc=4pt,title={\bfseries Le code couleur du chapitre}]
+\centering
+\cu{\textbf{$u$ : la fonction}}\hfill\du{\textbf{$u'$ : sa dérivée}}\hfill\cn{\textbf{$n$ : l'exposant}}\hfill\cc{\textbf{le coefficient}}
+
+\smallskip\raggedright
+\textbf{Règle d'or :} j'écris \textbf{d'abord la formule}, je remplace ensuite, et je calcule à la fin.
+\end{tcolorbox}
+
+%==================================================================
+\Needspace{9cm}
+\section{Notion de primitive}
+\subsection{Définition}
+\begin{activite}[retrouver une fonction à partir de sa dérivée]
+\begin{enumerate}
+\item Calculer la dérivée de $F(x)=x^2$, de $G(x)=x^2+3$ et de $H(x)=x^2-1$. Que remarque-t-on ?
+\item Trouver une fonction dont la dérivée est $x\mapsto3x^2$, puis une autre.
+\end{enumerate}
+\end{activite}
+\begin{corrige}
+\begin{enumerate}
+\item $F'(x)=G'(x)=H'(x)=2x$ : ces trois fonctions différentes ont la même dérivée.
+\item $x\mapsto x^3$ convient, et aussi $x\mapsto x^3+5$ : on peut ajouter n'importe quelle constante.
+\end{enumerate}
+\end{corrige}
+
+\begin{definition}[primitive]
+Soit $f$ une fonction définie sur un intervalle $I$. Une fonction $F$ est une \textbf{primitive} de $f$ sur $I$ si $F$ est dérivable sur $I$ et si, pour tout $x\in I$ :
+\[F'(x)=f(x).\]
+\end{definition}
+
+\begin{remarque}
+Chercher une primitive, c'est faire l'opération \textbf{inverse} de la dérivation. Pour vérifier une primitive, il suffit de la \textbf{dériver}.
+\end{remarque}
+
+\Needspace{4cm}
+\begin{exemple}[vérifier une primitive]
+\textbf{a)} $F(x)=x^3-2x$ est une primitive de $f(x)=3x^2-2$ sur $\R$, car $F'(x)=3x^2-2=f(x)$.
+
+\textbf{b)} $F(x)=x\sqrt x$ est une primitive de $f(x)=\frac32\sqrt x$ sur $\oo$, car
+\[\begin{aligned}
+F'(x)&=\sqrt x+x\times\frac1{2\sqrt x}\\
+&=\sqrt x+\frac12\sqrt x\\
+&=\frac32\sqrt x.
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{5cm}
+\subsection{Existence et ensemble des primitives}
+\begin{theoreme}[existence, admis]
+Toute fonction \textbf{continue} sur un intervalle $I$ admet des primitives sur $I$.
+\end{theoreme}
+
+\begin{theoreme}[ensemble des primitives]
+Soit $F$ une primitive de $f$ sur un \textbf{intervalle} $I$. Les primitives de $f$ sur $I$ sont exactement les fonctions
+\[x\mapsto F(x)+k,\qquad k\in\R.\]
+Autrement dit, deux primitives d'une même fonction sur un même intervalle diffèrent d'une constante.
+\end{theoreme}
+\begin{preuve}
+Si $G=F+k$, alors $G'=F'=f$ : $G$ est une primitive de $f$. Réciproquement, si $G$ est une primitive de $f$ sur $I$, alors $(G-F)'=f-f=0$ sur l'intervalle $I$, donc $G-F$ est constante : $G=F+k$.
+\end{preuve}
+
+\begin{theoreme}[primitive vérifiant une condition]
+Soit $f$ une fonction continue sur un intervalle $I$, $x_0\in I$ et $y_0\in\R$. Il existe une \textbf{unique} primitive $F$ de $f$ sur $I$ telle que $F(x_0)=y_0$.
+\end{theoreme}
+
+\Needspace{4cm}
+\begin{exemple}[primitive vérifiant une condition]
+\begin{minipage}{.58\linewidth}
+Déterminons la primitive $F$ de $f(x)=2x$ sur $\R$ telle que $F(1)=3$.
+
+Les primitives de $f$ sont les fonctions $F(x)=x^2+k$ :
+\[\begin{aligned}
+F(1)=3&\Leftrightarrow1+k=3\\
+&\Leftrightarrow k=2.
+\end{aligned}\]
+Donc $F(x)=x^2+2$.
+
+\textbf{Interprétation :} les courbes des primitives se déduisent les unes des autres par des translations de vecteur $k\vec\jmath$. Une seule passe par le point $A(1\,;3)$.
+\end{minipage}\hfill
+\begin{minipage}{.38\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[repere,width=6.6cm,xmin=-2.4,xmax=2.6,ymin=-1.7,ymax=4.8,xtick={-2,-1,1,2},ytick={-1,1,2,3,4}]
+\addplot[gris!70,thick,domain=-2.3:2.3]{x^2-1};
+\addplot[gris!70,thick,domain=-2.1:2.1]{x^2};
+\addplot[gris!70,thick,domain=-1.9:1.9]{x^2+1};
+\addplot[vert,very thick,domain=-1.6:1.6]{x^2+2};
+\addplot[only marks,mark=*,mark size=1.8pt,orangec]coordinates{(1,3)};
+\node[orangec]at(axis cs:.62,3.35){$A$};
+\end{axis}
+\end{tikzpicture}
+
+{\small En vert : la primitive cherchée}
+\end{minipage}
+\end{exemple}
+
+%==================================================================
+\Needspace{9cm}
+\section{Primitives des fonctions usuelles}
+\Needspace{6cm}
+\subsection{Constantes et puissances}
+\begin{propriete}[puissances positives]
+Sur $\R$, pour $a\in\R$ et $n\in\N$ ($k$ est une constante réelle) :
+\[\cc a\ \longrightarrow\ \cc a\,x+k\qquad\qquad\qquad \Fp+k\]
+\end{propriete}
+
+\Needspace{7cm}
+\begin{exemple}[puissance positive]
+Déterminer les primitives de $f(x)=x^4$, puis de $g(x)=6x^2$ sur $\R$.
+\begin{formule}
+$\displaystyle \Fp$
+\end{formule}
+\[\begin{aligned}
+f(x)&=x^{\cn4} &\qquad\qquad g(x)&=\cc6\times x^{\cn2}\\[4pt]
+F(x)&=\frac{x^{\cn4+1}}{\cn4+1}+k & G(x)&=\cc6\times\frac{x^{\cn2+1}}{\cn2+1}+k\\[4pt]
+&=\frac{x^5}5+k & &=6\times\frac{x^3}3+k=2x^3+k
+\end{aligned}\]
+\end{exemple}
+
+\begin{propriete}[inverses des puissances]
+Sur un intervalle inclus dans $\R^*$, pour $n\in\N$ et $n\ge2$ :
+\[\Fi+k\]
+\end{propriete}
+
+\Needspace{8cm}
+\begin{exemple}[inverse d'une puissance]
+Déterminer les primitives de $f(x)=\frac3{x^4}$ sur $\oo$.
+\begin{formule}
+$\displaystyle \Fi$
+\end{formule}
+\[\begin{aligned}
+f(x)&=\cc3\times\frac1{x^{\cn4}}\\[4pt]
+F(x)&=\cc3\times\left(-\frac1{(\cn4-1)\,x^{\cn4-1}}\right)+k\\[4pt]
+&=-3\times\frac1{3x^3}+k\\[4pt]
+&=-\frac1{x^3}+k
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{7cm}
+\begin{propriete}[racine carrée]
+Sur $\oo$ :
+\[\frac1{\sqrt x}\ \longrightarrow\ 2\sqrt x+k\qquad\qquad\qquad\sqrt x\ \longrightarrow\ \frac23x\sqrt x+k\]
+\end{propriete}
+
+\begin{remarque}
+Sur $\oo$, la formule $\ \Fp\ $ est encore vraie pour $n\in\mathbb Q$, $n\neq-1$. Elle permet de \textbf{retrouver} les deux autres :
+\[\frac1{x^n}=x^{-n},\qquad \sqrt x=x^{\frac12},\qquad \frac1{\sqrt x}=x^{-\frac12}.\]
+Par exemple, pour $\sqrt x=x^{\cn{\frac12}}$ : $\quad\dfrac{x^{\cn{\frac12}+1}}{\cn{\frac12}+1}=\dfrac{x^{\frac32}}{\frac32}=\dfrac23x\sqrt x$.
+
+Le cas $n=-1$, c'est-à-dire $f(x)=\frac1x$, est \textbf{exclu} : on diviserait par $0$. Ses primitives font l'objet du chapitre C4.
+\end{remarque}
+
+\Needspace{7cm}
+\begin{exemple}[racine carrée]
+Déterminer les primitives de $f(x)=\frac5{\sqrt x}$, puis de $g(x)=6\sqrt x$ sur $\oo$.
+\begin{formule}
+$\displaystyle \frac1{\sqrt x}\ \longrightarrow\ 2\sqrt x\qquad\qquad \sqrt x\ \longrightarrow\ \frac23x\sqrt x$
+\end{formule}
+\[\begin{aligned}
+f(x)&=\cc5\times\frac1{\sqrt x} &\qquad\qquad g(x)&=\cc6\times\sqrt x\\[4pt]
+F(x)&=\cc5\times2\sqrt x+k & G(x)&=\cc6\times\frac23x\sqrt x+k\\[4pt]
+&=10\sqrt x+k & &=4x\sqrt x+k
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{11cm}
+\subsection{Fonctions trigonométriques}
+\begin{propriete}[fonctions trigonométriques]
+\[\cos x\ \longrightarrow\ \sin x+k\qquad\qquad\sin x\ \longrightarrow\ -\cos x+k\qquad\qquad 1+\tan^2x=\frac1{\cos^2x}\ \longrightarrow\ \tan x+k\]
+Les deux premières sont valables sur $\R$, la troisième sur un intervalle $\left]-\frac\pi2+p\pi\,;\frac\pi2+p\pi\right[$, $p\in\Z$.
+\end{propriete}
+
+\begin{remarque}
+\textbf{Attention au signe :} la dérivée de $\cos x$ est $-\sin x$, mais une primitive de $\cos x$ est $+\sin x$.
+\end{remarque}
+
+\Needspace{5cm}
+\begin{exemple}[fonctions trigonométriques]
+Déterminer les primitives de $f(x)=2\cos x-3\sin x$ sur $\R$.
+\begin{formule}
+$\displaystyle \cos x\ \longrightarrow\ \sin x\qquad\qquad \sin x\ \longrightarrow\ -\cos x$
+\end{formule}
+\[\begin{aligned}
+F(x)&=\cc2\times\sin x-\cc3\times(-\cos x)+k\\[4pt]
+&=2\sin x+3\cos x+k
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{6cm}
+\subsection{Somme et produit par un réel}
+\begin{propriete}[somme et produit par un réel]
+Si $F$ et $G$ sont des primitives de $f$ et de $g$ sur $I$, alors $F+G$ est une primitive de $f+g$ et, pour tout réel $a$, $\cc aF$ est une primitive de $\cc af$.
+\end{propriete}
+
+\Needspace{8cm}
+\begin{exemple}[somme de fonctions usuelles]
+Déterminer les primitives de $f(x)=6x^2-4x+5$ sur $\R$.
+\begin{formule}
+$\displaystyle \Fp\qquad\qquad \cc a\ \longrightarrow\ \cc a\,x$
+\end{formule}
+\[\begin{aligned}
+f(x)&=\cc6\times x^{\cn2}-\cc4\times x^{\cn1}+\cc5\\[4pt]
+F(x)&=\cc6\times\frac{x^{\cn2+1}}{\cn2+1}-\cc4\times\frac{x^{\cn1+1}}{\cn1+1}+\cc5\,x+k\\[4pt]
+&=6\times\frac{x^3}3-4\times\frac{x^2}2+5x+k\\[4pt]
+&=2x^3-2x^2+5x+k
+\end{aligned}\]
+\end{exemple}
+
+\begin{remarque}
+Il n'y a \textbf{pas} de formule pour un produit ou un quotient : une primitive de $fg$ n'est \textbf{pas} $FG$. On transforme d'abord l'expression pour faire apparaître les formules.
+\end{remarque}
+
+\Needspace{8cm}
+\begin{exemple}[transformer avant d'appliquer la formule]
+Déterminer les primitives de $f(x)=\frac{x^3+2}{x^2}$ sur $\oo$.
+
+\textbf{Je transforme :} $f(x)=\frac{x^3}{x^2}+\frac2{x^2}=x+\frac2{x^2}$.
+\begin{formule}
+$\displaystyle \Fp\qquad\qquad \Fi$
+\end{formule}
+\[\begin{aligned}
+f(x)&=x^{\cn1}+\cc2\times\frac1{x^{\cn2}}\\[4pt]
+F(x)&=\frac{x^{\cn1+1}}{\cn1+1}+\cc2\times\left(-\frac1{(\cn2-1)\,x^{\cn2-1}}\right)+k\\[4pt]
+&=\frac{x^2}2-\frac2x+k
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{8cm}
+\begin{exo}[mémoriser les formules]
+Recopier et compléter le tableau (une primitive suffit).
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|c|*{8}{>{\centering\arraybackslash}p{1.35cm}|}}\hline
+$f(x)$ & $7$ & $x^5$ & $x$ & $\frac1{x^2}$ & $\frac1{x^3}$ & $\frac1{\sqrt x}$ & $\sin x$ & $\cos x$\\\hline
+$F(x)$ & & & & & & & &\\\hline
+\end{tabular}
+\end{center}
+\end{exo}
+\Needspace{4cm}
+\begin{corrige}
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|c|*{8}{>{\centering\arraybackslash}p{1.35cm}|}}\hline
+$f(x)$ & $7$ & $x^{\cn5}$ & $x^{\cn1}$ & $\frac1{x^{\cn2}}$ & $\frac1{x^{\cn3}}$ & $\frac1{\sqrt x}$ & $\sin x$ & $\cos x$\\\hline
+$F(x)$ & $7x$ & $\frac{x^6}6$ & $\frac{x^2}2$ & $-\frac1x$ & $-\frac1{2x^2}$ & $2\sqrt x$ & $-\cos x$ & $\sin x$\\\hline
+\end{tabular}
+\end{center}
+\end{corrige}
+
+\Needspace{6cm}
+\begin{exo}[primitives usuelles]
+Écrire d'abord les formules utilisées, puis déterminer :
+\begin{enumerate}
+\item les primitives de $f(x)=5x^3-3x+7$ sur $\R$ ;
+\item les primitives de $f(x)=\frac{x^2}5+\frac16$ sur $\R$ ;
+\item les primitives de $f(x)=\frac5{\sqrt x}+\frac4{x^4}+\frac2{x^2}+\frac2{x^3}$ sur $\oo$ ;
+\item la primitive $F$ de $f(x)=3x^2-4x+1$ sur $\R$ telle que $F(1)=2$.
+\end{enumerate}
+\end{exo}
+\Needspace{6cm}
+\begin{corrige}
+\textbf{Formules utilisées :}
+\begin{formule}
+$\displaystyle \cc a\ \longrightarrow\ \cc a\,x\qquad\qquad \Fp$
+\end{formule}
+\begin{formule}
+$\displaystyle \Fi\qquad\qquad \frac1{\sqrt x}\ \longrightarrow\ 2\sqrt x$
+\end{formule}
+\begin{enumerate}
+\item $\begin{aligned}[t]F(x)&=\cc5\times\frac{x^{\cn3+1}}{\cn3+1}-\cc3\times\frac{x^{\cn1+1}}{\cn1+1}+\cc7\,x+k\\[4pt]&=\frac54x^4-\frac32x^2+7x+k\end{aligned}$
+\item $\begin{aligned}[t]F(x)&=\cc{\frac15}\times\frac{x^{\cn2+1}}{\cn2+1}+\cc{\frac16}\,x+k\\[4pt]&=\frac{x^3}{15}+\frac x6+k\end{aligned}$
+\item $\begin{aligned}[t]F(x)&=\cc5\times2\sqrt x+\cc4\times\left(-\frac1{(\cn4-1)x^{\cn4-1}}\right)+\cc2\times\left(-\frac1{(\cn2-1)x^{\cn2-1}}\right)+\cc2\times\left(-\frac1{(\cn3-1)x^{\cn3-1}}\right)+k\\[4pt]
+&=10\sqrt x-\frac4{3x^3}-\frac2x-\frac1{x^2}+k\end{aligned}$
+\item Les primitives de $f$ sont :
+\[\begin{aligned}
+F(x)&=\cc3\times\frac{x^{\cn2+1}}{\cn2+1}-\cc4\times\frac{x^{\cn1+1}}{\cn1+1}+\cc1\,x+k\\[4pt]
+&=x^3-2x^2+x+k
+\end{aligned}\]
+On cherche $k$ :
+\[\begin{aligned}
+F(1)=2&\Leftrightarrow1-2+1+k=2\\[4pt]
+&\Leftrightarrow k=2
+\end{aligned}\]
+Donc $F(x)=x^3-2x^2+x+2$.
+\end{enumerate}
+\end{corrige}
+
+%==================================================================
+\Needspace{11cm}
+\section{Primitives et fonctions composées}
+\subsection{Fonctions du type $(g'\circ f)\cdot f'$}
+\begin{theoreme}[primitive de $(g'\circ f)\cdot f'$]
+Soit $f$ une fonction dérivable sur un intervalle $I$ et $g$ une fonction dérivable sur un intervalle contenant $f(I)$. Une primitive de $(g'\circ f)\cdot f'$ sur $I$ est $\ g\circ f$.
+\end{theoreme}
+\begin{preuve}
+C'est la formule de la dérivée d'une composée : $(g\circ f)'=(g'\circ f)\cdot f'$.
+\end{preuve}
+
+Dans la pratique, on note $\cu u$ la fonction \og intérieure \fg{} et $\du{u'}$ sa dérivée.
+
+\begin{propriete}[avec le cosinus, le sinus et la tangente]
+\[\Fuc+k\qquad\qquad\Fuz+k\qquad\qquad\du{u'}(1+\tan^2\cu u)\ \longrightarrow\ \tan\cu u+k\]
+\end{propriete}
+
+\Needspace{13cm}
+\begin{exemple}[la formule $u'\cos u$]
+Déterminer les primitives de $f(x)=x\cos(x^2+1)$ sur $\R$.
+\etape{1}{Je reconnais la formule}
+\begin{formule}
+$\displaystyle \Fuc$
+\end{formule}
+\etapel{2}{J'identifie :}\quad$\cu{u(x)=x^2+1}\qquad\du{u'(x)=2x}$\par
+\etape{3}{Je fais apparaître la formule}
+\[\begin{aligned}
+f(x)&=\cc{\frac12}\times\underbrace{\du{2x}}_{\du{u'}}\times\underbrace{\cos\cu{(x^2+1)}}_{\cos\cu u}\\[4pt]
+f&=\cc{\frac12}\times\du{u'}\cos\cu u
+\end{aligned}\]
+\etape{4}{J'applique la formule, puis je remplace $u$}
+\[\begin{aligned}
+F&=\cc{\frac12}\times\sin\cu u+k\\[4pt]
+F(x)&=\frac12\sin\cu{(x^2+1)}+k
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{9cm}
+\begin{propriete}[cas particulier $u(x)=ax+b$, avec $a\neq0$]
+\[\cos(\du ax+b)\ \longrightarrow\ \frac1{\du a}\sin(\du ax+b)+k\qquad\qquad\sin(\du ax+b)\ \longrightarrow\ -\frac1{\du a}\cos(\du ax+b)+k\]
+\end{propriete}
+
+\Needspace{6cm}
+\begin{exemple}[la formule avec $ax+b$]
+Déterminer les primitives de $f(x)=\sin2x$, puis de $g(x)=\cos\left(3x+\frac\pi3\right)$ sur $\R$.
+\begin{formule}
+$\displaystyle \sin(\du ax+b)\ \longrightarrow\ -\frac1{\du a}\cos(\du ax+b)\qquad\qquad \cos(\du ax+b)\ \longrightarrow\ \frac1{\du a}\sin(\du ax+b)$
+\end{formule}
+\[\begin{aligned}
+\du a&=\du2 &\qquad\qquad \du a&=\du3\\[4pt]
+F(x)&=-\frac1{\du2}\cos(\du2x)+k & G(x)&=\frac1{\du3}\sin\left(\du3x+\frac\pi3\right)+k
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{8cm}
+\subsection{Fonctions du type $f'\cdot f^{\,n}$}
+\begin{theoreme}[primitive de $f'\cdot f^{\,n}$]
+Soit $f$ une fonction dérivable sur un intervalle $I$ et $n\in\mathbb Q\setminus\{-1\}$. Une primitive de $f'\cdot f^{\,n}$ sur $I$ est
+\[\frac{f^{\,n+1}}{n+1}.\]
+\textbf{Conditions :} si $n$ est un entier naturel, aucune ; si $n$ est un entier négatif, $f$ ne s'annule pas sur $I$ ; si $n$ n'est pas entier, $f>0$ sur $I$.
+\end{theoreme}
+\begin{preuve}
+$\left(\frac{f^{\,n+1}}{n+1}\right)'=\frac{(n+1)f'f^{\,n}}{n+1}=f'f^{\,n}$.
+\end{preuve}
+
+\begin{methode}[trouver une primitive d'une fonction composée]
+\begin{enumerate}
+\item \textbf{Je reconnais la formule} et je l'écris. $\cu u$ est l'expression sous la puissance, sous la racine, dans le $\sin$ ou le $\cos$.
+\item \textbf{J'identifie} $\cu u$, $\du{u'}$ et $\cn n$.
+\item \textbf{Je fais apparaître la formule} dans $f$, avec un \cc{coefficient constant} si nécessaire.
+\item \textbf{J'applique la formule}, puis je remplace $\cu u$.
+\item \textbf{Je vérifie} en dérivant.
+\end{enumerate}
+\end{methode}
+
+\Needspace{19cm}
+\begin{propriete}[$u'u^n$, avec $n\in\N$]
+\[\Fun+k\]
+\end{propriete}
+
+\Needspace{17cm}
+\begin{exemple}[la formule $u'u^n$]
+Déterminer les primitives de $f(x)=x(x^2+1)^3$ sur $\R$.
+\etape{1}{Je reconnais la formule}
+\begin{formule}
+$\displaystyle \Fun$
+\end{formule}
+\etapel{2}{J'identifie :}\quad$\cu{u(x)=x^2+1}\qquad\du{u'(x)=2x}\qquad\cn{n=3}$\par
+\etape{3}{Je fais apparaître la formule}
+\[\begin{aligned}
+f(x)&=\cc{\frac12}\times\underbrace{\du{2x}}_{\du{u'}}\times\underbrace{\cu{(x^2+1)}^{\cn3}}_{\cu u^{\,\cn3}}\\[4pt]
+f&=\cc{\frac12}\times\du{u'}\,\cu u^{\,\cn3}
+\end{aligned}\]
+\etape{4}{J'applique la formule, puis je remplace $u$}
+\[\begin{aligned}
+F&=\cc{\frac12}\times\frac{\cu u^{\,\cn3+1}}{\cn3+1}+k\\[4pt]
+F(x)&=\cc{\frac12}\times\frac{\cu{(x^2+1)}^4}4+k\\[4pt]
+&=\frac{(x^2+1)^4}8+k
+\end{aligned}\]
+\etape{5}{Je vérifie en dérivant}
+\[F'(x)=\frac{4\times2x\,(x^2+1)^3}8=x(x^2+1)^3=f(x).\]
+\end{exemple}
+
+\Needspace{17cm}
+\begin{propriete}[$\frac{u'}{u^n}$, avec $n\in\N$ et $n\ge2$]
+Sur un intervalle où $u$ ne s'annule pas :
+\[\Fuq+k\]
+\end{propriete}
+
+\Needspace{14cm}
+\begin{exemple}[la formule $\frac{u'}{u^n}$]
+Déterminer les primitives de $f(x)=\frac{x}{(x^2+1)^3}$ sur $\R$.
+\etape{1}{Je reconnais la formule}
+\begin{formule}
+$\displaystyle \Fuq$
+\end{formule}
+\etapel{2}{J'identifie :}\quad$\cu{u(x)=x^2+1}\qquad\du{u'(x)=2x}\qquad\cn{n=3}$\par
+\etape{3}{Je fais apparaître la formule}
+\[\begin{aligned}
+f(x)&=\cc{\frac12}\times\frac{\du{2x}}{\cu{(x^2+1)}^{\cn3}}\\[4pt]
+f&=\cc{\frac12}\times\frac{\du{u'}}{\cu u^{\,\cn3}}
+\end{aligned}\]
+\etape{4}{J'applique la formule, puis je remplace $u$}
+\[\begin{aligned}
+F&=\cc{\frac12}\times\left(-\frac1{(\cn3-1)\,\cu u^{\,\cn3-1}}\right)+k\\[4pt]
+F(x)&=\cc{\frac12}\times\left(-\frac1{2\cu{(x^2+1)}^2}\right)+k\\[4pt]
+&=-\frac1{4(x^2+1)^2}+k
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{16cm}
+\begin{propriete}[avec une racine carrée]
+Sur un intervalle où $u>0$ :
+\[\Fur+k\qquad\qquad\qquad\Fus+k\]
+\end{propriete}
+
+\Needspace{13cm}
+\begin{exemple}[la formule $\frac{u'}{\sqrt u}$]
+Déterminer les primitives de $f(x)=\frac{3}{\sqrt{5x+1}}$ sur $\left]-\frac15\,;+\infty\right[$.
+\etape{1}{Je reconnais la formule}
+\begin{formule}
+$\displaystyle \Fur$
+\end{formule}
+\etapel{2}{J'identifie :}\quad$\cu{u(x)=5x+1>0}\qquad\du{u'(x)=5}$\par
+\etape{3}{Je fais apparaître la formule}
+\[\begin{aligned}
+f(x)&=\cc{\frac35}\times\frac{\du5}{\sqrt{\cu{5x+1}}}\\[4pt]
+f&=\cc{\frac35}\times\frac{\du{u'}}{\sqrt{\cu u}}
+\end{aligned}\]
+\etape{4}{J'applique la formule, puis je remplace $u$}
+\[\begin{aligned}
+F&=\cc{\frac35}\times2\sqrt{\cu u}+k\\[4pt]
+F(x)&=\frac65\sqrt{\cu{5x+1}}+k
+\end{aligned}\]
+\end{exemple}
+
+\Needspace{13cm}
+\begin{exemple}[la formule $u'\sqrt u$]
+Déterminer les primitives de $f(x)=3x\sqrt{1+x^2}$ sur $\R$.
+\etape{1}{Je reconnais la formule}
+\begin{formule}
+$\displaystyle \Fus$
+\end{formule}
+\etapel{2}{J'identifie :}\quad$\cu{u(x)=1+x^2>0}\qquad\du{u'(x)=2x}$\par
+\etape{3}{Je fais apparaître la formule}
+\[\begin{aligned}
+f(x)&=\cc{\frac32}\times\du{2x}\times\sqrt{\cu{1+x^2}}\\[4pt]
+f&=\cc{\frac32}\times\du{u'}\sqrt{\cu u}
+\end{aligned}\]
+\etape{4}{J'applique la formule, puis je remplace $u$}
+\[\begin{aligned}
+F&=\cc{\frac32}\times\frac23\,\cu u\sqrt{\cu u}+k\\[4pt]
+F(x)&=\cu{(1+x^2)}\sqrt{\cu{1+x^2}}+k
+\end{aligned}\]
+\end{exemple}
+
+\begin{remarque}
+Le \cc{coefficient} doit être un \textbf{nombre}. Pour $h(x)=(x^2+1)^2$, on a $\du{u'(x)=2x}$ : on ne peut pas \og compléter \fg{} avec $\frac1{2x}$. On développe : $h(x)=x^4+2x^2+1$, donc $H(x)=\frac{x^5}5+\frac23x^3+x+k$.
+\end{remarque}
+
+\Needspace{9cm}
+\begin{exo}[reconnaître la formule, sans calculer de primitive]
+Pour chaque fonction, indiquer la formule à utiliser, $u$, $u'$ et le coefficient.
+\begin{multicols}{3}
+\begin{enumerate}[itemsep=6pt]
+\item $\displaystyle(2x+1)(x^2+x-3)^4$
+\item $x^2\sin(x^3)$
+\item $\frac{x^2}{\sqrt{x^3+1}}$
+\item $\frac{-2x}{(1+x^2)^2}$
+\item $\sin x\cos^3x$
+\item $\sqrt{2x+1}$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+\Needspace{9cm}
+\begin{corrige}
+\begin{center}
+\renewcommand{\arraystretch}{2.3}
+\begin{tabular}{|c|c|c|c|c|c|}\hline
+\rowcolor{vert!15} & \textbf{Fonction} & \textbf{Formule} & \cu{$\boldsymbol{u(x)}$} & \du{$\boldsymbol{u'(x)}$} & \cc{\textbf{Coefficient}}\\\hline
+1 & $(2x+1)(x^2+x-3)^4$ & $\du{u'}\,\cu u^{\,\cn4}$ & $\cu{x^2+x-3}$ & $\du{2x+1}$ & $\cc1$\\\hline
+2 & $x^2\sin(x^3)$ & $\du{u'}\sin\cu u$ & $\cu{x^3}$ & $\du{3x^2}$ & $\cc{\frac13}$\\\hline
+3 & $\frac{x^2}{\sqrt{x^3+1}}$ & $\frac{\du{u'}}{\sqrt{\cu u}}$ & $\cu{x^3+1}$ & $\du{3x^2}$ & $\cc{\frac13}$\\\hline
+4 & $\frac{-2x}{(1+x^2)^2}$ & $\frac{\du{u'}}{\cu u^{\,\cn2}}$ & $\cu{1+x^2}$ & $\du{2x}$ & $\cc{-1}$\\\hline
+5 & $\sin x\cos^3x$ & $\du{u'}\,\cu u^{\,\cn3}$ & $\cu{\cos x}$ & $\du{-\sin x}$ & $\cc{-1}$\\\hline
+6 & $\sqrt{2x+1}$ & $\du{u'}\sqrt{\cu u}$ & $\cu{2x+1}$ & $\du2$ & $\cc{\frac12}$\\\hline
+\end{tabular}
+\end{center}
+\end{corrige}
+
+\Needspace{6cm}
+\begin{exo}[primitives de fonctions composées]
+Écrire d'abord la formule, puis déterminer les primitives de $f$ sur l'intervalle $I$ :
+\begin{enumerate}
+\item $f(x)=(2x+1)^2$, $\ I=\R$
+\item $f(x)=(3x-1)(3x^2-2x+3)^3$, $\ I=\R$
+\item $f(x)=\frac{x-1}{\sqrt{x(x-2)}}$, $\ I=\,]{-\infty}\,;0[$
+\item $f(x)=\frac{1-x^2}{(x^3-3x+2)^3}$, $\ I=\,]{-\infty}\,;-2[$
+\end{enumerate}
+\end{exo}
+\Needspace{8cm}
+\begin{corrige}
+\etapel{1}{Formule :}\quad\formulel{$\displaystyle \Fun$}\par\nobreak
+\textbf{J'identifie :} $\cu{u(x)=2x+1}$, $\ \du{u'(x)=2}$, $\ \cn{n=2}$.
+\[\begin{aligned}
+f(x)&=\cc{\frac12}\times\du2\times\cu{(2x+1)}^{\cn2}=\cc{\frac12}\times\du{u'}\,\cu u^{\,\cn2}\\[4pt]
+F(x)&=\cc{\frac12}\times\frac{\cu{(2x+1)}^{\cn2+1}}{\cn2+1}+k\\[4pt]
+&=\frac{(2x+1)^3}6+k
+\end{aligned}\]
+\etapel{2}{Formule :}\quad\formulel{$\displaystyle \Fun$}\par\nobreak
+\textbf{J'identifie :} $\cu{u(x)=3x^2-2x+3}$, $\ \du{u'(x)=6x-2=2(3x-1)}$, $\ \cn{n=3}$.
+\[\begin{aligned}
+f(x)&=\cc{\frac12}\times\du{2(3x-1)}\times\cu{(3x^2-2x+3)}^{\cn3}=\cc{\frac12}\times\du{u'}\,\cu u^{\,\cn3}\\[4pt]
+F(x)&=\cc{\frac12}\times\frac{\cu{(3x^2-2x+3)}^{\cn3+1}}{\cn3+1}+k\\[4pt]
+&=\frac{(3x^2-2x+3)^4}8+k
+\end{aligned}\]
+\etapel{3}{Formule :}\quad\formulel{$\displaystyle \Fur$}\par\nobreak
+\textbf{J'identifie :} $\cu{u(x)=x(x-2)=x^2-2x}\ $ et $\ \du{u'(x)=2x-2=2(x-1)}$. Sur $]{-\infty}\,;0[$, $u>0$.
+\[\begin{aligned}
+f(x)&=\cc{\frac12}\times\frac{\du{2(x-1)}}{\sqrt{\cu{x^2-2x}}}=\cc{\frac12}\times\frac{\du{u'}}{\sqrt{\cu u}}\\[4pt]
+F(x)&=\cc{\frac12}\times2\sqrt{\cu{x^2-2x}}+k\\[4pt]
+&=\sqrt{x^2-2x}+k
+\end{aligned}\]
+\etapel{4}{Formule :}\quad\formulel{$\displaystyle \Fuq$}\par\nobreak
+\textbf{J'identifie :} $\cu{u(x)=x^3-3x+2}$, $\ \du{u'(x)=3x^2-3=-3(1-x^2)}$, $\ \cn{n=3}$.\\ Comme $u(x)=(x-1)^2(x+2)$, $u$ ne s'annule pas sur $]{-\infty}\,;-2[$.
+\[\begin{aligned}
+f(x)&=\cc{-\frac13}\times\frac{\du{-3(1-x^2)}}{\cu{(x^3-3x+2)}^{\cn3}}=\cc{-\frac13}\times\frac{\du{u'}}{\cu u^{\,\cn3}}\\[4pt]
+F(x)&=\cc{-\frac13}\times\left(-\frac1{(\cn3-1)\,\cu{(x^3-3x+2)}^{\cn3-1}}\right)+k\\[4pt]
+&=\frac1{6(x^3-3x+2)^2}+k
+\end{aligned}\]
+\end{corrige}
+
+\begin{tcolorbox}[enhanced,unbreakable,colback=vert!6,colframe=vert,arc=5pt,title={\bfseries L'essentiel du chapitre : les formules à connaître par c\oe ur}]
+$F$ est une primitive de $f$ sur $I$ si $F'=f$ sur $I$. Toutes les primitives de $f$ sont $F+k$, $k\in\R$.
+\begin{center}
+\renewcommand{\arraystretch}{2.35}
+\begin{tabular}{|c|c||c|c|c|}\hline
+\rowcolor{vert!15}\multicolumn{2}{|c||}{\textbf{Fonctions usuelles}} & \multicolumn{3}{c|}{\textbf{Fonctions composées}}\\\hline
+\rowcolor{vert!8}$f(x)$ & $F(x)$ & $f$ & $F$ & \textbf{Condition}\\\hline
+$x^{\cn n}$ & $\frac{x^{\cn n+1}}{\cn n+1}$ & $\du{u'}\,\cu u^{\,\cn n}$ & $\frac{\cu u^{\,\cn n+1}}{\cn n+1}$ & $n\in\N$ (*)\\\hline
+$\frac1{x^{\cn n}}$ & $-\frac1{(\cn n-1)x^{\cn n-1}}$ & $\frac{\du{u'}}{\cu u^{\,\cn n}}$ & $-\frac1{(\cn n-1)\cu u^{\,\cn n-1}}$ & $n\ge2$, $u\neq0$\\\hline
+$\frac1{\sqrt x}$ & $2\sqrt x$ & $\frac{\du{u'}}{\sqrt{\cu u}}$ & $2\sqrt{\cu u}$ & $u>0$\\\hline
+$\sqrt x$ & $\frac23x\sqrt x$ & $\du{u'}\sqrt{\cu u}$ & $\frac23\cu u\sqrt{\cu u}$ & $u>0$\\\hline
+$\cos x$ & $\sin x$ & $\du{u'}\cos\cu u$ & $\sin\cu u$ & \\\hline
+$\sin x$ & $-\cos x$ & $\du{u'}\sin\cu u$ & $-\cos\cu u$ & \\\hline
+$1+\tan^2x$ & $\tan x$ & $\du{u'}(1+\tan^2\cu u)$ & $\tan\cu u$ & $\cos u\neq0$\\\hline
+\end{tabular}
+\end{center}
+(*) La formule reste vraie pour $n\in\mathbb Q\setminus\{-1\}$, avec $x>0$ ou $u>0$.
+
+\textbf{Règle d'or :} la formule d'abord, je remplace ensuite, je calcule à la fin.
+\end{tcolorbox}
+\end{document}
